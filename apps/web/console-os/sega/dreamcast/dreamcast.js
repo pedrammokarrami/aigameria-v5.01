@@ -321,7 +321,7 @@ export function mountDreamcast({ root, entry, games, onLaunch, onExit }) {
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
   const gallery = createGallery({
-    host: root.querySelector('.console-env'),
+    host: dc,
     entry,
     games,
     covers,
@@ -330,7 +330,7 @@ export function mountDreamcast({ root, entry, games, onLaunch, onExit }) {
     topGap: true,
   });
 
-  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
+  const stats = createStats({ host: dc, entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   applySelection();
   nav.start();

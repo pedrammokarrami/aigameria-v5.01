@@ -266,7 +266,7 @@ export function mountPsvita({ root, entry, games, onLaunch, onExit }) {
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
   const gallery = createGallery({
-    host: root.querySelector('.console-env'),
+    host: vita,
     entry,
     games,
     covers,
@@ -275,7 +275,7 @@ export function mountPsvita({ root, entry, games, onLaunch, onExit }) {
     topGap: true,
   });
 
-  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
+  const stats = createStats({ host: vita, entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   select(0);
   nav.start();

@@ -384,7 +384,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
   });
 
   const gallery = createGallery({
-    host: root.querySelector('.console-env'),
+    host: root.querySelector('.ps5'),
     entry,
     games,
     covers,
@@ -398,7 +398,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     openOnPad: false,
   });
 
-  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
+  const stats = createStats({ host: root.querySelector('.ps5'), entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
 
   // --------------------------------------------------------------- startup

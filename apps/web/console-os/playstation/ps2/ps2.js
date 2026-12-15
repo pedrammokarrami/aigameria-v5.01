@@ -375,7 +375,7 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
   const gallery = createGallery({
-    host: root.querySelector('.console-env'),
+    host: ps2,
     entry,
     games,
     covers,
@@ -384,7 +384,7 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
     topGap: true,
   });
 
-  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
+  const stats = createStats({ host: ps2, entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   apply();
   nav.start();

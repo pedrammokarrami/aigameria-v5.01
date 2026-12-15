@@ -356,7 +356,7 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
   const gallery = createGallery({
-    host: root.querySelector('.console-env'),
+    host: xb,
     entry,
     games,
     covers,
@@ -366,7 +366,7 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
     openOnPad: false,
   });
 
-  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
+  const stats = createStats({ host: xb, entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   setInterface(0);
   nav.start();
