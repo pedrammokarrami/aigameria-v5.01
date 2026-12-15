@@ -78,6 +78,7 @@ export function coverFor(game, entry) {
     )
     .join('');
   const platform = entry ? (entry.label || entry.name || '').toUpperCase() : '';
+  const footer = [platform, game.year ? String(game.year) : ''].filter(Boolean).join(' \u00b7 ');
   const glyph = motifMarkup(game.motif || 'horizon', accent);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
     <defs>
@@ -98,7 +99,7 @@ export function coverFor(game, entry) {
     <rect y="560" width="600" height="240" fill="${deep}" opacity="0.72"/>
     <rect x="46" y="52" width="52" height="5" rx="2.5" fill="${light}" opacity="0.85"/>
     ${titleLines}
-    <text x="46" y="752" font-family="Helvetica, Arial, sans-serif" font-size="19" letter-spacing="4" fill="${light}" opacity="0.72">${esc(platform)} &#183; ${esc(String(game.year || ''))}</text>
+    <text x="46" y="752" font-family="Helvetica, Arial, sans-serif" font-size="19" letter-spacing="4" fill="${light}" opacity="0.72">${esc(footer)}</text>
   </svg>`;
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
