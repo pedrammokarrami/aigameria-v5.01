@@ -8,6 +8,7 @@ import { coverFor } from '../../../game-library/cover-art.js';
 import { paintFavourite } from '../../../game-library/favourites.js';
 import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
+import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 
 const ICONS = {
@@ -329,6 +330,7 @@ export function mountPsp({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.live || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (store.handlePad(name)) return;
     if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'details') {
       if (name === 'a' || name === 'start') startLaunch();
@@ -365,6 +367,7 @@ export function mountPsp({ root, entry, games, onLaunch, onExit }) {
   });
 
   const stats = createStats({ host: psp, entry, games, covers });
+  const store = createConsoleStore({ host: psp, entry, games, covers, onDetails: (game) => openDetails(game) });
   window.addEventListener('keydown', onKeyDown);
   renderPanel();
   apply();

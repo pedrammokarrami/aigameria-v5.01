@@ -7,6 +7,7 @@ import { coverFor } from '../../../game-library/cover-art.js';
 import { paintFavourite } from '../../../game-library/favourites.js';
 import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
+import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 
 const POWER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 3 V11"/><path d="M6.2 7.4 A8 8 0 1 0 17.8 7.4"/></svg>';
@@ -254,6 +255,7 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.live || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (store.handlePad(name)) return;
     if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'details') {
       if (name === 'a' || name === 'start') startLaunch();
@@ -288,6 +290,7 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
   });
 
   const stats = createStats({ host: ps4, entry, games, covers });
+  const store = createConsoleStore({ host: ps4, entry, games, covers, onDetails: (game) => openDetails(game) });
   window.addEventListener('keydown', onKeyDown);
   select(0, { scroll: false });
   nav.start();

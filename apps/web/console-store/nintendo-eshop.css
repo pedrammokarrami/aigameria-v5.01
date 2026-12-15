@@ -1,0 +1,313 @@
+/* The Nintendo eShop: a bright storefront with a red wordmark, a rounded
+   search field, a carousel of featured cards, category chips and white
+   rounded game cards with a red selection ring. */
+
+.esh-shop {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 14px 22px calc(24px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #fcfcfe 0%, #eef1f6 100%);
+  color: #22242b;
+  font-family: "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", "Trebuchet MS", Arial, sans-serif;
+}
+
+.esh-shop::-webkit-scrollbar {
+  width: 0;
+}
+
+.esh-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.esh-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #22242b;
+}
+
+.esh-brand span {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #e60012;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.esh-find {
+  flex: 1 1 auto;
+  max-width: 330px;
+  margin-left: auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d9dce4;
+  box-shadow: inset 0 1px 2px rgba(20, 26, 40, 0.06);
+}
+
+.esh-find-input {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: #22242b;
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.esh-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d9dce4;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #22242b;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.esh-close:hover {
+  border-color: #e60012;
+  color: #e60012;
+}
+
+.esh-carousel {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scrollbar-width: none;
+}
+
+.esh-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.esh-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 0 auto;
+  width: clamp(150px, 22vw, 240px);
+  padding: 0 0 8px;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(40, 52, 80, 0.14);
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.esh-feature:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(40, 52, 80, 0.2);
+}
+
+.esh-feature-art {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e8ebf1;
+}
+
+.esh-feature-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.esh-feature-name {
+  padding: 0 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.esh-feature-meta {
+  padding: 0 12px;
+  font-size: 10.5px;
+  color: #7a8090;
+}
+
+.esh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.esh-chip {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid #d9dce4;
+  background: #ffffff;
+  color: #5a6070;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.esh-chip:hover {
+  border-color: #a9afbc;
+  color: #22242b;
+}
+
+.esh-chip.is-on {
+  border-color: #e60012;
+  background: #e60012;
+  color: #ffffff;
+}
+
+.esh-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.esh-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 8px 10px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(40, 52, 80, 0.12);
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.esh-card:hover {
+  transform: translateY(-2px);
+}
+
+.esh-card.is-selected {
+  border-color: #e60012;
+  box-shadow: 0 0 0 3px rgba(230, 0, 18, 0.18), 0 14px 30px rgba(40, 52, 80, 0.2);
+  transform: translateY(-3px);
+}
+
+.esh-card-art {
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e8ebf1;
+}
+
+.esh-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.esh-card-name {
+  padding: 2px 4px 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.esh-card-meta {
+  padding: 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #7a8090;
+}
+
+.esh-miss {
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #7a8090;
+}
+
+.esh-miss[hidden] {
+  display: none;
+}
+
+.esh-hint {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #9aa0ae;
+}
+
+.esh-none {
+  margin: 22vh auto 0;
+  max-width: 320px;
+  text-align: center;
+}
+
+.esh-none-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #22242b;
+}
+
+.esh-none-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #6d7382;
+}
+
+@media (max-width: 760px) {
+  .esh-shop {
+    padding: 10px 14px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .esh-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .esh-find {
+    order: 3;
+    max-width: none;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .esh-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .esh-feature {
+    width: 62vw;
+  }
+}

@@ -7,6 +7,7 @@ import { coverFor } from '../../../game-library/cover-art.js';
 import { paintFavourite } from '../../../game-library/favourites.js';
 import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
+import { createConsoleStore } from '../../../console-store/console-store.js';
 import { searchGames, recentGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 import { reducedMotion } from '../../../console-themes/settings.js';
@@ -355,6 +356,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.active || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (store.handlePad(name)) return;
     if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'search') {
       if (name === 'down' || name === 'right') highlightResult(resultIndex + 1);
@@ -399,6 +401,10 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
   });
 
   const stats = createStats({ host: root.querySelector('.ps5'), entry, games, covers });
+  const store = createConsoleStore({
+    host: root.querySelector('.ps5'), entry, games, covers,
+    onDetails: (game) => { const at = games.findIndex((item) => item.id === (game && game.id)); if (at >= 0) select(at, { scroll: false }); openDetails(); },
+  });
   window.addEventListener('keydown', onKeyDown);
 
   // --------------------------------------------------------------- startup

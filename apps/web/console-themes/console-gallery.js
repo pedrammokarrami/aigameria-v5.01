@@ -122,6 +122,7 @@ export function createGallery({
         const target = event.target;
         if (target && (/^(INPUT|TEXTAREA)$/.test(target.tagName) || target.isContentEditable)) return;
         if (host.querySelector('.console-stats:not([hidden])')) return;
+        if (host.querySelector('.store-shell:not([hidden])')) return;
         if (openAt()) {
           event.preventDefault();
           event.stopPropagation();

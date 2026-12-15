@@ -6,6 +6,7 @@
 import { coverFor } from '../../../game-library/cover-art.js';
 import { paintFavourite } from '../../../game-library/favourites.js';
 import { createGallery } from '../../../console-themes/console-gallery.js'; import { createStats } from '../../../console-themes/console-stats.js';
+import { createConsoleStore } from '../../../console-store/console-store.js';
 import { searchGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 import { reducedMotion } from '../../../console-themes/settings.js';
@@ -373,6 +374,7 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.active || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (store.handlePad(name)) return;
     if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'search') {
       if (name === 'down') highlightResult(resultIndex + 1);
@@ -414,6 +416,7 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
   const gallery = createGallery({ host: ps3, entry, games, covers, topGap: true, openOnPad: false, onDetails: (game) => openDetails(game), getIndex: () => Math.max(0, games.indexOf(detailsGame)) }); const stats = createStats({ host: ps3, entry, games, covers });
+  const store = createConsoleStore({ host: ps3, entry, games, covers, onDetails: (game) => openDetails(game) });
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('resize', layout);
   applySelection();

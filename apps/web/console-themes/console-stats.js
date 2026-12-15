@@ -168,6 +168,7 @@ export function createStats({ host, entry, games, covers, canOpen, onOpen, onClo
         const target = event.target;
         if (target && (/^(INPUT|TEXTAREA)$/.test(target.tagName) || target.isContentEditable)) return;
         if (host.querySelector('.cg:not([hidden])')) return;
+        if (host.querySelector('.store-shell:not([hidden])')) return;
         if (openStats()) {
           event.preventDefault();
           event.stopPropagation();

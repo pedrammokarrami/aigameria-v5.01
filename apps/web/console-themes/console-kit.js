@@ -11,6 +11,7 @@ import { toggleFavourite, paintFavourite } from '../game-library/favourites.js';
 import { createGallery } from './console-gallery.js';
 import { createGenreFilter } from './console-genres.js';
 import { createStats } from './console-stats.js';
+import { createConsoleStore } from '../console-store/console-store.js';
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 
@@ -120,6 +121,19 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     onOpen: () => { if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur(); el.details.hidden = true; el.search.hidden = true; state.overlay = 'stats'; },
     onClose: () => { if (state.overlay === 'stats') state.overlay = null; },
   });
+  const store = createConsoleStore({
+    host, entry, games, covers,
+    onOpen: () => {
+      if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur();
+      if (state.overlay === 'gallery') gallery.close({ notify: false });
+      if (state.overlay === 'stats') stats.close({ notify: false });
+      el.details.hidden = true;
+      el.search.hidden = true;
+      state.overlay = 'store';
+    },
+    onClose: () => { if (state.overlay === 'store') state.overlay = null; },
+    onDetails: (game) => openDetails(game),
+  });
 
   function toast(text) {
     el.toast.textContent = text;
@@ -133,6 +147,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   function closeOverlay() {
     gallery.close({ notify: false });
     stats.close({ notify: false });
+    store.close(false);
     if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur();
     state.overlay = null;
     el.details.hidden = true;
@@ -270,6 +285,8 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   }
 
   function handlePad(name) {
+    if (state.overlay === 'store') { store.handlePad(name); return true; }
+    if (!state.overlay && !state.launching && store.handlePad(name)) return true;
     if (state.overlay === 'stats') { stats.handlePad(name); return true; }
     if (state.overlay === 'gallery') { gallery.handlePad(name); return true; }
     if (!state.overlay) {
@@ -357,6 +374,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
       clearTimeout(toastTimer);
       gallery.destroy();
       stats.destroy();
+      store.destroy();
       host.removeEventListener('click', onHostClick);
       wrap.remove();
     },

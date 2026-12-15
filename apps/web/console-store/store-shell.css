@@ -1,0 +1,48 @@
+/* The store shell: the platform store fills the console below its own top
+   bar, so the console's clock and search stay where they always are. */
+
+.store-shell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  z-index: 6;
+  overflow: hidden;
+  display: block;
+}
+
+.store-shell[hidden] {
+  display: none;
+}
+
+.store-loading {
+  margin: 0;
+  padding: 28vh 16px 0;
+  text-align: center;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(220, 236, 255, 0.6);
+}
+
+/* The Store item in the console's own menu, beside its clock. */
+.env-store {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--env-line, rgba(210, 230, 255, 0.3));
+  background: var(--env-btn, rgba(0, 0, 0, 0.28));
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.env-store:hover {
+  border-color: var(--env-accent, #6fd4ff);
+}
