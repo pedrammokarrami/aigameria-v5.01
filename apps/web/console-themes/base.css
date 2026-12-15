@@ -119,3 +119,39 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The settings sheet's reduced-motion choice, applied as a class on <html>. */
+.reduce-motion .wall *,
+.reduce-motion .console-env *,
+.reduce-motion .ps5 *,
+.reduce-motion .ps4 *,
+.reduce-motion .ps3 *,
+.reduce-motion .ps2 *,
+.reduce-motion .ps1 *,
+.reduce-motion .psp *,
+.reduce-motion .psvita *,
+.reduce-motion .wii *,
+.reduce-motion .dreamcast *,
+.reduce-motion .xbox360 *,
+.reduce-motion .player *,
+.reduce-motion .boot * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* The Favourite toggle inside each console's own details card: the star
+   shows the state without restyling the console's own button. */
+[data-act="fav"] {
+  white-space: nowrap;
+}
+
+[data-act="fav"]::before {
+  content: "\2606";
+  margin-right: 6px;
+}
+
+[data-act="fav"][aria-pressed="true"]::before {
+  content: "\2605";
+  color: #ffd46a;
+}

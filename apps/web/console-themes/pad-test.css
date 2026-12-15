@@ -1,0 +1,371 @@
+/* Controller test and remap screen: a dark centred glass panel holding a
+   stylised controller outline that lights up live, beside the six
+   navigation actions with their assignable buttons. */
+
+.wall-padtest {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  display: grid;
+  place-items: center;
+  padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+}
+
+.wall-padtest[hidden] {
+  display: none;
+}
+
+.wall-padtest-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(44, 112, 190, 0.2), rgba(3, 8, 16, 0) 65%),
+    rgba(2, 6, 13, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+  animation: pt-fade 0.2s ease both;
+}
+
+@keyframes pt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.padtest-panel {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(88vh, 720px);
+  max-height: min(88dvh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 20px 20px;
+  border-radius: 26px;
+  border: 1px solid rgba(170, 225, 255, 0.22);
+  background: linear-gradient(160deg, rgba(190, 235, 255, 0.11) 0%, rgba(90, 150, 210, 0.04) 42%, rgba(6, 16, 30, 0.88) 100%);
+  box-shadow: 0 40px 90px rgba(0, 6, 16, 0.66), inset 0 1px 0 rgba(230, 250, 255, 0.26), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  outline: none;
+  scrollbar-width: none;
+  animation: pt-pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.padtest-panel::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pt-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.padtest-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(160, 220, 255, 0.14);
+}
+
+.padtest-heading h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(236, 248, 255, 0.92);
+}
+
+.padtest-padname {
+  margin: 0;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: rgba(180, 220, 250, 0.72);
+  overflow-wrap: anywhere;
+}
+
+.padtest-close {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 214, 255, 0.22);
+  background: linear-gradient(180deg, rgba(20, 42, 68, 0.6), rgba(7, 17, 30, 0.7));
+  color: rgba(234, 247, 255, 0.88);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.padtest-close:hover {
+  border-color: rgba(180, 228, 255, 0.42);
+  background: linear-gradient(180deg, rgba(34, 66, 104, 0.66), rgba(10, 24, 42, 0.74));
+}
+
+.padtest-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding-top: 16px;
+}
+
+.padtest-diagram {
+  display: grid;
+  place-items: center;
+  padding: 10px 4px;
+  border-radius: 18px;
+  border: 1px solid rgba(150, 214, 255, 0.1);
+  background: radial-gradient(80% 80% at 50% 30%, rgba(50, 110, 180, 0.18), rgba(4, 12, 22, 0.4) 75%);
+}
+
+.padtest-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+
+.pad-shell {
+  fill: rgba(12, 30, 52, 0.72);
+  stroke: rgba(160, 220, 255, 0.35);
+  stroke-width: 1.8;
+}
+
+.pad-part rect,
+.pad-part circle {
+  fill: rgba(22, 46, 74, 0.9);
+  stroke: rgba(150, 214, 255, 0.42);
+  stroke-width: 1.6;
+  transition: fill 0.08s ease, stroke 0.08s ease;
+}
+
+.pad-part.is-pressed rect,
+.pad-part.is-pressed circle {
+  fill: #9fe4ff;
+  stroke: #ffffff;
+}
+
+.pad-center {
+  fill: rgba(16, 36, 60, 0.9);
+  stroke: rgba(150, 214, 255, 0.22);
+  stroke-width: 1.2;
+}
+
+.pad-label {
+  font: 700 8px "Helvetica Neue", Arial, sans-serif;
+  fill: rgba(214, 236, 255, 0.78);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.pad-part.is-pressed .pad-label {
+  fill: #04121f;
+}
+
+.pad-stick-ring {
+  fill: rgba(10, 24, 40, 0.85);
+  stroke: rgba(150, 214, 255, 0.4);
+  stroke-width: 1.6;
+  transition: fill 0.08s ease, stroke 0.08s ease;
+}
+
+.pad-knob {
+  fill: rgba(140, 196, 236, 0.85);
+  stroke: rgba(220, 245, 255, 0.6);
+  stroke-width: 1.2;
+  transition: fill 0.08s ease;
+}
+
+.pad-stick.is-pressed .pad-stick-ring {
+  stroke: #9fe4ff;
+}
+
+.pad-stick.is-pressed .pad-knob {
+  fill: #9fe4ff;
+}
+
+.padtest-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.padtest-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(196, 224, 250, 0.6);
+}
+
+.padtest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.padtest-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(160, 220, 255, 0.1);
+}
+
+.padtest-act {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #f2fbff;
+}
+
+.padtest-bind {
+  flex: 0 1 auto;
+  min-width: 118px;
+  max-width: 62%;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 214, 255, 0.26);
+  background: linear-gradient(180deg, rgba(20, 42, 68, 0.6), rgba(7, 17, 30, 0.7));
+  color: #eaf6ff;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.padtest-bind:hover:not(:disabled) {
+  border-color: rgba(180, 228, 255, 0.45);
+}
+
+.padtest-bind.is-capturing {
+  border-color: #8fdcff;
+  background: linear-gradient(180deg, rgba(140, 220, 255, 0.28), rgba(20, 56, 92, 0.6));
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(140, 220, 255, 0.3), 0 10px 22px rgba(0, 24, 52, 0.45);
+}
+
+.padtest-bind:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.padtest-bind:focus-visible,
+.padtest-reset:focus-visible,
+.padtest-close:focus-visible {
+  outline: 2px solid #8fdcff;
+  outline-offset: 2px;
+}
+
+.padtest-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.padtest-reset {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 214, 255, 0.28);
+  background: linear-gradient(180deg, rgba(20, 42, 68, 0.6), rgba(7, 17, 30, 0.7));
+  color: #eaf6ff;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.padtest-reset:hover:not(:disabled) {
+  border-color: rgba(180, 228, 255, 0.45);
+}
+
+.padtest-reset:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.padtest-status {
+  margin: 0;
+  flex: 1 1 180px;
+  min-height: 15px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(160, 214, 255, 0.82);
+}
+
+/* ------------------------------------------------- mobile */
+
+@media (max-width: 700px) {
+  .wall-padtest {
+    place-items: start center;
+    padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .padtest-panel {
+    width: 100%;
+    max-height: 90dvh;
+    padding: 12px 14px 16px;
+    border-radius: 20px;
+  }
+
+  .padtest-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 12px;
+  }
+
+  .padtest-svg {
+    max-width: 280px;
+  }
+
+  .padtest-row {
+    padding: 9px 0;
+  }
+
+  .padtest-bind {
+    min-width: 104px;
+  }
+}
+
+/* ------------------------------------------------- reduced motion */
+
+.reduce-motion .wall-padtest-backdrop,
+.reduce-motion .padtest-panel {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-padtest-backdrop,
+  .padtest-panel {
+    animation: none;
+  }
+}

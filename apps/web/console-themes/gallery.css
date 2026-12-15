@@ -1,0 +1,205 @@
+/* The cover gallery inside every console: a full-screen dark screen in the
+   console's own accent, one cover large on a lit frame with its neighbours
+   peeking at the sides, title and year below. */
+
+.cg {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #eaf6ff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(70% 60% at 50% 34%, color-mix(in srgb, var(--cg-accent, #6fd4ff) 26%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(6, 12, 22, 0.94) 0%, rgba(3, 7, 14, 0.98) 60%, #02050a 100%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.cg[hidden] {
+  display: none;
+}
+
+/* Leaves the console's own top bar (clock and search) uncovered. */
+.cg--gap {
+  top: calc(54px + env(safe-area-inset-top));
+  z-index: 12;
+}
+
+.cg-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.cg-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vh, 18px);
+  width: 100%;
+  max-height: 100%;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.cg-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 48px);
+  width: 100%;
+  min-height: 0;
+}
+
+.cg-frame,
+.cg-side {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cg-frame {
+  position: relative;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--cg-accent, #6fd4ff) 70%, #ffffff 30%),
+    0 0 44px color-mix(in srgb, var(--cg-accent, #6fd4ff) 55%, transparent),
+    0 26px 60px rgba(0, 0, 0, 0.65);
+  animation: cg-glow 3.6s ease-in-out infinite;
+}
+
+@keyframes cg-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--cg-accent, #6fd4ff) 70%, #ffffff 30%),
+      0 0 36px color-mix(in srgb, var(--cg-accent, #6fd4ff) 45%, transparent),
+      0 26px 60px rgba(0, 0, 0, 0.65);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--cg-accent, #6fd4ff) 85%, #ffffff 15%),
+      0 0 60px color-mix(in srgb, var(--cg-accent, #6fd4ff) 65%, transparent),
+      0 26px 60px rgba(0, 0, 0, 0.65);
+  }
+}
+
+.cg-main {
+  display: block;
+  width: clamp(160px, 30vh, 300px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #06111f;
+}
+
+.cg-side {
+  flex: 0 0 auto;
+  width: clamp(64px, 13vh, 132px);
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  opacity: 0.5;
+  transform: scale(0.94);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(160, 220, 255, 0.16);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.cg-side:hover {
+  opacity: 0.78;
+  transform: scale(0.98);
+}
+
+.cg-side-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #06111f;
+}
+
+.cg--single .cg-side {
+  visibility: hidden;
+}
+
+.cg-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.cg-title {
+  margin: 0;
+  font-size: clamp(16px, 3.4vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 92vw;
+}
+
+.cg-year {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: color-mix(in srgb, var(--cg-accent, #6fd4ff) 70%, #ffffff 30%);
+}
+
+.cg-hint {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(200, 228, 255, 0.45);
+}
+
+.cg-frame:focus-visible,
+.cg-side:focus-visible {
+  outline: 2px solid var(--cg-accent, #6fd4ff);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .cg-body {
+    gap: 10px;
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .cg-track {
+    gap: 10px;
+  }
+
+  .cg-main {
+    width: clamp(130px, 27vh, 220px);
+  }
+
+  .cg-side {
+    width: clamp(48px, 12vh, 96px);
+  }
+
+  .cg-hint {
+    font-size: 9px;
+  }
+}
+
+.reduce-motion .cg-frame {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-frame {
+    animation: none;
+  }
+}

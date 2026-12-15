@@ -1,0 +1,35 @@
+/* The player's small speaker button: loops the synthesised ambience on and
+   off. Inherits the player bar's button styling; only the on state and the
+   icon's waves are styled here. */
+
+.player-ambience {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  min-width: 38px;
+}
+
+.player-ambience svg {
+  display: block;
+}
+
+.player-ambience .amb-wave {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.player-ambience[aria-pressed="true"] {
+  border-color: rgba(143, 220, 255, 0.6);
+  color: #d9f4ff;
+  box-shadow: 0 0 18px rgba(111, 212, 255, 0.28);
+}
+
+.player-ambience[aria-pressed="true"] .amb-wave {
+  opacity: 1;
+}
+
+.player-ambience:focus-visible {
+  outline: 2px solid #8fdcff;
+  outline-offset: 2px;
+}

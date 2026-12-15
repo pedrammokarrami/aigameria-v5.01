@@ -60,6 +60,9 @@ export function ps5Markup(entry) {
         <dl class="ps5-details-grid"></dl>
         <div class="ps5-details-actions">
           <button class="ps5-btn ps5-btn--play" type="button" data-act="play">Play</button>
+          <button class="ps5-btn ps5-btn--gallery" type="button" data-act="gallery">Gallery</button>
+          <button class="ps5-btn ps5-btn--stats" type="button" data-act="stats">Stats</button>
+          <button class="ps5-btn ps5-btn--fav" type="button" data-act="fav" aria-pressed="false">Favourite</button>
         </div>
       </aside>
       <div class="ps5-search" hidden role="dialog" aria-modal="true" aria-label="Search games">

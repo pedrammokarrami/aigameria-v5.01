@@ -4,6 +4,9 @@
 // flatter, simpler layout than the PS5 cinematic home.
 
 import { coverFor } from '../../../game-library/cover-art.js';
+import { paintFavourite } from '../../../game-library/favourites.js';
+import { createGallery } from '../../../console-themes/console-gallery.js';
+import { createStats } from '../../../console-themes/console-stats.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 
 const POWER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 3 V11"/><path d="M6.2 7.4 A8 8 0 1 0 17.8 7.4"/></svg>';
@@ -73,6 +76,9 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
             <dl class="ps4-details-grid"></dl>
             <div class="ps4-details-actions">
               <button type="button" class="ps4-btn ps4-btn--play" data-act="play">Play</button>
+              <button type="button" class="ps4-btn ps4-btn--gallery" data-act="gallery">Gallery</button>
+              <button type="button" class="ps4-btn ps4-btn--stats" data-act="stats">Stats</button>
+              <button type="button" class="ps4-btn ps4-btn--fav" data-act="fav" aria-pressed="false">Favourite</button>
               <button type="button" class="ps4-btn" data-act="back">Back</button>
             </div>
           </div>
@@ -138,6 +144,7 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
   function openDetails(game) {
     if (!game) return;
     detailsGame = game;
+    paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     el.detailsImg.src = covers.get(game.id);
     el.detailsKicker.textContent = game.genre;
@@ -247,6 +254,7 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.live || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'details') {
       if (name === 'a' || name === 'start') startLaunch();
       else if (name === 'b') closeOverlay();
@@ -269,6 +277,17 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
 
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
+  const gallery = createGallery({
+    host: root.querySelector('.console-env'),
+    entry,
+    games,
+    covers,
+    onDetails: (game) => openDetails(game),
+    getIndex: () => Math.max(0, games.indexOf(detailsGame)),
+    topGap: true,
+  });
+
+  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   select(0, { scroll: false });
   nav.start();

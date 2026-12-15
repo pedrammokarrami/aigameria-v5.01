@@ -1,0 +1,292 @@
+/* Historical homes, part one: the five Atari systems, PC Engine and
+   TurboGrafx-16. Every system has its own palette and structure. */
+
+/* --------------------------------------------------------------- Atari 2600 */
+
+.env-atari2600 {
+  background: linear-gradient(180deg, #1a0f07 0%, #0c0703 22%, #0a0705 78%, #170d06 100%);
+  color: #ffe9c2;
+  font-family: "Courier New", monospace;
+  --ck-bg: rgba(8, 5, 3, 0.94);
+  --ck-panel: #1a110a;
+  --ck-line: #ff7a1a;
+  --ck-accent: #ff7a1a;
+  --ck-accent-ink: #1c0d02;
+  --ck-ink: #ffe9c2;
+  --ck-muted: #c2a488;
+  --ck-radius: 2px;
+  --ck-font: "Courier New", monospace;
+}
+
+.env-atari2600 .env-top { border-bottom: 4px solid #6b4423; padding-bottom: 10px; }
+.env-atari2600 .env-logo { font-size: 13px; letter-spacing: 0.14em; color: #ffb066; }
+.env-atari2600 .env-logo b { color: #ffffff; }
+
+.a26-body {
+  position: absolute;
+  top: calc(72px + env(safe-area-inset-top));
+  left: 22px;
+  right: 22px;
+  bottom: 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 30%);
+  gap: 20px;
+}
+
+.a26-list { list-style: none; margin: 0; padding: 10px; border: 2px solid #6b4423; background: rgba(12, 7, 3, 0.8); display: flex; flex-direction: column; gap: 4px; overflow-y: auto; scrollbar-width: none; }
+.a26-game { display: flex; gap: 10px; width: 100%; padding: 9px 10px; border: 0; background: transparent; color: #e8cba4; font: 700 15px/1.2 "Courier New", monospace; letter-spacing: 0.04em; text-align: left; cursor: pointer; }
+.a26-cursor { opacity: 0; color: #ff7a1a; }
+.a26-game.is-selected { background: #ff7a1a; color: #1c0d02; }
+.a26-game.is-selected .a26-cursor { opacity: 1; color: #1c0d02; }
+.a26-cart { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.a26-cart-shell { width: min(100%, 170px); padding: 12px; display: flex; flex-direction: column; gap: 8px; background: linear-gradient(180deg, #7a4a22, #4a2c12); border: 2px solid #a86a34; box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.5); }
+.a26-cart-art { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #0a0705; border: 1px solid #2e1a0a; }
+.a26-cart-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.a26-cart-label { padding: 5px; background: #fff3e2; color: #3a2410; font: 700 11px/1.3 "Courier New", monospace; text-align: center; }
+.a26-cart-meta { margin: 0; font: 600 11px/1.5 "Courier New", monospace; color: #c2a488; text-align: center; }
+
+/* --------------------------------------------------------------- Atari 5200 */
+
+.env-atari5200 {
+  background: linear-gradient(180deg, #d6dae0 0%, #aeb5be 60%, #868e98 100%);
+  color: #1d232b;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(214, 218, 224, 0.94);
+  --ck-panel: #eef1f4;
+  --ck-line: #7c848e;
+  --ck-accent: #e05a00;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #1d232b;
+  --ck-muted: #5a646e;
+  --ck-radius: 8px;
+  --ck-font: "Helvetica Neue", Arial, sans-serif;
+  --ck-shadow: 0 24px 50px rgba(40, 50, 64, 0.35);
+}
+
+.env-atari5200 .env-logo { font-size: 14px; letter-spacing: 0.08em; color: #1d232b; }
+.env-atari5200 .env-logo b { color: #e05a00; }
+.env-atari5200 .env-search { --env-line: #6a727c; --env-btn: #eef1f4; color: #1d232b; }
+.env-atari5200 .env-clock { color: #3d444c; }
+.env-atari5200 .env-hint { color: #3d444c; }
+
+.a52-grid { position: absolute; top: calc(66px + env(safe-area-inset-top)); left: 24px; right: 24px; bottom: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 14px; }
+.a52-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; padding: 12px; border-radius: 10px; border: 2px solid #7c848e; background: linear-gradient(180deg, #e9edf1, #c4cad2); color: #1d232b; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+.a52-tile-art { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; overflow: hidden; border-radius: 6px; background: #1d232b; }
+.a52-tile-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.a52-tile-label { max-width: 100%; font: 700 12.5px/1.2 "Helvetica Neue", Arial, sans-serif; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a52-tile.is-selected { border-color: #e05a00; transform: translateY(-2px) scale(1.02); box-shadow: 0 0 0 2px #e05a00, 0 12px 26px rgba(224, 90, 0, 0.3); }
+
+/* --------------------------------------------------------------- Atari 7800 */
+
+.env-atari7800 {
+  background: radial-gradient(90% 80% at 50% 10%, #1a0b0d 0%, #0a0608 62%, #060405 100%);
+  color: #f4f4f6;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(8, 5, 6, 0.92);
+  --ck-panel: #1c0d10;
+  --ck-line: #d92b2b;
+  --ck-accent: #d92b2b;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #f4f4f6;
+  --ck-muted: #c99292;
+  --ck-radius: 6px;
+}
+
+.env-atari7800 .env-logo { font-size: 14px; letter-spacing: 0.1em; }
+.env-atari7800 .env-logo b { color: #ff3b3b; }
+
+.a78-stack { position: absolute; top: calc(64px + env(safe-area-inset-top)); left: 24px; right: 24px; bottom: 34px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; scrollbar-width: none; }
+.a78-stack::-webkit-scrollbar { display: none; }
+.a78-bar { display: flex; align-items: center; gap: 14px; width: 100%; padding: 8px 14px 8px 0; border: 1px solid rgba(217, 43, 43, 0.35); border-radius: 4px; background: linear-gradient(90deg, rgba(40, 14, 14, 0.85), rgba(14, 8, 8, 0.85)); color: #e9dada; cursor: pointer; text-align: left; overflow: hidden; }
+.a78-cap { width: 14px; align-self: stretch; flex: 0 0 auto; background: linear-gradient(180deg, #ff3b3b, #8a1212); }
+.a78-art { width: 64px; height: 42px; flex: 0 0 auto; overflow: hidden; border: 1px solid rgba(255, 90, 90, 0.4); background: #0c0708; }
+.a78-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.a78-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.a78-text strong { font: 700 14px/1.2 "Helvetica Neue", Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a78-text em { font-style: normal; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #c99292; }
+.a78-bar.is-selected { border-color: #f2c200; background: linear-gradient(90deg, rgba(80, 30, 20, 0.9), rgba(20, 10, 10, 0.9)); box-shadow: 0 0 0 1px #f2c200, 0 10px 24px rgba(0, 0, 0, 0.5); color: #ffffff; }
+
+/* --------------------------------------------------------------------- Lynx */
+
+.env-lynx {
+  display: grid;
+  place-items: center;
+  background: #080a0e;
+  color: #ffd9a0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(8, 8, 12, 0.94);
+  --ck-panel: #151009;
+  --ck-line: #ffb03b;
+  --ck-accent: #ffb03b;
+  --ck-accent-ink: #1a1206;
+  --ck-ink: #ffe9c9;
+  --ck-muted: #b08a54;
+  --ck-radius: 8px;
+}
+
+.lx-shell { width: min(94vw, 780px); padding: 14px; border-radius: 16px; background: linear-gradient(170deg, #262b33, #12151a); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 2px 0 rgba(255, 255, 255, 0.1); color: #9aa4b0; }
+.lx-bezel { padding: 12px; border-radius: 10px; background: #161a20; box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6); }
+.lx-bezel-top { display: block; margin-bottom: 8px; font-size: 8.5px; letter-spacing: 0.26em; color: #7f8b99; }
+.lx-lcd { display: flex; flex-direction: column; gap: 8px; height: min(52vh, 350px); padding: 10px; border: 2px solid #2a323c; border-radius: 6px; background: linear-gradient(160deg, #1a1206, #0a0703 72%); box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 170, 60, 0.14); overflow: hidden; }
+.lx-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 6px; border: 1px solid rgba(255, 176, 59, 0.25); background: rgba(30, 20, 8, 0.5); overflow: hidden; }
+.lx-stage-img { width: 84px; height: 112px; flex: 0 0 auto; object-fit: cover; border: 2px solid #ffb03b; border-radius: 4px; }
+.lx-stage-copy { flex: 1; min-width: 0; }
+.lx-stage-kicker { margin: 0 0 2px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #ffb03b; }
+.lx-stage-title { margin: 0; font-size: clamp(18px, 3vw, 26px); font-weight: 800; color: #ffe1b0; }
+.lx-stage-meta { margin: 4px 0 0; font-size: 11.5px; color: #b08a54; }
+.lx-clock { position: absolute; top: 8px; right: 12px; color: #ffb03b; }
+.lx-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.lx-strip::-webkit-scrollbar { display: none; }
+.lx-strip li { display: block; }
+.lx-game { flex: 0 0 auto; padding: 8px 14px; border: 1px solid rgba(255, 176, 59, 0.3); border-radius: 4px; background: rgba(20, 13, 5, 0.7); color: #d9b27a; font: 700 12px/1.2 "Helvetica Neue", Arial, sans-serif; white-space: nowrap; cursor: pointer; }
+.lx-game.is-selected { background: #ffb03b; border-color: #ffe1b0; color: #1a1206; }
+.lx-under { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 6px 2px; }
+.lx-brand { font-size: 11.5px; letter-spacing: 0.1em; color: #9aa4b0; }
+.lx-brand b { color: #ffb03b; letter-spacing: 0.2em; }
+.lx-search { --env-line: #3a4350; --env-btn: #222831; color: #d9e0e8; }
+.lx-led { width: 10px; height: 10px; border-radius: 50%; background: #ffb03b; box-shadow: 0 0 10px rgba(255, 176, 59, 0.85); }
+.env-lynx .env-hint { color: rgba(200, 215, 230, 0.5); }
+
+/* ------------------------------------------------------------------- Jaguar */
+
+.env-jaguar {
+  background: radial-gradient(90% 80% at 50% 12%, #1c0a0c 0%, #0b0608 62%, #060405 100%);
+  color: #f4f4f6;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(8, 4, 6, 0.94);
+  --ck-panel: #1c0a0d;
+  --ck-line: #ff2a2a;
+  --ck-accent: #ff2a2a;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #f4f4f6;
+  --ck-muted: #c98080;
+  --ck-radius: 4px;
+}
+
+.jag-brand { display: inline-flex; align-items: center; gap: 9px; font: 800 13px/1 "Arial Black", Arial, sans-serif; letter-spacing: 0.18em; }
+.jag-brand b { padding: 3px 7px; background: #f2c200; color: #1a1200; font: 800 10px/1.4 "Arial Black", Arial, sans-serif; letter-spacing: 0.1em; }
+
+.jag-grid { position: absolute; top: calc(64px + env(safe-area-inset-top)); left: 24px; right: 24px; bottom: 34px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 14px; align-content: start; overflow-y: auto; scrollbar-width: none; }
+.jag-grid::-webkit-scrollbar { display: none; }
+.jag-cart { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; padding: 10px; border: 2px solid #7a1212; border-radius: 4px; background: linear-gradient(170deg, #2a0c0e, #100607); color: #f4f4f6; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+.jag-cart-art { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255, 90, 90, 0.35); background: #0b0608; }
+.jag-cart-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.jag-cart-label { max-width: 100%; font: 700 11.5px/1.2 "Helvetica Neue", Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jag-cart.is-selected { border-color: #f2c200; box-shadow: 0 0 0 2px rgba(242, 194, 0, 0.6), 0 0 30px rgba(255, 42, 42, 0.35); transform: translateY(-3px) scale(1.02); }
+
+/* ---------------------------------------------------------------- PC Engine */
+
+.env-pcengine {
+  background: linear-gradient(180deg, #f7f4ec 0%, #e9e4d6 100%);
+  color: #1c1408;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(243, 240, 230, 0.94);
+  --ck-panel: #ffffff;
+  --ck-line: #d9d2c2;
+  --ck-accent: #e63946;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #1c1408;
+  --ck-muted: #6c6252;
+  --ck-radius: 10px;
+  --ck-shadow: 0 24px 50px rgba(60, 50, 30, 0.25);
+}
+
+.pce-brand { font: 800 16px/1 "Arial Black", Arial, sans-serif; letter-spacing: 0.06em; color: #1c1408; }
+.pce-brand b { color: #e63946; }
+.env-pcengine .env-search { --env-line: #cfc7b4; --env-btn: #ffffff; color: #1c1408; }
+.env-pcengine .env-clock { color: #5c5242; }
+.env-pcengine .env-hint { color: #6c6252; }
+
+.pce-row { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-52%); display: flex; align-items: flex-end; gap: 18px; padding: 26px calc(50vw - 90px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.pce-row::-webkit-scrollbar { display: none; }
+.pce-card { flex: 0 0 auto; width: 140px; display: flex; flex-direction: column; gap: 6px; padding: 0 0 8px; border: 0; background: transparent; color: #1c1408; cursor: pointer; transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pce-stripe { padding: 5px; border-radius: 6px 6px 0 0; background: linear-gradient(90deg, #e63946, #c1121f); color: #ffffff; font: 800 8.5px/1 "Arial Black", Arial, sans-serif; letter-spacing: 0.24em; text-align: center; }
+.pce-card-art { display: block; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid #cfc7b4; border-top: 0; background: #ffffff; }
+.pce-card-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pce-card-label { font: 700 11.5px/1.2 "Helvetica Neue", Arial, sans-serif; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pce-card.is-selected { transform: translateY(-10px) scale(1.06); }
+.pce-card.is-selected .pce-card-art { box-shadow: 0 0 0 2px #e63946, 0 18px 34px rgba(230, 57, 70, 0.25); }
+
+/* ------------------------------------------------------------- TurboGrafx-16 */
+
+.env-turbografx16 {
+  background: radial-gradient(90% 80% at 30% 20%, #1c1208 0%, #0c0906 60%, #050403 100%);
+  color: #ffe9c9;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(8, 6, 4, 0.92);
+  --ck-panel: #1a110a;
+  --ck-line: #ff9d2e;
+  --ck-accent: #ff9d2e;
+  --ck-accent-ink: #1c0d02;
+  --ck-ink: #ffe9c9;
+  --ck-muted: #c2a488;
+  --ck-radius: 8px;
+}
+
+.tg-brand { font: 800 16px/1 "Arial Black", Arial, sans-serif; letter-spacing: 0.02em; color: #ff9d2e; }
+
+.tg-body { position: absolute; top: calc(64px + env(safe-area-inset-top)); left: 24px; right: 24px; bottom: 34px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 32%); gap: 24px; }
+.tg-list { list-style: none; margin: 0; padding: 6px; border-left: 3px solid #ff9d2e; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; scrollbar-width: none; }
+.tg-list::-webkit-scrollbar { display: none; }
+.tg-list li { display: block; }
+.tg-game { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: transparent; color: #d9b890; text-align: left; cursor: pointer; }
+.tg-num { font: 700 11px/1 "Courier New", monospace; letter-spacing: 0.08em; color: #8a6a44; }
+.tg-title { font: 800 clamp(17px, 2.4vw, 24px) / 1.15 "Arial Black", Arial, sans-serif; letter-spacing: 0.02em; }
+.tg-game.is-selected .tg-title { color: #ffffff; text-shadow: 0 0 20px rgba(255, 157, 46, 0.45); }
+.tg-game.is-selected .tg-num { color: #ff9d2e; }
+.tg-preview { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; overflow: hidden; padding: 12px; border: 1px solid rgba(255, 157, 46, 0.3); border-radius: 8px; background: rgba(20, 12, 6, 0.6); text-align: center; }
+.tg-preview-art { width: min(100%, 130px); aspect-ratio: 3 / 4; border: 1px solid #ff9d2e; overflow: hidden; background: #0c0704; }
+.tg-preview-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tg-preview-title { margin: 0; font-size: 14px; font-weight: 700; color: #ffffff; }
+.tg-preview-meta { margin: 0; font-size: 11px; color: #c2a488; }
+
+/* ---------------------------------------------------------- mobile (1) */
+
+@media (max-width: 700px) {
+  .a26-body,
+  .tg-body {
+    left: 12px;
+    right: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .a26-cart,
+  .tg-preview {
+    display: none;
+  }
+
+  .a52-grid {
+    left: 12px;
+    right: 12px;
+  }
+
+  .a78-stack {
+    left: 12px;
+    right: 12px;
+  }
+
+  .jag-grid {
+    left: 12px;
+    right: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lx-shell {
+    width: 96vw;
+    padding: 8px;
+  }
+
+  .lx-lcd {
+    height: min(56vh, 360px);
+  }
+
+  .lx-stage-img {
+    width: 60px;
+    height: 80px;
+  }
+
+  .pce-card {
+    width: 112px;
+  }
+}

@@ -1,18 +1,18 @@
 // Gamepad navigation shared by the wall, a console environment and the
 // player: totals the buttons and sticks of every connected pad into named
-// presses, with a hold-to-repeat for the four directions.
+// presses, with a hold-to-repeat for the four directions. The six navigation
+// actions come from the pad's saved map (padmap.js); the other buttons keep
+// their standard positions.
 
-const BUTTONS = {
-  a: [0],
-  b: [1],
+import { padKey, padMapFor, PAD_ACTIONS } from './padmap.js';
+
+const FIXED_BUTTONS = {
   x: [2],
   y: [3],
+  lb: [4],
+  rb: [5],
   back: [8],
   start: [9],
-  up: [12],
-  down: [13],
-  left: [14],
-  right: [15],
 };
 
 const REPEATING = new Set(['up', 'down', 'left', 'right']);
@@ -42,7 +42,12 @@ export function createGamepadNav(onEvent, { interval = 55 } = {}) {
   function activeButtons() {
     const active = new Set();
     for (const pad of connectedPads()) {
-      for (const [name, indices] of Object.entries(BUTTONS)) {
+      const map = padMapFor(padKey(pad));
+      for (const name of PAD_ACTIONS) {
+        const index = map[name];
+        if (pad.buttons[index] && pad.buttons[index].pressed) active.add(name);
+      }
+      for (const [name, indices] of Object.entries(FIXED_BUTTONS)) {
         if (indices.some((index) => pad.buttons[index] && pad.buttons[index].pressed)) {
           active.add(name);
         }

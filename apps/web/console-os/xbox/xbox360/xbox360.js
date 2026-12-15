@@ -4,8 +4,12 @@
 // launch live here.
 
 import { coverFor } from '../../../game-library/cover-art.js';
+import { paintFavourite } from '../../../game-library/favourites.js';
+import { createGallery } from '../../../console-themes/console-gallery.js';
+import { createStats } from '../../../console-themes/console-stats.js';
 import { searchGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
+import { reducedMotion } from '../../../console-themes/settings.js';
 import { esc, xboxMarkup } from './xbox360-markup.js';
 import { createBlades } from './xbox360-blades.js';
 import { createNxe } from './xbox360-nxe.js';
@@ -25,7 +29,7 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
     live: true,
     destroyed: false,
     launching: false,
-    reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    reduced: reducedMotion(),
   };
   let dashboard = null;
   let detailsGame = null;
@@ -104,6 +108,7 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
     if (!game) return;
     closeOverlay();
     detailsGame = game;
+    paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     xb.dataset.overlay = 'details';
     el.detailsArt.src = covers.get(game.id);
@@ -297,6 +302,7 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.live || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'search') {
       if (name === 'down') highlightResult(resultIndex + 1);
       else if (name === 'up') highlightResult(resultIndex - 1);
@@ -349,6 +355,18 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
 
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
+  const gallery = createGallery({
+    host: root.querySelector('.console-env'),
+    entry,
+    games,
+    covers,
+    onDetails: (game) => openDetails(game),
+    getIndex: () => Math.max(0, games.indexOf(detailsGame)),
+    topGap: true,
+    openOnPad: false,
+  });
+
+  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   setInterface(0);
   nav.start();

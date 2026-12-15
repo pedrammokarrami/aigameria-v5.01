@@ -4,6 +4,9 @@
 // Wii's own character. Nothing here resembles PS5 or PS3 layouts.
 
 import { coverFor } from '../../../game-library/cover-art.js';
+import { paintFavourite } from '../../../game-library/favourites.js';
+import { createGallery } from '../../../console-themes/console-gallery.js';
+import { createStats } from '../../../console-themes/console-stats.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 import { esc, wiiMarkup } from './wii-markup.js';
 
@@ -143,6 +146,7 @@ export function mountWii({ root, entry, games, onLaunch, onExit }) {
 
   function openDetails(game) {
     detailsGame = game;
+    paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     wii.dataset.overlay = 'details';
     el.detailsArt.src = covers.get(game.id);
@@ -277,6 +281,7 @@ export function mountWii({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.live || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'details') {
       if (name === 'a' || name === 'start') startLaunch();
       else if (name === 'b') closeOverlay();
@@ -310,6 +315,17 @@ export function mountWii({ root, entry, games, onLaunch, onExit }) {
 
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
+  const gallery = createGallery({
+    host: root.querySelector('.console-env'),
+    entry,
+    games,
+    covers,
+    onDetails: (game) => openDetails(game),
+    getIndex: () => Math.max(0, games.indexOf(detailsGame)),
+    topGap: true,
+  });
+
+  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('resize', onResize);
   setFocus(0, { hand: true });

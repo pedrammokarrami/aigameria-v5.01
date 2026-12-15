@@ -3,6 +3,9 @@
 // ring and shows its name. Its own module, its own layout.
 
 import { coverFor } from '../../../game-library/cover-art.js';
+import { paintFavourite } from '../../../game-library/favourites.js';
+import { createGallery } from '../../../console-themes/console-gallery.js';
+import { createStats } from '../../../console-themes/console-stats.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 
 function esc(value) {
@@ -55,6 +58,9 @@ export function mountPsvita({ root, entry, games, onLaunch, onExit }) {
             <dl class="vita-details-grid"></dl>
             <div class="vita-details-actions">
               <button type="button" class="vita-btn vita-btn--go" data-act="play">Play</button>
+              <button type="button" class="vita-btn vita-btn--gallery" data-act="gallery">Gallery</button>
+              <button type="button" class="vita-btn vita-btn--stats" data-act="stats">Stats</button>
+              <button type="button" class="vita-btn vita-btn--fav" data-act="fav" aria-pressed="false">Favourite</button>
               <button type="button" class="vita-btn" data-act="back">Back</button>
             </div>
           </div>
@@ -105,6 +111,7 @@ export function mountPsvita({ root, entry, games, onLaunch, onExit }) {
   function openDetails(game) {
     if (!game) return;
     detailsGame = game;
+    paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     el.detailsImg.src = covers.get(game.id);
     el.detailsKicker.textContent = game.genre;
@@ -223,6 +230,7 @@ export function mountPsvita({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.live || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'details') {
       if (name === 'a' || name === 'start') startLaunch();
       else if (name === 'b') closeOverlay();
@@ -257,6 +265,17 @@ export function mountPsvita({ root, entry, games, onLaunch, onExit }) {
 
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
+  const gallery = createGallery({
+    host: root.querySelector('.console-env'),
+    entry,
+    games,
+    covers,
+    onDetails: (game) => openDetails(game),
+    getIndex: () => Math.max(0, games.indexOf(detailsGame)),
+    topGap: true,
+  });
+
+  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   select(0);
   nav.start();

@@ -3,6 +3,7 @@
 // opens. Its own keyframes and its own synthesised chime.
 
 import { playBootChime } from '../sound.js';
+import { reducedMotion } from '../../console-themes/settings.js';
 
 const LOGO_MS = 1800;
 const SAFETY_AUTO_MS = 6500;
@@ -10,7 +11,7 @@ const REDUCED_LOGO_MS = 500;
 
 export function wiiBoot(layer, entry, options = {}) {
   return new Promise((resolve) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     layer.innerHTML = `
       <div class="boot boot--wii${reduced ? ' boot--reduced' : ''}" role="status" aria-label="Starting ${entry.name}">
         <div class="boot-wii-logo" aria-hidden="true">Wii</div>

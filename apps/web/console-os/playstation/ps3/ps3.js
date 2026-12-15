@@ -4,8 +4,11 @@
 // details, search and launch live in XMB-styled layers of their own.
 
 import { coverFor } from '../../../game-library/cover-art.js';
+import { paintFavourite } from '../../../game-library/favourites.js';
+import { createGallery } from '../../../console-themes/console-gallery.js'; import { createStats } from '../../../console-themes/console-stats.js';
 import { searchGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
+import { reducedMotion } from '../../../console-themes/settings.js';
 import { esc, ps3Markup } from './ps3-markup.js';
 import { MONTH_HUES, buildCategories } from './ps3-categories.js';
 
@@ -21,7 +24,7 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
     active: true,
     destroyed: false,
     launching: false,
-    reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    reduced: reducedMotion(),
   };
   const lastItems = new Map();
   let results = [];
@@ -143,6 +146,7 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
   function openDetails(game) {
     closeOverlay();
     detailsGame = game;
+    paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     ps3.dataset.overlay = 'details';
     el.detailsKicker.textContent = game.genre;
@@ -369,6 +373,7 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.active || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'search') {
       if (name === 'down') highlightResult(resultIndex + 1);
       else if (name === 'up') highlightResult(resultIndex - 1);
@@ -408,6 +413,7 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
 
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
+  const gallery = createGallery({ host: root.querySelector('.console-env'), entry, games, covers, topGap: true, openOnPad: false, onDetails: (game) => openDetails(game), getIndex: () => Math.max(0, games.indexOf(detailsGame)) }); const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('resize', layout);
   applySelection();

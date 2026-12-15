@@ -5,6 +5,7 @@
 import gameData from './games.json' with { type: 'json' };
 
 const RECENT_PREFIX = 'aigameria.console.recent.';
+const PLAYED_PREFIX = 'aigameria.console.played.';
 
 let cached = null;
 
@@ -19,6 +20,11 @@ export async function gamesFor(platform) {
   const platforms = await loadGames();
   const list = platforms[platform];
   return Array.isArray(list) ? list.slice() : [];
+}
+
+export async function gameById(platform, gameId) {
+  const games = await gamesFor(platform);
+  return games.find((game) => game.id === gameId) || null;
 }
 
 export function searchGames(games, query) {
@@ -49,7 +55,27 @@ export function rememberPlayed(platform, gameId) {
   } catch (error) {
     /* private mode: the recent shelf simply stays empty */
   }
+  try {
+    const raw = localStorage.getItem(PLAYED_PREFIX + platform);
+    const parsed = raw ? JSON.parse(raw) : {};
+    const times = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    times[gameId] = Date.now();
+    localStorage.setItem(PLAYED_PREFIX + platform, JSON.stringify(times));
+  } catch (error) {
+    /* private mode: the play date is simply not remembered */
+  }
   return next;
+}
+
+export function playedAt(platform, gameId) {
+  try {
+    const raw = localStorage.getItem(PLAYED_PREFIX + platform);
+    const parsed = raw ? JSON.parse(raw) : null;
+    const value = parsed && typeof parsed === 'object' ? parsed[gameId] : null;
+    return typeof value === 'number' && value > 0 ? value : 0;
+  } catch (error) {
+    return 0;
+  }
 }
 
 export function recentGames(platform, games) {

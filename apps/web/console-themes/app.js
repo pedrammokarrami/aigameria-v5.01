@@ -34,10 +34,34 @@ import { mountSegaCd } from '../console-os/sega/segacd/segacd.js';
 import { mountSega32x } from '../console-os/sega/sega32x/sega32x.js';
 import { mountSaturn } from '../console-os/sega/saturn/saturn.js';
 import { mountGameGear } from '../console-os/sega/gamegear/gamegear.js';
+import { mountAtari2600 } from '../console-os/atari/atari2600/atari2600.js';
+import { mountAtari5200 } from '../console-os/atari/atari5200/atari5200.js';
+import { mountAtari7800 } from '../console-os/atari/atari7800/atari7800.js';
+import { mountLynx } from '../console-os/atari/lynx/lynx.js';
+import { mountJaguar } from '../console-os/atari/jaguar/jaguar.js';
+import { mountPcEngine } from '../console-os/other/pcengine/pcengine.js';
+import { mountTurboGrafx16 } from '../console-os/other/turbografx16/turbografx16.js';
+import { mountNeoGeo } from '../console-os/other/neogeo/neogeo.js';
+import { mountNeoGeoPocket } from '../console-os/other/neogeopocket/neogeopocket.js';
+import { mountThreeDo } from '../console-os/other/3do/3do.js';
+import { mountWonderSwan } from '../console-os/other/wonderswan/wonderswan.js';
+import { mountC64 } from '../console-os/other/c64/c64.js';
+import { mountAmiga } from '../console-os/other/amiga/amiga.js';
+import { mountMsx } from '../console-os/other/msx/msx.js';
 import { mountDreamcast } from '../console-os/sega/dreamcast/dreamcast.js';
 import { mountXbox360 } from '../console-os/xbox/xbox360/xbox360.js';
+import { mountSteam } from '../console-os/pc/steam/steam.js';
+import { mountSteamBigPicture } from '../console-os/pc/steambigpicture/steambigpicture.js';
+import { mountSteamDeck } from '../console-os/pc/steamdeck/steamdeck.js';
+import { mountGog } from '../console-os/pc/gog/gog.js';
+import { mountEpicGames } from '../console-os/pc/epicgames/epicgames.js';
+import { mountPcDesktop } from '../console-os/pc/pcdesktop/pcdesktop.js';
 import { Player } from '../game-player/player.js';
 import { gamesFor, rememberPlayed } from '../game-library/library.js';
+import { toggleFavouriteButton } from '../game-library/favourites.js';
+import { createWallClock } from './wall-clock.js';
+import { createWallHelp } from './wall-help.js';
+import { rememberConsole, rememberGame } from './memory.js';
 
 const ENVIRONMENTS = {
   ps5: mountPs5,
@@ -68,8 +92,28 @@ const ENVIRONMENTS = {
   sega32x: mountSega32x,
   saturn: mountSaturn,
   gamegear: mountGameGear,
+  atari2600: mountAtari2600,
+  atari5200: mountAtari5200,
+  atari7800: mountAtari7800,
+  lynx: mountLynx,
+  jaguar: mountJaguar,
+  pcengine: mountPcEngine,
+  turbografx16: mountTurboGrafx16,
+  neogeo: mountNeoGeo,
+  neogeopocket: mountNeoGeoPocket,
+  '3do': mountThreeDo,
+  wonderswan: mountWonderSwan,
+  c64: mountC64,
+  amiga: mountAmiga,
+  msx: mountMsx,
   dreamcast: mountDreamcast,
   xbox360: mountXbox360,
+  steam: mountSteam,
+  steambigpicture: mountSteamBigPicture,
+  steamdeck: mountSteamDeck,
+  gog: mountGog,
+  epicgames: mountEpicGames,
+  pcdesktop: mountPcDesktop,
 };
 
 const wallRoot = document.getElementById('wall');
@@ -122,7 +166,7 @@ function restoreWall(consoleId) {
   setView('wall');
 }
 
-async function handlePower(entry) {
+async function handlePower(entry, startGameId = null) {
   if (booting) return;
   booting = true;
   currentEntry = entry;
@@ -169,12 +213,22 @@ async function handlePower(entry) {
 
   try {
     const games = await gamesFor(entry.id);
+    // A game chosen in search or remembered from the last visit moves to the
+    // front so every console environment mounts with it already highlighted.
+    const ordered = startGameId
+      ? [
+          ...games.filter((game) => game.id === startGameId),
+          ...games.filter((game) => game.id !== startGameId),
+        ]
+      : games;
+    rememberConsole(entry.id, startGameId || null);
     booting = false;
     osLayer.hidden = false;
     environment = ENVIRONMENTS[entry.os]({
       root: osLayer,
       entry,
-      games,
+      games: ordered,
+      startGameId: startGameId || null,
       onLaunch: handleLaunch,
       onExit: handleExit,
     });
@@ -189,6 +243,7 @@ async function handlePower(entry) {
 
 function handleLaunch(entry, game) {
   rememberPlayed(entry.id, game.id);
+  rememberGame(entry.id, game.id);
   if (environment && typeof environment.setActive === 'function') environment.setActive(false);
   playerLayer.hidden = false;
   setView('player');
@@ -214,6 +269,11 @@ function handleExit() {
 }
 
 async function main() {
+  // The Favourite button inside every console's own details card.
+  document.addEventListener('click', (event) => {
+    const button = event.target && event.target.closest ? event.target.closest('[data-act="fav"]') : null;
+    if (button) toggleFavouriteButton(button);
+  });
   wall = new ConsoleWall({
     root: wallRoot,
     canStart,
@@ -224,7 +284,22 @@ async function main() {
     await wall.start();
   } catch (error) {
     showNotice('The console catalog could not be loaded. Please reload.', 0);
+    return;
   }
+  createWallClock({ root: wallRoot });
+  wall.help = createWallHelp({
+    root: wallRoot,
+    canOpen: () =>
+      Boolean(
+        wall &&
+          wall.active &&
+          !wall.busy &&
+          !(wall.search && wall.search.isOpen) &&
+          !(wall.settings && wall.settings.isOpen) &&
+          !(wall.padTest && wall.padTest.isOpen) &&
+          !(wall.history && wall.history.isOpen)
+      ),
+  });
 }
 
 main();

@@ -96,6 +96,9 @@ export function wiiMarkup({ entry, channels, covers }) {
             <dl class="wii-details-grid"></dl>
             <div class="wii-details-actions">
               <button type="button" class="wii-btn wii-btn--go" data-act="start">Start</button>
+              <button type="button" class="wii-btn wii-btn--gallery" data-act="gallery">Gallery</button>
+              <button type="button" class="wii-btn wii-btn--stats" data-act="stats">Stats</button>
+              <button type="button" class="wii-btn wii-btn--fav" data-act="fav" aria-pressed="false">Favourite</button>
               <button type="button" class="wii-btn" data-act="back">Back</button>
             </div>
           </div>

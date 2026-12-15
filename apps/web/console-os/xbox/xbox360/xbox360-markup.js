@@ -47,6 +47,9 @@ export function xboxMarkup({ entry, interfaces }) {
             <dl class="x360-details-grid"></dl>
             <div class="x360-details-actions">
               <button type="button" class="x360-btn x360-btn--go" data-act="play">Play</button>
+              <button type="button" class="x360-btn x360-btn--gallery" data-act="gallery">Gallery</button>
+              <button type="button" class="x360-btn x360-btn--stats" data-act="stats">Stats</button>
+              <button type="button" class="x360-btn x360-btn--fav" data-act="fav" aria-pressed="false">Favourite</button>
               <button type="button" class="x360-btn" data-act="back">Back</button>
             </div>
           </div>

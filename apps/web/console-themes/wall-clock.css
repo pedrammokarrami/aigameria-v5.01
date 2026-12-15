@@ -1,0 +1,349 @@
+/* The wall's clock card in the top bar and the small world-clock sheet it
+   opens, in the wall's glass style. */
+
+.wall-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(150, 214, 255, 0.18);
+  background: linear-gradient(180deg, rgba(20, 42, 68, 0.55), rgba(7, 17, 30, 0.65));
+  color: rgba(234, 247, 255, 0.9);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.wall-clock:hover,
+.wall-clock:focus-visible {
+  border-color: rgba(180, 228, 255, 0.42);
+  background: linear-gradient(180deg, rgba(34, 66, 104, 0.62), rgba(10, 24, 42, 0.72));
+}
+
+.wall-clock:focus-visible {
+  outline: 2px solid #8fdcff;
+  outline-offset: 2px;
+}
+
+/* Attract mode dims the top bar to just the brand. */
+.wall--attract .wall-clock {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wall-clock-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wall-clock-time {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.wall-clock-date {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(196, 224, 250, 0.6);
+  white-space: nowrap;
+}
+
+.wall-clock-zones {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(150, 214, 255, 0.16);
+}
+
+.wall-clock-zone {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(170, 214, 246, 0.62);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.wall-clock-zone b {
+  color: rgba(232, 246, 255, 0.88);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------- sheet */
+
+.wall-clock-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 43;
+  display: grid;
+  place-items: center;
+  padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+}
+
+.wall-clock-sheet[hidden] {
+  display: none;
+}
+
+.wall-clock-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 7, 15, 0.66);
+  -webkit-backdrop-filter: blur(8px) saturate(115%);
+  backdrop-filter: blur(8px) saturate(115%);
+  animation: wc-fade 0.2s ease both;
+}
+
+@keyframes wc-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.wall-clock-panel {
+  position: relative;
+  width: min(420px, 100%);
+  max-height: min(86dvh, 620px);
+  overflow-y: auto;
+  padding: 14px 16px 16px;
+  border-radius: 22px;
+  border: 1px solid rgba(170, 225, 255, 0.22);
+  background: linear-gradient(160deg, rgba(190, 235, 255, 0.13) 0%, rgba(90, 150, 210, 0.05) 44%, rgba(8, 22, 40, 0.78) 100%);
+  box-shadow: 0 34px 80px rgba(0, 6, 16, 0.62), inset 0 1px 0 rgba(230, 250, 255, 0.28);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  outline: none;
+  scrollbar-width: none;
+  animation: wc-pop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.wall-clock-panel::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes wc-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(160, 220, 255, 0.14);
+}
+
+.wc-head h2 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(236, 248, 255, 0.92);
+}
+
+.wc-close {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 214, 255, 0.22);
+  background: linear-gradient(180deg, rgba(20, 42, 68, 0.6), rgba(7, 17, 30, 0.7));
+  color: rgba(234, 247, 255, 0.88);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.18s ease;
+}
+
+.wc-close:hover {
+  border-color: rgba(180, 228, 255, 0.42);
+}
+
+.wc-local {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 14px 2px 12px;
+}
+
+.wc-local-time {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.wc-local-date {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(200, 228, 255, 0.72);
+}
+
+.wc-local em {
+  flex: 1 0 100%;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(170, 214, 246, 0.55);
+}
+
+.wc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(160, 220, 255, 0.1);
+}
+
+.wc-select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(150, 214, 255, 0.26);
+  background: rgba(8, 20, 36, 0.72);
+  color: #eaf6ff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  outline: none;
+}
+
+.wc-select:focus-visible {
+  border-color: #8fdcff;
+  outline: 2px solid #8fdcff;
+  outline-offset: 1px;
+}
+
+.wc-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: 0 0 auto;
+  min-width: 84px;
+}
+
+.wc-zone-time {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.wc-zone-date {
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(190, 220, 250, 0.55);
+}
+
+.wc-note {
+  margin: 10px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: rgba(190, 220, 250, 0.5);
+}
+
+/* ------------------------------------------------- mobile */
+
+@media (max-width: 900px) {
+  .wall-top {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .wall-clock {
+    order: 3;
+    flex: 1 0 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 12px;
+  }
+
+  .wall-clock-main {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .wall-clock-zones {
+    flex-direction: row;
+    gap: 10px;
+    padding-left: 0;
+    border-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .wall-clock-zones::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .wall-clock-sheet {
+    place-items: start center;
+    padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .wall-clock-panel {
+    width: 100%;
+    border-radius: 18px;
+  }
+
+  .wc-local-time {
+    font-size: 28px;
+  }
+}
+
+.reduce-motion .wall-clock-backdrop,
+.reduce-motion .wall-clock-panel {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-clock-backdrop,
+  .wall-clock-panel {
+    animation: none;
+  }
+}

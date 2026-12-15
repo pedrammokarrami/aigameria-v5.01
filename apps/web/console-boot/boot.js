@@ -31,7 +31,27 @@ import { segacdBoot } from './sega/segacd-boot.js';
 import { sega32xBoot } from './sega/sega32x-boot.js';
 import { saturnBoot } from './sega/saturn-boot.js';
 import { gamegearBoot } from './sega/gamegear-boot.js';
+import { atari2600Boot } from './atari/atari2600-boot.js';
+import { atari5200Boot } from './atari/atari5200-boot.js';
+import { atari7800Boot } from './atari/atari7800-boot.js';
+import { lynxBoot } from './atari/lynx-boot.js';
+import { jaguarBoot } from './atari/jaguar-boot.js';
+import { pcengineBoot } from './other/pcengine-boot.js';
+import { turbografx16Boot } from './other/turbografx16-boot.js';
+import { neogeoBoot } from './other/neogeo-boot.js';
+import { neogeopocketBoot } from './other/neogeopocket-boot.js';
+import { threeDoBoot } from './other/3do-boot.js';
+import { wonderswanBoot } from './other/wonderswan-boot.js';
+import { c64Boot } from './other/c64-boot.js';
+import { amigaBoot } from './other/amiga-boot.js';
+import { msxBoot } from './other/msx-boot.js';
 import { xbox360Boot } from './xbox/xbox360-boot.js';
+import { steamBoot } from './pc/steam-boot.js';
+import { steambigpictureBoot } from './pc/steambigpicture-boot.js';
+import { steamdeckBoot } from './pc/steamdeck-boot.js';
+import { gogBoot } from './pc/gog-boot.js';
+import { epicgamesBoot } from './pc/epicgames-boot.js';
+import { pcdesktopBoot } from './pc/pcdesktop-boot.js';
 
 const BOOTS = {
   ps5: ps5Boot,
@@ -62,8 +82,28 @@ const BOOTS = {
   sega32x: sega32xBoot,
   saturn: saturnBoot,
   gamegear: gamegearBoot,
+  atari2600: atari2600Boot,
+  atari5200: atari5200Boot,
+  atari7800: atari7800Boot,
+  lynx: lynxBoot,
+  jaguar: jaguarBoot,
+  pcengine: pcengineBoot,
+  turbografx16: turbografx16Boot,
+  neogeo: neogeoBoot,
+  neogeopocket: neogeopocketBoot,
+  '3do': threeDoBoot,
+  wonderswan: wonderswanBoot,
+  c64: c64Boot,
+  amiga: amigaBoot,
+  msx: msxBoot,
   dreamcast: dreamcastBoot,
   xbox360: xbox360Boot,
+  steam: steamBoot,
+  steambigpicture: steambigpictureBoot,
+  steamdeck: steamdeckBoot,
+  gog: gogBoot,
+  epicgames: epicgamesBoot,
+  pcdesktop: pcdesktopBoot,
 };
 
 export function hasBoot(id) {

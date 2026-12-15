@@ -1,0 +1,369 @@
+/* Historical homes, part two: Neo Geo, Neo Geo Pocket, 3DO, WonderSwan,
+   Commodore 64, Amiga and MSX. */
+
+/* ------------------------------------------------------------------ Neo Geo */
+
+.env-neogeo {
+  background: #050506;
+  color: #f4f4f4;
+  font-family: "Arial Black", Arial, sans-serif;
+  --ck-bg: rgba(5, 5, 6, 0.94);
+  --ck-panel: #16161a;
+  --ck-line: #ffd23b;
+  --ck-accent: #d92b2b;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #f4f4f4;
+  --ck-muted: #b9b9b9;
+  --ck-radius: 4px;
+  --ck-font: "Helvetica Neue", Arial, sans-serif;
+}
+
+.ng-band {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #e3352b, #a11212);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.ng-brand { font: 900 16px/1 "Arial Black", Impact, sans-serif; font-style: italic; letter-spacing: 0.06em; color: #ffffff; }
+.ng-brand i { margin-left: 8px; font: 700 9px/1 "Helvetica Neue", Arial, sans-serif; font-style: normal; letter-spacing: 0.28em; color: #ffd23b; }
+.ng-search { --env-line: rgba(255, 255, 255, 0.5); --env-btn: rgba(0, 0, 0, 0.25); color: #ffffff; }
+.ng-clock { color: #ffffff; }
+
+.ng-body { position: absolute; top: calc(74px + env(safe-area-inset-top)); left: 20px; right: 20px; bottom: 34px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 34%); gap: 22px; }
+.ng-list { list-style: none; margin: 0; padding: 6px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; scrollbar-width: none; }
+.ng-list::-webkit-scrollbar { display: none; }
+.ng-list li { display: block; }
+.ng-game { display: block; width: 100%; padding: 11px 14px; border: 1px solid rgba(255, 210, 59, 0.28); border-left: 5px solid #d92b2b; border-radius: 2px; background: rgba(18, 14, 10, 0.8); color: #ffd23b; font: 900 14px/1.2 "Arial Black", Arial, sans-serif; letter-spacing: 0.05em; text-align: left; cursor: pointer; }
+.ng-game.is-selected { background: #ffd23b; border-color: #fff3c4; color: #1a1200; box-shadow: 0 0 0 1px #fff3c4, 0 12px 26px rgba(255, 210, 59, 0.3); }
+.ng-marquee { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; overflow: hidden; padding: 12px; border: 2px solid #d92b2b; border-radius: 4px; background: linear-gradient(180deg, #1c1010, #0c0808); text-align: center; }
+.ng-marquee-art { width: min(100%, 126px); aspect-ratio: 3 / 4; border: 2px solid #ffd23b; overflow: hidden; background: #000000; }
+.ng-marquee-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ng-marquee-title { margin: 0; font: 900 14px/1.2 "Arial Black", Arial, sans-serif; color: #ffffff; }
+.ng-marquee-meta { margin: 0; font: 600 10px/1.4 "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd23b; }
+.ng-marquee-credit { margin: auto 0 0; font: 700 10px/1 "Courier New", monospace; letter-spacing: 0.3em; color: #ff5a5a; animation: ng-credit 1.2s steps(2) infinite; }
+@keyframes ng-credit { 50% { opacity: 0.25; } }
+
+/* ----------------------------------------------------------- Neo Geo Pocket */
+
+.env-neogeopocket {
+  display: grid;
+  place-items: center;
+  background: #0a0a0c;
+  color: #1c2414;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(10, 10, 12, 0.94);
+  --ck-panel: #cfd6c8;
+  --ck-line: #1c2414;
+  --ck-accent: #b3261e;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #1c2414;
+  --ck-muted: #4c5a40;
+  --ck-radius: 6px;
+  --ck-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+}
+
+.ngp-shell { width: min(94vw, 720px); padding: 14px; border-radius: 18px; background: linear-gradient(170deg, #2a2c31, #131417); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 2px 0 rgba(255, 255, 255, 0.1); color: #9aa0a8; }
+.ngp-bezel { padding: 12px; border-radius: 10px; background: #181a1e; box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6); }
+.ngp-bezel-top { display: block; margin-bottom: 8px; font-size: 8.5px; letter-spacing: 0.26em; color: #7f858e; }
+.ngp-lcd { display: flex; flex-direction: column; height: min(48vh, 320px); padding: 10px; border: 2px solid #101418; border-radius: 4px; background: linear-gradient(165deg, #d4dcc6, #b9c2a8 72%); overflow: hidden; }
+.ngp-lcd-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 2px solid #4c5a40; font: 800 11px/1 "Arial Black", Arial, sans-serif; letter-spacing: 0.12em; color: #1c2414; }
+.ngp-lcd .env-clock { color: #1c2414; }
+.ngp-lcd-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; }
+.ngp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; scrollbar-width: none; }
+.ngp-list::-webkit-scrollbar { display: none; }
+.ngp-list li { display: block; }
+.ngp-game { display: flex; gap: 8px; width: 100%; padding: 7px 6px; border: 0; border-radius: 3px; background: transparent; color: #1c2414; font: 700 13px/1.2 "Helvetica Neue", Arial, sans-serif; text-align: left; cursor: pointer; }
+.ngp-cursor { opacity: 0; }
+.ngp-game.is-selected { background: #1c2414; color: #d4dcc6; }
+.ngp-game.is-selected .ngp-cursor { opacity: 1; }
+.ngp-preview { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; overflow: hidden; text-align: center; }
+.ngp-preview-art { width: min(100%, 74px); aspect-ratio: 3 / 4; border: 2px solid #1c2414; overflow: hidden; background: #0c140c; }
+.ngp-preview-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ngp-preview-title { margin: 0; font: 700 11px/1.2 "Helvetica Neue", Arial, sans-serif; color: #1c2414; }
+.ngp-under { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 6px 2px; }
+.ngp-brand { font-size: 11.5px; letter-spacing: 0.08em; color: #9aa0a8; }
+.ngp-brand b { color: #e3352b; font-weight: 900; letter-spacing: 0.14em; }
+.ngp-search { --env-line: #3a3e46; --env-btn: #22252b; color: #d9dde4; }
+.ngp-stick { width: 12px; height: 12px; border-radius: 50%; background: #e3352b; box-shadow: 0 0 10px rgba(227, 53, 43, 0.8); }
+.env-neogeopocket .env-hint { color: rgba(200, 210, 220, 0.5); }
+
+/* ----------------------------------------------------------------------- 3DO */
+
+.env-3do {
+  background: radial-gradient(90% 80% at 50% 10%, #1c1236 0%, #0c0a18 62%, #06050e 100%);
+  color: #f2f0ff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(8, 6, 18, 0.92);
+  --ck-panel: #1a1430;
+  --ck-line: #ff4d9d;
+  --ck-accent: #ff4d9d;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #f2f0ff;
+  --ck-muted: #b2a8d8;
+  --ck-radius: 12px;
+}
+
+.t3-brand { display: inline-flex; align-items: center; gap: 10px; font: 800 16px/1 "Arial Black", Arial, sans-serif; letter-spacing: 0.14em; }
+.t3-brand i { font: 600 9px/1 "Helvetica Neue", Arial, sans-serif; font-style: normal; letter-spacing: 0.22em; color: #2ed0c8; }
+
+.t3-grid { position: absolute; top: calc(64px + env(safe-area-inset-top)); left: 24px; right: 24px; bottom: 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 14px; align-content: start; overflow-y: auto; scrollbar-width: none; }
+.t3-grid::-webkit-scrollbar { display: none; }
+.t3-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; padding: 10px; border-radius: 12px; border: 1px solid rgba(255, 77, 157, 0.35); background: linear-gradient(160deg, rgba(60, 28, 70, 0.75), rgba(14, 28, 52, 0.85)); color: #f2f0ff; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+.t3-tile-art { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: #0c0a18; }
+.t3-tile-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.t3-tile-label { max-width: 100%; font: 700 12px/1.2 "Helvetica Neue", Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t3-tile.is-selected { border-color: #2ed0c8; box-shadow: 0 0 0 2px rgba(46, 208, 200, 0.55), 0 0 30px rgba(255, 77, 157, 0.3); transform: translateY(-3px) scale(1.02); }
+
+/* ---------------------------------------------------------------- WonderSwan */
+
+.env-wonderswan {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #e9edf2 0%, #cfd6de 100%);
+  color: #101820;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(233, 237, 242, 0.94);
+  --ck-panel: #ffffff;
+  --ck-line: #b9c2ce;
+  --ck-accent: #1a6fd8;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #101820;
+  --ck-muted: #5a6675;
+  --ck-radius: 10px;
+  --ck-shadow: 0 22px 50px rgba(60, 80, 110, 0.3);
+}
+
+.ws-device { position: relative; width: min(58vw, 290px); height: min(78vh, 540px); padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 10px; border-radius: 26px; background: linear-gradient(170deg, #f4f7fa, #c9d1db); border: 1px solid #b9c2ce; box-shadow: 0 26px 60px rgba(50, 70, 100, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.8); }
+.ws-brand { font: 800 10px/1 "Arial Black", Arial, sans-serif; letter-spacing: 0.3em; color: #1a6fd8; text-align: center; }
+.ws-lcd { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 8px; border: 2px solid #1177cc; background: linear-gradient(170deg, #d9f0e8, #a9d8cf 72%); box-shadow: inset 0 0 20px rgba(10, 60, 40, 0.3); overflow: hidden; }
+.ws-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; scrollbar-width: none; }
+.ws-list::-webkit-scrollbar { display: none; }
+.ws-list li { display: block; }
+.ws-game { display: flex; gap: 8px; width: 100%; padding: 7px 6px; border: 0; border-radius: 3px; background: transparent; color: #0f2f26; font: 700 12.5px/1.2 "Helvetica Neue", Arial, sans-serif; text-align: left; cursor: pointer; }
+.ws-cursor { opacity: 0; }
+.ws-game.is-selected { background: #0f2f26; color: #d9f0e8; }
+.ws-game.is-selected .ws-cursor { opacity: 1; }
+.ws-lcd-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; border-top: 1px solid rgba(15, 60, 48, 0.35); }
+.ws-lcd .env-clock { color: #0f2f26; font-weight: 700; }
+.ws-search { --env-line: #0f2f26; --env-btn: #d9f0e8; color: #0f2f26; padding: 4px 8px; font-size: 9px; }
+.ws-led { position: absolute; right: 14px; bottom: 10px; width: 8px; height: 8px; border-radius: 50%; background: #1a6fd8; box-shadow: 0 0 8px rgba(26, 111, 216, 0.8); }
+.env-wonderswan .env-hint { color: #5a6675; }
+
+/* -------------------------------------------------------------- Commodore 64 */
+
+.env-c64 {
+  background: #4038e0;
+  color: #a8b8ff;
+  font-family: "Courier New", monospace;
+  --ck-bg: rgba(64, 56, 224, 0.95);
+  --ck-panel: #5a52f0;
+  --ck-line: #a8b8ff;
+  --ck-accent: #a8b8ff;
+  --ck-accent-ink: #4038e0;
+  --ck-ink: #eef1ff;
+  --ck-muted: #b8c4ff;
+  --ck-radius: 0px;
+  --ck-font: "Courier New", monospace;
+  --ck-shadow: none;
+}
+
+.c64-screen { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; padding: calc(12px + env(safe-area-inset-top)) 18px calc(38px + env(safe-area-inset-bottom)); box-shadow: inset 0 0 0 18px #7b8cff; font: 700 13px/1.5 "Courier New", monospace; }
+.c64-boot { margin: 0; color: #eef1ff; }
+.c64-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; color: #c8d2ff; }
+.c64-head-side { display: flex; align-items: center; gap: 10px; }
+.c64-search { --env-line: #a8b8ff; --env-btn: #4038e0; color: #eef1ff; font-family: "Courier New", monospace; }
+.c64 .env-clock { color: #c8d2ff; }
+.c64-cmd { margin: 4px 0 2px; color: #eef1ff; }
+.c64-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; scrollbar-width: none; }
+.c64-list::-webkit-scrollbar { display: none; }
+.c64-list li { display: block; }
+.c64-game { display: flex; gap: 12px; width: 100%; padding: 4px 6px; border: 0; background: transparent; color: #a8b8ff; font: 700 13px/1.4 "Courier New", monospace; text-align: left; cursor: pointer; text-transform: uppercase; }
+.c64-size { width: 28px; text-align: right; }
+.c64-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c64-ext { color: #8896ff; }
+.c64-game.is-selected { background: #a8b8ff; color: #4038e0; }
+.c64-game.is-selected .c64-ext { color: #4038e0; }
+.c64-ready { margin: 4px 0 0; color: #eef1ff; }
+.c64-cursor { display: inline-block; width: 0.6em; height: 1.05em; margin-left: 2px; background: #a8b8ff; vertical-align: text-bottom; animation: c64-cursor 0.9s steps(2) infinite; }
+@keyframes c64-cursor { 50% { opacity: 0; } }
+.env-c64 .env-hint { color: rgba(238, 241, 255, 0.6); box-shadow: none; }
+
+/* --------------------------------------------------------------------- Amiga */
+
+.env-amiga {
+  background: #a8a8a8;
+  color: #111111;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(168, 168, 168, 0.94);
+  --ck-panel: #dcdcdc;
+  --ck-line: #111111;
+  --ck-accent: #ff8a00;
+  --ck-accent-ink: #111111;
+  --ck-ink: #111111;
+  --ck-muted: #4c4c4c;
+  --ck-radius: 0px;
+  --ck-shadow: 4px 4px 0 #111111;
+}
+
+.am-screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: #d4d4d4; box-shadow: inset 0 0 0 4px #111111; }
+.am-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(10px + env(safe-area-inset-top)) 20px 10px; background: #0055aa; color: #ffffff; }
+.am-bar-title { font: 700 13px/1 "Helvetica Neue", Arial, sans-serif; }
+.am-bar-side { display: flex; align-items: center; gap: 10px; }
+.am-search { --env-line: #ffffff; --env-btn: #004488; color: #ffffff; }
+.am-clock { color: #ffffff; }
+.am-icons { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: min-content; gap: 22px 12px; padding: 26px 22px calc(40px + env(safe-area-inset-bottom)); align-content: start; overflow-y: auto; scrollbar-width: none; }
+.am-icons::-webkit-scrollbar { display: none; }
+.am-icon { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px; border: 0; background: transparent; color: #111111; cursor: pointer; }
+.am-drawer { position: relative; width: 84px; height: 66px; margin-top: 12px; border: 2px solid #111111; background: #0055aa; box-shadow: 3px 3px 0 #111111; }
+.am-drawer::before { content: ""; position: absolute; left: 0; top: -14px; width: 34px; height: 14px; background: #0055aa; border: 2px solid #111111; border-bottom: 0; }
+.am-drawer img { position: absolute; left: 10px; top: 8px; width: 60px; height: 48px; object-fit: cover; border: 1px solid #111111; display: block; }
+.am-icon-label { max-width: 120px; font: 700 11.5px/1.2 "Helvetica Neue", Arial, sans-serif; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.am-icon.is-selected .am-drawer { box-shadow: 0 0 0 3px #ff8a00, 3px 3px 0 #111111; }
+.am-icon.is-selected .am-icon-label { padding: 1px 6px; background: #ff8a00; color: #111111; }
+.env-amiga .env-hint { color: #333333; }
+
+/* ----------------------------------------------------------------------- MSX */
+
+.env-msx {
+  background: #00008c;
+  color: #ffffff;
+  font-family: "Courier New", monospace;
+  --ck-bg: rgba(0, 0, 120, 0.94);
+  --ck-panel: #00008c;
+  --ck-line: #ffffff;
+  --ck-accent: #ffffff;
+  --ck-accent-ink: #00008c;
+  --ck-ink: #ffffff;
+  --ck-muted: #a8b0ff;
+  --ck-radius: 0px;
+  --ck-font: "Courier New", monospace;
+  --ck-shadow: none;
+}
+
+.msx-top { padding-top: calc(10px + env(safe-area-inset-top)); }
+.msx-brand { font: 900 17px/1 "Courier New", monospace; letter-spacing: 0.24em; color: #ffffff; }
+.msx-search { --env-line: #ffffff; --env-btn: #00006a; color: #ffffff; font-family: "Courier New", monospace; }
+.env-msx .env-clock { color: #c8d0ff; }
+.msx-window { position: absolute; top: calc(56px + env(safe-area-inset-top)); left: 18px; right: 18px; bottom: 34px; display: flex; flex-direction: column; border: 2px solid #ffffff; background: #00008c; }
+.msx-window-bar { padding: 6px 10px; background: #ffffff; color: #00008c; font: 700 12px/1 "Courier New", monospace; letter-spacing: 0.08em; }
+.msx-window-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; padding: 12px; }
+.msx-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; scrollbar-width: none; }
+.msx-list::-webkit-scrollbar { display: none; }
+.msx-list li { display: block; }
+.msx-game { display: flex; gap: 8px; width: 100%; padding: 7px 6px; border: 0; background: transparent; color: #ffffff; font: 700 13.5px/1.2 "Courier New", monospace; text-align: left; cursor: pointer; }
+.msx-cursor { opacity: 0; }
+.msx-game.is-selected { background: #ffffff; color: #00008c; }
+.msx-game.is-selected .msx-cursor { opacity: 1; }
+.msx-preview { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; overflow: hidden; padding: 8px; border: 1px solid #ffffff; text-align: center; }
+.msx-preview-art { width: min(100%, 86px); aspect-ratio: 3 / 4; border: 1px solid #ffffff; overflow: hidden; background: #000040; }
+.msx-preview-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.msx-preview-title { margin: 0; font: 700 12px/1.2 "Courier New", monospace; color: #ffffff; }
+.msx-preview-meta { margin: 0; font: 600 10px/1.4 "Courier New", monospace; color: #c8d0ff; }
+.env-msx .env-hint { color: rgba(255, 255, 255, 0.65); }
+
+/* ---------------------------------------------------------- mobile (2) */
+
+@media (max-width: 700px) {
+  .ng-body {
+    left: 12px;
+    right: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ng-marquee {
+    display: none;
+  }
+
+  .ngp-shell {
+    width: 96vw;
+    padding: 8px;
+  }
+
+  .ngp-lcd {
+    height: min(52vh, 340px);
+  }
+
+  .ngp-lcd-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .ngp-preview {
+    flex-direction: row;
+    text-align: left;
+    gap: 10px;
+  }
+
+  .ngp-preview-art {
+    width: 44px;
+    flex: 0 0 auto;
+  }
+
+  .t3-grid {
+    left: 12px;
+    right: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ws-device {
+    width: min(88vw, 300px);
+    height: min(72vh, 520px);
+  }
+
+  .c64-screen {
+    padding-left: 12px;
+    padding-right: 12px;
+    box-shadow: inset 0 0 0 8px #7b8cff;
+    font-size: 11.5px;
+  }
+
+  .am-icons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .am-drawer {
+    width: 70px;
+    height: 54px;
+  }
+
+  .am-drawer img {
+    left: 8px;
+    top: 7px;
+    width: 50px;
+    height: 38px;
+  }
+
+  .msx-window {
+    left: 10px;
+    right: 10px;
+  }
+
+  .msx-window-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .msx-preview {
+    flex-direction: row;
+    text-align: left;
+    gap: 10px;
+  }
+
+  .msx-preview-art {
+    width: 52px;
+    flex: 0 0 auto;
+  }
+}

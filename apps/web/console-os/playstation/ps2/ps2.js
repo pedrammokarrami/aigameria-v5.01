@@ -4,6 +4,9 @@
 // blue look, unlike the PS1 grid or the PS3 wave.
 
 import { coverFor } from '../../../game-library/cover-art.js';
+import { paintFavourite } from '../../../game-library/favourites.js';
+import { createGallery } from '../../../console-themes/console-gallery.js';
+import { createStats } from '../../../console-themes/console-stats.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 
 const ICONS = [
@@ -78,6 +81,9 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
             <dl class="ps2-details-grid"></dl>
             <div class="ps2-details-actions">
               <button type="button" class="ps2-btn ps2-btn--go" data-act="play">Play</button>
+              <button type="button" class="ps2-btn ps2-btn--gallery" data-act="gallery">Gallery</button>
+              <button type="button" class="ps2-btn ps2-btn--stats" data-act="stats">Stats</button>
+              <button type="button" class="ps2-btn ps2-btn--fav" data-act="fav" aria-pressed="false">Favourite</button>
               <button type="button" class="ps2-btn" data-act="back">Back</button>
             </div>
           </div>
@@ -157,6 +163,7 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
   function openDetails(game) {
     if (!game) return;
     detailsGame = game;
+    paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     el.detailsImg.src = covers.get(game.id);
     el.detailsKicker.textContent = game.genre;
@@ -332,6 +339,7 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.live || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'details') {
       if (name === 'a' || name === 'start') startLaunch();
       else if (name === 'b') closeOverlay();
@@ -366,6 +374,17 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
 
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
+  const gallery = createGallery({
+    host: root.querySelector('.console-env'),
+    entry,
+    games,
+    covers,
+    onDetails: (game) => openDetails(game),
+    getIndex: () => Math.max(0, games.indexOf(detailsGame)),
+    topGap: true,
+  });
+
+  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   apply();
   nav.start();

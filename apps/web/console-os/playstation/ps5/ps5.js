@@ -4,8 +4,12 @@
 // splash all belong to this console alone.
 
 import { coverFor } from '../../../game-library/cover-art.js';
+import { paintFavourite } from '../../../game-library/favourites.js';
+import { createGallery } from '../../../console-themes/console-gallery.js';
+import { createStats } from '../../../console-themes/console-stats.js';
 import { searchGames, recentGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
+import { reducedMotion } from '../../../console-themes/settings.js';
 import { esc, tileMarkup, ps5Markup } from './ps5-markup.js';
 
 function clockText() {
@@ -27,7 +31,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     active: true,
     destroyed: false,
     launching: false,
-    reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    reduced: reducedMotion(),
   };
   let ignoreScrollUntil = 0;
   let scrollTimer = 0;
@@ -96,6 +100,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
 
     el.detailsArt.style.backgroundImage = `url("${cover}")`;
     el.detailsTitle.textContent = game.title;
+    paintFavourite(el.details, entry.id, game.id);
     el.detailsMeta.textContent = `${game.genre} \u00b7 ${game.year}`;
     el.detailsBody.textContent = game.description;
     el.detailsGrid.innerHTML = [
@@ -350,6 +355,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.active || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'search') {
       if (name === 'down' || name === 'right') highlightResult(resultIndex + 1);
       else if (name === 'up' || name === 'left') highlightResult(resultIndex - 1);
@@ -377,6 +383,22 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     else if (name === 'b' || name === 'back') onExit();
   });
 
+  const gallery = createGallery({
+    host: root.querySelector('.console-env'),
+    entry,
+    games,
+    covers,
+    getIndex: () => state.index,
+    onDetails: (game) => {
+      const position = games.indexOf(game);
+      if (position >= 0) select(position);
+      openDetails();
+    },
+    topGap: true,
+    openOnPad: false,
+  });
+
+  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
 
   // --------------------------------------------------------------- startup

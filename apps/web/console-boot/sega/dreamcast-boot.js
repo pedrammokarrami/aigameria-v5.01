@@ -3,13 +3,14 @@
 // settle before the screen hands over. Its own keyframes and chime.
 
 import { playBootChime } from '../sound.js';
+import { reducedMotion } from '../../console-themes/settings.js';
 
 const DURATION = 4300;
 const REDUCED_DURATION = 800;
 
 export function dreamcastBoot(layer, entry, options = {}) {
   return new Promise((resolve) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     layer.innerHTML = `
       <div class="boot boot--dreamcast${reduced ? ' boot--reduced' : ''}" role="status" aria-label="Starting ${entry.name}">
         <div class="boot-dc-glow" aria-hidden="true"></div>

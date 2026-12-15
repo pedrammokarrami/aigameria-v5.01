@@ -3,6 +3,7 @@
 // skips it. Original animation and synthesised sound.
 
 import { playBootChime } from '../sound.js';
+import { reducedMotion } from '../../console-themes/settings.js';
 
 const DURATION = 4400;
 const REDUCED_DURATION = 700;
@@ -22,7 +23,7 @@ function dustMarkup() {
 
 export function ps5Boot(layer, entry, options = {}) {
   return new Promise((resolve) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     layer.innerHTML = `
       <div class="boot boot--ps5${reduced ? ' boot--reduced' : ''}" role="status" aria-label="Starting ${entry.name}">
         <div class="boot-ps5-dust" aria-hidden="true">${dustMarkup()}</div>

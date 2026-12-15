@@ -4,6 +4,9 @@
 // no glass, no PS3 or PS5 motion.
 
 import { coverFor } from '../../../game-library/cover-art.js';
+import { paintFavourite } from '../../../game-library/favourites.js';
+import { createGallery } from '../../../console-themes/console-gallery.js';
+import { createStats } from '../../../console-themes/console-stats.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 
 const SAVES = ['Turbo Circuit \u2014 1 block', 'Lunar Keep \u2014 2 blocks', 'Castle Mist \u2014 1 block'];
@@ -66,6 +69,9 @@ export function mountPs1({ root, entry, games, onLaunch, onExit }) {
             <dl class="ps1-details-grid"></dl>
             <div class="ps1-details-actions">
               <button type="button" class="ps1-btn ps1-btn--go" data-act="play">Play</button>
+              <button type="button" class="ps1-btn ps1-btn--gallery" data-act="gallery">Gallery</button>
+              <button type="button" class="ps1-btn ps1-btn--stats" data-act="stats">Stats</button>
+              <button type="button" class="ps1-btn ps1-btn--fav" data-act="fav" aria-pressed="false">Favourite</button>
               <button type="button" class="ps1-btn" data-act="back">Back</button>
             </div>
           </div>
@@ -146,6 +152,7 @@ export function mountPs1({ root, entry, games, onLaunch, onExit }) {
   function openDetails(game) {
     if (!game) return;
     detailsGame = game;
+    paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     el.detailsImg.src = covers.get(game.id);
     el.detailsKicker.textContent = game.genre;
@@ -283,6 +290,7 @@ export function mountPs1({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.live || state.destroyed || event.type !== 'press') return;
     const name = event.name;
+    if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'details') {
       if (name === 'a' || name === 'start') startLaunch();
       else if (name === 'b') closeOverlay();
@@ -319,6 +327,17 @@ export function mountPs1({ root, entry, games, onLaunch, onExit }) {
 
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
+  const gallery = createGallery({
+    host: root.querySelector('.console-env'),
+    entry,
+    games,
+    covers,
+    onDetails: (game) => openDetails(game),
+    getIndex: () => Math.max(0, games.indexOf(detailsGame)),
+    topGap: true,
+  });
+
+  const stats = createStats({ host: root.querySelector('.console-env'), entry, games, covers });
   window.addEventListener('keydown', onKeyDown);
   apply();
   nav.start();

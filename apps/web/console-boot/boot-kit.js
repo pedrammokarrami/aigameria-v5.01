@@ -3,10 +3,11 @@
 // its own markup module and its own stylesheet.
 
 import { playBootChime } from './sound.js';
+import { reducedMotion } from '../console-themes/settings.js';
 
 export function runBoot(layer, entry, options, { className, markup, chime, duration = 4000, reducedDuration = 700 }) {
   return new Promise((resolve) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     layer.innerHTML = `<div class="boot ${className}${reduced ? ' boot--reduced' : ''}" role="status" aria-label="Starting ${entry.name}">${markup}<div class="boot-hint">Press any key to skip</div></div>`;
     layer.hidden = false;
 

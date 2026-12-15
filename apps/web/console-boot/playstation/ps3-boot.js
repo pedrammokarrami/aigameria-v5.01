@@ -3,13 +3,14 @@
 // synthesised chime, nothing shared with the PS5 startup.
 
 import { playBootChime } from '../sound.js';
+import { reducedMotion } from '../../console-themes/settings.js';
 
 const DURATION = 4200;
 const REDUCED_DURATION = 800;
 
 export function ps3Boot(layer, entry, options = {}) {
   return new Promise((resolve) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     layer.innerHTML = `
       <div class="boot boot--ps3${reduced ? ' boot--reduced' : ''}" role="status" aria-label="Starting ${entry.name}">
         <div class="boot-ps3-bg" aria-hidden="true"></div>

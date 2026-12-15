@@ -4,10 +4,18 @@
 
 import { loadCatalog, familiesForSide } from '../console-catalog/catalog.js';
 import { glyphFor, logoHtml, escapeHtml } from '../console-catalog/logos.js';
+import { gameById } from '../game-library/library.js';
+import { coverFor } from '../game-library/cover-art.js';
 import { isMuted, toggleMuted } from '../console-boot/sound.js';
 import { createGamepadNav } from './input.js';
-
-const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { createWallSearch } from './wall-search.js';
+import { createWallSettings } from './wall-settings.js';
+import { createPadTest } from './pad-test.js';
+import { createWallFavourites } from './wall-favourites.js';
+import { createWallAttract } from './wall-attract.js';
+import { createWallHistory } from './wall-history.js';
+import { reducedMotion, attractModeOn, applySettings } from './settings.js';
+import { lastConsole, lastGame, resumeState } from './memory.js';
 
 function railMarkup(groups) {
   return groups
@@ -43,14 +51,27 @@ export class ConsoleWall {
     this.selected = null;
     this.active = false;
     this.busy = false;
-    this.reduced = REDUCED();
+    this.reduced = reducedMotion();
 
     this.onKeyDown = this.handleKey.bind(this);
     this.nav = createGamepadNav((event) => {
       if (!this.active || this.busy || event.type !== 'press') return;
+      if (this.attract && this.attract.isActive()) return this.attract.wake();
+      if (this.history && this.history.handlePad(event.name)) return;
+      if (this.help && this.help.handlePad(event.name)) return;
+      if (this.padTest && this.padTest.isOpen) return;
+      if (this.settings && this.settings.isOpen) {
+        this.settings.handlePad(event.name);
+        return;
+      }
+      if (this.search && this.search.isOpen) {
+        this.search.handlePad(event.name);
+        return;
+      }
       if (event.name === 'left' || event.name === 'up') this.step(-1);
       else if (event.name === 'right' || event.name === 'down') this.step(1);
       else if (event.name === 'a' || event.name === 'start') this.powerOn();
+      else if (event.name === 'x') this.openSearch();
       else if (event.name === 'b') this.onNotice('');
     });
   }
@@ -75,7 +96,12 @@ export class ConsoleWall {
           <span aria-hidden="true">&#8592;</span> Aigameria
         </a>
         <p class="wall-brand">Universal Console Wall</p>
-        <button class="wall-mute" type="button" aria-pressed="false">Sound on</button>
+        <div class="wall-top-actions">
+          <button class="wall-search-open" type="button">Search</button>
+          <button class="wall-history-open" type="button">History</button>
+          <button class="wall-settings-open" type="button">Settings</button>
+          <button class="wall-mute" type="button" aria-pressed="false">Sound on</button>
+        </div>
       </header>
       <nav class="wall-rail wall-rail--left" aria-label="PlayStation, Nintendo and handhelds">
         ${railMarkup(left)}
@@ -84,6 +110,13 @@ export class ConsoleWall {
         <div class="stage-holo" aria-hidden="true"></div>
         <div class="stage-watermark" aria-hidden="true"></div>
         <div class="stage-card">
+          <button class="stage-continue" type="button" hidden>
+            <img class="stage-continue-art" alt="" draggable="false">
+            <span class="stage-continue-text">
+              <em class="stage-continue-kicker"></em>
+              <strong class="stage-continue-name"></strong>
+            </span>
+          </button>
           <div class="stage-glyph" aria-hidden="true"></div>
           <div class="stage-logo"></div>
           <h1 class="stage-name"></h1>
@@ -93,7 +126,15 @@ export class ConsoleWall {
           </div>
           <p class="stage-status"></p>
         </div>
-        <p class="stage-hints">Arrows or D-pad to browse &#183; Enter or &#9400; to power on</p>
+        <section class="stage-favourites" hidden aria-label="Favourite games">
+          <div class="stage-fav-head">
+            <span class="stage-fav-label">Favourites</span>
+            <span class="stage-fav-hint">Enter plays the highlighted one in its console</span>
+          </div>
+          <div class="stage-fav-row" role="list"></div>
+          <p class="stage-fav-title" aria-live="polite"></p>
+        </section>
+        <p class="stage-hints">Arrows or D-pad to browse &#183; Enter or &#9400; to power on &#183; Search finds every console's games</p>
       </section>
       <nav class="wall-rail wall-rail--right" aria-label="Xbox, Sega, Steam, PC, Atari and other systems">
         ${railMarkup(right)}
@@ -108,23 +149,67 @@ export class ConsoleWall {
     this.watermark = this.root.querySelector('.stage-watermark');
     this.powerButton = this.root.querySelector('.stage-power');
     this.muteButton = this.root.querySelector('.wall-mute');
+    this.searchButton = this.root.querySelector('.wall-search-open');
+    this.settingsButton = this.root.querySelector('.wall-settings-open');
+    this.continueButton = this.root.querySelector('.stage-continue');
+    this.continueArt = this.root.querySelector('.stage-continue-art');
+    this.continueKicker = this.root.querySelector('.stage-continue-kicker');
+    this.continueName = this.root.querySelector('.stage-continue-name');
+    this.continue = null;
+    this.search = createWallSearch({
+      root: this.root,
+      catalog: this.catalog,
+      canStart: this.canStart,
+      onPick: (entry, game) => this.openFromSearch(entry, game),
+      onNotice: (text) => this.onNotice(text),
+    });
+    this.settings = createWallSettings({
+      root: this.root,
+      onChange: (name) => {
+        if (name === 'sound') this.syncMute();
+        else if (name === 'motion') this.reduced = reducedMotion();
+        else if (name === 'attract' && this.attract) this.attract.wake();
+      },
+      onTestPad: () => this.openPadTest(),
+      onRestore: () => { applySettings(); this.reduced = reducedMotion(); this.syncMute(); this.showContinue(); this.favouritesCard.refresh(); },
+    });
+    this.padTest = createPadTest({ root: this.root });
+    this.favouritesCard = createWallFavourites({
+      root: this.root,
+      entries: this.entries,
+      onPick: (entry, game) => this.openFromSearch(entry, game),
+    });
+    this.attract = createWallAttract({ root: this.root, wall: this, enabled: attractModeOn });
+    this.history = createWallHistory({
+      root: this.root, catalog: this.catalog, entries: this.entries, onPick: (entry, game) => this.openFromSearch(entry, game),
+      canOpen: () => this.active && !this.busy && !(this.search && this.search.isOpen) && !(this.settings && this.settings.isOpen) && !(this.padTest && this.padTest.isOpen),
+    });
 
     this.root.querySelectorAll('.console-chip').forEach((chip) => {
       chip.addEventListener('click', () => this.pick(chip.dataset.console));
     });
     this.powerButton.addEventListener('click', () => this.powerOn());
     this.muteButton.addEventListener('click', () => this.toggleMute());
+    this.searchButton.addEventListener('click', () => this.openSearch());
+    this.settingsButton.addEventListener('click', () => this.openSettings());
+    this.continueButton.addEventListener('click', () => this.resumeContinue());
     window.addEventListener('keydown', this.onKeyDown);
 
     this.syncMute();
     const firstReady = this.catalog.consoles.find((entry) => this.canStart(entry)) || this.catalog.consoles[0];
-    if (firstReady) this.select(firstReady.id);
+    // Restore the console that was last opened; a stored id the catalog no
+    // longer has falls back to the default selection.
+    const storedId = lastConsole();
+    const restored = storedId && this.entries.has(storedId) ? storedId : null;
+    if (restored) this.select(restored);
+    else if (firstReady) this.select(firstReady.id);
     this.setActive(true);
+    this.showContinue();
+    this.favouritesCard.refresh();
   }
 
   syncMute() {
-    if (!this.muteButton) return;
-    const muted = isMuted();
+    if (!this.muteButton) return; const muted = isMuted();
     this.muteButton.textContent = muted ? 'Sound off' : 'Sound on';
     this.muteButton.setAttribute('aria-pressed', String(muted));
   }
@@ -134,8 +219,69 @@ export class ConsoleWall {
     this.syncMute();
   }
 
+  openSearch() {
+    if (this.busy || !this.search) return;
+    if (this.settings && this.settings.isOpen) this.settings.close(); if (this.history && this.history.isOpen) this.history.close();
+    this.search.open();
+  }
+
+  openSettings() {
+    if (this.busy || !this.settings) return;
+    if (this.search && this.search.isOpen) this.search.close(); if (this.history && this.history.isOpen) this.history.close();
+    this.settings.open();
+  }
+
+  openPadTest() {
+    if (this.busy || !this.padTest) return; if (this.search && this.search.isOpen) this.search.close();
+    if (this.settings && this.settings.isOpen) this.settings.close(); if (this.history && this.history.isOpen) this.history.close();
+    this.padTest.open();
+  }
+
+  // Chosen in the wall's search: select its console and power on straight
+  // into that game.
+  openFromSearch(entry, game) {
+    if (this.busy) return;
+    this.select(entry.id);
+    this.powerOn(game.id);
+  }
+
+  // The small Continue card: the last console opened and the game that was
+  // focused or played there.
+  async showContinue() {
+    if (!this.continueButton) return;
+    const state = resumeState();
+    const entry = state.console ? this.entries.get(state.console) : null;
+    const gameId = entry ? state.focus || lastGame(entry.id) : null;
+    let game = null;
+    if (entry && gameId) {
+      try {
+        game = await gameById(entry.id, gameId);
+      } catch (error) {
+        game = null;
+      }
+    }
+    if (!entry || !game) {
+      this.continue = null;
+      this.continueButton.hidden = true;
+      return;
+    }
+    this.continue = { entry, game };
+    this.continueArt.src = coverFor(game, entry);
+    this.continueKicker.textContent = `Continue \u00b7 ${entry.label || entry.name}`;
+    this.continueName.textContent = game.title;
+    this.continueButton.setAttribute('aria-label', `Continue ${game.title} on ${entry.name}`);
+    this.continueButton.hidden = false;
+  }
+
+  resumeContinue() {
+    if (!this.continue || this.busy) return;
+    const { entry, game } = this.continue;
+    this.select(entry.id);
+    this.powerOn(game.id);
+  }
+
   setActive(active) {
-    this.active = active;
+    this.active = active; if (this.attract) this.attract.wake();
     if (active) this.nav.start();
     else this.nav.stop();
     this.root.classList.toggle('wall--paused', !active);
@@ -143,15 +289,34 @@ export class ConsoleWall {
 
   // Restores the wall after a console was turned off.
   restore(consoleId) {
+    if (this.search) this.search.close();
+    if (this.settings) this.settings.close();
+    if (this.padTest) this.padTest.close();
+    if (this.history) this.history.close();
     this.root.hidden = false;
     this.root.classList.remove('is-collapsing');
     this.setActive(true);
     if (consoleId && this.entries.has(consoleId)) this.select(consoleId);
+    this.showContinue();
+    this.favouritesCard.refresh();
   }
 
   handleKey(event) {
     if (!this.active || this.busy) return;
+    if (this.padTest && this.padTest.isOpen) {
+      this.padTest.handleKey(event);
+      return;
+    }
+    if (this.settings && this.settings.isOpen) {
+      this.settings.handleKey(event);
+      return;
+    }
+    if (this.search && this.search.isOpen) {
+      this.search.handleKey(event);
+      return;
+    }
     if (event.target && /^(INPUT|TEXTAREA)$/.test(event.target.tagName)) return;
+    if (event.target && event.target.closest && event.target.closest('.stage-favourites')) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
       event.preventDefault();
       this.step(1);
@@ -165,6 +330,9 @@ export class ConsoleWall {
       this.step(-this.order.length);
     } else if (event.key === 'End') {
       this.step(this.order.length);
+    } else if (!event.ctrlKey && !event.metaKey && !event.altKey && (event.key === '/' || event.key.toLowerCase() === 's')) {
+      event.preventDefault();
+      this.openSearch();
     }
   }
 
@@ -201,7 +369,8 @@ export class ConsoleWall {
     this.stage.style.setProperty('--stage-accent', entry.accent);
     this.stage.dataset.brand = entry.brand;
     this.stage.classList.add('stage--swap');
-    window.setTimeout(() => this.stage.classList.remove('stage--swap'), 260);
+    const swapMs = this.attract && this.attract.isActive() ? 900 : 260;
+    window.setTimeout(() => this.stage.classList.remove('stage--swap'), swapMs);
 
     this.stageGlyph.innerHTML = glyphFor(entry.brand);
     this.watermark.innerHTML = glyphFor(entry.brand);
@@ -214,7 +383,7 @@ export class ConsoleWall {
     this.powerButton.setAttribute('aria-label', ready ? `Power on ${entry.name}` : `${entry.name} startup is not built yet`);
   }
 
-  async powerOn() {
+  async powerOn(startGameId = null) {
     if (this.busy || !this.selected) return;
     const entry = this.entries.get(this.selected);
     if (!entry) return;
@@ -227,11 +396,14 @@ export class ConsoleWall {
     }
     this.busy = true;
     this.setActive(false);
+    // Powering on with no game chosen resumes the console's last selected
+    // game, so Enter on the restored console picks up where you stopped.
+    const remembered = typeof startGameId === 'string' && startGameId ? startGameId : lastGame(entry.id);
     const chip = this.root.querySelector(`.console-chip[data-console="${entry.id}"]`);
     await this.collapse(chip);
     this.root.hidden = true;
     try {
-      await this.onPower(entry);
+      await this.onPower(entry, remembered);
     } finally {
       this.busy = false;
     }

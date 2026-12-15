@@ -85,6 +85,9 @@ export function ps3Markup({ entry, categories, covers }) {
         </div>
         <div class="xmb-details-actions">
           <button class="xmb-btn xmb-btn--primary" type="button" data-act="play">Play</button>
+          <button class="xmb-btn xmb-btn--gallery" type="button" data-act="gallery">Gallery</button>
+          <button class="xmb-btn xmb-btn--stats" type="button" data-act="stats">Stats</button>
+          <button class="xmb-btn xmb-btn--fav" type="button" data-act="fav" aria-pressed="false">Favourite</button>
           <button class="xmb-btn" type="button" data-act="back">Back</button>
         </div>
       </aside>

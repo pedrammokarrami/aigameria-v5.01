@@ -1,0 +1,259 @@
+/* The wall's shortcut reference sheet: a dark glass panel with three
+   columns of keys and gamepad buttons drawn as key caps, one scrolling
+   column on phones. */
+
+.wall-help {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  display: grid;
+  place-items: center;
+  padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+}
+
+.wall-help[hidden] {
+  display: none;
+}
+
+.wall-help-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(44, 112, 190, 0.22), rgba(3, 8, 16, 0) 65%),
+    rgba(2, 7, 15, 0.76);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+  animation: sh-fade 0.2s ease both;
+}
+
+@keyframes sh-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.wall-help-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(860px, 100%);
+  max-height: min(88vh, 760px);
+  max-height: min(88dvh, 760px);
+  overflow: hidden;
+  padding: 14px 0 0;
+  border-radius: 26px;
+  border: 1px solid rgba(170, 225, 255, 0.22);
+  background: linear-gradient(160deg, rgba(190, 235, 255, 0.13) 0%, rgba(90, 150, 210, 0.05) 44%, rgba(8, 22, 40, 0.7) 100%);
+  box-shadow: 0 40px 90px rgba(0, 6, 16, 0.62), inset 0 1px 0 rgba(230, 250, 255, 0.28);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  outline: none;
+  animation: sh-pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes sh-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sr-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 16px 12px 20px;
+  border-bottom: 1px solid rgba(160, 220, 255, 0.14);
+}
+
+.sr-head h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(236, 248, 255, 0.92);
+}
+
+.sr-sub {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(180, 220, 250, 0.68);
+}
+
+.sr-close {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 214, 255, 0.22);
+  background: linear-gradient(180deg, rgba(20, 42, 68, 0.6), rgba(7, 17, 30, 0.7));
+  color: rgba(234, 247, 255, 0.88);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.18s ease;
+}
+
+.sr-close:hover {
+  border-color: rgba(180, 228, 255, 0.42);
+}
+
+.sr-cols {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px 16px 18px;
+  scrollbar-width: none;
+}
+
+.sr-cols::-webkit-scrollbar {
+  display: none;
+}
+
+.sr-col {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(150, 214, 255, 0.14);
+  background: rgba(6, 16, 28, 0.5);
+}
+
+.sr-col h3 {
+  margin: 0 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(170, 218, 255, 0.75);
+}
+
+.sr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sr-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(160, 220, 255, 0.08);
+}
+
+.sr-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sr-action {
+  font-size: 12px;
+  font-weight: 650;
+  color: #f2fbff;
+}
+
+.sr-caps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.sr-key,
+.sr-pad-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Keyboard key cap: a pale top over a darker skirt. */
+.sr-key {
+  border: 1px solid rgba(170, 226, 255, 0.5);
+  background: linear-gradient(180deg, rgba(226, 246, 255, 0.95) 0%, rgba(150, 212, 248, 0.9) 45%, rgba(86, 156, 210, 0.9) 100%);
+  color: #04121f;
+  box-shadow: 0 2px 0 rgba(8, 26, 44, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Gamepad button cap: a darker glass pill with a lit rim. */
+.sr-pad-key {
+  border: 1px solid rgba(150, 214, 255, 0.4);
+  background: linear-gradient(180deg, rgba(24, 52, 84, 0.95), rgba(8, 20, 36, 0.95));
+  color: #d9ecff;
+  box-shadow: 0 2px 0 rgba(2, 10, 20, 0.8), inset 0 1px 0 rgba(210, 240, 255, 0.25);
+}
+
+.sr-close:focus-visible,
+.wall-help-open:focus-visible {
+  outline: 2px solid #8fdcff;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------- mobile: one column */
+
+@media (max-width: 760px) {
+  .wall-help {
+    place-items: start center;
+    padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .wall-help-panel {
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 18px;
+    padding-top: 10px;
+  }
+
+  .sr-head {
+    padding: 2px 12px 10px 14px;
+  }
+
+  .sr-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 10px 14px;
+  }
+
+  .sr-col {
+    padding: 10px;
+  }
+}
+
+.reduce-motion .wall-help-backdrop,
+.reduce-motion .wall-help-panel {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-help-backdrop,
+  .wall-help-panel {
+    animation: none;
+  }
+}

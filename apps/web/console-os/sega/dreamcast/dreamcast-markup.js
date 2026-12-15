@@ -83,6 +83,9 @@ export function dreamcastMarkup({ entry, sections, games, covers }) {
             <dl class="dc-details-grid"></dl>
             <div class="dc-details-actions">
               <button type="button" class="dc-btn dc-btn--go" data-act="play">Play</button>
+              <button type="button" class="dc-btn dc-btn--gallery" data-act="gallery">Gallery</button>
+              <button type="button" class="dc-btn dc-btn--stats" data-act="stats">Stats</button>
+              <button type="button" class="dc-btn dc-btn--fav" data-act="fav" aria-pressed="false">Favourite</button>
               <button type="button" class="dc-btn" data-act="back">Back</button>
             </div>
           </div>

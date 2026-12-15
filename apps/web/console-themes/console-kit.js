@@ -6,6 +6,11 @@
 
 import { searchGames } from '../game-library/library.js';
 import { createGamepadNav } from './input.js';
+import { rememberGame, lastGame } from './memory.js';
+import { toggleFavourite, paintFavourite } from '../game-library/favourites.js';
+import { createGallery } from './console-gallery.js';
+import { createGenreFilter } from './console-genres.js';
+import { createStats } from './console-stats.js';
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 
@@ -40,6 +45,9 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
           <dl class="ck-grid"></dl>
           <div class="ck-actions">
             <button type="button" class="ck-btn ck-btn--go" data-ck="play">Play</button>
+            <button type="button" class="ck-btn ck-btn--gallery" data-ck="gallery">Gallery</button>
+            <button type="button" class="ck-btn ck-btn--stats" data-ck="stats">Stats</button>
+            <button type="button" class="ck-btn ck-btn--fav" data-ck="fav" aria-pressed="false">Favourite</button>
             <button type="button" class="ck-btn" data-ck="back">Back</button>
           </div>
         </div>
@@ -50,6 +58,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
         <input class="ck-search-input" type="search" placeholder="Search games" autocomplete="off" spellcheck="false" aria-label="Search games">
         <button class="ck-btn" type="button" data-ck="back">Back</button>
       </div>
+      <div class="ck-genres" role="group" aria-label="Filter by genre"></div>
       <ul class="ck-results" role="listbox"></ul>
       <p class="ck-empty" hidden>No games match that search.</p>
     </div>
@@ -73,6 +82,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     grid: wrap.querySelector('.ck-grid'),
     search: wrap.querySelector('.ck-search'),
     input: wrap.querySelector('.ck-search-input'),
+    genres: wrap.querySelector('.ck-genres'),
     results: wrap.querySelector('.ck-results'),
     empty: wrap.querySelector('.ck-empty'),
     launch: wrap.querySelector('.ck-launch'),
@@ -80,6 +90,36 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     launchTitle: wrap.querySelector('.ck-launch-title'),
     toast: wrap.querySelector('.ck-toast'),
   };
+
+  const gallery = createGallery({
+    host,
+    entry,
+    games,
+    covers,
+    getIndex: () => {
+      const id = state.detailsGame ? state.detailsGame.id : lastGame(entry.id);
+      const found = games.findIndex((game) => game.id === id);
+      return found >= 0 ? found : 0;
+    },
+    onOpen: () => {
+      if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur();
+      el.details.hidden = true;
+      el.search.hidden = true;
+      state.overlay = 'gallery';
+    },
+    onDetails: (game) => openDetails(game),
+    onClose: () => {
+      if (state.overlay === 'gallery') state.overlay = null;
+    },
+    openOnPad: false,
+  });
+
+  const genres = createGenreFilter({ games, row: el.genres, onChange: () => renderResults(el.input.value) });
+  const stats = createStats({
+    host, entry, games, covers, canOpen: () => !state.overlay, openOnPad: false,
+    onOpen: () => { if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur(); el.details.hidden = true; el.search.hidden = true; state.overlay = 'stats'; },
+    onClose: () => { if (state.overlay === 'stats') state.overlay = null; },
+  });
 
   function toast(text) {
     el.toast.textContent = text;
@@ -91,6 +131,8 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   }
 
   function closeOverlay() {
+    gallery.close({ notify: false });
+    stats.close({ notify: false });
     if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur();
     state.overlay = null;
     el.details.hidden = true;
@@ -100,6 +142,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   function openDetails(game) {
     if (!game || state.destroyed) return;
     closeOverlay();
+    rememberGame(entry.id, game.id);
     state.detailsGame = game;
     state.overlay = 'details';
     el.art.src = covers.get(game.id);
@@ -116,6 +159,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     el.details.hidden = false;
+    paintFavourite(el.details, entry.id, game.id);
   }
 
   function openSearch() {
@@ -124,13 +168,17 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     state.overlay = 'search';
     el.search.hidden = false;
     el.input.value = '';
+    genres.reset();
     renderResults('');
     window.setTimeout(() => el.input.focus(), 40);
   }
 
   function renderResults(query) {
-    state.results = searchGames(games, query);
+    state.results = searchGames(games, query).filter((game) => genres.matches(game));
     state.resultIndex = 0;
+    el.empty.textContent = genres.isAll()
+      ? 'No games match that search.'
+      : `No ${genres.active} games match that search.`;
     el.empty.hidden = state.results.length > 0;
     el.results.innerHTML = state.results
       .map(
@@ -209,11 +257,30 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     return true;
   }
 
+  function openGallery() {
+    if (state.destroyed || state.launching || !games.length) return;
+    closeOverlay();
+    gallery.open();
+  }
+
+  function openStats() {
+    if (state.destroyed || state.launching || !games.length) return;
+    closeOverlay();
+    stats.open();
+  }
+
   function handlePad(name) {
-    if (!state.overlay) return false;
+    if (state.overlay === 'stats') { stats.handlePad(name); return true; }
+    if (state.overlay === 'gallery') { gallery.handlePad(name); return true; }
+    if (!state.overlay) {
+      if (name === 'y' && games.length && !state.launching) { openGallery(); return true; }
+      if (name === 'lb' && games.length && !state.launching) { openStats(); return true; }
+      return false;
+    }
     if (state.overlay === 'search') {
       if (name === 'down') highlightResult(state.resultIndex + 1);
       else if (name === 'up') highlightResult(state.resultIndex - 1);
+      else if (name === 'lb' || name === 'rb') genres.step(name === 'lb' ? -1 : 1);
       else if (name === 'a' && state.results[state.resultIndex]) chooseResult(state.results[state.resultIndex]);
       else if (name === 'b') closeOverlay();
       return true;
@@ -237,6 +304,12 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     if (action) {
       if (action.dataset.ck === 'play') startLaunch();
       else if (action.dataset.ck === 'back') closeOverlay();
+      else if (action.dataset.ck === 'gallery') openGallery();
+      else if (action.dataset.ck === 'stats') openStats();
+      else if (action.dataset.ck === 'fav' && state.detailsGame) {
+        toggleFavourite(entry.id, state.detailsGame.id);
+        paintFavourite(el.details, entry.id, state.detailsGame.id);
+      }
       return;
     }
     const result = event.target.closest('.ck-result');
@@ -282,6 +355,8 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
       state.destroyed = true;
       clearTimeout(launchTimer);
       clearTimeout(toastTimer);
+      gallery.destroy();
+      stats.destroy();
       host.removeEventListener('click', onHostClick);
       wrap.remove();
     },

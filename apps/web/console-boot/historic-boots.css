@@ -1,0 +1,717 @@
+/* Historical startups: Atari, NEC, SNK, 3DO, Bandai, Commodore and MSX.
+   One section per system, each with its own keyframes. */
+
+/* ------------------------------------------------------------ Atari 2600 */
+
+.boot--atari2600 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  background: #0a0705;
+  text-align: center;
+}
+
+.boot-2600-fuji {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 54px;
+}
+
+.boot-2600-fuji span {
+  display: block;
+  width: 12px;
+  background: #ff7a1a;
+  border-radius: 3px 3px 0 0;
+  transform-origin: bottom;
+  opacity: 0;
+  animation: fuji-rise 2.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.boot-2600-fuji span:nth-child(1) { height: 70%; animation-delay: 0.05s; }
+.boot-2600-fuji span:nth-child(2) { height: 100%; animation-delay: 0.18s; }
+.boot-2600-fuji span:nth-child(3) { height: 70%; animation-delay: 0.31s; }
+
+@keyframes fuji-rise {
+  0%, 8% { opacity: 0; transform: scaleY(0); }
+  30% { opacity: 1; transform: scaleY(1); }
+  86% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1.06); }
+}
+
+.boot-2600-word {
+  margin: 0;
+  font: 800 clamp(24px, 5vw, 40px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.08em;
+  color: #fff3e2;
+  opacity: 0;
+  animation: boot-rise 2.3s ease both 0.15s;
+}
+
+.boot-2600-sub {
+  margin: 0;
+  font: 600 11px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.3em;
+  color: #ff9d4d;
+  opacity: 0;
+  animation: boot-rise 2.3s ease both 0.3s;
+}
+
+/* ------------------------------------------------------------ Atari 5200 */
+
+.boot--atari5200 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #d6dae0, #aeb5be);
+}
+
+.boot-5200-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 34px;
+  border-radius: 8px;
+  border: 1px solid #7c848e;
+  background: linear-gradient(180deg, #e9edf1, #c4cad2);
+  box-shadow: 0 18px 40px rgba(40, 50, 64, 0.35);
+  opacity: 0;
+  animation: boot-rise 2.4s ease both;
+}
+
+.boot-5200-word {
+  margin: 0;
+  font: 800 clamp(22px, 4.4vw, 36px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.06em;
+  color: #1d232b;
+}
+
+.boot-5200-word b {
+  color: #e05a00;
+}
+
+.boot-5200-sub {
+  margin: 0;
+  font: 700 10.5px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.34em;
+  color: #5a646e;
+}
+
+.boot-5200-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.boot-5200-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e05a00;
+  display: block;
+  animation: dot-pulse 1.1s ease-in-out infinite;
+}
+
+.boot-5200-dots i:nth-child(2) { animation-delay: 0.12s; }
+.boot-5200-dots i:nth-child(3) { animation-delay: 0.24s; }
+.boot-5200-dots i:nth-child(4) { animation-delay: 0.36s; }
+
+@keyframes dot-pulse {
+  50% { opacity: 0.3; }
+}
+
+/* ------------------------------------------------------------ Atari 7800 */
+
+.boot--atari7800 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  overflow: hidden;
+  gap: 8px;
+  background: #0b0b0f;
+  text-align: center;
+}
+
+.boot-7800-sweep {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d92b2b, #ff6a6a, #d92b2b, transparent);
+  transform: scaleX(0);
+  animation: sweep-7800 2.4s ease both;
+}
+
+@keyframes sweep-7800 {
+  0% { transform: scaleX(0); opacity: 0; }
+  20% { transform: scaleX(1); opacity: 1; }
+  80% { transform: scaleX(1); opacity: 0.9; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+.boot-7800-word {
+  position: relative;
+  margin: 0;
+  font: 800 clamp(22px, 4.6vw, 36px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.1em;
+  color: #f4f4f6;
+  opacity: 0;
+  animation: boot-rise 2.4s ease both 0.1s;
+}
+
+.boot-7800-word b {
+  color: #ff3b3b;
+}
+
+.boot-7800-sub {
+  position: relative;
+  margin: 0;
+  font: 700 10.5px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.34em;
+  color: #d92b2b;
+  opacity: 0;
+  animation: boot-rise 2.4s ease both 0.25s;
+}
+
+/* --------------------------------------------------------------------- Lynx */
+
+.boot--lynx {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #080a0e;
+}
+
+.boot-lynx-lcd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(72vw, 420px);
+  aspect-ratio: 16 / 9;
+  justify-content: center;
+  border-radius: 12px;
+  border: 3px solid #1e2630;
+  background: linear-gradient(160deg, #1a1206, #0a0703 70%);
+  box-shadow: 0 0 40px rgba(255, 170, 60, 0.25);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  opacity: 0;
+  animation: lcd-blink 2.3s ease both;
+}
+
+.boot-lynx-lcd span {
+  font: 800 clamp(26px, 5vw, 42px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.3em;
+  color: #ffb03b;
+}
+
+.boot-lynx-lcd small {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  color: #8a6a3c;
+}
+
+@keyframes lcd-blink {
+  0% { opacity: 0; filter: brightness(3); }
+  10% { opacity: 0.5; }
+  16% { opacity: 0; }
+  24% { opacity: 1; filter: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ------------------------------------------------------------------- Jaguar */
+
+.boot--jaguar {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #08080c;
+  text-align: center;
+}
+
+.boot-jag-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: jag-slam 2.3s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.boot-jag-word {
+  font: 900 clamp(34px, 8vw, 64px) / 1 "Arial Black", Impact, sans-serif;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #ff2a2a;
+  text-shadow: 0 0 30px rgba(255, 42, 42, 0.5);
+}
+
+.boot-jag-bit {
+  padding: 3px 10px;
+  background: #f2c200;
+  color: #1a1200;
+  font: 800 11px/1.3 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.2em;
+}
+
+@keyframes jag-slam {
+  0% { opacity: 0; transform: scale(1.8); }
+  16% { opacity: 1; transform: scale(1); }
+  82% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.98); }
+}
+
+/* ---------------------------------------------------------------- PC Engine */
+
+.boot--pcengine {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  overflow: hidden;
+  gap: 8px;
+  background: #f2efe6;
+  color: #17130e;
+  text-align: center;
+}
+
+.boot-pce-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34%;
+  height: 66px;
+  background: linear-gradient(90deg, #e63946, #c1121f);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: pce-band 2.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pce-band {
+  0% { transform: scaleX(0); opacity: 1; }
+  26% { transform: scaleX(1); opacity: 1; }
+  86% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+.boot-pce-word {
+  position: relative;
+  margin: 0;
+  font: 800 clamp(24px, 5vw, 42px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  opacity: 0;
+  animation: boot-rise 2.3s ease both 0.2s;
+}
+
+.boot-pce-sub {
+  position: relative;
+  margin: 70px 0 0;
+  font: 700 11px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.32em;
+  color: #c1121f;
+  opacity: 0;
+  animation: boot-rise 2.3s ease both 0.35s;
+}
+
+/* ----------------------------------------------------------- TurboGrafx-16 */
+
+.boot--turbografx16 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  background: #0b0b0e;
+  text-align: center;
+}
+
+.boot-tg-word {
+  margin: 0;
+  font: 800 clamp(22px, 4.8vw, 38px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.06em;
+  color: #ff9d2e;
+  opacity: 0;
+  animation: boot-rise 2.3s ease both;
+}
+
+.boot-tg-line {
+  width: min(50vw, 280px);
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff9d2e, #fff3e0, #ff9d2e);
+  transform: scaleX(0);
+  animation: tg-line 2.3s ease both;
+}
+
+@keyframes tg-line {
+  0%, 20% { transform: scaleX(0); }
+  50% { transform: scaleX(1); }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.boot-tg-sub {
+  margin: 0;
+  font: 700 10.5px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.4em;
+  color: #f4f4f6;
+  opacity: 0;
+  animation: boot-rise 2.3s ease both 0.25s;
+}
+
+/* ------------------------------------------------------------------ Neo Geo */
+
+.boot--neogeo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  background: #050506;
+  text-align: center;
+}
+
+.boot-ng-word {
+  margin: 0;
+  font: 900 clamp(34px, 8vw, 64px) / 1 "Arial Black", Impact, sans-serif;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #f4f4f4;
+  opacity: 0;
+  animation: ng-in 2.4s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.boot-ng-word b {
+  color: #ff3b30;
+}
+
+.boot-ng-sub {
+  margin: 0;
+  font: 700 10.5px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.4em;
+  color: #ffd23b;
+  opacity: 0;
+  animation: boot-rise 2.4s ease both 0.25s;
+}
+
+@keyframes ng-in {
+  0% { opacity: 0; transform: scale(1.5); }
+  18% { opacity: 1; transform: scale(1); }
+  84% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; }
+}
+
+/* ----------------------------------------------------------- Neo Geo Pocket */
+
+.boot--neogeopocket {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0a0a0c;
+}
+
+.boot-ngp-lcd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: min(70vw, 400px);
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  border: 3px solid #1c1c22;
+  background: linear-gradient(165deg, #d4dcc6, #b9c2a8 70%);
+  box-shadow: inset 0 0 22px rgba(20, 30, 10, 0.45);
+  color: #1c2414;
+  opacity: 0;
+  animation: lcd-blink 2.2s ease both;
+}
+
+.boot-ngp-lcd span {
+  font: 800 clamp(22px, 4.4vw, 34px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.14em;
+}
+
+.boot-ngp-lcd small {
+  font: 700 9px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.4em;
+  color: #b3261e;
+}
+
+/* ---------------------------------------------------------------------- 3DO */
+
+.boot--3do {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  background: #0c0a18;
+  text-align: center;
+}
+
+.boot-3do-orb {
+  width: clamp(70px, 14vmin, 110px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 90deg, #ff4d9d, #2ed0c8, #4f6cff, #ff4d9d);
+  box-shadow: 0 0 44px rgba(255, 77, 157, 0.35), 0 0 44px rgba(46, 208, 200, 0.25);
+  opacity: 0;
+  animation: orb-3do 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes orb-3do {
+  0% { opacity: 0; transform: scale(0.3) rotate(-180deg); }
+  30% { opacity: 1; transform: scale(1) rotate(0deg); }
+  84% { opacity: 1; transform: scale(1) rotate(160deg); }
+  100% { opacity: 0; transform: scale(1.1) rotate(200deg); }
+}
+
+.boot-3do-word {
+  margin: 0;
+  font: 800 clamp(26px, 5.4vw, 46px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.2em;
+  color: #ffffff;
+  opacity: 0;
+  animation: boot-rise 2.4s ease both 0.2s;
+}
+
+.boot-3do-sub {
+  margin: 0;
+  font: 700 10px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.34em;
+  color: #2ed0c8;
+  opacity: 0;
+  animation: boot-rise 2.4s ease both 0.32s;
+}
+
+/* ---------------------------------------------------------------- WonderSwan */
+
+.boot--wonderswan {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #dfe4ea;
+}
+
+.boot-ws-frame {
+  display: grid;
+  place-items: center;
+  width: min(40vw, 170px);
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  border: 3px solid #b9c2ce;
+  background: linear-gradient(170deg, #f4f7fa, #d6dde6);
+  box-shadow: 0 22px 50px rgba(50, 70, 100, 0.3);
+  opacity: 0;
+  animation: ws-in 2.2s ease both;
+}
+
+.boot-ws-frame span {
+  font: 800 11px/1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.28em;
+  color: #1a6fd8;
+  writing-mode: vertical-rl;
+}
+
+@keyframes ws-in {
+  0% { opacity: 0; transform: translateY(16px); }
+  24% { opacity: 1; transform: none; }
+  84% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ------------------------------------------------------------- Commodore 64 */
+
+.boot--c64 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #4038e0;
+  color: #a8b8ff;
+  font-family: "Courier New", monospace;
+}
+
+.boot-c64-screen {
+  width: 100%;
+  height: 100%;
+  padding: 12vmin 10vmin;
+  box-shadow: inset 0 0 0 6vmin #7b8cff;
+  font: 700 clamp(11px, 2vw, 17px) / 1.7 "Courier New", monospace;
+  opacity: 0;
+  animation: boot-rise 2.6s ease both;
+}
+
+.boot-c64-screen p {
+  margin: 0;
+}
+
+.boot-c64-screen i {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 2px;
+  background: #a8b8ff;
+  vertical-align: text-bottom;
+  animation: cursor-blink 0.9s steps(2) infinite;
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+/* -------------------------------------------------------------------- Amiga */
+
+.boot--amiga {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #c8c8c8;
+}
+
+.boot-amiga-screen {
+  width: min(74vw, 420px);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 5px solid #111111;
+  background: #dcdcdc;
+  opacity: 0;
+  animation: amiga-in 2.4s ease both;
+}
+
+.boot-amiga-disc {
+  width: 64px;
+  height: 64px;
+  border-radius: 4px;
+  border: 3px solid #111111;
+  background: linear-gradient(160deg, #ffffff 0 46%, #111111 46% 54%, #ffffff 54% 100%);
+  animation: amiga-slide 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.boot-amiga-screen p {
+  margin: 0;
+  font: 800 18px/1 "Courier New", monospace;
+  letter-spacing: 0.3em;
+  color: #111111;
+}
+
+@keyframes amiga-in {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  84% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes amiga-slide {
+  0% { transform: translateY(-90px); opacity: 0; }
+  34% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------- MSX */
+
+.boot--msx {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #00008c;
+  color: #ffffff;
+  font-family: "Courier New", monospace;
+}
+
+.boot-msx-screen {
+  text-align: center;
+  opacity: 0;
+  animation: boot-rise 2.4s ease both;
+}
+
+.boot-msx-word {
+  margin: 0 0 8px;
+  font: 900 clamp(34px, 7vw, 56px) / 1 "Courier New", monospace;
+  letter-spacing: 0.2em;
+  color: #ffffff;
+}
+
+.boot-msx-basic {
+  margin: 0 0 14px;
+  font: 700 clamp(11px, 2vw, 15px) / 1 "Courier New", monospace;
+  letter-spacing: 0.18em;
+}
+
+.boot-msx-ready {
+  margin: 0;
+  font: 700 clamp(12px, 2.2vw, 16px) / 1 "Courier New", monospace;
+  letter-spacing: 0.1em;
+}
+
+.boot-msx-ready i {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 3px;
+  background: #ffffff;
+  vertical-align: text-bottom;
+  animation: cursor-blink 0.9s steps(2) infinite;
+}
+
+/* ------------------------------------------------------ shared + reduced */
+
+@keyframes boot-rise {
+  0% { opacity: 0; transform: translateY(8px); }
+  20% { opacity: 1; transform: none; }
+  84% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.boot--atari2600.boot--reduced .boot-2600-fuji span,
+.boot--atari2600.boot--reduced .boot-2600-word,
+.boot--atari2600.boot--reduced .boot-2600-sub,
+.boot--atari5200.boot--reduced .boot-5200-panel,
+.boot--atari7800.boot--reduced .boot-7800-word,
+.boot--atari7800.boot--reduced .boot-7800-sub,
+.boot--lynx.boot--reduced .boot-lynx-lcd,
+.boot--jaguar.boot--reduced .boot-jag-panel,
+.boot--pcengine.boot--reduced .boot-pce-word,
+.boot--pcengine.boot--reduced .boot-pce-sub,
+.boot--turbografx16.boot--reduced .boot-tg-word,
+.boot--turbografx16.boot--reduced .boot-tg-line,
+.boot--turbografx16.boot--reduced .boot-tg-sub,
+.boot--neogeo.boot--reduced .boot-ng-word,
+.boot--neogeo.boot--reduced .boot-ng-sub,
+.boot--neogeopocket.boot--reduced .boot-ngp-lcd,
+.boot--3do.boot--reduced .boot-3do-orb,
+.boot--3do.boot--reduced .boot-3do-word,
+.boot--3do.boot--reduced .boot-3do-sub,
+.boot--wonderswan.boot--reduced .boot-ws-frame,
+.boot--c64.boot--reduced .boot-c64-screen,
+.boot--amiga.boot--reduced .boot-amiga-screen,
+.boot--amiga.boot--reduced .boot-amiga-disc,
+.boot--msx.boot--reduced .boot-msx-screen {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}

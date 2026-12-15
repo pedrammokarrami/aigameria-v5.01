@@ -1,0 +1,49 @@
+/* Idle attract mode: the top bar dims to just the brand and the stage card
+   fades slowly as the selection drifts through the catalog on its own. The
+   glass glow stays. */
+
+.wall--attract .wall-top {
+  justify-content: center;
+}
+
+.wall--attract .wall-return,
+.wall--attract .wall-top-actions {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.wall--attract .wall-return {
+  left: 2px;
+}
+
+.wall--attract .wall-top-actions {
+  right: 2px;
+}
+
+.wall--attract .wall-brand {
+  display: block;
+  margin: 0 auto;
+  opacity: 0.92;
+}
+
+.wall--attract .stage-card {
+  transition: transform 0.9s ease, opacity 0.9s ease;
+}
+
+.wall--attract .stage--swap .stage-card {
+  opacity: 0.36;
+  transform: translateY(12px) scale(0.975);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.wall--attract .stage-holo {
+  opacity: 1;
+}
+
+.wall--attract .stage-power,
+.wall--attract .stage-continue {
+  opacity: 0.55;
+  transition: opacity 0.5s ease;
+}

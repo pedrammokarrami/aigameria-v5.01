@@ -5,47 +5,17 @@
 
 import { createMockGame } from './mock-game.js';
 import { createGamepadNav, padName } from '../console-themes/input.js';
+import { touchControlsOn, setTouchControls } from '../console-themes/settings.js';
 import { coverFor } from '../game-library/cover-art.js';
+import { keymap, actionForCode, keyLabel } from './keymap.js';
+import { createKeyTest } from './keytest.js';
+import { createPhotoMode } from './photo.js';
+import { createAmbience } from './ambience.js';
 
 const SLOTS = [1, 2, 3];
 const SAVE_PREFIX = 'aigameria.console.save.';
-const TOUCH_KEY = 'aigameria.console.touch';
-
-const KEY_ACTIONS = {
-  ArrowLeft: 'left',
-  KeyA: 'left',
-  ArrowRight: 'right',
-  KeyD: 'right',
-  ArrowUp: 'up',
-  KeyW: 'up',
-  ArrowDown: 'down',
-  KeyS: 'down',
-  Enter: 'action',
-  Space: 'action',
-  KeyZ: 'action',
-  KeyX: 'action',
-};
 
 const PAD_ACTIONS = { left: 'left', right: 'right', up: 'up', down: 'down', a: 'action' };
-
-function readTouchPref() {
-  try {
-    const raw = localStorage.getItem(TOUCH_KEY);
-    if (raw === '1') return true;
-    if (raw === '0') return false;
-  } catch (error) {
-    /* fall through to the pointer check */
-  }
-  return window.matchMedia('(pointer: coarse)').matches;
-}
-
-function writeTouchPref(on) {
-  try {
-    localStorage.setItem(TOUCH_KEY, on ? '1' : '0');
-  } catch (error) {
-    /* the preference does not persist */
-  }
-}
 
 function formatSaved(timestamp) {
   const date = new Date(timestamp);
@@ -72,7 +42,7 @@ export class Player {
     this.nav = null;
     this.toastTimer = 0;
     this.statusTimer = 0;
-    this.touchOn = readTouchPref();
+    this.touchOn = touchControlsOn();
     this.onKeyDown = this.handleKeyDown.bind(this);
     this.onKeyUp = this.handleKeyUp.bind(this);
     this.onBlur = this.releaseAll.bind(this);
@@ -98,6 +68,7 @@ export class Player {
             <button type="button" data-act="save">Save State</button>
             <button type="button" data-act="load">Load State</button>
             <button type="button" data-act="settings">Controller</button>
+            <button type="button" data-act="photo" aria-label="Photo mode">Camera</button>
             <button type="button" data-act="fullscreen" aria-label="Toggle fullscreen">Fullscreen</button>
             <button type="button" data-act="exit" class="player-exit">Exit Game</button>
           </div>
@@ -137,6 +108,9 @@ export class Player {
     this.nav = createGamepadNav((event) => this.handlePad(event));
     this.nav.start();
     this.applyTouchVisibility();
+    this.keyTest = createKeyTest({ root: this.el.root, onClose: () => this.handleKeyTestClosed() });
+    this.ambience = createAmbience({ root: this.el.root, game: this.game, isSilent: () => Boolean(this.panel) || (this.photo && this.photo.isOpen) || (this.keyTest && this.keyTest.isOpen) });
+    this.photo = createPhotoMode({ root: this.el.root, canvas: this.el.canvas, entry: this.entry, game: this.game, onOpen: () => { this.releaseAll(); if (this.panel) { this.panel = null; this.el.panel.hidden = true; this.el.panel.innerHTML = ''; } this.mock.setPaused(true); }, onClose: () => { if (!this.destroyed) { this.mock.setPaused(false); this.releaseAll(); } } });
     this.statusTimer = window.setInterval(() => this.refreshPanelStatus(), 800);
   }
 
@@ -148,6 +122,7 @@ export class Player {
       if (!button) return;
       const act = button.dataset.act;
       if (act === 'fullscreen') this.toggleFullscreen();
+      else if (act === 'photo' && this.photo) this.photo.toggle();
       else if (act === 'exit') this.openPanel('exit');
       else this.openPanel(act);
     });
@@ -184,13 +159,32 @@ export class Player {
 
   handleKeyDown(event) {
     if (this.destroyed) return;
+    if (this.keyTest && this.keyTest.isOpen) {
+      this.keyTest.handleKey(event);
+      return;
+    }
+    if (this.photo && this.photo.isOpen) {
+      this.photo.handleKey(event);
+      return;
+    }
     if (event.target && /^(INPUT|TEXTAREA)$/.test(event.target.tagName)) return;
-    if (event.code === 'Escape') {
+    if (event.code === 'KeyP' && !event.repeat) {
+      event.preventDefault();
+      if (this.photo) this.photo.toggle();
+      return;
+    }
+    const keys = keymap();
+    if (event.code === keys.pause) {
       event.preventDefault();
       this.togglePause();
       return;
     }
-    const action = KEY_ACTIONS[event.code];
+    if (event.code === 'Escape' && this.panel) {
+      event.preventDefault();
+      this.closePanel();
+      return;
+    }
+    const action = actionForCode(event.code, keys);
     if (!action) return;
     event.preventDefault();
     this.input[action] = true;
@@ -198,6 +192,11 @@ export class Player {
   }
 
   handleKeyUp(event) {
+    if (this.photo && this.photo.isOpen) return;
+    if (this.keyTest && this.keyTest.isOpen) {
+      this.keyTest.handleKeyUp(event);
+      return;
+    }
     const action = this.heldKeys.get(event.code);
     if (!action) return;
     this.heldKeys.delete(event.code);
@@ -214,9 +213,23 @@ export class Player {
 
   handlePad(event) {
     if (this.destroyed) return;
+    if (this.keyTest && this.keyTest.isOpen) {
+      if (event.type === 'press' && (event.name === 'b' || event.name === 'back' || event.name === 'start')) {
+        this.keyTest.close();
+      }
+      return;
+    }
+    if (this.photo && this.photo.isOpen) {
+      this.photo.handlePad(event);
+      return;
+    }
     if (this.panel) {
       if (event.type === 'press' && (event.name === 'b' || event.name === 'start')) this.closePanel();
       else if (event.type === 'press' && event.name === 'a') this.closePanel();
+      return;
+    }
+    if (event.type === 'press' && event.name === 'x') {
+      if (this.photo) this.photo.toggle();
       return;
     }
     if (event.type === 'press' && (event.name === 'b' || event.name === 'start')) {
@@ -282,16 +295,21 @@ export class Player {
         <ul class="save-slots">${rows}</ul>`;
     }
     if (kind === 'settings') {
+      const keys = keymap();
       return `<div class="panel-head"><h2>Controller Settings</h2>${close}</div>
         <div class="panel-row">
           <div><strong>Touch controls</strong><span>On-screen pad and buttons</span></div>
           <button type="button" class="panel-toggle${this.touchOn ? ' is-on' : ''}" data-panel-act="touch" aria-pressed="${this.touchOn}">${this.touchOn ? 'On' : 'Off'}</button>
         </div>
         <div class="panel-row">
+          <div><strong>Keyboard</strong><span>Test every key and remap the actions</span></div>
+          <button type="button" class="panel-toggle" data-panel-act="keytest">Remap</button>
+        </div>
+        <div class="panel-row">
           <div><strong>Gamepad</strong><span class="panel-pad">${padName() || 'No gamepad connected'}</span></div>
         </div>
         <div class="panel-legend">
-          <p><strong>Keyboard</strong> Arrows or WASD move &#183; Enter or Z acts &#183; Esc pauses</p>
+          <p><strong>Keyboard</strong> ${esc(keyLabel(keys.left))} ${esc(keyLabel(keys.right))} ${esc(keyLabel(keys.up))} ${esc(keyLabel(keys.down))} move &#183; ${esc(keyLabel(keys.action))} acts &#183; ${esc(keyLabel(keys.pause))} pauses</p>
           <p><strong>Gamepad</strong> D-pad or left stick moves &#183; A acts &#183; B or Start pauses</p>
           <p><strong>Touch</strong> D-pad left &#183; A acts &#183; B pauses</p>
         </div>`;
@@ -324,7 +342,7 @@ export class Player {
     if (action === 'close') this.closePanel();
     else if (action === 'touch') {
       this.touchOn = !this.touchOn;
-      writeTouchPref(this.touchOn);
+      setTouchControls(this.touchOn);
       this.applyTouchVisibility();
       this.el.panel.innerHTML = this.panelMarkup('settings');
     } else if (action === 'save') this.saveSlot(Number(slot));
@@ -334,6 +352,20 @@ export class Player {
     else if (action === 'open-load') this.openPanel('load');
     else if (action === 'open-settings') this.openPanel('settings');
     else if (action === 'open-exit') this.openPanel('exit');
+    else if (action === 'keytest') this.openKeyTest();
+  }
+
+  openKeyTest() {
+    if (!this.keyTest || this.keyTest.isOpen) return;
+    this.releaseAll();
+    this.mock.setPaused(true);
+    if (this.panel) { this.panel = null; this.el.panel.hidden = true; this.el.panel.innerHTML = ''; }
+    this.keyTest.open();
+  }
+
+  handleKeyTestClosed() {
+    if (this.destroyed) return;
+    this.openPanel('settings');
   }
 
   saveSlot(slot) {
@@ -401,6 +433,9 @@ export class Player {
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
+    if (this.keyTest) this.keyTest.close();
+    if (this.photo) this.photo.close({ notify: false });
+    if (this.ambience) this.ambience.destroy();
     if (this.nav) this.nav.stop();
     if (this.mock) this.mock.stop();
     clearTimeout(this.toastTimer);

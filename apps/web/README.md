@@ -24,8 +24,20 @@ console-catalog/
 console-themes/
   app.js                       wall -> startup -> environment -> player
   wall.js                      the wall: rails, stage, selection, collapse
+  wall-search.js               search every console's games from the wall
+  wall-favourites.js           the Favourites card under the stage
+  wall-attract.js              idle attract mode: drift, fade, wake on input
+  wall-history.js              play history screen from the wall
+  wall-help.js                 shortcut reference sheet (keys and pad caps)
+  wall-clock.js                clock card and world-clock sheet in the top bar
+  wall-settings.js             the settings drawer: switches and clear actions
+  pad-test.js                  controller test and remap screen
+  padmap.js                    per-controller button maps in localStorage
+  settings.js                  preferences and data clearing, localStorage backed
+  backup.js                    one-file export and validated import of all data
+  memory.js                    last console, focused item and last game per console
   input.js                     gamepad presses shared by every view
-  base.css, logos.css, wall.css, entry.css
+  base.css, logos.css, wall.css, wall-favourites.css, wall-search.css, wall-settings.css, pad-test.css, wall-attract.css, wall-history.css, wall-help.css, wall-clock.css, entry.css
 console-boot/
   boot.js                      one boot module per console, never shared
   sound.js                     synthesised startup chime (Web Audio)
@@ -42,7 +54,12 @@ console-boot/
   sega/dreamcast-boot.js       Dreamcast startup: swirl, wordmark, self-boot
   sega/*-boot.js               SG-1000..Saturn, Game Gear boots (8, boot-kit)
   sega/sega-boots.css          their 8 startup stylesheets in one file
+  atari/*-boot.js              Atari 2600/5200/7800, Lynx, Jaguar boots
+  other/*-boot.js              PC Engine..MSX historical boots (9, boot-kit)
+  historic-boots.css           their 14 startup stylesheets in one file
   xbox/xbox360-boot.js         Xbox 360 startup: green orb, ring, wordmark
+  pc/*-boot.js                 Steam, Big Picture, Steam Deck, GOG, Epic, PC BIOS (6)
+  pc/pc-boots.css              their 6 startup stylesheets in one file
   boot-kit.js                  shared boot plumbing (chime, skip, timer)
 console-os/
   playstation/ps5/ps5.js       PS5 home: cinematic rail, search, details
@@ -76,6 +93,12 @@ console-os/
                                one module per Sega home layout, via console-kit
   sega/sega-homes-1.css        SG-1000, Master System, Genesis, Mega Drive
   sega/sega-homes-2.css        Sega CD, 32X, Saturn, Game Gear
+  atari/{atari2600,atari5200,atari7800,lynx,jaguar}/
+                               one module per Atari home layout
+  other/{pcengine,turbografx16,neogeo,neogeopocket,3do,wonderswan,c64,amiga,msx}/
+                               one module per historical home layout
+  historic-homes-1.css         the five Atari homes, PC Engine, TurboGrafx-16
+  historic-homes-2.css         Neo Geo, NG Pocket, 3DO, WonderSwan, C64, Amiga, MSX
   xbox/xbox360/xbox360.js      Xbox 360: switcher, details, search, launch
   xbox/xbox360/xbox360-markup.js
   xbox/xbox360/xbox360-blades.js   Blades dashboard
@@ -83,16 +106,29 @@ console-os/
   xbox/xbox360/xbox360-metro.js    Metro dashboard
   xbox/xbox360/xbox360.css         shared chrome and overlays
   xbox/xbox360/xbox360-dashboards.css  the three dashboard layouts
+  pc/{steam,steambigpicture,steamdeck,gog,epicgames,pcdesktop}/
+                               one module per PC and Steam home layout, via console-kit
+  pc-homes-1.css               Steam Desktop, Steam Big Picture, Steam Deck
+  pc-homes-2.css               GOG Galaxy, Epic Games Launcher, PC desktop
 console-themes/console-kit.js  shared details/search/launch layers + input
+console-themes/console-gallery.js  the cover gallery shared by every console
+console-themes/console-genres.js   genre filter chips for the kit's search
+console-themes/console-stats.js    library statistics screen, shared
+console-themes/gallery.css      its styles (env accent through --cg-accent)
 console-themes/console-kit.css their shared base styles and .ck-* theme hooks
 game-library/
   games.json                   mock games per platform, never mixed
   library.js                   per-platform list, search, recently played
   cover-art.js                 original SVG cover art per game
+  favourites.js                favourite games in localStorage + star toggle
 game-player/
   player.js                    fullscreen player, saves, settings, touch
   mock-game.js                 mock canvas gameplay (no emulator runs)
-  player.css
+  keymap.js                    the player's six keyboard actions, localStorage
+  keytest.js                   keyboard test and remap panel
+  photo.js                     photo mode: freeze, zoom, frames, PNG capture
+  ambience.js                  synthesised ambience loop from the palette
+  player.css, keytest.css, photo.css, ambience.css
 assets/holo-grid.svg           the wall's holographic backdrop
 ```
 

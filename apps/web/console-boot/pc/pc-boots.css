@@ -1,0 +1,432 @@
+/* PC and Steam startups: Steam client, Big Picture, Steam Deck, GOG,
+   Epic Games Launcher and the PC desktop BIOS. One section per system. */
+
+/* --------------------------------------------------------------------- Steam */
+
+.boot--steam {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(90% 80% at 50% 20%, #1f2c3a 0%, #171a21 60%, #0e1116 100%);
+  color: #c7d5e0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.boot-steam-splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  animation: boot-rise 2.3s ease both;
+}
+
+.boot-steam-mark {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 34px;
+}
+
+.boot-steam-mark span {
+  display: block;
+  width: 14px;
+  border-radius: 14px 14px 3px 3px;
+  background: linear-gradient(180deg, #c7d5e0, #66c0f4);
+  transform-origin: bottom;
+  animation: steam-mark 1s ease both;
+}
+
+.boot-steam-mark span:nth-child(1) { height: 70%; animation-delay: 0.1s; }
+.boot-steam-mark span:nth-child(2) { height: 100%; animation-delay: 0.22s; }
+
+@keyframes steam-mark {
+  0% { transform: scaleY(0); }
+  60% { transform: scaleY(1.1); }
+  100% { transform: scaleY(1); }
+}
+
+.boot-steam-word {
+  margin: 0;
+  font: 800 clamp(30px, 6.4vw, 54px) / 1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.32em;
+  color: #ffffff;
+}
+
+.boot-steam-rule {
+  width: min(46vw, 220px);
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(102, 192, 244, 0.2);
+  overflow: hidden;
+}
+
+.boot-steam-rule i {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, #1a9fff, #66c0f4);
+  animation: steam-fill 1.9s ease-in-out both;
+}
+
+@keyframes steam-fill {
+  0% { width: 0; }
+  70% { width: 100%; }
+  100% { width: 100%; opacity: 0.4; }
+}
+
+.boot-steam-sub {
+  margin: 0;
+  font: 600 9.5px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.38em;
+  color: #6b8299;
+}
+
+/* ------------------------------------------------------------- Steam Big Picture */
+
+.boot--steambigpicture {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0e141b;
+  color: #ffffff;
+  font-family: "Motiva Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.boot-bp-haze {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(50% 40% at 50% 45%, rgba(26, 159, 255, 0.45), transparent 70%);
+  animation: bp-haze 2.4s ease both;
+}
+
+@keyframes bp-haze {
+  0% { opacity: 0; transform: scale(0.8); }
+  30% { opacity: 1; transform: scale(1); }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+.boot-bp-stage {
+  position: relative;
+  text-align: center;
+  opacity: 0;
+  animation: bp-in 2.4s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+@keyframes bp-in {
+  0% { opacity: 0; transform: scale(1.22); letter-spacing: 0.2em; }
+  26% { opacity: 1; transform: scale(1); letter-spacing: normal; }
+  84% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.97); }
+}
+
+.boot-bp-word {
+  margin: 0;
+  font: 700 clamp(46px, 12vw, 110px) / 1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 0 50px rgba(26, 159, 255, 0.6);
+}
+
+.boot-bp-tag {
+  margin: 6px 0 0;
+  font: 600 clamp(11px, 2.2vw, 16px) / 1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.6em;
+  color: #66c0f4;
+}
+
+.boot-bp-pads {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.boot-bp-pads i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(102, 192, 244, 0.55);
+  display: block;
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+
+.boot-bp-pads i:nth-child(2) { animation-delay: 0.12s; }
+.boot-bp-pads i:nth-child(3) { animation-delay: 0.24s; }
+.boot-bp-pads i:nth-child(4) { animation-delay: 0.36s; }
+
+@keyframes dot-pulse {
+  50% { opacity: 0.25; }
+}
+
+/* ---------------------------------------------------------------- Steam Deck */
+
+.boot--steamdeck {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #05070a;
+  color: #ffffff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.boot-deck-glass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(78vw, 460px);
+  padding: 34px 26px;
+  border-radius: 22px;
+  border: 1px solid rgba(102, 192, 244, 0.22);
+  background: radial-gradient(80% 90% at 50% 10%, #12202e 0%, #080b10 70%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  animation: deck-wake 2.3s ease both;
+}
+
+@keyframes deck-wake {
+  0% { opacity: 0; transform: scale(0.94); filter: brightness(0.4); }
+  22% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  84% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+
+.boot-deck-word {
+  margin: 0;
+  font: 800 clamp(28px, 6vw, 46px) / 1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.boot-deck-word span {
+  color: #1a9fff;
+  margin-left: 6px;
+}
+
+.boot-deck-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #1a9fff, transparent);
+  transform: scaleX(0);
+  animation: deck-line 1.8s ease both 0.25s;
+}
+
+@keyframes deck-line {
+  0% { transform: scaleX(0); opacity: 0; }
+  40% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0.6; }
+}
+
+.boot-deck-sub {
+  margin: 0;
+  font: 600 9.5px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.45em;
+  color: #5d7b94;
+}
+
+/* ----------------------------------------------------------------------- GOG */
+
+.boot--gog {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(80% 80% at 50% 50%, #241430 0%, #140c1c 60%, #0a060e 100%);
+  color: #ffffff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.boot-gog-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  width: min(60vw, 260px);
+  aspect-ratio: 1;
+  opacity: 0;
+  animation: gog-in 2.3s ease both;
+}
+
+@keyframes gog-in {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  84% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.boot-gog-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: #b56cff;
+  border-right-color: #86328a;
+  animation: gog-spin 2.3s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+@keyframes gog-spin {
+  0% { transform: rotate(-140deg) scale(0.7); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: rotate(200deg) scale(1); opacity: 0.85; }
+}
+
+.boot-gog-word {
+  margin: 0;
+  font: 900 clamp(38px, 9vw, 76px) / 1 "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.1em;
+  background: linear-gradient(90deg, #b56cff, #e05aa8, #ffb84d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.boot-gog-sub {
+  position: absolute;
+  bottom: 6%;
+  margin: 0;
+  font: 600 9px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.34em;
+  color: #9a7bb0;
+}
+
+/* ------------------------------------------------------------ Epic Games */
+
+.boot--epicgames {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0d0d0f;
+  color: #ffffff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.boot-epic-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.boot-epic-shield {
+  width: clamp(48px, 9vw, 70px);
+  aspect-ratio: 1;
+  border: 3px solid #ffffff;
+  border-radius: 6px 6px 50% 50% / 6px 6px 62% 62%;
+  clip-path: polygon(50% 0, 100% 12%, 100% 55%, 50% 100%, 0 55%, 0 12%);
+  background: linear-gradient(180deg, #ffffff, #9aa4b4);
+  opacity: 0;
+  animation: epic-shield 2.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes epic-shield {
+  0% { opacity: 0; transform: scale(1.6); }
+  24% { opacity: 1; transform: scale(1); }
+  84% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.94); }
+}
+
+.boot-epic-word {
+  margin: 0;
+  font: 800 clamp(22px, 5vw, 40px) / 1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.24em;
+  color: #ffffff;
+  opacity: 0;
+  animation: boot-rise 2.3s ease both 0.18s;
+}
+
+.boot-epic-sub {
+  margin: 0;
+  font: 600 9.5px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.5em;
+  color: #80808a;
+  opacity: 0;
+  animation: boot-rise 2.3s ease both 0.3s;
+}
+
+/* -------------------------------------------------------------- PC desktop */
+
+.boot--pcdesktop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0b0d12;
+  color: #d8dde6;
+  font-family: "Courier New", monospace;
+}
+
+.boot-pc-post {
+  width: min(86vw, 560px);
+  padding: 22px 24px;
+  border-radius: 4px;
+  border: 1px solid #2a3342;
+  background: #05070b;
+  box-shadow: inset 0 0 60px rgba(60, 120, 200, 0.12);
+  font: 700 clamp(10.5px, 2vw, 14px) / 1.8 "Courier New", monospace;
+  color: #9fe0a8;
+  opacity: 0;
+  animation: boot-rise 2.5s ease both;
+}
+
+.boot-pc-post p {
+  margin: 0;
+}
+
+.boot-pc-head {
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.boot-pc-count {
+  color: #ffd23b;
+}
+
+.boot-pc-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 4px;
+  background: #9fe0a8;
+  vertical-align: text-bottom;
+  animation: pc-caret 0.8s steps(2) infinite;
+}
+
+@keyframes pc-caret {
+  50% { opacity: 0; }
+}
+
+/* ------------------------------------------------------ shared + reduced */
+
+@keyframes boot-rise {
+  0% { opacity: 0; transform: translateY(8px); }
+  20% { opacity: 1; transform: none; }
+  84% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.boot--steam.boot--reduced .boot-steam-splash,
+.boot--steam.boot--reduced .boot-steam-mark span,
+.boot--steam.boot--reduced .boot-steam-rule i,
+.boot--steambigpicture.boot--reduced .boot-bp-haze,
+.boot--steambigpicture.boot--reduced .boot-bp-stage,
+.boot--steambigpicture.boot--reduced .boot-bp-pads i,
+.boot--steamdeck.boot--reduced .boot-deck-glass,
+.boot--steamdeck.boot--reduced .boot-deck-line,
+.boot--gog.boot--reduced .boot-gog-stage,
+.boot--gog.boot--reduced .boot-gog-ring,
+.boot--epicgames.boot--reduced .boot-epic-shield,
+.boot--epicgames.boot--reduced .boot-epic-word,
+.boot--epicgames.boot--reduced .boot-epic-sub,
+.boot--pcdesktop.boot--reduced .boot-pc-post {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}

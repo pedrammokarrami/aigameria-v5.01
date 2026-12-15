@@ -2,13 +2,14 @@
 // folding into place above the wordmark. Its own keyframes and chime.
 
 import { playBootChime } from '../sound.js';
+import { reducedMotion } from '../../console-themes/settings.js';
 
 const DURATION = 3800;
 const REDUCED_DURATION = 700;
 
 export function ps1Boot(layer, entry, options = {}) {
   return new Promise((resolve) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     layer.innerHTML = `
       <div class="boot boot--ps1${reduced ? ' boot--reduced' : ''}" role="status" aria-label="Starting ${entry.name}">
         <div class="boot-ps1-sce" aria-hidden="true">Sony Computer Entertainment</div>

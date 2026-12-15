@@ -3,6 +3,7 @@
 // and chime.
 
 import { playBootChime } from '../sound.js';
+import { reducedMotion } from '../../console-themes/settings.js';
 
 const DURATION = 3600;
 const REDUCED_DURATION = 700;
@@ -21,7 +22,7 @@ function particlesMarkup() {
 
 export function ps4Boot(layer, entry, options = {}) {
   return new Promise((resolve) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     layer.innerHTML = `
       <div class="boot boot--ps4${reduced ? ' boot--reduced' : ''}" role="status" aria-label="Starting ${entry.name}">
         <div class="boot-ps4-glow" aria-hidden="true"></div>
