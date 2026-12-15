@@ -1,0 +1,186 @@
+name: publish
+
+# Aigameria v5.01 is the one source of Aigameria's code, and it is public: the
+# server reads every piece from this repository itself, at the commit that was
+# merged. A merge into main waits for one approval (the `production`
+# environment), then every platform is built and updated and every live address is
+# read back. Nothing is copied onto the server by hand.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: is the server named?
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.name.outputs.deploy }}
+    steps:
+      - id: name
+        env:
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+        run: |
+          if [ -z "$SSH_PASSWORD" ]; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo '### The server is not named yet' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Add SSH_PASSWORD (the root password of HOST) and the next merge deploys.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  approve:
+    name: one approval
+    needs: gate
+    if: needs.gate.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo 'Aigameria v5.01 is approved for the server.'
+
+  deploy:
+    name: the server
+    needs: approve
+    if: needs.approve.result == 'success'
+    runs-on: ubuntu-latest
+    env:
+      SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+      HOST: 193.239.84.138
+      PORT: '6579'
+      SSH_USER: root
+      TARGET: /var/www/aigameria-hub
+      TREE: /opt/aigameria-v5.01
+      REPO: https://github.com/pedrammokarrami/aigameria-v5.01.git
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the ssh client
+        run: |
+          if command -v sshpass >/dev/null; then exit 0; fi
+          sudo apt-get install -y -qq sshpass && exit 0
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq sshpass
+
+      - name: Read this repository on the server, from GitHub
+        run: |
+          set -euo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          # The server reads this public repository itself, at the commit that
+          # was merged: the checkout there is the source, never a copy.
+          ssh_run "mkdir -p $TREE && cd $TREE &&
+                   ([ -d .git ] || git init -q) &&
+                   (git remote get-url origin >/dev/null 2>&1 || git remote add origin $REPO) &&
+                   git fetch --prune --depth 1 origin main &&
+                   git checkout -qf FETCH_HEAD &&
+                   git log -1 --format='the server reads %h · %s'"
+
+      - name: The hub, the account page, the level and the social page
+        run: |
+          set -euo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          send() {
+            base64 -w0 "$1" | ssh_run "mkdir -p '$3' && base64 -d > '$2'"
+          }
+          T=$TARGET
+          send site/hub/index.html "$T/index.html" "$T"
+          send site/hub/app.js "$T/js/app.js" "$T/js"
+          send site/hub/agc.js "$T/js/agc.js" "$T/js"
+          send site/hub/hub.css "$T/css/hub.css" "$T/css"
+          send site/hub/sw.js "$T/sw.js" "$T"
+          send site/ai/coach-room.js "$T/js/coach-room.js" "$T/js"
+          send site/ai/coach-room.css "$T/css/coach-room.css" "$T/css"
+          send site/account/account.js "$T/js/account.js" "$T/js"
+          send site/social/index.html "$T/social/index.html" "$T/social"
+          send site/social/app.css "$T/social/app.css" "$T/social"
+          send site/social/app.js "$T/social/app.js" "$T/social"
+          for file in index.html README.md LICENSE three.min.js; do
+            [ -f "site/account/level/$file" ] || continue
+            send "site/account/level/$file" "$T/level/$file" "$T/level"
+          done
+          if [ -f site/hub/media/sport-bg.mp4 ] && [ -f site/hub/media/story-bg.mp4 ]; then
+            ssh_run "mkdir -p $T/media"
+            sshpass -p "$SSH_PASSWORD" scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -P "$PORT" \
+              site/hub/media/sport-bg.mp4 site/hub/media/story-bg.mp4 "$SSH_USER@$HOST:$T/media/"
+          else
+            echo 'the two films are not in this branch; the ones served stay'
+          fi
+          ssh_run "ls $T/index.html $T/js/account.js $T/level/index.html $T/social/index.html | wc -l"
+          echo 'the hub, the account page, the level and the social page are served'
+
+      - name: The AI core
+        run: |
+          set -euo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          # The core is apps/web of the same checkout on the server.
+          ssh_run "rm -rf $TARGET/ai && mkdir -p $TARGET/ai && cp -a $TREE/apps/web/. $TARGET/ai/ && find $TARGET/ai -name index.html | head -1"
+
+      - name: The coach, from its own Compose project
+        run: |
+          set -euo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          # The coach is apps/api of the same checkout: a fresh checkout has no
+          # .env, so the example's defaults are copied and an existing .env is
+          # never overwritten.
+          ssh_run "cd $TREE/apps/api && ([ -f .env ] || cp .env.example .env) && docker compose up -d --build"
+          health=''
+          for attempt in 1 2 3 4 5 6; do
+            if ssh_run "curl -fsS -m 10 http://127.0.0.1:8095/health"; then
+              health='yes'
+              break
+            fi
+            echo "the coach has not answered yet: attempt $attempt"
+            sleep 5
+          done
+          test -n "$health" || { echo 'the coach is not up' >&2; exit 1; }
+          echo 'the coach is up'
+
+      - name: The wallet and the arena adapter
+        run: |
+          set -euo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          send() {
+            base64 -w0 "$1" | ssh_run "mkdir -p '$3' && base64 -d > '$2'"
+          }
+          node --check server/wallets.js
+          node --check server/arena-adapter.js
+          send server/wallets.js /opt/aigameria/wallet/app/wallets.js /opt/aigameria/wallet/app
+          send server/util.js /opt/aigameria/wallet/app/util.js /opt/aigameria/wallet/app
+          send server/package.json /opt/aigameria/wallet/app/package.json /opt/aigameria/wallet/app
+          send server/arena-adapter.js /opt/aigameria/arena-adapter/arena-adapter.js /opt/aigameria/arena-adapter
+          ssh_run "systemctl restart aigameria-wallet && systemctl restart aigameria-arena-adapter && sleep 2 && curl -fsS -m 10 http://127.0.0.1:8096/health | head -c 200 && curl -fsS -m 10 http://127.0.0.1:8092/health | head -c 200"
+
+      - name: Read the live pieces back
+        run: |
+          set -euo pipefail
+          bust=$(date +%s)
+          curl -fsS "https://aigameria.com/?deploy=$bust" | grep -q 'js/agc.js' \
+            || { echo 'the hub is not served' >&2; exit 1; }
+          curl -fsS "https://aigameria.com/js/account.js?deploy=$bust" | grep -q 'walletRead' \
+            || { echo 'the account page is not served' >&2; exit 1; }
+          curl -fsS "https://aigameria.com/level/index.html?deploy=$bust" | grep -q 'three.min.js' \
+            || { echo 'the level is not served' >&2; exit 1; }
+          curl -fsS "https://aigameria.com/social/?deploy=$bust" | grep -q 'id="dock"' \
+            || { echo 'the social page is not served' >&2; exit 1; }
+          curl -fsS "https://aigameria.com/ai/?deploy=$bust" | grep -q 'src/main.js' \
+            || { echo 'the AI core is not served' >&2; exit 1; }
+          curl -fsS -m 20 "https://aigameria.com/aigameria-ai/health" | grep -q '"status": "ok"' \
+            || { echo 'the coach is not answering through the site' >&2; exit 1; }
+          echo 'the hub, the account page, the level, the social page, the core and the coach are live'

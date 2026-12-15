@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigameria.com/schemas/ask.response.json",
+  "title": "Ask response",
+  "description": "What POST /api/v1/ask answers: the answer, its language and its sources.",
+  "type": "object",
+  "required": ["ok"],
+  "additionalProperties": true,
+  "properties": {
+    "ok": { "type": "boolean" },
+    "cached": { "type": "boolean" },
+    "cache_tier": {
+      "type": "string",
+      "enum": ["memory", "redis", "redis-shared", "singleflight", "miss"]
+    },
+    "elapsed_ms": { "type": "number", "minimum": 0 },
+    "answer_language": { "type": "string", "pattern": "^[a-z]{2}$" },
+    "query_english": { "type": "string" },
+    "markdown": { "type": "string" },
+    "answer": { "type": "string" },
+    "text": { "type": "string" },
+    "error": { "type": "string" },
+    "structured": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "game": { "type": "string" },
+        "topic": { "type": "string" },
+        "summary": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "loadout_or_settings": { "type": "array", "items": { "type": "string" } },
+        "pro_tips": { "type": "array", "items": { "type": "string" } },
+        "language": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string", "pattern": "^https://" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

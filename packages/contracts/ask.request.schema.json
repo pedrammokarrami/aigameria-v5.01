@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigameria.com/schemas/ask.request.json",
+  "title": "Ask request",
+  "description": "The body of POST /api/v1/ask: one question for the gaming coach.",
+  "type": "object",
+  "required": ["question"],
+  "additionalProperties": false,
+  "properties": {
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "The question, in any of the languages the service reads."
+    },
+    "game": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "The game the question is about, when the question does not name it."
+    },
+    "topic": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "What the question is about: settings, loadout, strategy, missions."
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$",
+      "description": "The two-letter language the answer is written in; detected when missing."
+    },
+    "include_sources": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the answer carries the pages it was built from."
+    },
+    "use_cache": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether a stored answer may be reused."
+    }
+  }
+}

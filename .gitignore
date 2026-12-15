@@ -1,0 +1,24 @@
+# No dependency, no build output and no secret ever reaches the repository.
+node_modules/
+dist/
+build/
+out/
+coverage/
+*.log
+
+# Secrets stay on the server; .env.example keeps the names only.
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Evidence and local runs
+evidence/
+.playwright/
+.DS_Store

@@ -1,0 +1,1414 @@
+:root {
+  color-scheme: dark;
+  --ink: #e9f6ff;
+  --muted: rgba(205, 233, 255, 0.58);
+  --glass: rgba(8, 22, 36, 0.55);
+  --glass-strong: rgba(6, 16, 28, 0.82);
+  --line: rgba(140, 210, 255, 0.16);
+  --line-strong: rgba(150, 220, 255, 0.32);
+  --accent: #58dcff;
+  --accent-soft: rgba(88, 220, 255, 0.16);
+  --warm: #ffcf9e;
+  --danger: #ff9c7e;
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(120% 85% at 50% -15%, #123a58 0%, #082033 34%, #04101c 64%, #02070d 100%);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 36% at 50% 36%, rgba(48, 162, 222, 0.24), rgba(48, 162, 222, 0) 72%),
+    radial-gradient(26% 26% at 70% 20%, rgba(120, 236, 255, 0.12), rgba(120, 236, 255, 0) 74%),
+    radial-gradient(30% 30% at 24% 70%, rgba(44, 96, 160, 0.16), rgba(44, 96, 160, 0) 76%);
+  filter: blur(6px);
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+#stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(105% 80% at 50% 42%, rgba(0, 0, 0, 0) 52%, rgba(1, 5, 10, 0.55) 100%);
+}
+
+.stage--fallback {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.stage-fallback {
+  max-width: 320px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------------ shell UI */
+
+#ui {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+#ui > * {
+  pointer-events: auto;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(5, 17, 29, 0.52);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(88, 220, 255, 0.8);
+  animation: status-pulse 1.09s ease-in-out infinite;
+}
+
+body[data-state="LISTENING"] .status-dot,
+body[data-state="SPEAKING"] .status-dot,
+body[data-state="THINKING"] .status-dot {
+  animation-duration: 0.92s;
+  box-shadow: 0 0 14px rgba(110, 255, 226, 0.9);
+  background: #7bffe4;
+}
+
+body[data-state="THINKING"] .status-dot,
+body[data-state="PROCESSING"] .status-dot {
+  animation-duration: 0.8s;
+  background: #a9c9ff;
+  box-shadow: 0 0 14px rgba(150, 195, 255, 0.9);
+}
+
+body[data-state="ERROR"] .status-dot {
+  background: var(--danger);
+  box-shadow: 0 0 14px rgba(255, 140, 110, 0.9);
+}
+
+/* The same beat the brain has: two thumps, then a rest. */
+@keyframes status-pulse {
+  0%, 62%, 100% { opacity: 0.5; transform: scale(0.88); }
+  8% { opacity: 1; transform: scale(1.28); }
+  16% { opacity: 0.9; transform: scale(0.98); }
+  24% { opacity: 1; transform: scale(1.14); }
+  32% { opacity: 0.75; transform: scale(0.94); }
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(13, 32, 50, 0.72), rgba(5, 14, 24, 0.62));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 24px 60px rgba(0, 5, 12, 0.5),
+    inset 0 1px 0 rgba(190, 240, 255, 0.08);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+.caption {
+  width: 100%;
+  max-width: 620px;
+  min-height: 54px;
+  max-height: 30vh;
+  overflow-y: auto;
+  padding: 14px 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--ink);
+}
+
+.caption:empty::before {
+  content: "Type a message, or paste an image or video link to see Aigameria form it.";
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.caption.is-note {
+  color: var(--warm);
+  border-color: rgba(255, 190, 130, 0.24);
+}
+
+.controls {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.seg {
+  display: flex;
+  flex: 1;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(2, 9, 16, 0.45);
+  border: 1px solid rgba(140, 210, 255, 0.08);
+}
+
+.seg button {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.seg button.on {
+  background: rgba(120, 215, 255, 0.14);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(140, 220, 255, 0.18);
+}
+
+select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: rgba(2, 9, 16, 0.45);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  max-width: 42%;
+}
+
+textarea {
+  width: 100%;
+  min-height: 56px;
+  max-height: 160px;
+  overflow-y: auto;
+  resize: none;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: rgba(2, 9, 16, 0.42);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea::placeholder {
+  color: rgba(190, 220, 240, 0.4);
+}
+
+textarea:focus {
+  border-color: var(--line-strong);
+  box-shadow: 0 0 0 3px rgba(88, 220, 255, 0.1);
+}
+
+.action {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  background: rgba(90, 180, 235, 0.1);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action:active {
+  transform: translateY(1px);
+}
+
+.action.ghost {
+  background: rgba(4, 16, 28, 0.55);
+}
+
+.action.ghost.is-on {
+  border-color: rgba(120, 255, 226, 0.5);
+  color: #9dffe9;
+  box-shadow: 0 0 20px rgba(90, 255, 220, 0.18);
+}
+
+.action.primary {
+  flex: 1;
+  color: #04121c;
+  background: linear-gradient(135deg, #a8f1ff 0%, #58dcff 45%, #2f9fdc 100%);
+  border-color: rgba(180, 245, 255, 0.6);
+  box-shadow: 0 10px 30px rgba(60, 190, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.action:focus-visible,
+.seg button:focus-visible,
+.hud button:focus-visible,
+.hud input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.actions .action.ghost {
+  flex: 0 0 auto;
+}
+
+/* ----------------------------------------------------------------- media HUD */
+
+.hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 11px 10px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(11, 28, 44, 0.86), rgba(4, 12, 22, 0.8));
+  border: 1px solid var(--line);
+  box-shadow:
+    0 22px 55px rgba(0, 4, 10, 0.6),
+    inset 0 1px 0 rgba(190, 240, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  will-change: transform;
+  opacity: 0;
+  animation: hud-in 0.35s ease forwards;
+}
+
+@keyframes hud-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hud-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-close {
+  border: 1px solid rgba(140, 210, 255, 0.14);
+  background: rgba(2, 9, 16, 0.5);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-btn {
+  border: 1px solid rgba(140, 210, 255, 0.16);
+  background: rgba(70, 160, 220, 0.12);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.hud-btn.primary {
+  color: #04121c;
+  background: linear-gradient(135deg, #a8f1ff, #4ccdf8);
+  border-color: rgba(190, 245, 255, 0.6);
+}
+
+.hud-seek {
+  flex: 1 1 auto;
+  min-width: 56px;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.hud-seek::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) var(--progress, 0%),
+    rgba(160, 210, 240, 0.22) var(--progress, 0%)
+  );
+}
+
+.hud-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: #eafaff;
+  box-shadow: 0 0 10px rgba(88, 220, 255, 0.7);
+}
+
+.hud-seek::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(160, 210, 240, 0.22);
+}
+
+.hud-seek::-moz-range-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.hud-time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------- media */
+
+.media-source {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(1, 5, 10, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.lightbox-inner {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lb-media {
+  display: block;
+  max-width: min(94vw, 1200px);
+  max-height: 84vh;
+  border-radius: 14px;
+  background: #000;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(150, 220, 255, 0.16);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top));
+  right: 14px;
+  z-index: 21;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(6, 18, 30, 0.8);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ responsive */
+
+@media (max-width: 560px) {
+  #ui {
+    gap: 8px;
+    padding: 10px 10px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .caption {
+    padding: 12px 14px;
+    font-size: 14.5px;
+    max-height: 26vh;
+  }
+
+  .caption:empty::before {
+    font-size: 13px;
+  }
+
+  .controls {
+    padding: 10px;
+    gap: 8px;
+    border-radius: 20px;
+  }
+
+  .action {
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+
+  .status {
+    font-size: 10px;
+    padding: 6px 11px;
+  }
+
+  .hud {
+    padding: 8px 9px 9px;
+    border-radius: 15px;
+  }
+
+  .hud-btn {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 640px) {
+  .caption {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+    opacity: 0.9;
+  }
+
+  .hud {
+    animation: none;
+    opacity: 1;
+  }
+
+  .action,
+  .seg button,
+  textarea,
+  .hud {
+    transition: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .glass,
+  .status,
+  .hud,
+  .lightbox {
+    background: var(--glass-strong);
+  }
+}
+
+
+/* ----------------------------------------------------------- liquid glass */
+/* One glass material across the shell. Large panels get the refractive
+   backdrop (blur, saturation, a bright rim and a top sheen). Controls inside
+   a panel get a lighter layered fill without their own backdrop filter,
+   because nested backdrop filters are not drawn reliably on iOS Safari. */
+
+:root {
+  --lg-fill: linear-gradient(160deg, rgba(196, 238, 255, 0.2) 0%, rgba(118, 190, 232, 0.07) 46%, rgba(16, 44, 72, 0.2) 100%);
+  --lg-fill-inner: linear-gradient(160deg, rgba(196, 238, 255, 0.15) 0%, rgba(118, 190, 232, 0.06) 50%, rgba(10, 30, 52, 0.26) 100%);
+  --lg-rim: rgba(206, 240, 255, 0.3);
+  --lg-highlight: inset 0 1px 0 rgba(240, 252, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  --lg-blur: blur(24px) saturate(190%) brightness(1.06);
+}
+
+.glass,
+.hud,
+.status,
+.lightbox-close {
+  background: var(--lg-fill);
+  border: 1px solid var(--lg-rim);
+  box-shadow:
+    0 20px 48px rgba(0, 6, 14, 0.45),
+    var(--lg-highlight),
+    inset 0 0 26px rgba(170, 230, 255, 0.07);
+  backdrop-filter: var(--lg-blur);
+  -webkit-backdrop-filter: var(--lg-blur);
+}
+
+.seg,
+select,
+textarea,
+.action,
+.hud-btn,
+.hud-close {
+  background: var(--lg-fill-inner);
+  border: 1px solid var(--lg-rim);
+  box-shadow: var(--lg-highlight), 0 6px 16px rgba(0, 4, 10, 0.25);
+}
+
+.glass,
+.hud,
+.status,
+.lightbox-close,
+.action,
+.hud-btn,
+.hud-close,
+.seg,
+.caption {
+  isolation: isolate;
+}
+
+.glass,
+.status,
+.action,
+.hud-btn,
+.hud-close,
+.caption {
+  position: relative;
+}
+
+.glass:not(.caption)::before,
+.hud::before,
+.status::before,
+.action::before,
+.hud-btn::before,
+.hud-close::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0) 56%);
+}
+
+.seg button.on {
+  background: linear-gradient(160deg, rgba(220, 248, 255, 0.28), rgba(100, 200, 240, 0.12));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(60, 190, 255, 0.2);
+}
+
+.action.ghost {
+  background: linear-gradient(160deg, rgba(196, 238, 255, 0.1), rgba(10, 30, 52, 0.3));
+}
+
+.action.primary {
+  background: linear-gradient(160deg, rgba(232, 252, 255, 0.95) 0%, rgba(120, 226, 255, 0.86) 42%, rgba(40, 150, 220, 0.92) 100%);
+  border-color: rgba(230, 250, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 0 rgba(0, 60, 110, 0.25),
+    0 12px 28px rgba(60, 190, 255, 0.3);
+}
+
+.action:hover,
+.hud-btn:hover,
+.hud-close:hover {
+  box-shadow: var(--lg-highlight), 0 0 0 1px rgba(170, 235, 255, 0.12), 0 8px 22px rgba(60, 190, 255, 0.18);
+}
+
+.action.ghost.is-on {
+  box-shadow: inset 0 1px 0 rgba(200, 255, 245, 0.4), 0 0 20px rgba(90, 255, 220, 0.2);
+}
+
+
+
+/* ------------------------------------------------------------ the projector */
+/* Aigameria is a projection, so the shell is cyan light on black: a hologram
+   of a brain, and glass panels that read as the projector's own display. */
+
+:root {
+  --ink: #eaf9ff;
+  --muted: rgba(206, 236, 255, 0.6);
+  --glass: rgba(7, 21, 33, 0.55);
+  --glass-strong: rgba(5, 15, 25, 0.84);
+  --line: rgba(140, 220, 255, 0.16);
+  --line-strong: rgba(156, 232, 255, 0.34);
+  --accent: #58dcff;
+  --accent-soft: rgba(88, 220, 255, 0.16);
+  --warm: #bfefff;
+  --danger: #ff9c7e;
+
+  --lg-fill:
+    linear-gradient(160deg, rgba(196, 240, 255, 0.16) 0%, rgba(96, 176, 220, 0.08) 44%, rgba(8, 26, 42, 0.4) 100%),
+    linear-gradient(180deg, rgba(10, 26, 40, 0.6), rgba(4, 12, 20, 0.52));
+  --lg-fill-inner:
+    linear-gradient(160deg, rgba(200, 242, 255, 0.14) 0%, rgba(96, 176, 220, 0.06) 50%, rgba(6, 20, 34, 0.34) 100%),
+    linear-gradient(180deg, rgba(14, 32, 48, 0.5), rgba(6, 16, 26, 0.42));
+  --lg-rim: rgba(190, 238, 255, 0.26);
+  --lg-highlight: inset 0 1px 0 rgba(238, 252, 255, 0.42), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+body {
+  background:
+    radial-gradient(120% 85% at 50% -15%, #0d3350 0%, #061a2b 36%, #020c15 68%, #01060b 100%);
+}
+
+body::before {
+  background:
+    radial-gradient(42% 36% at 50% 36%, rgba(64, 176, 232, 0.06), rgba(64, 176, 232, 0) 72%),
+    radial-gradient(26% 26% at 70% 18%, rgba(140, 236, 255, 0.04), rgba(140, 236, 255, 0) 74%),
+    radial-gradient(30% 30% at 22% 72%, rgba(36, 96, 156, 0.06), rgba(36, 96, 156, 0) 76%);
+}
+
+#stage::after {
+  background: radial-gradient(105% 80% at 50% 42%, rgba(0, 0, 0, 0) 52%, rgba(1, 5, 9, 0.6) 100%);
+}
+
+.status-dot {
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(88, 220, 255, 0.8);
+}
+
+body[data-state="LISTENING"] .status-dot,
+body[data-state="SPEAKING"] .status-dot,
+body[data-state="THINKING"] .status-dot {
+  background: #7bffe4;
+  box-shadow: 0 0 14px rgba(110, 255, 226, 0.9);
+}
+
+body[data-state="THINKING"] .status-dot,
+body[data-state="PROCESSING"] .status-dot {
+  background: #a9c9ff;
+  box-shadow: 0 0 14px rgba(150, 195, 255, 0.9);
+}
+
+body[data-state="ERROR"] .status-dot {
+  background: var(--danger);
+  box-shadow: 0 0 14px rgba(255, 140, 110, 0.9);
+}
+
+.caption.is-note {
+  border-color: rgba(150, 226, 255, 0.24);
+}
+
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(88, 220, 255, 0.1);
+}
+
+.seg button.on {
+  background: linear-gradient(160deg, rgba(206, 246, 255, 0.24), rgba(88, 196, 240, 0.14));
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(240, 252, 255, 0.4), 0 4px 14px rgba(60, 190, 255, 0.2);
+}
+
+.action.primary {
+  color: #04121c;
+  background: linear-gradient(135deg, #a8f1ff 0%, #58dcff 45%, #2f9fdc 100%);
+  border-color: rgba(180, 245, 255, 0.6);
+  box-shadow: 0 10px 30px rgba(60, 190, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.action.ghost.is-on {
+  border-color: rgba(120, 255, 226, 0.5);
+  color: #9dffe9;
+  box-shadow: 0 0 20px rgba(90, 255, 220, 0.18);
+}
+
+.action:hover,
+.hud-btn:hover,
+.hud-close:hover {
+  box-shadow: var(--lg-highlight), 0 0 0 1px rgba(170, 235, 255, 0.12), 0 8px 22px rgba(60, 190, 255, 0.18);
+}
+
+.action.ghost {
+  background: var(--lg-fill-inner);
+}
+
+textarea::placeholder {
+  color: rgba(206, 236, 255, 0.42);
+}
+
+
+/* The prompt card and the message field said the same thing: the card only
+   exists once there is something to say. */
+#caption:empty {
+  display: none;
+}
+
+/* Touch targets: 44 pt minimum. */
+.action {
+  padding: 13px 16px;
+}
+
+
+/* ------------------------------------------------------------- the composer */
+/* One row: attach, the message, a voice note, send. Liquid glass throughout. */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+#text {
+  flex: 1 1 auto;
+  min-height: 46px;
+  max-height: 140px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  line-height: 1.4;
+}
+
+.icon-btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  border: 1px solid var(--lg-rim);
+  background: var(--lg-fill-inner);
+  box-shadow: var(--lg-highlight), 0 6px 16px rgba(0, 4, 10, 0.25);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+.icon-btn.is-on {
+  color: #9dffe9;
+  border-color: rgba(120, 255, 226, 0.5);
+  box-shadow: inset 0 1px 0 rgba(200, 255, 245, 0.4), 0 0 22px rgba(90, 255, 220, 0.25);
+}
+
+.send {
+  flex: 0 0 auto;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(180, 245, 255, 0.6);
+  background: linear-gradient(135deg, #a8f1ff 0%, #58dcff 45%, #2f9fdc 100%);
+  box-shadow: 0 10px 26px rgba(60, 190, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: #04121c;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.send:active {
+  transform: translateY(1px);
+}
+
+/* What is about to be sent. */
+.attach {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+}
+
+.attach::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 5px;
+  border-radius: 13px;
+  border: 1px solid var(--lg-rim);
+  background: var(--lg-fill-inner);
+  box-shadow: var(--lg-highlight);
+  max-width: 62vw;
+}
+
+.chip img {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  display: block;
+}
+
+.chip-tag {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(88, 220, 255, 0.14);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chip-name {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-x {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.chip-x:hover {
+  color: var(--ink);
+}
+
+
+
+/* --------------------------------------------------------------- the chat */
+/* The conversation belongs to the page, not under it: the turns grow up from
+   the message field, the newest one kept in reach, and every surface is the
+   same glass as the shell. The room the core may use ends where the chat
+   begins, so the core is never covered by what was said. */
+
+#ui {
+  gap: 10px;
+  padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+}
+
+.thread {
+  width: 100%;
+  max-width: 620px;
+  max-height: min(46vh, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 6px 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  /* The oldest turn fades away instead of being cut by an edge. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26px, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 26px, #000 100%);
+}
+
+.thread::-webkit-scrollbar {
+  display: none;
+}
+
+.thread:empty {
+  display: none;
+}
+
+.turn {
+  display: flex;
+  width: 100%;
+  animation: turn-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.turn.user {
+  justify-content: flex-end;
+}
+
+.turn.assistant {
+  justify-content: flex-start;
+}
+
+@keyframes turn-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bubble {
+  max-width: min(88%, 560px);
+  padding: 11px 15px;
+  border-radius: 19px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(10, 26, 40, 0.74), rgba(4, 13, 22, 0.68));
+  box-shadow:
+    0 14px 34px rgba(0, 4, 10, 0.38),
+    inset 0 1px 0 rgba(190, 240, 255, 0.07);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.turn.assistant .bubble {
+  border-bottom-left-radius: 7px;
+}
+
+.turn.user .bubble {
+  border-bottom-right-radius: 7px;
+  border-color: rgba(190, 245, 255, 0.44);
+  background: linear-gradient(
+    150deg,
+    rgba(176, 244, 255, 0.96) 0%,
+    rgba(94, 222, 255, 0.92) 46%,
+    rgba(46, 158, 219, 0.94) 100%
+  );
+  box-shadow:
+    0 14px 32px rgba(40, 150, 220, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #04121c;
+  white-space: pre-wrap;
+}
+
+.turn.is-note .bubble {
+  border-color: rgba(255, 156, 126, 0.28);
+  background: linear-gradient(180deg, rgba(46, 20, 16, 0.6), rgba(24, 11, 9, 0.56));
+  color: #ffcbbb;
+}
+
+.bubble > :first-child {
+  margin-top: 0;
+}
+
+.bubble > :last-child {
+  margin-bottom: 0;
+}
+
+.bubble p {
+  margin: 0;
+}
+
+.bubble p + p {
+  margin-top: 8px;
+}
+
+.bubble h3,
+.bubble h4 {
+  margin: 10px 0 4px;
+  font-size: 15.5px;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+}
+
+.bubble ul,
+.bubble ol {
+  margin: 6px 0 0;
+  padding-left: 19px;
+}
+
+.bubble li {
+  margin: 3px 0;
+}
+
+.bubble li::marker {
+  color: rgba(150, 225, 255, 0.55);
+}
+
+.bubble code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: 0.87em;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(140, 220, 255, 0.14);
+}
+
+.bubble pre {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(1, 7, 13, 0.62);
+  overflow-x: auto;
+}
+
+.bubble pre code {
+  padding: 0;
+  background: transparent;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.bubble a {
+  color: #8fe8ff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(150, 228, 255, 0.32);
+}
+
+.bubble blockquote {
+  margin: 8px 0 0;
+  padding-left: 11px;
+  border-left: 2px solid rgba(150, 225, 255, 0.3);
+  color: var(--muted);
+}
+
+.bubble hr {
+  margin: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* What the reader wrote is dark on light glass. */
+.turn.user .bubble a {
+  color: #063a52;
+  border-bottom-color: rgba(6, 58, 82, 0.45);
+}
+
+.turn.user .bubble code {
+  background: rgba(4, 32, 48, 0.16);
+}
+
+.turn.user .bubble li::marker {
+  color: rgba(4, 40, 58, 0.6);
+}
+
+/* The core is thinking: three dots at the beat of the status light. */
+.turn.is-writing .bubble {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 16px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(186, 238, 255, 0.8);
+  animation: dot-beat 1.3s ease-in-out infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dot-beat {
+  0%, 62%, 100% {
+    opacity: 0.28;
+    transform: translateY(0) scale(0.9);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.1);
+  }
+  26% {
+    opacity: 0.72;
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* --------------------------------------------------------------- composer */
+/* One pill: attach, the message, a voice note, send. The field has no frame
+   of its own, so what is written is the only thing that shows. */
+
+.controls {
+  padding: 6px;
+  border-radius: 24px;
+}
+
+.composer {
+  align-items: flex-end;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 220, 255, 0.12);
+  background: rgba(2, 10, 18, 0.42);
+  box-shadow: inset 0 1px 0 rgba(190, 240, 255, 0.06);
+}
+
+#text {
+  min-height: 38px;
+  max-height: 132px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: none;
+}
+
+#text:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  color: var(--ink);
+  background: rgba(140, 220, 255, 0.1);
+}
+
+.send {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(190, 245, 255, 0.52);
+  background: linear-gradient(140deg, #bbf5ff 0%, #58dcff 46%, #2f9fdc 100%);
+  box-shadow:
+    0 8px 22px rgba(60, 190, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #04121c;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.send:not(:disabled):hover {
+  box-shadow:
+    0 10px 26px rgba(60, 190, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.send:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.send:disabled {
+  border-color: rgba(150, 220, 255, 0.12);
+  background: rgba(140, 210, 255, 0.08);
+  box-shadow: none;
+  color: rgba(196, 228, 246, 0.32);
+  cursor: default;
+}
+
+/* ------------------------------------------------------------- responsive */
+/* Every width the page is used at: a phone held upright, a phone on its side,
+   a tablet, and a computer. The chat takes the room it can, never the core. */
+
+@media (max-width: 560px) {
+  #ui {
+    gap: 8px;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .thread {
+    max-height: 42vh;
+  }
+
+  .bubble {
+    max-width: 92%;
+    font-size: 14.5px;
+  }
+
+  .controls {
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  .composer {
+    padding: 3px;
+  }
+}
+
+@media (max-height: 620px) {
+  .thread {
+    max-height: 34vh;
+  }
+
+  .bubble {
+    padding: 10px 13px;
+    font-size: 14px;
+  }
+
+  #text {
+    max-height: 96px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #ui {
+    gap: 6px;
+    padding: 6px calc(12px + env(safe-area-inset-right))
+      calc(6px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  }
+
+  /* On a phone on its side the core says what it is doing by itself, so the
+     status pill stands aside for the conversation. */
+  .status {
+    display: none;
+  }
+
+  /* On a phone on its side the room is wide, so the conversation is the
+     width of the screen and the stage keeps the height it has. */
+  .thread,
+  .controls {
+    max-width: 100%;
+  }
+
+  .thread {
+    max-height: 36vh;
+  }
+
+  .bubble {
+    max-width: min(76%, 520px);
+    padding: 9px 13px;
+    font-size: 14px;
+  }
+
+  .controls {
+    padding: 4px;
+  }
+
+  #text {
+    min-height: 34px;
+    max-height: 82px;
+    padding: 6px 6px;
+  }
+
+  .send,
+  .icon-btn {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 760px) {
+  .thread {
+    max-height: min(52vh, 520px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn {
+    animation: none;
+  }
+
+  .dot {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .thread {
+    scroll-behavior: auto;
+  }
+}
