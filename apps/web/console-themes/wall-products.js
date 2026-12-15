@@ -21,7 +21,9 @@ export function createWallProducts({ root, entries, onPick, onLeave, onSearch, o
   }
 
   function layout() {
-    const slot = Math.max(104, Math.min(220, window.innerWidth * 0.165));
+    const slot = window.innerWidth < 700
+      ? Math.max(128, window.innerWidth * 0.34)
+      : Math.max(120, Math.min(220, window.innerWidth * 0.165));
     view.querySelectorAll('.product-mark').forEach((button, position) => {
       let offset = position - index;
       if (offset > list.length / 2) offset -= list.length;
