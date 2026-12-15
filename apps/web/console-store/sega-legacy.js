@@ -15,7 +15,7 @@ export function createSegaLegacy({ root, entry, catalog, onClose, onPlay }) {
   function filtered() {
     const query = state.query.trim().toLowerCase();
     return catalog.games.filter((game) => {
-      if (state.category !== 'All' && game.genre !== state.category) return false;
+      if (state.category !== 'All' && (game.category || game.genre) !== state.category) return false;
       if (!query) return true;
       return [game.title, game.genre, game.year, game.developer, game.publisher]
         .join(' ')
@@ -36,7 +36,7 @@ export function createSegaLegacy({ root, entry, catalog, onClose, onPlay }) {
           `<button class="slc-tile${position === state.index ? ' is-selected' : ''}" type="button" data-slc-game="${esc(game.id)}" aria-label="${esc(game.title)}">
             <span class="slc-tile-art"><img src="${catalog.covers.get(game.id) || ''}" alt="" draggable="false"></span>
             <span class="slc-tile-name">${esc(game.title)}</span>
-            <span class="slc-tile-meta">${esc(game.genre)} // ${game.year}</span>
+            <span class="slc-tile-meta">${esc([game.genre, game.year].filter(Boolean).join(' // '))}</span>
           </button>`
       )
       .join('');
@@ -84,7 +84,7 @@ export function createSegaLegacy({ root, entry, catalog, onClose, onPlay }) {
               <span class="slc-marquee-copy">
                 <em class="slc-marquee-genre">${esc(game.genre)}</em>
                 <strong class="slc-marquee-name">${esc(game.title)}</strong>
-                <span class="slc-marquee-meta">${esc(game.developer)} // ${game.year}</span>
+                <span class="slc-marquee-meta">${esc([game.developer, game.year].filter(Boolean).join(' // '))}</span>
               </span>
             </button>`
           )

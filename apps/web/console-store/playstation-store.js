@@ -15,7 +15,7 @@ export function createPlayStationStore({ root, entry, catalog, onClose, onPlay }
   function filtered() {
     const query = state.query.trim().toLowerCase();
     return catalog.games.filter((game) => {
-      if (state.category !== 'All' && game.genre !== state.category) return false;
+      if (state.category !== 'All' && (game.category || game.genre) !== state.category) return false;
       if (!query) return true;
       return [game.title, game.genre, game.year, game.developer, game.publisher]
         .join(' ')
@@ -36,7 +36,7 @@ export function createPlayStationStore({ root, entry, catalog, onClose, onPlay }
           `<button class="psn-tile${position === state.index ? ' is-selected' : ''}" type="button" data-psn-game="${esc(game.id)}" aria-label="${esc(game.title)}">
             <span class="psn-tile-art"><img src="${catalog.covers.get(game.id) || ''}" alt="" draggable="false"></span>
             <span class="psn-tile-name">${esc(game.title)}</span>
-            <span class="psn-tile-meta">${esc(game.genre)} \u00b7 ${game.year}</span>
+            <span class="psn-tile-meta">${esc([game.genre, game.year].filter(Boolean).join(' \u00b7 '))}</span>
           </button>`
       )
       .join('');
@@ -85,7 +85,7 @@ export function createPlayStationStore({ root, entry, catalog, onClose, onPlay }
               <span class="psn-feature-copy">
                 <em class="psn-feature-genre">${esc(game.genre)}</em>
                 <strong class="psn-feature-name">${esc(game.title)}</strong>
-                <span class="psn-feature-meta">${esc(game.developer)} \u00b7 ${game.year}</span>
+                <span class="psn-feature-meta">${esc([game.developer, game.year].filter(Boolean).join(' \u00b7 '))}</span>
               </span>
             </button>`
           )

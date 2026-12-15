@@ -182,7 +182,8 @@ async function readServer() {
 function build(entry, games, covers, extra) {
   const categories = [];
   games.forEach((game) => {
-    if (game.genre && !categories.includes(game.genre)) categories.push(game.genre);
+    const name = game.category || game.genre;
+    if (name && !categories.includes(name)) categories.push(name);
   });
   const featured = games
     .slice()

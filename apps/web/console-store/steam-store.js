@@ -15,7 +15,7 @@ export function createSteamStore({ root, entry, catalog, onClose, onPlay }) {
   function filtered() {
     const query = state.query.trim().toLowerCase();
     return catalog.games.filter((game) => {
-      if (state.category !== 'All' && game.genre !== state.category) return false;
+      if (state.category !== 'All' && (game.category || game.genre) !== state.category) return false;
       if (!query) return true;
       return [game.title, game.genre, game.year, game.developer, game.publisher]
         .join(' ')
@@ -37,7 +37,7 @@ export function createSteamStore({ root, entry, catalog, onClose, onPlay }) {
             <span class="sts-tile-art"><img src="${catalog.covers.get(game.id) || ''}" alt="" draggable="false"></span>
             <span class="sts-tile-info">
               <strong class="sts-tile-name">${esc(game.title)}</strong>
-              <em class="sts-tile-meta">${esc(game.genre)} \u00b7 ${game.year} \u00b7 ${esc(game.developer)}</em>
+              <em class="sts-tile-meta">${esc([game.genre, game.year, game.developer].filter(Boolean).join(' \u00b7 '))}</em>
             </span>
           </button>`
       )
@@ -92,7 +92,7 @@ export function createSteamStore({ root, entry, catalog, onClose, onPlay }) {
               <span class="sts-spot-copy">
                 <em class="sts-spot-genre">${esc(spot.genre)}</em>
                 <strong class="sts-spot-name">${esc(spot.title)}</strong>
-                <span class="sts-spot-meta">${esc(spot.developer)} \u00b7 ${spot.year}</span>
+                <span class="sts-spot-meta">${esc([spot.developer, spot.year].filter(Boolean).join(' \u00b7 '))}</span>
               </span>
             </button>`
           : ''}

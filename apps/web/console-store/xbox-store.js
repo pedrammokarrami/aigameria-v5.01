@@ -15,7 +15,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
   function filtered() {
     const query = state.query.trim().toLowerCase();
     return catalog.games.filter((game) => {
-      if (state.category !== 'All' && game.genre !== state.category) return false;
+      if (state.category !== 'All' && (game.category || game.genre) !== state.category) return false;
       if (!query) return true;
       return [game.title, game.genre, game.year, game.developer, game.publisher]
         .join(' ')
@@ -36,7 +36,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
           `<button class="xbs-tile${position === state.index ? ' is-selected' : ''}" type="button" data-xbs-game="${esc(game.id)}" aria-label="${esc(game.title)}">
             <span class="xbs-tile-art"><img src="${catalog.covers.get(game.id) || ''}" alt="" draggable="false"></span>
             <span class="xbs-tile-name">${esc(game.title)}</span>
-            <span class="xbs-tile-meta">${esc(game.genre)} \u00b7 ${game.year}</span>
+            <span class="xbs-tile-meta">${esc([game.genre, game.year].filter(Boolean).join(' \u00b7 '))}</span>
           </button>`
       )
       .join('');
@@ -93,7 +93,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
                   <span class="xbs-spot-copy">
                     <em class="xbs-spot-genre">${esc(feature.genre)}</em>
                     <strong class="xbs-spot-name">${esc(feature.title)}</strong>
-                    <span class="xbs-spot-meta">${esc(feature.developer)} \u00b7 ${feature.year}</span>
+                    <span class="xbs-spot-meta">${esc([feature.developer, feature.year].filter(Boolean).join(' \u00b7 '))}</span>
                   </span>
                 </button>`
               : ''}

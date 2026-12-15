@@ -15,7 +15,7 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
   function filtered() {
     const query = state.query.trim().toLowerCase();
     return catalog.games.filter((game) => {
-      if (state.category !== 'All' && game.genre !== state.category) return false;
+      if (state.category !== 'All' && (game.category || game.genre) !== state.category) return false;
       if (!query) return true;
       return [game.title, game.genre, game.year, game.developer, game.publisher]
         .join(' ')
@@ -36,7 +36,7 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
           `<button class="esh-card${position === state.index ? ' is-selected' : ''}" type="button" data-esh-game="${esc(game.id)}" aria-label="${esc(game.title)}">
             <span class="esh-card-art"><img src="${catalog.covers.get(game.id) || ''}" alt="" draggable="false"></span>
             <span class="esh-card-name">${esc(game.title)}</span>
-            <span class="esh-card-meta">${esc(game.genre)} \u00b7 ${game.year}</span>
+            <span class="esh-card-meta">${esc([game.genre, game.year].filter(Boolean).join(' \u00b7 '))}</span>
           </button>`
       )
       .join('');
@@ -82,7 +82,7 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
             (game) => `<button class="esh-feature" type="button" data-esh-game="${esc(game.id)}">
               <span class="esh-feature-art"><img src="${catalog.covers.get(game.id) || ''}" alt="" draggable="false"></span>
               <span class="esh-feature-name">${esc(game.title)}</span>
-              <span class="esh-feature-meta">${esc(game.genre)} \u00b7 ${game.year}</span>
+              <span class="esh-feature-meta">${esc([game.genre, game.year].filter(Boolean).join(' \u00b7 '))}</span>
             </button>`
           )
           .join('')}
