@@ -56,7 +56,7 @@ export class ConsoleWall {
     this.onKeyDown = this.handleKey.bind(this);
     this.nav = createGamepadNav((event) => {
       if (!this.active || this.busy || event.type !== 'press') return;
-      if (this.attract && this.attract.isActive()) return this.attract.wake();
+      if (this.attract && typeof this.attract.isActive === 'function' && this.attract.isActive()) return this.attract.wake();
       if (this.history && this.history.handlePad(event.name)) return;
       if (this.help && this.help.handlePad(event.name)) return;
       if (this.padTest && this.padTest.isOpen) return;
@@ -369,7 +369,7 @@ export class ConsoleWall {
     this.stage.style.setProperty('--stage-accent', entry.accent);
     this.stage.dataset.brand = entry.brand;
     this.stage.classList.add('stage--swap');
-    const swapMs = this.attract && this.attract.isActive() ? 900 : 260;
+    const swapMs = this.attract && typeof this.attract.isActive === 'function' && this.attract.isActive() ? 900 : 260;
     window.setTimeout(() => this.stage.classList.remove('stage--swap'), swapMs);
 
     this.stageGlyph.innerHTML = glyphFor(entry.brand);

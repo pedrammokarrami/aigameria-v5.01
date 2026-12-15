@@ -98,7 +98,7 @@ export function createWallAttract({ root, wall, enabled }) {
     wake,
     enter,
     exit,
-    get isActive() {
+    isActive() {
       return attract;
     },
     destroy() {
