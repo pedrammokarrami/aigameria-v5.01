@@ -1,10 +1,10 @@
-// The universal console wall: the consoles in a scrollable list on the left,
-// a glass stage in the centre showing the selected console, the chooser popup
-// for its generation and model, and the collapse transition that carries the
-// chosen logo into its startup sequence.
+// The universal console wall: the gaming manufacturers first, then a company's
+// consoles in a scrollable list on the left, a glass stage in the centre, the
+// chooser popup for generation and model, and the collapse into the startup.
 
 import { loadCatalog } from '../console-catalog/catalog.js';
 import { glyphFor, logoHtml } from '../console-catalog/logos.js';
+import { makerOfConsole } from '../console-catalog/makers.js';
 import { gameById } from '../game-library/library.js';
 import { coverFor } from '../game-library/cover-art.js';
 import { isMuted, toggleMuted } from '../console-boot/sound.js';
@@ -16,7 +16,9 @@ import { createWallFavourites } from './wall-favourites.js';
 import { createWallAttract } from './wall-attract.js';
 import { createWallHistory } from './wall-history.js';
 import { createWallChooser } from './wall-chooser.js';
-import { listMarkup } from './wall-list.js';
+import { createWallMakers } from './wall-makers.js';
+import { createWallMakerLine } from './wall-maker-line.js';
+import { listMarkup, consoleOrder } from './wall-list.js';
 import { collapseWall } from './wall-collapse.js';
 import { reducedMotion, attractModeOn, applySettings } from './settings.js';
 import { lastConsole, lastGame, resumeState } from './memory.js';
@@ -31,6 +33,8 @@ export class ConsoleWall {
     this.entries = new Map();
     this.order = [];
     this.selected = null;
+    this.screen = 'makers';
+    this.maker = null;
     this.active = false;
     this.busy = false;
     this.reduced = reducedMotion();
@@ -39,38 +43,27 @@ export class ConsoleWall {
     this.nav = createGamepadNav((event) => {
       if (!this.active || this.busy || event.type !== 'press') return;
       if (this.attract && typeof this.attract.isActive === 'function' && this.attract.isActive()) return this.attract.wake();
-      if (this.chooser && this.chooser.isOpen) {
-        this.chooser.handlePad(event.name);
-        return;
-      }
+      if (this.chooser && this.chooser.isOpen) return this.chooser.handlePad(event.name);
       if (this.history && this.history.handlePad(event.name)) return;
       if (this.help && this.help.handlePad(event.name)) return;
       if (this.padTest && this.padTest.isOpen) return;
-      if (this.settings && this.settings.isOpen) {
-        this.settings.handlePad(event.name);
-        return;
-      }
-      if (this.search && this.search.isOpen) {
-        this.search.handlePad(event.name);
+      if (this.settings && this.settings.isOpen) return this.settings.handlePad(event.name);
+      if (this.search && this.search.isOpen) return this.search.handlePad(event.name);
+      if (this.screen === 'makers') {
+        this.line.makersPad(event.name);
         return;
       }
       if (event.name === 'left' || event.name === 'up') this.step(-1);
       else if (event.name === 'right' || event.name === 'down') this.step(1);
       else if (event.name === 'a' || event.name === 'start') this.openChooser(this.selected);
       else if (event.name === 'x') this.openSearch();
-      else if (event.name === 'b') this.onNotice('');
+      else if (event.name === 'b') { if (this.maker) this.line.leave(); else this.onNotice(''); }
     });
   }
 
   async start() {
     this.catalog = await loadCatalog();
-    const ordered = [];
-    this.catalog.families.forEach((family) => {
-      this.catalog.consoles
-        .filter((entry) => entry.family === family.id)
-        .forEach((entry) => ordered.push(entry.id));
-    });
-    this.order = ordered;
+    this.order = consoleOrder(this.catalog);
     this.catalog.consoles.forEach((entry) => this.entries.set(entry.id, entry));
 
     // Served beside the AI core page (at /ai/console.html) the wall returns
@@ -83,6 +76,7 @@ export class ConsoleWall {
         <a class="wall-return" href="${returnHref}" aria-label="Back to Aigameria">
           <span aria-hidden="true">&#8592;</span> Aigameria
         </a>
+        <button class="wall-maker-back" type="button" hidden>Makers</button>
         <p class="wall-brand">Universal Console Wall</p>
         <div class="wall-top-actions">
           <button class="wall-search-open" type="button">Search</button>
@@ -125,6 +119,10 @@ export class ConsoleWall {
         <p class="stage-hints">Arrows or D-pad to browse &#183; Enter or &#9400; to choose and power on &#183; Search finds every console's games</p>
       </section>`;
 
+    this.root.dataset.screen = 'makers';
+    this.listHost = this.root.querySelector('.wall-list');
+    this.brand = this.root.querySelector('.wall-brand');
+    this.makerBack = this.root.querySelector('.wall-maker-back');
     this.stage = this.root.querySelector('.wall-stage');
     this.stageLogo = this.root.querySelector('.stage-logo');
     this.stageGlyph = this.root.querySelector('.stage-glyph');
@@ -179,9 +177,15 @@ export class ConsoleWall {
       onOpen: () => this.closeOverlays(),
     });
 
-    this.root.querySelectorAll('.console-chip').forEach((chip) => {
-      chip.addEventListener('click', () => this.pick(chip.dataset.console));
+    this.line = createWallMakerLine({
+      wall: this, catalog: this.catalog, listHost: this.listHost, canStart: (entry) => this.canStart(entry),
+      makerBack: this.makerBack, brand: this.brand,
     });
+    this.line.bindChips();
+    this.makersView = createWallMakers({
+      root: this.root, catalog: this.catalog, onPick: (maker) => this.line.open(maker),
+    });
+    this.makerBack.addEventListener('click', () => this.line.leave());
     this.powerButton.addEventListener('click', () => this.openChooser(this.selected));
     this.muteButton.addEventListener('click', () => this.toggleMute());
     this.searchButton.addEventListener('click', () => this.openSearch());
@@ -319,6 +323,7 @@ export class ConsoleWall {
     if (this.padTest) this.padTest.close();
     if (this.history) this.history.close();
     if (this.chooser) this.chooser.close();
+    if (consoleId && this.entries.has(consoleId)) this.line.show(makerOfConsole(consoleId));
     this.root.hidden = false;
     this.root.classList.remove('is-collapsing');
     this.setActive(true);
@@ -329,23 +334,15 @@ export class ConsoleWall {
 
   handleKey(event) {
     if (!this.active || this.busy) return;
-    if (this.chooser && this.chooser.isOpen) {
-      this.chooser.handleKey(event);
-      return;
-    }
-    if (this.padTest && this.padTest.isOpen) {
-      this.padTest.handleKey(event);
-      return;
-    }
-    if (this.settings && this.settings.isOpen) {
-      this.settings.handleKey(event);
-      return;
-    }
-    if (this.search && this.search.isOpen) {
-      this.search.handleKey(event);
-      return;
-    }
+    if (this.chooser && this.chooser.isOpen) return this.chooser.handleKey(event);
+    if (this.padTest && this.padTest.isOpen) return this.padTest.handleKey(event);
+    if (this.settings && this.settings.isOpen) return this.settings.handleKey(event);
+    if (this.search && this.search.isOpen) return this.search.handleKey(event);
     if (event.target && /^(INPUT|TEXTAREA)$/.test(event.target.tagName)) return;
+    if (this.screen === 'makers') {
+      this.line.makersKey(event);
+      return;
+    }
     if (event.target && event.target.closest && event.target.closest('.stage-favourites')) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
       event.preventDefault();
@@ -356,6 +353,9 @@ export class ConsoleWall {
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       this.openChooser(this.selected);
+    } else if (event.key === 'Escape' && this.maker) {
+      event.preventDefault();
+      this.line.leave();
     } else if (event.key === 'Home') {
       this.step(-this.order.length);
     } else if (event.key === 'End') {
@@ -425,6 +425,8 @@ export class ConsoleWall {
     }
     this.busy = true;
     this.setActive(false);
+    const lineMaker = makerOfConsole(entry.id);
+    if (lineMaker && (!this.maker || this.maker.id !== lineMaker.id)) this.line.show(lineMaker);
     // Powering on with no game chosen resumes the console's last selected
     // game, so Enter on the restored console picks up where you stopped.
     const remembered = typeof startGameId === 'string' && startGameId ? startGameId : lastGame(entry.id);

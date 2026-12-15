@@ -1,0 +1,176 @@
+/* The wall's manufacturer view: the company marks set around a lit glass
+   centre stage. The focused mark is enlarged with its glow and the others
+   dim to the sides. The chosen mark then sits in the top bar. */
+
+.wall[data-screen="makers"] .wall-list,
+.wall[data-screen="makers"] .wall-stage {
+  display: none;
+}
+
+.wall[data-screen="consoles"] .wall-makers {
+  display: none;
+}
+
+.wall-maker-back[hidden] {
+  display: none;
+}
+
+.makers-holo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(70vw, 620px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(170, 225, 255, 0.16);
+  background: radial-gradient(closest-side, rgba(120, 200, 255, 0.2), rgba(6, 18, 34, 0) 72%);
+  box-shadow: 0 0 120px rgba(60, 150, 255, 0.16), inset 0 0 90px rgba(60, 150, 255, 0.12);
+  animation: makers-breathe 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes makers-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.wall-makers {
+  position: relative;
+  z-index: 3;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.makers-ring {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3.4vw, 48px);
+  width: 100%;
+  padding: 54px clamp(28px, 12vw, 220px);
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+
+.makers-ring::-webkit-scrollbar {
+  display: none;
+}
+
+.maker-mark {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: clamp(150px, 16vw, 220px);
+  min-height: clamp(86px, 9vw, 120px);
+  padding: 14px 10px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: none;
+  color: rgba(214, 236, 255, 0.5);
+  font: inherit;
+  opacity: 0.42;
+  transform: scale(0.86);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.maker-mark svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.maker-mark:hover {
+  opacity: 0.72;
+  color: rgba(228, 244, 255, 0.8);
+  transform: scale(0.92);
+}
+
+.maker-mark.is-selected {
+  opacity: 1;
+  transform: scale(1.28);
+  color: #ffffff;
+  border-color: rgba(180, 228, 255, 0.24);
+  background: linear-gradient(180deg, rgba(140, 205, 255, 0.14), rgba(8, 22, 40, 0.3));
+  box-shadow: 0 24px 60px rgba(0, 12, 30, 0.55), inset 0 1px 0 rgba(230, 250, 255, 0.22);
+  filter: drop-shadow(0 0 26px var(--maker-accent, #6fd4ff));
+}
+
+.maker-mark.is-selected:hover {
+  transform: scale(1.3);
+}
+
+.makers-hint {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 6px;
+  padding: 0 12px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: rgba(190, 220, 250, 0.42);
+  text-align: center;
+}
+
+.wall-brand--mark {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.wall-brand--mark svg {
+  width: auto;
+  height: 26px;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(90, 170, 255, 0.35));
+}
+
+@media (max-width: 900px) {
+  .makers-ring {
+    gap: 18px;
+    padding: 44px 34px;
+  }
+
+  .maker-mark {
+    width: clamp(128px, 40vw, 176px);
+    min-height: 80px;
+  }
+
+  .maker-mark.is-selected,
+  .maker-mark.is-selected:hover {
+    transform: scale(1.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .makers-holo {
+    animation: none;
+  }
+
+  .maker-mark {
+    transition: none;
+  }
+}

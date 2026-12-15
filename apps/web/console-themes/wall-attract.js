@@ -21,6 +21,7 @@ export function createWallAttract({ root, wall, enabled }) {
     if (wall.settings && wall.settings.isOpen) return false;
     if (wall.padTest && wall.padTest.isOpen) return false;
     if (wall.chooser && wall.chooser.isOpen) return false;
+    if (wall.screen === 'makers') return false;
     return true;
   }
 
