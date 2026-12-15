@@ -1,9 +1,10 @@
-// The universal console wall: families on the two sides, a glass stage in
-// the middle showing the selected console, and the collapse transition that
-// carries the chosen logo into its startup sequence.
+// The universal console wall: the consoles in a scrollable list on the left,
+// a glass stage in the centre showing the selected console, the chooser popup
+// for its generation and model, and the collapse transition that carries the
+// chosen logo into its startup sequence.
 
-import { loadCatalog, familiesForSide } from '../console-catalog/catalog.js';
-import { glyphFor, logoHtml, escapeHtml } from '../console-catalog/logos.js';
+import { loadCatalog } from '../console-catalog/catalog.js';
+import { glyphFor, logoHtml } from '../console-catalog/logos.js';
 import { gameById } from '../game-library/library.js';
 import { coverFor } from '../game-library/cover-art.js';
 import { isMuted, toggleMuted } from '../console-boot/sound.js';
@@ -14,30 +15,11 @@ import { createPadTest } from './pad-test.js';
 import { createWallFavourites } from './wall-favourites.js';
 import { createWallAttract } from './wall-attract.js';
 import { createWallHistory } from './wall-history.js';
+import { createWallChooser } from './wall-chooser.js';
+import { listMarkup } from './wall-list.js';
+import { collapseWall } from './wall-collapse.js';
 import { reducedMotion, attractModeOn, applySettings } from './settings.js';
 import { lastConsole, lastGame, resumeState } from './memory.js';
-
-function railMarkup(groups) {
-  return groups
-    .map(
-      ({ family, consoles }) => `
-      <section class="family" data-family="${escapeHtml(family.id)}" aria-label="${escapeHtml(family.label)}">
-        <h2 class="family-title">
-          <span class="family-glyph" style="color:${escapeHtml(family.accent)}">${glyphFor(family.brand)}</span>
-          <span>${escapeHtml(family.label)}</span>
-        </h2>
-        <div class="family-list">
-          ${consoles
-            .map(
-              (entry) =>
-                `<button class="console-chip" type="button" data-console="${escapeHtml(entry.id)}" style="--chip-accent:${escapeHtml(entry.accent)}" title="${escapeHtml(entry.name)} (${entry.year})">${logoHtml(entry, { compact: true })}</button>`
-            )
-            .join('')}
-        </div>
-      </section>`
-    )
-    .join('');
-}
 
 export class ConsoleWall {
   constructor({ root, canStart, onPower, onNotice }) {
@@ -57,6 +39,10 @@ export class ConsoleWall {
     this.nav = createGamepadNav((event) => {
       if (!this.active || this.busy || event.type !== 'press') return;
       if (this.attract && typeof this.attract.isActive === 'function' && this.attract.isActive()) return this.attract.wake();
+      if (this.chooser && this.chooser.isOpen) {
+        this.chooser.handlePad(event.name);
+        return;
+      }
       if (this.history && this.history.handlePad(event.name)) return;
       if (this.help && this.help.handlePad(event.name)) return;
       if (this.padTest && this.padTest.isOpen) return;
@@ -70,7 +56,7 @@ export class ConsoleWall {
       }
       if (event.name === 'left' || event.name === 'up') this.step(-1);
       else if (event.name === 'right' || event.name === 'down') this.step(1);
-      else if (event.name === 'a' || event.name === 'start') this.powerOn();
+      else if (event.name === 'a' || event.name === 'start') this.openChooser(this.selected);
       else if (event.name === 'x') this.openSearch();
       else if (event.name === 'b') this.onNotice('');
     });
@@ -78,11 +64,13 @@ export class ConsoleWall {
 
   async start() {
     this.catalog = await loadCatalog();
-    const left = familiesForSide(this.catalog, 'left');
-    const right = familiesForSide(this.catalog, 'right');
-    const leftIds = left.flatMap((group) => group.consoles.map((entry) => entry.id));
-    const rightIds = right.flatMap((group) => group.consoles.map((entry) => entry.id));
-    this.order = [...leftIds, ...rightIds];
+    const ordered = [];
+    this.catalog.families.forEach((family) => {
+      this.catalog.consoles
+        .filter((entry) => entry.family === family.id)
+        .forEach((entry) => ordered.push(entry.id));
+    });
+    this.order = ordered;
     this.catalog.consoles.forEach((entry) => this.entries.set(entry.id, entry));
 
     // Served beside the AI core page (at /ai/console.html) the wall returns
@@ -103,8 +91,8 @@ export class ConsoleWall {
           <button class="wall-mute" type="button" aria-pressed="false">Sound on</button>
         </div>
       </header>
-      <nav class="wall-rail wall-rail--left" aria-label="PlayStation, Nintendo and handhelds">
-        ${railMarkup(left)}
+      <nav class="wall-list" aria-label="Every console">
+        ${listMarkup(this.catalog)}
       </nav>
       <section class="wall-stage" aria-live="polite">
         <div class="stage-holo" aria-hidden="true"></div>
@@ -134,11 +122,8 @@ export class ConsoleWall {
           <div class="stage-fav-row" role="list"></div>
           <p class="stage-fav-title" aria-live="polite"></p>
         </section>
-        <p class="stage-hints">Arrows or D-pad to browse &#183; Enter or &#9400; to power on &#183; Search finds every console's games</p>
-      </section>
-      <nav class="wall-rail wall-rail--right" aria-label="Xbox, Sega, Steam, PC, Atari and other systems">
-        ${railMarkup(right)}
-      </nav>`;
+        <p class="stage-hints">Arrows or D-pad to browse &#183; Enter or &#9400; to choose and power on &#183; Search finds every console's games</p>
+      </section>`;
 
     this.stage = this.root.querySelector('.wall-stage');
     this.stageLogo = this.root.querySelector('.stage-logo');
@@ -182,13 +167,22 @@ export class ConsoleWall {
     this.attract = createWallAttract({ root: this.root, wall: this, enabled: attractModeOn });
     this.history = createWallHistory({
       root: this.root, catalog: this.catalog, entries: this.entries, onPick: (entry, game) => this.openFromSearch(entry, game),
-      canOpen: () => this.active && !this.busy && !(this.search && this.search.isOpen) && !(this.settings && this.settings.isOpen) && !(this.padTest && this.padTest.isOpen),
+      canOpen: () => this.active && !this.busy && !(this.search && this.search.isOpen) && !(this.settings && this.settings.isOpen) && !(this.padTest && this.padTest.isOpen) && !(this.chooser && this.chooser.isOpen),
+    });
+    this.chooser = createWallChooser({
+      root: this.root,
+      catalog: this.catalog,
+      entries: this.entries,
+      canStart,
+      onPick: (entry) => this.select(entry.id),
+      onConfirm: (entry) => this.confirmChoice(entry),
+      onOpen: () => this.closeOverlays(),
     });
 
     this.root.querySelectorAll('.console-chip').forEach((chip) => {
       chip.addEventListener('click', () => this.pick(chip.dataset.console));
     });
-    this.powerButton.addEventListener('click', () => this.powerOn());
+    this.powerButton.addEventListener('click', () => this.openChooser(this.selected));
     this.muteButton.addEventListener('click', () => this.toggleMute());
     this.searchButton.addEventListener('click', () => this.openSearch());
     this.settingsButton.addEventListener('click', () => this.openSettings());
@@ -219,14 +213,28 @@ export class ConsoleWall {
     this.syncMute();
   }
 
+  // Every other overlay closes as soon as one of them opens, so only the
+  // chooser popup or the search, settings, history, shortcuts or pad test is
+  // ever on the wall at a time.
+  closeOverlays() {
+    if (this.attract) this.attract.wake();
+    if (this.search && this.search.isOpen) this.search.close();
+    if (this.settings && this.settings.isOpen) this.settings.close();
+    if (this.padTest && this.padTest.isOpen) this.padTest.close();
+    if (this.history && this.history.isOpen) this.history.close();
+    if (this.help && this.help.isOpen) this.help.close();
+  }
+
   openSearch() {
     if (this.busy || !this.search) return;
+    if (this.chooser && this.chooser.isOpen) this.chooser.close();
     if (this.settings && this.settings.isOpen) this.settings.close(); if (this.history && this.history.isOpen) this.history.close();
     this.search.open();
   }
 
   openSettings() {
     if (this.busy || !this.settings) return;
+    if (this.chooser && this.chooser.isOpen) this.chooser.close();
     if (this.search && this.search.isOpen) this.search.close(); if (this.history && this.history.isOpen) this.history.close();
     this.settings.open();
   }
@@ -234,7 +242,24 @@ export class ConsoleWall {
   openPadTest() {
     if (this.busy || !this.padTest) return; if (this.search && this.search.isOpen) this.search.close();
     if (this.settings && this.settings.isOpen) this.settings.close(); if (this.history && this.history.isOpen) this.history.close();
+    if (this.chooser && this.chooser.isOpen) this.chooser.close();
     this.padTest.open();
+  }
+
+  // A console picked in the left list (or the stage's Power on) opens the
+  // chooser popup: its generation and model are chosen there before it starts.
+  openChooser(id) {
+    if (this.busy || !this.chooser) return;
+    const entry = this.entries.get(typeof id === 'string' ? id : this.selected);
+    if (!entry) return;
+    this.select(entry.id);
+    this.chooser.open(entry);
+  }
+
+  confirmChoice(entry) {
+    if (this.busy || !entry) return;
+    this.select(entry.id);
+    this.powerOn();
   }
 
   // Chosen in the wall's search: select its console and power on straight
@@ -293,6 +318,7 @@ export class ConsoleWall {
     if (this.settings) this.settings.close();
     if (this.padTest) this.padTest.close();
     if (this.history) this.history.close();
+    if (this.chooser) this.chooser.close();
     this.root.hidden = false;
     this.root.classList.remove('is-collapsing');
     this.setActive(true);
@@ -303,6 +329,10 @@ export class ConsoleWall {
 
   handleKey(event) {
     if (!this.active || this.busy) return;
+    if (this.chooser && this.chooser.isOpen) {
+      this.chooser.handleKey(event);
+      return;
+    }
     if (this.padTest && this.padTest.isOpen) {
       this.padTest.handleKey(event);
       return;
@@ -325,7 +355,7 @@ export class ConsoleWall {
       this.step(-1);
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      this.powerOn();
+      this.openChooser(this.selected);
     } else if (event.key === 'Home') {
       this.step(-this.order.length);
     } else if (event.key === 'End') {
@@ -346,8 +376,7 @@ export class ConsoleWall {
 
   pick(id) {
     if (this.busy) return;
-    if (id === this.selected) this.powerOn();
-    else this.select(id);
+    this.openChooser(id);
   }
 
   select(id) {
@@ -361,7 +390,7 @@ export class ConsoleWall {
       if (on) {
         const group = chip.closest('.family');
         if (group) group.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        chip.scrollIntoView({ block: 'nearest', inline: 'center' });
+        chip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       }
     });
 
@@ -409,41 +438,9 @@ export class ConsoleWall {
     }
   }
 
-  // The chosen logo flies from its chip to the centre while the two rails
-  // recede; the boot layer takes over underneath.
+  // The chosen logo flies from its row in the left list to the centre while
+  // the list recedes; the boot layer takes over underneath.
   collapse(chip) {
-    if (!chip || this.reduced) {
-      this.root.classList.add('is-collapsing');
-      return new Promise((resolve) => setTimeout(resolve, this.reduced ? 40 : 620));
-    }
-    const source = chip.querySelector('.logo') || chip;
-    const rect = source.getBoundingClientRect();
-    const fly = source.cloneNode(true);
-    fly.classList.add('collapse-fly');
-    Object.assign(fly.style, {
-      left: `${rect.left}px`,
-      top: `${rect.top}px`,
-      width: `${rect.width}px`,
-      height: `${rect.height}px`,
-    });
-    document.body.appendChild(fly);
-    this.root.classList.add('is-collapsing');
-
-    const targetX = window.innerWidth / 2 - (rect.left + rect.width / 2);
-    const targetY = window.innerHeight / 2 - (rect.top + rect.height / 2);
-    const scale = Math.max(2.4, Math.min(4, Math.min(window.innerWidth, window.innerHeight) / (rect.height * 6)));
-
-    return new Promise((resolve) => {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          fly.style.transform = `translate(${targetX}px, ${targetY}px) scale(${scale})`;
-          fly.style.opacity = '0';
-        });
-      });
-      window.setTimeout(() => {
-        fly.remove();
-        resolve();
-      }, 680);
-    });
+    return collapseWall({ root: this.root, chip, reduced: this.reduced });
   }
 }

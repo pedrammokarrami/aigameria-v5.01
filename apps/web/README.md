@@ -20,9 +20,13 @@ console-catalog/
   catalog.json                 every console and family, chronological
   catalog.js                   loads the catalog once, joins families
   logos.js                     wordmark markup and drawn family glyphs
+  models.js                    each console's models and its family's generations
 console-themes/
   app.js                       wall -> startup -> environment -> player
-  wall.js                      the wall: rails, stage, selection, collapse
+  wall.js                      the wall: left list, stage, selection, collapse
+  wall-list.js                 every console as one row of the left list
+  wall-chooser.js               generation and model popup for a console
+  wall-collapse.js              the logo flight from the list into the startup
   wall-search.js               search every console's games from the wall
   wall-favourites.js           the Favourites card under the stage
   wall-attract.js              idle attract mode: drift, fade, wake on input
@@ -36,7 +40,7 @@ console-themes/
   backup.js                    one-file export and validated import of all data
   memory.js                    last console, focused item and last game per console
   input.js                     gamepad presses shared by every view
-  base.css, logos.css, wall.css, wall-favourites.css, wall-search.css, wall-settings.css, pad-test.css, wall-attract.css, wall-history.css, wall-help.css, wall-clock.css, entry.css
+  base.css, logos.css, wall.css, wall-chooser.css, wall-favourites.css, wall-search.css, wall-settings.css, pad-test.css, wall-attract.css, wall-history.css, wall-help.css, wall-clock.css, entry.css
 console-boot/
   boot.js                      one boot module per console, never shared
   sound.js                     synthesised startup chime (Web Audio)

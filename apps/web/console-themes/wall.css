@@ -1,5 +1,5 @@
-/* The universal console wall: two rails of families, a glass stage in the
-   centre and the collapse transition into a console's startup. */
+/* The universal console wall: every console in a scrollable list on the left,
+   a glass stage in the centre and the collapse transition into a startup. */
 
 .wall {
   position: relative;
@@ -8,9 +8,9 @@
   width: 100%;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(214px, 0.95fr) minmax(0, 1.5fr) minmax(214px, 1.05fr);
+  grid-template-columns: minmax(240px, 330px) minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
-  column-gap: 18px;
+  column-gap: 22px;
   padding: 0 20px 20px;
   background:
     radial-gradient(120% 80% at 50% -10%, rgba(44, 112, 190, 0.28), rgba(3, 8, 16, 0) 60%),
@@ -95,35 +95,33 @@
   color: rgba(206, 232, 255, 0.55);
 }
 
-/* ------------------------------------------------------------------ rails */
+/* ------------------------------------------------------------------ list */
 
-.wall-rail {
+.wall-list {
   position: relative;
   z-index: 3;
+  grid-column: 1;
+  grid-row: 2;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 6px 4px 22px;
-  scrollbar-width: none;
+  padding: 6px 8px 22px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 190, 255, 0.35) transparent;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 22px), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 22px), transparent 100%);
 }
 
-.wall-rail::-webkit-scrollbar {
-  display: none;
+.wall-list::-webkit-scrollbar {
+  width: 6px;
 }
 
-.wall-rail--left {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.wall-rail--right {
-  grid-column: 3;
-  grid-row: 2;
+.wall-list::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: rgba(120, 190, 255, 0.3);
 }
 
 .family {
@@ -158,8 +156,8 @@
 }
 
 .family-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 6px;
 }
 
@@ -173,6 +171,7 @@
   border: 1px solid rgba(150, 214, 255, 0.12);
   background: linear-gradient(180deg, rgba(22, 44, 70, 0.42), rgba(8, 18, 32, 0.5));
   color: rgba(230, 245, 255, 0.8);
+  font: inherit;
   touch-action: manipulation;
   transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
 }
@@ -192,7 +191,53 @@
   color: #ffffff;
   background: linear-gradient(180deg, rgba(70, 140, 220, 0.4), rgba(14, 32, 56, 0.62));
   box-shadow: 0 0 0 1px rgba(140, 220, 255, 0.24), 0 10px 26px rgba(0, 20, 40, 0.5), inset 0 1px 0 rgba(220, 245, 255, 0.2);
-  transform: translateY(-1px) scale(1.03);
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* one row of the left list: the family glyph, the wordmark and its facts */
+.console-row {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 46px;
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.row-mark {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--chip-accent, #6fd4ff);
+  opacity: 0.85;
+}
+
+.row-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.row-text .logo {
+  font-size: 12.5px;
+  line-height: 1.1;
+}
+
+.row-facts {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(196, 224, 252, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ------------------------------------------------------------------ stage */
@@ -442,18 +487,16 @@
   transition: opacity 0.3s ease;
 }
 
-.wall.is-collapsing .wall-rail {
+.wall.is-collapsing .wall-list {
   opacity: 0;
   filter: blur(6px);
+  transform: translateX(-6%) scale(0.94);
   transition: opacity 0.5s ease, transform 0.6s ease, filter 0.5s ease;
 }
 
-.wall.is-collapsing .wall-rail--left {
-  transform: translateX(-6%) scale(0.94);
-}
-
-.wall.is-collapsing .wall-rail--right {
-  transform: translateX(6%) scale(0.94);
+.wall.is-collapsing .wall-chooser {
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
 .wall.is-collapsing .wall-stage {
@@ -548,7 +591,7 @@
     font-size: 10px;
   }
 
-  .wall-rail {
+  .wall-list {
     order: 2;
     flex-direction: row;
     align-items: flex-start;
@@ -560,34 +603,31 @@
     mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 16px), transparent 100%);
   }
 
-  .wall-rail--right {
-    order: 3;
-  }
-
   .family {
     flex: 0 0 auto;
   }
 
   .family-list {
-    display: flex;
+    flex-direction: row;
     flex-wrap: nowrap;
     gap: 6px;
   }
 
   .family-list .console-chip {
     flex: 0 0 auto;
-    min-height: 32px;
+    min-height: 34px;
+  }
+
+  .family-list .console-row {
+    width: auto;
+    padding: 6px 11px 6px 8px;
   }
 
   .stage-watermark {
     width: 52vw;
   }
 
-  .wall.is-collapsing .wall-rail--left {
-    transform: translateY(-4%) scale(0.96);
-  }
-
-  .wall.is-collapsing .wall-rail--right {
+  .wall.is-collapsing .wall-list {
     transform: translateY(4%) scale(0.96);
   }
 

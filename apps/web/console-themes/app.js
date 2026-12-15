@@ -297,7 +297,8 @@ async function main() {
           !(wall.search && wall.search.isOpen) &&
           !(wall.settings && wall.settings.isOpen) &&
           !(wall.padTest && wall.padTest.isOpen) &&
-          !(wall.history && wall.history.isOpen)
+          !(wall.history && wall.history.isOpen) &&
+          !(wall.chooser && wall.chooser.isOpen)
       ),
   });
 }

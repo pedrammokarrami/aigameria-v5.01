@@ -76,7 +76,7 @@ export function createWallHelp({ root, canOpen }) {
           <h3>Wall</h3>
           <ul class="sr-list">
             ${row('Browse consoles', keys('\u2190', '\u2192', '\u2191', '\u2193'), pads('D-pad / Stick'))}
-            ${row('Power on', keys('Enter', 'Space'), pads('A', 'Start'))}
+            ${row('Choose generation & model', keys('Enter', 'Space'), pads('A', 'Start'))}
             ${row('Search all consoles', keys('/'), pads('X'))}
             ${row('Play history', keys('H'), pads(''))}
             ${row('Shortcuts', keys('?'), pads(''))}
