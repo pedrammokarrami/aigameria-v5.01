@@ -3,9 +3,10 @@
 // beside it, its search field in the header and a grid of square game tiles.
 
 import { esc } from '../console-themes/console-kit.js';
+import { isFavourite, toggleFavourite } from '../game-library/favourites.js';
 
-export function createXboxStore({ root, entry, catalog, onClose, onDetails }) {
-  const state = { category: 'All', query: '', list: [], index: 0, rail: 'All' };
+export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
+  const state = { category: 'All', query: '', list: [], index: 0, detail: null };
 
   function tiles() {
     return Array.from(root.querySelectorAll('.xbs-tile'));
@@ -111,11 +112,97 @@ export function createXboxStore({ root, entry, catalog, onClose, onDetails }) {
         </div>
       </div>
       <p class="xbs-hint">Arrows browse &#183; Tab categories &#183; Enter details &#183; Esc back</p>
+      <div class="xbs-detail" hidden></div>
     </section>`;
   }
 
+  function detailRows(game) {
+    const rows = [];
+    const add = (label, value) => {
+      if (value === undefined || value === null || String(value).trim() === '') return;
+      rows.push([label, String(value)]);
+    };
+    add('Publisher', game.publisher);
+    add('Developer', game.developer);
+    add('Genre', game.genre);
+    add('Year', game.year);
+    add('Platform', entry.name);
+    add('Price', game.price);
+    add('Availability', game.availability);
+    return rows;
+  }
+
+  function detailMarkup(game) {
+    const cover = catalog.covers.get(game.id) || '';
+    const rows = detailRows(game);
+    const shots = Array.isArray(game.screenshots) ? game.screenshots.filter((shot) => typeof shot === 'string' && shot) : [];
+    const fav = isFavourite(entry.id, game.id);
+    const platform = [entry.name, game.year].filter(Boolean).join(' \u00b7 ');
+    return `
+      <div class="xbs-detail-band" aria-hidden="true"></div>
+      <div class="xbs-detail-body">
+        <div class="xbs-detail-art"><img src="${cover}" alt="${esc(game.title)} cover" draggable="false"></div>
+        <div class="xbs-detail-copy">
+          <h2 class="xbs-detail-title">${esc(game.title)}</h2>
+          <p class="xbs-detail-platform">${esc(platform)}</p>
+          ${game.description ? `<p class="xbs-detail-desc">${esc(game.description)}</p>` : ''}
+          ${rows.length ? `<dl class="xbs-detail-rows">${rows.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
+          ${shots.length ? `<div class="xbs-detail-shots">${shots.map((shot) => `<img src="${esc(shot)}" alt="" draggable="false">`).join('')}</div>` : ''}
+        </div>
+      </div>
+      <div class="xbs-detail-actions">
+        <button class="xbs-detail-play" type="button" data-xbs-play>Play</button>
+        <button class="xbs-detail-fav${fav ? ' is-fav' : ''}" type="button" data-xbs-fav aria-pressed="${fav}">Favourite</button>
+        <button class="xbs-detail-back" type="button" data-xbs-back>Back</button>
+      </div>`;
+  }
+
+  function paintDetail() {
+    const panel = root.querySelector('.xbs-detail');
+    if (!panel || !state.detail) return;
+    panel.innerHTML = detailMarkup(state.detail);
+    panel.hidden = false;
+  }
+
+  function openDetail(game) {
+    if (!game) return;
+    state.detail = game;
+    const at = state.list.findIndex((item) => item.id === game.id);
+    if (at >= 0) state.index = at;
+    paintDetail();
+  }
+
+  function toggleFav() {
+    const game = state.detail;
+    if (!game) return;
+    toggleFavourite(entry.id, game.id);
+    paintDetail();
+    const fav = root.querySelector('[data-xbs-fav]');
+    if (fav) fav.focus({ preventScroll: true });
+  }
+
+  function back() {
+    if (!state.detail) return false;
+    const id = state.detail.id;
+    state.detail = null;
+    const panel = root.querySelector('.xbs-detail');
+    if (panel) {
+      panel.hidden = true;
+      panel.innerHTML = '';
+    }
+    const at = state.list.findIndex((item) => item.id === id);
+    if (at >= 0) state.index = at;
+    select(state.index);
+    const tile = tiles().find((item) => item.dataset.xbsGame === id);
+    if (tile) {
+      tile.focus({ preventScroll: true });
+      tile.scrollIntoView({ block: 'nearest' });
+    }
+    return true;
+  }
+
   function choose(game) {
-    if (game && typeof onDetails === 'function') onDetails(game);
+    openDetail(game);
   }
 
   function select(next) {
@@ -145,6 +232,12 @@ export function createXboxStore({ root, entry, catalog, onClose, onDetails }) {
   }
 
   function handleKey(event) {
+    if (state.detail) {
+      event.preventDefault();
+      if (event.key === 'Enter' || event.key === ' ') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      else if (event.key === 'f' || event.key === 'F') toggleFav();
+      return;
+    }
     if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1, 0); }
     else if (event.key === 'ArrowRight') { event.preventDefault(); move(1, 0); }
     else if (event.key === 'ArrowUp') { event.preventDefault(); move(0, -1); }
@@ -154,6 +247,12 @@ export function createXboxStore({ root, entry, catalog, onClose, onDetails }) {
   }
 
   function handlePad(name) {
+    if (state.detail) {
+      if (name === 'a' || name === 'start') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      else if (name === 'y') toggleFav();
+      else if (name === 'b' || name === 'back') back();
+      return;
+    }
     if (name === 'left') move(-1, 0);
     else if (name === 'right') move(1, 0);
     else if (name === 'up') move(0, -1);
@@ -170,6 +269,9 @@ export function createXboxStore({ root, entry, catalog, onClose, onDetails }) {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     if (target.closest('[data-xbs-close]')) { onClose(); return; }
+    if (target.closest('[data-xbs-play]')) { if (state.detail && typeof onPlay === 'function') onPlay(state.detail); return; }
+    if (target.closest('[data-xbs-fav]')) { toggleFav(); return; }
+    if (target.closest('[data-xbs-back]')) { back(); return; }
     const tab = target.closest('[data-xbs-cat]');
     if (tab) { state.category = tab.dataset.xbsCat; state.index = 0; paint(); return; }
     const feature = target.closest('.xbs-spot, .xbs-also-card');
@@ -184,6 +286,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onDetails }) {
   return {
     handleKey,
     handlePad,
+    back,
     destroy() {},
   };
 }

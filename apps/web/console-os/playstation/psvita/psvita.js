@@ -278,7 +278,7 @@ export function mountPsvita({ root, entry, games, onLaunch, onExit }) {
   });
 
   const stats = createStats({ host: vita, entry, games, covers });
-  const store = createConsoleStore({ host: vita, entry, games, covers, onDetails: (game) => openDetails(game) });
+  const store = createConsoleStore({ host: vita, entry, games, covers, onDetails: (game) => openDetails(game), onPlay: (game) => { openDetails(game); startLaunch(); } });
   window.addEventListener('keydown', onKeyDown);
   select(0);
   nav.start();

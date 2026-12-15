@@ -416,7 +416,7 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
   const gallery = createGallery({ host: ps3, entry, games, covers, topGap: true, openOnPad: false, onDetails: (game) => openDetails(game), getIndex: () => Math.max(0, games.indexOf(detailsGame)) }); const stats = createStats({ host: ps3, entry, games, covers });
-  const store = createConsoleStore({ host: ps3, entry, games, covers, onDetails: (game) => openDetails(game) });
+  const store = createConsoleStore({ host: ps3, entry, games, covers, onDetails: (game) => openDetails(game), onPlay: (game) => { openDetails(game); startLaunch(); } });
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('resize', layout);
   applySelection();

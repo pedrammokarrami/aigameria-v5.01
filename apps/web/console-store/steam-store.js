@@ -3,9 +3,10 @@
 // rows, a dark search field in the header and dense three-column tiles.
 
 import { esc } from '../console-themes/console-kit.js';
+import { isFavourite, toggleFavourite } from '../game-library/favourites.js';
 
-export function createSteamStore({ root, entry, catalog, onClose, onDetails }) {
-  const state = { category: 'All', query: '', list: [], index: 0 };
+export function createSteamStore({ root, entry, catalog, onClose, onPlay }) {
+  const state = { category: 'All', query: '', list: [], index: 0, detail: null };
 
   function tiles() {
     return Array.from(root.querySelectorAll('.sts-tile'));
@@ -108,11 +109,99 @@ export function createSteamStore({ root, entry, catalog, onClose, onDetails }) {
       <div class="sts-grid" role="listbox" aria-label="Games"></div>
       <p class="sts-miss" role="status" hidden></p>
       <p class="sts-hint">Arrows browse &#183; Tab categories &#183; Enter details &#183; Esc back</p>
+      <div class="sts-detail" hidden></div>
     </section>`;
   }
 
+  function detailRows(game) {
+    const rows = [];
+    const add = (label, value) => {
+      if (value === undefined || value === null || String(value).trim() === '') return;
+      rows.push([label, String(value)]);
+    };
+    add('Publisher', game.publisher);
+    add('Developer', game.developer);
+    add('Genre', game.genre);
+    add('Year', game.year);
+    add('Platform', entry.name);
+    add('Price', game.price);
+    add('Availability', game.availability);
+    return rows;
+  }
+
+  function detailMarkup(game) {
+    const cover = catalog.covers.get(game.id) || '';
+    const rows = detailRows(game);
+    const shots = Array.isArray(game.screenshots) ? game.screenshots.filter((shot) => typeof shot === 'string' && shot) : [];
+    const fav = isFavourite(entry.id, game.id);
+    const platform = [entry.name, game.year].filter(Boolean).join(' \u00b7 ');
+    return `
+      <div class="sts-detail-crumb">Store &rsaquo; ${esc(game.genre || 'Games')} &rsaquo; ${esc(game.title)}</div>
+      <div class="sts-detail-body">
+        <div class="sts-detail-col">
+          <div class="sts-detail-art"><img src="${cover}" alt="${esc(game.title)} cover" draggable="false"></div>
+          ${shots.length ? `<div class="sts-detail-shots">${shots.map((shot) => `<img src="${esc(shot)}" alt="" draggable="false">`).join('')}</div>` : ''}
+        </div>
+        <div class="sts-detail-copy">
+          <h2 class="sts-detail-title">${esc(game.title)}</h2>
+          <p class="sts-detail-platform">${esc(platform)}</p>
+          ${game.description ? `<p class="sts-detail-desc">${esc(game.description)}</p>` : ''}
+          ${rows.length ? `<dl class="sts-detail-rows">${rows.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
+        </div>
+      </div>
+      <div class="sts-detail-actions">
+        <button class="sts-detail-play" type="button" data-sts-play>Play</button>
+        <button class="sts-detail-fav${fav ? ' is-fav' : ''}" type="button" data-sts-fav aria-pressed="${fav}">Favourite</button>
+        <button class="sts-detail-back" type="button" data-sts-back>Back</button>
+      </div>`;
+  }
+
+  function paintDetail() {
+    const panel = root.querySelector('.sts-detail');
+    if (!panel || !state.detail) return;
+    panel.innerHTML = detailMarkup(state.detail);
+    panel.hidden = false;
+  }
+
+  function openDetail(game) {
+    if (!game) return;
+    state.detail = game;
+    const at = state.list.findIndex((item) => item.id === game.id);
+    if (at >= 0) state.index = at;
+    paintDetail();
+  }
+
+  function toggleFav() {
+    const game = state.detail;
+    if (!game) return;
+    toggleFavourite(entry.id, game.id);
+    paintDetail();
+    const fav = root.querySelector('[data-sts-fav]');
+    if (fav) fav.focus({ preventScroll: true });
+  }
+
+  function back() {
+    if (!state.detail) return false;
+    const id = state.detail.id;
+    state.detail = null;
+    const panel = root.querySelector('.sts-detail');
+    if (panel) {
+      panel.hidden = true;
+      panel.innerHTML = '';
+    }
+    const at = state.list.findIndex((item) => item.id === id);
+    if (at >= 0) state.index = at;
+    select(state.index);
+    const tile = tiles().find((item) => item.dataset.stsGame === id);
+    if (tile) {
+      tile.focus({ preventScroll: true });
+      tile.scrollIntoView({ block: 'nearest' });
+    }
+    return true;
+  }
+
   function choose(game) {
-    if (game && typeof onDetails === 'function') onDetails(game);
+    openDetail(game);
   }
 
   function select(next) {
@@ -142,6 +231,12 @@ export function createSteamStore({ root, entry, catalog, onClose, onDetails }) {
   }
 
   function handleKey(event) {
+    if (state.detail) {
+      event.preventDefault();
+      if (event.key === 'Enter' || event.key === ' ') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      else if (event.key === 'f' || event.key === 'F') toggleFav();
+      return;
+    }
     if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1, 0); }
     else if (event.key === 'ArrowRight') { event.preventDefault(); move(1, 0); }
     else if (event.key === 'ArrowUp') { event.preventDefault(); move(0, -1); }
@@ -151,6 +246,12 @@ export function createSteamStore({ root, entry, catalog, onClose, onDetails }) {
   }
 
   function handlePad(name) {
+    if (state.detail) {
+      if (name === 'a' || name === 'start') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      else if (name === 'y') toggleFav();
+      else if (name === 'b' || name === 'back') back();
+      return;
+    }
     if (name === 'left') move(-1, 0);
     else if (name === 'right') move(1, 0);
     else if (name === 'up') move(0, -1);
@@ -167,6 +268,9 @@ export function createSteamStore({ root, entry, catalog, onClose, onDetails }) {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     if (target.closest('[data-sts-close]')) { onClose(); return; }
+    if (target.closest('[data-sts-play]')) { if (state.detail && typeof onPlay === 'function') onPlay(state.detail); return; }
+    if (target.closest('[data-sts-fav]')) { toggleFav(); return; }
+    if (target.closest('[data-sts-back]')) { back(); return; }
     const tab = target.closest('[data-sts-cat]');
     if (tab) { state.category = tab.dataset.stsCat; state.index = 0; paint(); return; }
     const feature = target.closest('.sts-spot, .sts-side-row');
@@ -181,6 +285,7 @@ export function createSteamStore({ root, entry, catalog, onClose, onDetails }) {
   return {
     handleKey,
     handlePad,
+    back,
     destroy() {},
   };
 }

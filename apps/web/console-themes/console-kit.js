@@ -133,6 +133,11 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     },
     onClose: () => { if (state.overlay === 'store') state.overlay = null; },
     onDetails: (game) => openDetails(game),
+    onPlay: (game) => {
+      state.overlay = null;
+      state.detailsGame = game;
+      startLaunch();
+    },
   });
 
   function toast(text) {

@@ -333,7 +333,7 @@ export function mountDreamcast({ root, entry, games, onLaunch, onExit }) {
   });
 
   const stats = createStats({ host: dc, entry, games, covers });
-  const store = createConsoleStore({ host: dc, entry, games, covers, onDetails: (game) => openDetails(game) });
+  const store = createConsoleStore({ host: dc, entry, games, covers, onDetails: (game) => openDetails(game), onPlay: (game) => { openDetails(game); startLaunch(); } });
   window.addEventListener('keydown', onKeyDown);
   applySelection();
   nav.start();

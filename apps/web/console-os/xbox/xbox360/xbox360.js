@@ -369,7 +369,7 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
   });
 
   const stats = createStats({ host: xb, entry, games, covers });
-  const store = createConsoleStore({ host: xb, entry, games, covers, onDetails: (game) => openDetails(game) });
+  const store = createConsoleStore({ host: xb, entry, games, covers, onDetails: (game) => openDetails(game), onPlay: (game) => { openDetails(game); startLaunch(); } });
   window.addEventListener('keydown', onKeyDown);
   setInterface(0);
   nav.start();

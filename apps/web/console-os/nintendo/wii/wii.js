@@ -328,7 +328,7 @@ export function mountWii({ root, entry, games, onLaunch, onExit }) {
   });
 
   const stats = createStats({ host: wii, entry, games, covers });
-  const store = createConsoleStore({ host: wii, entry, games, covers, onDetails: (game) => openDetails(game) });
+  const store = createConsoleStore({ host: wii, entry, games, covers, onDetails: (game) => openDetails(game), onPlay: (game) => { openDetails(game); startLaunch(); } });
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('resize', onResize);
   setFocus(0, { hand: true });

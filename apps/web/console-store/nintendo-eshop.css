@@ -311,3 +311,177 @@
     width: 62vw;
   }
 }
+
+
+/* The Nintendo eShop game page: a white card on the bright shop, the cover
+   on the left, the copy on the right and the three red-rounded buttons. */
+.esh-detail {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow-y: auto;
+  padding: 18px 24px calc(22px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #fcfcfe 0%, #eef1f6 100%);
+  color: #22242b;
+}
+
+.esh-detail[hidden] {
+  display: none;
+}
+
+.esh-detail-card {
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: 18px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(40, 52, 80, 0.16);
+}
+
+.esh-detail-art {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #e8ebf1;
+}
+
+.esh-detail-art img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+.esh-detail-title {
+  margin: 0;
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 800;
+  color: #22242b;
+}
+
+.esh-detail-platform {
+  margin: 4px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e60012;
+}
+
+.esh-detail-desc {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4a5060;
+}
+
+.esh-detail-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px 18px;
+  margin: 16px 0 0;
+}
+
+.esh-detail-rows dt {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9aa0ae;
+}
+
+.esh-detail-rows dd {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #22242b;
+}
+
+.esh-detail-shots {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.esh-detail-shots img {
+  width: 148px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.esh-detail-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.esh-detail-play {
+  padding: 12px 34px;
+  border: 0;
+  border-radius: 999px;
+  background: #e60012;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.esh-detail-fav {
+  padding: 12px 22px;
+  border: 1px solid #d9dce4;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #5a6070;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.esh-detail-fav.is-fav {
+  border-color: #e60012;
+  background: #fff0f1;
+  color: #e60012;
+}
+
+.esh-detail-back {
+  padding: 12px 22px;
+  border: 1px solid #d9dce4;
+  border-radius: 999px;
+  background: none;
+  color: #5a6070;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.esh-detail-back:hover {
+  border-color: #a9afbc;
+  color: #22242b;
+}
+
+@media (max-width: 760px) {
+  .esh-detail {
+    padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .esh-detail-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .esh-detail-art {
+    max-width: 170px;
+  }
+
+  .esh-detail-actions {
+    flex-wrap: wrap;
+  }
+}

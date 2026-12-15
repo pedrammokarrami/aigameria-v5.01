@@ -335,3 +335,179 @@
     width: 72vw;
   }
 }
+
+
+/* The SEGA Legacy Catalog game page: a double-bordered cartridge frame for
+   the cover on the left, the copy and boxed rows on the right and full
+   width boxed buttons along the bottom. */
+.slc-detail {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow-y: auto;
+  padding: 14px 24px calc(22px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 2px, rgba(255, 255, 255, 0) 2px 6px),
+    linear-gradient(180deg, #0f3fa8 0%, #092a78 46%, #04123a 100%);
+  color: #eef4ff;
+}
+
+.slc-detail[hidden] {
+  display: none;
+}
+
+.slc-detail-body {
+  display: grid;
+  grid-template-columns: minmax(160px, 250px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.slc-detail-art {
+  padding: 6px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #0f3fa8, 0 0 0 3px rgba(226, 238, 255, 0.55);
+  background: #061a52;
+}
+
+.slc-detail-art img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.slc-detail-title {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.slc-detail-platform {
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: #ffd24a;
+}
+
+.slc-detail-desc {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(226, 238, 255, 0.34);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #dbe7ff;
+  background: rgba(4, 14, 46, 0.6);
+}
+
+.slc-detail-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.slc-detail-rows div {
+  padding: 8px 10px;
+  border: 1px solid rgba(226, 238, 255, 0.34);
+  background: rgba(4, 14, 46, 0.5);
+}
+
+.slc-detail-rows dt {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffd24a;
+}
+
+.slc-detail-rows dd {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.slc-detail-shots {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.slc-detail-shots img {
+  width: 132px;
+  height: 76px;
+  object-fit: cover;
+  display: block;
+  border: 2px solid rgba(226, 238, 255, 0.55);
+}
+
+.slc-detail-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.slc-detail-play,
+.slc-detail-fav,
+.slc-detail-back {
+  padding: 12px 14px;
+  border-radius: 2px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.slc-detail-play {
+  border: 2px solid #ffd24a;
+  background: #ffd24a;
+  color: #04123a;
+}
+
+.slc-detail-fav {
+  border: 2px solid rgba(226, 238, 255, 0.5);
+  background: rgba(4, 14, 46, 0.5);
+  color: #d6e4ff;
+}
+
+.slc-detail-fav.is-fav {
+  border-color: #ffd24a;
+  color: #ffd24a;
+}
+
+.slc-detail-back {
+  border: 2px solid rgba(226, 238, 255, 0.5);
+  background: none;
+  color: #ffffff;
+}
+
+.slc-detail-back:hover,
+.slc-detail-fav:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .slc-detail {
+    padding: 10px 14px calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .slc-detail-body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .slc-detail-art {
+    max-width: 170px;
+  }
+
+  .slc-detail-actions {
+    grid-template-columns: 1fr;
+  }
+}

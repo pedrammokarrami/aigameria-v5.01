@@ -19,7 +19,7 @@ const STORES = {
   sega: createSegaLegacy,
 };
 
-export function createConsoleStore({ host, entry, games, covers, onOpen, onClose, onDetails }) {
+export function createConsoleStore({ host, entry, games, covers, onOpen, onClose, onDetails, onPlay }) {
   let store = null;
   let open = false;
   let destroyed = false;
@@ -75,6 +75,11 @@ export function createConsoleStore({ host, entry, games, covers, onOpen, onClose
         if (typeof onClose === 'function') onClose();
         if (typeof onDetails === 'function') onDetails(game);
       },
+      onPlay: (game) => {
+        close(false);
+        if (typeof onClose === 'function') onClose();
+        if (typeof onPlay === 'function') onPlay(game);
+      },
     });
   }
 
@@ -98,19 +103,14 @@ export function createConsoleStore({ host, entry, games, covers, onOpen, onClose
     if (!open) return;
     const target = event.target;
     const typing = Boolean(target && (/^(INPUT|TEXTAREA)$/.test(target.tagName) || target.isContentEditable));
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' || (!typing && event.key === 'Backspace')) {
       event.preventDefault();
       event.stopPropagation();
+      if (store && typeof store.back === 'function' && store.back()) return;
       close();
       return;
     }
     if (typing) return;
-    if (event.key === 'Backspace') {
-      event.preventDefault();
-      event.stopPropagation();
-      close();
-      return;
-    }
     if (store) store.handleKey(event);
     event.stopPropagation();
   }

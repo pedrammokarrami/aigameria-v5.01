@@ -47,11 +47,11 @@ console-themes/
   base.css, logos.css, wall.css, wall-makers.css, wall-products.css, wall-chooser.css, wall-favourites.css, wall-search.css, wall-settings.css, pad-test.css, wall-attract.css, wall-history.css, wall-help.css, wall-clock.css, entry.css
 console-store/
   console-store.js              bridge: Store item, catalog adapter, keys and pad
-  playstation-store.js/.css     PlayStation Store: features, pill tabs, grid
-  xbox-store.js/.css            Xbox Store: vertical rail, spotlight, square tiles
-  nintendo-eshop.js/.css        Nintendo eShop: bright shop, chips, card grid
-  steam-store.js/.css           Steam Store: text tabs, spotlight, dense tiles
-  sega-legacy.js/.css           SEGA Legacy Catalog: marquee, boxed tabs, cartridges
+  playstation-store.js/.css     PlayStation Store: features, pill tabs, grid, page
+  xbox-store.js/.css            Xbox Store: vertical rail, spotlight, tiles, page
+  nintendo-eshop.js/.css        Nintendo eShop: bright shop, chips, cards, page
+  steam-store.js/.css           Steam Store: text tabs, spotlight, tiles, page
+  sega-legacy.js/.css           SEGA Legacy Catalog: marquee, boxed tabs, page
   store-shell.css               the store fills the console below its top bar
 console-boot/
   boot.js                      one boot module per console, never shared

@@ -404,6 +404,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
   const store = createConsoleStore({
     host: root.querySelector('.ps5'), entry, games, covers,
     onDetails: (game) => { const at = games.findIndex((item) => item.id === (game && game.id)); if (at >= 0) select(at, { scroll: false }); openDetails(); },
+    onPlay: (game) => { const at = games.findIndex((item) => item.id === (game && game.id)); if (at >= 0) select(at, { scroll: false }); startLaunch(); },
   });
   window.addEventListener('keydown', onKeyDown);
 
