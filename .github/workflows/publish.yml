@@ -94,7 +94,7 @@ jobs:
             base64 -w0 "$1" | ssh_run "mkdir -p '$3' && base64 -d > '$2'"
           }
           T=$TARGET
-          send site/hub/index.html "$T/hub/index.html" "$T/hub"
+          send site/hub/index.html "$T/index.html" "$T"
           send site/hub/app.js "$T/js/app.js" "$T/js"
           send site/hub/agc.js "$T/js/agc.js" "$T/js"
           send site/hub/hub.css "$T/css/hub.css" "$T/css"
@@ -116,8 +116,8 @@ jobs:
           else
             echo 'the two films are not in this branch; the ones served stay'
           fi
-          ssh_run "ls $T/hub/index.html $T/js/account.js $T/level/index.html $T/social/index.html | wc -l"
-          echo 'the hub (at /hub/), the account page, the level and the social page are served'
+          ssh_run "ls $T/index.html $T/js/account.js $T/level/index.html $T/social/index.html | wc -l"
+          echo 'the hub, the account page, the level and the social page are served'
 
       - name: The AI core
         run: |
@@ -125,12 +125,9 @@ jobs:
           ssh_run() {
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
-          # The core is apps/web of the same checkout on the server.
+          # The core is apps/web of the same checkout on the server: its
+          # console wall (console.html) and folders are served beside it at /ai/.
           ssh_run "rm -rf $TARGET/ai && mkdir -p $TARGET/ai && cp -a $TREE/apps/web/. $TARGET/ai/ && find $TARGET/ai -name index.html | head -1"
-          # The main page of the site is the universal console wall; its folders
-          # sit at the root beside the hub's, and the hub keeps /hub/.
-          ssh_run "cp -a $TREE/apps/web/console.html $TARGET/index.html && for d in console-catalog console-themes console-boot console-os game-library game-player; do rm -rf $TARGET/\$d && cp -a $TREE/apps/web/\$d $TARGET/; done && cp -aT $TREE/apps/web/assets $TARGET/assets && ls $TARGET/index.html $TARGET/console-catalog/catalog.json | wc -l"
-          echo 'the universal console wall is the main page; the hub is at /hub/'
 
       - name: The coach, from its own Compose project
         run: |
@@ -175,14 +172,12 @@ jobs:
         run: |
           set -euo pipefail
           bust=$(date +%s)
-          curl -fsS "https://aigameria.com/?deploy=$bust" | grep -q 'console-catalog/catalog.json' \
-            || { echo 'the console wall is not served at the main page' >&2; exit 1; }
-          curl -fsS "https://aigameria.com/console-catalog/catalog.json?deploy=$bust" | grep -q '"ps5"' \
-            || { echo 'the console catalog is not served' >&2; exit 1; }
-          curl -fsS "https://aigameria.com/console-themes/wall.js?deploy=$bust" | grep -q 'ConsoleWall' \
-            || { echo 'the wall script is not served' >&2; exit 1; }
-          curl -fsS "https://aigameria.com/hub/?deploy=$bust" | grep -q 'js/agc.js' \
+          curl -fsS "https://aigameria.com/?deploy=$bust" | grep -q 'js/agc.js' \
             || { echo 'the hub is not served' >&2; exit 1; }
+          curl -fsS "https://aigameria.com/ai/console.html?deploy=$bust" | grep -q 'console-themes/wall.js' \
+            || { echo 'the console wall is not served' >&2; exit 1; }
+          curl -fsS "https://aigameria.com/ai/console-catalog/catalog.json?deploy=$bust" | grep -q '"ps5"' \
+            || { echo 'the console catalog is not served' >&2; exit 1; }
           curl -fsS "https://aigameria.com/js/account.js?deploy=$bust" | grep -q 'walletRead' \
             || { echo 'the account page is not served' >&2; exit 1; }
           curl -fsS "https://aigameria.com/level/index.html?deploy=$bust" | grep -q 'three.min.js' \

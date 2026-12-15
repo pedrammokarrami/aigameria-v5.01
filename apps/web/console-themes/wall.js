@@ -85,10 +85,10 @@ export class ConsoleWall {
     this.order = [...leftIds, ...rightIds];
     this.catalog.consoles.forEach((entry) => this.entries.set(entry.id, entry));
 
-    // As the site's main page the wall returns to the hub at /hub/; opened
-    // beside the AI core page (or from a local serve) it returns to index.html.
+    // Served beside the AI core page (at /ai/console.html) the wall returns
+    // to the site's hub at /; from a local serve it returns to index.html.
     const here = window.location.pathname;
-    const returnHref = here === '/' || here === '/index.html' ? '/hub/' : './index.html';
+    const returnHref = here.startsWith('/ai/') ? '/' : './index.html';
 
     this.root.innerHTML = `
       <header class="wall-top">

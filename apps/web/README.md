@@ -7,12 +7,11 @@ each one drawn in points. It is a chat: text, voice notes, images and video.
 
 ## The console wall
 
-`console.html` is the Universal Console Wall. Deployed, it is the site's main
-page (`/`): the publish workflow copies it to the root beside its folders and
-keeps the hub at `/hub/`, so the wall's back link goes there. Opened beside
-the chat (at `/ai/console.html`, or from a local serve) the page links to
-`index.html` as before. `index.html` also has a small glass pill that opens
-the wall; the chat and the 3D core are not involved. It is the same static,
+`console.html` is the Universal Console Wall. It is served beside the AI core
+page at `/ai/console.html` (and from a local serve as `index.html`), and its
+back link returns to the site's hub at `/`. The hub keeps its own page at `/`
+and its Console node opens the wall; `index.html` also has a small glass pill
+that opens it. The chat and the 3D core are not involved. It is the same static,
 no-build setup and it reads only local JSON.
 
 ```
