@@ -7,6 +7,7 @@ import { PerformanceManager } from './ai/performance.js';
 import { ChatClient } from './chat/aigameria-adapter.js';
 import { connectBackend } from './chat/aigameria-backend.js';
 import { transcribeVoice } from './chat/voice.js';
+import { speakPlan } from './chat/speech.js';
 import { MediaHud } from './ui/media-hud.js';
 import { LogoCycle } from './ai/logo-cycle.js';
 
@@ -308,6 +309,9 @@ chat.on('thinking', () => {
   showWriting();
 });
 chat.on('response', async (response) => {
+  // The coach says its answer aloud in the voice and the tone of its genre,
+  // in the answer's own language; a page that cannot speak keeps the turn.
+  if (response.speech) speakPlan(response.speech);
   if (response.media) {
     if (response.text) addTurn('assistant', response.text);
     captionEl.textContent = '';
