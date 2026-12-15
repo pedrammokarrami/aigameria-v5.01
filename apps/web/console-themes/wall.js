@@ -173,7 +173,7 @@ export class ConsoleWall {
       root: this.root,
       catalog: this.catalog,
       entries: this.entries,
-      canStart,
+      canStart: (entry) => this.canStart(entry),
       onPick: (entry) => this.select(entry.id),
       onConfirm: (entry) => this.confirmChoice(entry),
       onOpen: () => this.closeOverlays(),
