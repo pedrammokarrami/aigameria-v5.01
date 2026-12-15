@@ -5,6 +5,102 @@ which beats, and which becomes the image or film it is asked to show. While it
 is idle it also takes the shape of the twenty biggest game companies' marks,
 each one drawn in points. It is a chat: text, voice notes, images and video.
 
+## The console wall
+
+`console.html` is the Universal Console Wall. Deployed, it is the site's main
+page (`/`): the publish workflow copies it to the root beside its folders and
+keeps the hub at `/hub/`, so the wall's back link goes there. Opened beside
+the chat (at `/ai/console.html`, or from a local serve) the page links to
+`index.html` as before. `index.html` also has a small glass pill that opens
+the wall; the chat and the 3D core are not involved. It is the same static,
+no-build setup and it reads only local JSON.
+
+```
+console.html                   the wall page (its own document and layers)
+console-catalog/
+  catalog.json                 every console and family, chronological
+  catalog.js                   loads the catalog once, joins families
+  logos.js                     wordmark markup and drawn family glyphs
+console-themes/
+  app.js                       wall -> startup -> environment -> player
+  wall.js                      the wall: rails, stage, selection, collapse
+  input.js                     gamepad presses shared by every view
+  base.css, logos.css, wall.css, entry.css
+console-boot/
+  boot.js                      one boot module per console, never shared
+  sound.js                     synthesised startup chime (Web Audio)
+  playstation/ps5-boot.js      PS5 startup: light, beam, shapes, wordmark
+  playstation/ps4-boot.js      PS4 startup: rising blue light, particles
+  playstation/ps3-boot.js      PS3 startup: studio card, wave, wordmark
+  playstation/ps2-boot.js      PS2 startup: rising blue towers, wordmark
+  playstation/ps1-boot.js      PS1 startup: studio card, ribbon logo
+  playstation/psp-boot.js      PSP startup: blue wave, PSP wordmark
+  playstation/psvita-boot.js   PS Vita startup: drifting dots, thin line
+  nintendo/wii-boot.js         Wii startup: wordmark, health & safety card
+  nintendo/*-boot.js           NES..3DS startup modules (12, via boot-kit)
+  nintendo/nintendo-boots.css  their 12 startup stylesheets in one file
+  sega/dreamcast-boot.js       Dreamcast startup: swirl, wordmark, self-boot
+  sega/*-boot.js               SG-1000..Saturn, Game Gear boots (8, boot-kit)
+  sega/sega-boots.css          their 8 startup stylesheets in one file
+  xbox/xbox360-boot.js         Xbox 360 startup: green orb, ring, wordmark
+  boot-kit.js                  shared boot plumbing (chime, skip, timer)
+console-os/
+  playstation/ps5/ps5.js       PS5 home: cinematic rail, search, details
+  playstation/ps5/ps5-markup.js
+  playstation/ps5/ps5.css
+  playstation/ps4/ps4.js       PS4 home row: tiles, info strip
+  playstation/ps4/ps4.css
+  playstation/ps3/ps3.js       PS3 XMB: wave, category bar, item columns
+  playstation/ps3/ps3-markup.js
+  playstation/ps3/ps3-categories.js
+  playstation/ps3/ps3.css
+  playstation/ps2/ps2.js       PS2 browser: icon row, disc grid, cubes
+  playstation/ps2/ps2.css
+  playstation/ps1/ps1.js       PS1 menu: CD player, memory card, navy grid
+  playstation/ps1/ps1.css
+  playstation/psp/psp.js       PSP handheld XMB: compact icon rail, items
+  playstation/psp/psp.css
+  playstation/psvita/psvita.js PS Vita LiveArea: bubble grid, status bar
+  playstation/psvita/psvita.css
+  nintendo/wii/wii.js          Wii Menu: channel grid, hand pointer, clock
+  nintendo/wii/wii-markup.js
+  nintendo/wii/wii.css
+  nintendo/{nes,snes,n64,gamecube,wiiu,switch,switch2,gameboy,gbc,gba,ds,3ds}/
+                               one module per home layout, fed by console-kit
+  nintendo/nintendo-homes-1.css  NES, SNES, N64, GameCube, Wii U, Switch
+  nintendo/nintendo-homes-2.css  Switch 2, Game Boy, GBC, GBA, DS, 3DS
+  sega/dreamcast/dreamcast.js  Dreamcast menu: sections, list, spinning disc
+  sega/dreamcast/dreamcast-markup.js
+  sega/dreamcast/dreamcast.css
+  sega/{sg1000,mastersystem,genesis,megadrive,segacd,sega32x,saturn,gamegear}/
+                               one module per Sega home layout, via console-kit
+  sega/sega-homes-1.css        SG-1000, Master System, Genesis, Mega Drive
+  sega/sega-homes-2.css        Sega CD, 32X, Saturn, Game Gear
+  xbox/xbox360/xbox360.js      Xbox 360: switcher, details, search, launch
+  xbox/xbox360/xbox360-markup.js
+  xbox/xbox360/xbox360-blades.js   Blades dashboard
+  xbox/xbox360/xbox360-nxe.js      NXE dashboard
+  xbox/xbox360/xbox360-metro.js    Metro dashboard
+  xbox/xbox360/xbox360.css         shared chrome and overlays
+  xbox/xbox360/xbox360-dashboards.css  the three dashboard layouts
+console-themes/console-kit.js  shared details/search/launch layers + input
+console-themes/console-kit.css their shared base styles and .ck-* theme hooks
+game-library/
+  games.json                   mock games per platform, never mixed
+  library.js                   per-platform list, search, recently played
+  cover-art.js                 original SVG cover art per game
+game-player/
+  player.js                    fullscreen player, saves, settings, touch
+  mock-game.js                 mock canvas gameplay (no emulator runs)
+  player.css
+assets/holo-grid.svg           the wall's holographic backdrop
+```
+
+Consoles whose startup module is not written yet stay selectable on the wall
+and say so in the stage; no generic animation is played for them. The
+repository search and licence record for these interfaces is in
+`docs/CONSOLE-RESEARCH.md`.
+
 ## Run
 
 The app is plain static files (no build step). Serve the folder at the repo

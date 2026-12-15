@@ -1,0 +1,473 @@
+/* Sega startups: SG-1000 through Saturn and Game Gear, one section each,
+   each with its own keyframes. None matches the Dreamcast swirl. */
+
+/* ---------------------------------------------------------------- SG-1000 */
+
+.boot--sg1000 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 26px;
+  background: #0a1020;
+  font-family: "Courier New", monospace;
+}
+
+.boot-sg-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  animation: sg-in 2.4s ease both;
+}
+
+.boot-sg-sega { font: 700 15px/1 "Courier New", monospace; letter-spacing: 0.4em; color: #e63946; }
+
+.boot-sg-word {
+  font: 800 clamp(30px, 6vw, 54px) / 1 "Courier New", monospace;
+  letter-spacing: 0.08em;
+  color: #f4f6fb;
+}
+
+.boot-sg-ready {
+  position: absolute;
+  left: 12%;
+  bottom: 22%;
+  margin: 0;
+  font: 700 14px/1 "Courier New", monospace;
+  letter-spacing: 0.2em;
+  color: #9fd0ff;
+  opacity: 0;
+  animation: sg-ready 2.4s steps(1) both;
+}
+
+@keyframes sg-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  16% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes sg-ready {
+  0%, 34% { opacity: 0; }
+  42% { opacity: 1; }
+  56% { opacity: 0; }
+  64% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------------------------------------------------------- Master System */
+
+.boot--mastersystem {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #041a4a;
+}
+
+.boot-sms-panel {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #0a3d91 0%, #072c6e 62%, #041a4a 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: sms-panel 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.boot-sms-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: sms-card 2.5s ease both;
+}
+
+.boot-sms-sega {
+  padding: 3px 12px;
+  font: 800 13px/1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.24em;
+  color: #ffffff;
+  background: #e63946;
+}
+
+.boot-sms-word {
+  font: 800 clamp(24px, 5vw, 44px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+@keyframes sms-panel {
+  0% { transform: scaleX(0); opacity: 1; }
+  22% { transform: scaleX(1); opacity: 1; }
+  86% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes sms-card {
+  0%, 16% { opacity: 0; transform: translateY(8px); }
+  36% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ----------------------------------------------------------------- Genesis */
+
+.boot--genesis {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f4f4f4;
+  text-align: center;
+}
+
+.boot-gen-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+  opacity: 0;
+  animation: gen-in 2.3s ease both;
+}
+
+.boot-gen-sega {
+  font: 900 clamp(52px, 11vw, 104px) / 1 "Arial Black", Impact, sans-serif;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #1b4fd8;
+}
+
+.boot-gen-license {
+  margin: 0;
+  max-width: 400px;
+  font: 500 12px/1.5 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+@keyframes gen-in {
+  0% { opacity: 0; transform: scale(0.94); }
+  18% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* -------------------------------------------------------------- Mega Drive */
+
+.boot--megadrive {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0b1030;
+  text-align: center;
+}
+
+.boot-md-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+}
+
+.boot-md-bit {
+  font: 900 clamp(40px, 9vw, 84px) / 1 "Arial Black", Impact, sans-serif;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #fff3b0, #f2c200 45%, #b8860b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  animation: md-bit 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.boot-md-word {
+  font: 800 clamp(18px, 3.4vw, 30px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.3em;
+  color: #eef2ff;
+  opacity: 0;
+  animation: md-word 2.5s ease both;
+}
+
+@keyframes md-bit {
+  0% { opacity: 0; transform: scale(1.5) skewX(-8deg); }
+  20% { opacity: 1; transform: skewX(-8deg); }
+  86% { opacity: 1; transform: skewX(-8deg); }
+  100% { opacity: 0; transform: skewX(-8deg) scale(1.06); }
+}
+
+@keyframes md-word {
+  0%, 30% { opacity: 0; transform: translateY(8px); }
+  48% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ Sega CD */
+
+.boot--segacd {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+  background: #0a0f24;
+}
+
+.boot-cd-disc {
+  position: relative;
+  width: clamp(96px, 18vmin, 150px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #e6ecf5, #9fb0c8, #f4f8ff, #c0c8d8, #e6ecf5, #8998b0, #f4f8ff, #c0c8d8, #e6ecf5);
+  box-shadow: 0 0 50px rgba(120, 170, 255, 0.35), 0 20px 50px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  animation: cd-disc 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.boot-cd-disc span {
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0a0f24;
+  box-shadow: 0 0 0 6px rgba(244, 248, 255, 0.9);
+}
+
+.boot-cd-word {
+  margin: 0;
+  font: 800 clamp(20px, 4vw, 32px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.14em;
+  color: #e6ecf5;
+  opacity: 0;
+  animation: cd-word 2.5s ease both;
+}
+
+.boot-cd-word b { color: #d92b4b; }
+
+@keyframes cd-disc {
+  0% { opacity: 0; transform: scale(0.4) rotate(-120deg); }
+  26% { opacity: 1; transform: scale(1) rotate(0deg); }
+  86% { opacity: 1; transform: scale(1) rotate(420deg); }
+  100% { opacity: 0; transform: scale(1.06) rotate(480deg); }
+}
+
+@keyframes cd-word {
+  0%, 34% { opacity: 0; transform: translateY(8px); }
+  52% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------- Sega 32X */
+
+.boot--sega32x {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  overflow: hidden;
+  background: #0b0b10;
+  text-align: center;
+}
+
+.boot-32-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.boot-32-bars span {
+  display: block;
+  width: 16%;
+  height: 46%;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ff5a4d, #e3352b 60%, #8a1510);
+  transform: skewX(-16deg);
+  opacity: 0;
+  animation: bars-32x 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.boot-32-bars span:nth-child(2) { animation-delay: 0.1s; background: linear-gradient(180deg, #7fb4ff, #3b7bff 60%, #143a8a); }
+.boot-32-bars span:nth-child(3) { animation-delay: 0.2s; }
+
+.boot-32-word {
+  position: relative;
+  margin: 0;
+  font: 900 clamp(56px, 12vw, 112px) / 1 "Arial Black", Impact, sans-serif;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: #ff3b30;
+  text-shadow: 0 0 34px rgba(255, 59, 48, 0.55);
+  opacity: 0;
+  animation: word-32x 2.4s ease both;
+}
+
+.boot-32-sub {
+  position: relative;
+  margin: 6px 0 0;
+  font: 800 14px/1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.4em;
+  color: #4f8cff;
+  opacity: 0;
+  animation: word-32x 2.4s ease both 0.15s;
+}
+
+@keyframes bars-32x {
+  0% { opacity: 0; transform: skewX(-16deg) scaleY(0.2); }
+  22% { opacity: 0.85; transform: skewX(-16deg) scaleY(1); }
+  86% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+@keyframes word-32x {
+  0%, 22% { opacity: 0; transform: translateY(10px) skewX(-6deg); }
+  42% { opacity: 1; transform: skewX(-6deg); }
+  86% { opacity: 1; transform: skewX(-6deg); }
+  100% { opacity: 0; transform: skewX(-6deg); }
+}
+
+/* ------------------------------------------------------------------ Saturn */
+
+.boot--saturn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #060a1c;
+}
+
+.boot-sat-rings {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.boot-sat-rings span {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(190, 208, 255, 0.6);
+  opacity: 0;
+  animation: sat-ring 2.5s ease-out both;
+}
+
+.boot-sat-rings span:nth-child(1) { width: 22vmin; height: 22vmin; }
+.boot-sat-rings span:nth-child(2) { width: 40vmin; height: 40vmin; animation-delay: 0.12s; border-color: rgba(190, 208, 255, 0.42); }
+.boot-sat-rings span:nth-child(3) { width: 60vmin; height: 60vmin; animation-delay: 0.24s; border-color: rgba(190, 208, 255, 0.28); }
+
+.boot-sat-word {
+  position: relative;
+  margin: 0;
+  font: 700 clamp(22px, 4.6vw, 38px) / 1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.22em;
+  color: #dbe4ff;
+  text-shadow: 0 0 26px rgba(110, 150, 255, 0.65);
+  opacity: 0;
+  animation: sat-word 2.5s ease both;
+}
+
+.boot-sat-word b { color: #8fa8e8; font-weight: 300; }
+
+@keyframes sat-ring {
+  0% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  34% { opacity: 1; transform: scale(1) rotate(40deg); }
+  86% { opacity: 0.8; transform: scale(1.08) rotate(70deg); }
+  100% { opacity: 0; transform: scale(1.15) rotate(90deg); }
+}
+
+@keyframes sat-word {
+  0%, 30% { opacity: 0; transform: translateY(10px); }
+  50% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------- Game Gear */
+
+.boot--gamegear {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #05080f;
+}
+
+.boot-gg-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(72vw, 460px);
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  border: 2px solid rgba(120, 170, 230, 0.35);
+  background: linear-gradient(160deg, #10233c, #081424 70%);
+  box-shadow: 0 0 44px rgba(60, 130, 220, 0.28), inset 0 0 40px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  animation: gg-on 2.3s ease both;
+}
+
+.boot-gg-sega {
+  font: 900 clamp(20px, 4vw, 32px) / 1 "Arial Black", Arial, sans-serif;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: #e63946;
+}
+
+.boot-gg-word {
+  font: 800 clamp(14px, 2.6vw, 22px) / 1 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.24em;
+  color: #eaf3ff;
+}
+
+@keyframes gg-on {
+  0% { opacity: 0; filter: brightness(3); }
+  14% { opacity: 0.7; filter: brightness(1.6); }
+  22% { opacity: 1; filter: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ------------------------------------------------- reduced motion endings */
+
+.boot--sg1000.boot--reduced .boot-sg-card,
+.boot--sg1000.boot--reduced .boot-sg-ready,
+.boot--mastersystem.boot--reduced .boot-sms-panel,
+.boot--mastersystem.boot--reduced .boot-sms-card,
+.boot--genesis.boot--reduced .boot-gen-card,
+.boot--megadrive.boot--reduced .boot-md-bit,
+.boot--megadrive.boot--reduced .boot-md-word,
+.boot--segacd.boot--reduced .boot-cd-disc,
+.boot--segacd.boot--reduced .boot-cd-word,
+.boot--sega32x.boot--reduced .boot-32-bars span,
+.boot--sega32x.boot--reduced .boot-32-word,
+.boot--sega32x.boot--reduced .boot-32-sub,
+.boot--saturn.boot--reduced .boot-sat-rings span,
+.boot--saturn.boot--reduced .boot-sat-word,
+.boot--gamegear.boot--reduced .boot-gg-screen {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}

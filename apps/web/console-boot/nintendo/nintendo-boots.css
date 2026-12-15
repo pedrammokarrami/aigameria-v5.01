@@ -1,0 +1,725 @@
+/* Nintendo startups: one section per system, each with its own keyframes.
+   No two systems share a startup look. */
+
+/* ------------------------------------------------------------------- NES */
+
+.boot--nes {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0a0a0a;
+  font-family: "Courier New", monospace;
+}
+
+.boot-nes-card {
+  text-align: center;
+  opacity: 0;
+  animation: nes-in 2.6s ease both;
+}
+
+.boot-nes-line {
+  margin: 0 0 14px;
+  font-size: clamp(13px, 2.4vw, 20px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #e3352b;
+}
+
+.boot-nes-push {
+  margin: 0;
+  font-size: clamp(16px, 3vw, 26px);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #f5e6c8;
+  animation: nes-blink 0.9s steps(2) infinite;
+}
+
+@keyframes nes-in {
+  0% { opacity: 0; }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes nes-blink {
+  50% { opacity: 0.25; }
+}
+
+/* ------------------------------------------------------------------ SNES */
+
+.boot--snes {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  background: #141020;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  text-align: center;
+}
+
+.boot-snes-tiles {
+  display: flex;
+  gap: 10px;
+}
+
+.boot-snes-tiles span {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  opacity: 0;
+  animation: snes-tile 2.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.boot-snes-tiles span:nth-child(1) { background: #e3352b; }
+.boot-snes-tiles span:nth-child(2) { background: #f2c200; animation-delay: 0.12s; }
+.boot-snes-tiles span:nth-child(3) { background: #3b7bff; animation-delay: 0.24s; }
+.boot-snes-tiles span:nth-child(4) { background: #4fdc6a; animation-delay: 0.36s; }
+
+@keyframes snes-tile {
+  0%, 10% { opacity: 0; transform: translateY(14px) scale(0.6); }
+  30% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.boot-snes-word {
+  margin: 0;
+  font-size: clamp(22px, 4.4vw, 36px);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f4f0ff;
+  opacity: 0;
+  animation: snes-word 2.7s ease both;
+}
+
+.boot-snes-sub {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #b9a8e8;
+  opacity: 0;
+  animation: snes-word 2.7s ease both 0.2s;
+}
+
+@keyframes snes-word {
+  0%, 28% { opacity: 0; transform: translateY(8px); }
+  46% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ------------------------------------------------------------------- N64 */
+
+.boot--n64 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  background: #0a0f1c;
+}
+
+.boot-n64-mark {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  perspective: 500px;
+  animation: n64-in 2.7s ease both;
+}
+
+.boot-n64-mark span {
+  font: 900 96px/1 "Arial Black", Impact, sans-serif;
+  font-style: italic;
+  background: linear-gradient(90deg, #e3352b 0 25%, #f2c200 25% 50%, #3b7bff 50% 75%, #4fdc6a 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.boot-n64-mark i {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e3352b 0 25%, #f2c200 25% 50%, #3b7bff 50% 75%, #4fdc6a 75%);
+}
+
+.boot-n64-word {
+  margin: 12px 0 0;
+  font: 700 16px/1 "Trebuchet MS", Arial, sans-serif;
+  letter-spacing: 0.3em;
+  color: #e8eefc;
+  opacity: 0;
+  animation: n64-word 2.7s ease both;
+}
+
+@keyframes n64-in {
+  0% { opacity: 0; transform: rotateY(120deg) scale(0.4); }
+  26% { opacity: 1; transform: none; }
+  86% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+@keyframes n64-word {
+  0%, 36% { opacity: 0; }
+  54% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* -------------------------------------------------------------- GameCube */
+
+.boot--gamecube {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+  background: #0a0814;
+}
+
+.boot-gc-stage {
+  perspective: 600px;
+}
+
+.boot-gc-cube {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  animation: gc-in 2.6s ease both;
+}
+
+.boot-gc-cube span {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(190, 180, 255, 0.6);
+  background: linear-gradient(160deg, rgba(120, 104, 240, 0.7), rgba(44, 34, 120, 0.7));
+}
+
+.boot-gc-cube span:nth-child(1) { transform: translateZ(42px); }
+.boot-gc-cube span:nth-child(2) { transform: rotateY(180deg) translateZ(42px); }
+.boot-gc-cube span:nth-child(3) { transform: rotateY(90deg) translateZ(42px); }
+.boot-gc-cube span:nth-child(4) { transform: rotateY(-90deg) translateZ(42px); }
+.boot-gc-cube span:nth-child(5) { transform: rotateX(90deg) translateZ(42px); }
+.boot-gc-cube span:nth-child(6) { transform: rotateX(-90deg) translateZ(42px); }
+
+@keyframes gc-in {
+  0% { opacity: 0; transform: rotateX(-30deg) rotateY(0deg) scale(0.5); }
+  18% { opacity: 1; }
+  60% { opacity: 1; transform: rotateX(-18deg) rotateY(220deg) scale(1); }
+  86% { opacity: 1; transform: rotateX(-14deg) rotateY(300deg) scale(1); }
+  100% { opacity: 0; transform: rotateX(-14deg) rotateY(340deg) scale(1.05); }
+}
+
+.boot-gc-word {
+  margin: 0;
+  font: 700 clamp(16px, 3vw, 24px)/1 "Trebuchet MS", Arial, sans-serif;
+  letter-spacing: 0.08em;
+  color: #e6e0ff;
+  opacity: 0;
+  animation: gc-word 2.6s ease both;
+}
+
+@keyframes gc-word {
+  0%, 38% { opacity: 0; }
+  56% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ----------------------------------------------------------------- Wii U */
+
+.boot--wiiu {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #07090f;
+}
+
+.boot-wu-pad {
+  width: min(74vw, 520px);
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  border-radius: 26px;
+  border: 1px solid rgba(160, 200, 255, 0.22);
+  background: #1b1e26;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  animation: wu-in 2.6s ease both;
+}
+
+.boot-wu-screen {
+  width: 86%;
+  height: 78%;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #0e2a4d, #061428);
+  color: #7fd4ff;
+  font: 700 clamp(26px, 5vw, 44px) / 1 "Trebuchet MS", Arial, sans-serif;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 22px rgba(60, 170, 255, 0.6);
+}
+
+@keyframes wu-in {
+  0% { opacity: 0; transform: translateY(26px) scale(0.9); }
+  22% { opacity: 1; transform: none; }
+  86% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+/* ---------------------------------------------------------------- Switch */
+
+.boot--switch {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0a0a0c;
+}
+
+.boot-sw-wipe {
+  position: absolute;
+  inset: 0;
+  background: #e60012;
+  transform: translateX(-102%) skewX(-8deg);
+  animation: sw-wipe 2.4s ease both;
+}
+
+@keyframes sw-wipe {
+  0% { transform: translateX(-102%) skewX(-8deg); opacity: 1; }
+  18% { transform: translateX(-10%) skewX(-8deg); opacity: 1; }
+  26% { transform: translateX(0) skewX(0); opacity: 1; }
+  86% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+
+.boot-sw-word {
+  position: relative;
+  margin: 0;
+  font: 700 clamp(22px, 4.4vw, 36px) / 1 "Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  opacity: 0;
+  animation: sw-word 2.4s ease both;
+}
+
+.boot-sw-joy {
+  position: absolute;
+  bottom: 18%;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  animation: sw-word 2.4s ease both 0.15s;
+}
+
+.boot-sw-joy span {
+  width: 14px;
+  height: 34px;
+  border-radius: 8px;
+  background: #e60012;
+}
+
+.boot-sw-joy span:last-child {
+  background: transparent;
+  border: 2px solid #e60012;
+}
+
+@keyframes sw-word {
+  0%, 26% { opacity: 0; transform: translateY(8px); }
+  44% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* -------------------------------------------------------------- Switch 2 */
+
+.boot--switch2 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 20px;
+  background: #0b0b0f;
+}
+
+.boot-s2-line {
+  width: min(70vw, 460px);
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #00c3e3, #ff3d6b);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: s2-line 2.4s ease both;
+}
+
+@keyframes s2-line {
+  0% { transform: scaleX(0); opacity: 1; }
+  34% { transform: scaleX(1); opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.boot-s2-word {
+  margin: 0;
+  font: 700 clamp(20px, 4vw, 34px) / 1 "Trebuchet MS", Arial, sans-serif;
+  letter-spacing: 0.03em;
+  color: #f2f4f8;
+  opacity: 0;
+  animation: s2-word 2.4s ease both;
+}
+
+.boot-s2-word b {
+  color: #00c3e3;
+  font-weight: 800;
+}
+
+@keyframes s2-word {
+  0%, 30% { opacity: 0; transform: translateY(8px); }
+  48% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------- Game Boy */
+
+.boot--gameboy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #9bbc0f;
+  font-family: "Courier New", monospace;
+}
+
+.boot--gameboy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(15, 56, 48, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 56, 48, 0.08) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.boot-gb-lcd {
+  position: relative;
+  text-align: center;
+}
+
+.boot-gb-nintendo {
+  margin: 0 0 12px;
+  font: 700 clamp(28px, 6vw, 52px) / 1 "Courier New", monospace;
+  color: #0f380f;
+  opacity: 0;
+  animation: gb-drop 2.6s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.boot-gb-mark {
+  margin: 0;
+  font: 700 clamp(12px, 2.4vw, 18px) / 1 "Courier New", monospace;
+  letter-spacing: 0.3em;
+  color: #306230;
+  opacity: 0;
+  animation: gb-mark 2.6s ease both;
+}
+
+@keyframes gb-drop {
+  0% { opacity: 0; transform: translateY(-60vh); }
+  24% { opacity: 1; transform: translateY(8px); }
+  30% { transform: translateY(0); }
+  86% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; }
+}
+
+@keyframes gb-mark {
+  0%, 40% { opacity: 0; }
+  56% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------- GBC */
+
+.boot--gbc {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #14122a;
+}
+
+.boot-gbc-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.boot-gbc-bars span {
+  flex: 1;
+  opacity: 0;
+  animation: gbc-bar 2.5s ease both;
+}
+
+.boot-gbc-bars span:nth-child(1) { background: #ff4d6d; }
+.boot-gbc-bars span:nth-child(2) { background: #ffb03b; animation-delay: 0.08s; }
+.boot-gbc-bars span:nth-child(3) { background: #7be05a; animation-delay: 0.16s; }
+.boot-gbc-bars span:nth-child(4) { background: #38c8ff; animation-delay: 0.24s; }
+.boot-gbc-bars span:nth-child(5) { background: #b07bff; animation-delay: 0.32s; }
+
+@keyframes gbc-bar {
+  0% { opacity: 0; transform: scaleY(0); }
+  16% { opacity: 0.85; transform: none; }
+  34% { opacity: 0.2; }
+  86% { opacity: 0.12; }
+  100% { opacity: 0; }
+}
+
+.boot-gbc-word {
+  position: relative;
+  margin: 0;
+  font: 800 clamp(24px, 5vw, 40px) / 1 "Trebuchet MS", Arial, sans-serif;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  animation: gbc-word 2.5s ease both;
+}
+
+.boot-gbc-word b {
+  color: #7ff0c8;
+}
+
+@keyframes gbc-word {
+  0%, 26% { opacity: 0; transform: translateY(8px); }
+  44% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------- GBA */
+
+.boot--gba {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #06070f;
+  text-align: center;
+}
+
+.boot-gba-nintendo {
+  position: absolute;
+  top: 36%;
+  margin: 0;
+  font: 700 clamp(20px, 4vw, 32px) / 1 "Trebuchet MS", Arial, sans-serif;
+  color: #ffffff;
+  opacity: 0;
+  animation: gba-nin 2.5s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.boot-gba-word {
+  position: absolute;
+  top: 52%;
+  margin: 0;
+  font: 800 clamp(20px, 4.6vw, 38px) / 1 "Arial Black", "Trebuchet MS", Arial, sans-serif;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, #8fb4ff, #b78cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  animation: gba-word 2.5s ease both;
+}
+
+@keyframes gba-nin {
+  0% { opacity: 0; transform: translateY(-40vh); }
+  20% { opacity: 1; transform: translateY(0); }
+  34% { opacity: 1; transform: translateY(0); }
+  44% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes gba-word {
+  0%, 40% { opacity: 0; transform: translateY(8px); }
+  58% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ DS */
+
+.boot--ds {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8vh 8vw;
+  background: #05070c;
+}
+
+.boot-ds-screen {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  opacity: 0;
+  font: 600 clamp(16px, 3vw, 24px) / 1 "Trebuchet MS", Arial, sans-serif;
+}
+
+.boot-ds-screen--top {
+  background: linear-gradient(160deg, #dbe8f6, #b9cde6);
+  color: #22344c;
+  animation: ds-top 2.6s ease both;
+}
+
+.boot-ds-screen--bottom {
+  background: linear-gradient(160deg, #1e2c42, #101a2c);
+  color: #8fc0f0;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: ds-bottom 2.6s ease both 0.25s;
+}
+
+@keyframes ds-top {
+  0%, 6% { opacity: 0; }
+  24% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ds-bottom {
+  0%, 16% { opacity: 0; }
+  34% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ 3DS */
+
+.boot--3ds {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7vh 12vw;
+  background: #e9f2fb;
+}
+
+.boot-3ds-screen {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(60, 100, 150, 0.25);
+}
+
+.boot-3ds-screen--top {
+  flex: 1.1;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1b3f74, #0b1d3d);
+}
+
+.boot-3ds-layer {
+  position: absolute;
+  font: 700 clamp(18px, 3.6vw, 30px) / 1 "Trebuchet MS", Arial, sans-serif;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(90, 160, 255, 0.6);
+  opacity: 0;
+  animation: n3ds-layer 2.5s ease both;
+}
+
+.boot-3ds-layer:last-child {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(140, 200, 255, 0.7);
+  animation-delay: 0.12s;
+}
+
+@keyframes n3ds-layer {
+  0%, 10% { opacity: 0; transform: translateY(8px); }
+  28% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.boot-3ds-screen--bottom {
+  flex: 1;
+  background: linear-gradient(160deg, #ffffff, #dfe9f4);
+}
+
+.boot-3ds-tiles {
+  display: flex;
+  gap: 10px;
+}
+
+.boot-3ds-tiles i {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #38c8ff, #2f7bd8);
+  opacity: 0;
+  animation: n3ds-tile 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.boot-3ds-tiles i:nth-child(2) { animation-delay: 0.1s; background: linear-gradient(160deg, #ff8bd0, #e3579e); }
+.boot-3ds-tiles i:nth-child(3) { animation-delay: 0.2s; background: linear-gradient(160deg, #ffd27a, #f2a12e); }
+.boot-3ds-tiles i:nth-child(4) { animation-delay: 0.3s; background: linear-gradient(160deg, #8be064, #4fb83a); }
+
+@keyframes n3ds-tile {
+  0%, 20% { opacity: 0; transform: scale(0.6); }
+  40% { opacity: 1; transform: none; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ------------------------------------------------- reduced motion endings */
+
+.boot--nes.boot--reduced .boot-nes-card,
+.boot--nes.boot--reduced .boot-nes-push,
+.boot--snes.boot--reduced .boot-snes-tiles span,
+.boot--snes.boot--reduced .boot-snes-word,
+.boot--snes.boot--reduced .boot-snes-sub,
+.boot--n64.boot--reduced .boot-n64-mark,
+.boot--n64.boot--reduced .boot-n64-word,
+.boot--gamecube.boot--reduced .boot-gc-cube,
+.boot--gamecube.boot--reduced .boot-gc-word,
+.boot--wiiu.boot--reduced .boot-wu-pad,
+.boot--switch.boot--reduced .boot-sw-wipe,
+.boot--switch.boot--reduced .boot-sw-word,
+.boot--switch.boot--reduced .boot-sw-joy,
+.boot--switch2.boot--reduced .boot-s2-line,
+.boot--switch2.boot--reduced .boot-s2-word,
+.boot--gameboy.boot--reduced .boot-gb-nintendo,
+.boot--gameboy.boot--reduced .boot-gb-mark,
+.boot--gbc.boot--reduced .boot-gbc-word,
+.boot--gba.boot--reduced .boot-gba-nintendo,
+.boot--gba.boot--reduced .boot-gba-word,
+.boot--ds.boot--reduced .boot-ds-screen,
+.boot--3ds.boot--reduced .boot-3ds-layer,
+.boot--3ds.boot--reduced .boot-3ds-tiles i {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}

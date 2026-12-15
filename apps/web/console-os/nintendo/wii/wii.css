@@ -1,0 +1,635 @@
+/* Nintendo Wii channel menu: pale checkered background, a 4 x 3 grid of
+   white channel tiles, the glove hand pointer, round corner buttons and the
+   light details and launch layers. Scoped to .wii. */
+
+.wii {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f7f9fb 0%, #e8edf3 55%, #dbe2ea 100%);
+  color: #3f4856;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wii-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.55) 2px, rgba(255, 255, 255, 0) 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 2px, rgba(255, 255, 255, 0) 2px);
+  background-size: 68px 68px;
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------- top bar */
+
+.wii-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: calc(12px + env(safe-area-inset-top)) 22px 0;
+}
+
+.wii-logo {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #5a6370;
+}
+
+.wii-when {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.wii-clock {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #4a5564;
+  font-variant-numeric: tabular-nums;
+}
+
+.wii-date {
+  font-size: 11px;
+  color: #7b8798;
+}
+
+.wii-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wii-mii {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+}
+
+.wii-mii svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wii-user {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #5c6878;
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------- channel grid */
+
+.wii-grid {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 14px);
+  width: min(88vw, 600px);
+  aspect-ratio: 4 / 3;
+}
+
+.wii-channel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 8px 6px;
+  border-radius: 18px;
+  border: 1px solid rgba(160, 178, 200, 0.35);
+  background: linear-gradient(180deg, #ffffff, #f2f5f9);
+  box-shadow: 0 8px 18px rgba(90, 110, 140, 0.18), inset 0 1px 0 #ffffff;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.wii-channel-art {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #dfe8f2;
+}
+
+.wii-channel-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.wii-channel-name {
+  max-width: 100%;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #55606f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wii-channel.is-active {
+  z-index: 2;
+  transform: scale(1.07);
+  border-color: #5db6f5;
+  box-shadow: 0 14px 30px rgba(40, 140, 220, 0.35), 0 0 0 3px rgba(93, 182, 245, 0.35);
+}
+
+.wii-channel--disc .wii-channel-art {
+  background: linear-gradient(180deg, #f4f9ff, #dfeefc);
+}
+
+.wii-disc svg {
+  width: 64%;
+  height: 64%;
+  display: block;
+  animation: wii-spin 10s linear infinite;
+}
+
+.wii-channel--disc.is-active .wii-disc svg {
+  animation-duration: 3.4s;
+}
+
+@keyframes wii-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wii-channel--empty {
+  border-style: dashed;
+  border-color: rgba(160, 178, 200, 0.55);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(240, 245, 251, 0.5));
+  box-shadow: none;
+}
+
+.wii-channel--empty .wii-channel-art {
+  background: transparent;
+}
+
+.wii-plus {
+  font-size: 28px;
+  font-weight: 800;
+  color: rgba(140, 160, 185, 0.55);
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------- hand cursor */
+
+.wii-hand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: 46px;
+  height: 54px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(60, 80, 110, 0.35));
+}
+
+.wii-hand svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: 22% 10%;
+  transition: transform 0.14s ease;
+}
+
+.wii-hand.is-over svg {
+  transform: scale(1.08);
+}
+
+/* ------------------------------------------------------------ bottom bar */
+
+.wii-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.wii-bottom > * {
+  pointer-events: auto;
+}
+
+.wii-round {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #ffffff, #eaf1f9);
+  border: 1px solid rgba(150, 170, 195, 0.5);
+  box-shadow: 0 8px 18px rgba(80, 100, 130, 0.25), inset 0 1px 0 #ffffff;
+  color: #586372;
+  font-size: 15px;
+  font-weight: 800;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wii-round:hover {
+  transform: translateY(-2px);
+}
+
+.wii-round svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.wii-mail-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #3fa0e8;
+  color: #ffffff;
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff;
+}
+
+.wii-hints {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-family: "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  color: rgba(80, 95, 115, 0.62);
+}
+
+/* ---------------------------------------------------------------- details */
+
+.wii-details {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(206, 219, 234, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: wii-fade 0.2s ease both;
+}
+
+@keyframes wii-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.wii-details-card {
+  display: flex;
+  gap: 20px;
+  width: min(680px, 100%);
+  max-height: 84vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px;
+  border-radius: 24px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff, #eef4fb);
+  box-shadow: 0 26px 60px rgba(60, 90, 130, 0.35);
+  animation: wii-pop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  font-family: "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+}
+
+@keyframes wii-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wii-details-art {
+  flex: 0 0 auto;
+  width: 168px;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(150, 175, 205, 0.4);
+  box-shadow: 0 12px 26px rgba(70, 100, 140, 0.3);
+  background: #dfe8f2;
+}
+
+.wii-details-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wii-details-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.wii-details-kicker {
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2f8fe0;
+}
+
+.wii-details-title {
+  margin: 0 0 4px;
+  font-size: clamp(20px, 3.4vw, 28px);
+  font-weight: 800;
+  color: #3a4452;
+}
+
+.wii-details-meta {
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8494a8;
+}
+
+.wii-details-body {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #55606f;
+}
+
+.wii-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.wii-details-grid dt {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93a3b6;
+  margin-bottom: 2px;
+}
+
+.wii-details-grid dd {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4a5564;
+}
+
+.wii-details-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.wii-btn {
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 168, 200, 0.55);
+  background: linear-gradient(180deg, #ffffff, #eef3f9);
+  color: #4a5564;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wii-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(90, 115, 145, 0.25);
+}
+
+.wii-btn:active {
+  transform: scale(0.97);
+}
+
+.wii-btn--go {
+  border-color: transparent;
+  background: linear-gradient(180deg, #6cc0f8, #2f8fe0);
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(47, 143, 224, 0.4);
+}
+
+/* ----------------------------------------------------------------- launch */
+
+.wii-launch {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #eaf2fb 100%);
+  animation: wii-fade 0.25s ease both;
+}
+
+.wii-launch-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 0 22px;
+  text-align: center;
+  animation: wii-pop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  font-family: "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+}
+
+.wii-launch-art {
+  width: 116px;
+  height: 155px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 18px 40px rgba(70, 100, 145, 0.35);
+}
+
+.wii-launch-title {
+  margin: 0;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(20px, 3.4vw, 28px);
+  font-weight: 800;
+  color: #3a4452;
+}
+
+.wii-launch-bar {
+  width: min(220px, 56vw);
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(120, 160, 200, 0.25);
+}
+
+.wii-launch-bar span {
+  display: block;
+  height: 100%;
+  width: 38%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(93, 182, 245, 0), #2f8fe0, #6cc0f8);
+  animation: wii-bar 1.2s ease-in-out infinite;
+}
+
+@keyframes wii-bar {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* ------------------------------------------------------------------ toast */
+
+.wii-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 10;
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 168, 200, 0.55);
+  background: rgba(255, 255, 255, 0.95);
+  color: #4a5564;
+  font-family: "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 12px 28px rgba(70, 100, 140, 0.3);
+}
+
+/* ----------------------------------------------------------------- mobile */
+
+@media (hover: none) {
+  .wii-hints {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .wii-top {
+    padding: calc(10px + env(safe-area-inset-top)) 14px 0;
+  }
+
+  .wii-logo {
+    font-size: 24px;
+  }
+
+  .wii-clock {
+    font-size: 20px;
+  }
+
+  .wii-mii {
+    width: 30px;
+    height: 30px;
+  }
+
+  .wii-user {
+    display: none;
+  }
+
+  .wii-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    width: min(92vw, 420px);
+    aspect-ratio: 3 / 4;
+  }
+
+  .wii-channel {
+    padding: 6px 6px 4px;
+    border-radius: 14px;
+  }
+
+  .wii-channel-name {
+    font-size: 9.5px;
+  }
+
+  .wii-round {
+    width: 50px;
+    height: 50px;
+  }
+
+  .wii-details-card {
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .wii-details-art {
+    width: 112px;
+    align-self: center;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .wii-grid {
+    top: 54%;
+    width: min(70vw, 440px);
+  }
+
+  .wii-hints {
+    display: none;
+  }
+
+  .wii-details-card {
+    flex-direction: row;
+  }
+
+  .wii-details-art {
+    width: 110px;
+  }
+}

@@ -1,0 +1,207 @@
+/* PlayStation 3 startup: black, the studio card, then the glassy wordmark
+   lifting out of a wave horizon with a shine that crosses it. */
+
+.boot--ps3 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000000;
+}
+
+.boot-ps3-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 50% 108%, rgba(44, 112, 200, 0.42), rgba(0, 0, 0, 0) 62%),
+    linear-gradient(180deg, #000000 0%, #02060f 62%, #061428 100%);
+  opacity: 0;
+  animation: ps3-sky 4.2s ease both;
+}
+
+@keyframes ps3-sky {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.boot-ps3-sce {
+  position: absolute;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(13px, 1.6vw, 18px);
+  letter-spacing: 0.14em;
+  color: #e8f2ff;
+  opacity: 0;
+  animation: ps3-sce 4.2s ease both;
+}
+
+@keyframes ps3-sce {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.3em;
+  }
+  10% {
+    opacity: 1;
+    letter-spacing: 0.14em;
+  }
+  28% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.boot-ps3-horizon {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -4%;
+  height: 46%;
+  pointer-events: none;
+}
+
+.boot-ps3-wave {
+  position: absolute;
+  left: 50%;
+  bottom: -34%;
+  width: 140%;
+  height: 120%;
+  border-radius: 46% 54% 0 0 / 62% 58% 0 0;
+  transform: translateX(-50%) translateY(40%);
+  opacity: 0;
+}
+
+.boot-ps3-wave--far {
+  background: linear-gradient(180deg, rgba(120, 190, 255, 0.34), rgba(16, 48, 96, 0.05) 70%);
+  filter: blur(14px);
+  animation: ps3-wave 4.2s ease both;
+}
+
+.boot-ps3-wave--near {
+  width: 120%;
+  bottom: -40%;
+  background: linear-gradient(180deg, rgba(190, 230, 255, 0.42), rgba(10, 32, 70, 0.12) 72%);
+  filter: blur(6px);
+  animation: ps3-wave 4.2s ease both 0.15s;
+}
+
+@keyframes ps3-wave {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(40%) scaleY(0.9);
+  }
+  64% {
+    opacity: 0.9;
+    transform: translateX(-50%) translateY(0) scaleY(1);
+  }
+  86% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6%) scaleY(1.04);
+  }
+}
+
+.boot-ps3-word {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.06em;
+  overflow: hidden;
+  padding: 0.08em 0.24em;
+  font-family: "Helvetica Neue", "Arial Black", Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(30px, 5.6vw, 54px);
+  letter-spacing: -0.01em;
+  color: #f4faff;
+  text-shadow: 0 2px 26px rgba(90, 170, 255, 0.55);
+  opacity: 0;
+  animation: ps3-word 4.2s ease both;
+}
+
+.boot-ps3-word-badge {
+  font-weight: 300;
+  font-size: 1.06em;
+}
+
+.boot-ps3-shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 34%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  transform: skewX(-18deg);
+  mix-blend-mode: screen;
+  animation: ps3-shine 4.2s ease both;
+}
+
+@keyframes ps3-word {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  56% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes ps3-shine {
+  0%,
+  54% {
+    left: -40%;
+  }
+  70% {
+    left: 112%;
+  }
+  72%,
+  100% {
+    left: 112%;
+    opacity: 0;
+  }
+}
+
+.boot-ps3-hint {
+  position: absolute;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(200, 225, 250, 0.38);
+}
+
+.boot--reduced .boot-ps3-bg,
+.boot--reduced .boot-ps3-horizon,
+.boot--reduced .boot-ps3-sce,
+.boot--reduced .boot-ps3-shine {
+  display: none;
+}
+
+.boot--reduced .boot-ps3-word {
+  animation: none;
+  opacity: 1;
+}

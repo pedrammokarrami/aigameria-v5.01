@@ -1,0 +1,736 @@
+/* PlayStation 5 home: ambient art from the selected game, one horizontal
+   rail of tiles, an info strip, and its own details, search and launch
+   layers. Everything is scoped to .ps5 and shares nothing with other
+   console environments. */
+
+.ps5 {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --ps5-a: #071230;
+  --ps5-b: #2f6bff;
+  --ps5-c: #8fe9ff;
+  background: #02060e;
+  color: #eef8ff;
+  font-family: "Helvetica Neue", "SF Pro Text", system-ui, Arial, sans-serif;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ps5-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ps5-ambient-art {
+  position: absolute;
+  inset: -8%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(46px) saturate(140%) brightness(0.62);
+  transform: scale(1.12);
+  opacity: 0.9;
+}
+
+.ps5-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 70% at 18% 16%, rgba(64, 128, 255, 0.3), rgba(64, 128, 255, 0) 68%),
+    linear-gradient(180deg, rgba(3, 8, 18, 0.3) 0%, rgba(3, 8, 18, 0.7) 58%, rgba(2, 5, 12, 0.94) 100%);
+}
+
+.ps5-ambient-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0) 55%);
+}
+
+/* -------------------------------------------------------------- top bar */
+
+.ps5-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14px + env(safe-area-inset-top)) 22px 0;
+}
+
+.ps5-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps5-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #04121f;
+  background: linear-gradient(160deg, #e6f7ff, #7cc9ff);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 8px 20px rgba(30, 120, 220, 0.4);
+}
+
+.ps5-user {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(238, 248, 255, 0.86);
+}
+
+.ps5-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ps5-clock {
+  font-size: 13px;
+  color: rgba(230, 244, 255, 0.75);
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps5-iconbtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(190, 225, 255, 0.16);
+  background: rgba(10, 22, 40, 0.42);
+  color: #e8f6ff;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.ps5-iconbtn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.ps5-iconbtn:hover {
+  background: rgba(40, 86, 150, 0.5);
+  border-color: rgba(200, 235, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------- recently played */
+
+.ps5-recent {
+  position: relative;
+  z-index: 3;
+  margin: 18px 22px 0;
+}
+
+.ps5-recent-label {
+  margin: 0 0 8px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(210, 234, 255, 0.5);
+}
+
+.ps5-recent-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.ps5-recent-row::-webkit-scrollbar {
+  display: none;
+}
+
+.ps5-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 220, 255, 0.14);
+  background: rgba(8, 20, 36, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: rgba(235, 247, 255, 0.86);
+  font-size: 12px;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.ps5-recent-item img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ps5-recent-item:hover {
+  border-color: rgba(200, 235, 255, 0.42);
+  background: rgba(28, 64, 110, 0.5);
+}
+
+/* ----------------------------------------------------------------- rail */
+
+.ps5-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 164px;
+  z-index: 2;
+  padding: 132px 0 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ps5-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.ps5-tiles {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  width: max-content;
+  padding: 0 calc(50vw - 110px);
+}
+
+.ps5-tile {
+  position: relative;
+  flex: 0 0 auto;
+  width: 168px;
+  display: block;
+  scroll-snap-align: center;
+  transform-origin: bottom center;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  outline: none;
+}
+
+.ps5-tile-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 235, 255, 0.18);
+  background: #0a1526;
+  box-shadow: 0 18px 40px rgba(0, 4, 12, 0.55);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ps5-tile-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ps5-tile.is-selected {
+  transform: scale(1.42);
+  z-index: 2;
+}
+
+.ps5-tile.is-selected .ps5-tile-art {
+  border-color: rgba(230, 247, 255, 0.65);
+  box-shadow: 0 26px 70px rgba(0, 8, 24, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.22), 0 0 46px rgba(90, 170, 255, 0.38);
+}
+
+/* ----------------------------------------------------------- info strip */
+
+.ps5-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 26px 26px calc(22px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(2, 6, 14, 0) 0%, rgba(2, 6, 14, 0.72) 55%, rgba(2, 6, 14, 0.92) 100%);
+}
+
+.ps5-info-text {
+  min-width: 0;
+}
+
+.ps5-kicker {
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(200, 230, 255, 0.62);
+}
+
+.ps5-title {
+  margin: 0;
+  font-size: clamp(22px, 3.4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps5-meta {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: rgba(214, 236, 255, 0.66);
+}
+
+.ps5-info-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ps5-btn {
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(190, 228, 255, 0.24);
+  background: rgba(12, 28, 50, 0.55);
+  color: #eef8ff;
+  font-size: 13.5px;
+  font-weight: 600;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.ps5-btn:hover {
+  background: rgba(40, 86, 150, 0.5);
+  border-color: rgba(210, 240, 255, 0.5);
+}
+
+.ps5-btn:active {
+  transform: scale(0.97);
+}
+
+.ps5-btn--play {
+  background: linear-gradient(180deg, #e9f8ff, #8fd4ff);
+  color: #04121f;
+  border-color: transparent;
+  box-shadow: 0 12px 30px rgba(70, 170, 255, 0.35);
+  padding-inline: 30px;
+}
+
+.ps5-btn--play span {
+  font-size: 11px;
+  margin-right: 5px;
+}
+
+/* --------------------------------------------------------------- panels */
+
+.ps5-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(190, 228, 255, 0.2);
+  background: rgba(8, 20, 36, 0.6);
+  color: #eaf7ff;
+  font-size: 13px;
+}
+
+.ps5-details {
+  position: absolute;
+  z-index: 6;
+  right: 22px;
+  top: calc(64px + env(safe-area-inset-top));
+  bottom: 22px;
+  width: min(400px, calc(100vw - 44px));
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(190, 228, 255, 0.2);
+  background: linear-gradient(170deg, rgba(16, 36, 62, 0.86), rgba(5, 12, 24, 0.92));
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+  box-shadow: 0 30px 70px rgba(0, 4, 14, 0.6);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: ps5-panel-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes ps5-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ps5-details-art {
+  height: 150px;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(200, 235, 255, 0.16);
+  margin-bottom: 16px;
+}
+
+.ps5-details-title {
+  margin: 0 0 4px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.ps5-details-meta {
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(200, 230, 255, 0.58);
+}
+
+.ps5-details-body {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(224, 240, 255, 0.8);
+}
+
+.ps5-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.ps5-details-grid dt {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(190, 222, 255, 0.5);
+  margin-bottom: 3px;
+}
+
+.ps5-details-grid dd {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(236, 247, 255, 0.9);
+}
+
+.ps5-details-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------- search */
+
+.ps5-search {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  padding: calc(56px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));
+  background: rgba(2, 7, 15, 0.78);
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  backdrop-filter: blur(30px) saturate(150%);
+  animation: ps5-fade-in 0.2s ease both;
+}
+
+@keyframes ps5-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ps5-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto 14px;
+}
+
+.ps5-search-box .ps5-close {
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ps5-search-input {
+  flex: 1;
+  width: 100%;
+  padding: 14px 54px 14px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(190, 228, 255, 0.28);
+  background: rgba(10, 24, 44, 0.72);
+  color: #f2fbff;
+  font-size: 16px;
+  outline: none;
+}
+
+.ps5-search-input:focus {
+  border-color: rgba(150, 220, 255, 0.72);
+  box-shadow: 0 0 0 3px rgba(90, 170, 255, 0.22);
+}
+
+.ps5-search-results {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.ps5-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  text-align: left;
+  color: #eef8ff;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ps5-result img {
+  width: 42px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.ps5-result strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ps5-result em {
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(200, 228, 255, 0.55);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ps5-result.is-active,
+.ps5-result:hover {
+  background: rgba(50, 100, 170, 0.36);
+  border-color: rgba(190, 230, 255, 0.3);
+}
+
+.ps5-search-empty {
+  text-align: center;
+  color: rgba(200, 228, 255, 0.6);
+  font-size: 14px;
+  margin-top: 30px;
+}
+
+/* --------------------------------------------------------------- launch */
+
+.ps5-launch {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  background: #01040a;
+  overflow: hidden;
+}
+
+.ps5-launch-art {
+  position: absolute;
+  inset: -10%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(34px) brightness(0.55) saturate(140%);
+  animation: ps5-launch-zoom 1.7s ease-out both;
+}
+
+@keyframes ps5-launch-zoom {
+  from {
+    transform: scale(1.28);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.ps5-launch-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  text-align: center;
+  animation: ps5-fade-in 0.5s ease both;
+}
+
+.ps5-launch-kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(220, 240, 255, 0.7);
+}
+
+.ps5-launch-title {
+  margin: 0;
+  font-size: clamp(30px, 6vw, 62px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-shadow: 0 16px 50px rgba(0, 0, 0, 0.6);
+}
+
+.ps5-launch-meta {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(210, 234, 255, 0.6);
+}
+
+.ps5-launch-bar {
+  margin-top: 20px;
+  width: min(280px, 60vw);
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(200, 230, 255, 0.18);
+  overflow: hidden;
+}
+
+.ps5-launch-bar span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(120, 200, 255, 0), var(--ps5-b), #dff4ff);
+  animation: ps5-bar 1.5s ease-in-out infinite;
+}
+
+@keyframes ps5-bar {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(360%);
+  }
+}
+
+/* --------------------------------------------------------------- mobile */
+
+@media (max-width: 760px) {
+  .ps5-top {
+    padding: calc(10px + env(safe-area-inset-top)) 14px 0;
+  }
+
+  .ps5-recent {
+    margin: 12px 14px 0;
+  }
+
+  .ps5-rail {
+    bottom: 182px;
+    padding: 64px 0 8px;
+  }
+
+  .ps5-tiles {
+    gap: 12px;
+    padding: 0 calc(50vw - 62px);
+  }
+
+  .ps5-tile {
+    width: 116px;
+  }
+
+  .ps5-tile.is-selected {
+    transform: scale(1.24);
+  }
+
+  .ps5-info {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 22px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .ps5-info-actions .ps5-btn {
+    flex: 1;
+  }
+
+  .ps5-details {
+    right: 10px;
+    left: 10px;
+    width: auto;
+    top: calc(54px + env(safe-area-inset-top));
+    bottom: 10px;
+  }
+
+  .ps5-search {
+    padding: calc(40px + env(safe-area-inset-top)) 12px 16px;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .ps5-recent {
+    display: none;
+  }
+
+  .ps5-rail {
+    bottom: 96px;
+    padding-top: 48px;
+  }
+
+  .ps5-tile {
+    width: 92px;
+  }
+
+  .ps5-tile.is-selected {
+    transform: scale(1.22);
+  }
+
+  .ps5-info {
+    flex-direction: row;
+    align-items: flex-end;
+    padding: 16px 18px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .ps5-details {
+    top: calc(48px + env(safe-area-inset-top));
+    bottom: 10px;
+  }
+}

@@ -1,0 +1,130 @@
+/* PlayStation 4 startup: a blue light rises from the bottom with drifting
+   particles and the PS4 wordmark settles. */
+
+.boot--ps4 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #02060f;
+}
+
+.boot-ps4-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -26vmin;
+  width: 140vmin;
+  height: 96vmin;
+  margin-left: -70vmin;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 130, 255, 0.55), rgba(20, 80, 200, 0.14) 52%, rgba(20, 80, 200, 0) 74%);
+  animation: ps4-rise 3.6s ease both;
+}
+
+@keyframes ps4-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(34%);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4%);
+  }
+}
+
+.boot-ps4-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.boot-ps4-particles span {
+  position: absolute;
+  bottom: -6%;
+  border-radius: 50%;
+  background: #8fd0ff;
+  opacity: 0;
+  animation-name: ps4-dot;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes ps4-dot {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-105vh);
+  }
+}
+
+.boot-ps4-word {
+  position: relative;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 4.8vw, 42px);
+  letter-spacing: 0.02em;
+  color: #eaf6ff;
+  text-shadow: 0 0 28px rgba(40, 130, 255, 0.8);
+  opacity: 0;
+  animation: ps4-word 3.6s ease both;
+}
+
+.boot-ps4-word span {
+  font-weight: 300;
+  margin-left: 0.08em;
+  color: #9fd0ff;
+}
+
+@keyframes ps4-word {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  52% {
+    opacity: 1;
+    transform: none;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+.boot-ps4-hint {
+  position: absolute;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(180, 215, 255, 0.36);
+}
+
+.boot--reduced .boot-ps4-glow,
+.boot--reduced .boot-ps4-particles {
+  display: none;
+}
+
+.boot--reduced .boot-ps4-word {
+  animation: none;
+  opacity: 1;
+}

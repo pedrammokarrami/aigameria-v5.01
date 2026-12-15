@@ -1,0 +1,168 @@
+/* PlayStation 1 startup: black, the studio card, then the four-colour
+   ribbon logo folding into place above the wordmark. */
+
+.boot--ps1 {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000000;
+}
+
+.boot-ps1-sce {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  text-align: center;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(12px, 1.4vw, 16px);
+  letter-spacing: 0.16em;
+  color: #eef4ff;
+  opacity: 0;
+  animation: ps1-sce 3.8s ease both;
+}
+
+@keyframes ps1-sce {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.boot-ps1-ribbon {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 128px;
+  height: 128px;
+  margin: -64px 0 0 -64px;
+  perspective: 500px;
+  opacity: 0;
+  animation: ps1-ribbon 3.8s ease both;
+}
+
+.boot-ps1-strip {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 26px;
+  border-radius: 4px;
+  mix-blend-mode: screen;
+  box-shadow: 0 0 22px currentColor;
+}
+
+.boot-ps1-strip--r {
+  top: 6px;
+  transform: skewX(-18deg) rotate(-14deg);
+  background: linear-gradient(90deg, #ff3b3b, #ff7a4d);
+  color: #ff3b3b;
+}
+
+.boot-ps1-strip--y {
+  top: 32px;
+  transform: skewX(-18deg) rotate(-8deg);
+  background: linear-gradient(90deg, #ffc83b, #ffe98a);
+  color: #ffc83b;
+}
+
+.boot-ps1-strip--g {
+  top: 58px;
+  transform: skewX(-18deg) rotate(-2deg);
+  background: linear-gradient(90deg, #4fdc6a, #9af27a);
+  color: #4fdc6a;
+}
+
+.boot-ps1-strip--b {
+  top: 84px;
+  transform: skewX(-18deg) rotate(4deg);
+  background: linear-gradient(90deg, #3b7bff, #7fb4ff);
+  color: #3b7bff;
+}
+
+@keyframes ps1-ribbon {
+  0%,
+  34% {
+    opacity: 0;
+    transform: rotateY(70deg) scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: rotateY(-6deg) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-10deg) scale(1.06);
+  }
+}
+
+.boot-ps1-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 74px);
+  text-align: center;
+  font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(20px, 3.4vw, 32px);
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  opacity: 0;
+  animation: ps1-word 3.8s ease both;
+}
+
+@keyframes ps1-word {
+  0%,
+  44% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.boot-ps1-hint {
+  position: absolute;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(200, 220, 255, 0.36);
+}
+
+.boot--reduced .boot-ps1-sce,
+.boot--reduced .boot-ps1-ribbon {
+  display: none;
+}
+
+.boot--reduced .boot-ps1-word {
+  animation: none;
+  opacity: 1;
+}

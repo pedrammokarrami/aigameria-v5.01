@@ -1,0 +1,364 @@
+/* Sega home layouts, part one: SG-1000, Master System, Genesis, Mega Drive.
+   Distinct from the Dreamcast module and from each other. */
+
+/* ---------------------------------------------------------------- SG-1000 */
+
+.env-sg1000 {
+  background: #0a1020;
+  color: #f0f4ff;
+  font-family: "Courier New", monospace;
+  --ck-bg: rgba(5, 8, 18, 0.92);
+  --ck-panel: #101a30;
+  --ck-line: #e63946;
+  --ck-accent: #e63946;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #f0f4ff;
+  --ck-muted: #8fa2c4;
+  --ck-radius: 4px;
+  --ck-font: "Courier New", monospace;
+}
+
+.env-sg1000 .env-logo { font-size: 13px; letter-spacing: 0.16em; color: #8fa2c4; }
+.env-sg1000 .env-logo b { color: #f0f4ff; }
+
+.sg-body {
+  position: absolute;
+  top: calc(62px + env(safe-area-inset-top));
+  left: 22px;
+  right: 22px;
+  bottom: 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 32%);
+  gap: 22px;
+}
+
+.sg-list {
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #2a3a5c;
+  background: rgba(10, 18, 36, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sg-list::-webkit-scrollbar { display: none; }
+.sg-list li { display: block; }
+
+.sg-game {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: #c8d4ec;
+  font: 700 14px/1.2 "Courier New", monospace;
+  letter-spacing: 0.04em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sg-cursor { opacity: 0; color: #e63946; }
+.sg-game.is-selected { background: #e63946; color: #ffffff; }
+.sg-game.is-selected .sg-cursor { opacity: 1; color: #ffffff; }
+
+.sg-card { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.sg-cart {
+  width: min(100%, 176px);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f2f4f8, #cfd6e4);
+  border: 1px solid #ffffff;
+  box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.45);
+}
+
+.sg-cart-top {
+  padding: 5px 6px;
+  border-radius: 3px;
+  background: #e63946;
+  color: #ffffff;
+  font: 700 11px/1 "Courier New", monospace;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+.sg-cart-art { display: block; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid #8fa2c4; background: #0a1020; }
+.sg-cart-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.sg-cart-label {
+  padding: 4px 6px;
+  background: #0a1020;
+  color: #f0f4ff;
+  font: 700 11px/1.3 "Courier New", monospace;
+  text-align: center;
+}
+
+.sg-cart-meta { margin: 0; font: 600 11px/1.5 "Courier New", monospace; color: #8fa2c4; text-align: center; }
+
+/* ---------------------------------------------------------- Master System */
+
+.env-mastersystem {
+  background: linear-gradient(170deg, #0c46a4 0%, #0a3d91 48%, #051e4e 100%);
+  color: #ffffff;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  --ck-bg: rgba(4, 20, 56, 0.9);
+  --ck-panel: #0a3d91;
+  --ck-line: #ffffff;
+  --ck-accent: #ffffff;
+  --ck-accent-ink: #0a3d91;
+  --ck-ink: #ffffff;
+  --ck-muted: #b9d2f5;
+  --ck-radius: 2px;
+  --ck-font: "Trebuchet MS", Arial, sans-serif;
+}
+
+.env-mastersystem .env-top { border-bottom: 2px solid rgba(255, 255, 255, 0.6); padding-bottom: 10px; }
+
+.sms-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: 0.12em; }
+.sms-brand i { padding: 2px 8px; background: #e63946; font: 800 11px/1.4 "Arial Black", Arial, sans-serif; font-style: normal; letter-spacing: 0.14em; }
+
+.env-mastersystem .env-search { --env-line: rgba(255, 255, 255, 0.7); --env-btn: rgba(255, 255, 255, 0.12); color: #ffffff; }
+
+.sms-body {
+  position: absolute;
+  top: calc(66px + env(safe-area-inset-top));
+  left: 22px;
+  right: 22px;
+  bottom: 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
+  gap: 18px;
+}
+
+.sms-menu {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px;
+  border: 2px solid #ffffff;
+  background: rgba(4, 22, 62, 0.35);
+}
+
+.sms-menu-label { margin: 0 0 8px; font-size: 10px; letter-spacing: 0.24em; color: #b9d2f5; }
+
+.sms-list {
+  flex: 1;
+  min-height: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sms-list::-webkit-scrollbar { display: none; }
+.sms-list li { display: block; }
+
+.sms-game {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font: 700 13.5px/1.2 "Trebuchet MS", Arial, sans-serif;
+  letter-spacing: 0.03em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sms-game-mark { color: #e63946; font-size: 10px; }
+.sms-game.is-selected { background: #ffffff; color: #0a3d91; }
+.sms-game.is-selected .sms-game-mark { color: #e63946; }
+
+.sms-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid #ffffff;
+  background: rgba(4, 22, 62, 0.35);
+  text-align: center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sms-preview-art { width: min(100%, 120px); aspect-ratio: 3 / 4; border: 2px solid #ffffff; overflow: hidden; background: #06173e; }
+.sms-preview-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sms-preview-title { margin: 0; font-size: 15px; font-weight: 700; }
+.sms-preview-meta { margin: 0; font-size: 11px; letter-spacing: 0.06em; color: #b9d2f5; }
+.sms-preview-press { margin: auto 0 0; font: 800 11px/1 "Arial Black", Arial, sans-serif; letter-spacing: 0.14em; color: #ffd23b; animation: sms-blink 1s steps(2) infinite; }
+
+@keyframes sms-blink { 50% { opacity: 0.25; } }
+
+/* ----------------------------------------------------------------- Genesis */
+
+.env-genesis {
+  background: #0a0a0a;
+  color: #f4f4f4;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  --ck-bg: rgba(6, 6, 6, 0.92);
+  --ck-panel: #141414;
+  --ck-line: #f4f4f4;
+  --ck-accent: #e3352b;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #f4f4f4;
+  --ck-muted: #b9b9b9;
+  --ck-radius: 2px;
+  --ck-font: "Trebuchet MS", Arial, sans-serif;
+}
+
+.gen-brand { display: inline-flex; align-items: center; gap: 10px; font: 900 17px/1 "Arial Black", Impact, sans-serif; font-style: italic; letter-spacing: 0.02em; }
+.gen-brand i { padding: 2px 8px; background: #e3352b; color: #ffffff; font: 800 10px/1.4 "Arial Black", Arial, sans-serif; font-style: italic; letter-spacing: 0.08em; }
+.env-genesis .env-logo { color: #f4f4f4; }
+
+.gen-grid {
+  position: absolute;
+  top: calc(66px + env(safe-area-inset-top));
+  left: 22px;
+  right: 22px;
+  bottom: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 14px;
+  align-content: start;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.gen-grid::-webkit-scrollbar { display: none; }
+
+.gen-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px;
+  border: 2px solid #f4f4f4;
+  background: #101010;
+  color: #f4f4f4;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gen-tile-art { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; overflow: hidden; background: #000000; }
+.gen-tile-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gen-tile-label { max-width: 100%; font: 700 12px/1.2 "Arial Black", Arial, sans-serif; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gen-tile.is-selected { border-color: #e3352b; box-shadow: 0 0 0 2px #e3352b, 0 14px 30px rgba(227, 53, 43, 0.25); transform: translateY(-3px); }
+
+/* -------------------------------------------------------------- Mega Drive */
+
+.env-megadrive {
+  background: linear-gradient(170deg, #101a52 0%, #0b1030 58%, #060a1c 100%);
+  color: #eef2ff;
+  font-family: "Arial Black", Arial, sans-serif;
+  --ck-bg: rgba(6, 9, 26, 0.9);
+  --ck-panel: #131a46;
+  --ck-line: #f2c200;
+  --ck-accent: #f2c200;
+  --ck-accent-ink: #17130a;
+  --ck-ink: #eef2ff;
+  --ck-muted: #9aa6d8;
+  --ck-radius: 6px;
+  --ck-font: "Trebuchet MS", Arial, sans-serif;
+}
+
+.md-brand { display: inline-flex; align-items: center; gap: 10px; font: 800 15px/1 "Arial Black", Arial, sans-serif; letter-spacing: 0.16em; color: #eef2ff; }
+.md-bit { padding: 3px 9px; background: linear-gradient(180deg, #fff3b0, #f2c200); color: #17130a; font: 900 11px/1.3 "Arial Black", Arial, sans-serif; font-style: italic; letter-spacing: 0.04em; }
+
+.md-stage {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-54%);
+}
+
+.md-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 26px calc(50vw - 110px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.md-row::-webkit-scrollbar { display: none; }
+
+.md-box {
+  flex: 0 0 auto;
+  width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 2px solid #f2c200;
+  border-radius: 4px;
+  background: #131a46;
+  color: #eef2ff;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+}
+
+.md-box-art { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #060a1c; border: 1px solid rgba(242, 194, 0, 0.4); }
+.md-box-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.md-box-band { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.md-box-title { font: 700 12.5px/1.2 "Trebuchet MS", Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.md-box-note { font: 600 10px/1.2 "Trebuchet MS", Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #9aa6d8; }
+
+.md-box.is-selected {
+  transform: translateY(-10px) scale(1.05);
+  background: #1a2460;
+  box-shadow: 0 0 0 2px #f2c200, 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 34px rgba(242, 194, 0, 0.25);
+  z-index: 2;
+}
+
+/* ---------------------------------------------------------- mobile (1) */
+
+@media (max-width: 700px) {
+  .sg-body,
+  .sms-body {
+    left: 12px;
+    right: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sg-card,
+  .sms-preview {
+    display: none;
+  }
+
+  .gen-grid {
+    left: 12px;
+    right: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .md-box {
+    width: 150px;
+  }
+
+  .sms-brand {
+    font-size: 12px;
+  }
+}

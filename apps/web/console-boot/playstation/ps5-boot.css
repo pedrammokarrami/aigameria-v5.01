@@ -1,0 +1,227 @@
+/* PlayStation 5 startup: light opens into a beam, shapes drift through it
+   and the wordmark settles. Original keyframes, no shared boot look. */
+
+.boot--ps5 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000000;
+}
+
+.boot-ps5-dust {
+  position: absolute;
+  inset: 0;
+}
+
+.boot-ps5-dust span {
+  position: absolute;
+  border-radius: 50%;
+  background: #bfe6ff;
+  opacity: 0;
+  animation-name: ps5-dust;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes ps5-dust {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.6);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scale(1.2);
+  }
+}
+
+.boot-ps5-beam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(64vw, 760px);
+  height: 2px;
+  transform: translate(-50%, -50%) scaleX(0);
+  background: linear-gradient(90deg, rgba(120, 200, 255, 0) 0%, #cdeeff 20%, #ffffff 50%, #cdeeff 80%, rgba(120, 200, 255, 0) 100%);
+  filter: drop-shadow(0 0 18px rgba(120, 200, 255, 0.9));
+  animation: ps5-beam 4.4s ease-out both;
+}
+
+@keyframes ps5-beam {
+  0%,
+  26% {
+    transform: translate(-50%, -50%) scaleX(0);
+    opacity: 0;
+  }
+  36% {
+    opacity: 1;
+  }
+  52% {
+    transform: translate(-50%, -50%) scaleX(1);
+    opacity: 0.9;
+  }
+  72% {
+    transform: translate(-50%, -50%) scaleX(1.08);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.boot-ps5-core {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #eaf7ff;
+  box-shadow: 0 0 30px 10px rgba(90, 180, 255, 0.8), 0 0 90px 30px rgba(50, 120, 255, 0.4);
+  animation: ps5-core 4.4s ease both;
+}
+
+@keyframes ps5-core {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  8% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  42% {
+    opacity: 0;
+    transform: scale(6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(6);
+  }
+}
+
+.boot-ps5-shapes {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.boot-shape {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  animation: ps5-shape 4.4s ease both;
+}
+
+.boot-shape--triangle {
+  left: 34%;
+  top: 36%;
+  background: #e8f6ff;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  animation-delay: 0.1s;
+}
+
+.boot-shape--circle {
+  left: 62%;
+  top: 40%;
+  border: 3px solid #e8f6ff;
+  border-radius: 50%;
+  animation-delay: 0.25s;
+}
+
+.boot-shape--cross {
+  left: 40%;
+  top: 58%;
+  background: linear-gradient(#e8f6ff, #e8f6ff) center / 100% 3px no-repeat, linear-gradient(#e8f6ff, #e8f6ff) center / 3px 100% no-repeat;
+  animation-delay: 0.4s;
+}
+
+.boot-shape--square {
+  left: 60%;
+  top: 60%;
+  border: 3px solid #e8f6ff;
+  animation-delay: 0.55s;
+}
+
+@keyframes ps5-shape {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  44% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(1.05);
+  }
+}
+
+.boot-ps5-word {
+  position: relative;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(26px, 5vw, 44px);
+  letter-spacing: 0.04em;
+  color: #f2fbff;
+  text-shadow: 0 0 30px rgba(120, 200, 255, 0.55);
+  opacity: 0;
+  animation: ps5-word 4.4s ease both;
+}
+
+.boot-ps5-word span {
+  font-weight: 300;
+  margin-left: 0.08em;
+}
+
+@keyframes ps5-word {
+  0%,
+  56% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+.boot-ps5-hint {
+  position: absolute;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(200, 225, 250, 0.4);
+}
+
+.boot--reduced .boot-ps5-dust,
+.boot--reduced .boot-ps5-shapes,
+.boot--reduced .boot-ps5-beam,
+.boot--reduced .boot-ps5-core {
+  display: none;
+}
+
+.boot--reduced .boot-ps5-word {
+  animation: none;
+  opacity: 1;
+}

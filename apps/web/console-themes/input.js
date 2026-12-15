@@ -1,0 +1,97 @@
+// Gamepad navigation shared by the wall, a console environment and the
+// player: totals the buttons and sticks of every connected pad into named
+// presses, with a hold-to-repeat for the four directions.
+
+const BUTTONS = {
+  a: [0],
+  b: [1],
+  x: [2],
+  y: [3],
+  back: [8],
+  start: [9],
+  up: [12],
+  down: [13],
+  left: [14],
+  right: [15],
+};
+
+const REPEATING = new Set(['up', 'down', 'left', 'right']);
+const REPEAT_DELAY = 380;
+const REPEAT_RATE = 115;
+
+function connectedPads() {
+  if (typeof navigator.getGamepads !== 'function') return [];
+  const pads = navigator.getGamepads() || [];
+  const list = [];
+  for (const pad of Array.from(pads)) {
+    if (pad && pad.connected) list.push(pad);
+  }
+  return list;
+}
+
+export function padName() {
+  const pad = connectedPads()[0];
+  if (!pad) return '';
+  return pad.id ? pad.id.split(' (')[0].slice(0, 42) : 'Gamepad';
+}
+
+export function createGamepadNav(onEvent, { interval = 55 } = {}) {
+  const held = new Map();
+  let timer = 0;
+
+  function activeButtons() {
+    const active = new Set();
+    for (const pad of connectedPads()) {
+      for (const [name, indices] of Object.entries(BUTTONS)) {
+        if (indices.some((index) => pad.buttons[index] && pad.buttons[index].pressed)) {
+          active.add(name);
+        }
+      }
+      const axisX = pad.axes[0] || 0;
+      const axisY = pad.axes[1] || 0;
+      if (axisX < -0.55) active.add('left');
+      if (axisX > 0.55) active.add('right');
+      if (axisY < -0.55) active.add('up');
+      if (axisY > 0.55) active.add('down');
+    }
+    return active;
+  }
+
+  function poll() {
+    const active = activeButtons();
+    const now = performance.now();
+    for (const name of active) {
+      const state = held.get(name);
+      if (!state) {
+        held.set(name, { at: now, repeated: false });
+        onEvent({ type: 'press', name });
+      } else if (REPEATING.has(name)) {
+        const wait = state.repeated ? REPEAT_RATE : REPEAT_DELAY;
+        if (now - state.at >= wait) {
+          state.at = now;
+          state.repeated = true;
+          onEvent({ type: 'press', name });
+        }
+      }
+    }
+    for (const [name, state] of Array.from(held.entries())) {
+      if (!active.has(name)) {
+        held.delete(name);
+        onEvent({ type: 'release', name });
+      }
+    }
+    return active;
+  }
+
+  return {
+    start() {
+      if (timer) return;
+      timer = setInterval(poll, interval);
+    },
+    stop() {
+      clearInterval(timer);
+      timer = 0;
+      held.clear();
+    },
+  };
+}

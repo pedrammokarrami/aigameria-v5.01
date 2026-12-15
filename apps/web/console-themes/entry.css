@@ -1,0 +1,53 @@
+/* The entry link added to the existing Aigameria page: a small glass pill
+   that opens the universal console wall. It stays out of the chat and the
+   3D core, and sits above the stage in its own layer. */
+
+.console-entry {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 210, 255, 0.26);
+  background: linear-gradient(180deg, rgba(13, 32, 50, 0.72), rgba(5, 14, 24, 0.64));
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  color: #e9f6ff;
+  font-family: "Helvetica Neue", "SF Pro Text", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 6, 14, 0.45), inset 0 1px 0 rgba(190, 240, 255, 0.14);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.console-entry svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.console-entry:hover {
+  border-color: rgba(170, 228, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.console-entry:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 520px) {
+  .console-entry {
+    padding: 8px;
+  }
+
+  .console-entry span {
+    display: none;
+  }
+}

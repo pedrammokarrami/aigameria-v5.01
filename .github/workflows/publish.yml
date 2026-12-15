@@ -94,7 +94,7 @@ jobs:
             base64 -w0 "$1" | ssh_run "mkdir -p '$3' && base64 -d > '$2'"
           }
           T=$TARGET
-          send site/hub/index.html "$T/index.html" "$T"
+          send site/hub/index.html "$T/hub/index.html" "$T/hub"
           send site/hub/app.js "$T/js/app.js" "$T/js"
           send site/hub/agc.js "$T/js/agc.js" "$T/js"
           send site/hub/hub.css "$T/css/hub.css" "$T/css"
@@ -116,8 +116,8 @@ jobs:
           else
             echo 'the two films are not in this branch; the ones served stay'
           fi
-          ssh_run "ls $T/index.html $T/js/account.js $T/level/index.html $T/social/index.html | wc -l"
-          echo 'the hub, the account page, the level and the social page are served'
+          ssh_run "ls $T/hub/index.html $T/js/account.js $T/level/index.html $T/social/index.html | wc -l"
+          echo 'the hub (at /hub/), the account page, the level and the social page are served'
 
       - name: The AI core
         run: |
@@ -127,6 +127,10 @@ jobs:
           }
           # The core is apps/web of the same checkout on the server.
           ssh_run "rm -rf $TARGET/ai && mkdir -p $TARGET/ai && cp -a $TREE/apps/web/. $TARGET/ai/ && find $TARGET/ai -name index.html | head -1"
+          # The main page of the site is the universal console wall; its folders
+          # sit at the root beside the hub's, and the hub keeps /hub/.
+          ssh_run "cp -a $TREE/apps/web/console.html $TARGET/index.html && for d in console-catalog console-themes console-boot console-os game-library game-player; do rm -rf $TARGET/\$d && cp -a $TREE/apps/web/\$d $TARGET/; done && cp -aT $TREE/apps/web/assets $TARGET/assets && ls $TARGET/index.html $TARGET/console-catalog/catalog.json | wc -l"
+          echo 'the universal console wall is the main page; the hub is at /hub/'
 
       - name: The coach, from its own Compose project
         run: |

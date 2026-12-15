@@ -1,0 +1,126 @@
+/* Nintendo Wii startup: white, the rounded Wii wordmark, then the health
+   and safety card waiting for a press. Bright and light, unlike the dark
+   PlayStation start-ups. */
+
+.boot--wii {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #f7f9fb;
+}
+
+.boot-wii-logo {
+  font-family: "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(56px, 11vw, 104px);
+  letter-spacing: 0.01em;
+  color: #5a6370;
+  opacity: 0;
+  animation: wii-logo-in 0.7s ease both;
+}
+
+@keyframes wii-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.boot--wii.is-safety .boot-wii-logo {
+  animation: wii-logo-out 0.35s ease both;
+}
+
+@keyframes wii-logo-out {
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+.boot-wii-safety {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.boot--wii.is-safety .boot-wii-safety {
+  opacity: 1;
+  transform: none;
+}
+
+.boot-wii-safety-card {
+  width: min(520px, 100%);
+  padding: 26px 26px 22px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 2px solid #e2eaf3;
+  box-shadow: 0 20px 46px rgba(90, 115, 145, 0.22);
+  text-align: center;
+  font-family: "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  color: #4a5564;
+}
+
+.boot-wii-safety-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #2f8fe0;
+}
+
+.boot-wii-safety-text {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #5c6878;
+}
+
+.boot-wii-safety-press {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #6cc0f8, #2f8fe0);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 18px rgba(47, 143, 224, 0.35);
+  animation: wii-press-pulse 1.6s ease-in-out infinite;
+}
+
+.boot-wii-hand {
+  font-size: 15px;
+}
+
+@keyframes wii-press-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.boot--reduced .boot-wii-logo {
+  animation: none;
+  opacity: 1;
+}
+
+.boot--reduced .boot-wii-safety-press {
+  animation: none;
+}

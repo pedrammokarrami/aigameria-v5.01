@@ -1,0 +1,799 @@
+/* Nintendo home layouts, part one: NES, SNES, N64, GameCube, Wii U, Switch.
+   Every system has its own section, palette and structure. */
+
+/* ------------------------------------------------------------------- NES */
+
+.env-nes {
+  background: #0b0b0b;
+  color: #f5e6c8;
+  font-family: "Courier New", monospace;
+  --ck-bg: rgba(0, 0, 0, 0.92);
+  --ck-panel: #121212;
+  --ck-line: #e3352b;
+  --ck-accent: #e3352b;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #f5e6c8;
+  --ck-muted: #b89f8a;
+  --ck-radius: 0px;
+  --ck-font: "Courier New", monospace;
+  --ck-shadow: none;
+}
+
+.env-nes .env-top {
+  border-bottom: 2px solid #e3352b;
+  padding-bottom: 10px;
+}
+
+.env-nes .env-logo {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #e3352b;
+}
+
+.env-nes .env-logo b {
+  color: #f5e6c8;
+}
+
+.env-nes .ck-card {
+  border-width: 2px;
+}
+
+.nes-body {
+  position: absolute;
+  top: calc(64px + env(safe-area-inset-top));
+  left: 24px;
+  right: 24px;
+  bottom: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 34%);
+  gap: 22px;
+}
+
+.nes-list {
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+  border: 2px solid #3a3a3a;
+  background: #0d0d0d;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.nes-list::-webkit-scrollbar { display: none; }
+.nes-list li { display: block; }
+
+.nes-game {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #d8c8a8;
+  font: 700 15px/1.2 "Courier New", monospace;
+  letter-spacing: 0.04em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nes-cursor { opacity: 0; color: #ffd9a8; }
+
+.nes-game.is-selected {
+  background: #e3352b;
+  color: #ffffff;
+}
+
+.nes-game.is-selected .nes-cursor { opacity: 1; }
+
+.nes-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.nes-cart-shell {
+  width: min(100%, 180px);
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #8b8b8b;
+  border: 2px solid #d0d0d0;
+  box-shadow: 6px 6px 0 #000000;
+}
+
+.nes-cart-ridge {
+  height: 10px;
+  border: 1px solid #5a5a5a;
+  background: repeating-linear-gradient(90deg, #6e6e6e 0 6px, #9a9a9a 6px 12px);
+}
+
+.nes-cart-art {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #0b0b0b;
+  border: 2px solid #2a2a2a;
+}
+
+.nes-cart-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.nes-cart-label {
+  padding: 5px 6px;
+  background: #e3352b;
+  color: #ffffff;
+  font: 700 12px/1.3 "Courier New", monospace;
+  text-align: center;
+}
+
+.nes-cart-meta {
+  margin: 0;
+  font: 600 11px/1.5 "Courier New", monospace;
+  color: #b89f8a;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ SNES */
+
+.env-snes {
+  background: linear-gradient(160deg, #3a2a5e 0%, #1c1233 60%, #120b22 100%);
+  color: #efeaff;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  --ck-bg: rgba(16, 10, 32, 0.9);
+  --ck-panel: #231842;
+  --ck-line: #7c5cff;
+  --ck-accent: #f2c200;
+  --ck-accent-ink: #1a1030;
+  --ck-ink: #efeaff;
+  --ck-muted: #b9a8e8;
+  --ck-radius: 12px;
+  --ck-font: "Trebuchet MS", Arial, sans-serif;
+}
+
+.env-snes .env-logo {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: #b9a8e8;
+}
+
+.env-snes .env-logo b { color: #ffffff; }
+
+.snes-body {
+  position: absolute;
+  top: calc(60px + env(safe-area-inset-top));
+  left: 22px;
+  right: 22px;
+  bottom: 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 32%);
+  gap: 22px;
+}
+
+.snes-shelf {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(124, 92, 255, 0.35);
+  background: rgba(20, 12, 40, 0.6);
+}
+
+.snes-shelf-label {
+  margin: 0 0 8px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b9a8e8;
+}
+
+.snes-list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.snes-list::-webkit-scrollbar { display: none; }
+.snes-list li { display: block; }
+
+.snes-game {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px 8px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e6defc;
+  text-align: left;
+  cursor: pointer;
+}
+
+.snes-game-stripe {
+  width: 6px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 3px;
+  background: var(--stripe, #7c5cff);
+}
+
+.snes-game-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.snes-game-text strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.snes-game-text em {
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b9a8e8;
+}
+
+.snes-game.is-selected {
+  border-color: rgba(185, 168, 232, 0.5);
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.45), rgba(124, 92, 255, 0) 90%);
+}
+
+.snes-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.snes-cart-shell {
+  width: min(100%, 190px);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 10px 10px 18px 18px;
+  background: linear-gradient(180deg, #cfc7e8, #9f95c4);
+  border: 1px solid #efeaff;
+  box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.35);
+}
+
+.snes-cart-top { height: 14px; border-radius: 6px 6px 0 0; background: #6b5ca8; }
+
+.snes-cart-art {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 2px solid #4a3f7a;
+  background: #1c1233;
+}
+
+.snes-cart-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.snes-cart-label {
+  padding: 6px;
+  border-radius: 4px;
+  background: #f2c200;
+  color: #1a1030;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.snes-cart-meta { margin: 0; font-size: 11px; color: #b9a8e8; text-align: center; }
+
+/* ------------------------------------------------------------------- N64 */
+
+.env-n64 {
+  background: radial-gradient(90% 80% at 50% 20%, #17203a 0%, #0a0f1c 62%, #05070f 100%);
+  color: #e8eefc;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  --ck-bg: rgba(5, 8, 18, 0.88);
+  --ck-panel: #131a2e;
+  --ck-line: #f2c200;
+  --ck-accent: #f2c200;
+  --ck-accent-ink: #1a1200;
+  --ck-ink: #e8eefc;
+  --ck-muted: #93a2c4;
+  --ck-radius: 14px;
+  --ck-font: "Trebuchet MS", Arial, sans-serif;
+}
+
+.n64-stage {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-54%);
+  perspective: 1100px;
+}
+
+.n64-row {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 30px calc(50vw - 120px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.n64-row::-webkit-scrollbar { display: none; }
+
+.n64-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 176px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  transform: rotateY(32deg) scale(0.92);
+  filter: brightness(0.82);
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+}
+
+.n64-card.is-selected {
+  z-index: 2;
+  transform: rotateY(0deg) scale(1.08);
+  filter: brightness(1);
+}
+
+.n64-card-spine { height: 8px; border-radius: 4px; background: var(--spine, #f2c200); }
+
+.n64-card-art {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(200, 220, 255, 0.35);
+  background: #0c1222;
+  box-shadow: 0 18px 34px rgba(0, 4, 14, 0.6);
+}
+
+.n64-card-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.n64-card-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.n64-card.is-selected .n64-card-title { color: #ffe066; }
+
+/* -------------------------------------------------------------- GameCube */
+
+.env-gamecube {
+  background: radial-gradient(85% 80% at 30% 30%, #241a52 0%, #120c2c 55%, #080516 100%);
+  color: #ece8ff;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  --ck-bg: rgba(10, 6, 26, 0.88);
+  --ck-panel: #1c1440;
+  --ck-line: #8c7bff;
+  --ck-accent: #8c7bff;
+  --ck-accent-ink: #0c0724;
+  --ck-ink: #ece8ff;
+  --ck-muted: #a79cd8;
+  --ck-radius: 16px;
+}
+
+.gc-body {
+  position: absolute;
+  top: calc(64px + env(safe-area-inset-top));
+  left: 24px;
+  right: 24px;
+  bottom: 36px;
+  display: grid;
+  grid-template-columns: minmax(180px, 34%) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.gc-cube-stage { display: grid; place-items: center; perspective: 700px; }
+
+.gc-cube {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  transform-style: preserve-3d;
+  animation: gc-home-spin 14s linear infinite;
+}
+
+.gc-cube span {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(190, 180, 255, 0.55);
+  background: linear-gradient(160deg, rgba(120, 104, 240, 0.75), rgba(44, 34, 120, 0.75));
+}
+
+.gc-cube span:nth-child(1) { transform: translateZ(55px); }
+.gc-cube span:nth-child(2) { transform: rotateY(180deg) translateZ(55px); }
+.gc-cube span:nth-child(3) { transform: rotateY(90deg) translateZ(55px); }
+.gc-cube span:nth-child(4) { transform: rotateY(-90deg) translateZ(55px); }
+.gc-cube span:nth-child(5) { transform: rotateX(90deg) translateZ(55px); }
+.gc-cube span:nth-child(6) { transform: rotateX(-90deg) translateZ(55px); }
+
+@keyframes gc-home-spin {
+  from { transform: rotateX(-18deg) rotateY(0deg); }
+  to { transform: rotateX(-18deg) rotateY(360deg); }
+}
+
+.gc-menu {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(140, 123, 255, 0.35);
+  background: rgba(18, 10, 44, 0.66);
+}
+
+.gc-menu-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #a79cd8;
+}
+
+.gc-list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.gc-list::-webkit-scrollbar { display: none; }
+.gc-list li { display: block; }
+
+.gc-game {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #ded6ff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gc-game-art {
+  width: 34px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(160, 150, 240, 0.4);
+  background: #140e30;
+}
+
+.gc-game-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.gc-game-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.gc-game-text strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gc-game-text em {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #a79cd8;
+}
+
+.gc-game.is-selected {
+  border-color: rgba(180, 168, 255, 0.5);
+  background: linear-gradient(90deg, rgba(140, 123, 255, 0.42), rgba(140, 123, 255, 0) 88%);
+  color: #ffffff;
+}
+
+.gc-menu-note {
+  margin: 10px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7d72b8;
+}
+
+/* ----------------------------------------------------------------- Wii U */
+
+.env-wiiu {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(80% 70% at 50% 30%, #1c2536 0%, #0b101a 70%);
+  color: #eef4fc;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  --ck-bg: rgba(6, 12, 22, 0.88);
+  --ck-panel: #122036;
+  --ck-line: #00a2ff;
+  --ck-accent: #00a2ff;
+  --ck-accent-ink: #031424;
+  --ck-ink: #eef4fc;
+  --ck-muted: #8fb2d8;
+  --ck-radius: 14px;
+}
+
+.wu-bezel {
+  width: min(94vw, 980px);
+  aspect-ratio: 16 / 10;
+  max-height: 88vh;
+  padding: 18px;
+  border-radius: 30px;
+  border: 1px solid rgba(160, 200, 255, 0.18);
+  background: linear-gradient(180deg, #2a2e38, #15181f);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), inset 0 2px 0 rgba(255, 255, 255, 0.12);
+}
+
+.wu-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #102a4e 0%, #0a1a34 60%, #071226 100%);
+}
+
+.wu-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px 0;
+}
+
+.wu-top .env-logo { font-size: 17px; letter-spacing: 0.03em; color: #7fd4ff; }
+
+.wu-grid {
+  position: absolute;
+  top: 54px;
+  left: 16px;
+  right: 16px;
+  bottom: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.wu-grid::-webkit-scrollbar { display: none; }
+
+.wu-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(127, 212, 255, 0.22);
+  background: rgba(16, 40, 74, 0.72);
+  color: #dcecff;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.wu-tile-art {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0a1a34;
+}
+
+.wu-tile-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.wu-tile-label {
+  max-width: 100%;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wu-tile.is-selected {
+  z-index: 2;
+  transform: scale(1.05);
+  border-color: #7fd4ff;
+  box-shadow: 0 0 0 2px rgba(127, 212, 255, 0.4), 0 12px 26px rgba(0, 10, 30, 0.55);
+}
+
+.wu-hint { bottom: 8px; }
+
+/* ---------------------------------------------------------------- Switch */
+
+.env-switch {
+  background: linear-gradient(180deg, #f4f4f4 0%, #e6e6e6 100%);
+  color: #1f2328;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  --ck-bg: rgba(236, 236, 236, 0.9);
+  --ck-panel: #ffffff;
+  --ck-line: #cfd2d8;
+  --ck-accent: #e60012;
+  --ck-accent-ink: #ffffff;
+  --ck-ink: #1f2328;
+  --ck-muted: #6b7280;
+  --ck-radius: 16px;
+  --ck-font: "Trebuchet MS", Arial, sans-serif;
+  --ck-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.sw-profile { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+
+.sw-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e60012;
+  color: #ffffff;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.env-switch .env-search { --env-line: #c9ccd2; --env-btn: #ffffff; color: #1f2328; }
+.env-switch .env-clock { color: #4b5563; }
+.env-switch .env-hint { color: #6b7280; opacity: 0.8; }
+
+.sw-row {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-58%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 30px calc(50vw - 110px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.sw-row::-webkit-scrollbar { display: none; }
+
+.sw-tile {
+  flex: 0 0 auto;
+  width: 196px;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+}
+
+.sw-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.sw-tile.is-selected {
+  z-index: 2;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px #e60012, 0 22px 46px rgba(0, 0, 0, 0.26);
+}
+
+.sw-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(34px + env(safe-area-inset-bottom));
+  padding: 0 20px;
+  text-align: center;
+}
+
+.sw-title { margin: 0; font-size: clamp(19px, 3vw, 26px); font-weight: 800; color: #1f2328; }
+
+.sw-meta {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+/* ---------------------------------------------------------- mobile (1) */
+
+@media (max-width: 700px) {
+  .nes-body,
+  .snes-body {
+    left: 12px;
+    right: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nes-cart,
+  .snes-cart {
+    display: none;
+  }
+
+  .n64-card {
+    width: 142px;
+  }
+
+  .gc-body {
+    left: 12px;
+    right: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .gc-cube {
+    width: 72px;
+    height: 72px;
+  }
+
+  .gc-cube span:nth-child(1) { transform: translateZ(36px); }
+  .gc-cube span:nth-child(2) { transform: rotateY(180deg) translateZ(36px); }
+  .gc-cube span:nth-child(3) { transform: rotateY(90deg) translateZ(36px); }
+  .gc-cube span:nth-child(4) { transform: rotateY(-90deg) translateZ(36px); }
+  .gc-cube span:nth-child(5) { transform: rotateX(90deg) translateZ(36px); }
+  .gc-cube span:nth-child(6) { transform: rotateX(-90deg) translateZ(36px); }
+
+  .wu-bezel {
+    width: 96vw;
+    aspect-ratio: auto;
+    height: 86vh;
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .wu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    top: 50px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .sw-tile {
+    width: 150px;
+  }
+}

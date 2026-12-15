@@ -1,0 +1,172 @@
+/* PlayStation 2 startup: blue towers rise one after another out of the
+   dark while the glow swells and the wordmark arrives. */
+
+.boot--ps2 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(90% 80% at 50% 100%, #0f2a5c 0%, #061224 55%, #02060e 100%);
+}
+
+.boot-ps2-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -30vmin;
+  width: 130vmin;
+  height: 90vmin;
+  margin-left: -65vmin;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(70, 140, 255, 0.45), rgba(70, 140, 255, 0) 70%);
+  opacity: 0;
+  animation: ps2-glow 4s ease both;
+}
+
+@keyframes ps2-glow {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.boot-ps2-towers {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 44vmin;
+}
+
+.boot-ps2-towers span {
+  width: clamp(12px, 2.2vmin, 22px);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #bfe0ff, #3f86ff 55%, #123a8a);
+  box-shadow: 0 0 18px rgba(70, 140, 255, 0.55);
+  transform-origin: bottom;
+  transform: scaleY(0);
+  animation: ps2-tower 4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.boot-ps2-towers span:nth-child(1) {
+  height: 34%;
+  animation-delay: 0.05s;
+}
+
+.boot-ps2-towers span:nth-child(2) {
+  height: 58%;
+  animation-delay: 0.15s;
+}
+
+.boot-ps2-towers span:nth-child(3) {
+  height: 82%;
+  animation-delay: 0.25s;
+}
+
+.boot-ps2-towers span:nth-child(4) {
+  height: 100%;
+  animation-delay: 0.35s;
+}
+
+.boot-ps2-towers span:nth-child(5) {
+  height: 74%;
+  animation-delay: 0.45s;
+}
+
+.boot-ps2-towers span:nth-child(6) {
+  height: 50%;
+  animation-delay: 0.55s;
+}
+
+.boot-ps2-towers span:nth-child(7) {
+  height: 30%;
+  animation-delay: 0.65s;
+}
+
+@keyframes ps2-tower {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  22% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  86% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1.04);
+    opacity: 0;
+  }
+}
+
+.boot-ps2-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 18vmin);
+  text-align: center;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(24px, 4.4vw, 38px);
+  letter-spacing: 0.01em;
+  color: #f2f9ff;
+  text-shadow: 0 0 26px rgba(70, 140, 255, 0.65);
+  opacity: 0;
+  animation: ps2-word 4s ease both;
+}
+
+.boot-ps2-word span {
+  font-weight: 300;
+  margin-left: 0.06em;
+}
+
+@keyframes ps2-word {
+  0%,
+  48% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  64% {
+    opacity: 1;
+    transform: none;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.boot-ps2-hint {
+  position: absolute;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(190, 220, 255, 0.36);
+}
+
+.boot--reduced .boot-ps2-glow,
+.boot--reduced .boot-ps2-towers {
+  display: none;
+}
+
+.boot--reduced .boot-ps2-word {
+  animation: none;
+  opacity: 1;
+}

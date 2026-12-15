@@ -1,0 +1,540 @@
+/* PS Vita LiveArea: dark azure field, floating round bubbles with a
+   pulsing ring on the selected one, status bar and its own details and
+   launch layers. */
+
+.psvita {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 12% 8%, rgba(44, 120, 220, 0.35), rgba(4, 10, 24, 0) 64%),
+    radial-gradient(60% 55% at 92% 96%, rgba(30, 80, 180, 0.28), rgba(4, 10, 24, 0) 66%),
+    linear-gradient(180deg, #061024 0%, #040a1a 60%, #02060f 100%);
+  color: #eef6ff;
+  font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.psvita-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(120, 180, 255, 0.16) 1px, rgba(120, 180, 255, 0) 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 50%, #000 0%, transparent 80%);
+  mask-image: radial-gradient(80% 70% at 50% 50%, #000 0%, transparent 80%);
+}
+
+.vita-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(12px + env(safe-area-inset-top)) 20px 0;
+}
+
+.vita-logo {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f2f9ff;
+  text-shadow: 0 0 16px rgba(90, 160, 255, 0.65);
+}
+
+.vita-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(206, 230, 255, 0.75);
+}
+
+.vita-wifi {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.vita-wifi svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vita-battery {
+  position: relative;
+  width: 26px;
+  height: 13px;
+  border: 1px solid rgba(206, 230, 255, 0.7);
+  border-radius: 3px;
+  display: block;
+}
+
+.vita-battery::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 3px;
+  width: 2px;
+  height: 5px;
+  border-radius: 0 1px 1px 0;
+  background: rgba(206, 230, 255, 0.7);
+}
+
+.vita-battery i {
+  position: absolute;
+  inset: 2px;
+  right: 8px;
+  border-radius: 1px;
+  background: #8fc8ff;
+}
+
+.vita-clock {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------- bubbles */
+
+.vita-bubbles {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: min(92vw, 760px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  align-items: start;
+  gap: clamp(14px, 3vh, 34px) clamp(8px, 2vw, 20px);
+}
+
+.vita-bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  transition: transform 0.22s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.vita-bubble-art {
+  position: relative;
+  display: block;
+  width: clamp(84px, 13vw, 148px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(190, 224, 255, 0.45);
+  background: #0a1830;
+  box-shadow: 0 18px 38px rgba(0, 4, 18, 0.65), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vita-bubble-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.vita-bubble-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(60% 40% at 30% 22%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.vita-bubble-label {
+  max-width: 100%;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(226, 240, 255, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.vita-bubble:hover .vita-bubble-label,
+.vita-bubble.is-selected .vita-bubble-label {
+  opacity: 1;
+}
+
+.vita-bubble.is-selected {
+  transform: scale(1.12);
+  z-index: 2;
+}
+
+.vita-bubble.is-selected .vita-bubble-art {
+  border-color: #ffffff;
+  box-shadow: 0 22px 48px rgba(0, 6, 22, 0.75), 0 0 0 5px rgba(120, 190, 255, 0.35), 0 0 44px rgba(90, 160, 255, 0.55);
+}
+
+.vita-bubble.is-selected::before {
+  content: "";
+  position: absolute;
+  top: clamp(42px, 6.5vw, 74px);
+  left: 50%;
+  width: clamp(100px, 15.5vw, 176px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(160, 214, 255, 0.6);
+  animation: vita-ring 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes vita-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.86);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.16);
+    opacity: 0;
+  }
+}
+
+.vita-pages {
+  position: absolute;
+  left: 50%;
+  bottom: calc(40px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.vita-pages span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(180, 214, 255, 0.28);
+}
+
+.vita-pages span.is-on {
+  background: #8fc8ff;
+  box-shadow: 0 0 10px rgba(120, 190, 255, 0.8);
+}
+
+.vita-hints {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 3;
+  margin: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: rgba(170, 204, 255, 0.4);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------- details */
+
+.vita-details {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(4, 10, 24, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: vita-fade 0.22s ease both;
+}
+
+@keyframes vita-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.vita-details-card {
+  display: flex;
+  gap: 18px;
+  width: min(640px, 100%);
+  max-height: 84vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(150, 210, 255, 0.42);
+  background: linear-gradient(165deg, rgba(20, 44, 86, 0.94), rgba(5, 12, 30, 0.97));
+  box-shadow: 0 26px 60px rgba(0, 4, 18, 0.65), 0 0 40px rgba(60, 140, 255, 0.16);
+  animation: vita-pop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes vita-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.vita-details-art {
+  flex: 0 0 auto;
+  width: 138px;
+  aspect-ratio: 1;
+  align-self: center;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(190, 224, 255, 0.6);
+  background: #0a1830;
+  box-shadow: 0 14px 32px rgba(0, 4, 18, 0.6);
+}
+
+.vita-details-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vita-details-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.vita-details-kicker {
+  margin: 0 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8fc8ff;
+}
+
+.vita-details-title {
+  margin: 0 0 4px;
+  font-size: clamp(20px, 3.2vw, 26px);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.vita-details-meta {
+  margin: 0 0 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(186, 216, 255, 0.62);
+}
+
+.vita-details-body {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(222, 240, 255, 0.84);
+}
+
+.vita-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.vita-details-grid dt {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(176, 210, 255, 0.52);
+  margin-bottom: 2px;
+}
+
+.vita-details-grid dd {
+  margin: 0;
+  font-size: 12.5px;
+  color: #eef6ff;
+}
+
+.vita-details-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.vita-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(160, 214, 255, 0.42);
+  background: rgba(16, 40, 82, 0.6);
+  color: #eef6ff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.vita-btn:hover {
+  background: rgba(40, 80, 150, 0.6);
+}
+
+.vita-btn:active {
+  transform: scale(0.97);
+}
+
+.vita-btn--go {
+  background: linear-gradient(180deg, #b9e0ff, #5fa8ff);
+  color: #04122c;
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(80, 150, 255, 0.4);
+}
+
+/* ---------------------------------------------------------------- launch */
+
+.vita-launch {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #061024 0%, #02060f 100%);
+}
+
+.vita-launch-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  text-align: center;
+}
+
+.vita-launch-ring {
+  position: absolute;
+  top: 58px;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(150, 210, 255, 0.5);
+  animation: vita-ring 1.6s ease-out infinite;
+}
+
+.vita-launch-art {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(190, 224, 255, 0.65);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 40px rgba(90, 160, 255, 0.35);
+}
+
+.vita-launch-title {
+  margin: 6px 0 0;
+  font-size: clamp(19px, 3vw, 26px);
+  font-weight: 600;
+  color: #f4faff;
+}
+
+.vita-launch-note {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(176, 210, 255, 0.7);
+}
+
+.vita-launch-bar {
+  width: min(210px, 56vw);
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(160, 214, 255, 0.22);
+}
+
+.vita-launch-bar span {
+  display: block;
+  height: 100%;
+  width: 38%;
+  background: linear-gradient(90deg, rgba(90, 160, 255, 0), #8fc8ff, #e6f4ff);
+  animation: vita-bar 1.2s ease-in-out infinite;
+}
+
+@keyframes vita-bar {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* ---------------------------------------------------------------- mobile */
+
+@media (hover: none) {
+  .vita-hints {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .vita-top {
+    padding: calc(10px + env(safe-area-inset-top)) 14px 0;
+  }
+
+  .vita-logo {
+    font-size: 15px;
+  }
+
+  .vita-bubbles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(94vw, 420px);
+  }
+
+  .vita-bubble-art {
+    width: clamp(72px, 20vw, 100px);
+  }
+
+  .vita-bubble.is-selected::before {
+    top: clamp(36px, 10vw, 50px);
+    width: clamp(86px, 24vw, 120px);
+  }
+
+  .vita-details-card {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .vita-details-art {
+    width: 96px;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .vita-bubble-art {
+    width: clamp(64px, 22vh, 92px);
+  }
+
+  .vita-bubbles {
+    gap: 10px 16px;
+    top: 54%;
+  }
+
+  .vita-hints {
+    display: none;
+  }
+}

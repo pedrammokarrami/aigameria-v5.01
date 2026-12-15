@@ -1,0 +1,136 @@
+/* PS Vita startup: blue points of light drift inward and the wordmark
+   settles above a thin line that draws itself. */
+
+.boot--psvita {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #01040a;
+}
+
+.boot-vita-dots {
+  position: absolute;
+  inset: 0;
+}
+
+.boot-vita-dots span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: #7fb8ff;
+  box-shadow: 0 0 10px rgba(90, 160, 255, 0.9);
+  opacity: 0;
+  transform: rotate(var(--angle)) translateY(calc(-1 * var(--radius))) scale(0.6);
+  animation: vita-dot 3.5s ease both;
+}
+
+@keyframes vita-dot {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(calc(-1 * var(--radius))) scale(0.6);
+  }
+  34% {
+    opacity: 0.9;
+    transform: rotate(calc(var(--angle) + 24deg)) translateY(-16vmin) scale(1);
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--angle) + 40deg)) translateY(0) scale(0.4);
+  }
+}
+
+.boot-vita-word {
+  position: relative;
+  font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: 0.04em;
+  color: #f2f9ff;
+  text-shadow: 0 0 24px rgba(90, 160, 255, 0.75);
+  opacity: 0;
+  animation: vita-word 3.5s ease both;
+}
+
+@keyframes vita-word {
+  0%,
+  26% {
+    opacity: 0;
+    letter-spacing: 0.2em;
+  }
+  48% {
+    opacity: 1;
+    letter-spacing: 0.04em;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.boot-vita-line {
+  position: absolute;
+  top: calc(50% + 7vmin);
+  width: min(300px, 46vw);
+  height: 2px;
+}
+
+.boot-vita-line::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(120, 180, 255, 0), #7fb8ff, rgba(120, 180, 255, 0));
+  transform: scaleX(0);
+  animation: vita-line 3.5s ease both;
+}
+
+@keyframes vita-line {
+  0%,
+  34% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  56% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.boot-vita-hint {
+  position: absolute;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(180, 215, 255, 0.36);
+}
+
+.boot--reduced .boot-vita-dots,
+.boot--reduced .boot-vita-line {
+  display: none;
+}
+
+.boot--reduced .boot-vita-word {
+  animation: none;
+  opacity: 1;
+}
