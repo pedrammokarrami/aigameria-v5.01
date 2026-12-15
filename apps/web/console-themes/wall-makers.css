@@ -62,15 +62,15 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: clamp(14px, 3.4vw, 48px);
+  gap: clamp(8px, 1.5vw, 20px);
   width: 100%;
-  padding: 54px clamp(28px, 12vw, 220px);
+  padding: 54px clamp(12px, 3vw, 48px);
   box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 
 .makers-ring::-webkit-scrollbar {
@@ -81,9 +81,9 @@
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: clamp(150px, 16vw, 220px);
-  min-height: clamp(86px, 9vw, 120px);
-  padding: 14px 10px;
+  width: clamp(92px, 8.4vw, 128px);
+  min-height: clamp(64px, 5.6vw, 84px);
+  padding: 10px 6px;
   border: 1px solid transparent;
   border-radius: 20px;
   background: none;
@@ -150,13 +150,13 @@
 
 @media (max-width: 900px) {
   .makers-ring {
-    gap: 18px;
-    padding: 44px 34px;
+    gap: 14px;
+    padding: 44px 28px;
   }
 
   .maker-mark {
-    width: clamp(128px, 40vw, 176px);
-    min-height: 80px;
+    width: clamp(112px, 34vw, 156px);
+    min-height: 72px;
   }
 
   .maker-mark.is-selected,
