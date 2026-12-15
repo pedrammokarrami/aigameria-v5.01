@@ -5,7 +5,6 @@
 
 import { escapeHtml } from '../console-catalog/logos.js';
 import { makersFor } from '../console-catalog/makers.js';
-import { reducedMotion } from './settings.js';
 
 export function createWallMakers({ root, catalog, onPick }) {
   const makers = makersFor(catalog);
@@ -31,19 +30,33 @@ export function createWallMakers({ root, catalog, onPick }) {
     return root.dataset.screen === 'makers';
   }
 
+  // The focused mark sits in the middle of the lit stage, enlarged with its
+  // glow; the others fan out to the sides, smaller and dimmer by distance.
+  function layout() {
+    const slot = Math.max(100, Math.min(140, window.innerWidth * 0.16));
+    view.querySelectorAll('.maker-mark').forEach((button, position) => {
+      let offset = position - index;
+      if (offset > makers.length / 2) offset -= makers.length;
+      if (offset < -makers.length / 2) offset += makers.length;
+      const distance = Math.abs(offset);
+      const on = offset === 0;
+      const scale = on ? 1.32 : Math.max(0.58, 0.92 - Math.max(0, distance - 1) * 0.1);
+      const dim = on ? 1 : Math.max(0.16, 0.5 - Math.max(0, distance - 1) * 0.11);
+      button.classList.toggle('is-selected', on);
+      button.setAttribute('aria-selected', String(on));
+      button.tabIndex = on ? 0 : -1;
+      button.style.transform = `translate(-50%, -50%) translateX(${offset * slot}px) scale(${scale})`;
+      button.style.opacity = String(dim);
+      button.style.zIndex = String(20 - distance);
+    });
+  }
+
   function select(id) {
     const at = makers.findIndex((maker) => maker.id === id);
     if (at < 0) return;
     index = at;
     view.style.setProperty('--maker-accent', makers[index].accent);
-    view.querySelectorAll('.maker-mark').forEach((button, position) => {
-      const on = position === index;
-      button.classList.toggle('is-selected', on);
-      button.setAttribute('aria-selected', String(on));
-      if (on) {
-        button.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
-      }
-    });
+    layout();
   }
 
   function move(delta) {
@@ -108,6 +121,10 @@ export function createWallMakers({ root, catalog, onPick }) {
     if (!target) return;
     select(target.dataset.maker);
     pick(target.dataset.maker);
+  });
+
+  window.addEventListener('resize', () => {
+    if (makers.length) layout();
   });
 
   const initial = makers.findIndex((maker) => maker.id === 'sony');
