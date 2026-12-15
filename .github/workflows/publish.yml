@@ -187,6 +187,6 @@ jobs:
           live "https://aigameria.com/social/" 'id="dock"' 'the social page is not served'
           live "https://aigameria.com/ai/" 'src/main.js' 'the AI core is not served'
           curl -fsS -m 20 "https://aigameria.com/aigameria-ai/health" -o "$tmp/health"
-          grep -q '"status": "ok"' "$tmp/health" \
+          grep -q '"status":"ok"' "$tmp/health" \
             || { echo 'the coach is not answering through the site' >&2; exit 1; }
           echo 'the hub, the account page, the level, the social page, the core and the coach are live'
