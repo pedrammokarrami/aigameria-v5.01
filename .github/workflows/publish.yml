@@ -172,21 +172,21 @@ jobs:
         run: |
           set -euo pipefail
           bust=$(date +%s)
-          curl -fsS "https://aigameria.com/?deploy=$bust" | grep -q 'js/agc.js' \
-            || { echo 'the hub is not served' >&2; exit 1; }
-          curl -fsS "https://aigameria.com/ai/console.html?deploy=$bust" | grep -q 'console-themes/wall-chooser.css' \
-            || { echo 'the console wall is not served' >&2; exit 1; }
-          curl -fsS "https://aigameria.com/ai/console-catalog/catalog.json?deploy=$bust" -o catalog.json
-          grep -q '"ps5"' catalog.json \
-            || { echo 'the console catalog is not served' >&2; exit 1; }
-          curl -fsS "https://aigameria.com/js/account.js?deploy=$bust" | grep -q 'walletRead' \
-            || { echo 'the account page is not served' >&2; exit 1; }
-          curl -fsS "https://aigameria.com/level/index.html?deploy=$bust" | grep -q 'three.min.js' \
-            || { echo 'the level is not served' >&2; exit 1; }
-          curl -fsS "https://aigameria.com/social/?deploy=$bust" | grep -q 'id="dock"' \
-            || { echo 'the social page is not served' >&2; exit 1; }
-          curl -fsS "https://aigameria.com/ai/?deploy=$bust" | grep -q 'src/main.js' \
-            || { echo 'the AI core is not served' >&2; exit 1; }
-          curl -fsS -m 20 "https://aigameria.com/aigameria-ai/health" | grep -q '"status": "ok"' \
+          tmp=$(mktemp -d)
+          # Each live piece is read to a file first, so grep never closes the
+          # pipe on curl and a failed read still stops the run.
+          live() {
+            curl -fsS "$1?deploy=$bust" -o "$tmp/page"
+            grep -q "$2" "$tmp/page" || { echo "$3" >&2; exit 1; }
+          }
+          live "https://aigameria.com/" 'js/agc.js' 'the hub is not served'
+          live "https://aigameria.com/ai/console.html" 'console-themes/wall-chooser.css' 'the console wall is not served'
+          live "https://aigameria.com/ai/console-catalog/catalog.json" '"ps5"' 'the console catalog is not served'
+          live "https://aigameria.com/js/account.js" 'walletRead' 'the account page is not served'
+          live "https://aigameria.com/level/index.html" 'three.min.js' 'the level is not served'
+          live "https://aigameria.com/social/" 'id="dock"' 'the social page is not served'
+          live "https://aigameria.com/ai/" 'src/main.js' 'the AI core is not served'
+          curl -fsS -m 20 "https://aigameria.com/aigameria-ai/health" -o "$tmp/health"
+          grep -q '"status": "ok"' "$tmp/health" \
             || { echo 'the coach is not answering through the site' >&2; exit 1; }
           echo 'the hub, the account page, the level, the social page, the core and the coach are live'
