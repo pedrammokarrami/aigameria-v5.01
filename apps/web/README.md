@@ -136,7 +136,8 @@ game-library/
   library.js                   per-platform list, search, recently played
   cover-art.js                 original SVG cover art per game
   favourites.js                favourite games in localStorage + star toggle
-  store-adapter.js              the game catalog adapter every platform store reads
+  store-adapter.js              reads the server's game list (/api/v1/games) for the stores;
+                                ?fixtures=1 uses the local mock games as development fixtures
 game-player/
   player.js                    fullscreen player, saves, settings, touch
   mock-game.js                 mock canvas gameplay (no emulator runs)

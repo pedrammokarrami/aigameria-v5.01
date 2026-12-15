@@ -51,9 +51,10 @@ deploy/              the nginx route
 2. **No sideways imports.** The page reaches the coach over HTTP and its own
    modules over relative imports; an import that climbs above the repository is
    an error.
-3. **The network lives in one layer.** `apps/web/src/chat` is the only place
-   the page calls `fetch`; `apps/api/app/router.py` is the only place a model
-   is reached.
+3. **The network lives in one layer.** `apps/web/src/chat` and
+   `apps/web/game-library/store-adapter.js` are the only places the page
+   calls `fetch` (the chat's routes and the server's game list);
+   `apps/api/app/router.py` is the only place a model is reached.
 4. **The entries are the contract**: `apps/web/index.html`,
    `apps/api/app/main.py`, `apps/api/Dockerfile`.
 5. **Names**: kebab-case in JS, HTML and CSS; snake_case in Python.

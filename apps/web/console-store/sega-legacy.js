@@ -63,7 +63,8 @@ export function createSegaLegacy({ root, entry, catalog, onClose, onPlay }) {
         </header>
         <div class="slc-none" role="status">
           <p class="slc-none-title">CATALOG EMPTY</p>
-          <p class="slc-none-text">NO ${esc(entry.name.toUpperCase())} GAMES ARE IN THE CATALOG YET</p>
+          <p class="slc-none-text">NO ${esc(entry.name.toUpperCase())} GAMES ARE ON THE AIGAMERIA SERVER YET</p>
+          ${catalog.error ? `<p class="slc-none-text">${esc(catalog.error.toUpperCase())}</p>` : ''}
         </div>
       </section>`;
     }
@@ -111,9 +112,12 @@ export function createSegaLegacy({ root, entry, catalog, onClose, onPlay }) {
     add('Developer', game.developer);
     add('Genre', game.genre);
     add('Year', game.year);
+    add('Release date', game.releaseDate);
     add('Platform', entry.name);
     add('Price', game.price);
     add('Availability', game.availability);
+    add('Languages', Array.isArray(game.languages) ? game.languages.join(', ') : '');
+    add('Rating', [game.ratingLabel, game.ratingValue].filter(Boolean).join(' '));
     return rows;
   }
 

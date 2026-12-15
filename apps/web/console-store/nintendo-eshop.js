@@ -63,7 +63,8 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
         </header>
         <div class="esh-none" role="status">
           <p class="esh-none-title">This shop is empty</p>
-          <p class="esh-none-text">No ${esc(entry.name)} games are in the catalog yet.</p>
+          <p class="esh-none-text">No ${esc(entry.name)} games are on the AIGAMERIA server yet.</p>
+          ${catalog.error ? `<p class="esh-none-text">${esc(catalog.error)}</p>` : ''}
         </div>
       </section>`;
     }
@@ -108,9 +109,12 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
     add('Developer', game.developer);
     add('Genre', game.genre);
     add('Year', game.year);
+    add('Release date', game.releaseDate);
     add('Platform', entry.name);
     add('Price', game.price);
     add('Availability', game.availability);
+    add('Languages', Array.isArray(game.languages) ? game.languages.join(', ') : '');
+    add('Rating', [game.ratingLabel, game.ratingValue].filter(Boolean).join(' '));
     return rows;
   }
 

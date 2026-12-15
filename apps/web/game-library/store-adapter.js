@@ -1,10 +1,36 @@
-// The game catalog adapter: the one place the platform stores read their
-// games from. It answers a console's games with the fields a store shows,
-// picks the platform's store and its name, and replaces the local catalog
-// with a server provider later without touching any store's own layout.
+// The game catalog adapter: the one place the console stores read their
+// games from. It reads the AIGAMERIA server's own game list
+// (/api/v1/games) and maps the server's fields into the stores and their
+// detail pages: a field the server does not give stays empty and hidden,
+// never made up. The local mock games are used only as development
+// fixtures (?fixtures=1). A failed read is reported, and an empty answer
+// is an honest empty store.
 
 import { gamesFor } from './library.js';
 import { coverFor } from './cover-art.js';
+
+const API_ROOT = '/api/v1/games';
+const FIXTURE_FLAG = 'aigameria.console.fixtures';
+const CACHE_MS = 5 * 60 * 1000;
+const RETRY_MS = 30 * 1000;
+const TIMEOUT_MS = 7000;
+
+// Each console's own platform, as the server names it.
+const PLATFORMS_OF = {
+  ps5: ['ps5'],
+  ps4: ['ps4'],
+  switch: ['switch'],
+  steam: ['pc'],
+  steambigpicture: ['pc'],
+  steamdeck: ['pc'],
+  pcdesktop: ['pc'],
+  gog: ['pc'],
+  epicgames: ['pc'],
+  xbox: ['xbox'],
+  xbox360: ['xbox'],
+  xboxone: ['xbox'],
+  xboxseries: ['xbox'],
+};
 
 const STORE_BY_BRAND = {
   sony: 'playstation',
@@ -25,6 +51,8 @@ const STORE_NAMES = {
   sega: 'SEGA Legacy Catalog',
 };
 
+const CARRIERS = ['ps4', 'ps5', 'switch', 'pc', 'xbox'];
+
 export function storeKindFor(entry) {
   return STORE_BY_BRAND[entry && entry.brand] || 'sega';
 }
@@ -33,29 +61,132 @@ export function storeNameFor(entry) {
   return STORE_NAMES[storeKindFor(entry)];
 }
 
-// A console's catalog as its store reads it. An explicit games array is
-// used as it is (an empty one is an honest empty store); with none given
-// the platform's games are read from the local catalog.
-export async function loadStore(entry, provider = {}) {
-  const given = Array.isArray(provider.games);
-  let games = given ? provider.games.slice() : [];
-  if (!given) {
-    try {
-      games = await gamesFor(entry.id);
-    } catch (error) {
-      games = [];
+export function platformsOf(entry) {
+  return (entry && PLATFORMS_OF[entry.id]) || [];
+}
+
+// Development fixtures: the local mock games are used only when asked for
+// by the address (?fixtures=1) or by the stored flag.
+export function fixturesEnabled() {
+  try {
+    if (typeof window !== 'undefined') {
+      const query = new URLSearchParams(window.location.search);
+      if (query.get('fixtures') === '1') return true;
+      if (window.localStorage && localStorage.getItem(FIXTURE_FLAG) === 'on') return true;
     }
+  } catch (error) {
+    /* no window here: no fixtures are shown */
   }
-  const covers = provider.covers instanceof Map
-    ? provider.covers
-    : new Map(games.map((game) => [game.id, coverFor(game, entry)]));
+  return false;
+}
+
+const ACRONYMS = ['fps', 'rpg', 'jrpg', 'mmorpg', 'moba', 'rts', 'crpg', '4x', '2d', '3d', 'fov', 'nba', 'nfl', 'wwe', 'mlb', 'nhl', 'pga', 'f1'];
+
+function prettyGenre(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  return raw
+    .split(/[_\-\s]+/)
+    .filter(Boolean)
+    .map((word) => {
+      const lower = word.toLowerCase();
+      if (ACRONYMS.includes(lower)) return lower.toUpperCase();
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    })
+    .join(' ');
+}
+
+function motifFor(genre) {
+  const list = ['shooter', 'fps', 'battle_royale'];
+  const text = String(genre || '').toLowerCase();
+  if (list.some((token) => text.includes(token))) return 'shards';
+  if (text.includes('racing') || text.includes('sports')) return 'orbit';
+  if (text.includes('strategy') || text.includes('moba') || text.includes('card')) return 'grid';
+  if (text.includes('horror') || text.includes('survival')) return 'ridge';
+  return 'rings';
+}
+
+function paletteFor(game, entry) {
+  const accent = String(game.accent_color || game.accent || entry.accent || '#3d7dff');
+  return ['#081226', accent, '#eaf4ff'];
+}
+
+// The server's own game, mapped into a store game. Only the fields the
+// server gives are filled: the rest stay undefined and are hidden.
+function fromServer(game, entry) {
+  const id = String(game.game_id || game.id || '');
+  if (!id) return null;
+  return {
+    id,
+    title: String(game.name || game.title || id),
+    genre: prettyGenre(game.genre || ''),
+    category: game.realm ? prettyGenre(game.realm) : '',
+    developer: game.developer ? String(game.developer) : '',
+    publisher: game.publisher ? String(game.publisher) : '',
+    releaseDate: game.release_date ? String(game.release_date) : '',
+    year: game.release_date ? String(game.release_date).slice(0, 4) : undefined,
+    description: game.description ? String(game.description) : '',
+    price: game.price !== undefined && game.price !== null ? String(game.price) : '',
+    availability: game.availability ? String(game.availability) : '',
+    languages: Array.isArray(game.languages) ? game.languages.map(String).filter(Boolean) : [],
+    screenshots: Array.isArray(game.screenshots) ? game.screenshots.filter((shot) => typeof shot === 'string' && shot) : [],
+    ratingLabel: game.rating_label ? String(game.rating_label) : '',
+    ratingValue: game.rating_value !== undefined && game.rating_value !== null ? String(game.rating_value) : '',
+    palette: paletteFor(game, entry),
+    motif: motifFor(game.genre),
+  };
+}
+
+let serverCache = null;
+let serverPending = null;
+
+function warn(message) {
+  if (typeof console !== 'undefined' && console.warn) console.warn('AIGAMERIA store adapter:', message);
+}
+
+async function readServer() {
+  const now = Date.now();
+  if (serverCache && now - serverCache.at < (serverCache.error ? RETRY_MS : CACHE_MS)) return serverCache;
+  if (serverPending) return serverPending;
+  serverPending = (async () => {
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), TIMEOUT_MS) : 0;
+    let next;
+    try {
+      const response = await fetch(API_ROOT, {
+        headers: { Accept: 'application/json' },
+        signal: controller ? controller.signal : undefined,
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const body = await response.json();
+      const list = body && body.data && Array.isArray(body.data.games) ? body.data.games : null;
+      if (!list) throw new Error('the answer held no game list');
+      next = { at: Date.now(), games: list, error: '' };
+    } catch (error) {
+      const message =
+        error && error.name === 'AbortError'
+          ? 'the request timed out'
+          : String((error && error.message) || error || 'the request failed');
+      next = { at: Date.now(), games: [], error: message };
+      warn(message);
+    } finally {
+      if (timer) clearTimeout(timer);
+      serverPending = null;
+    }
+    serverCache = next;
+    return next;
+  })();
+  return serverPending;
+}
+
+function build(entry, games, covers, extra) {
   const categories = [];
   games.forEach((game) => {
     if (game.genre && !categories.includes(game.genre)) categories.push(game.genre);
   });
   const featured = games
     .slice()
-    .sort((a, b) => (b.year || 0) - (a.year || 0))
+    .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0))
     .slice(0, 4);
   return {
     entry,
@@ -66,5 +197,51 @@ export async function loadStore(entry, provider = {}) {
     categories,
     featured,
     empty: games.length === 0,
+    source: extra.source,
+    error: extra.error || '',
+    total: extra.total || games.length,
   };
+}
+
+async function fixtureStore(entry, provider) {
+  const given = Array.isArray(provider.games);
+  let games = given ? provider.games.slice() : [];
+  if (!given) {
+    try {
+      games = await gamesFor(entry.id);
+    } catch (error) {
+      games = [];
+    }
+  }
+  const covers =
+    provider.covers instanceof Map ? provider.covers : new Map(games.map((game) => [game.id, coverFor(game, entry)]));
+  return build(entry, games, covers, { source: 'fixtures', total: games.length });
+}
+
+// A console's catalog as its store reads it: the AIGAMERIA server's own
+// games when it answers, the local fixtures only in development.
+export async function loadStore(entry, provider = {}) {
+  if (Array.isArray(provider.games) || fixturesEnabled()) return fixtureStore(entry, provider);
+  const result = await readServer();
+  if (result.error) {
+    return build(entry, [], new Map(), {
+      source: 'server',
+      total: 0,
+      error: `The AIGAMERIA server could not be read (${result.error}).`,
+    });
+  }
+  const tokens = platformsOf(entry);
+  const picked = tokens.length
+    ? result.games.filter((game) => {
+        if (!Array.isArray(game.platforms)) return false;
+        return game.platforms.some((name) => tokens.includes(String(name).toLowerCase()));
+      })
+    : [];
+  const games = picked.map((game) => fromServer(game, entry)).filter(Boolean);
+  const covers = new Map(games.map((game) => [game.id, coverFor(game, entry)]));
+  return build(entry, games, covers, { source: 'server', total: result.games.length });
+}
+
+export function isCarrier(entry) {
+  return Boolean(entry && CARRIERS.includes(platformsOf(entry)[0]));
 }
