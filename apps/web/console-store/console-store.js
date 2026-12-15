@@ -62,7 +62,7 @@ export function createConsoleStore({ host, entry, games, covers, onOpen, onClose
     placeShell();
     shell.innerHTML = '<p class="store-loading">Loading the store\u2026</p>';
     shell.hidden = false;
-    const catalog = await loadStore(entry, { games, covers });
+    const catalog = await loadStore(entry);
     if (!open || destroyed) return;
     const create = STORES[storeKindFor(entry)] || createSegaLegacy;
     store = create({
