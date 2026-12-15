@@ -49,8 +49,8 @@ export class ConsoleWall {
       if (this.padTest && this.padTest.isOpen) return;
       if (this.settings && this.settings.isOpen) return this.settings.handlePad(event.name);
       if (this.search && this.search.isOpen) return this.search.handlePad(event.name);
-      if (this.screen === 'makers') {
-        this.line.makersPad(event.name);
+      if (this.screen !== 'consoles') {
+        this.line.pad(event.name);
         return;
       }
       if (event.name === 'left' || event.name === 'up') this.step(-1);
@@ -120,7 +120,6 @@ export class ConsoleWall {
       </section>`;
 
     this.root.dataset.screen = 'makers';
-    this.listHost = this.root.querySelector('.wall-list');
     this.brand = this.root.querySelector('.wall-brand');
     this.makerBack = this.root.querySelector('.wall-maker-back');
     this.stage = this.root.querySelector('.wall-stage');
@@ -178,10 +177,9 @@ export class ConsoleWall {
     });
 
     this.line = createWallMakerLine({
-      wall: this, catalog: this.catalog, listHost: this.listHost, canStart: (entry) => this.canStart(entry),
+      wall: this, catalog: this.catalog, entries: this.entries, canStart: (entry) => this.canStart(entry),
       makerBack: this.makerBack, brand: this.brand,
     });
-    this.line.bindChips();
     this.makersView = createWallMakers({
       root: this.root, catalog: this.catalog, onPick: (maker) => this.line.open(maker),
     });
@@ -339,8 +337,8 @@ export class ConsoleWall {
     if (this.settings && this.settings.isOpen) return this.settings.handleKey(event);
     if (this.search && this.search.isOpen) return this.search.handleKey(event);
     if (event.target && /^(INPUT|TEXTAREA)$/.test(event.target.tagName)) return;
-    if (this.screen === 'makers') {
-      this.line.makersKey(event);
+    if (this.screen !== 'consoles') {
+      this.line.keys(event);
       return;
     }
     if (event.target && event.target.closest && event.target.closest('.stage-favourites')) return;
@@ -383,6 +381,7 @@ export class ConsoleWall {
     const entry = this.entries.get(id);
     if (!entry) return;
     this.selected = id;
+    if (this.line && this.line.products.isOpen) this.line.products.select(id);
     this.root.querySelectorAll('.console-chip').forEach((chip) => {
       const on = chip.dataset.console === id;
       chip.classList.toggle('is-selected', on);
@@ -426,11 +425,13 @@ export class ConsoleWall {
     this.busy = true;
     this.setActive(false);
     const lineMaker = makerOfConsole(entry.id);
-    if (lineMaker && (!this.maker || this.maker.id !== lineMaker.id)) this.line.show(lineMaker);
+    if (lineMaker && (this.screen !== 'products' || !this.maker || this.maker.id !== lineMaker.id)) {
+      this.line.show(lineMaker, entry.id);
+    }
     // Powering on with no game chosen resumes the console's last selected
     // game, so Enter on the restored console picks up where you stopped.
     const remembered = typeof startGameId === 'string' && startGameId ? startGameId : lastGame(entry.id);
-    const chip = this.root.querySelector(`.console-chip[data-console="${entry.id}"]`);
+    const chip = this.root.querySelector(`.product-mark[data-console="${entry.id}"], .console-chip[data-console="${entry.id}"]`);
     await this.collapse(chip);
     this.root.hidden = true;
     try {

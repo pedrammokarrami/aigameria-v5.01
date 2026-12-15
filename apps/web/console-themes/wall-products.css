@@ -1,0 +1,182 @@
+/* The manufacturer's product wall: the company's mark at the top, its
+   consoles in one focused row across the middle with the chosen product
+   enlarged, and its facts line underneath. */
+
+.wall[data-screen="makers"] .wall-products,
+.wall[data-screen="consoles"] .wall-products {
+  display: none;
+}
+
+.wall[data-screen="products"] .wall-list,
+.wall[data-screen="products"] .wall-stage,
+.wall[data-screen="products"] .wall-makers,
+.wall[data-screen="products"] .wall-brand {
+  display: none;
+}
+
+.wall-products[hidden] {
+  display: none;
+}
+
+.wall-products {
+  position: relative;
+  z-index: 3;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.products-holo {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(74vw, 640px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(170, 225, 255, 0.14);
+  background: radial-gradient(closest-side, rgba(120, 200, 255, 0.18), rgba(6, 18, 34, 0) 72%);
+  box-shadow: 0 0 120px rgba(60, 150, 255, 0.14), inset 0 0 90px rgba(60, 150, 255, 0.1);
+  animation: products-breathe 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes products-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.products-head {
+  position: relative;
+  z-index: 3;
+  align-self: start;
+  padding-top: 2px;
+}
+
+.products-mark {
+  width: clamp(112px, 12vw, 172px);
+  color: #ffffff;
+  filter: drop-shadow(0 0 26px var(--product-accent, #6fd4ff));
+}
+
+.products-mark svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.products-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.product-mark {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  display: grid;
+  place-items: center;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: none;
+  color: rgba(226, 242, 255, 0.9);
+  font: inherit;
+  font-size: clamp(14px, 2vw, 26px);
+  opacity: 0.44;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.32s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.product-mark .logo {
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.product-mark:hover {
+  color: #ffffff;
+  border-color: rgba(170, 228, 255, 0.22);
+}
+
+.product-mark.is-selected {
+  color: #ffffff;
+  border-color: rgba(180, 228, 255, 0.24);
+  background: linear-gradient(180deg, rgba(140, 205, 255, 0.13), rgba(8, 22, 40, 0.3));
+  box-shadow: 0 24px 60px rgba(0, 12, 30, 0.55), inset 0 1px 0 rgba(230, 250, 255, 0.22);
+  filter: drop-shadow(0 0 24px var(--product-accent, #6fd4ff));
+}
+
+.products-facts {
+  position: relative;
+  z-index: 3;
+  grid-row: 3;
+  align-self: end;
+  margin: 0;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(226, 244, 255, 0.82);
+  text-align: center;
+}
+
+.products-hint {
+  position: relative;
+  z-index: 3;
+  grid-row: 4;
+  align-self: end;
+  margin: 0 0 4px;
+  padding: 0 12px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: rgba(190, 220, 250, 0.42);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .wall-products {
+    flex: 1 1 auto;
+    min-height: min(62vh, 520px);
+    width: 100%;
+  }
+
+  .products-mark {
+    width: clamp(96px, 26vw, 136px);
+  }
+
+  .product-mark {
+    font-size: clamp(14px, 4.6vw, 20px);
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .products-holo {
+    animation: none;
+  }
+
+  .product-mark {
+    transition: none;
+  }
+}
