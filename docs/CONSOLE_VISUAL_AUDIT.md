@@ -129,14 +129,19 @@ and the title and genre repeated again under each card.
 **Defects found:**
 
 1. **Every card repeats its title and year twice** — once inside the art, once
-   in the caption beneath.
+   in the caption beneath. Confirmed in the screenshot: "Vesper Hollow" appears
+   inside the card and again under it, on all four cards.
 2. **Placeholder dashes.** Each card shows a small white "—" at its top-left,
    which reads as an unfinished glyph rather than an icon.
 3. **The headline repeats the first card's title** with no label marking it as
    a featured echo, so it reads as duplication.
-4. **The upper-right band and the right column are empty.**
+4. **The upper-right band and the right column are empty** — roughly the top
+   half of a 1280×800 screen holds one title block and nothing else.
 5. **SEARCH is grey here and green on the other two consoles** — the same
    control, two treatments, across one family.
+6. **A long title breaks the card grid.** "Kingdom of Glass" wraps to two lines
+   while the other three stay on one, so its genre line sits lower than its
+   neighbours' and the row reads as misaligned.
 
 **Classification: C — partial reconstruction.** It is the closest of the three
 to its era's typography, but the grid density and the duplication keep it out
@@ -171,6 +176,18 @@ Concretely, and in this order:
 4. Make the chooser reachable so the generation/model step actually happens.
 5. Then, and only then, is a reference comparison worth doing — and it needs
    licensed or self-captured baselines, which this repository does not have.
+
+## Evidence
+
+Screenshots taken from the deployed page during this audit, in the chat's
+scratchpad:
+
+| File | Shows |
+|---|---|
+| `boot-9s-in.jpg` | the Original Xbox home, with the card-footer overlap and the empty right half |
+| `xbox-one-home-after-boot.jpg` | the Xbox One home, with the ghost title over the metadata |
+| `xbox-series-x-s-home-as-deployed-for-the-visual-audit.jpg` | the Series home, with duplicated captions, the placeholder dashes, the empty upper band and the wrapped "Kingdom of Glass" title |
+| `after-clicking-microsoft-xbox-manufacturer.jpg` | the manufacturer panel with the truncated Series label and the 3+1 tile arrangement |
 
 ## Honest summary
 
