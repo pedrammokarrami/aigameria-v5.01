@@ -51,7 +51,26 @@ and PS3 pass their tests (below) — not started.
 3. No firmware capture in the repository; visual checks measure structure.
 4. No repository cloned or run locally (no shell on this device).
 5. PS2 Version Information and PS3 submenus are simulations, labelled so.
-6. Wii Shop is discontinued; nothing here implies it works.
 7. PS4 Home panels (What's New, Library, Notifications, Settings,
    Profile) and Wii channels (Mii, Photo, Shop, Message Board, Settings)
    are not built.
+8. **No before/after screenshots of the new screens this turn:** the
+   repository is a monorepo with its web app at `apps/web`, so it cannot be
+   published to a preview from its top level, and there is no shell here to
+   run the static server. The CI run's report (traces and screenshots of any
+   failure) and the phase 1 screenshots are the visual evidence.
+
+## Acceptance
+
+Commit `d759ae4` on `feature/console-authenticity` (branched from
+`c3358ce`; the previous console-audit phase is **not merged into main** —
+`main` stays `1b4c0bb` and no merge SHA exists). Backup branch
+`backup/console-audit-c3358ce` pushed to origin.
+
+- Desktop job `153561058588` (run 49837291314): **102 passed, 0 failed,
+  0 flaky, 2 skipped of 104** in 9.9 m, report artifact uploaded
+  (2 files, 292,921 bytes, ID 17019942264).
+- Phone job `153561100038` passed (1 m 16 s); coach's tests passed.
+- The 2 skipped are the recorded NOT TESTED items (physical gamepad and
+  human listening).
+
