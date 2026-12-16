@@ -1,0 +1,115 @@
+// Shared helpers for the console suite: the catalog, the boot-and-enter
+// journey, and the collectors that turn console errors, page errors, failed
+// requests and broken images into test failures.
+
+import { expect } from '@playwright/test';
+
+export const WALL = '/console.html';
+
+// Every console the wall can power on, read from the catalog itself so the
+// suite can never drift from the product.
+export async function readCatalog(page) {
+  return page.evaluate(async () => {
+    const response = await fetch('./console-catalog/catalog.json');
+    return response.json();
+  });
+}
+
+// Attach the collectors. Call before navigating.
+export function watchForProblems(page) {
+  const problems = { consoleErrors: [], pageErrors: [], failedRequests: [], badResponses: [] };
+
+  page.on('console', (message) => {
+    if (message.type() === 'error') problems.consoleErrors.push(message.text());
+  });
+  page.on('pageerror', (error) => {
+    problems.pageErrors.push(String(error && error.message ? error.message : error));
+  });
+  page.on('requestfailed', (request) => {
+    const failure = request.failure();
+    // A deliberate abort (the store's 7s timeout) is not a broken request.
+    if (failure && /aborted/i.test(failure.errorText || '')) return;
+    problems.failedRequests.push(`${request.method()} ${request.url()} — ${failure ? failure.errorText : 'failed'}`);
+  });
+  page.on('response', (response) => {
+    const status = response.status();
+    if (status >= 400) problems.badResponses.push(`${status} ${response.url()}`);
+  });
+
+  return problems;
+}
+
+// Every <img> on screen must have decoded. A broken image is a failure.
+export async function brokenImages(page) {
+  return page.evaluate(() =>
+    Array.from(document.images)
+      .filter((image) => image.complete && image.naturalWidth === 0)
+      .map((image) => image.currentSrc || image.src || '(no src)')
+  );
+}
+
+// The page must never scroll sideways: a console that overflows is broken.
+export async function horizontalOverflow(page) {
+  return page.evaluate(() => {
+    const doc = document.documentElement;
+    const body = document.body;
+    return {
+      docScroll: doc.scrollWidth - doc.clientWidth,
+      bodyScroll: body.scrollWidth - body.clientWidth,
+      windowScrollX: window.scrollX,
+    };
+  });
+}
+
+export async function expectNoHorizontalOverflow(page, label) {
+  const overflow = await horizontalOverflow(page);
+  expect(overflow.docScroll, `${label}: the document scrolls sideways by ${overflow.docScroll}px`).toBeLessThanOrEqual(1);
+  expect(overflow.bodyScroll, `${label}: the body scrolls sideways by ${overflow.bodyScroll}px`).toBeLessThanOrEqual(1);
+  expect(overflow.windowScrollX, `${label}: the window is scrolled sideways`).toBe(0);
+}
+
+// Choose a manufacturer, then power on one of its consoles, and wait for the
+// environment to mount. This drives the real UI: the maker marks, the product
+// row, the chooser popup and its Power on button.
+export async function powerOn(page, { maker, consoleId }) {
+  await page.goto(WALL, { waitUntil: 'domcontentloaded' });
+
+  // Attract mode drifts the selection after 45s idle; in a test that would
+  // move focus under us, so it is switched off for the run.
+  await page.evaluate(() => {
+    try {
+      localStorage.setItem('aigameria.console.attract', '0');
+    } catch (error) {
+      /* private mode: it starts off anyway on a fresh profile */
+    }
+  });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+
+  await page.waitForSelector('.maker-mark', { timeout: 20_000 });
+
+  await page.click(`.maker-mark[data-maker="${maker}"]`);
+  await page.waitForSelector(`.product-mark[data-console="${consoleId}"]`, { timeout: 20_000 });
+
+  // First click selects the product, the second opens its chooser.
+  const product = page.locator(`.product-mark[data-console="${consoleId}"]`);
+  await product.click();
+  await product.click();
+
+  await page.waitForSelector('.chooser-power', { timeout: 20_000 });
+  await page.click('.chooser-power');
+
+  // The startup runs, then the environment mounts.
+  await page.waitForSelector('.console-env', { timeout: 45_000 });
+  await page.waitForFunction(() => document.body.dataset.view === 'os', null, { timeout: 45_000 });
+}
+
+// Open the store from the console's own top bar.
+export async function openStore(page) {
+  await page.click('button.env-store');
+  await page.waitForSelector('.store-shell:not([hidden])', { timeout: 20_000 });
+}
+
+// The store's first game tile, whatever the platform's markup calls it.
+export async function firstStoreTile(page) {
+  return page.locator('.store-shell [data-game], .store-shell [data-index]').first();
+}

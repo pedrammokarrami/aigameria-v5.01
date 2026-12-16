@@ -1,0 +1,66 @@
+name: console tests
+
+# The acceptance suite for the console wall. It runs on GitHub's runners
+# because this is the only place a real browser can be started for this
+# repository; the logs and the HTML report are the evidence the audit reports
+# cite. It does not deploy anything.
+
+on:
+  push:
+    branches: [main, 'feature/console-*']
+    paths:
+      - 'apps/web/**'
+      - 'tests/console/**'
+      - '.github/workflows/console-tests.yml'
+  pull_request:
+    paths:
+      - 'apps/web/**'
+      - 'tests/console/**'
+      - '.github/workflows/console-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: console-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playwright:
+    name: the console wall in a real browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: tests/console
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright and its browsers
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run the suite
+        env:
+          CI: 'true'
+        run: npx playwright test --reporter=list,json,html
+
+      - name: Summarise the result
+        if: always()
+        run: node tools/summary.mjs
+
+      - name: Keep the report and the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-test-report
+          path: |
+            tests/console/reports/
+            tests/console/test-results/
+          retention-days: 30

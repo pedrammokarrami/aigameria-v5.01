@@ -1,0 +1,18 @@
+{
+  "name": "aigameria-console-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Playwright acceptance suite for the AIGAMERIA console wall. It lives outside apps/web so the published page stays a zero-build static site.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:consoles": "playwright test tests/consoles.spec.js",
+    "test:wall": "playwright test tests/wall.spec.js",
+    "test:backend": "playwright test tests/backend.spec.js",
+    "report": "playwright show-report",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}
