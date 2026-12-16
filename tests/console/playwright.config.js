@@ -41,8 +41,13 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
     },
     {
+      // A phone run of every console would double a run that already takes
+      // most of a CI budget for no extra coverage: the console layouts are the
+      // same, and what differs on a phone is the wall itself. So the phone
+      // project runs the wall suite plus the three Xbox journeys only.
       name: 'phone-chromium',
       use: { ...devices['Pixel 7'] },
+      testMatch: /(wall|xbox-mobile)\.spec\.js/,
     },
   ],
   webServer: process.env.CONSOLE_BASE_URL

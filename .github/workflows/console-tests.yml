@@ -30,10 +30,20 @@ jobs:
   playwright:
     name: the console wall in a real browser
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: tests/console
+    strategy:
+      fail-fast: false
+      matrix:
+        # Desktop runs every console; the phone project runs the wall and the
+        # three Xbox journeys, so the run stays inside a CI budget.
+        include:
+          - project: desktop-chromium
+            label: every console, desktop
+          - project: phone-chromium
+            label: wall and Xbox, on a phone
     steps:
       - uses: actions/checkout@v4
 
@@ -46,10 +56,10 @@ jobs:
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
 
-      - name: Run the suite
+      - name: Run the suite — ${{ matrix.label }}
         env:
           CI: 'true'
-        run: npx playwright test --reporter=list,json,html
+        run: npx playwright test --project=${{ matrix.project }} --reporter=list,json,html
 
       - name: Summarise the result
         if: always()
@@ -59,8 +69,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: console-test-report
+          name: console-test-report-${{ matrix.project }}
           path: |
             tests/console/reports/
             tests/console/test-results/
           retention-days: 30
+
