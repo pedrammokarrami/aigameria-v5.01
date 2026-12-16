@@ -63,7 +63,10 @@ test.describe('the console selector opens from the AIGAMERIA hub', () => {
       { timeout: 60_000, polling: 100 }
     );
     await page.keyboard.press('Escape');
-    await page.waitForSelector('.maker-mark', { timeout: 20_000 });
+    // Exiting a console restores the wall on that console's product row.
+    await page.waitForSelector('.product-mark[data-console="nes"]', { timeout: 20_000 });
+    await expect(page.locator('.product-mark[data-console="nes"]')).toBeVisible();
+    expect(await page.locator('.maker-mark').count()).toBe(9);
     expect(await page.evaluate(() => document.body.dataset.view)).toBe('wall');
     expect(problems, 'page errors on the hub journey').toEqual([]);
   });
