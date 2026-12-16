@@ -758,6 +758,19 @@
 .threeds-meta { margin: 4px 0 0; font-size: 11.5px; letter-spacing: 0.06em; color: rgba(214, 236, 255, 0.85); }
 .threeds-clock { position: absolute; top: 12px; right: 16px; z-index: 1; color: #eaf6ff; font-weight: 700; }
 
+/* The store item sits beside the 3DS clock, above the banner's gradient
+   overlay. In flow it sat behind .threeds-top::after, which covers the whole
+   card, so the Store button was visible but never clickable. */
+.threeds-top .env-store {
+  position: absolute;
+  top: 8px;
+  right: 70px;
+  z-index: 1;
+  --env-line: rgba(255, 255, 255, 0.45);
+  --env-btn: rgba(10, 24, 48, 0.55);
+  color: #eaf6ff;
+}
+
 .threeds-bottom {
   width: min(94vw, 860px);
   flex: 1;

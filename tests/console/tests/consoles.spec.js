@@ -14,6 +14,7 @@ import {
   expectNoHorizontalOverflow,
   powerOn,
   openStore,
+  closeGameOverlay,
   storeGameIds,
 } from './helpers.js';
 
@@ -69,6 +70,10 @@ test.describe('every console in the catalog', () => {
         await page.keyboard.press(key);
       }
       expect(await page.evaluate(() => document.body.dataset.view)).toBe('os');
+
+      // A direction key may have opened a game's details card (PS4:
+      // ArrowDown); it covers the top bar, so close it before the store.
+      await closeGameOverlay(page);
 
       await expectNoHorizontalOverflow(page, entry.id);
       expect(await brokenImages(page), `${entry.id}: broken images on the home`).toEqual([]);

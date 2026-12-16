@@ -169,6 +169,21 @@ export async function openStore(page) {
   await page.waitForSelector('.store-shell:not([hidden])', { timeout: 20_000 });
 }
 
+// The four direction keys are pressed on every home to prove navigation does
+// not throw. On the PS4 home one of them — ArrowDown — opens the selected
+// game's details card, which by design covers the whole screen including the
+// top bar. The Store item is behind it, so the click in openStore was
+// retried until the test timed out; the store was never broken. Close the
+// card if the keys opened one, and only then, because Escape on a bare home
+// leaves the console.
+export async function closeGameOverlay(page) {
+  const back = page.locator('[data-act="back"]:visible, [data-ck="back"]:visible').first();
+  if ((await back.count()) > 0) {
+    await back.click();
+    await page.waitForTimeout(200);
+  }
+}
+
 // The store's first game element, whatever the platform's markup calls it.
 export async function firstStoreTile(page) {
   return page.locator(`.store-shell ${STORE_GAME_SELECTOR}`).first();
