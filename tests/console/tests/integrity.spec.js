@@ -118,7 +118,9 @@ test.describe('the game data contract', () => {
     expect(homeTitles, 'the home does not show the source games').toEqual(catalog.titles);
 
     await openStore(page);
-    const storeIds = (await storeGameIds(page)).slice().sort();
+    // A store shows a game twice by design when it is featured at the top
+    // and again in the grid, so the comparison is of the set of ids.
+    const storeIds = Array.from(new Set(await storeGameIds(page))).sort();
     expect(storeIds, 'the store does not show the same games as the home').toEqual(catalog.ids.slice().sort());
     expect(catalog.ids.filter((id) => FIXTURE_IDS.has(id)), 'a fixture id reached the PS4 store').toEqual([]);
   });

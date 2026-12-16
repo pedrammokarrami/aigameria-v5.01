@@ -7,8 +7,10 @@ import { test, expect } from '@playwright/test';
 import { powerOn } from './helpers.js';
 
 const arrows = {
+  // The full selector of the selected item: most homes mark it
+  // `is-selected`, the Wii's channel grid marks its focus `is-active`.
   async selectedIndex(page, selector, attribute = 'data-index') {
-    return page.locator(`${selector}.is-selected`).first().getAttribute(attribute);
+    return page.locator(selector).first().getAttribute(attribute);
   },
 };
 
@@ -16,12 +18,12 @@ test.describe('keyboard navigation on the six consoles (development fixtures)', 
   const cases = [
     // PS1 opens on the MAIN MENU column; ArrowRight enters the CD list,
     // then ArrowDown moves the disc selection.
-    { id: 'ps1', maker: 'sony', pre: ['ArrowRight'], key: 'ArrowDown', selected: '.ps1-game' },
-    { id: 'ps2', maker: 'sony', key: 'ArrowRight', selected: '.ps2-game' },
-    { id: 'ps3', maker: 'sony', key: 'ArrowDown', selected: '.xmb-category.is-active .xmb-item' },
-    { id: 'ps4', maker: 'sony', key: 'ArrowRight', selected: '.ps4-tile' },
-    { id: 'xbox360', maker: 'microsoft', key: 'ArrowDown', selected: '.bl-item' },
-    { id: 'wii', maker: 'nintendo', key: 'ArrowRight', selected: '.wii-channel' },
+    { id: 'ps1', maker: 'sony', pre: ['ArrowRight'], key: 'ArrowDown', selected: '.ps1-game.is-selected' },
+    { id: 'ps2', maker: 'sony', key: 'ArrowRight', selected: '.ps2-game.is-selected' },
+    { id: 'ps3', maker: 'sony', key: 'ArrowDown', selected: '.xmb-category.is-active .xmb-item.is-selected' },
+    { id: 'ps4', maker: 'sony', key: 'ArrowRight', selected: '.ps4-tile.is-selected' },
+    { id: 'xbox360', maker: 'microsoft', key: 'ArrowDown', selected: '.bl-item.is-selected' },
+    { id: 'wii', maker: 'nintendo', key: 'ArrowRight', selected: '.wii-channel.is-active' },
   ];
 
   for (const item of cases) {

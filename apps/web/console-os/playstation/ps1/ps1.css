@@ -52,6 +52,20 @@
   color: #9fc0ee;
 }
 
+/* The Store item belongs beside the clock. Inserted before it in a
+   space-between bar, it landed in the middle of the bar with the clock
+   pushed to the right of it; the order and the auto margin keep the logo
+   left and pack the Store item next to the clock at the right. */
+.ps1-top .env-store {
+  order: 1;
+  margin-left: auto;
+  margin-right: 8px;
+}
+
+.ps1-clock {
+  order: 2;
+}
+
 .ps1-body {
   position: absolute;
   top: calc(56px + env(safe-area-inset-top));
