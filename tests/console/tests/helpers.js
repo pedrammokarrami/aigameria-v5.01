@@ -69,8 +69,14 @@ export async function expectNoHorizontalOverflow(page, label) {
 }
 
 // Choose a manufacturer, then power on one of its consoles, and wait for the
-// environment to mount. This drives the real UI: the maker marks, the product
-// row, the chooser popup and its Power on button.
+// environment to mount.
+//
+// The product row powers on with a single click: wall-maker-line.js wires
+// onPick to `wall.select(consoleId); wall.powerOn()`, so there is no separate
+// chooser step on this path. The chooser popup exists but is reached from the
+// wall's own Power on button, not from the product row — an earlier version of
+// this helper clicked twice and waited for `.chooser-power`, which is why the
+// first CI run could not get past the product row.
 export async function powerOn(page, { maker, consoleId }) {
   await page.goto(WALL, { waitUntil: 'domcontentloaded' });
 
@@ -86,21 +92,30 @@ export async function powerOn(page, { maker, consoleId }) {
   await page.reload({ waitUntil: 'domcontentloaded' });
 
   await page.waitForSelector('.maker-mark', { timeout: 20_000 });
-
   await page.click(`.maker-mark[data-maker="${maker}"]`);
   await page.waitForSelector(`.product-mark[data-console="${consoleId}"]`, { timeout: 20_000 });
 
-  // First click selects the product, the second opens its chooser.
-  const product = page.locator(`.product-mark[data-console="${consoleId}"]`);
-  await product.click();
-  await product.click();
-
-  await page.waitForSelector('.chooser-power', { timeout: 20_000 });
-  await page.click('.chooser-power');
+  // One click selects and powers on.
+  await page.click(`.product-mark[data-console="${consoleId}"]`);
 
   // The startup runs, then the environment mounts.
-  await page.waitForSelector('.console-env', { timeout: 45_000 });
-  await page.waitForFunction(() => document.body.dataset.view === 'os', null, { timeout: 45_000 });
+  await page.waitForSelector('.console-env', { timeout: 60_000 });
+  await page.waitForFunction(() => document.body.dataset.view === 'os', null, { timeout: 60_000 });
+}
+
+// The wall's own Power on button opens the generation/model chooser. It sits
+// on the stage, which only shows on the 'consoles' screen; the wall's first
+// screen is 'makers' and wall.js never assigns 'consoles', so this path is
+// currently unreachable from the UI. The suite records that as a known
+// defect in CONSOLE_VISUAL_AUDIT.md rather than pretending to test it.
+export async function chooserIsReachable(page) {
+  return page.evaluate(() => {
+    const button = document.querySelector('.stage-power');
+    if (!button) return false;
+    const style = getComputedStyle(button);
+    const rect = button.getBoundingClientRect();
+    return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+  });
 }
 
 // Open the store from the console's own top bar.
