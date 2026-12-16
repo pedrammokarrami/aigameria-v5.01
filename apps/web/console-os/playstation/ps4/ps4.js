@@ -47,7 +47,6 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
             .map(
               (game, index) => `<button class="ps4-tile" type="button" data-index="${index}" aria-label="${esc(game.title)}">
                 <span class="ps4-tile-art"><img src="${covers.get(game.id)}" alt="" draggable="false"></span>
-                <span class="ps4-tile-title">${esc(game.title)}</span>
               </button>`
             )
             .join('')}
