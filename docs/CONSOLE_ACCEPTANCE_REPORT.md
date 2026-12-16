@@ -19,6 +19,8 @@ nothing is reported as verified that was not actually run.
 | The three consoles boot and render | opened each from the deployed wall in a real browser and took a screenshot of the boot and of the home | **two bugs found and fixed**: (1) `.env-xboxseries` set `position: relative`, overriding the shared `.console-env` `position: absolute; inset: 0`, which collapsed the container to zero height so the shelf and headline stacked at the top over the backdrop — removed, the layout now fills the viewport (measured: root 1280×800, shelf bottom 754, headline top 46); (2) MSX was listed under "Microsoft Xbox" in `makers.js`, so choosing Xbox showed an MSX row — moved to Commodore/Amiga. Xbox (2001) and Xbox One rendered correctly first time. |
 | Cover art is not cropped | looked at the rendered Series and One homes | **bug found and fixed**: `cover-art.js` draws a 3:4 portrait cover with the title lettered into it, but the new homes framed it in squares, cutting the title mid-glyph and repeating it in the caption below. All four art boxes now use 3:4. |
 | The fixes actually reach the server | fetched `makers.js` and `xboxseries.css` from `aigameria.com` with `cache: 'no-store'` | confirmed live: the Xbox line holds exactly four products and `position: relative` is gone. A first check appeared stale; it was a browser cache, not the deploy. |
+| The store opens inside the new console | booted the Original Xbox, clicked Store, read the live DOM | store opened with real server games (7 Days to Die, Age of Empires IV, Alan Wake 2…), but sat 230px off-screen. **Root cause found by measurement:** `.env-xbox` had `scrollLeft: 230`. The decorative glow band was a child 136% wide at `left: -18%`, and `overflow: hidden` still makes an element a scroll container, so focusing the Store button scrolled the whole home sideways. Fixed twice over: the band is drawn inside the root's own box, and `.console-env` now uses `overflow: clip`, which cannot scroll — so a wide decorative child is harmless in every console, not just this one. |
+| The details card shows the whole cover | opened a game's details in the Series home and looked at it | **bug found and fixed**: the kit's `.ck-art` is 3:4 and the cover is 3:4, but the art box sat in a stretching flex row, so its height outgrew the ratio and `object-fit: cover` cut the sides — the card read "esper Hollow". `align-self: flex-start` pins the box to its own ratio. This affected every console using the shared kit. |
 
 ## Not executed, and therefore not claimed
 
@@ -72,6 +74,21 @@ chat's scratchpad from the turn that took them.
 - The five platform stores, the game detail page and Play/Favourite/Back were
   exercised in a browser in the milestone that delivered them, as recorded in
   that milestone's own report.
+
+## What this pass actually caught
+
+Five real bugs, four of them found only by looking at the rendered page
+rather than by reading the source:
+
+1. Missing `pathLength` on the new SVG marks, so the "draw" animation would
+   have rendered as dashes.
+2. `--ck-ink-dim` where the kit reads `--ck-muted`, leaving overlays unthemed.
+3. `.env-xboxseries { position: relative }` overriding the shared
+   `position: absolute; inset: 0`, collapsing the home to zero height.
+4. Square art boxes cropping 3:4 covers, and a stretching flex row doing the
+   same to the shared details card.
+5. `overflow: hidden` on `.console-env` making every console a scroll
+   container, so focusing a button slid the Original Xbox home 230px aside.
 
 ## What remains unproven, stated plainly
 
