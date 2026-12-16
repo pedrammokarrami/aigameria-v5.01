@@ -39,13 +39,45 @@ export function watchForProblems(page) {
   return problems;
 }
 
-// Every <img> on screen must have decoded. A broken image is a failure.
+// Every <img> on screen must have decoded, and an image with no src at all is
+// not a broken image: the kit, the gallery and the launch card all hold empty
+// <img> elements until they are opened, and counting those would fail every
+// console for a placeholder that is not meant to load anything.
 export async function brokenImages(page) {
   return page.evaluate(() =>
     Array.from(document.images)
-      .filter((image) => image.complete && image.naturalWidth === 0)
-      .map((image) => image.currentSrc || image.src || '(no src)')
+      .filter((image) => {
+        const src = image.getAttribute('src');
+        if (!src) return false;
+        return image.complete && image.naturalWidth === 0;
+      })
+      .map((image) => image.currentSrc || image.getAttribute('src') || '(no src)')
   );
+}
+
+// The game elements a store renders, whatever its platform markup calls them.
+// Each of the five stores uses its own prefix, confirmed from the source:
+//   playstation-store.js data-psn-game · xbox-store.js data-xbs-game
+//   nintendo-eshop.js  data-esh-game · steam-store.js data-sts-game
+//   sega-legacy.js     data-slc-game
+export const STORE_GAME_SELECTOR =
+  '[data-psn-game], [data-xbs-game], [data-esh-game], [data-sts-game], [data-slc-game], [data-game]';
+
+export async function storeGameIds(page) {
+  return page.evaluate((selector) => {
+    const shell = document.querySelector('.store-shell');
+    if (!shell) return [];
+    return Array.from(shell.querySelectorAll(selector))
+      .map((node) => {
+        const attributes = node.getAttributeNames().filter((name) => name.endsWith('-game') || name === 'data-game');
+        for (const name of attributes) {
+          const value = node.getAttribute(name);
+          if (value) return value;
+        }
+        return null;
+      })
+      .filter(Boolean);
+  }, STORE_GAME_SELECTOR);
 }
 
 // The page must never scroll sideways: a console that overflows is broken.
@@ -124,7 +156,7 @@ export async function openStore(page) {
   await page.waitForSelector('.store-shell:not([hidden])', { timeout: 20_000 });
 }
 
-// The store's first game tile, whatever the platform's markup calls it.
+// The store's first game element, whatever the platform's markup calls it.
 export async function firstStoreTile(page) {
-  return page.locator('.store-shell [data-game], .store-shell [data-index]').first();
+  return page.locator(`.store-shell ${STORE_GAME_SELECTOR}`).first();
 }

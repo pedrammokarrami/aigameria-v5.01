@@ -14,6 +14,7 @@ import {
   expectNoHorizontalOverflow,
   powerOn,
   openStore,
+  storeGameIds,
 } from './helpers.js';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -71,10 +72,10 @@ test.describe('every console in the catalog', () => {
       await expect(page.locator('.store-shell')).toBeVisible();
 
       // It shows games or an honest empty state — never nothing at all.
-      const tiles = await page.locator('.store-shell [data-game], .store-shell [data-index]').count();
+      const tiles = await storeGameIds(page);
       const text = await page.locator('.store-shell').innerText();
       const honestEmpty = /no games|nothing here|empty|could not be read/i.test(text);
-      expect(tiles > 0 || honestEmpty, `${entry.id}: the store showed neither games nor an empty state`).toBe(true);
+      expect(tiles.length > 0 || honestEmpty, `${entry.id}: the store showed neither games nor an empty state`).toBe(true);
 
       // Back closes the store and returns to the console.
       await page.keyboard.press('Escape');

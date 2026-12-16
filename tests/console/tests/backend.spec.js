@@ -10,7 +10,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { powerOn, openStore } from './helpers.js';
+import { powerOn, openStore, storeGameIds } from './helpers.js';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const RECORDED = JSON.parse(readFileSync(resolve(HERE, '../fixtures/games-api.json'), 'utf8'));
@@ -59,10 +59,7 @@ test.describe('the store shows real server records', () => {
 
     // Every game id the store renders must exist in the recorded answer with
     // xbox among its platforms.
-    const shown = await page.evaluate(() => {
-      const nodes = Array.from(document.querySelectorAll('.store-shell [data-game]'));
-      return nodes.map((node) => node.dataset.game).filter(Boolean);
-    });
+    const shown = await storeGameIds(page);
     expect(shown.length, 'the store rendered no game records').toBeGreaterThan(0);
 
     const expected = new Set(
@@ -89,9 +86,7 @@ test.describe('the store shows real server records', () => {
       readFileSync(resolve(HERE, '../../../apps/web/game-library/games.json'), 'utf8')
     ).platforms.xbox.map((game) => game.id);
 
-    const shown = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('.store-shell [data-game]')).map((node) => node.dataset.game)
-    );
+    const shown = await storeGameIds(page);
     const leaked = shown.filter((id) => fixtureIds.includes(id));
     expect(leaked, 'local fixture games leaked into the production store').toEqual([]);
   });
