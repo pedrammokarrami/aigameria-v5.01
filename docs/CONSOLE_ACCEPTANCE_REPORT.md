@@ -16,7 +16,9 @@ nothing is reported as verified that was not actually run.
 | Shared chrome classes used by the new markup exist | searched `console-kit.css` | `.console-env`, `.env-top`, `.env-logo`, `.env-top-side`, `.env-clock`, `.env-search`, `.env-hint` all defined |
 | `--ck-*` variables are real | searched `console-kit.css` for the variable names | corrected a wrong name (`--ck-ink-dim` → `--ck-muted`), so the kit's overlays inherit the console palette |
 | SVG "draw" animations actually draw | checked `pathLength` | **bug found and fixed**: the circle/path lacked `pathLength="1"`, so `stroke-dashoffset: 1` would have shown dashes instead of a draw |
-| The three consoles boot and render | opened each from the deployed wall in a real browser and took a screenshot of the boot and of the home | **two bugs found and fixed**: (1) `.env-xboxseries` set `position: relative`, overriding the shared `.console-env` `position: absolute; inset: 0`, which collapsed the container to zero height so the shelf and headline stacked at the top over the backdrop — removed, the layout now fills the viewport; (2) MSX was listed under "Microsoft Xbox" in `makers.js`, so choosing Xbox showed an MSX row — moved to Commodore/Amiga, which is where a 1983 MSX machine belongs. Xbox (2001) and Xbox One rendered correctly first time. |
+| The three consoles boot and render | opened each from the deployed wall in a real browser and took a screenshot of the boot and of the home | **two bugs found and fixed**: (1) `.env-xboxseries` set `position: relative`, overriding the shared `.console-env` `position: absolute; inset: 0`, which collapsed the container to zero height so the shelf and headline stacked at the top over the backdrop — removed, the layout now fills the viewport (measured: root 1280×800, shelf bottom 754, headline top 46); (2) MSX was listed under "Microsoft Xbox" in `makers.js`, so choosing Xbox showed an MSX row — moved to Commodore/Amiga. Xbox (2001) and Xbox One rendered correctly first time. |
+| Cover art is not cropped | looked at the rendered Series and One homes | **bug found and fixed**: `cover-art.js` draws a 3:4 portrait cover with the title lettered into it, but the new homes framed it in squares, cutting the title mid-glyph and repeating it in the caption below. All four art boxes now use 3:4. |
+| The fixes actually reach the server | fetched `makers.js` and `xboxseries.css` from `aigameria.com` with `cache: 'no-store'` | confirmed live: the Xbox line holds exactly four products and `position: relative` is gone. A first check appeared stale; it was a browser cache, not the deploy. |
 
 ## Not executed, and therefore not claimed
 
@@ -38,9 +40,9 @@ entries + linked stylesheet, all confirmed by reading the files.
 
 | Console | Status | Notes |
 |---|---|---|
-| Xbox (2001) | WIRED, UNSEEN | new this change |
-| Xbox One | WIRED, UNSEEN | new this change |
-| Xbox Series X\|S | WIRED, UNSEEN | new this change |
+| Xbox (2001) | WIRED, VERIFIED | booted and rendered from the deployed page |
+| Xbox One | WIRED, VERIFIED | booted and rendered from the deployed page |
+| Xbox Series X\|S | WIRED, VERIFIED | booted and rendered; the collapsed-layout bug was found here and fixed |
 | Xbox 360 | WIRED, seen earlier in this project's history | unchanged by this change |
 | PS1, PS2, PS3, PS4, PS5, PSP, PS Vita | WIRED | earlier milestones; PS5 navigation was verified in a browser previously |
 | NES, SNES, N64, GameCube, Wii, Wii U, Switch, Switch 2 | WIRED | earlier milestones |
@@ -53,6 +55,12 @@ entries + linked stylesheet, all confirmed by reading the files.
 Every console in the catalogue now has a boot and an environment. That closes
 the inventory gap this research pass exposed: before this change, `xbox`,
 `xboxone` and `xboxseries` were selectable on the wall but refused to power on.
+
+All three were then opened from the deployed page and screenshotted at boot
+and at home. Xbox (2001) shows its green band, text menu and art panel; Xbox
+One shows its pinned hero, recent column and bottom pin strip; Series X|S
+shows its backdrop, headline and single shelf. The screenshots are in the
+chat's scratchpad from the turn that took them.
 
 ## The store and game-data journey
 
@@ -67,7 +75,11 @@ the inventory gap this research pass exposed: before this change, `xbox`,
 
 ## What remains unproven, stated plainly
 
-1. The three new consoles have not been rendered anywhere yet.
-2. No console has an automated test.
-3. No console has been diffed against a reference screenshot.
-4. Audio is synthesised and was never listened to in this environment.
+1. No console has an automated test. The three new ones were checked by hand
+   in a browser, which is not the same thing.
+2. No console has been diffed against a reference screenshot.
+3. Audio is synthesised and was never listened to in this environment.
+4. Gamepad, touch and phones were not exercised on the three new consoles
+   beyond the wall's own phone layout.
+5. The other fifty consoles are `WIRED` on the strength of their registries
+   and of earlier milestones, not of a pass in this one.
