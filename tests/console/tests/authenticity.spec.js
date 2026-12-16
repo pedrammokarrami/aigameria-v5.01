@@ -72,6 +72,40 @@ test.describe('PS2 — configuration and memory card screens', () => {
     await page.keyboard.press('Escape');
   });
 
+  test('Memory Card selects a slot, deletes one save by its Delete button or key, and keeps the rest', async ({ page }) => {
+    await powerOn(page, { maker: 'sony', consoleId: 'ps2', fixtures: true });
+    await page.evaluate(() => {
+      localStorage.setItem('aigameria.console.save.ps2.astral-drift.1', 'a'.repeat(9000));
+      localStorage.setItem('aigameria.console.save.ps2.neon-ronin.2', 'b'.repeat(100));
+    });
+    await page.click('.ps2-memory-open');
+    const screen = page.locator('.ps2-screen[data-screen="memory"]');
+    await expect(screen.locator('.ps2-mem-list li')).toHaveCount(2);
+    expect(await screen.locator('.ps2-mem-none').textContent()).toContain('local browser storage');
+    await expect(screen.locator('.ps2-mem-row').first()).toContainText('~2 blocks');
+
+    // Up/Down selects a slot; the first is selected on open.
+    expect(await screen.locator('.ps2-mem-row.is-selected').getAttribute('data-pos')).toBe('0');
+    await page.keyboard.press('ArrowDown');
+    await page.waitForTimeout(100);
+    expect(await screen.locator('.ps2-mem-row.is-selected').getAttribute('data-pos')).toBe('1');
+
+    // The Delete key removes the selected slot (neon-ronin slot 2).
+    await page.keyboard.press('Delete');
+    await page.waitForTimeout(100);
+    await expect(screen.locator('.ps2-mem-list li')).toHaveCount(1);
+    await expect(screen).not.toContainText('neon-ronin');
+    expect(await page.evaluate(() => localStorage.getItem('aigameria.console.save.ps2.neon-ronin.2'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('aigameria.console.save.ps2.astral-drift.1'))).not.toBeNull();
+
+    // The row's own Delete button removes the last one: honest empty stays.
+    await screen.locator('.ps2-save-del').first().click();
+    await expect(screen.locator('.ps2-mem-list li')).toHaveCount(0);
+    await expect(screen.locator('.ps2-mem-none')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(screen).toBeHidden();
+  });
+
   test('both screens fit a phone without sideways scrolling and respect reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 390, height: 844 });

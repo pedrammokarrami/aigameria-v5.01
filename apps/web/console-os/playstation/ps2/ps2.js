@@ -26,7 +26,7 @@ function columns() {
 
 export function mountPs2({ root, entry, games, onLaunch, onExit }) {
   const covers = new Map(games.map((game) => [game.id, coverFor(game, entry)]));
-  const state = { zone: 'games', icon: 0, game: 0, overlay: null, screen: null, row: 0, live: true, destroyed: false, launching: false };
+  const state = { zone: 'games', icon: 0, game: 0, overlay: null, screen: null, row: 0, memRow: 0, live: true, destroyed: false, launching: false };
   let detailsGame = null;
   let launchGame = null;
   let launchTimer = 0;
@@ -165,7 +165,7 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
         const cut = rest.lastIndexOf('.');
         const game = cut > 0 ? rest.slice(0, cut) : rest;
         const slot = cut > 0 ? rest.slice(cut + 1) : '1';
-        saves.push({ game, slot, bytes: (localStorage.getItem(key) || '').length });
+        saves.push({ key, game, slot, bytes: (localStorage.getItem(key) || '').length });
       }
     } catch (error) {
       /* private mode: no local saves can be read */
@@ -173,32 +173,77 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
     return saves.sort((a, b) => (a.game === b.game ? a.slot.localeCompare(b.slot) : a.game.localeCompare(b.game)));
   }
 
+  // A PS2 memory card holds 8 MB in 8 KB blocks. The blocks shown here are
+  // derived from the bytes each local save takes, so they are an estimate
+  // for the browser's storage, not a reading of a real memory card.
+  const SAVE_BLOCK_BYTES = 8192;
+  let memorySaves = [];
+
   function renderMemory() {
-    const saves = localSaves();
-    el.memNone.hidden = saves.length > 0;
+    memorySaves = localSaves();
+    el.memNone.hidden = memorySaves.length > 0;
     el.memNone.textContent =
-      'No save data on Memory Card (PS2) in this browser. Saves appear here once the player writes one.';
-    el.memList.innerHTML = saves
-      .map(
-        (save) =>
-          `<li><div class="ps2-row"><span class="ps2-row-label">${esc(save.game)}</span><span class="ps2-row-value">Slot ${esc(save.slot)} &#183; ${save.bytes} bytes</span></div></li>`
-      )
+      'No save data on Memory Card (PS2) in this browser. Saves are kept in local browser storage, not on a real memory card; they appear here once the player writes one.';
+    el.memList.innerHTML = memorySaves
+      .map((save, position) => {
+        const blocks = Math.max(1, Math.min(15, Math.ceil(save.bytes / SAVE_BLOCK_BYTES)));
+        return `<li><div class="ps2-row ps2-mem-row" data-key="${esc(save.key)}" data-pos="${position}">
+          <span class="ps2-row-label">${esc(save.game)}</span>
+          <span class="ps2-row-value">Slot ${esc(save.slot)} &#183; ${save.bytes} bytes &#183; ~${blocks} block${blocks === 1 ? '' : 's'}</span>
+          <button class="ps2-save-del" type="button" data-del="${esc(save.key)}" aria-label="Delete the save of ${esc(save.game)} slot ${esc(save.slot)}">Delete</button>
+        </div></li>`;
+      })
       .join('');
+    paintScreen();
   }
 
-  function paintRow() {
-    root.querySelectorAll('.ps2-screen .ps2-row').forEach((row) => {
-      const screen = row.closest('.ps2-screen');
-      if (!screen || screen.dataset.screen !== 'config') return;
-      const on = Number(row.dataset.row) === state.row;
-      row.classList.toggle('is-selected', on);
-      row.setAttribute('aria-current', on ? 'true' : 'false');
-    });
+  function deleteSave(key) {
+    if (!key) return;
+    try {
+      localStorage.removeItem(key);
+    } catch (error) {
+      /* private mode: nothing to remove */
+    }
+    renderMemory();
+  }
+
+  function paintScreen() {
+    if (state.screen === 'config') {
+      root.querySelectorAll('.ps2-screen[data-screen="config"] .ps2-row').forEach((row) => {
+        const on = Number(row.dataset.row) === state.row;
+        row.classList.toggle('is-selected', on);
+        row.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+      return;
+    }
+    if (state.screen === 'memory') {
+      root.querySelectorAll('.ps2-screen[data-screen="memory"] .ps2-mem-row').forEach((row, position) => {
+        const on = position === state.memRow;
+        row.classList.toggle('is-selected', on);
+        row.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+    }
   }
 
   function moveRow(delta) {
+    if (state.screen === 'memory') {
+      if (!memorySaves.length) return;
+      state.memRow = Math.max(0, Math.min(memorySaves.length - 1, state.memRow + delta));
+      paintScreen();
+      return;
+    }
     state.row = Math.max(0, Math.min(2, state.row + delta));
-    paintRow();
+    paintScreen();
+  }
+
+  function deleteSelectedSave() {
+    if (state.screen !== 'memory' || !memorySaves.length) return;
+    const save = memorySaves[Math.max(0, Math.min(memorySaves.length - 1, state.memRow))];
+    if (!save) return;
+    const next = Math.max(0, Math.max(0, Math.min(memorySaves.length - 2, state.memRow)));
+    deleteSave(save.key);
+    state.memRow = next;
+    paintScreen();
   }
 
   // System Configuration and Memory Card: simulated screens of this rebuild,
@@ -211,8 +256,11 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
     state.row = 0;
     el.screens[name].hidden = false;
     ps2.classList.add('has-screen');
-    if (name === 'memory') renderMemory();
-    paintRow();
+    if (name === 'memory') {
+      state.memRow = 0;
+      renderMemory();
+    }
+    paintScreen();
   }
 
   function closeScreen() {
@@ -357,6 +405,9 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
       } else if (event.key === 'ArrowDown') {
         event.preventDefault();
         moveRow(1);
+      } else if (event.key === 'Delete') {
+        event.preventDefault();
+        deleteSelectedSave();
       } else if (event.key === 'Escape' || event.key === 'Backspace') {
         event.preventDefault();
         closeScreen();
@@ -438,10 +489,22 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
       return;
     }
     if (state.screen) {
-      const row = event.target.closest('.ps2-screen[data-screen="config"] .ps2-row');
+      const del = event.target.closest('[data-del]');
+      if (del) {
+        event.preventDefault();
+        deleteSave(del.dataset.del);
+        state.memRow = Math.max(0, Math.min(Math.max(0, memorySaves.length - 1), state.memRow));
+        paintScreen();
+        return;
+      }
+      const row = event.target.closest('.ps2-screen[data-screen="config"] .ps2-row, .ps2-screen[data-screen="memory"] .ps2-mem-row');
       if (row) {
-        state.row = Math.max(0, Math.min(2, Number(row.dataset.row) || 0));
-        paintRow();
+        if (row.classList.contains('ps2-mem-row')) {
+          state.memRow = Number(row.dataset.pos) || 0;
+        } else {
+          state.row = Math.max(0, Math.min(2, Number(row.dataset.row) || 0));
+        }
+        paintScreen();
       }
       return;
     }
