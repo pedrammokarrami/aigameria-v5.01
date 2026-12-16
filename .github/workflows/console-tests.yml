@@ -59,7 +59,10 @@ jobs:
       - name: Run the suite — ${{ matrix.label }}
         env:
           CI: 'true'
-        run: npx playwright test --project=${{ matrix.project }} --reporter=list,json,html
+        # No --reporter here: passing it on the command line replaces the
+        # reporters in playwright.config.js, which is where the JSON file the
+        # summary reads and the HTML folder the artefact uploads are defined.
+        run: npx playwright test --project=${{ matrix.project }}
 
       - name: Summarise the result
         if: always()
@@ -70,8 +73,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: console-test-report-${{ matrix.project }}
+          # Relative to the job's working-directory, so no leading path.
           path: |
-            tests/console/reports/
-            tests/console/test-results/
+            reports/
+            test-results/
           retention-days: 30
 
