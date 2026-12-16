@@ -21,7 +21,8 @@ function esc(value) {
 }
 
 function columns() {
-  return window.innerWidth <= 700 ? 1 : 2;
+  // One vertical disc list at every width (documented PS2 Browser structure).
+  return 1;
 }
 
 export function mountPs2({ root, entry, games, onLaunch, onExit }) {
@@ -50,20 +51,20 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
             (icon, index) => `<button class="ps2-icon" type="button" data-icon="${index}" aria-label="${esc(icon.label)}">
               <span class="ps2-icon-art" aria-hidden="true">${
                 index === 0
-                  ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12.5" rx="1.6"/><path d="M8 20.5h8M12 17v3.5"/></svg>'
-                  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></svg>'
+                  ? '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="ps2GemA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fbff" stop-opacity=".95"/><stop offset=".45" stop-color="#7fc0ff" stop-opacity=".8"/><stop offset="1" stop-color="#1f4f9f" stop-opacity=".85"/></linearGradient></defs><path d="M16 2 27 8v11l-11 9L5 19V8z" fill="url(#ps2GemA)"/><path d="M16 2 27 8 16 13 5 8z" fill="#ffffff" opacity=".55"/><path d="M16 13v15" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/><ellipse cx="11" cy="11" rx="3.4" ry="1.6" fill="#ffffff" opacity=".65" transform="rotate(-24 11 11)"/></svg>'
+                  : '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="ps2GemB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef9ff" stop-opacity=".95"/><stop offset=".5" stop-color="#6fb6ff" stop-opacity=".8"/><stop offset="1" stop-color="#173f86" stop-opacity=".9"/></linearGradient></defs><path d="M16 3l3.6 6.4L27 11l-5 5.2 1.2 7.3L16 20.4 8.8 23.5 10 16.2 5 11l7.4-1.6z" fill="url(#ps2GemB)"/><circle cx="16" cy="15" r="4.2" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.4"/><ellipse cx="12.4" cy="9.6" rx="2.6" ry="1.2" fill="#ffffff" opacity=".6" transform="rotate(-30 12.4 9.6)"/></svg>'
               }</span>
               <span class="ps2-icon-label">${esc(icon.label)}</span>
             </button>`
           ).join('')}
         </nav>
         <section class="ps2-browser" aria-label="Game browser">
-          <button class="ps2-memory-open" type="button" data-act="memory" aria-label="Memory Card (PS2)">
-            <span class="ps2-memory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 11.5h7M8.5 15.5h4"/></svg></span>
-            <span class="ps2-memory-text"><strong>Memory Card (PS2)</strong><em>Port 1 &#183; 8 MB</em></span>
-          </button>
           <p class="ps2-browser-label">BROWSER &#183; ${games.length} DISCS</p>
           <ul class="ps2-games" role="list">
+            <li><button class="ps2-memory-open" type="button" data-act="memory" aria-label="Memory Card (PS2) &#8212; simulated">
+              <span class="ps2-memory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 11.5h7M8.5 15.5h4"/></svg></span>
+              <span class="ps2-memory-text"><strong>Memory Card (PS2)</strong><em>Port 1 &#183; 8 MB &#183; simulated</em></span>
+            </button></li>
             ${games
               .map(
                 (game, index) => `<li><button class="ps2-game" type="button" data-index="${index}">
@@ -75,7 +76,7 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
           </ul>
         </section>
       </div>
-      <p class="ps2-hints">Arrows browse &#183; Enter select &#183; Esc back</p>
+      <p class="ps2-hints">Arrows browse &#183; Enter select &#183; Esc back &#183; C background &#183; icons and 3D are approximations</p>
       <section class="ps2-screen" data-screen="config" hidden aria-label="System Configuration">
         <header class="ps2-screen-head">
           <p class="ps2-screen-kicker">System Configuration</p>
@@ -128,6 +129,25 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
     </div>`;
 
   const ps2 = root.querySelector('.ps2');
+  // Reversible background comparison: the cube background, or none. Neither
+  // is claimed authentic without a reference.
+  function readCubes() {
+    try {
+      return localStorage.getItem('aigameria.console.ps2.cubes') === 'off' ? 'off' : 'on';
+    } catch (error) {
+      return 'on';
+    }
+  }
+  function toggleCubes() {
+    const next = ps2.dataset.cubes === 'off' ? 'on' : 'off';
+    ps2.dataset.cubes = next;
+    try {
+      localStorage.setItem('aigameria.console.ps2.cubes', next);
+    } catch (error) {
+      /* the choice is kept for this visit only */
+    }
+  }
+  ps2.dataset.cubes = readCubes();
   // No server games for this console yet: say so, and offer a retry.
   if (!games.length) {
     ps2.insertAdjacentHTML('beforeend', emptyStateHtml({ entry, esc }));
@@ -463,6 +483,10 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
       case 'ArrowDown':
         event.preventDefault();
         stepGames('down');
+        break;
+      case 'c':
+        event.preventDefault();
+        toggleCubes();
         break;
       case 'Enter':
       case ' ':

@@ -106,15 +106,18 @@ test.describe('the six priority consoles — structure', () => {
 
     await expect(page.locator('.ps2-game.is-selected')).toHaveCount(1);
 
-    // The disc grid fills the browser panel vertically: before, the three
-    // rows ended at 43% of the panel and the lower half was bare.
-    const filled = await page.evaluate(() => {
-      const panel = document.querySelector('.ps2-browser').getBoundingClientRect();
-      const rows = Array.from(document.querySelectorAll('.ps2-game'));
-      const last = rows[rows.length - 1].getBoundingClientRect();
-      return (last.bottom - panel.top) / panel.height;
+    // Documented PS2 Browser: one vertical disc list. Every row shares one
+    // left edge and each next row sits below the last (phase 1 replaced the
+    // two-column grid that had been made to fill the panel).
+    const list = await page.evaluate(() => {
+      const rows = Array.from(document.querySelectorAll('.ps2-game')).map((el) => el.getBoundingClientRect());
+      return {
+        oneColumn: new Set(rows.map((r) => Math.round(r.left))).size === 1,
+        stacked: rows.every((r, i) => i === 0 || r.top > rows[i - 1].top),
+      };
     });
-    expect(filled, `the disc rows fill only ${Math.round(filled * 100)}% of the browser`).toBeGreaterThanOrEqual(0.7);
+    expect(list.oneColumn, 'the PS2 disc list is not a single column').toBe(true);
+    expect(list.stacked, 'the PS2 disc rows are not stacked vertically').toBe(true);
 
     const store = await hitAt(page, '.env-store');
     expect(store.inside, `the PS2 Store button is covered by ${store.top}`).toBe(true);

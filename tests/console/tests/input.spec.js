@@ -19,7 +19,7 @@ test.describe('keyboard navigation on the six consoles (development fixtures)', 
     // PS1 opens on the MAIN MENU column; ArrowRight enters the CD list,
     // then ArrowDown moves the disc selection.
     { id: 'ps1', maker: 'sony', pre: ['ArrowRight'], key: 'ArrowDown', selected: '.ps1-game.is-selected' },
-    { id: 'ps2', maker: 'sony', key: 'ArrowRight', selected: '.ps2-game.is-selected' },
+    { id: 'ps2', maker: 'sony', key: 'ArrowDown', selected: '.ps2-game.is-selected' },
     { id: 'ps3', maker: 'sony', key: 'ArrowDown', selected: '.xmb-category.is-active .xmb-item.is-selected' },
     { id: 'ps4', maker: 'sony', key: 'ArrowRight', selected: '.ps4-tile.is-selected' },
     { id: 'xbox360', maker: 'microsoft', key: 'ArrowDown', selected: '.bl-item.is-selected' },
@@ -67,7 +67,7 @@ test.describe('keyboard navigation on the six consoles (development fixtures)', 
 });
 
 test.describe('a synthetic gamepad (NOT physical hardware)', () => {
-  test('the app’s own poll reads d-pad right and moves the PS2 selection', async ({ page }) => {
+  test('the app’s own poll reads d-pad down and moves the PS2 disc selection', async ({ page }) => {
     // A standard-mapping pad object the app's 55ms poll reads through
     // navigator.getGamepads(). This proves the code path, not the hardware.
     await page.addInitScript(() => {
@@ -80,18 +80,18 @@ test.describe('a synthetic gamepad (NOT physical hardware)', () => {
 
     const before = await page.locator('.ps2-game.is-selected').first().getAttribute('data-index');
     await page.evaluate(() => {
-      window.__testPad.buttons[15].pressed = true;
-      window.__testPad.buttons[15].value = 1;
+      window.__testPad.buttons[13].pressed = true;
+      window.__testPad.buttons[13].value = 1;
     });
     await page.waitForTimeout(180);
     await page.evaluate(() => {
-      window.__testPad.buttons[15].pressed = false;
-      window.__testPad.buttons[15].value = 0;
+      window.__testPad.buttons[13].pressed = false;
+      window.__testPad.buttons[13].value = 0;
     });
     const after = await page.locator('.ps2-game.is-selected').first().getAttribute('data-index');
 
     expect(before).toBe('0');
-    expect(after, 'the synthetic d-pad right did not move the selection').toBe('1');
+    expect(after, 'the synthetic d-pad down did not move the selection').toBe('1');
   });
 });
 
