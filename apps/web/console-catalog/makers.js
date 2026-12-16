@@ -20,7 +20,7 @@ export const MAKERS = [
     id: 'microsoft',
     name: 'Microsoft Xbox',
     accent: '#59b947',
-    consoles: ['xbox', 'xbox360', 'xboxone', 'xboxseries', 'msx'],
+    consoles: ['xbox', 'xbox360', 'xboxone', 'xboxseries'],
     mark: `<svg ${MARK_ATTR}>
       <circle cx="120" cy="26" r="16" stroke="currentColor" stroke-width="3.2"/>
       <path d="M110 17 C115 21 118 24 120 27 C122 30 125 33 130 37" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
@@ -95,7 +95,7 @@ export const MAKERS = [
     id: 'commodore',
     name: 'Commodore Amiga',
     accent: '#8fdcff',
-    consoles: ['c64', 'amiga', '3do', 'wonderswan'],
+    consoles: ['c64', 'amiga', 'msx', '3do', 'wonderswan'],
     mark: `<svg ${MARK_ATTR}>
       <text x="120" y="34" text-anchor="middle" font-family="'Courier New', monospace" font-size="22" font-weight="700" letter-spacing="3" fill="currentColor">Commodore</text>
       <text x="120" y="64" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" font-style="italic" fill="currentColor">Amiga</text>

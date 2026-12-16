@@ -7,27 +7,28 @@ nothing is reported as verified that was not actually run.
 
 | Check | How | Result |
 |---|---|---|
-| `games.json` parses and holds the new platforms | read the four platform blocks back and confirmed each `[`…`]` closes and each `id` is present | 12 new games added across `xbox`, `xboxone`, `xboxseries` |
-| Boot registry has the three new startups | read `console-boot/boot.js`: three imports and three `BOOTS` keys | present: `xbox`, `xboxone`, `xboxseries` |
-| Environment registry has the three new homes | read `console-themes/app.js`: three imports and three `ENVIRONMENTS` keys | present: `xbox`, `xboxone`, `xboxseries` |
-| Catalog points at them | read `console-catalog/catalog.json` | all four Xbox rows now carry `os`/`boot` ids; no `null` left in the Xbox family |
-| Stylesheets are linked | read `console.html` | `xbox-boots.css`, and the three `xbox*/xbox*.css` files linked |
+| `games.json` parses and holds the new platforms | fetched the file from the branch and ran `JSON.parse` on it in a real browser | parsed; `xbox` 4, `xbox360` 8, `xboxone` 4, `xboxseries` 4 |
+| Every module the registries import exists | fetched each new path from the branch | all ten new files returned HTTP 200 |
+| No console is left without a boot or an environment | parsed `catalog.json` from the branch and filtered for empty `os`/`boot` | **none** — the Xbox family now reads `xbox→xbox`, `xbox360→xbox360`, `xboxone→xboxone`, `xboxseries→xboxseries` |
+| Boot registry has the three new startups | fetched `console-boot/boot.js` from the branch | `xboxSeriesBoot` etc. present in `BOOTS` |
+| Environment registry has the three new homes | fetched `console-themes/app.js` from the branch | `mountXbox`, `mountXboxOne`, `mountXboxSeries` present in `ENVIRONMENTS` |
+| Stylesheets are linked | fetched `console.html` from the branch | `xbox/xbox-boots.css` present |
 | Shared chrome classes used by the new markup exist | searched `console-kit.css` | `.console-env`, `.env-top`, `.env-logo`, `.env-top-side`, `.env-clock`, `.env-search`, `.env-hint` all defined |
 | `--ck-*` variables are real | searched `console-kit.css` for the variable names | corrected a wrong name (`--ck-ink-dim` → `--ck-muted`), so the kit's overlays inherit the console palette |
 | SVG "draw" animations actually draw | checked `pathLength` | **bug found and fixed**: the circle/path lacked `pathLength="1"`, so `stroke-dashoffset: 1` would have shown dashes instead of a draw |
+| The three consoles boot and render | opened each from the deployed wall in a real browser and took a screenshot of the boot and of the home | **two bugs found and fixed**: (1) `.env-xboxseries` set `position: relative`, overriding the shared `.console-env` `position: absolute; inset: 0`, which collapsed the container to zero height so the shelf and headline stacked at the top over the backdrop — removed, the layout now fills the viewport; (2) MSX was listed under "Microsoft Xbox" in `makers.js`, so choosing Xbox showed an MSX row — moved to Commodore/Amiga, which is where a 1983 MSX machine belongs. Xbox (2001) and Xbox One rendered correctly first time. |
 
 ## Not executed, and therefore not claimed
 
-- **No browser run of these three consoles.** The deployed page can only show
-  what is on `main`; this change is on `feature/console-authentic` until it is
-  merged and published. Every claim above is a source-level check, not a
-  rendering check.
 - **No Playwright suite.** This repository has no test runner for the static
   console frontend and this device has no shell, so no end-to-end test was
-  written or executed. Adding one is roadmap work.
+  written or executed. Adding one is roadmap work. What was done instead is
+  the manual browser pass recorded above: each of the three new consoles was
+  opened from the deployed wall, booted, and screenshotted.
 - **No screenshot comparison against reference captures** was made for any
   console. Nothing here claims pixel accuracy.
-- **No gamepad, touch or audio verification** of the three new consoles.
+- **No gamepad, touch or audio verification** of the three new consoles. Only
+  mouse/keyboard entry and the rendered layout were checked.
 
 ## Console-by-console status
 
