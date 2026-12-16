@@ -188,6 +188,10 @@ async function handlePower(entry, startGameId = null) {
   setView('boot');
   bootLayer.hidden = false;
   bootLayer.innerHTML = '';
+  // The console whose startup began, readable after the startup layer has
+  // already handed over to the home (used by the hub journey test).
+  window.__bootEntry = entry.id;
+  document.body.dataset.boot = entry.id;
 
   // Startup modules may listen for a gamepad press to skip themselves.
   // The press that powered the console on is ignored for a moment.

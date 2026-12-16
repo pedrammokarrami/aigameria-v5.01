@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 // HERE is tests/console/tools/, so the repository root is three levels up.
 const WEB_ROOT = resolve(HERE, '../../../apps/web');
+const SITE_ROOT = resolve(HERE, '../../../site/hub');
 const FIXTURE = resolve(HERE, '../fixtures/games-api.json');
 const PORT = Number(process.env.PORT || 4173);
 
@@ -31,13 +32,37 @@ const TYPES = {
 };
 
 function safePath(urlPath) {
-  const clean = decodeURIComponent(urlPath.split('?')[0]);
+  const clean = urlPath;
   const joined = join(WEB_ROOT, normalize(clean).replace(/^(\.\.[/\\])+/, ''));
   return joined.startsWith(WEB_ROOT) ? joined : null;
 }
 
+async function send(response, file) {
+  try {
+    const body = await readFile(file);
+    response.writeHead(200, {
+      'content-type': TYPES[extname(file)] || 'application/octet-stream',
+      'cache-control': 'no-store',
+    });
+    response.end(body);
+  } catch (error) {
+    response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+    response.end('not found');
+  }
+}
+
 const server = createServer(async (request, response) => {
   const url = request.url || '/';
+  const pathname = url.split('?')[0];
+
+  // The deployed layout, so the real hub can be walked in a browser: the
+  // site's hub is served at / and the console wall under /ai/.
+  if (pathname === '/' || pathname === '/hub' || pathname.startsWith('/hub/')) {
+    const rest = pathname === '/' || pathname === '/hub' || pathname === '/hub/' ? 'index.html' : pathname.slice('/hub/'.length);
+    const file = join(SITE_ROOT, normalize(rest).replace(/^(\.\.[/\\])+/, ''));
+    await send(response, file.startsWith(SITE_ROOT) ? file : join(SITE_ROOT, 'index.html'));
+    return;
+  }
 
   // The recorded backend answer, so the store's contract is tested without
   // depending on the live server.
@@ -53,7 +78,9 @@ const server = createServer(async (request, response) => {
     return;
   }
 
-  let target = safePath(url);
+  // The console wall lives under /ai/ on the real site and at / here.
+  const local = pathname.startsWith('/ai/') ? pathname.slice(3) : pathname;
+  let target = safePath(local);
   if (!target) {
     response.writeHead(403).end('forbidden');
     return;
@@ -67,17 +94,7 @@ const server = createServer(async (request, response) => {
     if (!extname(target)) target = `${target}.html`;
   }
 
-  try {
-    const body = await readFile(target);
-    response.writeHead(200, {
-      'content-type': TYPES[extname(target)] || 'application/octet-stream',
-      'cache-control': 'no-store',
-    });
-    response.end(body);
-  } catch (error) {
-    response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-    response.end('not found');
-  }
+  await send(response, target);
 });
 
 server.listen(PORT, '127.0.0.1', () => {

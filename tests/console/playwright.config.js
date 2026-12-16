@@ -47,7 +47,7 @@ export default defineConfig({
       // project runs the wall suite plus the three Xbox journeys only.
       name: 'phone-chromium',
       use: { ...devices['Pixel 7'] },
-      testMatch: /(wall|xbox-mobile)\.spec\.js/,
+      testMatch: /(wall|wall-hub|xbox-mobile)\.spec\.js/,
     },
   ],
   webServer: process.env.CONSOLE_BASE_URL
