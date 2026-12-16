@@ -1,7 +1,10 @@
-// The wall's chooser popup: opened by any console in the left list, it lets
-// the visitor pick that console's generation (another system of its family)
-// and its model before powering it on. The chosen model is kept in
-// localStorage per console, so the popup reopens on what was last chosen.
+// The wall's chooser popup: opened by one click on a console in the product
+// row, it lets the visitor pick that console's generation (another system of
+// its family) and its model before powering it on. Opening it never boots a
+// console by itself. Choosing a model boots it at once — one step, no second
+// confirmation; Power on boots the highlighted model from the keyboard or pad.
+// The chosen model is kept in localStorage per console, so the popup reopens
+// on what was last chosen.
 
 import { escapeHtml, glyphFor, logoHtml } from '../console-catalog/logos.js';
 import { modelsFor, generationsFor } from '../console-catalog/models.js';
@@ -143,21 +146,27 @@ export function createWallChooser({ root, catalog, entries, canStart, onPick, on
     if (chip && typeof chip.focus === 'function') chip.focus({ preventScroll: true });
   }
 
-  function chooseModel(name, refocus) {
+  function cycleModel(delta) {
+    const models = modelsFor(current);
+    if (models.length < 2) return;
+    const index = Math.max(0, models.indexOf(model));
+    const name = models[(index + delta + models.length) % models.length];
+    model = name;
+    chosen[current.id] = name;
+    rememberChosen(current.id, name);
+    render({ group: 'model', value: name });
+  }
+
+  // Choosing a model is the one and only confirmation: it boots the console
+  // with that model at once, with no further step.
+  function chooseModel(name) {
     if (!current) return;
     const models = modelsFor(current);
     if (!models.includes(name)) return;
     model = name;
     chosen[current.id] = name;
     rememberChosen(current.id, name);
-    render(refocus ? { group: 'model', value: name } : null);
-  }
-
-  function cycleModel(delta) {
-    const models = modelsFor(current);
-    if (models.length < 2) return;
-    const index = Math.max(0, models.indexOf(model));
-    chooseModel(models[(index + delta + models.length) % models.length], true);
+    confirm();
   }
 
   function pickGeneration(id, refocus) {

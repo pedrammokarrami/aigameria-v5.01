@@ -1,7 +1,8 @@
 // The maker line: choosing a manufacturer opens its product wall, the
 // company's mark at the top and its consoles in one focused row across the
-// middle. The chosen product opens its generation and model popup; going
-// back shows the manufacturers again.
+// middle. One click on a product opens its generation and model popup —
+// which never boots the console by itself; choosing a model there does.
+// Going back shows the manufacturers again.
 
 import { consoleOrder } from './wall-list.js';
 import { createWallProducts } from './wall-products.js';
@@ -11,7 +12,7 @@ export function createWallMakerLine({ wall, catalog, entries, canStart, makerBac
     root: wall.root,
     entries,
     onSelect: (consoleId) => wall.select(consoleId),
-    onPick: (consoleId) => { wall.select(consoleId); wall.powerOn(); },
+    onPick: (consoleId) => { wall.select(consoleId); wall.openChooser(consoleId); },
     onLeave: () => leave(),
     onSearch: () => wall.openSearch(),
   });

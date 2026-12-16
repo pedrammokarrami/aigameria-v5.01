@@ -100,15 +100,13 @@ export async function expectNoHorizontalOverflow(page, label) {
   expect(overflow.windowScrollX, `${label}: the window is scrolled sideways`).toBe(0);
 }
 
-// Choose a manufacturer, then power on one of its consoles, and wait for the
-// environment to mount.
+// Choose a manufacturer, open a console's chooser with one click, choose a
+// model, and wait for the environment to mount.
 //
-// The product row powers on with a single click: wall-maker-line.js wires
-// onPick to `wall.select(consoleId); wall.powerOn()`, so there is no separate
-// chooser step on this path. The chooser popup exists but is reached from the
-// wall's own Power on button, not from the product row — an earlier version of
-// this helper clicked twice and waited for `.chooser-power`, which is why the
-// first CI run could not get past the product row.
+// One click on a product mark opens the generation and model chooser popup
+// and never boots the console by itself (wall-maker-line.js wires onPick to
+// `wall.select(consoleId); wall.openChooser(consoleId)`). Choosing a model
+// in the chooser boots it at once — one step, no second confirmation.
 export async function powerOn(page, { maker, consoleId, fixtures = false }) {
   // The local mock games are development fixtures: only ?fixtures=1 asks for
   // them, so a test that wants them must say so. Every other test runs the
@@ -131,8 +129,12 @@ export async function powerOn(page, { maker, consoleId, fixtures = false }) {
   await page.click(`.maker-mark[data-maker="${maker}"]`);
   await page.waitForSelector(`.product-mark[data-console="${consoleId}"]`, { timeout: 20_000 });
 
-  // One click selects and powers on.
+  // One click opens the chooser popup; it must not boot anything yet.
   await page.click(`.product-mark[data-console="${consoleId}"]`);
+  await page.waitForSelector('.chooser-panel', { timeout: 20_000 });
+
+  // Choosing the model boots the console straight away.
+  await page.click('.chooser-panel .chooser-chips--model .chooser-chip[data-model]');
 
   // The startup runs, then the environment mounts.
   //
@@ -152,18 +154,31 @@ export async function powerOn(page, { maker, consoleId, fixtures = false }) {
   );
 }
 
-// The wall's own Power on button opens the generation/model chooser. It sits
-// on the stage, which only shows on the 'consoles' screen; the wall's first
-// screen is 'makers' and wall.js never assigns 'consoles', so this path is
-// currently unreachable from the UI. The suite records that as a known
-// defect in CONSOLE_VISUAL_AUDIT.md rather than pretending to test it.
+// The generation/model chooser after one click on a product mark: the panel
+// is visible and its controls are hit by the pointer. Opening it must not
+// have booted anything.
 export async function chooserIsReachable(page) {
   return page.evaluate(() => {
-    const button = document.querySelector('.stage-power');
-    if (!button) return false;
-    const style = getComputedStyle(button);
-    const rect = button.getBoundingClientRect();
-    return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+    const panel = document.querySelector('.chooser-panel');
+    if (!panel) return false;
+    const chip = panel.querySelector('.chooser-chips--model .chooser-chip[data-model]');
+    const button = panel.querySelector('.chooser-power');
+    if (!chip || !button) return false;
+    const hit = (element) => {
+      const rect = element.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return false;
+      const top = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      return Boolean(top && (top === element || element.contains(top)));
+    };
+    return hit(chip) && hit(button);
+  });
+}
+
+// Did the wall boot a console? True once the os layer holds a mounted root.
+export async function consoleIsMounted(page) {
+  return page.evaluate(() => {
+    const layer = document.getElementById('osLayer');
+    return Boolean(layer && !layer.hidden && layer.firstElementChild);
   });
 }
 

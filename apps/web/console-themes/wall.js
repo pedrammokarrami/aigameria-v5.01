@@ -248,8 +248,9 @@ export class ConsoleWall {
     this.padTest.open();
   }
 
-  // A console picked in the left list (or the stage's Power on) opens the
-  // chooser popup: its generation and model are chosen there before it starts.
+  // One click on a product (or Enter, or the stage's Power on) opens the
+  // chooser popup: its generation and model are chosen there before it
+  // starts. Opening the popup never boots a console; choosing a model does.
   openChooser(id) {
     if (this.busy || !this.chooser) return;
     const entry = this.entries.get(typeof id === 'string' ? id : this.selected);
