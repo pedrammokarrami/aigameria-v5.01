@@ -71,6 +71,9 @@ async function bootWith(page, { consoleId, mute }) {
   await page.click('.maker-mark[data-maker="sony"]');
   await page.waitForSelector(`.product-mark[data-console="${consoleId}"]`, { timeout: 20_000 });
   await page.click(`.product-mark[data-console="${consoleId}"]`);
+  // One click opens the chooser without booting; choosing a model boots.
+  await page.waitForSelector('.chooser-panel', { timeout: 20_000 });
+  await page.click('.chooser-panel .chooser-chips--model .chooser-chip[data-model]');
   await page.waitForFunction(
     () => {
       const layer = document.getElementById('osLayer');
