@@ -131,8 +131,21 @@ export async function powerOn(page, { maker, consoleId }) {
   await page.click(`.product-mark[data-console="${consoleId}"]`);
 
   // The startup runs, then the environment mounts.
-  await page.waitForSelector('.console-env', { timeout: 60_000 });
-  await page.waitForFunction(() => document.body.dataset.view === 'os', null, { timeout: 60_000 });
+  //
+  // Forty-one consoles carry the shared .console-env class; the ten bespoke
+  // ones — PS1 to PS5, PSP, PS Vita, Wii, Dreamcast and Xbox 360 — mount a
+  // root class of their own (ps1, ps5, wii, dreamcast…). Waiting on
+  // .console-env therefore timed out for those ten, which is what the first
+  // desktop run reported. The wait is now on the os layer holding a mounted
+  // root with the view up.
+  await page.waitForFunction(
+    () => {
+      const layer = document.getElementById('osLayer');
+      return Boolean(layer && !layer.hidden && layer.firstElementChild && document.body.dataset.view === 'os');
+    },
+    null,
+    { timeout: 60_000, polling: 100 }
+  );
 }
 
 // The wall's own Power on button opens the generation/model chooser. It sits

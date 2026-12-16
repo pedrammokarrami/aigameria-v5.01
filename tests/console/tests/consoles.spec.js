@@ -54,8 +54,14 @@ test.describe('every console in the catalog', () => {
       const problems = watchForProblems(page);
       await powerOn(page, { maker, consoleId: entry.id });
 
-      // The environment mounted and is the visible view.
-      expect(await page.locator('.console-env').count()).toBeGreaterThan(0);
+      // The environment mounted and is the visible view. The ten bespoke
+      // consoles mount a root class of their own (ps1, wii, dreamcast…), so
+      // this looks for a mounted root in the os layer, not for .console-env.
+      const mounted = await page.evaluate(() => {
+        const layer = document.getElementById('osLayer');
+        return Boolean(layer && !layer.hidden && layer.firstElementChild);
+      });
+      expect(mounted, `${entry.id}: no environment mounted`).toBe(true);
       expect(await page.evaluate(() => document.body.dataset.view)).toBe('os');
 
       // Navigation: direction keys must not throw and must leave the view up.

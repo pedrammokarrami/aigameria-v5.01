@@ -11,10 +11,21 @@ function walk(suites, out = []) {
     for (const spec of suite.specs || []) {
       for (const test of spec.tests || []) {
         const last = test.results[test.results.length - 1] || {};
+        // Playwright reports 'expected' for a pass, 'unexpected' for a failure,
+        // 'flaky' for a pass on retry and 'skipped' for a skip. The first
+        // version only knew the first, so the 12 failures of the desktop run
+        // were printed as "0 failed" — a summary that hides failures is worse
+        // than none.
+        const status =
+          test.status === 'expected'
+            ? 'passed'
+            : test.status === 'unexpected'
+              ? 'failed'
+              : test.status;
         out.push({
           title: spec.title,
           file: suite.file || '',
-          status: test.status === 'expected' ? 'passed' : test.status,
+          status,
           duration: test.results.reduce((sum, result) => sum + (result.duration || 0), 0),
           error: last.error && last.error.message ? last.error.message.split('\n')[0] : '',
         });
@@ -28,10 +39,11 @@ function walk(suites, out = []) {
 function markdown(rows) {
   const passed = rows.filter((row) => row.status === 'passed').length;
   const failed = rows.filter((row) => row.status === 'failed').length;
+  const flaky = rows.filter((row) => row.status === 'flaky').length;
   const skipped = rows.filter((row) => row.status === 'skipped').length;
 
   const lines = [
-    `**${passed} passed, ${failed} failed, ${skipped} skipped** of ${rows.length}`,
+    `**${passed} passed, ${failed} failed, ${flaky} flaky, ${skipped} skipped** of ${rows.length}`,
     '',
     '| Result | Test | Time |',
     '|---|---|---|',

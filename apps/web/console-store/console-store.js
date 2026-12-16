@@ -39,10 +39,31 @@ export function createConsoleStore({ host, entry, games, covers, onOpen, onClose
   if (clock && clock.parentNode) clock.parentNode.insertBefore(button, clock);
   else host.insertBefore(button, host.firstChild);
 
+  // The store leaves whichever bar holds the clock in view. A top bar pushes
+  // the store down under it; a bottom bar — the PC taskbar, the 3DS bottom bar
+  // — lifts the store's bottom edge above it. Previously the shell's top was
+  // set to the bottom of the clock's bar whatever its position, so on pcdesktop
+  // the store started at 800px in an 800px console and collapsed to no height
+  // at all: the store never appeared.
   function placeShell() {
     const bar = clock ? clock.closest('header') || clock.closest('.env-top-side') || clock.parentElement : null;
-    const bottom = bar ? bar.getBoundingClientRect().bottom : 0;
-    shell.style.top = `${Math.max(0, Math.round(bottom))}px`;
+    const box = host.getBoundingClientRect();
+    const barRect = bar ? bar.getBoundingClientRect() : null;
+    let top = 0;
+    let bottom = 0;
+    if (barRect && box.height > 0) {
+      const middle = (barRect.top + barRect.bottom) / 2 - box.top;
+      if (middle <= box.height / 2) top = Math.max(0, Math.round(barRect.bottom - box.top));
+      else bottom = Math.max(0, Math.round(box.bottom - barRect.top));
+    }
+    // Never squeeze the store below a usable height: if the bar would, the
+    // store simply fills the console.
+    if (box.height - top - bottom < 120) {
+      top = 0;
+      bottom = 0;
+    }
+    shell.style.top = `${top}px`;
+    shell.style.bottom = `${bottom}px`;
   }
 
   function close(notify = true) {
