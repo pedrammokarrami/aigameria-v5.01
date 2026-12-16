@@ -11,8 +11,9 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
-const WEB_ROOT = resolve(HERE, '../../apps/web');
-const FIXTURE = resolve(HERE, 'fixtures/games-api.json');
+// HERE is tests/console/tools/, so the repository root is three levels up.
+const WEB_ROOT = resolve(HERE, '../../../apps/web');
+const FIXTURE = resolve(HERE, '../fixtures/games-api.json');
 const PORT = Number(process.env.PORT || 4173);
 
 const TYPES = {
