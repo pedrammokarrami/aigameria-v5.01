@@ -7,7 +7,9 @@ nothing is reported as verified that was not actually run.
 **Deployed page audited:** `https://aigameria.com/ai/console.html` at `main` `1b4c0bb`
 (the console code is identical between the two).
 **Companion reports:** `CONSOLE_VISUAL_AUDIT.md`, `CONSOLE_INTERACTION_AUDIT.md`,
-`CONSOLE_BACKEND_AUDIT.md`, and the five files in `docs/console-research/`.
+`CONSOLE_BACKEND_AUDIT.md`, `CONSOLE_REFERENCE_COMPARISON.md`,
+`CONSOLE_AUTHENTICITY_ROADMAP.md`, and the five files in
+`docs/console-research/`.
 
 ## What this audit added
 
@@ -87,10 +89,61 @@ opens its store — measured by a browser, not by reading code.
 
 ### Desktop project — all 54 consoles
 
-**Still running at the time of writing.** It is the long one: fifty-four
-console journeys, each waiting out its own startup. No result is claimed for
-it yet. When it completes, its summary table and the uploaded report are the
-evidence, and this section must be updated with the actual numbers.
+**First completed run — 59 passed, 12 failed** (commit `28d73ff`, job
+`153307727206`, 29m 56s). The twelve failures were PS1, PS2, PS3, PS4, PS5,
+PSP, PS Vita, Wii, 3DS, Xbox 360, Dreamcast and pcdesktop. Two causes were
+found and fixed in `8c94415`:
+
+- **Product bug — pcdesktop.** `placeShell()` set the store's top to the
+  bottom of the bar holding the clock; on pcdesktop that clock sits in the
+  footer taskbar, so the shell started at 800px in an 800px console and
+  collapsed to zero height. Measured live before the fix: shell top 800px,
+  height 0.
+- **Test bug — the ten bespoke consoles** (PS1–PS5, PSP, PS Vita, Wii,
+  Dreamcast, Xbox 360) mount a root class of their own and carry no
+  `.console-env`; the suite waited 60 s for `.console-env` on each.
+
+A third defect of the same run was in the harness: `summary.mjs` mapped only
+Playwright's `expected` to "passed", so its table printed "59 passed, 0
+failed" over twelve failures. It now counts `unexpected` as failed and
+reports flaky.
+
+**Second completed run — 69 passed, 2 failed** (commit `8c94415`, job
+`153307727206` rerun, 11.7m; phone job `153307727800` passed):
+
+| Failed | Cause, found live at 1280×800 |
+|---|---|
+| **3ds — Nintendo 3DS** | product bug. `.threeds-top::after` is an inset gradient painted over the in-flow Store button: `elementFromPoint` at its centre (448,260) returned `SECTION.threeds-top`. The button was visible and never clickable. |
+| **ps4 — PlayStation 4** | test bug. The suite presses four arrow keys to prove navigation; on PS4 `ArrowDown` opens the game's details card, which covers the top bar by design. `elementFromPoint` at the Store button returned `SECTION.ps4-details`. The click was retried until the 90 s test timeout; the store itself was fine. |
+
+Both were fixed in `6f13eb5` (the 3DS Store item is now beside its clock,
+above the gradient; the suite closes a details card only when the arrow
+keys opened one). **Correction:** the message of `8c94415` said the 3DS
+store opens normally. It does not — only the suite's wait was fixed there.
+
+**Third completed run — 71 passed, 0 failed, 0 flaky, 0 skipped of 71**
+(commit `6f13eb5`, desktop job `153319150470`, 6m 14s, run
+49767971258; phone job `153319151004` passed, 1m 5s):
+
+```
+Running 71 tests using 1 worker
+  71 passed (5.6m)
+**71 passed, 0 failed, 0 flaky, 0 skipped** of 71
+```
+
+Every console in the catalog — all 53 console journeys plus the Xbox mount
+and mobile tests, the wall tests and the backend tests — passed in a real
+browser on desktop Chromium. The slowest journey was Wii at 10.8 s; the
+whole `consoles.spec.js` file took 4.9 m.
+
+**A fourth harness defect was found in that run's log and fixed after
+it:** `upload-artifact` resolves `path` from the repository root, not from
+the job's `working-directory` (`tests/console`), so `reports/` and
+`test-results/` matched nothing and every run — passing or failing —
+warned "No files were found with the provided path". The JSON report, the
+HTML report and the failure screenshots were never uploaded. The path is
+now `tests/console/reports/` and `tests/console/test-results/`; it needs
+one more run to confirm the artifact arrives.
 
 ### Harness defects found and fixed while getting there
 
@@ -133,7 +186,8 @@ the companion reports:
 `WIRED` = boot module + environment module + catalog entry + registry entries
 + linked stylesheet, confirmed by reading the files.
 `SEEN` = booted and rendered in a real browser during this audit.
-`AUTOMATED` = covered by the Playwright suite (written; run pending).
+`AUTOMATED` = covered by the Playwright suite and passing in CI (all 53
+consoles passed on desktop-Chromium in `6f13eb5`).
 
 | Console | Wired | Seen by hand | Automated | Authenticity |
 |---|---|---|---|---|
@@ -192,10 +246,24 @@ redesign work that this mission explicitly rules out.
 **Not merged.** The brief requires all critical tests to pass and the evidence
 to be reviewed first. At the time of writing:
 
-- the suite is written and wired to CI, and its first completed run is pending;
-- defect 1 and defect 2 are open and are the two that should be fixed before
-  any merge;
+- the phone project passed on `3df445e` (8 of 8), on `8c94415` and on
+  `6f13eb5`;
+- the desktop project has completed three times: 59 passed, 12 failed on
+  `28d73ff` (causes fixed in `8c94415`), 69 passed, 2 failed on `8c94415`
+  (3DS and PS4, both fixed in `6f13eb5`), and **71 passed, 0 failed of 71
+  on `6f13eb5`** (job `153319150470`);
+- the workflow's report-artifact path was fixed after that run and is not
+  yet confirmed by a run, so the uploaded report is still missing (the
+  per-test table is in the job log);
+- defect 1 (the home lists fixture games while its store reads the server)
+  and defect 2 (the chooser is unreachable; the product row boots on one
+  click) are still open. Defect 2 is the flow the wall was changed to on
+  request — a product pick boots the console with no chooser step — so it
+  is a design choice that contradicts the older audit text and needs the
+  user's decision rather than a silent fix;
+- the six priority consoles are still class C; the layout upgrades in
+  `CONSOLE_AUTHENTICITY_ROADMAP.md` are not built;
 - the branch `feature/console-audit` is pushed and `main` is untouched.
 
-The next step is to read the completed CI run, fix defects 1 and 2, re-run, and
-only then update this report's results section with real numbers.
+The next step is a run that confirms the artifact upload, then a decision
+on the merge and on defect 1.

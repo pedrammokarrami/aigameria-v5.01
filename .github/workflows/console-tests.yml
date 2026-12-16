@@ -78,9 +78,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: console-test-report-${{ matrix.project }}
-          # Relative to the job's working-directory, so no leading path.
+          # upload-artifact resolves paths from the repository root, not from
+          # the job's working-directory, so the prefix is required here: the
+          # earlier reports/ and test-results/ matched nothing and every run
+          # warned "No files were found with the provided path" — the JSON,
+          # the HTML report and the failure screenshots were never uploaded.
           path: |
-            reports/
-            test-results/
+            tests/console/reports/
+            tests/console/test-results/
           retention-days: 30
 

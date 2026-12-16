@@ -158,3 +158,53 @@ filtering, no invented fields, no fixture leakage, no false commerce, and a
 clear empty state. Its weakness is not integrity but **richness** — the API
 gives eight fields, so the detail pages are thin, and that is a backend gap
 rather than a frontend one.
+
+## Proposed metadata extension (design only — no server change made)
+
+This is a design for the backend, not a change to it. Nothing was added to
+the API, and no field was invented on the client; the adapter already reads
+these names and hides any that are absent.
+
+**Contract today** — `GET /api/v1/games` returns
+`{ data: { games: [ { game_id, name, realm, genre, platforms, rating_label,
+rating_value, accent_color } ] } }`, 200 records, 8 fields.
+
+**Rule for the extension:** every new field is optional. A record without it
+is valid and renders exactly as today; a missing field, `null` and `""` all
+mean "not known" and are hidden — never shown as "N/A", "Free" or "0". A
+client that never hears of the new fields keeps working.
+
+| Field on a game record | Type | Shown as | Already read by the adapter |
+|---|---|---|---|
+| `developer` | string | Developer row on the store's detail page | yes (`fromServer`) |
+| `publisher` | string | Publisher row | yes |
+| `release_date` | `YYYY-MM-DD` string | Release date and the 4-digit year | yes |
+| `description` | string, plain text | The detail page body | yes |
+| `languages` | array of strings | Languages row | yes |
+| `screenshots` | array of https image URLs | Screenshot strip in the detail page | yes |
+| `price` | string, display form (`"£49.99"`) | Price row | yes |
+| `availability` | string (`"available"`, `"delisted"`) | Availability row; `delisted` hides Play | yes |
+| `cover_url` | https image URL, 3:4 | Replaces the generated cover art | **no — needs one line** |
+
+**What the backend has to do:** add the columns, return them in the same
+`data.games[]` objects, and keep the eight existing fields unchanged in
+name and type. Nothing in the response shape moves. A client on the old
+build reads the eight it knows and ignores the rest.
+
+**What the client does when the fields arrive:** nothing beyond one change
+— `fromServer` would read `cover_url` so real box art can replace the
+generated art where it is licensed for the project to show it. The other
+seven names are already mapped; today they are simply empty because the
+server gives nothing.
+
+**Rights before data:** `screenshots` and `cover_url` carry third-party
+imagery. They should only be filled with images the project is allowed to
+serve, per `docs/console-research/license-audit.md`; an unlicensed image is
+left out, not substituted.
+
+**How it would be verified:** the recorded fixture
+(`tests/console/fixtures/games-api.json`) is a snapshot of the current
+answer; when the API starts returning new fields, re-record the fixture,
+let the backend suite see the new shape, and the existing assertions
+(only server ids, no fixture leakage, honest empty) keep holding because
+they check ids and presence, not field counts.
