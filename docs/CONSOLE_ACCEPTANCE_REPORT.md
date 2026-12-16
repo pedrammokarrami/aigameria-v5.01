@@ -307,40 +307,80 @@ skipped, never as passed. Every one of the 53 console journeys, the wall
 and backend tests, the six structure tests, the six data-contract tests,
 the input tests and the sound tests passed in real Chromium on desktop.
 
-## Final pre-merge verification — HEAD `d90f123`
+## Final pre-merge verification — HEAD `631199e`
 
-**`8fc8ffd..bf51eb0` is documentation only** (four files in `docs/`:
-`CONSOLE_ACCEPTANCE_REPORT.md`, `CONSOLE_AUTHENTICITY_ROADMAP.md`,
-`CONSOLE_INTERACTION_AUDIT.md`, `CONSOLE_REFERENCE_COMPARISON.md`), so it
-triggered no CI run of its own. The chooser decision then needed code and
-tests (`b210d64`, plus `d90f123` which fixed sound.spec's own helper), and
-CI ran against that exact HEAD:
+What the branch actually holds (the request assumed `bf51eb0` was the latest
+commit; three commits came after it):
 
-- **Desktop job `153392403409` (run 49789291061): 96 passed, 0 failed,
-  0 flaky, 2 skipped of 98** in 9.2 m. Artifact
-  `console-test-report-desktop-chromium` uploaded (2 files, 282,420 bytes,
-  ID 16995533312): the JSON and HTML report.
-- **Phone job `153392403849` (run 49789291061): passed**, 1 m 13 s.
-- The two skipped are the recorded **NOT TESTED** items: physical gamepad
-  and human listening.
-- Every one of the 53 console journeys, the wall tests (now 6, including
-  the two chooser tests), backend, integrity, structure, input and sound
-  tests passed in real Chromium.
+| Commit | Changes | CI on the commit |
+|---|---|---|
+| `8fc8ffd` | tests + PS1–PS3 CSS | desktop 95 passed, 0 failed, 2 skipped of 97 |
+| `bf51eb0` | `docs/*.md` only | none (path filter excludes `docs/**`) |
+| `b210d64` | the chooser decision: `wall-chooser.js`, `wall-maker-line.js`, `wall.js`, helpers, sound.spec, wall.spec | desktop 93 passed, 3 failed, 2 skipped of 98; the 3 were sound.spec's own helper |
+| `d90f123` | `tests/console/tests/sound.spec.js` | **desktop 96 passed of 98, phone 9 of 9 — run 49789291061** |
+| `631199e` | `docs/*.md` only | coach's tests only (job `153520197182`, 53 s); no console-tests run |
+
+**`8fc8ffd..bf51eb0` and `d90f123..631199e` are documentation only.**
+`git diff d90f123..631199e -- apps/web tests .github` returns no
+differences: the tree CI ran on is byte-identical to HEAD for every
+executable file, test and configuration file. The console-tests workflow
+is path-filtered to `apps/web/**`, `tests/console/**` and its own file, so
+a docs-only commit cannot trigger it, and `workflow_dispatch` cannot be
+invoked from this app (the in-app browser shows GitHub signed out). A
+temporary remote branch `feature/console-audit-verify-631199e` was pushed
+at `631199e` to try to trigger a run on the exact SHA: only the coach's
+tests workflow (no path filter) ran, job `153522466097`.
+
+**CI run 49789291061 on `d90f123` (identical tree to HEAD):**
+
+- **Desktop job `153392403409`** —
+  https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/49789291061/job/153392403409 —
+  **96 passed, 0 failed, 0 flaky, 2 skipped of 98** (`96 passed (9.2m)`),
+  artifact `console-test-report-desktop-chromium` uploaded: 2 files,
+  282,420 bytes, ID 16995533312, SHA256 `492c8c9e…be9464b`.
+- **Phone job `153392403849`** —
+  https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/49789291061/job/153392403849 —
+  **9 passed, 0 failed, 0 flaky, 0 skipped of 9** (`9 passed (39.3s)`),
+  artifact `console-test-report-phone-chromium`, 184,321 bytes, ID
+  16994107963.
+- **Coach's tests job `153392403437`** passed (52 s).
+- Both suite jobs belong to the same run (`49789291061`) and the same
+  commit (`d90f123`).
+
+The two skipped are the recorded **NOT TESTED** items — physical gamepad
+and human listening — counted as skipped, never as passed.
+
+**Artifact access:** the run log shows both artifacts finalized and
+uploaded. An anonymous fetch of the desktop artifact URL returns 404,
+because the repository is private and this browser is signed out; the
+download needs the signed-in GitHub account on the run page.
 
 **The chooser decision is implemented in `b210d64`:**
 one click on a product mark opens the chooser (`wall-maker-line.js` onPick →
 `wall.select` + `wall.openChooser`), opening it never boots a console,
 Escape closes it without booting, and choosing a model in the chooser boots
 it at once — no second confirmation step. `Power on` remains the keyboard
-and pad action for the highlighted model.
+and pad action for the highlighted model. `wall.spec.js` proves all of
+this in CI: the two chooser tests passed on desktop and phone.
+
+**Final diff review (`8fc8ffd..HEAD`):** three code files
+(`wall-chooser.js`, `wall-maker-line.js`, `wall.js`) — the chooser only;
+three test files (`helpers.js`, `sound.spec.js`, `wall.spec.js`); four
+`docs/*.md` files. No `.github` change (last workflow change `b401499`,
+not in this diff), no production configuration change, no secret (secret
+scan matches are pre-existing in `publish.yml`, `site/account`,
+`apps/api` and the chat backend, none in the changed files), and no
+fixture exposure: `integrity.spec.js` asserts on every run that no
+`games.json` id reaches any production catalog and that fixtures appear
+only with `?fixtures=1`.
 
 ## Merge status
 
 **READY FOR MERGE — awaiting your explicit approval. Not merged.**
-`main` is at `1b4c0bb` and has not been modified.
+`main` is at `1b4c0bb` (local and `origin/main`) and has not been modified.
 
 - the phone project passed on `3df445e` (8 of 8), on `8c94415`,
-  `6f13eb5`, `8fc8ffd` and on `d90f123` (job `153392403849`, 1 m 13 s);
+  `6f13eb5`, `8fc8ffd` and on `d90f123` (job `153392403849`, 9 of 9);
 - the desktop project has completed: 59 passed, 12 failed on `28d73ff`
   (causes fixed in `8c94415`), 69 passed, 2 failed on `8c94415` (3DS and
   PS4, both fixed in `6f13eb5`), 71 passed, 0 failed of 71 on `6f13eb5`
@@ -351,8 +391,8 @@ and pad action for the highlighted model.
   (sound.spec's own helper fixed in `d90f123`), and **96 passed,
   0 failed, 0 flaky, 2 skipped of 98 on `d90f123`** (job `153392403409`)
   with the report artifact uploaded (282,420 bytes);
-- `8fc8ffd..bf51eb0` was documentation only and triggered no run; the
-  verified HEAD is `d90f123` plus the documentation commits after it;
+- the documentation commits above `d90f123` (`bf51eb0`, `631199e` and
+  this one) change nothing CI loads;
 - defect 1 (home-versus-store fixtures) is **fixed** in `ad44a7c`; defect 2
   (the chooser was unreachable) is **fixed** in `b210d64` by the chooser
   decision — one click opens it, opening never boots, choosing a model
@@ -361,5 +401,4 @@ and pad action for the highlighted model.
   B is claimed;
 - the branch `feature/console-audit` is pushed and `main` is untouched.
 
-**READY FOR MERGE.** All conditions are met; nothing is merged until you
-give explicit approval.
+**READY FOR MERGE.** Nothing is merged until you give explicit approval.
