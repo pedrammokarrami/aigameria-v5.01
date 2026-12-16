@@ -257,6 +257,56 @@ redesign work that this mission explicitly rules out.
    and the filtering, not that the endpoint is up right now.
 7. **No deep-linking.** A game has no URL of its own.
 
+## Quality & Data Integrity sprint — new tests
+
+Commits `ad44a7c` (data source and the six homes), `9527469` (the new
+specs) and `8fc8ffd` (two test corrections and Store beside the clock on
+PS1–PS3). The suite grew from 71 to **97 tests** in the desktop project:
+24 new, 2 of them recorded as NOT TESTED and skipped:
+
+| Spec | Tests | What it proves |
+|---|---|---|
+| `integrity.spec.js` | 6 | production reads only the server; no `games.json` id in any of the 53 catalogs; PS2 home and store agree and say "No PlayStation 2 games are on the AIGAMERIA server yet."; PS4 home and store equal the catalog source; wall search reads the server; fixtures only with `?fixtures=1`; a failed read shows the error and Try again re-reads |
+| `structure.spec.js` | 6 | PS1, PS2, PS3, PS4, Xbox 360, Wii against documented structure, measured from the DOM |
+| `input.spec.js` | 8 + 1 skipped | arrow keys on the six move the selection and keep focus; a **synthetic** gamepad (not hardware) moves PS2; physical gamepad **NOT TESTED** |
+| `sound.spec.js` | 3 + 1 skipped | chime requested and starts oscillators; muted boot starts none; no Web Audio still boots with no error; human listening **NOT TESTED** |
+
+**Desktop run of `9527469`** (job `153357902237`, 11.9 m; phone job
+`153357902739` passed, 1m 2s):
+
+```
+93 passed, 2 failed, 2 skipped
+**93 passed, 2 failed, 0 flaky, 2 skipped** of 97
+Artifact console-test-report-desktop-chromium has been successfully uploaded!
+Final size is 89761811 bytes. Artifact ID is 16989753877
+```
+
+| Failed | Cause |
+|---|---|
+| `integrity.spec.js` PS4 home and store | test bug: a store shows a featured game at the top and again in the grid (Uncharted 4 twice), so the comparison is now of the set of ids |
+| `input.spec.js` Wii ArrowRight | test bug: the Wii grid marks its focus `is-active`, not `is-selected`; the helper appended `is-selected` to every selector |
+
+Both fixed in `8fc8ffd`, which also puts the Store item beside the clock
+on PS1, PS2 and PS3.
+
+**Desktop run of `8fc8ffd` — 95 passed, 0 failed, 0 flaky, 2 skipped of
+97** (job `153368012057`, 9.8 m, run 49782198648; phone job
+`153368012609` passed, 1 m 2 s; coach's tests passed):
+
+```
+  2 skipped
+  95 passed (9.8m)
+**95 passed, 0 failed, 0 flaky, 2 skipped** of 97
+Artifact console-test-report-desktop-chromium has been successfully uploaded!
+Final size is 277073 bytes. Artifact ID is 16992527389
+```
+
+The two skipped are the recorded **NOT TESTED** items — no physical
+gamepad on a CI runner, and no listening test. They are counted as
+skipped, never as passed. Every one of the 53 console journeys, the wall
+and backend tests, the six structure tests, the six data-contract tests,
+the input tests and the sound tests passed in real Chromium on desktop.
+
 ## Merge status
 
 **Not merged.** The brief requires all critical tests to pass and the evidence
@@ -267,21 +317,22 @@ to be reviewed first. At the time of writing:
 - the desktop project has completed: 59 passed, 12 failed on `28d73ff`
   (causes fixed in `8c94415`), 69 passed, 2 failed on `8c94415` (3DS and
   PS4, both fixed in `6f13eb5`), 71 passed, 0 failed of 71 on `6f13eb5`
-  (job `153319150470`), and **71 passed, 0 failed of 71 on `b401499`**
-  (job `153325417215`) with the report artifact uploaded (242,985 bytes);
-- the branch is `b401499` plus this documentation commit; `main` is
+  (job `153319150470`), 71 passed of 71 on `b401499` (job `153325417215`)
+  with the report artifact uploaded, 93 passed, 2 failed, 2 skipped of 97
+  on `9527469` (two test bugs fixed in `8fc8ffd`), and **95 passed,
+  0 failed, 2 skipped of 97 on `8fc8ffd`** (job `153368012057`) with the
+  report artifact uploaded (277,073 bytes);
+- the branch is `8fc8ffd` plus this documentation commit; `main` is
   untouched;
 - defect 1 (the home lists fixture games while its store reads the server)
-  and defect 2 (the chooser is unreachable; the product row boots on one
-  click) are still open. Defect 2 is the flow the wall was changed to on
-  request — a product pick boots the console with no chooser step — so it
-  is a design choice that contradicts the older audit text and needs the
-  user's decision rather than a silent fix;
-- the six priority consoles are still class C; the layout upgrades in
-  `CONSOLE_AUTHENTICITY_ROADMAP.md` are not built;
+  is **fixed** in `ad44a7c`; defect 2 (the chooser is unreachable; the
+  product row boots on one click) is still open by request and needs the
+  user's decision;
+- the six priority consoles are still class C; the layout defects listed
+  in the earlier comparison are fixed in `ad44a7c` and `8fc8ffd`, but no
+  capture-based upgrade to B is claimed;
 - the branch `feature/console-audit` is pushed and `main` is untouched.
 
-The tests and the report artifact are now in place. The remaining
-obstacles to a merge are defect 1 (the home lists fixture games while its
-store reads the server) and the unfinished authenticity upgrades; defect
-2 needs the user's decision.
+The tests and the report artifact are in place and defect 1 is closed.
+The remaining decision before a merge is defect 2 and whether the sprint
+is accepted as it stands.

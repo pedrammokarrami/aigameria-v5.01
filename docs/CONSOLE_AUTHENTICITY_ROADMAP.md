@@ -1,140 +1,131 @@
 # Console authenticity roadmap
 
-What this document is: the order of work for making the existing console
-environments more authentic, without adding consoles. It records what was
-done in this pass, what is still open, and the evidence gate that must be
-met before any of it reaches `main`.
+The order of work for making the existing console environments more
+authentic and their data honest, without adding consoles. This file
+records the Quality & Data Integrity sprint on `feature/console-audit`.
 
 **Branch:** `feature/console-audit`. **Rule:** no new consoles, no
-invented server data, no claim that is not backed by a real run.
+invented games or details, no claim that is not backed by a run.
+**Main:** untouched.
 
-## Where the audit stood when this pass started
+## Where the sprint started
 
-The first real desktop run of the suite (commit `28d73ff`, job
-`153307727206`) reported **59 passed, 12 failed** of 71:
+`feature/console-audit` at `8df71cf`, working tree clean, pushed. The
+suite passed 71 of 71 on desktop Chromium (`b401499`, job `153325417215`)
+and 8 of 8 on phone, with the report artifact uploaded.
 
-| Failed | Cause found |
-|---|---|
-| PS1–PS5, PSP, PS Vita, Wii, Dreamcast, Xbox 360 | the suite waited for `.console-env`, which those ten console roots do not carry (test bug) |
-| pcdesktop | `placeShell()` put the store's top at the bottom of the footer taskbar: 800px in an 800px console, height 0 (product bug) |
-| 3DS | not reproduced by hand that pass; left open |
+Two things were open and known: the home showed local fixture games while
+the store read the server, and the six priority homes carried the layout
+defects in `CONSOLE_REFERENCE_COMPARISON.md`.
 
-Three harness defects were also fixed in that pass: the summary mapped
-only `expected` to "passed" and printed "0 failed" over 12 failures; the
-shell form of `npx playwright test --reporter=…` swallowed the JSON
-report; the concurrency group cancelled the long desktop job.
+## 1. The data contract — done in `ad44a7c` (P0)
 
-## Mission 1 — close the CI cycle
+What was wrong: `console-themes/app.js` mounted every console with
+`gamesFor(entry.id)` — the local mock `games.json` — while the store read
+`/api/v1/games`. The wall search, History, Favourites and the Continue
+card read the fixtures too. On Atari 2600 the home listed four games and
+the store one click away said none exist.
 
-| Step | State |
-|---|---|
-| `8c94415` — `placeShell()` leaves a top bar below or a bottom bar above; suite waits on the os layer's mounted root; summary counts `unexpected` as failed | **done** |
-| Desktop rerun of `8c94415` (job `153307727206`) | **69 passed, 2 failed**: 3DS and PS4 |
-| 3DS cause | **found**: `.threeds-top::after` (inset gradient) painted over the Store button — `elementFromPoint` at the button returned `SECTION.threeds-top`; the button was visible and never clickable |
-| PS4 cause | **found**: not the store — `ArrowDown` (pressed by the suite to prove navigation) opens the game details card, which covers the top bar by design; the click was retried until the 90 s test timeout |
-| Fix `6f13eb5` | 3DS Store item placed beside the clock at z-index 1 above the gradient; the suite closes a details card only when the arrow keys opened one |
-| Rerun of `6f13eb5` | **done, passed**: desktop job `153319150470` — **71 passed, 0 failed, 0 flaky, 0 skipped of 71** in 5.6 m (6m 14s job); phone job `153319151004` passed (1m 5s) |
-| Artifact upload | **defect found in the passing log**: `upload-artifact` resolves paths from the repository root, not the job's `tests/console` working directory, so `reports/` and `test-results/` matched nothing and never uploaded. Path fixed; **confirmed on `b401499`**: desktop job `153325417215` passed 71 of 71 in 5.7 m and uploaded `console-test-report-desktop-chromium` (2 files, 242,985 bytes) |
-| Mirror hiccup | the run for `fb3fb7f` failed in the install step, before any test: apt got a 403 from `packages.microsoft.com`. The install now retries once |
+What changed:
 
-**Correction recorded:** the message of `8c94415` said the 3DS store opens
-normally. It does not; only the suite's wait was fixed there. The 3DS
-button bug is real and was fixed in `6f13eb5`.
+| Part | Before | Now |
+|---|---|---|
+| Home (`app.js`) | `gamesFor()` — fixtures always | `loadConsoleCatalog(entry)` |
+| Store (`console-store.js`) | `loadStore()` — server, or fixtures when asked | unchanged; is the source |
+| Wall search (`wall-search.js`) | `loadGames()` — fixtures | `loadEveryConsole()` |
+| History, Favourites, Continue | `gameById()` — fixtures | `findGame()` |
+| Details, Search, Library | read the env's `games` | same list the home got |
 
-**No new consoles** were added in any of these commits.
+`game-library/catalog-source.js` is the one source of truth. It calls
+`loadStore()` — the single place where the source is decided — and
+returns the games, whether the catalog is empty, the error, the source
+and the honest sentence. Fixtures are used only when `?fixtures=1` or
+`localStorage['aigameria.console.fixtures'] === 'on'`; in production every
+catalog is `source: 'server'` and every id is one the recorded answer has.
 
-## Mission 2 — the six priority consoles
+An empty console is honest: a console with no server platform (PS1, PS2,
+PS3, PSP, PS Vita, Wii, Wii U, Dreamcast, the NES family, Sega, Atari,
+historical) mounts empty and says "No … games are on the AIGAMERIA server
+yet." The 43 console-kit homes show a "No games yet" card with that
+sentence and a Try again button; the six bespoke homes show the same card
+(`console-empty.js/.css`); app.js holds one notice for every console
+while it is open. A failed read shows "The AIGAMERIA server could not be
+read (…)" and Try again; the stores have the same Try again button,
+which forgets the cached answer and reads the server again. Detail pages
+hide the fields the server does not give.
 
-Priority order: PS2, PS3, PS4, Xbox 360, Wii, PS1. The comparison against
-documented characteristics is in `CONSOLE_REFERENCE_COMPARISON.md`; every
-one of the six is class C. Only the PS4 duplication and its orphaned label
-are fixed so far (`2119676`); the rest of the defects below are open.
+## 2. The six priority homes — done in `ad44a7c`
 
-| Console | What is right | Open defect to fix | Result of the fix |
+| Console | Defect (measured) | Change | Grade |
 |---|---|---|---|
-| **Xbox 360** | blade stack, vertical tabs, list rows, green accent, three switchable dashboards | none found | keep, do not touch |
-| **PS2** | cubes, icon row, browser list, wordmark, clock | the right half of 1280×800 is empty — the list sits in a left-leaning column | a two-column disc card grid that fills the width |
-| **PS3** | XMB category row, falling column, month hue, clock, details | no wave background — the signature motion of the XMB is absent | a slow ribbon background behind the XMB |
-| **PS4** | single tile row, raised selection, bottom info strip with Play, theme wash | each tile's title is drawn twice (cover art and caption); `GAMES 6` floats at the far left, away from the centred row | **fixed in `2119676`**: caption removed, shelf head centred; the empty upper-left quadrant remains |
-| **Wii** | 4×3 channel grid, Disc Channel first, Mii, clock and date, glove pointer | placeholder `—` on every tile; bottom-left button repeats `Wii` instead of the options glyph; Store item sits above the clock | no placeholder glyph; options glyph; Store beside the clock |
-| **PS1** | navy ground, `MAIN MENU` column, CD player and memory card, disc list | lower half of the screen is empty; menu icons are text rows, not the large beveled icons | menu anchored low with large icons |
+| **PS1** | rows ended at 49% of the CD panel; lower half bare | taller rows, 48×60 disc cover, 15px title | C |
+| **PS2** | disc rows spanned 1206px but ended at 43% of the browser panel (an earlier note said right half; measuring showed bottom) | `grid-auto-rows: minmax(92px, 1fr)`, `align-content: stretch`, 64×84 cover, empty fields dropped | C |
+| **PS3** | the wave was missing — only radial glows | `.xmb-wave`: three translucent ribbons, animated, stopped under reduced motion | C |
+| **PS4** | duplicate caption and orphaned `GAMES 6` (fixed in `2119676`); no regression | checked by structure tests | C |
+| **Xbox 360** | none found — strongest of the six | no layout change; structure and dashboard switch tested | C |
+| **Wii** | Store above the clock; "Wii" repeated on Options; dash bar on every tile | Store left of the clock; wrench SVG; dash removed from `cover-art.js` | C |
 
-Two of these are shared chrome, not per-console work:
+**No grade was raised to B.** A B needs a comparison against a real
+capture, and no firmware capture is stored or taken. B is not claimed.
 
-1. **The `—` placeholder glyph** on cover art when a game has no kicker —
-   seen on Wii and on the Series cards; fix it once in
-   `game-library/cover-art.js`.
-2. **The Store item's position** — `console-store.js` inserts it before
-   whatever holds the clock; it lands at the centre of the bar on PS1,
-   PS2 and PS3 and above the clock on Wii. Fix it once by placing the
-   item in the clock's own group where there is one.
+## 3. Reference-based tests — written in `9527469`
 
-## Mission 3 — reference-based visual tests
+- `tests/console/tests/integrity.spec.js`: no `games.json` id appears in
+  any of the 53 production catalogs; every production id is one the
+  recorded answer has; PS2 home and store both say the server has no PS2
+  games; PS4 home titles and store ids equal the catalog source; the wall
+  search finds a server game and not a fixture; fixtures appear only with
+  `?fixtures=1`; a failed read shows the error and Try again re-reads it.
+- `tests/console/tests/structure.spec.js`: the six homes against
+  documented structure — main parts in order, signature controls,
+  duplicates, selection, a hit-test that no decorative layer covers a
+  control, and the PS3 wave present with a running animation.
 
-Not built yet. The acceptance suite checks behaviour, broken images and
-sideways overflow; it does not check that a home looks like the console it
-names. Since no capture may be stored, the tests must assert documented
-structure, measured from the DOM and not from an image:
+Firmware captures are not stored (`license-audit.md`); the structure
+tests measure the DOM against documented characteristics.
 
-1. PS1: a `MAIN MENU` list and a disc panel beside it; selected row carries
-   `is-selected` and `aria-current`.
-2. PS2: the icon row above the disc list in the DOM order, at least two
-   icons, the first disc card starting at the top.
-3. PS3: the category row is horizontal (all categories share one line
-   within a few pixels) and the active category's items fall beneath it.
-4. PS4: the tiles share one row (one y value), the selected tile is
-   raised, and the info strip carries Play and the selected title.
-5. Xbox 360: three switch buttons; the active dashboard's blade tabs sit
-   left, centre and right of the open blade; `Tab` changes the dashboard.
-6. Wii: 12 channel slots, Disc Channel in slot 1, the hand pointer inside
-   the first selected tile's box.
-7. No home draws a `—` placeholder glyph.
+## 4. Sound and input — written in `9527469`
 
-They run in the same Playwright project as the console suite; they need no
-network and no capture.
+| Check | Kind | Result |
+|---|---|---|
+| Arrow keys move the selection on the six, focus stays | automated, real keyboard events | in CI |
+| Synthetic gamepad (injected into `navigator.getGamepads`) moves PS2's selection | automated, **synthetic — proves the poll code, not hardware** | in CI |
+| Physical gamepad | **NOT TESTED** — no controller on a CI runner; skipped, reported as NOT TESTED | not a pass |
+| Boot chime starts its oscillators (fake AudioContext counts them) | automated counter | in CI |
+| Muted boot starts no oscillator | automated | in CI |
+| No Web Audio: console boots with no error | automated | in CI |
+| How the chime sounds to a person | **NOT TESTED** — nothing is heard in CI | not a pass |
 
-## Mission 4 — sound and input validation
+## 5. Acceptance
 
-Not started. What exists: `console-boot/sound.js` (Web Audio chimes,
-mute flag), `console-themes/input.js` (55 ms gamepad poll, 0.55 stick
-deadzone), `padmap.js`, `pad-test.js`. What is missing:
+- Desktop run of `9527469` (job `153357902237`): 93 passed, 2 failed,
+  2 skipped of 97 — both failures were test bugs (PS4 store ids counted a
+  featured game twice; the Wii grid marks focus `is-active`).
+- **Desktop run of `8fc8ffd` (job `153368012057`, 9.8 m): 95 passed,
+  0 failed, 0 flaky, 2 skipped of 97**, report artifact uploaded (2 files,
+  277,073 bytes, ID 16992527389). Phone job `153368012609` passed
+  (1 m 2 s). The two skipped are the recorded NOT TESTED items.
+- `8fc8ffd` also moved the Store item beside the clock on PS1, PS2 and
+  PS3, closing the last shared chrome item.
 
-1. No test that a key repeat or a held key leaves the home consistent
-   (for example arrow held across a boundary).
-2. No test that a gamepad press reaches a console env rather than the wall
-   once the env is active; the audit proved this by hand, not in CI.
-3. The chime code is never exercised without an `AudioContext`; a browser
-   without Web Audio must not throw on boot. A unit test would prove it.
-4. The pad's `rb` opens the store only while no dialog is open (`canOpen`);
-   no test covers that guard.
+**Not merged.** `main` is untouched.
 
-## Mission 5 — backend metadata extension
+## Remaining, with priority and reason
 
-The server returns 200 games with 8 fields. The store adapter already
-fills a field only when the server gives it and hides it otherwise. No
-server change was made in this pass and no field was invented. The
-backward-compatible extension is written in `CONSOLE_BACKEND_AUDIT.md`
-under "Proposed metadata extension".
+| Priority | Item | Why it is open |
+|---|---|---|
+| **P1** | The "unreachable chooser" stands | the product row boots on one click by request; the older audit text calls it a defect — needs your decision |
+| **P1** | PSP, PS Vita and Dreamcast show only the app notice when empty, not an in-home empty card | the four non-priority bespoke homes were not given `console-empty` |
+| **P1** | No capture-based comparison (B grade) | firmware captures are not ours to store; an original-capture baseline ticket exists (`f2086db5`) |
+| **P2** | PS1 uses text rows, not the large round menu icons | design work; keeps PS1 at C |
+| **P2** | Per-console sounds (ticket `48e1cd04`) | the chime is one boot chord per console; move/select/back/store sounds are not built |
+| **P2** | Media and settings rows (ticket `3a37e7fe`), profiles and saves (`7c5a8cb9`) | separate roadmap tickets, not part of this sprint |
+| **P2** | Backend metadata (description, publisher, developer, release date, price, screenshots, `cover_url`) | design in `CONSOLE_BACKEND_AUDIT.md`; no server change made and none invented |
+| **P3** | The uploaded artifact is ~90 MB on a failing run (videos and traces of all tests); a passing run is 277 KB | consider uploading test-results only on failure |
 
-## Mission 6 — evidence and merge gate
+## Merge gate — ready to propose
 
-| Deliverable | State |
-|---|---|
-| `docs/CONSOLE_REFERENCE_COMPARISON.md` | written this pass |
-| `docs/CONSOLE_AUTHENTICITY_ROADMAP.md` | this file |
-| `docs/CONSOLE_ACCEPTANCE_REPORT.md` results section | updated with the `8c94415` desktop numbers (69 passed, 2 failed); must be updated again with the `6f13eb5` result |
-| Interaction audit | still records the hand pass on `e146a8c`; the new CI numbers belong in the acceptance report until the desktop run is green |
-| Screenshots | six homes, 1280×800, in the chat scratchpad; names in the comparison |
-| Backend data contract | `CONSOLE_BACKEND_AUDIT.md`, with the proposed extension |
-
-**Merge gate — tests met, evidence pending.** Do not merge
-`feature/console-audit` into `main` until:
-
-1. ~~the desktop job passes all tests with 0 failed and 0 flaky~~ — met on
-   `6f13eb5` (71 of 71);
-2. ~~the report artifact actually uploads once with the fixed path~~ —
-   met on `b401499` (2 files, 242,985 bytes);
-3. the two open high-severity defects (home-versus-store fixtures, and
-   the unreachable chooser) are either fixed or explicitly accepted.
-
-`main` is untouched; `feature/console-audit` is pushed.
+Tests pass with 0 failed and 0 flaky on desktop and phone, the report
+artifact uploads, and the P0 data contradiction and the six layout defects
+are fixed and covered by tests. **A proposal only; waiting for your word
+to merge.**

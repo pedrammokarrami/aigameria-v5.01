@@ -56,10 +56,14 @@ keeps it there.
 | A large, nearly empty upper and lower screen, the menu anchored low with big icons | the menu and list sit mid-screen; the lower third is empty | partial |
 | Large round menu icons from the original menu | text rows with small glyphs (`◉`, `▣`) | **missing** |
 
-**Observed defects:** the lower half of the 1280×800 screen is empty; the
-Store item is inserted at the centre of the top bar rather than beside the
-clock (`console-store.js` inserts it before whatever holds the clock, and
-PS1's bar is a flex row with two ends).
+**Observed defects:** the lower half of the 1280×800 screen is empty (rows
+ended at y≈432 of a 749px panel); the Store item is inserted at the centre
+of the top bar rather than beside the clock (`console-store.js` inserts it
+before whatever holds the clock, and PS1's bar is a flex row with two ends).
+
+**Fixed in `ad44a7c`:** taller rows (16px padding, 48×60 disc cover,
+15px title) — the rows now reach ≥75% of the panel's height, checked by
+`structure.spec.js`.
 
 **Class: C.** The palette, the vocabulary and the two-pane structure are
 right for the era; the icon treatment is not.
@@ -72,14 +76,19 @@ right for the era; the icon treatment is not.
 | A row of crystal-blue icons above the disc list: Browser, System Configuration | `Browser` and `System Configuration` icon buttons above the browser panel | matches |
 | The disc list headed `BROWSER`, discs listed as rows with art, genre, year and size | `BROWSER · 6 DISCS` with six disc rows | matches |
 | The `PlayStation 2` wordmark top-left, clock top-right | both present | matches |
-| A full screen of content — the real browser fills the width with its card list | the list occupies the left half and the right half is empty | **does not match** |
+| A full screen of content — the real browser fills the width with its card list | the two-column grid spans the full 1206px, but its three rows ended at y≈440 of the 749px browser panel | partial |
 
-**Observed defects:** on 1280×800 the six disc rows end around x≈700 and
-the whole right half of the screen is bare; the content sits in a narrow,
-left-heavy column.
+**Observed at 1280×800 (measured):** body 22–1258, browser panel 163–764,
+disc grid 37..1243 wide — the grid does span the width — and its rows at
+y 202–440, leaving the **lower** ~320px bare. (An earlier note in this
+file said the right half was bare; measuring the DOM showed that was
+wrong — the gap was bottom, not right.) The list ends on a small, left
+aligned text block in each 599px card.
 
-**Class: C.** Closest-in-vocabulary of the PlayStation homes; the density
-is the gap.
+**Fixed in `ad44a7c`:** the grid rows share the panel's height
+(`grid-auto-rows: minmax(92px, 1fr)`, `align-content: stretch`), the cards
+are taller with a 64×84 disc cover, and the meta line drops empty fields.
+**Class: C.**
 
 ## PS3 — the XMB
 
@@ -87,16 +96,17 @@ is the gap.
 |---|---|---|
 | A horizontal row of category icons crossing the screen, one column active | `Music`, `Video`, `Game`, `Search`, `Network`, `PlayStation Network`, `Friends` across the frame | matches |
 | The active category's items falling down a column beneath it | the `Game` column holds the PS3-only library as a vertical list | matches |
-| The wave: the translucent ribbon that flows across the XMB background | a radial glow, no wave | **missing** |
+| The wave: the translucent ribbon that flows across the XMB background | was a radial glow with no wave element | **was missing** |
 | A clock at the top right, the theme hue by month | date and time top right, `--xmb-hue` by month | matches |
 | The selected item's details in a card with its icon | details layer with title, meta, body, grid | matches |
 | Game search reachable from Search (or `/`) | `/` and `s` open the search layer | matches |
 
-**Observed defects:** no wave — what the XMB is best known for is absent;
-the selected column is at the centre of a plain glow.
+**Fixed in `ad44a7c`:** `.xmb-wave` (three translucent ribbons) is now in
+the XMB background, animated with `xmb-wave-a/b/c` and stopped under
+`prefers-reduced-motion`.
 
-**Class: C.** The information architecture is right; the signature motion
-is missing.
+**Class: C.** The information architecture is right; the wave is now
+present and its animation is judged only from the DOM — no capture.
 
 ## PS4 — the home row
 
@@ -182,21 +192,28 @@ glyph the Series home was marked down for; the bottom-left button repeats
 the word `Wii` instead of the options glyph; the Store item sits above
 the clock rather than beside it.
 
-**Class: C.** The menu, the hand and the Mii are right; the dash and the
-duplicate `Wii` are the visible flaws.
+**Fixed in `ad44a7c`:** the options button draws a wrench; the Store item
+is placed left of the clock; the decorative dash bar is removed from
+`cover-art.js` for every console.
 
-## The gap list these six share
+**Class: C — not raised.** The menu, the hand and the Mii were already
+right; the fixes close the defects but no capture exists to compare
+against, so no higher grade is claimed.
 
-1. The cover art draws a `—` placeholder at the top-left of a tile when a
-   game has no short kicker: visible on every Wii tile and on the Series
-   cards.
+## The gap list these six share — status after `ad44a7c`
+
+1. ~~The cover art draws a `—` placeholder at the top-left of a tile~~ —
+   the 52×5 bar is removed from `game-library/cover-art.js`.
 2. The Store item is inserted *before whatever holds the clock*: beside it
-   on PS4 and Xbox 360, at the centre of the bar on PS1, PS2 and PS3, and
-   above it on Wii.
-3. PS4 repeats each tile's title, PS2 leaves the right half bare, PS1
-   leaves the lower half bare — density and duplication, not palette.
-4. The PS3 XMB has no wave, which is the one thing the XMB is known for.
+   on PS4 and Xbox 360 now, and beside it on Wii after the fix; it is still
+   at the centre of the bar on PS1, PS2 and PS3 — **open**, a shared fix
+   in `console-store.js`.
+3. ~~PS4 repeats each tile's title, PS2 leaves the lower half bare, PS1
+   leaves the lower half bare~~ — **fixed** (PS4 caption removed; PS2 and
+   PS1 rows share the panel's height).
+4. ~~The PS3 XMB has no wave~~ — **fixed**: three animated ribbons.
 
-None of these is fixed by adding another console, and none is a
-licensed-source question. They are layout and chrome work, listed in
+Also fixed: the 3DS Store button (covered by `.threeds-top::after`) in
+`6f13eb5`. None of these is fixed by adding another console, and none is
+a licensed-source question. The remaining items are listed in
 `CONSOLE_AUTHENTICITY_ROADMAP.md`.

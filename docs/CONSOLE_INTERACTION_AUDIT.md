@@ -103,3 +103,27 @@ polling code) all drive the wall correctly, the store opens and closes, and the
 empty state is honest. The two things that matter and are missing are **real
 hardware** and **the generation/model step**, and the one thing that should be
 fixed before anything else is the home-versus-store contradiction.
+
+## Addendum after `ad44a7c` and `9527469` — sound and input checks in CI
+
+What this adds is automated coverage of the code paths; it does not replace
+a person at a device, and nothing below is a listening test.
+
+| Check | Kind | Status |
+|---|---|---|
+| Arrow keys move the selection on PS1, PS2, PS3, PS4, Xbox 360 and Wii | automated, real key events, development fixtures | run in CI (`input.spec.js`) |
+| Focus stays inside the view after the move | automated | run in CI |
+| A **synthetic** gamepad injected into `navigator.getGamepads()` moves the PS2 selection | automated, **synthetic — proves the app's poll code, not hardware** | run in CI |
+| A physical gamepad or Bluetooth controller | **NOT TESTED** — skipped and reported as NOT TESTED | not a pass |
+| Analog stick and triggers | **NOT TESTED** here; the audit's hand pass covered the d-pad buttons only | not a pass |
+| The boot chime asks the Web Audio API for oscillators | automated with a counting fake `AudioContext` | run in CI (`sound.spec.js`) |
+| A muted boot starts no oscillator | automated | run in CI |
+| No Web Audio in the browser: the console still boots with no error | automated | run in CI |
+| How the chime sounds on real speakers | **NOT TESTED** — no audio is heard in CI | not a pass |
+
+The home-versus-store contradiction recorded above as defect 1 is closed in
+`ad44a7c`: the home, the store, wall search, History, Favourites and the
+Continue card now read one source (`game-library/catalog-source.js`), the
+server in production. Defect 2 (the generation/model chooser is unreachable)
+stands: the product row boots on one click by request, so it needs a product
+decision rather than a silent fix.
