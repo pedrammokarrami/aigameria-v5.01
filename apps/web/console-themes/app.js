@@ -209,9 +209,68 @@ async function handlePower(entry, startGameId = null) {
     };
   };
 
+  // A console's own startup video, if a licensed file is supplied, plays in
+  // the boot layer with its audio, aspect ratio and a Skip button; without
+  // one the reconstructed startup runs and is labelled as such.
+  async function probeBootVideo(id) {
+    try {
+      const url = `./console-boot/videos/${encodeURIComponent(id)}.mp4`;
+      const response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      const type = response.headers.get('content-type') || '';
+      return response.ok && type.startsWith('video/') ? url : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function playBootVideo(layer, url) {
+    return new Promise((resolve) => {
+      layer.innerHTML = '';
+      const video = document.createElement('video');
+      video.className = 'boot-video';
+      video.src = url;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.muted = isMuted();
+      video.setAttribute('playsinline', '');
+      const skip = document.createElement('button');
+      skip.type = 'button';
+      skip.className = 'boot-skip';
+      skip.textContent = 'Skip';
+      let done = false;
+      const finish = (played) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try {
+          video.pause();
+        } catch (error) {
+          /* the element may already be gone */
+        }
+        resolve(played);
+      };
+      // A video that never ends must not trap the visitor.
+      const timer = window.setTimeout(() => finish(false), 30000);
+      video.addEventListener('ended', () => finish(true));
+      video.addEventListener('error', () => finish(false));
+      skip.addEventListener('click', () => finish(true));
+      layer.appendChild(video);
+      layer.appendChild(skip);
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
+    });
+  }
+
   let ran = false;
   try {
-    ran = await runBoot(bootLayer, entry, { muted: isMuted(), subscribePad });
+    const videoUrl = await probeBootVideo(entry.id);
+    if (videoUrl && (await playBootVideo(bootLayer, videoUrl))) {
+      document.body.dataset.bootSource = 'video';
+      ran = true;
+    } else {
+      document.body.dataset.bootSource = 'synth';
+      ran = await runBoot(bootLayer, entry, { muted: isMuted(), subscribePad });
+    }
   } catch (error) {
     ran = false;
   } finally {
