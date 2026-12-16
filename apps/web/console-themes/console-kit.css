@@ -6,8 +6,13 @@
 .console-env {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  /* clip, not hidden: hidden still makes this a scroll container, so a
+     decorative child wider than the root let focus() scroll the whole home
+     sideways. clip refuses to scroll at all. */
+  overflow: clip;
+  overflow-clip-margin: 0;
   outline: none;
+  overscroll-behavior: none;
   -webkit-user-select: none;
   user-select: none;
 }

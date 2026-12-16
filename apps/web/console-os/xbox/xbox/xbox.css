@@ -16,16 +16,14 @@
   --ck-radius: 4px;
 }
 
-/* The signature band: one wide green arc behind everything. */
+/* The signature band: one wide green arc behind everything. It is kept to
+   the root's own box: a wider box made the container scrollable, and focusing
+   a button then slid the whole home sideways. */
 .xbx-band {
   position: absolute;
-  top: 34%;
-  left: -18%;
-  width: 136%;
-  height: 46vh;
-  border-radius: 50%;
+  inset: 0;
   background:
-    radial-gradient(ellipse at 50% 120%, rgba(96, 220, 112, 0.34) 0%, rgba(40, 130, 60, 0.16) 42%, rgba(5, 10, 6, 0) 72%);
+    radial-gradient(ellipse 78% 62% at 50% 96%, rgba(96, 220, 112, 0.34) 0%, rgba(40, 130, 60, 0.16) 42%, rgba(5, 10, 6, 0) 72%);
   filter: blur(2px);
   pointer-events: none;
   animation: xbx-breathe 9s ease-in-out infinite;
