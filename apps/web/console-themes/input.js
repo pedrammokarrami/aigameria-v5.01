@@ -5,6 +5,7 @@
 // their standard positions.
 
 import { padKey, padMapFor, PAD_ACTIONS } from './padmap.js';
+import { playCue } from '../console-boot/sound.js';
 
 const FIXED_BUTTONS = {
   x: [2],
@@ -70,6 +71,11 @@ export function createGamepadNav(onEvent, { interval = 55 } = {}) {
       if (!state) {
         held.set(name, { at: now, repeated: false });
         onEvent({ type: 'press', name });
+        // A pad button inside a console's home plays its cue; the wall has
+        // no active console, so the wall stays silent here.
+        if (name === 'a' || name === 'start') playCue('select');
+        else if (name === 'b' || name === 'back') playCue('back');
+        else if (REPEATING.has(name)) playCue('move');
       } else if (REPEATING.has(name)) {
         const wait = state.repeated ? REPEAT_RATE : REPEAT_DELAY;
         if (now - state.at >= wait) {

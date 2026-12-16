@@ -3,7 +3,7 @@
 // take effect at once; every module that checks a preference asks here so
 // the settings sheet and the rest of the console agree on one value.
 
-import { isMuted, setMuted } from '../console-boot/sound.js';
+import { isMuted, setMuted, volume, setVolume } from '../console-boot/sound.js';
 
 const MOTION_KEY = 'aigameria.console.motion';
 const TOUCH_KEY = 'aigameria.console.touch';
@@ -59,6 +59,15 @@ export function soundOn() {
 
 export function setSound(on) {
   setMuted(!on);
+}
+
+// Volume of the startup chime and the console menu cues, 0..1.
+export function volumeLevel() {
+  return volume();
+}
+
+export function setVolumeLevel(level) {
+  return setVolume(level);
 }
 
 export function touchControlsOn() {

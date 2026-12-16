@@ -63,6 +63,168 @@ const NOTE_SETS = {
 
 let audioContext = null;
 
+// Volume and the first interaction ---------------------------------------
+
+const VOLUME_KEY = 'aigameria.console.volume';
+const DEFAULT_VOLUME = 0.7;
+
+export function volume() {
+  try {
+    const raw = Number(localStorage.getItem(VOLUME_KEY));
+    return Number.isFinite(raw) && raw >= 0 ? Math.min(1, raw) : DEFAULT_VOLUME;
+  } catch (error) {
+    return DEFAULT_VOLUME;
+  }
+}
+
+export function setVolume(value) {
+  const next = Math.max(0, Math.min(1, Number(value) || 0));
+  try {
+    localStorage.setItem(VOLUME_KEY, String(next));
+  } catch (error) {
+    /* the level is kept for this visit only */
+  }
+  return next;
+}
+
+// Browser autoplay rules: no sound starts before the visitor's first
+// interaction — a key, a pointer, a touch or a pad button. A console whose
+// audio cannot play keeps working silently.
+let interacted = false;
+
+export function hasInteracted() {
+  return interacted;
+}
+
+export function noteInteraction() {
+  interacted = true;
+}
+
+// Per-console menu sounds: each console's own notes, synthesised here — no
+// audio file is loaded and nothing is presented as a recording. Every cue is
+// distinct because each console has its own note set (NOTE_SETS): move is one
+// short blip, select two rising notes, back two falling notes, store three.
+
+const CUE_SPECS = {
+  move: { notes: [2], stagger: 0, duration: 0.07, gain: 0.16, type: 'sine' },
+  select: { notes: [1, 2], stagger: 0.03, duration: 0.16, gain: 0.2, type: 'triangle' },
+  back: { notes: [2, 0], stagger: 0.035, duration: 0.14, gain: 0.18, type: 'sine' },
+  store: { notes: [2, 3, 4], stagger: 0.05, duration: 0.28, gain: 0.16, type: 'triangle' },
+};
+
+let activeConsole = '';
+let prepared = { kind: '', cues: {} };
+let busyUntil = 0;
+
+export function activeConsoleId() {
+  return activeConsole;
+}
+
+// Only the chosen console is prepared: its cue notes are built here and the
+// previous console's are dropped.
+export function prepareConsole(consoleId) {
+  const notes = NOTE_SETS[consoleId];
+  if (!Array.isArray(notes) || !notes.length) {
+    prepared = { kind: '', cues: {} };
+    return false;
+  }
+  const pick = (index) => notes[Math.min(notes.length - 1, Math.max(0, index))];
+  const cues = {};
+  Object.keys(CUE_SPECS).forEach((name) => {
+    const spec = CUE_SPECS[name];
+    const voices = spec.notes.map((noteIndex, position) => ({
+      frequency: pick(noteIndex) * (name === 'move' ? 2 : 1),
+      offset: position * spec.stagger,
+      type: spec.type,
+    }));
+    const span = spec.duration + (voices.length - 1) * spec.stagger;
+    cues[name] = { duration: span, gain: spec.gain, voices };
+  });
+  prepared = { kind: consoleId, cues };
+  return true;
+}
+
+// The console whose boot and home are open; leaving it clears what was
+// prepared for it.
+export function setActiveConsole(consoleId) {
+  const next = consoleId ? String(consoleId) : '';
+  if (next === activeConsole) return;
+  activeConsole = next;
+  if (!next || prepared.kind !== next) prepared = { kind: '', cues: {} };
+}
+
+// One cue at a time: a cue starts only after the previous one has ended, so
+// two never overlap. Stays silent (returns false) when muted, without Web
+// Audio, before the first interaction or outside a console's home.
+export function playCue(name, consoleId = activeConsole) {
+  if (isMuted() || !hasInteracted() || !consoleId) return false;
+  if (typeof document !== 'undefined' && document.body && document.body.dataset.view !== 'os') return false;
+  const audio = context();
+  if (!audio) return false;
+  if (prepared.kind !== consoleId) prepareConsole(consoleId);
+  const plan = prepared.cues[name];
+  if (!plan) return false;
+  const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const startMs = Math.max(nowMs, busyUntil);
+  // The next cue waits until this one's last oscillator has stopped.
+  busyUntil = startMs + plan.duration * 1000 + 70;
+  const start = audio.currentTime + (startMs - nowMs) / 1000;
+  const level = volume();
+  plan.voices.forEach((voice, index) => {
+    tone(audio, audio.destination, {
+      frequency: voice.frequency,
+      type: voice.type,
+      start: start + voice.offset,
+      attack: 0.01,
+      hold: Math.max(0.005, plan.duration - 0.09),
+      release: 0.08,
+      gain: Math.min(0.4, (plan.gain * level) / (index + 1.2)),
+    });
+  });
+  return true;
+}
+
+// The first interaction of any kind is what allows audio; inside a console
+// arrows move, Enter or a click selects, Escape or a back control backs out
+// and the Store item plays the store cue.
+if (typeof window !== 'undefined') {
+  const mark = () => noteInteraction();
+  ['pointerdown', 'keydown', 'touchstart'].forEach((type) =>
+    window.addEventListener(type, mark, { capture: true, passive: true })
+  );
+  window.addEventListener(
+    'keydown',
+    (event) => {
+      if (!activeConsole || event.repeat) return;
+      const target = event.target;
+      if (target && /^(INPUT|TEXTAREA)$/.test(target.tagName)) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        playCue('move');
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        playCue('select');
+      } else if (event.key === 'Escape' || event.key === 'Backspace') {
+        playCue('back');
+      }
+    },
+    true
+  );
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!activeConsole) return;
+      const target = event.target;
+      if (!target || !target.closest) return;
+      const kind = target.closest('.env-store')
+        ? 'store'
+        : target.closest('[data-act="back"], [data-ck="back"], [data-close]')
+          ? 'back'
+          : 'select';
+      playCue(kind);
+    },
+    true
+  );
+}
+
 export function isMuted() {
   try {
     return localStorage.getItem(MUTE_KEY) === '1';
@@ -86,6 +248,7 @@ export function toggleMuted() {
 }
 
 function context() {
+  if (!interacted) return null;
   if (!audioContext) {
     const Ctor = window.AudioContext || window.webkitAudioContext;
     if (!Ctor) return null;
@@ -117,13 +280,13 @@ function tone(audio, destination, { frequency, type = 'sine', start, attack, hol
 
 // A warm, slow swell with a high shimmer: original, not sampled.
 export function playBootChime(kind = 'ps5') {
-  if (isMuted()) return;
+  if (isMuted() || !hasInteracted()) return;
   const audio = context();
   if (!audio) return;
   const now = audio.currentTime;
   const master = audio.createGain();
   master.gain.setValueAtTime(0.0001, now);
-  master.gain.exponentialRampToValueAtTime(0.42, now + 0.7);
+  master.gain.exponentialRampToValueAtTime(0.42 * Math.max(0.05, volume()), now + 0.7);
   master.gain.exponentialRampToValueAtTime(0.0001, now + 3.9);
   master.connect(audio.destination);
 

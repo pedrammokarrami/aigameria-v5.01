@@ -5,6 +5,8 @@
 import {
   soundOn,
   setSound,
+  volumeLevel,
+  setVolumeLevel,
   reducedMotion,
   setReducedMotion,
   touchControlsOn,
@@ -42,6 +44,17 @@ export function createWallSettings({ root, onChange, onTestPad, onRestore }) {
               <span class="wsg-switch-track" aria-hidden="true"><i></i></span>
               <span class="wsg-switch-label">Off</span>
             </button>
+          </div>
+          <div class="wsg-row">
+            <div class="wsg-text">
+              <strong>Volume</strong>
+              <span>Chimes and menu sounds on every console</span>
+            </div>
+            <div class="wsg-volume">
+              <button class="wsg-action" type="button" data-wsg-volume="-1" aria-label="Lower the volume">&#8722;</button>
+              <span class="wsg-volume-value" aria-live="polite">70%</span>
+              <button class="wsg-action" type="button" data-wsg-volume="1" aria-label="Raise the volume">+</button>
+            </div>
           </div>
           <div class="wsg-row">
             <div class="wsg-text">
@@ -128,6 +141,7 @@ export function createWallSettings({ root, onChange, onTestPad, onRestore }) {
   const fileInput = overlay.querySelector('.wsg-file');
   const switches = {
     sound: overlay.querySelector('[data-wsg-toggle="sound"]'),
+    volumeValue: overlay.querySelector('.wsg-volume-value'),
     motion: overlay.querySelector('[data-wsg-toggle="motion"]'),
     touch: overlay.querySelector('[data-wsg-toggle="touch"]'),
     attract: overlay.querySelector('[data-wsg-toggle="attract"]'),
@@ -155,8 +169,13 @@ export function createWallSettings({ root, onChange, onTestPad, onRestore }) {
     if (label) label.textContent = on ? 'On' : 'Off';
   }
 
+  function paintVolume() {
+    if (el.volumeValue) el.volumeValue.textContent = `${Math.round(volumeLevel() * 100)}%`;
+  }
+
   function refresh() {
     Object.keys(switches).forEach(paintSwitch);
+    paintVolume();
     statusEl.textContent = '';
   }
 
@@ -267,6 +286,14 @@ export function createWallSettings({ root, onChange, onTestPad, onRestore }) {
     const toggleButton = target.closest('[data-wsg-toggle]');
     if (toggleButton) {
       toggle(toggleButton.dataset.wsgToggle);
+      return;
+    }
+    const volumeButton = target.closest('[data-wsg-volume]');
+    if (volumeButton) {
+      const step = Number(volumeButton.dataset.wsgVolume) * 0.1;
+      setVolumeLevel(Math.max(0, Math.min(1, volumeLevel() + step)));
+      paintVolume();
+      if (typeof onChange === 'function') onChange('volume', volumeLevel());
       return;
     }
     const actionButton = target.closest('[data-wsg-action]');

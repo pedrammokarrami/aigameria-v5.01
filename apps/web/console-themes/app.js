@@ -5,7 +5,7 @@
 import { ConsoleWall } from './wall.js';
 import { createGamepadNav } from './input.js';
 import { runBoot, hasBoot } from '../console-boot/boot.js';
-import { isMuted } from '../console-boot/sound.js';
+import { isMuted, prepareConsole, setActiveConsole } from '../console-boot/sound.js';
 import { mountPs5 } from '../console-os/playstation/ps5/ps5.js';
 import { mountPs4 } from '../console-os/playstation/ps4/ps4.js';
 import { mountPs3 } from '../console-os/playstation/ps3/ps3.js';
@@ -171,6 +171,7 @@ function teardownEnvironment() {
 
 function restoreWall(consoleId) {
   teardownEnvironment();
+  setActiveConsole('');
   if (catalogNotice) {
     catalogNotice = '';
     showNotice('');
@@ -184,6 +185,9 @@ async function handlePower(entry, startGameId = null) {
   if (booting) return;
   booting = true;
   currentEntry = entry;
+  // Only this console's own cue notes are prepared for its stay open.
+  setActiveConsole(entry.id);
+  prepareConsole(entry.id);
   showNotice('');
   setView('boot');
   bootLayer.hidden = false;
