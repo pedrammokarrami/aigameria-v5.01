@@ -20,24 +20,13 @@ export function createWallProducts({ root, entries, onPick, onLeave, onSearch, o
     return root.dataset.screen === 'products';
   }
 
+  // The focused console is highlighted in the collection; the rest wait dimmer.
   function layout() {
-    const slot = window.innerWidth < 700
-      ? Math.max(128, window.innerWidth * 0.34)
-      : Math.max(120, Math.min(220, window.innerWidth * 0.165));
     view.querySelectorAll('.product-mark').forEach((button, position) => {
-      let offset = position - index;
-      if (offset > list.length / 2) offset -= list.length;
-      if (offset < -list.length / 2) offset += list.length;
-      const distance = Math.abs(offset);
-      const on = offset === 0;
-      const scale = on ? 1.26 : Math.max(0.44, 0.72 - Math.max(0, distance - 1) * 0.1);
-      const dim = on ? 1 : Math.max(0.12, 0.5 - Math.max(0, distance - 1) * 0.12);
+      const on = position === index;
       button.classList.toggle('is-selected', on);
       button.setAttribute('aria-selected', String(on));
       button.tabIndex = on ? 0 : -1;
-      button.style.transform = `translate(-50%, -50%) translateX(${offset * slot}px) scale(${scale})`;
-      button.style.opacity = String(dim);
-      button.style.zIndex = String(20 - distance);
     });
   }
 

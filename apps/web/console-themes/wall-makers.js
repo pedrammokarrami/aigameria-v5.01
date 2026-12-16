@@ -29,24 +29,13 @@ export function createWallMakers({ root, catalog, onPick }) {
     return root.dataset.screen === 'makers';
   }
 
-  // The focused mark sits in the middle of the lit stage, enlarged with its
-  // glow; the others fan out to the sides, smaller and dimmer by distance.
+  // The focused mark is highlighted in the collection; the rest wait dimmer.
   function layout() {
-    const slot = Math.max(100, Math.min(140, window.innerWidth * 0.16));
     view.querySelectorAll('.maker-mark').forEach((button, position) => {
-      let offset = position - index;
-      if (offset > makers.length / 2) offset -= makers.length;
-      if (offset < -makers.length / 2) offset += makers.length;
-      const distance = Math.abs(offset);
-      const on = offset === 0;
-      const scale = on ? 1.32 : Math.max(0.58, 0.92 - Math.max(0, distance - 1) * 0.1);
-      const dim = on ? 1 : Math.max(0.16, 0.5 - Math.max(0, distance - 1) * 0.11);
+      const on = position === index;
       button.classList.toggle('is-selected', on);
       button.setAttribute('aria-selected', String(on));
       button.tabIndex = on ? 0 : -1;
-      button.style.transform = `translate(-50%, -50%) translateX(${offset * slot}px) scale(${scale})`;
-      button.style.opacity = String(dim);
-      button.style.zIndex = String(20 - distance);
     });
   }
 

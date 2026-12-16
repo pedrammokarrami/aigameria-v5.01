@@ -202,3 +202,87 @@
     border-radius: 22px;
   }
 }
+
+
+/* The collection itself: every mark at once inside the popup, in a grid. */
+.wall-makers,
+.wall-products {
+  overflow-y: auto;
+  padding: 10px 0;
+}
+
+.wall-makers .makers-ring,
+.wall-products .products-ring {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  place-items: center;
+  width: 100%;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.wall-makers .maker-mark,
+.wall-products .product-mark {
+  position: relative;
+  left: auto;
+  top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 170px;
+  min-height: 58px;
+  padding: 10px 8px;
+  box-sizing: border-box;
+  border: 1px solid rgba(150, 214, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(226, 242, 255, 0.78);
+  font-size: clamp(13px, 1.8vw, 20px);
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.wall-makers .maker-mark svg {
+  width: 100%;
+  max-width: 130px;
+  height: auto;
+  display: block;
+}
+
+.wall-products .product-mark .logo {
+  font-size: inherit;
+  max-width: 100%;
+}
+
+.wall-makers .maker-mark:hover,
+.wall-products .product-mark:hover {
+  border-color: rgba(180, 228, 255, 0.34);
+  color: #ffffff;
+  transform: none;
+}
+
+.wall-makers .maker-mark.is-selected,
+.wall-products .product-mark.is-selected {
+  border-color: var(--maker-accent, #6fd4ff);
+  background: linear-gradient(180deg, rgba(140, 205, 255, 0.2), rgba(8, 22, 40, 0.38));
+  box-shadow: 0 0 0 1px rgba(180, 230, 255, 0.35), 0 12px 28px rgba(0, 18, 40, 0.5);
+  color: #ffffff;
+  transform: none;
+  filter: drop-shadow(0 0 14px var(--maker-accent, #6fd4ff));
+}
+
+.wall-products .product-mark.is-selected {
+  border-color: var(--product-accent, #6fd4ff);
+  filter: drop-shadow(0 0 14px var(--product-accent, #6fd4ff));
+}
+
+.wall-products .products-holo,
+.wall-makers .makers-holo {
+  display: none;
+}
