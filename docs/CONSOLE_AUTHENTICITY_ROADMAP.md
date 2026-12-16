@@ -34,7 +34,8 @@ report; the concurrency group cancelled the long desktop job.
 | PS4 cause | **found**: not the store — `ArrowDown` (pressed by the suite to prove navigation) opens the game details card, which covers the top bar by design; the click was retried until the 90 s test timeout |
 | Fix `6f13eb5` | 3DS Store item placed beside the clock at z-index 1 above the gradient; the suite closes a details card only when the arrow keys opened one |
 | Rerun of `6f13eb5` | **done, passed**: desktop job `153319150470` — **71 passed, 0 failed, 0 flaky, 0 skipped of 71** in 5.6 m (6m 14s job); phone job `153319151004` passed (1m 5s) |
-| Artifact upload | **defect found in the passing log**: `upload-artifact` resolves paths from the repository root, not the job's `tests/console` working directory, so `reports/` and `test-results/` matched nothing and never uploaded. Path fixed to `tests/console/reports/` and `tests/console/test-results/`; needs one more run to confirm |
+| Artifact upload | **defect found in the passing log**: `upload-artifact` resolves paths from the repository root, not the job's `tests/console` working directory, so `reports/` and `test-results/` matched nothing and never uploaded. Path fixed; **confirmed on `b401499`**: desktop job `153325417215` passed 71 of 71 in 5.7 m and uploaded `console-test-report-desktop-chromium` (2 files, 242,985 bytes) |
+| Mirror hiccup | the run for `fb3fb7f` failed in the install step, before any test: apt got a 403 from `packages.microsoft.com`. The install now retries once |
 
 **Correction recorded:** the message of `8c94415` said the 3DS store opens
 normally. It does not; only the suite's wait was fixed there. The 3DS
@@ -131,7 +132,8 @@ under "Proposed metadata extension".
 
 1. ~~the desktop job passes all tests with 0 failed and 0 flaky~~ — met on
    `6f13eb5` (71 of 71);
-2. the report artifact actually uploads once with the fixed path;
+2. ~~the report artifact actually uploads once with the fixed path~~ —
+   met on `b401499` (2 files, 242,985 bytes);
 3. the two open high-severity defects (home-versus-store fixtures, and
    the unreachable chooser) are either fixed or explicitly accepted.
 

@@ -142,8 +142,24 @@ the job's `working-directory` (`tests/console`), so `reports/` and
 `test-results/` matched nothing and every run — passing or failing —
 warned "No files were found with the provided path". The JSON report, the
 HTML report and the failure screenshots were never uploaded. The path is
-now `tests/console/reports/` and `tests/console/test-results/`; it needs
-one more run to confirm the artifact arrives.
+now `tests/console/reports/` and `tests/console/test-results/`.
+
+**Final run — 71 passed, 0 failed, 0 flaky, 0 skipped of 71** (commit
+`b401499`, desktop job `153325417215`, 6m 29s, run 49769803191; phone job
+`153325416495` passed, 1m 4s). This run includes the PS4 caption and
+label fix (`2119676`) and the workflow changes. The log ends:
+
+```
+71 passed (5.7m)
+**71 passed, 0 failed, 0 flaky, 0 skipped** of 71
+Artifact console-test-report-desktop-chromium has been successfully uploaded!
+Final size is 242985 bytes. Artifact ID is 16984448214
+```
+
+So the uploaded report now arrives (2 files, 242,985 bytes). One run in
+between (`fb3fb7f`) failed before any test: `npx playwright install
+--with-deps chromium` got a 403 from `packages.microsoft.com`; the install
+step now retries once before failing.
 
 ### Harness defects found and fixed while getting there
 
@@ -248,13 +264,13 @@ to be reviewed first. At the time of writing:
 
 - the phone project passed on `3df445e` (8 of 8), on `8c94415` and on
   `6f13eb5`;
-- the desktop project has completed three times: 59 passed, 12 failed on
-  `28d73ff` (causes fixed in `8c94415`), 69 passed, 2 failed on `8c94415`
-  (3DS and PS4, both fixed in `6f13eb5`), and **71 passed, 0 failed of 71
-  on `6f13eb5`** (job `153319150470`);
-- the workflow's report-artifact path was fixed after that run and is not
-  yet confirmed by a run, so the uploaded report is still missing (the
-  per-test table is in the job log);
+- the desktop project has completed: 59 passed, 12 failed on `28d73ff`
+  (causes fixed in `8c94415`), 69 passed, 2 failed on `8c94415` (3DS and
+  PS4, both fixed in `6f13eb5`), 71 passed, 0 failed of 71 on `6f13eb5`
+  (job `153319150470`), and **71 passed, 0 failed of 71 on `b401499`**
+  (job `153325417215`) with the report artifact uploaded (242,985 bytes);
+- the branch is `b401499` plus this documentation commit; `main` is
+  untouched;
 - defect 1 (the home lists fixture games while its store reads the server)
   and defect 2 (the chooser is unreachable; the product row boots on one
   click) are still open. Defect 2 is the flow the wall was changed to on
@@ -265,5 +281,7 @@ to be reviewed first. At the time of writing:
   `CONSOLE_AUTHENTICITY_ROADMAP.md` are not built;
 - the branch `feature/console-audit` is pushed and `main` is untouched.
 
-The next step is a run that confirms the artifact upload, then a decision
-on the merge and on defect 1.
+The tests and the report artifact are now in place. The remaining
+obstacles to a merge are defect 1 (the home lists fixture games while its
+store reads the server) and the unfinished authenticity upgrades; defect
+2 needs the user's decision.
