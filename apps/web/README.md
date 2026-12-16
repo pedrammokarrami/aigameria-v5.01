@@ -73,6 +73,10 @@ console-boot/
   other/*-boot.js              PC Engine..MSX historical boots (9, boot-kit)
   historic-boots.css           their 14 startup stylesheets in one file
   xbox/xbox360-boot.js         Xbox 360 startup: green orb, ring, wordmark
+  xbox/xbox-boot.js            Original Xbox startup: green field, sphere draw
+  xbox/xboxone-boot.js         Xbox One startup: flat orb, sweep, wordmark
+  xbox/xboxseries-boot.js      Xbox Series X|S: single stroke, pillars, sheen
+  xbox/xbox-boots.css          those three startup stylesheets in one file
   pc/*-boot.js                 Steam, Big Picture, Steam Deck, GOG, Epic, PC BIOS (6)
   pc/pc-boots.css              their 6 startup stylesheets in one file
   boot-kit.js                  shared boot plumbing (chime, skip, timer)
@@ -121,6 +125,12 @@ console-os/
   xbox/xbox360/xbox360-metro.js    Metro dashboard
   xbox/xbox360/xbox360.css         shared chrome and overlays
   xbox/xbox360/xbox360-dashboards.css  the three dashboard layouts
+  xbox/xbox/xbox.js            Original Xbox: green band, text menu, art panel
+  xbox/xbox/xbox.css
+  xbox/xboxone/xboxone.js      Xbox One: pinned hero, recents, bottom pin strip
+  xbox/xboxone/xboxone.css
+  xbox/xboxseries/xboxseries.js  Series X|S: backdrop, headline, one shelf
+  xbox/xboxseries/xboxseries.css
   pc/{steam,steambigpicture,steamdeck,gog,epicgames,pcdesktop}/
                                one module per PC and Steam home layout, via console-kit
   pc-homes-1.css               Steam Desktop, Steam Big Picture, Steam Deck

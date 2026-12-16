@@ -45,6 +45,9 @@ import { wonderswanBoot } from './other/wonderswan-boot.js';
 import { c64Boot } from './other/c64-boot.js';
 import { amigaBoot } from './other/amiga-boot.js';
 import { msxBoot } from './other/msx-boot.js';
+import { xboxBoot } from './xbox/xbox-boot.js';
+import { xboxOneBoot } from './xbox/xboxone-boot.js';
+import { xboxSeriesBoot } from './xbox/xboxseries-boot.js';
 import { xbox360Boot } from './xbox/xbox360-boot.js';
 import { steamBoot } from './pc/steam-boot.js';
 import { steambigpictureBoot } from './pc/steambigpicture-boot.js';
@@ -97,6 +100,9 @@ const BOOTS = {
   amiga: amigaBoot,
   msx: msxBoot,
   dreamcast: dreamcastBoot,
+  xbox: xboxBoot,
+  xboxone: xboxOneBoot,
+  xboxseries: xboxSeriesBoot,
   xbox360: xbox360Boot,
   steam: steamBoot,
   steambigpicture: steambigpictureBoot,

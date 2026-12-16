@@ -49,6 +49,9 @@ import { mountC64 } from '../console-os/other/c64/c64.js';
 import { mountAmiga } from '../console-os/other/amiga/amiga.js';
 import { mountMsx } from '../console-os/other/msx/msx.js';
 import { mountDreamcast } from '../console-os/sega/dreamcast/dreamcast.js';
+import { mountXbox } from '../console-os/xbox/xbox/xbox.js';
+import { mountXboxOne } from '../console-os/xbox/xboxone/xboxone.js';
+import { mountXboxSeries } from '../console-os/xbox/xboxseries/xboxseries.js';
 import { mountXbox360 } from '../console-os/xbox/xbox360/xbox360.js';
 import { mountSteam } from '../console-os/pc/steam/steam.js';
 import { mountSteamBigPicture } from '../console-os/pc/steambigpicture/steambigpicture.js';
@@ -107,7 +110,10 @@ const ENVIRONMENTS = {
   amiga: mountAmiga,
   msx: mountMsx,
   dreamcast: mountDreamcast,
+  xbox: mountXbox,
   xbox360: mountXbox360,
+  xboxone: mountXboxOne,
+  xboxseries: mountXboxSeries,
   steam: mountSteam,
   steambigpicture: mountSteamBigPicture,
   steamdeck: mountSteamDeck,

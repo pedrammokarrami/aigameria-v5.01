@@ -1,5 +1,10 @@
 # Console UI research record
 
+This file is the short record kept from the first milestone. The full audit —
+every repository opened, its real licence, what its live demo actually did,
+the asset-rights split and the console-by-console decision — now lives in
+`docs/console-research/`, and that folder is the reference of record.
+
 Before this milestone's interfaces were written, GitHub was searched for
 existing browser-based recreations of console dashboards, as the brief asked.
 Every project below was opened and read on GitHub on the day of this phase;
@@ -20,6 +25,31 @@ model), `gilbert-p/xbox_dashboard`, `tarmo1/360css` (Xbox 360 CSS library),
 `TheGammaSqueeze/xmb-web`, `iMoDzF4N4T1K/PlayStation-3-XMB-Web`,
 `mustafaHTP/ps3-xmb-menu`.
 
+## Second pass, with live verification
+
+A later pass re-audited these and the rest of the brief's list, opened each
+published demo in a real browser, and recorded the result. Its findings:
+
+- **Working and licensed:** `t1mdurden/ps2ui` (MIT, clean-room, React — the
+  strongest artefact found, kept as the PS2 reference of record),
+  `tarmo1/360css` (MIT, plain CSS), `d4v1-sudo/Ps4-UI` (MIT code, but its
+  font, artwork and mp3s are not covered).
+- **Working but unlicensed:** `zuvv/WiiMenu`, `mustafaHTP/ps3-xmb-menu`,
+  `TheGammaSqueeze/xmb-web` — nothing may be copied.
+- **Cannot run as shipped:** `Tomoeko/Wii_Menu_HTML` (CC0 code, but needs a
+  user-supplied System Menu WAD and excludes Nintendo artwork).
+- **Dead:** `forzayt/PS5_Web_UI` (HTTP 404), `OmniDash/OmniDash` (404),
+  `Quincunx33/PS2-WebXperience` (404).
+- **Assets excluded by their own licence:** `mfrafael/xenia-dashboard`
+  (MIT source only; `assets/nxe/` and the music are explicitly not covered).
+
+The conclusion of both passes is the same: this page is zero-build, and the
+only licensed candidate that drops in without one (`360css`) styles control
+chrome rather than a console environment. No third-party code was therefore
+vendored in either pass; each environment stays an original implementation,
+and where a licensed project documents a console well its screen structure and
+tokens are followed as recorded reference.
+
 ## Result
 
 No third-party code, audio, fonts or images were copied into this
@@ -32,4 +62,5 @@ trademarks of their owners and are used here only to label catalog entries.
 
 Whenever a later milestone wants to lean on one of the projects above, its
 licence must be compatible with this repository and the copied parts must be
-attributed in this file.
+attributed in this file and in `docs/console-research/asset-sources.md`.
+
