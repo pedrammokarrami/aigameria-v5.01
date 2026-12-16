@@ -2,7 +2,7 @@
 // of every console at once, grouped by family. Picking a result opens that
 // console straight onto the chosen game.
 
-import { loadGames } from '../game-library/library.js';
+import { loadEveryConsole } from '../game-library/catalog-source.js';
 import { coverFor } from '../game-library/cover-art.js';
 import { isFavourite } from '../game-library/favourites.js';
 import { glyphFor, escapeHtml } from '../console-catalog/logos.js';
@@ -40,14 +40,17 @@ export function createWallSearch({ root, catalog, canStart, onPick, onNotice }) 
   const list = overlay.querySelector('.wall-search-results');
   const empty = overlay.querySelector('.wall-search-empty');
 
+  // The search reads every console's games from the same source each
+  // console's own home and store use — the server in production, the local
+  // fixtures only when asked for. A console with no server games simply
+  // contributes nothing rather than filling the list with fixtures.
   async function build() {
     if (built) return;
-    const platforms = await loadGames();
+    const catalogs = await loadEveryConsole(catalog.consoles);
     const next = [];
-    catalog.consoles.forEach((entry) => {
-      const games = platforms[entry.id];
-      if (!Array.isArray(games)) return;
-      games.forEach((game) => {
+    catalogs.forEach((entryCatalog) => {
+      const entry = entryCatalog.entry;
+      entryCatalog.games.forEach((game) => {
         next.push({
           entry,
           game,
@@ -123,6 +126,9 @@ export function createWallSearch({ root, catalog, canStart, onPick, onNotice }) 
     results = needle ? items.filter((item) => item.haystack.includes(needle)) : items.slice();
     index = 0;
     list.innerHTML = groupsMarkup();
+    empty.textContent = items.length
+      ? 'No game on any console matches that search.'
+      : 'No console games are on the AIGAMERIA server yet.';
     empty.hidden = results.length > 0;
     if (results.length) {
       const consoles = new Set(results.map((item) => item.entry.id)).size;

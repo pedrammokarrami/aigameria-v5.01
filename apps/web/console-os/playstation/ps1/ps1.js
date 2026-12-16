@@ -9,6 +9,7 @@ import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
+import { emptyStateHtml, bindRetry } from '../../../console-themes/console-empty.js';
 
 const SAVES = ['Turbo Circuit \u2014 1 block', 'Lunar Keep \u2014 2 blocks', 'Castle Mist \u2014 1 block'];
 
@@ -89,6 +90,11 @@ export function mountPs1({ root, entry, games, onLaunch, onExit }) {
     </div>`;
 
   const ps1 = root.querySelector('.ps1');
+  // No server games for this console yet: say so, and offer a retry.
+  if (!games.length) {
+    ps1.insertAdjacentHTML('beforeend', emptyStateHtml({ entry, esc }));
+    bindRetry(ps1, entry);
+  }
   const el = {
     clock: root.querySelector('.ps1-clock'),
     panels: {
@@ -156,16 +162,19 @@ export function mountPs1({ root, entry, games, onLaunch, onExit }) {
     paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     el.detailsImg.src = covers.get(game.id);
-    el.detailsKicker.textContent = game.genre;
+    el.detailsKicker.textContent = game.genre || '';
     el.detailsTitle.textContent = game.title;
-    el.detailsMeta.textContent = `${game.developer} \u00b7 ${game.year}`;
-    el.detailsBody.textContent = game.description;
+    el.detailsMeta.textContent = [game.developer, game.year].filter(Boolean).join(' \u00b7 ');
+    el.detailsBody.textContent = game.description || '';
+    el.detailsBody.hidden = !game.description;
     el.detailsGrid.innerHTML = [
       ['Publisher', game.publisher],
+      ['Developer', game.developer],
       ['Players', game.players],
       ['Disc', game.size],
       ['System', entry.name],
     ]
+      .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     el.details.hidden = false;

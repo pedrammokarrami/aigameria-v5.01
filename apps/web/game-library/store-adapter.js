@@ -140,6 +140,21 @@ function fromServer(game, entry) {
 let serverCache = null;
 let serverPending = null;
 
+// The honest sentence every screen shows when a console's catalog is empty:
+// the server error when the read failed, otherwise that the server has no
+// games for this console yet. No screen invents games to fill the gap.
+export function emptyMessage(entry, catalog) {
+  if (catalog && catalog.error) return catalog.error;
+  return `No ${entry && entry.name ? entry.name : 'console'} games are on the AIGAMERIA server yet.`;
+}
+
+// Forget the cached answer so the next read asks the server again — what a
+// screen's Retry button calls before it loads again.
+export function retryStore() {
+  serverCache = null;
+  serverPending = null;
+}
+
 function warn(message) {
   if (typeof console !== 'undefined' && console.warn) console.warn('AIGAMERIA store adapter:', message);
 }

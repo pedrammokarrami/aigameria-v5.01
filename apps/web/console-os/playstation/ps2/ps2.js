@@ -9,6 +9,7 @@ import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
+import { emptyStateHtml, bindRetry } from '../../../console-themes/console-empty.js';
 
 const ICONS = [
   { id: 'browser', label: 'Browser' },
@@ -63,7 +64,7 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
               .map(
                 (game, index) => `<li><button class="ps2-game" type="button" data-index="${index}">
                   <span class="ps2-game-art"><img src="${covers.get(game.id)}" alt="" draggable="false"></span>
-                  <span class="ps2-game-text"><strong>${esc(game.title)}</strong><em>${esc(game.genre)} \u00b7 ${game.year} \u00b7 ${esc(game.size)}</em></span>
+                  <span class="ps2-game-text"><strong>${esc(game.title)}</strong><em>${[game.genre, game.year, game.size].filter(Boolean).map(esc).join(' \u00b7 ')}</em></span>
                 </button></li>`
               )
               .join('')}
@@ -102,6 +103,11 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
     </div>`;
 
   const ps2 = root.querySelector('.ps2');
+  // No server games for this console yet: say so, and offer a retry.
+  if (!games.length) {
+    ps2.insertAdjacentHTML('beforeend', emptyStateHtml({ entry, esc }));
+    bindRetry(ps2, entry);
+  }
   const el = {
     clock: root.querySelector('.ps2-clock'),
     details: root.querySelector('.ps2-details'),
@@ -167,16 +173,19 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
     paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     el.detailsImg.src = covers.get(game.id);
-    el.detailsKicker.textContent = game.genre;
+    el.detailsKicker.textContent = game.genre || '';
     el.detailsTitle.textContent = game.title;
-    el.detailsMeta.textContent = `${game.developer} \u00b7 ${game.year}`;
-    el.detailsBody.textContent = game.description;
+    el.detailsMeta.textContent = [game.developer, game.year].filter(Boolean).join(' \u00b7 ');
+    el.detailsBody.textContent = game.description || '';
+    el.detailsBody.hidden = !game.description;
     el.detailsGrid.innerHTML = [
       ['Publisher', game.publisher],
+      ['Developer', game.developer],
       ['Players', game.players],
       ['Disc', game.size],
       ['System', entry.name],
     ]
+      .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     el.details.hidden = false;

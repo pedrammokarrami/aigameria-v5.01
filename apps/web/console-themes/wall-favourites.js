@@ -3,7 +3,7 @@
 // (or a tap) powering that console on straight into the game.
 
 import { favouriteList } from '../game-library/favourites.js';
-import { gameById } from '../game-library/library.js';
+import { findGame } from '../game-library/catalog-source.js';
 import { coverFor } from '../game-library/cover-art.js';
 import { escapeHtml } from '../console-catalog/logos.js';
 
@@ -32,7 +32,7 @@ export function createWallFavourites({ root, entries, onPick }) {
       if (!entry) continue;
       let game = null;
       try {
-        game = await gameById(fav.platform, fav.gameId);
+        game = await findGame(entry, fav.gameId);
       } catch (error) {
         game = null;
       }

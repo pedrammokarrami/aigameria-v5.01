@@ -46,3 +46,24 @@
 .env-store:hover {
   border-color: var(--env-accent, #6fd4ff);
 }
+
+/* Try again in an empty or failed platform store. */
+.store-shell [data-store-retry] {
+  margin-top: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--env-line, rgba(210, 230, 255, 0.4));
+  background: var(--env-btn, rgba(0, 0, 0, 0.28));
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.store-shell [data-store-retry]:hover,
+.store-shell [data-store-retry]:focus-visible {
+  border-color: var(--env-accent, #6fd4ff);
+}

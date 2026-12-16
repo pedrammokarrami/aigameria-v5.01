@@ -11,6 +11,7 @@ import { createConsoleStore } from '../../../console-store/console-store.js';
 import { searchGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 import { reducedMotion } from '../../../console-themes/settings.js';
+import { emptyStateHtml, bindRetry } from '../../../console-themes/console-empty.js';
 import { esc, xboxMarkup } from './xbox360-markup.js';
 import { createBlades } from './xbox360-blades.js';
 import { createNxe } from './xbox360-nxe.js';
@@ -44,6 +45,11 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
   root.innerHTML = xboxMarkup({ entry, interfaces: INTERFACES });
 
   const xb = root.querySelector('.xbox360');
+  // No server games for this console yet: say so, and offer a retry.
+  if (!games.length) {
+    xb.insertAdjacentHTML('beforeend', emptyStateHtml({ entry, esc }));
+    bindRetry(xb, entry);
+  }
   const el = {
     clock: root.querySelector('.x360-clock'),
     stage: root.querySelector('.x360-stage'),
@@ -113,16 +119,22 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
     state.overlay = 'details';
     xb.dataset.overlay = 'details';
     el.detailsArt.src = covers.get(game.id);
-    el.detailsKicker.textContent = game.genre;
+    el.detailsKicker.textContent = game.genre || '';
     el.detailsTitle.textContent = game.title;
-    el.detailsMeta.textContent = `${game.developer} \u00b7 ${game.year}`;
-    el.detailsBody.textContent = game.description;
+    el.detailsMeta.textContent = [game.developer, game.year].filter(Boolean).join(' \u00b7 ');
+    el.detailsBody.textContent = game.description || '';
+    el.detailsBody.hidden = !game.description;
     el.detailsGrid.innerHTML = [
       ['Publisher', game.publisher],
+      ['Developer', game.developer],
       ['Players', game.players],
       ['Size', game.size],
+      ['Release date', game.releaseDate],
+      ['Price', game.price],
+      ['Availability', game.availability],
       ['Platform', entry.name],
     ]
+      .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     el.details.hidden = false;

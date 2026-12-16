@@ -33,6 +33,9 @@ const DISC_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true">
 
 const MAIL_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="M4 7l8 6 8-6"/></svg>`;
 
+// The Wii Options button carries a wrench, not the word "Wii" again.
+const OPTIONS_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.6 6.4a3.6 3.6 0 0 0-5 4.9L4 16.9 7.1 20l5.6-5.6a3.6 3.6 0 0 0 4.9-5l-2.2 2.2-2.5-.6-.6-2.5 2.3-2.1z"/></svg>`;
+
 const HAND_SVG = `<svg viewBox="0 0 44 52" aria-hidden="true">
   <g fill="#ffffff" stroke="#4a5160" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
     <rect x="15" y="21" width="25" height="27" rx="12"/>
@@ -80,7 +83,7 @@ export function wiiMarkup({ entry, channels, covers }) {
         ${channels.map((channel, index) => channelMarkup(channel, index, covers)).join('')}
       </main>
       <div class="wii-bottom">
-        <button class="wii-round" type="button" data-act="options" aria-label="Wii Options"><span>Wii</span></button>
+        <button class="wii-round" type="button" data-act="options" aria-label="Wii Options">${OPTIONS_SVG}</button>
         <p class="wii-hints">Point, or arrows and D-pad &#183; Enter or &#9400; opens &#183; Esc or &#927; back</p>
         <button class="wii-round" type="button" data-act="mail" aria-label="Message Board">${MAIL_SVG}<span class="wii-mail-badge">1</span></button>
       </div>

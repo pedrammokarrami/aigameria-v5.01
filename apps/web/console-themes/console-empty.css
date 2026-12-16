@@ -1,0 +1,96 @@
+/* The empty console note: neutral, readable over the dark bespoke homes, with
+   a light variant for the Wii's pale channel menu. */
+
+.env-none {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: min(360px, calc(100vw - 48px));
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid rgba(170, 214, 255, 0.35);
+  background: linear-gradient(165deg, rgba(22, 34, 52, 0.96), rgba(6, 12, 22, 0.98));
+  color: #eef7ff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: env-none-fade 0.25s ease both;
+}
+
+@keyframes env-none-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.env-none-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6fd4ff;
+}
+
+.env-none-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.env-none-retry {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(170, 214, 255, 0.45);
+  background: rgba(10, 24, 48, 0.6);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.env-none-retry:hover,
+.env-none-retry:focus-visible {
+  border-color: #ffffff;
+}
+
+/* The Wii home is pale, so its note is a light card with dark ink. */
+.wii .env-none {
+  border-color: #c3d3e5;
+  background: linear-gradient(165deg, #ffffff, #eef4fb);
+  color: #3d4b5c;
+  box-shadow: 0 18px 44px rgba(60, 90, 130, 0.28);
+}
+
+.wii .env-none-title {
+  color: #5f7fa0;
+}
+
+.wii .env-none-retry {
+  border-color: #b9cbe0;
+  background: #f4f9ff;
+  color: #3d4b5c;
+}
+
+.wii .env-none-retry:hover,
+.wii .env-none-retry:focus-visible {
+  border-color: #5f7fa0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .env-none {
+    animation: none;
+  }
+}

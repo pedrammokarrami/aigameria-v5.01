@@ -147,7 +147,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -166,9 +166,11 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   width: 100%;
-  padding: 6px 10px 6px 26px;
+  /* The six rows used to end at y≈432 of a 749px panel, leaving the lower
+     half bare; taller rows with a larger disc cover fill the panel. */
+  padding: 16px 12px 16px 30px;
   border: 1px solid transparent;
   text-align: left;
   color: #cfe2ff;
@@ -199,8 +201,8 @@
 }
 
 .ps1-game-art {
-  width: 32px;
-  height: 40px;
+  width: 48px;
+  height: 60px;
   flex: 0 0 auto;
   overflow: hidden;
   border: 1px solid #3f6fb8;
@@ -223,7 +225,7 @@
 
 .ps1-game-text strong {
   font-family: "Courier New", monospace;
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 0.04em;
   white-space: nowrap;
   overflow: hidden;
@@ -233,7 +235,7 @@
 .ps1-game-text em {
   font-style: normal;
   font-family: "Courier New", monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: #6a8fc4;
 }

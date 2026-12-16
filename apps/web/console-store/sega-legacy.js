@@ -65,6 +65,7 @@ export function createSegaLegacy({ root, entry, catalog, onClose, onPlay }) {
           <p class="slc-none-title">CATALOG EMPTY</p>
           <p class="slc-none-text">NO ${esc(entry.name.toUpperCase())} GAMES ARE ON THE AIGAMERIA SERVER YET</p>
           ${catalog.error ? `<p class="slc-none-text">${esc(catalog.error.toUpperCase())}</p>` : ''}
+          <button class="slc-none-retry" type="button" data-store-retry>TRY AGAIN</button>
         </div>
       </section>`;
     }

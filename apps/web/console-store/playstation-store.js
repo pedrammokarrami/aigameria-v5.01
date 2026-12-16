@@ -65,6 +65,7 @@ export function createPlayStationStore({ root, entry, catalog, onClose, onPlay }
           <p class="psn-none-title">This store is empty</p>
           <p class="psn-none-text">No ${esc(entry.name)} games are on the AIGAMERIA server yet.</p>
           ${catalog.error ? `<p class="psn-none-text">${esc(catalog.error)}</p>` : ''}
+          <button class="psn-none-retry" type="button" data-store-retry>Try again</button>
         </div>
       </section>`;
     }

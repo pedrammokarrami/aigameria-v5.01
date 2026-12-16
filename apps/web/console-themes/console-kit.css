@@ -459,6 +459,45 @@
   color: var(--ck-muted);
 }
 
+/* The honest empty home: a console whose server catalog has no games yet
+   says so, and offers a retry, instead of showing anything invented. */
+.ck-none {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: min(360px, calc(100vw - 48px));
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  border-radius: var(--ck-radius);
+  border: 1px solid var(--ck-line);
+  background: var(--ck-panel);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  animation: ck-fade 0.25s ease both;
+}
+
+.ck-none-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ck-accent);
+}
+
+.ck-none-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ck-ink);
+}
+
 .ck-launch {
   position: absolute;
   inset: 0;

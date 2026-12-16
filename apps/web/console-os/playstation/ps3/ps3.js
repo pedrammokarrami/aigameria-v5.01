@@ -10,6 +10,7 @@ import { createConsoleStore } from '../../../console-store/console-store.js';
 import { searchGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 import { reducedMotion } from '../../../console-themes/settings.js';
+import { emptyStateHtml, bindRetry } from '../../../console-themes/console-empty.js';
 import { esc, ps3Markup } from './ps3-markup.js';
 import { MONTH_HUES, buildCategories } from './ps3-categories.js';
 
@@ -39,6 +40,11 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
   root.innerHTML = ps3Markup({ entry, categories, covers });
 
   const ps3 = root.querySelector('.ps3');
+  // No server games for this console yet: say so, and offer a retry.
+  if (!games.length) {
+    ps3.insertAdjacentHTML('beforeend', emptyStateHtml({ entry, esc }));
+    bindRetry(ps3, entry);
+  }
   const el = {
     clock: root.querySelector('.xmb-clock'),
     stage: root.querySelector('.xmb-stage'),
@@ -150,16 +156,22 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
     paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     ps3.dataset.overlay = 'details';
-    el.detailsKicker.textContent = game.genre;
+    el.detailsKicker.textContent = game.genre || '';
     el.detailsTitle.textContent = game.title;
-    el.detailsMeta.textContent = `${game.developer} \u00b7 ${game.year}`;
-    el.detailsBody.textContent = game.description;
+    el.detailsMeta.textContent = [game.developer, game.year].filter(Boolean).join(' \u00b7 ');
+    el.detailsBody.textContent = game.description || '';
+    el.detailsBody.hidden = !game.description;
     el.detailsGrid.innerHTML = [
       ['Publisher', game.publisher],
+      ['Developer', game.developer],
       ['Players', game.players],
       ['Size', game.size],
+      ['Release date', game.releaseDate],
+      ['Price', game.price],
+      ['Availability', game.availability],
       ['Platform', entry.name],
     ]
+      .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     el.detailsArt.src = covers.get(game.id);

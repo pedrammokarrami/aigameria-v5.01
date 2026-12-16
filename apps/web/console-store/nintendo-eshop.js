@@ -65,6 +65,7 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
           <p class="esh-none-title">This shop is empty</p>
           <p class="esh-none-text">No ${esc(entry.name)} games are on the AIGAMERIA server yet.</p>
           ${catalog.error ? `<p class="esh-none-text">${esc(catalog.error)}</p>` : ''}
+          <button class="esh-none-retry" type="button" data-store-retry>Try again</button>
         </div>
       </section>`;
     }

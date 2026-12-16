@@ -60,7 +60,8 @@ import { mountGog } from '../console-os/pc/gog/gog.js';
 import { mountEpicGames } from '../console-os/pc/epicgames/epicgames.js';
 import { mountPcDesktop } from '../console-os/pc/pcdesktop/pcdesktop.js';
 import { Player } from '../game-player/player.js';
-import { gamesFor, rememberPlayed } from '../game-library/library.js';
+import { rememberPlayed } from '../game-library/library.js';
+import { loadConsoleCatalog, registerRetry } from '../game-library/catalog-source.js';
 import { toggleFavouriteButton } from '../game-library/favourites.js';
 import { createWallClock } from './wall-clock.js';
 import { createWallHelp } from './wall-help.js';
@@ -134,6 +135,9 @@ let player = null;
 let currentEntry = null;
 let booting = false;
 let noticeTimer = 0;
+// The honest note shown while a console whose server catalog is empty (or
+// whose read failed) stays open. It is cleared when the wall returns.
+let catalogNotice = '';
 
 function showNotice(text, duration = 3000) {
   if (!text) {
@@ -167,6 +171,10 @@ function teardownEnvironment() {
 
 function restoreWall(consoleId) {
   teardownEnvironment();
+  if (catalogNotice) {
+    catalogNotice = '';
+    showNotice('');
+  }
   wallRoot.hidden = false;
   wall.restore(consoleId || null);
   setView('wall');
@@ -218,7 +226,12 @@ async function handlePower(entry, startGameId = null) {
   }
 
   try {
-    const games = await gamesFor(entry.id);
+    // The home reads the same catalog source as the store: the AIGAMERIA
+    // server in production, the local fixtures only when asked for. A
+    // console with no server games mounts honestly empty instead of
+    // showing games its store would deny.
+    const catalog = await loadConsoleCatalog(entry);
+    const games = catalog.games;
     // A game chosen in search or remembered from the last visit moves to the
     // front so every console environment mounts with it already highlighted.
     const ordered = startGameId
@@ -239,6 +252,8 @@ async function handlePower(entry, startGameId = null) {
       onExit: handleExit,
     });
     setView('os');
+    catalogNotice = catalog.note;
+    showNotice(catalogNotice, 0);
   } catch (error) {
     booting = false;
     currentEntry = null;
@@ -250,6 +265,8 @@ async function handlePower(entry, startGameId = null) {
 function handleLaunch(entry, game) {
   rememberPlayed(entry.id, game.id);
   rememberGame(entry.id, game.id);
+  // The catalog note belongs to the console, not to the player on top of it.
+  if (catalogNotice) showNotice('');
   if (environment && typeof environment.setActive === 'function') environment.setActive(false);
   playerLayer.hidden = false;
   setView('player');
@@ -261,6 +278,7 @@ function handleLaunch(entry, game) {
       player = null;
       playerLayer.hidden = true;
       setView('os');
+      if (catalogNotice) showNotice(catalogNotice, 0);
       if (environment && typeof environment.refocus === 'function') environment.refocus();
     },
   });
@@ -279,6 +297,12 @@ async function main() {
   document.addEventListener('click', (event) => {
     const button = event.target && event.target.closest ? event.target.closest('[data-act="fav"]') : null;
     if (button) toggleFavouriteButton(button);
+  });
+  // A screen's Retry button: read the server again and remount the console.
+  registerRetry((entry) => {
+    if (!entry || booting) return;
+    teardownEnvironment();
+    handlePower(entry);
   });
   wall = new ConsoleWall({
     root: wallRoot,

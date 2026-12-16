@@ -9,6 +9,7 @@ import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
+import { emptyStateHtml, bindRetry } from '../../../console-themes/console-empty.js';
 
 const POWER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 3 V11"/><path d="M6.2 7.4 A8 8 0 1 0 17.8 7.4"/></svg>';
 
@@ -95,6 +96,11 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
     </div>`;
 
   const ps4 = root.querySelector('.ps4');
+  // No server games for this console yet: say so, and offer a retry.
+  if (!games.length) {
+    ps4.insertAdjacentHTML('beforeend', emptyStateHtml({ entry, esc }));
+    bindRetry(ps4, entry);
+  }
   const el = {
     clock: root.querySelector('.ps4-clock'),
     row: root.querySelector('.ps4-row'),
@@ -127,9 +133,9 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
       tile.classList.toggle('is-selected', on);
       tile.setAttribute('aria-current', on ? 'true' : 'false');
     });
-    el.kicker.textContent = game.genre;
+    el.kicker.textContent = game.genre || '';
     el.title.textContent = game.title;
-    el.meta.textContent = `${game.developer} \u00b7 ${game.year} \u00b7 ${playersLabel(game.players)}`;
+    el.meta.textContent = [game.developer, game.year, game.players ? playersLabel(game.players) : ''].filter(Boolean).join(' \u00b7 ');
     if (scroll) {
       const tile = root.querySelectorAll('.ps4-tile')[next];
       if (tile) tile.scrollIntoView({ inline: 'center', block: 'nearest' });
@@ -147,16 +153,22 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
     paintFavourite(el.details, entry.id, game.id);
     state.overlay = 'details';
     el.detailsImg.src = covers.get(game.id);
-    el.detailsKicker.textContent = game.genre;
+    el.detailsKicker.textContent = game.genre || '';
     el.detailsTitle.textContent = game.title;
-    el.detailsMeta.textContent = `${game.developer} \u00b7 ${game.year}`;
-    el.detailsBody.textContent = game.description;
+    el.detailsMeta.textContent = [game.developer, game.year].filter(Boolean).join(' \u00b7 ');
+    el.detailsBody.textContent = game.description || '';
+    el.detailsBody.hidden = !game.description;
     el.detailsGrid.innerHTML = [
       ['Publisher', game.publisher],
+      ['Developer', game.developer],
       ['Players', game.players],
       ['Size', game.size],
+      ['Release date', game.releaseDate],
+      ['Price', game.price],
+      ['Availability', game.availability],
       ['Platform', entry.name],
     ]
+      .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     el.details.hidden = false;

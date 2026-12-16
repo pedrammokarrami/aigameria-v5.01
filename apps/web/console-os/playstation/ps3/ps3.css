@@ -89,6 +89,71 @@
   background: linear-gradient(180deg, rgba(2, 6, 14, 0.55) 0%, rgba(2, 6, 14, 0) 28%, rgba(2, 6, 14, 0) 62%, rgba(1, 4, 10, 0.82) 100%);
 }
 
+/* The wave ribbons. Measured before this was added: the background held
+   only radial glows, so the XMB's signature ribbon was absent. */
+.xmb-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 78%;
+  pointer-events: none;
+}
+
+.xmb-wave-path {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.xmb-wave-path--a {
+  fill: hsla(var(--xmb-hue), 86%, 62%, 0.18);
+  animation: xmb-wave-a 19s ease-in-out infinite alternate;
+}
+
+.xmb-wave-path--b {
+  fill: hsla(var(--xmb-hue), 92%, 72%, 0.22);
+  animation: xmb-wave-b 25s ease-in-out infinite alternate;
+}
+
+.xmb-wave-path--c {
+  fill: hsla(var(--xmb-hue), 80%, 82%, 0.12);
+  animation: xmb-wave-c 32s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes xmb-wave-a {
+  from {
+    transform: translate3d(-4%, 2%, 0) scaleY(1);
+  }
+  to {
+    transform: translate3d(4%, -2%, 0) scaleY(1.1);
+  }
+}
+
+@keyframes xmb-wave-b {
+  from {
+    transform: translate3d(3%, -3%, 0) scaleY(1.06);
+  }
+  to {
+    transform: translate3d(-3%, 3%, 0) scaleY(0.94);
+  }
+}
+
+@keyframes xmb-wave-c {
+  from {
+    transform: translate3d(-3%, 0, 0);
+  }
+  to {
+    transform: translate3d(3%, 4%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmb-wave-path {
+    animation: none;
+  }
+}
+
 /* --------------------------------------------------------------- top bar */
 
 .xmb-top {

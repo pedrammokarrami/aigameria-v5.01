@@ -136,6 +136,8 @@ console-os/
   pc-homes-1.css               Steam Desktop, Steam Big Picture, Steam Deck
   pc-homes-2.css               GOG Galaxy, Epic Games Launcher, PC desktop
 console-themes/console-kit.js  shared details/search/launch layers + input
+console-themes/console-empty.js  the honest empty-console note and its Try again
+console-themes/console-empty.css its neutral and light styles (.env-none)
 console-themes/console-gallery.js  the cover gallery shared by every console
 console-themes/console-genres.js   genre filter chips for the kit's search
 console-themes/console-stats.js    library statistics screen, shared
@@ -148,6 +150,10 @@ game-library/
   favourites.js                favourite games in localStorage + star toggle
   store-adapter.js              reads the server's game list (/api/v1/games) for the stores;
                                 ?fixtures=1 uses the local mock games as development fixtures
+  catalog-source.js             the one source of truth every screen reads: home, store,
+                                wall search, History, Favourites and Continue — the server
+                                in production, fixtures only when asked; an empty console
+                                is honest and offers Try again
 game-player/
   player.js                    fullscreen player, saves, settings, touch
   mock-game.js                 mock canvas gameplay (no emulator runs)

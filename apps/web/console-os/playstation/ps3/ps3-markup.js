@@ -60,6 +60,12 @@ export function ps3Markup({ entry, categories, covers }) {
         <span class="xmb-band xmb-band--1"></span>
         <span class="xmb-band xmb-band--2"></span>
         <span class="xmb-band xmb-band--3"></span>
+        <!-- The XMB wave: translucent ribbons sweeping across the background. -->
+        <svg class="xmb-wave" viewBox="0 0 1280 800" preserveAspectRatio="none" aria-hidden="true">
+          <path class="xmb-wave-path xmb-wave-path--a" d="M-120 470 C 200 360, 420 590, 700 470 S 1080 320, 1400 450 L1400 800 L-120 800 Z"/>
+          <path class="xmb-wave-path xmb-wave-path--b" d="M-120 590 C 260 500, 520 680, 800 560 S 1120 470, 1400 560 L1400 800 L-120 800 Z"/>
+          <path class="xmb-wave-path xmb-wave-path--c" d="M-120 380 C 180 320, 460 470, 720 380 S 1100 260, 1400 350 L1400 470 C 1100 380, 800 500, 520 420 S 180 380, -120 440 Z"/>
+        </svg>
         <span class="xmb-haze"></span>
       </div>
       <header class="xmb-top">

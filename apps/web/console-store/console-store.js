@@ -4,7 +4,7 @@
 // catalog adapter, mounts that platform's store, and routes the Store item,
 // the keys and the pad to it.
 
-import { loadStore, storeKindFor } from '../game-library/store-adapter.js';
+import { loadStore, storeKindFor, retryStore } from '../game-library/store-adapter.js';
 import { createPlayStationStore } from './playstation-store.js';
 import { createXboxStore } from './xbox-store.js';
 import { createNintendoEshop } from './nintendo-eshop.js';
@@ -28,6 +28,15 @@ export function createConsoleStore({ host, entry, games, covers, onOpen, onClose
   shell.className = 'store-shell';
   shell.hidden = true;
   host.appendChild(shell);
+
+  // Try again in an empty or failed store asks the server once more.
+  shell.addEventListener('click', (event) => {
+    const again = event.target && event.target.closest ? event.target.closest('[data-store-retry]') : null;
+    if (!again || !open) return;
+    retryStore();
+    close(false);
+    openStore();
+  });
 
   // The Store item sits in the console's own top bar, beside its clock.
   const clock = host.querySelector('time[class$="-clock"], time.env-clock');

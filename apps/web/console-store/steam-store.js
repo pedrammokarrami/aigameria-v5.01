@@ -67,6 +67,7 @@ export function createSteamStore({ root, entry, catalog, onClose, onPlay }) {
           <p class="sts-none-title">This store is empty</p>
           <p class="sts-none-text">No ${esc(entry.name)} games are on the AIGAMERIA server yet.</p>
           ${catalog.error ? `<p class="sts-none-text">${esc(catalog.error)}</p>` : ''}
+          <button class="sts-none-retry" type="button" data-store-retry>Try again</button>
         </div>
       </section>`;
     }

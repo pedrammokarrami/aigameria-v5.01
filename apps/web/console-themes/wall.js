@@ -5,7 +5,7 @@
 import { loadCatalog } from '../console-catalog/catalog.js';
 import { glyphFor, logoHtml } from '../console-catalog/logos.js';
 import { makerOfConsole } from '../console-catalog/makers.js';
-import { gameById } from '../game-library/library.js';
+import { findGame } from '../game-library/catalog-source.js';
 import { coverFor } from '../game-library/cover-art.js';
 import { isMuted, toggleMuted } from '../console-boot/sound.js';
 import { createGamepadNav } from './input.js';
@@ -282,7 +282,7 @@ export class ConsoleWall {
     let game = null;
     if (entry && gameId) {
       try {
-        game = await gameById(entry.id, gameId);
+        game = await findGame(entry, gameId);
       } catch (error) {
         game = null;
       }

@@ -97,7 +97,6 @@ export function coverFor(game, entry) {
     <rect width="600" height="500" fill="url(#glow)"/>
     <g transform="rotate(${angle} 300 250)">${glyph}</g>
     <rect y="560" width="600" height="240" fill="${deep}" opacity="0.72"/>
-    <rect x="46" y="52" width="52" height="5" rx="2.5" fill="${light}" opacity="0.85"/>
     ${titleLines}
     <text x="46" y="752" font-family="Helvetica, Arial, sans-serif" font-size="19" letter-spacing="4" fill="${light}" opacity="0.72">${esc(footer)}</text>
   </svg>`;

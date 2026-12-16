@@ -12,6 +12,7 @@ import { createGallery } from './console-gallery.js';
 import { createGenreFilter } from './console-genres.js';
 import { createStats } from './console-stats.js';
 import { createConsoleStore } from '../console-store/console-store.js';
+import { emptyNoteFor, requestRetry } from '../game-library/catalog-source.js';
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 
@@ -70,7 +71,16 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
         <div class="ck-launch-bar"><span></span></div>
       </div>
     </div>
-    <div class="ck-toast" hidden role="status"></div>`;
+    <div class="ck-toast" hidden role="status"></div>
+    ${
+      games.length
+        ? ''
+        : `<div class="ck-none" role="status">
+      <p class="ck-none-title">No games yet</p>
+      <p class="ck-none-text">${esc(emptyNoteFor(entry) || `No ${entry.name} games are on the AIGAMERIA server yet.`)}</p>
+      <button class="ck-btn ck-btn--retry" type="button" data-ck="retry">Try again</button>
+    </div>`
+    }`;
   host.appendChild(wrap);
 
   const el = {
@@ -166,16 +176,23 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     state.detailsGame = game;
     state.overlay = 'details';
     el.art.src = covers.get(game.id);
-    el.kicker.textContent = game.genre;
+    el.kicker.textContent = game.genre || '';
     el.title.textContent = game.title;
-    el.meta.textContent = `${game.developer} \u00b7 ${game.year}`;
-    el.body.textContent = game.description;
+    // Only what the server gives is shown: an empty field is left out.
+    el.meta.textContent = [game.developer, game.year].filter(Boolean).join(' \u00b7 ');
+    el.body.textContent = game.description || '';
+    el.body.hidden = !game.description;
     el.grid.innerHTML = [
       ['Publisher', game.publisher],
+      ['Developer', game.developer],
       ['Players', game.players],
       ['Size', game.size],
+      ['Release date', game.releaseDate],
+      ['Price', game.price],
+      ['Availability', game.availability],
       ['Platform', entry.name],
     ]
+      .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     el.details.hidden = false;
@@ -196,9 +213,11 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   function renderResults(query) {
     state.results = searchGames(games, query).filter((game) => genres.matches(game));
     state.resultIndex = 0;
-    el.empty.textContent = genres.isAll()
-      ? 'No games match that search.'
-      : `No ${genres.active} games match that search.`;
+    el.empty.textContent = !games.length
+      ? emptyNoteFor(entry) || `No ${entry.name} games are on the AIGAMERIA server yet.`
+      : genres.isAll()
+        ? 'No games match that search.'
+        : `No ${genres.active} games match that search.`;
     el.empty.hidden = state.results.length > 0;
     el.results.innerHTML = state.results
       .map(
@@ -328,6 +347,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
       else if (action.dataset.ck === 'back') closeOverlay();
       else if (action.dataset.ck === 'gallery') openGallery();
       else if (action.dataset.ck === 'stats') openStats();
+      else if (action.dataset.ck === 'retry') requestRetry(entry);
       else if (action.dataset.ck === 'fav' && state.detailsGame) {
         toggleFavourite(entry.id, state.detailsGame.id);
         paintFavourite(el.details, entry.id, state.detailsGame.id);

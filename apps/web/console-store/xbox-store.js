@@ -66,6 +66,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
           <p class="xbs-none-title">This store is empty</p>
           <p class="xbs-none-text">No ${esc(entry.name)} games are on the AIGAMERIA server yet.</p>
           ${catalog.error ? `<p class="xbs-none-text">${esc(catalog.error)}</p>` : ''}
+          <button class="xbs-none-retry" type="button" data-store-retry>Try again</button>
         </div>
       </section>`;
     }

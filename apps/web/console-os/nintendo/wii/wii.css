@@ -48,12 +48,23 @@
 }
 
 .wii-when {
+  position: relative;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
   text-align: center;
+}
+
+/* The Store item belongs beside the clock. It was inserted before the clock
+   inside this centred column, so it sat above it; it is placed to the left of
+   the clock instead. */
+.wii-when .env-store {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 12px);
+  white-space: nowrap;
 }
 
 .wii-clock {

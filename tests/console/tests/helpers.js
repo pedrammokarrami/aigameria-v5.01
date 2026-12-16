@@ -109,8 +109,12 @@ export async function expectNoHorizontalOverflow(page, label) {
 // wall's own Power on button, not from the product row — an earlier version of
 // this helper clicked twice and waited for `.chooser-power`, which is why the
 // first CI run could not get past the product row.
-export async function powerOn(page, { maker, consoleId }) {
-  await page.goto(WALL, { waitUntil: 'domcontentloaded' });
+export async function powerOn(page, { maker, consoleId, fixtures = false }) {
+  // The local mock games are development fixtures: only ?fixtures=1 asks for
+  // them, so a test that wants them must say so. Every other test runs the
+  // production path — the recorded server answer — like a real visitor.
+  const address = fixtures ? `${WALL}?fixtures=1` : WALL;
+  await page.goto(address, { waitUntil: 'domcontentloaded' });
 
   // Attract mode drifts the selection after 45s idle; in a test that would
   // move focus under us, so it is switched off for the run.
