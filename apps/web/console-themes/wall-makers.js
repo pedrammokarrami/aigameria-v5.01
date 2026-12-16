@@ -20,8 +20,7 @@ export function createWallMakers({ root, catalog, onPick }) {
             `<button class="maker-mark" type="button" role="option" data-maker="${escapeHtml(maker.id)}" style="--maker-accent:${escapeHtml(maker.accent)}" aria-label="${escapeHtml(maker.name)}">${maker.mark}</button>`
         )
         .join('')}
-    </div>
-    <p class="makers-hint">Arrows or D-pad to browse &#183; Enter or &#9400; to open the company's consoles</p>`;
+    </div>`;
   root.appendChild(view);
 
   let index = 0;

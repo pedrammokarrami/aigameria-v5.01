@@ -180,3 +180,25 @@
     transition: none;
   }
 }
+
+
+/* The picker is a glass popup over the dimmed wall: only the marks live in
+   it, with no facts, hints or settings. */
+.wall-makers,
+.wall-products {
+  margin: 2vh 5vw;
+  border-radius: 28px;
+  border: 1px solid rgba(170, 225, 255, 0.22);
+  background: linear-gradient(160deg, rgba(22, 48, 78, 0.72), rgba(5, 14, 28, 0.88));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 40px 90px rgba(0, 6, 16, 0.6), inset 0 1px 0 rgba(230, 250, 255, 0.22);
+}
+
+@media (max-width: 900px) {
+  .wall-makers,
+  .wall-products {
+    margin: 8px 0;
+    border-radius: 22px;
+  }
+}

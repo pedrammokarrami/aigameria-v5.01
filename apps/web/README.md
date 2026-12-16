@@ -25,9 +25,9 @@ console-catalog/
 console-themes/
   app.js                       wall -> startup -> environment -> player
   wall.js                      the wall: makers, list, stage, selection, collapse
-  wall-makers.js               the manufacturer marks around the centre stage
-  wall-maker-line.js           a maker's product wall, its row and facts
-  wall-products.js              a company's consoles in one focused row
+  wall-makers.js               the picker popup: only the makers' marks, no text
+  wall-maker-line.js           a maker's options and the launch into its console
+  wall-products.js              a company's consoles as marks only, no facts
   wall-list.js                 every console as one row of the left list
   wall-chooser.js               generation and model popup for a console
   wall-collapse.js              the logo flight from the list into the startup

@@ -11,7 +11,7 @@ export function createWallMakerLine({ wall, catalog, entries, canStart, makerBac
     root: wall.root,
     entries,
     onSelect: (consoleId) => wall.select(consoleId),
-    onPick: (consoleId) => wall.openChooser(consoleId),
+    onPick: (consoleId) => { wall.select(consoleId); wall.powerOn(); },
     onLeave: () => leave(),
     onSearch: () => wall.openSearch(),
   });

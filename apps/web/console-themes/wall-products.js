@@ -41,20 +41,11 @@ export function createWallProducts({ root, entries, onPick, onLeave, onSearch, o
     });
   }
 
-  function facts(id) {
-    const entry = entries.get(id);
-    const line = view.querySelector('.products-facts');
-    if (!entry || !line) return;
-    view.style.setProperty('--product-accent', entry.accent);
-    line.textContent = [entry.name, entry.maker, entry.year, entry.familyLabel].join(' \u00b7 ');
-  }
-
   function select(id) {
     const at = list.indexOf(id);
     if (at < 0) return;
     index = at;
     layout();
-    facts(id);
   }
 
   function open(nextMaker, consoleId = null) {
@@ -74,15 +65,12 @@ export function createWallProducts({ root, entries, onPick, onLeave, onSearch, o
             return `<button class="product-mark" type="button" role="option" data-console="${escapeHtml(id)}" style="--product-accent:${escapeHtml(entry.accent)}" aria-label="${escapeHtml(entry.name)}">${logoHtml(entry)}</button>`;
           })
           .join('')}
-      </div>
-      <p class="products-facts" aria-live="polite"></p>
-      <p class="products-hint">Left or right to browse &#183; Enter or &#9400; to choose generation and model &#183; Esc goes back</p>`;
+      </div>`;
     view.style.setProperty('--product-accent', maker.accent);
     view.hidden = false;
     const at = consoleId ? list.indexOf(consoleId) : 0;
     index = at < 0 ? 0 : at;
     layout();
-    facts(list[index]);
   }
 
   function close() {
