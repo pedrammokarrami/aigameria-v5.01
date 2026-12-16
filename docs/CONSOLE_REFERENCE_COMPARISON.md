@@ -10,7 +10,7 @@ it names.
 `main` `1b4c0bb`), 1280×800, on 2026-12-16. The console code on
 `feature/console-audit` is the same, apart from the 3DS Store-button and
 `placeShell` fixes, which do not change any home layout.
-**Branch head when written:** `6f13eb5`.
+**Branch head when written:** `2119676` (observed on `6f13eb5` before it).
 
 ## What was done, and what was refused
 
@@ -122,11 +122,14 @@ centred as the real PS4 does, so the clipping is expected — the empty left
 is not) | partial |
 
 **Observed defects:** duplicated tile captions; the orphaned `GAMES 6`
-label; the empty upper-left quadrant.
+label; the empty upper-left quadrant. The caption and the label were fixed
+in `2119676` (the caption is gone — the art carries the title — and the
+shelf head is centred); the empty upper-left quadrant remains and is
+inherent to centring the first tile.
 
 **Class: C.** The idiom (one tile row, raised selection, bottom info
-strip with Play) is right; the duplication and the orphaned label keep it
-out of B.
+strip with Play) is right; the duplication and the orphaned label kept it
+out of B until `2119676`.
 
 ## Xbox 360 — the Blades
 

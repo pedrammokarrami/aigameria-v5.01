@@ -59,7 +59,11 @@ jobs:
       - name: Install Playwright and its browsers
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          # --with-deps runs apt against packages.microsoft.com; one CI run
+          # got a 403 from that mirror and failed here, before any test ran.
+          # One retry rides that out without hiding a real failure.
+          npx playwright install --with-deps chromium ||
+            npx playwright install --with-deps chromium
 
       - name: Run the suite — ${{ matrix.label }}
         env:

@@ -46,14 +46,15 @@ button bug is real and was fixed in `6f13eb5`.
 
 Priority order: PS2, PS3, PS4, Xbox 360, Wii, PS1. The comparison against
 documented characteristics is in `CONSOLE_REFERENCE_COMPARISON.md`; every
-one of the six is class C, and none of the defects below is fixed yet.
+one of the six is class C. Only the PS4 duplication and its orphaned label
+are fixed so far (`2119676`); the rest of the defects below are open.
 
 | Console | What is right | Open defect to fix | Result of the fix |
 |---|---|---|---|
 | **Xbox 360** | blade stack, vertical tabs, list rows, green accent, three switchable dashboards | none found | keep, do not touch |
 | **PS2** | cubes, icon row, browser list, wordmark, clock | the right half of 1280×800 is empty — the list sits in a left-leaning column | a two-column disc card grid that fills the width |
 | **PS3** | XMB category row, falling column, month hue, clock, details | no wave background — the signature motion of the XMB is absent | a slow ribbon background behind the XMB |
-| **PS4** | single tile row, raised selection, bottom info strip with Play, theme wash | each tile's title is drawn twice (cover art and caption); `GAMES 6` floats at the far left, away from the centred row | one title per tile; label tied to the row |
+| **PS4** | single tile row, raised selection, bottom info strip with Play, theme wash | each tile's title is drawn twice (cover art and caption); `GAMES 6` floats at the far left, away from the centred row | **fixed in `2119676`**: caption removed, shelf head centred; the empty upper-left quadrant remains |
 | **Wii** | 4×3 channel grid, Disc Channel first, Mii, clock and date, glove pointer | placeholder `—` on every tile; bottom-left button repeats `Wii` instead of the options glyph; Store item sits above the clock | no placeholder glyph; options glyph; Store beside the clock |
 | **PS1** | navy ground, `MAIN MENU` column, CD player and memory card, disc list | lower half of the screen is empty; menu icons are text rows, not the large beveled icons | menu anchored low with large icons |
 
