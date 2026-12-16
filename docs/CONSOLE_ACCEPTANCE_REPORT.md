@@ -59,20 +59,57 @@ and a platform with no server games must show an empty state.
 
 ## Test results
 
-**The suite has not yet produced a completed run.** The first CI run was left
-in progress far past a sensible duration because the phone project re-ran all
-fifty-four console journeys on a second viewport; it was split into two matrix
-jobs and a phone-specific suite, and the re-run was queued at the time this
-report was written.
+### Phone project — PASSED (real CI log)
 
-So the honest statement is: **the suite exists, is wired to CI, and its result
-is not yet in.** No pass is claimed. When the run completes, its summary table
-and artefacts are the evidence, and this section must be updated with the
-actual numbers before anything is merged.
+Job `153281439056` on commit `3df445e`, `phone-chromium`:
 
-A local timing check in a real browser measured one full journey at **4.9 s**
-(manufacturer click → product click → boot → environment mounted), which is
-why the cost was volume rather than a hang.
+```
+stats: { expected: 8, skipped: 0, unexpected: 0, flaky: 0 }
+duration: 24.2 s
+```
+
+Eight tests, none failed, none flaky:
+
+| Test | Duration |
+|---|---|
+| the wall loads the catalog and shows every manufacturer | 1.3 s |
+| every console in the catalog has a boot and an environment | 1.0 s |
+| choosing a manufacturer shows only that company's consoles | 1.2 s |
+| the chooser popup is currently unreachable from the UI | 1.2 s |
+| the wall has no broken images | 1.3 s |
+| `xbox` on a phone: boots, does not overflow, opens its store | 6.0 s |
+| `xboxone` on a phone: boots, does not overflow, opens its store | 6.4 s |
+| `xboxseries` on a phone: boots, does not overflow, opens its store | 6.5 s |
+
+This is the first real evidence in this project that a console boots, mounts
+its own environment, raises no script error, does not scroll sideways and
+opens its store — measured by a browser, not by reading code.
+
+### Desktop project — all 54 consoles
+
+**Still running at the time of writing.** It is the long one: fifty-four
+console journeys, each waiting out its own startup. No result is claimed for
+it yet. When it completes, its summary table and the uploaded report are the
+evidence, and this section must be updated with the actual numbers.
+
+### Harness defects found and fixed while getting there
+
+Getting a first green run took four fixes, each found by checking rather than
+by waiting:
+
+1. **The helper clicked twice and waited for a chooser that never opens** on
+   that path — the product row boots on one click.
+2. **`serve.mjs` resolved `apps/web` one directory too shallow**, so every
+   request would have 404'd.
+3. **The suite looked for `data-game`** when the five stores use
+   `data-psn-game`, `data-xbs-game`, `data-esh-game`, `data-sts-game` and
+   `data-slc-game` — it counted zero tiles while nine were on screen.
+4. **The broken-image check counted empty placeholders** (five `<img>` with no
+   `src` that the kit, gallery and launch card hold until opened), which would
+   have failed every console for a placeholder that is not meant to load.
+5. **`--reporter` on the command line replaced the config's reporters**, so the
+   JSON report and HTML folder were never written and the artefact upload
+   found nothing.
 
 ## What was verified by hand, in a real browser
 

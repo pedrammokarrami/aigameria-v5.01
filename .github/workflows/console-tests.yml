@@ -23,7 +23,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: console-tests-${{ github.ref }}
+  # Keyed by commit, not by branch: a new push to the same branch used to
+  # cancel the run in flight, and since the desktop job over all 54 consoles
+  # takes minutes, every push killed it before it could report. Runs for
+  # different commits now proceed side by side; a re-run of the same commit
+  # still replaces itself.
+  group: console-tests-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
