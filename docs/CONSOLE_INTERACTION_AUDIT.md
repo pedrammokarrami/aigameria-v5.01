@@ -125,5 +125,9 @@ The home-versus-store contradiction recorded above as defect 1 is closed in
 `ad44a7c`: the home, the store, wall search, History, Favourites and the
 Continue card now read one source (`game-library/catalog-source.js`), the
 server in production. Defect 2 (the generation/model chooser is unreachable)
-stands: the product row boots on one click by request, so it needs a product
-decision rather than a silent fix.
+was decided and closed in `b210d64`: one click on a product mark opens the
+chooser and opening it never boots a console; choosing a model in the chooser
+boots it at once, with no second confirmation step; Escape closes the chooser
+without booting. `wall.spec.js` covers it in CI (desktop job
+`153392403409`: 96 passed, 0 failed, 0 flaky, 2 skipped of 98 on `d90f123`).
+The physical gamepad and human listening remain NOT TESTED.

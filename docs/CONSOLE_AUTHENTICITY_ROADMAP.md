@@ -96,36 +96,48 @@ tests measure the DOM against documented characteristics.
 | No Web Audio: console boots with no error | automated | in CI |
 | How the chime sounds to a person | **NOT TESTED** — nothing is heard in CI | not a pass |
 
-## 5. Acceptance
+## 6. The chooser decision — done in `b210d64`
 
-- Desktop run of `9527469` (job `153357902237`): 93 passed, 2 failed,
-  2 skipped of 97 — both failures were test bugs (PS4 store ids counted a
-  featured game twice; the Wii grid marks focus `is-active`).
-- **Desktop run of `8fc8ffd` (job `153368012057`, 9.8 m): 95 passed,
-  0 failed, 0 flaky, 2 skipped of 97**, report artifact uploaded (2 files,
-  277,073 bytes, ID 16992527389). Phone job `153368012609` passed
-  (1 m 2 s). The two skipped are the recorded NOT TESTED items.
-- `8fc8ffd` also moved the Store item beside the clock on PS1, PS2 and
-  PS3, closing the last shared chrome item.
+By your decision: one click on a product mark opens the console chooser
+popup; opening it never boots a console; choosing a model in the chooser
+boots it at once, with no second confirmation step. Escape closes the
+chooser without booting. `Power on` stays as the keyboard/pad action for
+the highlighted model, and d-pad left/right still only browse models.
+Tested by `wall.spec.js` (one click opens the chooser and Escape closes it
+with nothing booted; choosing a model boots at once; Enter on a product
+only opens the chooser).
 
-**Not merged.** `main` is untouched.
+## 7. Acceptance — final pre-merge verification
+
+- `8fc8ffd..bf51eb0` was documentation only (four `docs/*.md` files) and
+  triggered no CI run.
+- `b210d64` (chooser) failed 3 sound tests because `sound.spec.js` has its
+  own `bootWith` that still expected a product click to boot; fixed in
+  `d90f123`.
+- **Desktop job `153392403409` (run 49789291061) on `d90f123`: 96 passed,
+  0 failed, 0 flaky, 2 skipped of 98** in 9.2 m; the report artifact
+  uploaded (2 files, 282,420 bytes, ID 16995533312). Phone job
+  `153392403849` passed (1 m 13 s); the coach's tests passed.
+- The two skipped are the recorded NOT TESTED items.
+
+**Not merged.** `main` is untouched at `1b4c0bb`.
 
 ## Remaining, with priority and reason
 
 | Priority | Item | Why it is open |
 |---|---|---|
-| **P1** | The "unreachable chooser" stands | the product row boots on one click by request; the older audit text calls it a defect — needs your decision |
 | **P1** | PSP, PS Vita and Dreamcast show only the app notice when empty, not an in-home empty card | the four non-priority bespoke homes were not given `console-empty` |
 | **P1** | No capture-based comparison (B grade) | firmware captures are not ours to store; an original-capture baseline ticket exists (`f2086db5`) |
 | **P2** | PS1 uses text rows, not the large round menu icons | design work; keeps PS1 at C |
 | **P2** | Per-console sounds (ticket `48e1cd04`) | the chime is one boot chord per console; move/select/back/store sounds are not built |
 | **P2** | Media and settings rows (ticket `3a37e7fe`), profiles and saves (`7c5a8cb9`) | separate roadmap tickets, not part of this sprint |
 | **P2** | Backend metadata (description, publisher, developer, release date, price, screenshots, `cover_url`) | design in `CONSOLE_BACKEND_AUDIT.md`; no server change made and none invented |
-| **P3** | The uploaded artifact is ~90 MB on a failing run (videos and traces of all tests); a passing run is 277 KB | consider uploading test-results only on failure |
+| **P3** | The uploaded artifact is ~29–90 MB on a failing run (videos and traces of all tests); a passing run is 282 KB | consider uploading test-results only on failure |
 
-## Merge gate — ready to propose
+## Merge gate — READY FOR MERGE
 
-Tests pass with 0 failed and 0 flaky on desktop and phone, the report
-artifact uploads, and the P0 data contradiction and the six layout defects
-are fixed and covered by tests. **A proposal only; waiting for your word
-to merge.**
+Tests pass with 0 failed and 0 flaky on desktop and phone on the exact
+HEAD, both CI jobs belong to the same commit and run, the report artifact
+uploads, `main` is untouched, and both open defects from the audit are
+fixed and covered by tests. **Waiting for your explicit approval; nothing
+is merged autonomously.**

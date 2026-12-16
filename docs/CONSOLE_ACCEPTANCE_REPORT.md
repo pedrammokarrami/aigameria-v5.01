@@ -231,8 +231,8 @@ redesign work that this mission explicitly rules out.
 
 | # | Defect | Severity | Evidence |
 |---|---|---|---|
-| 1 | **A console's home contradicts its own store.** The environment mounts with local fixture games while the store reads the server. On Atari 2600 the home lists four games and the store one click away says none exist. | **high — truthfulness** | `CONSOLE_INTERACTION_AUDIT.md` |
-| 2 | **The generation/model chooser is unreachable.** The product row boots on one click; the chooser is wired to a stage that `wall.js` never shows. | high — a promised feature does nothing | `CONSOLE_VISUAL_AUDIT.md`, `wall.spec.js` |
+| 1 | **A console's home contradicts its own store.** The environment mounts with local fixture games while the store reads the server. On Atari 2600 the home lists four games and the store one click away says none exist. | **fixed** in `ad44a7c` — one source (`catalog-source.js`) for every screen; tested by `integrity.spec.js` | `CONSOLE_INTERACTION_AUDIT.md` |
+| 2 | **The generation/model chooser is unreachable.** The product row boots on one click; the chooser is wired to a stage that `wall.js` never shows. | **fixed** in `b210d64` by your decision — one click opens the chooser, opening never boots, choosing a model boots at once with no second step; tested by `wall.spec.js` | `CONSOLE_VISUAL_AUDIT.md`, `wall.spec.js` |
 | 3 | Text collisions: the 2001 card footer over its title; the One's ghost title over its metadata. | medium | screenshots |
 | 4 | Every Series card repeats its title and year twice. | medium | screenshot |
 | 5 | 30–50% of a 1280×800 screen is empty on all three Xbox homes. | medium | screenshots |
@@ -307,32 +307,59 @@ skipped, never as passed. Every one of the 53 console journeys, the wall
 and backend tests, the six structure tests, the six data-contract tests,
 the input tests and the sound tests passed in real Chromium on desktop.
 
+## Final pre-merge verification — HEAD `d90f123`
+
+**`8fc8ffd..bf51eb0` is documentation only** (four files in `docs/`:
+`CONSOLE_ACCEPTANCE_REPORT.md`, `CONSOLE_AUTHENTICITY_ROADMAP.md`,
+`CONSOLE_INTERACTION_AUDIT.md`, `CONSOLE_REFERENCE_COMPARISON.md`), so it
+triggered no CI run of its own. The chooser decision then needed code and
+tests (`b210d64`, plus `d90f123` which fixed sound.spec's own helper), and
+CI ran against that exact HEAD:
+
+- **Desktop job `153392403409` (run 49789291061): 96 passed, 0 failed,
+  0 flaky, 2 skipped of 98** in 9.2 m. Artifact
+  `console-test-report-desktop-chromium` uploaded (2 files, 282,420 bytes,
+  ID 16995533312): the JSON and HTML report.
+- **Phone job `153392403849` (run 49789291061): passed**, 1 m 13 s.
+- The two skipped are the recorded **NOT TESTED** items: physical gamepad
+  and human listening.
+- Every one of the 53 console journeys, the wall tests (now 6, including
+  the two chooser tests), backend, integrity, structure, input and sound
+  tests passed in real Chromium.
+
+**The chooser decision is implemented in `b210d64`:**
+one click on a product mark opens the chooser (`wall-maker-line.js` onPick →
+`wall.select` + `wall.openChooser`), opening it never boots a console,
+Escape closes it without booting, and choosing a model in the chooser boots
+it at once — no second confirmation step. `Power on` remains the keyboard
+and pad action for the highlighted model.
+
 ## Merge status
 
-**Not merged.** The brief requires all critical tests to pass and the evidence
-to be reviewed first. At the time of writing:
+**READY FOR MERGE — awaiting your explicit approval. Not merged.**
+`main` is at `1b4c0bb` and has not been modified.
 
-- the phone project passed on `3df445e` (8 of 8), on `8c94415` and on
-  `6f13eb5`;
+- the phone project passed on `3df445e` (8 of 8), on `8c94415`,
+  `6f13eb5`, `8fc8ffd` and on `d90f123` (job `153392403849`, 1 m 13 s);
 - the desktop project has completed: 59 passed, 12 failed on `28d73ff`
   (causes fixed in `8c94415`), 69 passed, 2 failed on `8c94415` (3DS and
   PS4, both fixed in `6f13eb5`), 71 passed, 0 failed of 71 on `6f13eb5`
-  (job `153319150470`), 71 passed of 71 on `b401499` (job `153325417215`)
-  with the report artifact uploaded, 93 passed, 2 failed, 2 skipped of 97
-  on `9527469` (two test bugs fixed in `8fc8ffd`), and **95 passed,
-  0 failed, 2 skipped of 97 on `8fc8ffd`** (job `153368012057`) with the
-  report artifact uploaded (277,073 bytes);
-- the branch is `8fc8ffd` plus this documentation commit; `main` is
-  untouched;
-- defect 1 (the home lists fixture games while its store reads the server)
-  is **fixed** in `ad44a7c`; defect 2 (the chooser is unreachable; the
-  product row boots on one click) is still open by request and needs the
-  user's decision;
-- the six priority consoles are still class C; the layout defects listed
-  in the earlier comparison are fixed in `ad44a7c` and `8fc8ffd`, but no
-  capture-based upgrade to B is claimed;
+  (job `153319150470`), 71 passed of 71 on `b401499` (job `153325417215`),
+  93 passed, 2 failed, 2 skipped of 97 on `9527469` (two test bugs fixed
+  in `8fc8ffd`), 95 passed, 0 failed, 2 skipped of 97 on `8fc8ffd` (job
+  `153368012057`), 93 passed, 3 failed, 2 skipped of 98 on `b210d64`
+  (sound.spec's own helper fixed in `d90f123`), and **96 passed,
+  0 failed, 0 flaky, 2 skipped of 98 on `d90f123`** (job `153392403409`)
+  with the report artifact uploaded (282,420 bytes);
+- `8fc8ffd..bf51eb0` was documentation only and triggered no run; the
+  verified HEAD is `d90f123` plus the documentation commits after it;
+- defect 1 (home-versus-store fixtures) is **fixed** in `ad44a7c`; defect 2
+  (the chooser was unreachable) is **fixed** in `b210d64` by the chooser
+  decision — one click opens it, opening never boots, choosing a model
+  boots at once with no second step;
+- the six priority consoles are still class C; no capture-based upgrade to
+  B is claimed;
 - the branch `feature/console-audit` is pushed and `main` is untouched.
 
-The tests and the report artifact are in place and defect 1 is closed.
-The remaining decision before a merge is defect 2 and whether the sprint
-is accepted as it stands.
+**READY FOR MERGE.** All conditions are met; nothing is merged until you
+give explicit approval.
