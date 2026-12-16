@@ -619,3 +619,194 @@
     align-self: center;
   }
 }
+
+
+/* ------------------------------------------- phase 2: config and memory */
+
+/* The Memory Card entry in the browser and the two simulated screens. */
+.ps2-memory-open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(150, 205, 255, 0.24);
+  background: linear-gradient(160deg, rgba(120, 180, 250, 0.2), rgba(16, 42, 92, 0.42));
+  color: rgba(228, 243, 255, 0.9);
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ps2-memory-open:hover {
+  background: rgba(90, 150, 230, 0.2);
+  border-color: rgba(190, 230, 255, 0.5);
+}
+
+.ps2-memory-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(190, 228, 255, 0.3), rgba(50, 100, 180, 0.36));
+  color: #ffffff;
+}
+
+.ps2-memory-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.ps2-memory-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ps2-memory-text strong {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.ps2-memory-text em {
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(184, 218, 255, 0.62);
+}
+
+.ps2-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: calc(70px + env(safe-area-inset-top)) 40px calc(56px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #0b2450 0%, #061630 55%, #020a1c 100%);
+  animation: ps2-screen-in 0.2s ease both;
+}
+
+.ps2-screen[hidden] {
+  display: none;
+}
+
+@keyframes ps2-screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ps2-screen-head {
+  border-bottom: 1px solid rgba(150, 205, 255, 0.24);
+  padding-bottom: 12px;
+}
+
+.ps2-screen-kicker {
+  margin: 0 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(180, 216, 255, 0.72);
+}
+
+.ps2-screen-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 650;
+  color: #f2f9ff;
+}
+
+.ps2-screen-rows,
+.ps2-mem-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  flex: 1;
+  min-height: 0;
+}
+
+.ps2-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(150, 205, 255, 0.2);
+  background: linear-gradient(165deg, rgba(30, 70, 140, 0.3), rgba(6, 20, 48, 0.5));
+  color: rgba(228, 243, 255, 0.88);
+}
+
+.ps2-row.is-selected {
+  border-color: rgba(200, 235, 255, 0.7);
+  background: linear-gradient(120deg, rgba(120, 190, 255, 0.34), rgba(40, 90, 180, 0.2));
+  color: #ffffff;
+}
+
+.ps2-row-label {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.ps2-row-value {
+  font-size: 12px;
+  color: rgba(190, 222, 255, 0.8);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ps2-mem-none {
+  margin: 0;
+  padding: 18px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(150, 205, 255, 0.24);
+  background: rgba(6, 20, 48, 0.5);
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(214, 234, 255, 0.86);
+}
+
+.ps2-mem-none[hidden] {
+  display: none;
+}
+
+.ps2-screen-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: rgba(180, 216, 255, 0.42);
+}
+
+@media (max-width: 700px) {
+  .ps2-screen {
+    padding: calc(48px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .ps2-screen-title {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps2-screen {
+    animation: none;
+  }
+}

@@ -26,7 +26,7 @@ function columns() {
 
 export function mountPs2({ root, entry, games, onLaunch, onExit }) {
   const covers = new Map(games.map((game) => [game.id, coverFor(game, entry)]));
-  const state = { zone: 'games', icon: 0, game: 0, overlay: null, live: true, destroyed: false, launching: false };
+  const state = { zone: 'games', icon: 0, game: 0, overlay: null, screen: null, row: 0, live: true, destroyed: false, launching: false };
   let detailsGame = null;
   let launchGame = null;
   let launchTimer = 0;
@@ -58,6 +58,10 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
           ).join('')}
         </nav>
         <section class="ps2-browser" aria-label="Game browser">
+          <button class="ps2-memory-open" type="button" data-act="memory" aria-label="Memory Card (PS2)">
+            <span class="ps2-memory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 11.5h7M8.5 15.5h4"/></svg></span>
+            <span class="ps2-memory-text"><strong>Memory Card (PS2)</strong><em>Port 1 &#183; 8 MB</em></span>
+          </button>
           <p class="ps2-browser-label">BROWSER &#183; ${games.length} DISCS</p>
           <ul class="ps2-games" role="list">
             ${games
@@ -72,6 +76,27 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
         </section>
       </div>
       <p class="ps2-hints">Arrows browse &#183; Enter select &#183; Esc back</p>
+      <section class="ps2-screen" data-screen="config" hidden aria-label="System Configuration">
+        <header class="ps2-screen-head">
+          <p class="ps2-screen-kicker">System Configuration</p>
+          <h2 class="ps2-screen-title">System Configuration</h2>
+        </header>
+        <ul class="ps2-screen-rows" role="list">
+          <li><div class="ps2-row is-selected" data-row="0" aria-current="true"><span class="ps2-row-label">Clock</span><span class="ps2-row-value ps2-config-clock"></span></div></li>
+          <li><div class="ps2-row" data-row="1"><span class="ps2-row-label">Screen</span><span class="ps2-row-value">Browser shell &#183; web rebuild</span></div></li>
+          <li><div class="ps2-row" data-row="2"><span class="ps2-row-label">Version</span><span class="ps2-row-value">AIGAMERIA browser shell &#8212; simulated, not Sony firmware</span></div></li>
+        </ul>
+        <p class="ps2-screen-hint">Simulated screen &#183; Esc or &#927; back</p>
+      </section>
+      <section class="ps2-screen" data-screen="memory" hidden aria-label="Memory Card (PS2)">
+        <header class="ps2-screen-head">
+          <p class="ps2-screen-kicker">Memory Card (PS2)</p>
+          <h2 class="ps2-screen-title">Port 1 &#183; local saves</h2>
+        </header>
+        <p class="ps2-mem-none" hidden></p>
+        <ul class="ps2-mem-list" role="list"></ul>
+        <p class="ps2-screen-hint">Local save data in this browser &#183; Esc or &#927; back</p>
+      </section>
       <section class="ps2-details" hidden aria-label="Disc details">
         <div class="ps2-details-card">
           <div class="ps2-details-art"><img class="ps2-details-img" alt="" draggable="false"></div>
@@ -121,7 +146,81 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
     launchArt: root.querySelector('.ps2-launch-art'),
     launchTitle: root.querySelector('.ps2-launch-title'),
     toast: root.querySelector('.ps2-toast'),
+    configClock: root.querySelector('.ps2-config-clock'),
+    memNone: root.querySelector('.ps2-mem-none'),
+    memList: root.querySelector('.ps2-mem-list'),
+    screens: { config: root.querySelector('.ps2-screen[data-screen="config"]'), memory: root.querySelector('.ps2-screen[data-screen="memory"]') },
   };
+
+  // The save slots the player writes: aigameria.console.save.<platform>.<game>.<slot>.
+  const SAVE_PREFIX = 'aigameria.console.save.ps2.';
+
+  function localSaves() {
+    const saves = [];
+    try {
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const key = localStorage.key(i);
+        if (!key || !key.startsWith(SAVE_PREFIX)) continue;
+        const rest = key.slice(SAVE_PREFIX.length);
+        const cut = rest.lastIndexOf('.');
+        const game = cut > 0 ? rest.slice(0, cut) : rest;
+        const slot = cut > 0 ? rest.slice(cut + 1) : '1';
+        saves.push({ game, slot, bytes: (localStorage.getItem(key) || '').length });
+      }
+    } catch (error) {
+      /* private mode: no local saves can be read */
+    }
+    return saves.sort((a, b) => (a.game === b.game ? a.slot.localeCompare(b.slot) : a.game.localeCompare(b.game)));
+  }
+
+  function renderMemory() {
+    const saves = localSaves();
+    el.memNone.hidden = saves.length > 0;
+    el.memNone.textContent =
+      'No save data on Memory Card (PS2) in this browser. Saves appear here once the player writes one.';
+    el.memList.innerHTML = saves
+      .map(
+        (save) =>
+          `<li><div class="ps2-row"><span class="ps2-row-label">${esc(save.game)}</span><span class="ps2-row-value">Slot ${esc(save.slot)} &#183; ${save.bytes} bytes</span></div></li>`
+      )
+      .join('');
+  }
+
+  function paintRow() {
+    root.querySelectorAll('.ps2-screen .ps2-row').forEach((row) => {
+      const screen = row.closest('.ps2-screen');
+      if (!screen || screen.dataset.screen !== 'config') return;
+      const on = Number(row.dataset.row) === state.row;
+      row.classList.toggle('is-selected', on);
+      row.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+  }
+
+  function moveRow(delta) {
+    state.row = Math.max(0, Math.min(2, state.row + delta));
+    paintRow();
+  }
+
+  // System Configuration and Memory Card: simulated screens of this rebuild,
+  // labelled as such; nothing here pretends to be console firmware.
+  function openScreen(name) {
+    if (!el.screens[name]) return;
+    closeOverlay();
+    closeScreen();
+    state.screen = name;
+    state.row = 0;
+    el.screens[name].hidden = false;
+    ps2.classList.add('has-screen');
+    if (name === 'memory') renderMemory();
+    paintRow();
+  }
+
+  function closeScreen() {
+    if (!state.screen) return;
+    el.screens[state.screen].hidden = true;
+    state.screen = null;
+    ps2.classList.remove('has-screen');
+  }
 
   function toast(text) {
     el.toast.textContent = text;
@@ -220,7 +319,7 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
         state.zone = 'games';
         apply();
       } else {
-        toast('System Configuration \u2014 PS2 shell preview');
+        openScreen('config');
       }
       return;
     }
@@ -251,6 +350,19 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
 
   function onKeyDown(event) {
     if (!state.live || state.destroyed) return;
+    if (state.screen) {
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        moveRow(-1);
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        moveRow(1);
+      } else if (event.key === 'Escape' || event.key === 'Backspace') {
+        event.preventDefault();
+        closeScreen();
+      }
+      return;
+    }
     if (state.overlay === 'details') {
       if (event.key === 'Escape' || event.key === 'Backspace') {
         event.preventDefault();
@@ -322,6 +434,15 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
     if (action) {
       if (action.dataset.act === 'play') startLaunch();
       else if (action.dataset.act === 'back') closeOverlay();
+      else if (action.dataset.act === 'memory') openScreen('memory');
+      return;
+    }
+    if (state.screen) {
+      const row = event.target.closest('.ps2-screen[data-screen="config"] .ps2-row');
+      if (row) {
+        state.row = Math.max(0, Math.min(2, Number(row.dataset.row) || 0));
+        paintRow();
+      }
       return;
     }
     const iconButton = event.target.closest('.ps2-icon');
@@ -351,6 +472,12 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
     const name = event.name;
     if (store.handlePad(name)) return;
     if (gallery.handlePad(name) || stats.handlePad(name)) return;
+    if (state.screen) {
+      if (name === 'up') moveRow(-1);
+      else if (name === 'down') moveRow(1);
+      else if (name === 'a' || name === 'b' || name === 'back') closeScreen();
+      return;
+    }
     if (state.overlay === 'details') {
       if (name === 'a' || name === 'start') startLaunch();
       else if (name === 'b') closeOverlay();
@@ -380,7 +507,9 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
 
   function updateClock() {
     const now = new Date();
-    el.clock.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const text = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    el.clock.textContent = text;
+    if (el.configClock) el.configClock.textContent = text;
   }
 
   updateClock();
@@ -412,6 +541,7 @@ export function mountPs2({ root, entry, games, onLaunch, onExit }) {
       launchGame = null;
       detailsGame = null;
       closeOverlay();
+      closeScreen();
       el.launch.hidden = true;
       state.live = true;
       nav.start();

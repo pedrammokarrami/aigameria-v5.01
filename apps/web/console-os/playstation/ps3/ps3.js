@@ -64,7 +64,40 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
     launchArt: root.querySelector('.xmb-launch-art'),
     launchTitle: root.querySelector('.xmb-launch-title'),
     toast: root.querySelector('.xmb-toast'),
+    user: root.querySelector('.xmb-user'),
+    panel: root.querySelector('.xmb-panel'),
+    panelKicker: root.querySelector('.xmb-panel-kicker'),
+    panelTitle: root.querySelector('.xmb-panel-title'),
+    panelNote: root.querySelector('.xmb-panel-note'),
+    panelProfile: root.querySelector('.xmb-profile'),
+    panelInput: root.querySelector('.xmb-profile-input'),
+    panelSaved: root.querySelector('.xmb-profile-saved'),
   };
+
+  // The profile name is local to this browser; nothing is sent anywhere.
+  const USER_KEY = 'aigameria.console.user';
+  function userName() {
+    try {
+      const saved = localStorage.getItem(USER_KEY);
+      return saved && saved.trim() ? saved.trim() : 'Aigameria';
+    } catch (error) {
+      return 'Aigameria';
+    }
+  }
+  function saveProfile() {
+    const next = String(el.panelInput.value || '').trim().slice(0, 24) || 'Aigameria';
+    const stored = next === 'Aigameria' ? null : next;
+    try {
+      if (stored) localStorage.setItem(USER_KEY, stored);
+      else localStorage.removeItem(USER_KEY);
+    } catch (error) {
+      /* private mode: the name is kept for this visit only */
+    }
+    el.user.textContent = next;
+    el.panelInput.value = stored || '';
+    el.panelSaved.hidden = false;
+  }
+  el.user.textContent = userName();
 
   ps3.style.setProperty('--xmb-hue', String(MONTH_HUES[new Date().getMonth()] || 200));
 
@@ -148,6 +181,31 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
     delete ps3.dataset.overlay;
     el.details.hidden = true;
     el.search.hidden = true;
+    if (el.panel) el.panel.hidden = true;
+    if (el.panelSaved) el.panelSaved.hidden = true;
+    if (el.panelInput) el.panelInput.blur();
+  }
+
+  // A non-game XMB item (Settings, Network, Users …) opens this honest
+  // submenu: the structure is shown and labelled as a simulation; the Users
+  // item carries the one setting this project really owns — the local name.
+  function openPanel(item) {
+    if (!item) return;
+    closeOverlay();
+    state.overlay = 'panel';
+    ps3.dataset.overlay = 'panel';
+    const category = categories[state.catIndex];
+    const isProfile = Boolean(category && category.id === 'users');
+    el.panelTitle.textContent = item.label;
+    el.panelKicker.textContent = category ? category.label : 'XMB';
+    el.panelNote.textContent = isProfile
+      ? 'A local profile name kept in this browser. Nothing is sent to any server.'
+      : "Simulated XMB screen \u2014 this web rebuild shows the structure; it cannot change the console's own settings.";
+    el.panelProfile.hidden = !isProfile;
+    el.panelInput.value = isProfile ? (el.user.textContent === 'Aigameria' ? '' : el.user.textContent) : '';
+    el.panelSaved.hidden = true;
+    el.panel.hidden = false;
+    if (isProfile) window.setTimeout(() => el.panelInput.focus(), 40);
   }
 
   function openDetails(game) {
@@ -268,13 +326,28 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
     if (!item) return;
     if (item.search) openSearch();
     else if (item.game) openDetails(item.game);
-    else toast(`${item.label} \u2014 XMB shell preview`);
+    else openPanel(item);
   }
 
   // ---------------------------------------------------------------- input
 
   function onKeyDown(event) {
     if (!state.active || state.destroyed) return;
+    // Typing in the profile field must not fire the XMB shortcuts.
+    if (event.target && /^(INPUT|TEXTAREA)$/.test(event.target.tagName)) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeOverlay();
+      }
+      return;
+    }
+    if (state.overlay === 'panel') {
+      if (event.key === 'Escape' || event.key === 'Backspace') {
+        event.preventDefault();
+        closeOverlay();
+      }
+      return;
+    }
     if (state.overlay === 'search') {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -337,6 +410,13 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
   }
 
   el.searchInput.addEventListener('input', () => renderResults(el.searchInput.value));
+  el.panelInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      saveProfile();
+    }
+  });
+  el.panelInput.addEventListener('change', () => saveProfile());
   el.searchInput.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
@@ -388,6 +468,10 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
     const name = event.name;
     if (store.handlePad(name)) return;
     if (gallery.handlePad(name) || stats.handlePad(name)) return;
+    if (state.overlay === 'panel') {
+      if (name === 'b' || name === 'back') closeOverlay();
+      return;
+    }
     if (state.overlay === 'search') {
       if (name === 'down') highlightResult(resultIndex + 1);
       else if (name === 'up') highlightResult(resultIndex - 1);

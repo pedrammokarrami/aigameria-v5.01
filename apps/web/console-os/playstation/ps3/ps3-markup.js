@@ -78,6 +78,18 @@ export function ps3Markup({ entry, categories, covers }) {
         </div>
       </div>
       <p class="xmb-hints">Arrows or D-pad browse &#183; Enter or &#9400; select &#183; Esc or &#927; back</p>
+      <section class="xmb-panel" hidden role="dialog" aria-label="XMB submenu">
+        <div class="xmb-panel-inner">
+          <p class="xmb-panel-kicker">XMB</p>
+          <h2 class="xmb-panel-title"></h2>
+          <p class="xmb-panel-note">Simulated XMB screen &#8212; this web rebuild shows the structure; it cannot change the console's own settings.</p>
+          <label class="xmb-profile" hidden>Profile name
+            <input class="xmb-profile-input" type="text" maxlength="24" placeholder="Aigameria" autocomplete="off" spellcheck="false" aria-label="Profile name">
+          </label>
+          <p class="xmb-profile-saved" role="status" hidden>Saved on this device.</p>
+          <button class="xmb-btn" type="button" data-act="back">Back</button>
+        </div>
+      </section>
       <aside class="xmb-details" hidden aria-label="Game details">
         <div class="xmb-details-inner">
           <div class="xmb-details-text">
