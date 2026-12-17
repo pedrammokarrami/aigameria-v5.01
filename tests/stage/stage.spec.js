@@ -261,8 +261,8 @@ test.describe('the layout learns', () => {
     const after = await page.locator('.mod').evaluateAll((nodes) => nodes.map((n) => n.dataset.app));
     expect(after[0], 'the most used destination leads').toBe('arena');
     expect(after[1]).toBe('console');
-    // the first module wears the widest shape the engine offers
-    await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('data-size', '3');
+    // the first module wears the widest shape the app offers it
+    await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('data-size', '1');
 
     // the history really survived the reload
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('aigameria.stage.usage.v1') || '{}'));

@@ -42,13 +42,13 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Playwright and its browsers
+      - name: Install Playwright and its browser
         working-directory: tests/stage
         run: |
-          # a phone project is WebKit — the iPhone profiles are Safari — and
-          # the desktop is Chromium, so both are installed
+          # the phone projects are the iPhone profiles run on this browser, so
+          # one browser is installed and its own system dependencies
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium webkit
+          npx playwright install --with-deps chromium
 
       - name: Everything parses
         run: |

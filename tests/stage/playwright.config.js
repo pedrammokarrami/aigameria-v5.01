@@ -42,13 +42,14 @@ module.exports = defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
     {
-      // the phone the redesign is judged on
+      // the phone the redesign is judged on: its viewport, scale and touch,
+      // in the browser this runner can install
       name: 'iphone-15-pro-max',
-      use: { ...devices['iPhone 15 Pro Max'] },
+      use: { ...devices['iPhone 15 Pro Max'], browserName: 'chromium' },
     },
     {
       name: 'iphone-se',
-      use: { ...devices['iPhone SE'] },
+      use: { ...devices['iPhone SE'], browserName: 'chromium' },
     },
   ],
 });
