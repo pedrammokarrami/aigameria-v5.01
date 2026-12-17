@@ -56,16 +56,29 @@ import { mountSteamDeck } from './pc/steamdeck/steamdeck.js';
 import { mountGog } from './pc/gog/gog.js';
 import { mountEpicGames } from './pc/epicgames/epicgames.js';
 import { mountPcDesktop } from './pc/pcdesktop/pcdesktop.js';
+import { attachConsoleSounds } from '../console-boot/console-audio.js';
+
+// The consoles whose own home modules do not use the shared console kit get the
+// same console sounds through a delegated listener on their root.
+const OWN_MODULES = new Set(['ps1', 'ps2', 'ps3', 'ps4', 'ps5', 'psp', 'psvita', 'wii', 'dreamcast', 'xbox360']);
+function withSounds(id, mount) {
+  if (!OWN_MODULES.has(id)) return mount;
+  return (args) => {
+    const handle = mount(args);
+    if (args && args.root) attachConsoleSounds(args.root, id);
+    return handle;
+  };
+}
 
 export const ENVIRONMENTS = {
-  ps5: mountPs5,
-  ps4: mountPs4,
-  ps3: mountPs3,
-  ps2: mountPs2,
-  ps1: mountPs1,
-  psp: mountPsp,
-  psvita: mountPsvita,
-  wii: mountWii,
+  ps5: withSounds('ps5', mountPs5),
+  ps4: withSounds('ps4', mountPs4),
+  ps3: withSounds('ps3', mountPs3),
+  ps2: withSounds('ps2', mountPs2),
+  ps1: withSounds('ps1', mountPs1),
+  psp: withSounds('psp', mountPsp),
+  psvita: withSounds('psvita', mountPsvita),
+  wii: withSounds('wii', mountWii),
   nes: mountNes,
   snes: mountSnes,
   n64: mountN64,
@@ -100,9 +113,9 @@ export const ENVIRONMENTS = {
   c64: mountC64,
   amiga: mountAmiga,
   msx: mountMsx,
-  dreamcast: mountDreamcast,
+  dreamcast: withSounds('dreamcast', mountDreamcast),
   xbox: mountXbox,
-  xbox360: mountXbox360,
+  xbox360: withSounds('xbox360', mountXbox360),
   xboxone: mountXboxOne,
   xboxseries: mountXboxSeries,
   steam: mountSteam,

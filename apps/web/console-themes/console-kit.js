@@ -12,6 +12,13 @@ import { createGallery } from './console-gallery.js';
 import { createGenreFilter } from './console-genres.js';
 import { createStats } from './console-stats.js';
 import { createConsoleStore } from '../console-store/console-store.js';
+import { playEvent as playConsoleSound, loadConsoleSounds } from '../console-boot/console-audio.js';
+
+// Every console environment plays its own sounds through the one manager:
+// console -> its brand -> the common set, never another console's sound.
+function soundFor(entry, event) {
+  playConsoleSound(entry && entry.id, event);
+}
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 
@@ -20,6 +27,7 @@ export function esc(value) {
 }
 
 export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
+  loadConsoleSounds().catch(() => { /* the console works silently without them */ });
   const state = {
     overlay: null,
     launching: false,
@@ -107,10 +115,14 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
       el.details.hidden = true;
       el.search.hidden = true;
       state.overlay = 'gallery';
+      soundFor(entry, 'menu_open');
     },
     onDetails: (game) => openDetails(game),
     onClose: () => {
-      if (state.overlay === 'gallery') state.overlay = null;
+      if (state.overlay === 'gallery') {
+        state.overlay = null;
+        soundFor(entry, 'menu_close');
+      }
     },
     openOnPad: false,
   });
@@ -118,8 +130,19 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   const genres = createGenreFilter({ games, row: el.genres, onChange: () => renderResults(el.input.value) });
   const stats = createStats({
     host, entry, games, covers, canOpen: () => !state.overlay, openOnPad: false,
-    onOpen: () => { if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur(); el.details.hidden = true; el.search.hidden = true; state.overlay = 'stats'; },
-    onClose: () => { if (state.overlay === 'stats') state.overlay = null; },
+    onOpen: () => {
+      if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur();
+      el.details.hidden = true;
+      el.search.hidden = true;
+      state.overlay = 'stats';
+      soundFor(entry, 'menu_open');
+    },
+    onClose: () => {
+      if (state.overlay === 'stats') {
+        state.overlay = null;
+        soundFor(entry, 'menu_close');
+      }
+    },
   });
   const store = createConsoleStore({
     host, entry, games, covers,
@@ -130,8 +153,14 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
       el.details.hidden = true;
       el.search.hidden = true;
       state.overlay = 'store';
+      soundFor(entry, 'menu_open');
     },
-    onClose: () => { if (state.overlay === 'store') state.overlay = null; },
+    onClose: () => {
+      if (state.overlay === 'store') {
+        state.overlay = null;
+        soundFor(entry, 'menu_close');
+      }
+    },
     onDetails: (game) => openDetails(game),
     onPlay: (game) => {
       state.overlay = null;
@@ -162,6 +191,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   function openDetails(game) {
     if (!game || state.destroyed) return;
     closeOverlay();
+    soundFor(entry, 'select');
     rememberGame(entry.id, game.id);
     state.detailsGame = game;
     state.overlay = 'details';
@@ -186,6 +216,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     if (state.destroyed || state.launching) return;
     closeOverlay();
     state.overlay = 'search';
+    soundFor(entry, 'menu_open');
     el.search.hidden = false;
     el.input.value = '';
     genres.reset();
@@ -231,6 +262,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     if (state.launching) return;
     const game = state.detailsGame || games[0];
     if (!game) return;
+    soundFor(entry, 'confirm');
     state.launchGame = game;
     state.overlay = 'launch';
     state.launching = true;
@@ -256,6 +288,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     if (state.overlay === 'search') {
       if (event.key === 'Escape') {
         event.preventDefault();
+        soundFor(entry, 'back');
         closeOverlay();
       }
       return true;
@@ -263,6 +296,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     if (state.overlay === 'details') {
       if (event.key === 'Escape' || event.key === 'Backspace') {
         event.preventDefault();
+        soundFor(entry, 'back');
         closeOverlay();
       } else if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
@@ -300,16 +334,19 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
       return false;
     }
     if (state.overlay === 'search') {
-      if (name === 'down') highlightResult(state.resultIndex + 1);
-      else if (name === 'up') highlightResult(state.resultIndex - 1);
-      else if (name === 'lb' || name === 'rb') genres.step(name === 'lb' ? -1 : 1);
-      else if (name === 'a' && state.results[state.resultIndex]) chooseResult(state.results[state.resultIndex]);
-      else if (name === 'b') closeOverlay();
+      if (name === 'down') { soundFor(entry, 'navigation'); highlightResult(state.resultIndex + 1); }
+      else if (name === 'up') { soundFor(entry, 'navigation'); highlightResult(state.resultIndex - 1); }
+      else if (name === 'lb' || name === 'rb') { soundFor(entry, 'navigation'); genres.step(name === 'lb' ? -1 : 1); }
+      else if (name === 'a' && state.results[state.resultIndex]) {
+        soundFor(entry, 'select');
+        chooseResult(state.results[state.resultIndex]);
+      }
+      else if (name === 'b') { soundFor(entry, 'back'); closeOverlay(); }
       return true;
     }
     if (state.overlay === 'details') {
       if (name === 'a' || name === 'start') startLaunch();
-      else if (name === 'b') closeOverlay();
+      else if (name === 'b') { soundFor(entry, 'back'); closeOverlay(); }
       return true;
     }
     if (name === 'a' || name === 'b') finishLaunch();
@@ -325,10 +362,11 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     const action = event.target.closest('[data-ck]');
     if (action) {
       if (action.dataset.ck === 'play') startLaunch();
-      else if (action.dataset.ck === 'back') closeOverlay();
+      else if (action.dataset.ck === 'back') { soundFor(entry, 'back'); closeOverlay(); }
       else if (action.dataset.ck === 'gallery') openGallery();
       else if (action.dataset.ck === 'stats') openStats();
       else if (action.dataset.ck === 'fav' && state.detailsGame) {
+        soundFor(entry, 'select');
         toggleFavourite(entry.id, state.detailsGame.id);
         paintFavourite(el.details, entry.id, state.detailsGame.id);
       }
@@ -342,15 +380,19 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   el.input.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
+      soundFor(entry, 'navigation');
       highlightResult(state.resultIndex + 1);
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
+      soundFor(entry, 'navigation');
       highlightResult(state.resultIndex - 1);
     } else if (event.key === 'Enter') {
       event.preventDefault();
+      soundFor(entry, 'select');
       chooseResult(state.results[state.resultIndex]);
     } else if (event.key === 'Escape') {
       event.preventDefault();
+      soundFor(entry, 'back');
       closeOverlay();
     }
   });
@@ -358,6 +400,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   host.addEventListener('click', onHostClick);
 
   return {
+    consoleId: entry && entry.id ? entry.id : null,
     openDetails,
     openSearch,
     toast,
@@ -389,6 +432,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
 // Drives a home layout: the repeated key and gamepad routing, the clock and
 // the nav lifecycle. Each home passes its own move() and confirm().
 export function attachConsole({ host, kit, onExit, clockEl, move, confirm }) {
+  loadConsoleSounds().catch(() => { /* the console works silently without them */ });
   let live = true;
   let destroyed = false;
   let clockTimer = 0;
@@ -397,24 +441,30 @@ export function attachConsole({ host, kit, onExit, clockEl, move, confirm }) {
     if (!live || destroyed || kit.handleKey(event)) return;
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
+      playConsoleSound(kit.consoleId, 'navigation');
       move('left');
     } else if (event.key === 'ArrowRight') {
       event.preventDefault();
+      playConsoleSound(kit.consoleId, 'navigation');
       move('right');
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
+      playConsoleSound(kit.consoleId, 'navigation');
       move('up');
     } else if (event.key === 'ArrowDown') {
       event.preventDefault();
+      playConsoleSound(kit.consoleId, 'navigation');
       move('down');
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
+      playConsoleSound(kit.consoleId, 'confirm');
       confirm();
     } else if (event.key === '/' || event.key === 's') {
       event.preventDefault();
       kit.openSearch();
     } else if (event.key === 'Escape' || event.key === 'Backspace') {
       event.preventDefault();
+      playConsoleSound(kit.consoleId, 'back');
       onExit();
     }
   };
@@ -422,13 +472,17 @@ export function attachConsole({ host, kit, onExit, clockEl, move, confirm }) {
   const nav = createGamepadNav((event) => {
     if (!live || destroyed || event.type !== 'press' || kit.handlePad(event.name)) return;
     const name = event.name;
-    if (name === 'left') move('left');
-    else if (name === 'right') move('right');
-    else if (name === 'up') move('up');
-    else if (name === 'down') move('down');
-    else if (name === 'a') confirm();
-    else if (name === 'x') kit.openSearch();
-    else if (name === 'b' || name === 'back') onExit();
+    if (name === 'left' || name === 'right' || name === 'up' || name === 'down') {
+      playConsoleSound(kit.consoleId, 'navigation');
+      move(name);
+    } else if (name === 'a') {
+      playConsoleSound(kit.consoleId, 'confirm');
+      confirm();
+    } else if (name === 'x') kit.openSearch();
+    else if (name === 'b' || name === 'back') {
+      playConsoleSound(kit.consoleId, 'back');
+      onExit();
+    }
   });
 
   function tick() {

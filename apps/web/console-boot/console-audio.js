@@ -332,6 +332,49 @@ export function recentSounds() {
   return played.slice();
 }
 
+// A console environment with no shared kit gets the same sounds through one
+// delegated listener on its own root: hover, select, navigation, confirm, back.
+export function attachConsoleSounds(root, consoleId) {
+  if (!root || typeof root.addEventListener !== 'function') return () => {};
+  loadConsoleSounds().catch(() => { /* the console works silently without them */ });
+  const item = (event) => event.target && event.target.closest
+    ? event.target.closest('button, a, [role="button"], [role="option"], [data-game]')
+    : null;
+  const onOver = (event) => {
+    const target = item(event);
+    if (!target) return;
+    if (event.relatedTarget && target.contains(event.relatedTarget)) return;
+    playEvent(consoleId, 'hover');
+  };
+  const onFocus = (event) => {
+    if (item(event)) playEvent(consoleId, 'hover');
+  };
+  const onClick = (event) => {
+    const target = item(event);
+    if (!target || target.disabled) return;
+    playEvent(consoleId, 'select');
+  };
+  const onKey = (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      playEvent(consoleId, 'navigation');
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      playEvent(consoleId, 'confirm');
+    } else if (event.key === 'Escape' || event.key === 'Backspace') {
+      playEvent(consoleId, 'back');
+    }
+  };
+  root.addEventListener('pointerover', onOver);
+  root.addEventListener('focusin', onFocus);
+  root.addEventListener('click', onClick);
+  root.addEventListener('keydown', onKey);
+  return () => {
+    root.removeEventListener('pointerover', onOver);
+    root.removeEventListener('focusin', onFocus);
+    root.removeEventListener('click', onClick);
+    root.removeEventListener('keydown', onKey);
+  };
+}
+
 // A small, readable surface for the console UI, a test, or a person in the
 // browser's console.
 if (hasWindow()) {
