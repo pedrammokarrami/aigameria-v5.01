@@ -72,6 +72,8 @@ const FIXTURES = {
 
 function target(pathname) {
   const clean = normalize(decodeURIComponent(pathname)).replace(/^(\.\.[/\\])+/, '');
+  // the homepage is the root itself, which is where index.html is deployed
+  if (clean === '/' || clean === '/index.html') return { file: join(HUB, 'index.html') };
   const fixture = FIXTURES[clean];
   if (fixture) return { fixture: fixture };
 
