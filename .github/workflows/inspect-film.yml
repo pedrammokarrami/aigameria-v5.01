@@ -76,4 +76,12 @@ jobs:
           echo '--- the published film answers'
           ssh_run "ls -l '$WEB/Consol-start.mp4' '$WEB/probe.json' '$WEB/scene-times.txt'"
           curl -sI "https://aigameria.com/ai/console-boot/source/Consol-start.mp4" | head -15 || true
-          echo 'the film and frames are on the web path'
+          echo '--- contact sheets: 16 frames per sheet, one frame every 4 seconds'
+          ssh_run "ffmpeg -y -hide_banner -loglevel error -i '$SRC' -vf 'fps=1/4,scale=480:-2,tile=4x4' -q:v 6 '$WEB/frames/sheet-%02d.jpg' || echo sheet-failed; ls '$WEB/frames/sheet-'*.jpg 2>/dev/null | wc -l"
+          echo '--- scene changes with their times and frames'
+          ssh_run "ffmpeg -hide_banner -i '$SRC' -vf 'select=gt(scene,0.30),showinfo' -an -f null - 2>&1 | head -40 || true"
+          ssh_run "ffmpeg -hide_banner -i '$SRC' -vf 'select=gt(scene,0.30),showinfo' -an -f null - 2>&1 | grep -o 'pts_time:[0-9.]*' | sed 's/pts_time://' > '$WEB/scene-times.txt' || true; wc -l '$WEB/scene-times.txt'; head -60 '$WEB/scene-times.txt'"
+          ssh_run "ffmpeg -y -hide_banner -loglevel error -i '$SRC' -vf 'select=gt(scene,0.30),scale=480:-2' -fps_mode vfr -q:v 6 '$WEB/frames/scene-%03d.jpg' || ffmpeg -y -hide_banner -loglevel error -i '$SRC' -vf 'select=gt(scene,0.30),scale=480:-2' -vsync 0 -q:v 6 '$WEB/frames/scene-%03d.jpg' || echo scene-frames-failed; ls '$WEB/frames/scene-'*.jpg 2>/dev/null | wc -l"
+          echo '--- frame list after both passes'
+          ssh_run "ls '$WEB/frames' | sed -n '1,140p'"
+          echo 'the film, frames, sheets and scene times are on the web path'
