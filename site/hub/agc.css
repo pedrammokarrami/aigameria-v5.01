@@ -238,6 +238,33 @@
   color: #fb923c;
 }
 
+/* 5. the console card: a precise piece of hardware glass */
+.agc-type-console .agc-card {
+  width: 220px;
+  background: linear-gradient(145deg, rgba(18, 33, 58, 0.88), rgba(7, 13, 24, 0.96));
+  border: 1px solid rgba(120, 180, 255, 0.32);
+  border-left: 3px solid #4e8dff;
+  animation: agcTutorialSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.agc-type-console .agc-badge {
+  background: rgba(78, 141, 255, 0.18);
+  color: #9cc4ff;
+}
+
+/* 6. the Game Sub card: a live subtitle surface */
+.agc-type-gamesub .agc-card {
+  width: 225px;
+  background: linear-gradient(145deg, rgba(9, 35, 32, 0.88), rgba(5, 14, 18, 0.96));
+  border: 1px solid rgba(143, 243, 196, 0.3);
+  animation: agcIntroEnter 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.agc-type-gamesub .agc-badge {
+  background: rgba(143, 243, 196, 0.14);
+  color: #8ff3c4;
+}
+
 /* a genre's own accent, from the API's own field */
 .agc-genre-shooter { --genre-accent: #ef4444; }
 .agc-genre-sports { --genre-accent: #0ea5e9; }
@@ -276,10 +303,18 @@
 
 
 /* On a phone one card fills most of the track, so its words are never cut. */
+@media (max-width: 760px) {
+  .agc-sheet { top: calc(env(safe-area-inset-top) + 7.9rem); max-height: 68dvh; }
+  .agc-type-console .agc-card { width: min(220px, 78vw); }
+  .agc-type-gamesub .agc-card { width: min(225px, 80vw); }
+}
+
 @media (max-width: 480px) {
   .agc-type-intro .agc-card { width: min(210px, 76vw); }
   .agc-type-tutorial .agc-card { width: min(195px, 72vw); }
   .agc-type-social .agc-card { width: min(225px, 80vw); }
   .agc-type-arena .agc-card { width: min(215px, 78vw); }
+  .agc-type-console .agc-card { width: min(220px, 78vw); }
+  .agc-type-gamesub .agc-card { width: min(225px, 80vw); }
   .agc-scroll-track { padding-inline: 0.9rem; scroll-padding-inline-start: 0.9rem; }
 }

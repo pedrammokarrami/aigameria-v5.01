@@ -2,7 +2,8 @@
  * AIGAMERIA — analysis and suggestions under the hub's search.
  *
  * Two characters are enough: the field asks the API's own search at once and the
- * sheet under it shows the four sections the user asked for, each in its own card
+ * sheet under it shows the six destinations the visitor asked for: games,
+ * Petros AI, console, social, arena and Game Sub, each in its own card
  * language, in rotation. The AI's guess is the answer's own words: a game name or
  * a guide title that starts with what was typed becomes the rest of the question.
  *
@@ -18,6 +19,7 @@
   var GAMES = '/api/v1/games';
   var SOCIAL = '/api/v1/social/rooms';
   var ARENA = '/api/v1/arena/matches';
+  var CONSOLES = '/ai/console-catalog/catalog.json';
   var FEED_MS = 60000;
   var AGAIN_MS = 20000;
 
@@ -27,10 +29,12 @@
     en: {
       dir: 'ltr',
       sections: {
-        intro: 'Games and what to play',
-        tutorial: 'Lessons and tips',
-        social: 'Rooms and social',
-        arena: 'Matches and arenas',
+        intro: 'Games — discovery and archive',
+        tutorial: 'Petros AI — guidance and tips',
+        console: 'Console — platforms and generations',
+        social: 'Social — rooms, players and posts',
+        arena: 'Arena — matches and tournaments',
+        gamesub: 'Game Sub — translate and subtitle',
       },
       sheet: 'Suggestions',
       close: 'Close the suggestions',
@@ -44,6 +48,15 @@
       itemMany: 'items',
       empty: 'Nothing was found for this search.',
       thinking: 'Analysing…',
+      ask: 'Ask Petros AI',
+      askHint: 'Open the AI core with this question',
+      translateLine: 'Translate a game line',
+      translateHint: 'Open Game Sub — English to Persian subtitles',
+      liveSub: 'Start live subtitles',
+      liveSubHint: 'Open Game Sub and listen to the game',
+      gameSub: 'Game Sub',
+      petros: 'Petros AI',
+      consoleLabel: 'Console',
       count: function (count) {
         return count + ' ' + (count === 1 ? 'item' : 'items');
       },
@@ -54,10 +67,12 @@
     fa: {
       dir: 'rtl',
       sections: {
-        intro: 'معرفی و بازی‌های پیشنهادی',
-        tutorial: 'آموزش‌ها و ترفندها',
-        social: 'گفتگوها و سوشال',
-        arena: 'مسابقات و آرناهای فعال',
+        intro: 'بازی‌ها — کشف و آرشیو',
+        tutorial: 'پتروس هوش مصنوعی — راهنما و ترفندها',
+        console: 'کنسول — پلتفرم‌ها و نسل‌ها',
+        social: 'سوشال — اتاق‌ها، بازیکنان و پست‌ها',
+        arena: 'آرنا — مسابقات و تورنمنت‌ها',
+        gamesub: 'گیم ساب — ترجمه و زیرنویس',
       },
       sheet: 'پیشنهادها',
       close: 'بستن پیشنهادها',
@@ -71,6 +86,15 @@
       itemMany: 'مورد',
       empty: 'چیزی برای این جست‌وجو پیدا نشد.',
       thinking: 'در حال تحلیل…',
+      ask: 'از پتروس هوش مصنوعی بپرس',
+      askHint: 'هسته هوش مصنوعی را با این سؤال باز کن',
+      translateLine: 'ترجمه یک جمله بازی',
+      translateHint: 'باز کردن گیم ساب — زیرنویس انگلیسی به فارسی',
+      liveSub: 'شروع زیرنویس زنده',
+      liveSubHint: 'باز کردن گیم ساب و شنیدن بازی',
+      gameSub: 'گیم ساب',
+      petros: 'پتروس هوش مصنوعی',
+      consoleLabel: 'کنسول',
       count: function (count) {
         return count + ' مورد';
       },
@@ -85,16 +109,20 @@
   var SECTION_META = {
     intro: { title: say.sections.intro, className: 'agc-type-intro' },
     tutorial: { title: say.sections.tutorial, className: 'agc-type-tutorial' },
+    console: { title: say.sections.console, className: 'agc-type-console' },
     social: { title: say.sections.social, className: 'agc-type-social' },
     arena: { title: say.sections.arena, className: 'agc-type-arena' },
+    gamesub: { title: say.sections.gamesub, className: 'agc-type-gamesub' },
   };
-  var ORDER = ['intro', 'tutorial', 'social', 'arena'];
+  var ORDER = ['intro', 'tutorial', 'console', 'social', 'arena', 'gamesub'];
   var GENRES = ['shooter', 'sports', 'story', 'strategy'];
 
   var sheet = null;
   var root = null;
   var games = {};
   var gamesAsk = null;
+  var consoles = [];
+  var consolesAsk = null;
   var rooms = [];
   var challenges = [];
   var feedAsk = null;
@@ -406,6 +434,33 @@
     return gamesAsk;
   }
 
+  /* Every console comes from the same catalog the wall reads: the real names,
+     makers, years and families, never a hand-written list of platforms. */
+  function loadConsoles() {
+    if (consolesAsk) return consolesAsk;
+    consolesAsk = fetch(CONSOLES)
+      .then(function (answer) { return answer.ok ? answer.json() : null; })
+      .then(function (body) {
+        var familyNames = {};
+        ((body && body.families) || []).forEach(function (family) {
+          familyNames[String(family.id || '')] = String(family.label || family.id || '');
+        });
+        var list = (body && body.consoles) || [];
+        consoles = list.map(function (one) {
+          return {
+            id: String(one.id || ''),
+            name: String(one.name || one.label || one.id || ''),
+            label: String(one.label || ''),
+            maker: String(one.maker || ''),
+            year: one.year ? String(one.year) : '',
+            family: String(familyNames[String(one.family || '')] || ''),
+          };
+        }).filter(function (one) { return one.id && one.name; });
+      })
+      .catch(function () { consoles = []; });
+    return consolesAsk;
+  }
+
   function loadFeed() {
     if (feedAsk && Date.now() - feedAt < FEED_MS) return feedAsk;
     feedAt = Date.now();
@@ -508,8 +563,10 @@
   }
 
   function toCollection(query, hits, locals) {
-    var out = { intro: [], tutorial: [], social: [], arena: [] };
+    var out = { intro: [], tutorial: [], console: [], social: [], arena: [], gamesub: [] };
     var ids = [];
+    var asked = String(query || '').trim();
+    var needle = asked.toLowerCase();
 
     guesses(query, hits, locals).forEach(function (hit) {
       out.intro.push({
@@ -550,6 +607,60 @@
       out.tutorial.push(card);
     });
 
+    /* Petros AI: the direct way to ask the coach, with the typed words. */
+    if (asked) {
+      out.tutorial.unshift({
+        id: '',
+        genre: '',
+        badge: say.petros,
+        named: true,
+        title: say.ask + ' \u201c' + asked + '\u201d',
+        subtitle: say.askHint,
+        href: '/ai/?q=' + encodeURIComponent(asked)
+      });
+    }
+
+    /* Console: every machine in the real catalog that matches the words. */
+    if (needle) {
+      consoles.forEach(function (one) {
+        var line = [one.name, one.label, one.maker, one.year, one.family].join(' ').toLowerCase();
+        if (line.indexOf(needle) < 0) return;
+        var sub = [one.maker, one.year, one.family].filter(Boolean).join(' \u00b7 ');
+        out.console.push({
+          id: '',
+          genre: '',
+          badge: say.consoleLabel,
+          named: true,
+          title: one.name,
+          subtitle: sub,
+          href: '/ai/console-tv.html'
+        });
+      });
+      out.console = out.console.slice(0, 8);
+    }
+
+    /* Game Sub: the existing translation and subtitle capabilities. */
+    out.gamesub.push({
+      id: '',
+      genre: '',
+      badge: say.gameSub,
+      named: true,
+      title: say.translateLine,
+      subtitle: say.translateHint,
+      action: 'gamesub'
+    });
+    if (/(live|listen|mic|voice|audio|subtitle|زیرنویس|لایو|صدا|میکروفون)/i.test(needle)) {
+      out.gamesub.push({
+        id: '',
+        genre: '',
+        badge: say.gameSub,
+        named: true,
+        title: say.liveSub,
+        subtitle: say.liveSubHint,
+        action: 'gamesub'
+      });
+    }
+
     var feed = feedHits(query, ids);
     out.social = feed.social;
     out.arena = feed.arena;
@@ -571,6 +682,17 @@
     function open_() {
       if (typeof window.onAigameriaCardClick === 'function') {
         window.onAigameriaCardClick(item, type);
+        return;
+      }
+      // The Game Sub card opens the existing live subtitle panel.
+      if (item.action === 'gamesub') {
+        hide();
+        if (window.AigameriaGameSub && typeof window.AigameriaGameSub.open === 'function') {
+          window.AigameriaGameSub.open();
+        } else {
+          var trigger = document.querySelector('[data-open-game-sub]');
+          if (trigger) trigger.click();
+        }
         return;
       }
       // A talk or a match belongs to the app it lives in.
@@ -720,7 +842,8 @@
       loadFeed(),
       fetch(SEARCH + encodeURIComponent(query))
         .then(function (answer) { return answer.json(); })
-        .catch(function () { return null; })
+        .catch(function () { return null; }),
+      loadConsoles()
     ]).then(function (out) {
       if (mine !== ask) return;
       var body = out[2];
@@ -775,7 +898,6 @@
 
     if (form) {
       form.addEventListener('submit', function (ev) {
-        if (root && root.querySelector('.agc-card')) return;
         ev.preventDefault();
         var value = String(input.value || '').trim();
         clearTimeout(timer);
