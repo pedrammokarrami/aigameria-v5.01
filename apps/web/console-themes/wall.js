@@ -79,6 +79,7 @@ export class ConsoleWall {
         <button class="wall-maker-back" type="button" hidden>Makers</button>
         <p class="wall-brand">Universal Console Wall</p>
         <div class="wall-top-actions">
+          <a class="wall-sound-open" href="./sound-lab.html">Sound</a>
           <button class="wall-search-open" type="button">Search</button>
           <button class="wall-history-open" type="button">History</button>
           <button class="wall-settings-open" type="button">Settings</button>
