@@ -58,6 +58,9 @@ from pages at `./assets/sounds/console-sound-manifest.json`.
 - Search: focus opens the search (`menu_open`), closing it plays `menu_close`,
   arrow keys play `navigation`, choosing a result plays `select`.
 - Back (Escape, Backspace, the Back button) plays `back` for each step.
+- The console wall (`console.html`) has a **Sound** button in its top bar
+  beside Search, History and Settings that opens the Sound Test Lab
+  (`sound-lab.html`).
 - The console wall (`console.html`, `console-themes/wall.js`) keeps its own
   startup chime through `sound.js`; it does not play the new library yet.
 
