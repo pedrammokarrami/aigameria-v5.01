@@ -1,0 +1,530 @@
+// The AIGAMERIA homepage, accepted in a real browser.
+//
+// Every test here exercises site/hub as it is published: the floating stage,
+// the six modules the engine packs, the account's own lock state, the usage
+// ranking, the global search, the two layouts and the reduced-motion path.
+//
+// Nothing is mocked to look better than it is: the suite's server answers the
+// API with 503, and the page is expected to say so instead of inventing games.
+
+const { test, expect } = require('@playwright/test');
+
+const DESTINATIONS = ['games', 'petros', 'social', 'arena', 'console', 'game-sub'];
+
+/* The suite serves the page, not the API: every /api/ request answers 503 on
+   purpose, so the page is asked to be honest about a server that is not there.
+   That is the one expected failure, and it is named rather than ignored. */
+const EXPECTED = [/\/api\/v1\//];
+
+function watched(url) {
+  return EXPECTED.some((pattern) => pattern.test(url));
+}
+
+/* Every request the page makes that the browser reports as failed, and every
+   console error, is collected from the first byte. */
+function watch(page) {
+  const problems = { console: [], failed: [] };
+  page.on('console', (message) => {
+    if (message.type() === 'error') problems.console.push(message.text());
+  });
+  page.on('requestfailed', (request) => {
+    const url = request.url();
+    if (watched(url)) return;
+    problems.failed.push(url + ' — ' + (request.failure() || {}).errorText);
+  });
+  page.on('response', (response) => {
+    const url = response.url();
+    if (watched(url)) return;
+    if (response.status() >= 400) problems.failed.push(url + ' — HTTP ' + response.status());
+  });
+  return problems;
+}
+
+async function open(page) {
+  const problems = watch(page);
+  await page.goto('/', { waitUntil: 'load' });
+  await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage);
+  return problems;
+}
+
+/* A member's own two keys, the same ones site/account/account.js writes. */
+async function signIn(page) {
+  await page.evaluate(() => {
+    localStorage.setItem('aigameria.token', 'test-token');
+    localStorage.setItem('aigameria.user', JSON.stringify({ username: 'tester.one', display_name: 'Tester' }));
+    window.dispatchEvent(new Event('focus'));
+  });
+}
+
+async function signOut(page) {
+  await page.evaluate(() => {
+    localStorage.removeItem('aigameria.token');
+    localStorage.removeItem('aigameria.user');
+    window.dispatchEvent(new Event('focus'));
+  });
+}
+
+/* --------------------------------------------------------------- the stage -- */
+
+test.describe('the stage', () => {
+  test('the six destinations are registered modules, each with its real destination', async ({ page }) => {
+    await open(page);
+    const mods = page.locator('.mod');
+    await expect(mods).toHaveCount(6);
+
+    for (const id of DESTINATIONS) {
+      const mod = page.locator(`.mod[data-app="${id}"]`);
+      await expect(mod, `${id} is on the stage`).toHaveCount(1);
+      await expect(mod.locator('.mod-title')).not.toBeEmpty();
+      await expect(mod.locator('.cta')).toBeVisible();
+    }
+
+    // the real destinations, never a placeholder
+    await expect(page.locator('.mod[data-app="petros"]')).toHaveAttribute('href', '/ai/');
+    await expect(page.locator('.mod[data-app="social"]')).toHaveAttribute('href', '/social/');
+    await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('href', '/arena/');
+    await expect(page.locator('.mod[data-app="console"]')).toHaveAttribute('href', '/ai/console.html');
+    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute('data-open-game-sub', '');
+  });
+
+  test('no two modules overlap and none leaves the grid', async ({ page }) => {
+    await open(page);
+    const boxes = await page.locator('.mod').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return { id: node.dataset.app, left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
+      })
+    );
+    expect(boxes.length).toBe(6);
+
+    for (let i = 0; i < boxes.length; i += 1) {
+      for (let j = i + 1; j < boxes.length; j += 1) {
+        const a = boxes[i];
+        const b = boxes[j];
+        const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        const overlap = overlapX > 1 && overlapY > 1;
+        expect(overlap, `${a.id} and ${b.id} overlap by ${overlapX}×${overlapY}`).toBe(false);
+      }
+    }
+
+    // every module has a real, non-zero pane inside the viewport's width
+    for (const box of boxes) {
+      expect(box.right - box.left, box.id + ' has width').toBeGreaterThan(80);
+      expect(box.bottom - box.top, box.id + ' has height').toBeGreaterThan(80);
+      expect(box.left, box.id + ' starts inside the page').toBeGreaterThanOrEqual(-1);
+    }
+  });
+
+  test('the modules are not all one size', async ({ page }) => {
+    await open(page);
+    const areas = await page.locator('.mod').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return Math.round(rect.width * rect.height);
+      })
+    );
+    const distinct = new Set(areas);
+    expect(distinct.size, 'at least three different module sizes').toBeGreaterThanOrEqual(3);
+  });
+
+  test('the primary control is one size across the whole page', async ({ page }) => {
+    await open(page);
+    const rows = await page.locator('.cta').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return {
+          label: (node.textContent || '').trim(),
+          height: Math.round(rect.height),
+          width: Math.round(rect.width),
+          font: parseFloat(style.fontSize),
+        };
+      })
+    );
+    expect(rows.length).toBeGreaterThanOrEqual(7); // the hero + six modules
+    for (const row of rows) {
+      expect(row.height, row.label + ' height').toBeGreaterThanOrEqual(56);
+      expect(row.font, row.label + ' type').toBeGreaterThanOrEqual(16);
+    }
+    // the six modules share one height exactly
+    const moduleHeights = await page.locator('.mod .cta').evaluateAll((nodes) =>
+      nodes.map((node) => Math.round(node.getBoundingClientRect().height))
+    );
+    expect(new Set(moduleHeights).size, 'modules share one control height').toBe(1);
+  });
+
+  test('the hero does not wrap a tab bar and has one h1', async ({ page }) => {
+    await open(page);
+    await expect(page.locator('h1')).toHaveCount(1);
+    // a destination tab bar is specifically what the design forbids
+    const bars = page.locator('[role="tablist"], .tabbar, .bottom-bar');
+    await expect(bars).toHaveCount(0);
+  });
+});
+
+/* ------------------------------------------------------------- account ---- */
+
+test.describe('the account', () => {
+  test('a guest sees every destination, with Social and Arena locked', async ({ page }) => {
+    await open(page);
+    await signOut(page);
+
+    await expect(page.locator('.mod')).toHaveCount(6);
+    for (const id of ['social', 'arena']) {
+      const mod = page.locator(`.mod[data-app="${id}"]`);
+      await expect(mod, `${id} is locked for a guest`).toHaveAttribute('data-locked', '1');
+      await expect(mod.locator('.mod-lock')).toBeVisible();
+      await expect(mod.locator('.cta-label')).toHaveText('Sign in to open');
+    }
+    for (const id of ['games', 'petros', 'console', 'game-sub']) {
+      await expect(page.locator(`.mod[data-app="${id}"]`)).toHaveAttribute('data-locked', '0');
+    }
+  });
+
+  test('a signed-in visitor has all six open, and signing out locks them again', async ({ page }) => {
+    await open(page);
+    await signIn(page);
+
+    for (const id of ['social', 'arena']) {
+      const mod = page.locator(`.mod[data-app="${id}"]`);
+      await expect(mod, `${id} opens for a member`).toHaveAttribute('data-locked', '0');
+      await expect(mod.locator('.mod-lock')).toBeHidden();
+    }
+    await expect(page.locator('.mod[data-app="social"] .cta-label')).toHaveText('Open Social');
+
+    await signOut(page);
+    await expect(page.locator('.mod[data-app="social"]')).toHaveAttribute('data-locked', '1');
+    await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('data-locked', '1');
+  });
+
+  test('a locked module still opens the sign-in, never a dead end', async ({ page }) => {
+    await open(page);
+    await signOut(page);
+    await expect(page.locator('.mod[data-app="social"]')).toHaveAttribute('data-locked', '1');
+    // account.js gates the click; the page must not navigate away
+    await page.locator('.mod[data-app="social"] .cta').click();
+    await page.waitForTimeout(300);
+    expect(new URL(page.url()).pathname).toBe('/');
+  });
+});
+
+/* --------------------------------------------------------------- usage ---- */
+
+test.describe('the layout learns', () => {
+  test('the module a visitor opens last leads the stage, and the order is restored on reset', async ({ page }) => {
+    await open(page);
+
+    const before = await page.locator('.mod').evaluateAll((nodes) => nodes.map((n) => n.dataset.app));
+    expect(before[0]).toBe('games');
+
+    // use the console twice, the arena three times: the engine must weigh both
+    await page.evaluate(() => {
+      const now = Date.now();
+      localStorage.setItem(
+        'aigameria.stage.usage.v1',
+        JSON.stringify({
+          arena: { count: 6, last: now },
+          console: { count: 5, last: now - 1000 },
+        })
+      );
+    });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage);
+
+    const after = await page.locator('.mod').evaluateAll((nodes) => nodes.map((n) => n.dataset.app));
+    expect(after[0], 'the most used destination leads').toBe('arena');
+    expect(after[1]).toBe('console');
+    // the first module wears the widest shape the engine offers
+    await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('data-size', '3');
+
+    // the history really survived the reload
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('aigameria.stage.usage.v1') || '{}'));
+    expect(stored.arena.count).toBe(6);
+
+    await page.locator('#resetStage').click();
+    await expect(page.locator('.mod').first()).toHaveAttribute('data-app', 'games');
+    const cleared = await page.evaluate(() => JSON.parse(localStorage.getItem('aigameria.stage.usage.v1') || '{}'));
+    expect(cleared).toEqual({});
+  });
+
+  test('a click never moves the module under the pointer', async ({ page }) => {
+    await open(page);
+    const box = page.locator('.mod[data-app="console"]');
+    const before = await box.boundingBox();
+    await page.evaluate(() => {
+      // one click only: not enough to outrank the leader
+      const now = Date.now();
+      localStorage.setItem('aigameria.stage.usage.v1', JSON.stringify({ console: { count: 1, last: now } }));
+      window.AIGAMERIA.stage.refresh();
+    });
+    await page.waitForTimeout(150);
+    const after = await box.boundingBox();
+    expect(Math.abs(after.x - before.x)).toBeLessThan(2);
+    expect(Math.abs(after.y - before.y)).toBeLessThan(2);
+  });
+
+  test('one click on a module records the use without moving it', async ({ page }) => {
+    await open(page);
+    // a click that does not change the order must leave the pane exactly where
+    // it was: no jump under the finger
+    const box = page.locator('.mod[data-app="console"]');
+    const before = await box.boundingBox();
+    await box.evaluate((node) => node.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await page.waitForTimeout(250);
+    const usage = await page.evaluate(() => window.AIGAMERIA.stage.usage());
+    expect(usage.console && usage.console.count).toBe(1);
+    const after = await box.boundingBox();
+    expect(Math.abs(after.x - before.x)).toBeLessThan(2);
+    expect(Math.abs(after.y - before.y)).toBeLessThan(2);
+  });
+
+  test('the weighting is stored on the device and read back', async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => {
+      localStorage.setItem(
+        'aigameria.stage.usage.v1',
+        JSON.stringify({ arena: { count: 4, last: Date.now() } })
+      );
+    });
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('aigameria.stage.usage.v1')));
+    expect(stored.arena.count).toBe(4);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage);
+    const read = await page.evaluate(() => window.AIGAMERIA.stage.usage());
+    expect(read.arena.count).toBe(4);
+  });
+
+  test('an app can register and remove its own module', async ({ page }) => {
+    await open(page);
+    const added = await page.evaluate(() => {
+      return window.AIGAMERIA.stage.register({
+        id: 'test-app',
+        title: 'Test app',
+        href: '/ai/',
+        accent: '255, 189, 114',
+        shapes: { wide: [[3, 1, 0]], mid: [[2, 1, 0]], phone: [[2, 1, 0]] },
+      });
+    });
+    expect(added).toBe(true);
+    await expect(page.locator('.mod')).toHaveCount(7);
+    await expect(page.locator('.mod[data-app="test-app"] .mod-title')).toHaveText('Test app');
+
+    const removed = await page.evaluate(() => window.AIGAMERIA.stage.unregister('test-app'));
+    expect(removed).toBe(true);
+    await expect(page.locator('.mod')).toHaveCount(6);
+  });
+
+  test('a declared module in the page is picked up by the engine', async ({ page }) => {
+    await page.route('/', async (route) => {
+      const response = await route.fetch();
+      let body = await response.text();
+      body = body.replace(
+        '<div class="stage" id="stage"',
+        `<script type="application/json" data-stage-modules>[{"id":"declared","title":"Declared app","href":"/arena/","shapes":{"wide":[[3,1,0]],"mid":[[2,1,0]],"phone":[[2,1,0]]}}]</script><div class="stage" id="stage"`
+      );
+      await route.fulfill({ response, body });
+    });
+    await page.goto('/', { waitUntil: 'load' });
+    await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage);
+    await expect(page.locator('.mod[data-app="declared"]')).toHaveCount(1);
+    await expect(page.locator('.mod')).toHaveCount(7);
+  });
+});
+
+/* -------------------------------------------------------------- search ---- */
+
+test.describe('the global search', () => {
+  /* agc.js writes one section per card language in this order: intro (games),
+     tutorial (Petros AI), console, social, arena, gamesub. Four of the six
+     therefore are not games, and a search must reach them. */
+  const TYPES = ['agc-type-intro', 'agc-type-tutorial', 'agc-type-console', 'agc-type-social', 'agc-type-arena', 'agc-type-gamesub'];
+
+  test('the header search reaches every destination, not only games', async ({ page }) => {
+    await open(page);
+    await page.locator('#q').fill('console');
+    await page.locator('#searchForm').dispatchEvent('submit');
+    await page.waitForTimeout(900);
+
+    const sheet = page.locator('#agc-sheet');
+    await expect(sheet).toBeVisible();
+
+    const sections = await sheet.evaluate((node, types) => {
+      const found = [];
+      for (const type of types) {
+        if (node.querySelector('.' + type)) found.push(type);
+      }
+      return found;
+    }, TYPES);
+
+    // with the API offline the sheet still offers Petros AI, the console wall
+    // and Game Sub: three destinations that are not games
+    expect(sections.length, 'sections found: ' + sections.join(', ')).toBeGreaterThanOrEqual(3);
+    expect(sections).toContain('agc-type-tutorial');
+    expect(sections).toContain('agc-type-console');
+    expect(sections).toContain('agc-type-gamesub');
+  });
+
+  test('a search result opens its own real destination', async ({ page }) => {
+    await open(page);
+    await page.locator('#q').fill('station');
+    await page.locator('#searchForm').dispatchEvent('submit');
+    await page.waitForTimeout(900);
+    const card = page.locator('#agc-sheet .agc-type-console .agc-card').first();
+    await expect(card).toBeVisible();
+    // the console card carries the wall's own address, and it is not a hash
+    await page.evaluate(() => {
+      window.__opened = null;
+      window.onAigameriaCardClick = (item) => { window.__opened = item.href || item.action || 'room'; };
+    });
+    await card.click();
+    const opened = await page.evaluate(() => window.__opened);
+    expect(opened).toBeTruthy();
+    expect(opened.startsWith('#')).toBe(false);
+  });
+
+  test('the games module search is the world search too', async ({ page }) => {
+    await open(page);
+    await page.locator('#gameQuery').fill('halo');
+    await page.locator('.games-search .cta').click();
+    await page.waitForTimeout(900);
+    await expect(page.locator('#agc-sheet')).toBeVisible();
+    const sections = await page.locator('#agc-sheet [class*="agc-section"]').count();
+    expect(sections).toBeGreaterThanOrEqual(2);
+  });
+});
+
+/* ------------------------------------------------------------- layouts ---- */
+
+test.describe('the layouts', () => {
+  test('the phone packs two columns, keeps its order and never scrolls sideways', async ({ page }, testInfo) => {
+    await open(page);
+    const cols = await page.locator('#stage').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    if (testInfo.project.name !== 'desktop') {
+      expect(cols, 'a phone is a two-column stage').toBe(2);
+    } else {
+      expect(cols).toBe(12);
+    }
+
+    const overflow = await page.evaluate(() => ({
+      doc: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      widest: Math.max(...Array.from(document.querySelectorAll('.mod')).map((n) => n.getBoundingClientRect().right)),
+      viewport: window.innerWidth,
+    }));
+    expect(overflow.doc, 'no horizontal page scroll').toBeLessThanOrEqual(1);
+    expect(overflow.widest).toBeLessThanOrEqual(overflow.viewport + 1);
+  });
+
+  test('the tablet width re-packs into six columns', async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 1000 });
+    await open(page);
+    await page.waitForTimeout(200);
+    const cols = await page.locator('#stage').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    expect(cols).toBe(6);
+    await expect(page.locator('.mod')).toHaveCount(6);
+  });
+
+  test('every control is at least a thumb wide on a phone', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'desktop', 'touch targets are a phone measure');
+    await open(page);
+    const small = await page.locator('.mod .cta, #resetStage, .search-submit, .avatar').evaluateAll((nodes) =>
+      nodes
+        .map((node) => {
+          const rect = node.getBoundingClientRect();
+          return {
+            // a round icon control is judged on its diameter, a pill on its height
+            size: Math.round(
+              node.classList.contains('search-submit') || node.classList.contains('avatar')
+                ? Math.min(rect.width, rect.height)
+                : rect.height
+            ),
+            label: (node.textContent || '').trim().slice(0, 20) || node.className,
+          };
+        })
+        .filter((row) => row.size < 44)
+    );
+    expect(small).toEqual([]);
+  });
+});
+
+/* ------------------------------------------------------------ motion ------ */
+
+test.describe('the motion', () => {
+  test('reduced motion leaves everything visible and still', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page);
+    const state = await page.locator('.mod').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const style = getComputedStyle(node);
+        return {
+          opacity: Number(style.opacity),
+          animation: style.animationName,
+          transition: style.transitionDuration,
+        };
+      })
+    );
+    for (const row of state) {
+      expect(row.opacity).toBe(1);
+      expect(row.animation).toBe('none');
+    }
+    const running = await page.evaluate(() =>
+      document.getAnimations().filter((animation) => animation.playState === 'running').length
+    );
+    expect(running).toBe(0);
+  });
+
+  test('a module comes into view, it is visible and interactive', async ({ page }) => {
+    await open(page);
+    await page.locator('.mod[data-app="game-sub"]').scrollIntoViewIfNeeded();
+    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveCSS('opacity', '1');
+    await expect(page.locator('.mod[data-app="game-sub"] .cta')).toBeVisible();
+  });
+});
+
+/* -------------------------------------------------------- the film/video --- */
+
+test.describe('the films', () => {
+  test('a film that is off screen is never fetched', async ({ page }) => {
+    await open(page);
+    const rows = await page.locator('video[data-lazy-video]').evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        loaded: !!(node.currentSrc || node.src),
+        inView: node.dataset.inView === '1',
+      }))
+    );
+    for (const row of rows) {
+      if (row.inView) continue;
+      expect(row.loaded, 'an offscreen film stays unloaded').toBe(false);
+    }
+  });
+
+  test('a film that cannot play is hidden, never a broken box', async ({ page }) => {
+    await open(page);
+    // the hero keeps its veil whether or not the film plays
+    await expect(page.locator('.hero-veil')).toBeVisible();
+    const broken = await page.locator('video:not(.is-hidden)').evaluateAll((nodes) =>
+      nodes.filter((node) => node.error).length
+    );
+    expect(broken).toBe(0);
+  });
+});
+
+/* --------------------------------------------------------------- honesty --- */
+
+test.describe('the page is honest', () => {
+  test('with the API offline it says so instead of inventing games', async ({ page }) => {
+    await open(page);
+    const note = page.locator('#gameNote');
+    await expect(note).toBeVisible();
+    await expect(note).toContainText('did not answer');
+    await expect(page.locator('#gameCount')).toHaveText('Server unavailable');
+    await expect(page.locator('.game-tile')).toHaveCount(0);
+  });
+
+  test('nothing failed and nothing errored over the whole page', async ({ page }) => {
+    const problems = await open(page);
+    await page.waitForTimeout(1500);
+    expect(problems.console, problems.console.join('\n')).toEqual([]);
+    expect(problems.failed, problems.failed.join('\n')).toEqual([]);
+  });
+});

@@ -1,0 +1,222 @@
+name: homepage acceptance
+
+# The AIGAMERIA homepage (site/hub), accepted in a real browser: the floating
+# stage, its six modules, the account's lock state, the usage ranking, the
+# global search, three viewports, reduced motion, and the honesty of an API
+# that is not there. It runs here because a browser is what the device working
+# on this page cannot start.
+#
+# It never deploys and never touches main. It writes the Playwright report and
+# the finished page's screenshots back to the branch it ran on, so the result is
+# a real log and a real picture rather than a claim.
+
+on:
+  push:
+    branches:
+      - 'feat/one-living-world-homepage'
+      - 'homepage/**'
+  pull_request:
+    paths:
+      - 'site/hub/**'
+      - 'tests/stage/**'
+      - '.github/workflows/homepage-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: homepage-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  accept:
+    name: the homepage in a real browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright and its browser
+        working-directory: tests/stage
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          node --check site/hub/stage.js
+          node --check site/hub/app.js
+          node --check site/hub/agc.js
+          node --check site/hub/sw.js
+          node --check tests/stage/serve-static.js
+          node --check tests/stage/playwright.config.js
+          node --check tests/stage/stage.spec.js
+          echo 'every script parses'
+
+      - name: The acceptance suite
+        working-directory: tests/stage
+        run: npx playwright test
+
+      - name: Screenshots of the finished page
+        if: always()
+        env:
+          NODE_PATH: ${{ github.workspace }}/tests/stage/node_modules
+        run: |
+          set -euo pipefail
+          mkdir -p tests/stage/shots
+          ( cd tests/stage && node serve-static.js --port 4317 > /tmp/serve.log 2>&1 & echo $! > /tmp/serve.pid )
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS -m 2 http://127.0.0.1:4317/ > /dev/null; then break; fi
+            sleep 2
+          done
+          cat > tests/stage/shots.js <<'JS'
+          const { chromium, devices } = require('@playwright/test');
+          (async () => {
+            const browser = await chromium.launch();
+            const shots = [
+              { name: 'desktop', context: { viewport: { width: 1440, height: 900 } } },
+              { name: 'phone', context: { ...devices['iPhone 15 Pro Max'] } },
+            ];
+            for (const shot of shots) {
+              const context = await browser.newContext(shot.context);
+              const page = await context.newPage();
+              await page.goto('http://127.0.0.1:4317/', { waitUntil: 'load' });
+              await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage);
+              await page.waitForTimeout(1400);
+              await page.screenshot({ path: `tests/stage/shots/${shot.name}-entrance.png` });
+              await page.locator('#stage').scrollIntoViewIfNeeded();
+              await page.waitForTimeout(1000);
+              await page.screenshot({ path: `tests/stage/shots/${shot.name}-stage.png` });
+              await page.screenshot({ path: `tests/stage/shots/${shot.name}-full.png`, fullPage: true });
+              await context.close();
+            }
+            const context = await browser.newContext(shots[0].context);
+            const page = await context.newPage();
+            await page.goto('http://127.0.0.1:4317/', { waitUntil: 'load' });
+            await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage);
+            await page.locator('#q').fill('console');
+            await page.locator('#searchForm').dispatchEvent('submit');
+            await page.waitForTimeout(1200);
+            await page.screenshot({ path: 'tests/stage/shots/desktop-search.png' });
+            await page.evaluate(() => {
+              localStorage.setItem('aigameria.token', 'shot');
+              localStorage.setItem('aigameria.user', JSON.stringify({ username: 'shot' }));
+              localStorage.setItem('aigameria.stage.usage.v1', JSON.stringify({
+                arena: { count: 6, last: Date.now() },
+                console: { count: 5, last: Date.now() - 1000 },
+              }));
+            });
+            await page.reload({ waitUntil: 'load' });
+            await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage);
+            await page.locator('#stage').scrollIntoViewIfNeeded();
+            await page.waitForTimeout(1200);
+            await page.screenshot({ path: 'tests/stage/shots/desktop-member-ranked.png' });
+            await context.close();
+            await browser.close();
+          })();
+          JS
+          ( cd tests/stage && node shots.js ) || echo 'the screenshots could not all be taken'
+          kill "$(cat /tmp/serve.pid)" 2>/dev/null || true
+          rm -f tests/stage/shots.js
+          ls -l tests/stage/shots || true
+
+      - name: Keep the report and the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-acceptance
+          path: |
+            tests/stage/report
+            tests/stage/shots
+            tests/stage/test-results
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Write the evidence back to the branch
+        if: always() && github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          mkdir -p docs/homepage
+          for file in entrance stage full search member-ranked; do
+            for size in desktop phone; do
+              [ -f "tests/stage/shots/$size-$file.png" ] && cp "tests/stage/shots/$size-$file.png" "docs/homepage/$size-$file.png"
+            done
+          done
+          [ -f tests/stage/shots/desktop-search.png ] && cp tests/stage/shots/desktop-search.png docs/homepage/desktop-search.png
+          [ -f tests/stage/shots/desktop-member-ranked.png ] && cp tests/stage/shots/desktop-member-ranked.png docs/homepage/desktop-member-ranked.png
+          if [ -f tests/stage/report/results.json ]; then
+            node -e '
+              const path = "./tests/stage/report/results.json";
+              const report = require(path);
+              const rows = [];
+              const walk = (suite, project) => {
+                for (const spec of suite.specs || []) {
+                  for (const test of spec.tests || []) {
+                    for (const result of test.results || []) {
+                      rows.push({
+                        project: test.projectName || project || "",
+                        title: spec.title,
+                        status: result.status,
+                        ms: result.duration,
+                        error: (result.error && result.error.message) || "",
+                      });
+                    }
+                  }
+                }
+                for (const child of suite.suites || []) walk(child, project);
+              };
+              for (const suite of report.suites || []) walk(suite);
+              const failed = rows.filter((row) => row.status !== "passed");
+              const summary = {
+                ran: new Date().toISOString(),
+                run: process.env.GITHUB_RUN_ID || "",
+                passed: rows.length - failed.length,
+                failed: failed.length,
+                rows,
+              };
+              require("fs").writeFileSync("docs/homepage/acceptance.json", JSON.stringify(summary, null, 2));
+              for (const row of rows) console.log(`${row.status}\t${row.project}\t${row.title}`);
+              console.log("");
+              console.log(`${summary.passed} passed, ${summary.failed} not passed`);
+            '
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/homepage
+          if git diff --cached --quiet; then
+            echo 'the evidence is already up to date'
+            exit 0
+          fi
+          git commit -m 'docs: the homepage acceptance run and its screenshots'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+
+      - name: The result
+        if: always()
+        run: |
+          if [ -f docs/homepage/acceptance.json ]; then
+            {
+              echo '### The homepage acceptance'
+              echo ''
+              echo '| project | result | test |'
+              echo '| --- | --- | --- |'
+              node -e '
+                const summary = require("./docs/homepage/acceptance.json");
+                for (const row of summary.rows) {
+                  console.log(`| ${row.project} | ${row.status} | ${row.title.replace(/\|/g, "/")} |`);
+                }
+                console.log("");
+                console.log(`${summary.passed} passed, ${summary.failed} not passed`);
+                if (summary.failed) process.exitCode = 1;
+              '
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'the acceptance report was not written' >> "$GITHUB_STEP_SUMMARY"
+          fi

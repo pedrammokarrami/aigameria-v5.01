@@ -1,12 +1,14 @@
 // AIGAMERIA Service Worker — offline first PWA
-const CACHE_NAME = 'aigameria-v12';
+const CACHE_NAME = 'aigameria-v13';
 const ASSETS = [
   './',
-  './css/hub.css?v=6',
-  './css/agc.css?v=5',
-  './js/icons.js?v=4',
-  './js/app.js?v=2',
-  './js/agc.js?v=3',
+  './css/hub.css?v=7',
+  './css/stage.css?v=1',
+  './css/agc.css?v=6',
+  './js/icons.js?v=5',
+  './js/stage.js?v=1',
+  './js/app.js?v=3',
+  './js/agc.js?v=4',
   './js/account.js?v=5',
   './manifest.json?v=4',
   'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Michroma&display=swap'

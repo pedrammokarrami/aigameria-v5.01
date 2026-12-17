@@ -18,12 +18,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/hub.css?v=6">
-<link rel="stylesheet" href="/css/agc.css?v=5">
+<link rel="stylesheet" href="/css/hub.css?v=7">
+<link rel="stylesheet" href="/css/stage.css?v=1">
+<link rel="stylesheet" href="/css/agc.css?v=6">
 <link rel="manifest" href="/manifest.json?v=4">
 </head>
 <body data-state="IDLE">
-<script src="/js/icons.js?v=4"></script>
 
 <!-- The architecture behind the world: a fixed, quiet depth layer. -->
 <div id="scene" class="scene" aria-hidden="true">
@@ -68,176 +68,73 @@
   <div class="env-tag glass glass--thin" id="envTag" hidden><i></i><span id="envName"></span></div>
 </header>
 
-<main class="worlds" id="worlds">
+<main id="world">
 
-  <!-- A. GAMES — the main discovery entrance and the largest space. -->
-  <section id="games" class="world world--games is-visible" aria-labelledby="games-title">
-    <div class="world-media" aria-hidden="true">
-      <video class="world-video" muted loop playsinline preload="metadata" disablepictureinpicture data-lazy-video>
+  <!-- The entrance: the world's own film, the world's title. -->
+  <section class="hero" id="games" aria-labelledby="world-title">
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-video" muted loop playsinline preload="metadata" disablepictureinpicture data-lazy-video>
         <source data-src="/media/story-bg.mp4" type="video/mp4">
       </video>
-      <div class="world-veil"></div>
-      <div class="world-glow world-glow--games"></div>
     </div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
 
-    <div class="world-copy world-copy--games">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Games · discovery &amp; living archive</p>
-      <h1 id="games-title">Every world begins with a game.</h1>
-      <p class="lede">Search the archive, follow what is new and popular, and step straight into the game room. The game list is read live from the AIGAMERIA server.</p>
-
-      <form id="gameSearchForm" class="games-search glass" role="search" aria-label="Search games">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.3"/><path d="m15.5 15.5 4.4 4.4"/></svg>
-        <input id="gameQuery" type="search" placeholder="Search the game archive…" aria-label="Search games" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-        <button type="submit" class="games-search-btn"><span>Search games</span><i aria-hidden="true">→</i></button>
-      </form>
-
-      <div class="game-live" id="gameLive">
-        <div class="game-live-head">
-          <span class="mini-label">New &amp; popular</span>
-          <span class="mini-note" id="gameCount" aria-live="polite">Reading the server…</span>
-        </div>
-        <div class="game-chips" id="gameChips" role="group" aria-label="Game categories"></div>
-        <div class="game-rail" id="gameRail" role="list" aria-label="Games from the AIGAMERIA server">
-          <div class="game-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="game-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="game-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
-        </div>
-        <p class="game-note" id="gameNote" hidden></p>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>One living world · six destinations</p>
+      <h1 id="world-title">Every world begins with a game.</h1>
+      <p class="lede">Search the whole archive, ask the intelligence core, meet the players in the lounge, enter the arena, switch on every console generation and read every line of dialogue. It is one page, one atmosphere, one door after another.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#stage">
+          <span>Enter the world</span>
+          <i aria-hidden="true">→</i>
+        </a>
+        <span class="hero-hint">Scroll, or jump straight in</span>
       </div>
     </div>
 
     <span class="scroll-cue" aria-hidden="true"><i></i>Scroll to enter the world</span>
   </section>
 
-  <!-- B. PETROS AI — the intelligence core in its glass laboratory. -->
-  <a id="petros" class="world world--ai" href="/ai/" aria-label="Open Petros AI — gaming intelligence, coaching and voice">
-    <div class="world-media" aria-hidden="true">
-      <div class="ai-lab">
-        <div class="ai-rings"></div>
-        <div class="ai-core"><i></i><b></b></div>
-        <div class="ai-holo ai-holo--a"></div>
-        <div class="ai-holo ai-holo--b"></div>
-        <div class="ai-floor"></div>
+  <!-- The stage: the modules an app registers, packed by the engine. -->
+  <div class="stage-wrap">
+    <div class="stage-head">
+      <div>
+        <h2>Your world</h2>
+        <p class="stage-note" id="stageNote">Six destinations, arranged by how you use them and by what your account can open.</p>
       </div>
-      <div class="world-veil"></div>
+      <div class="stage-tools">
+        <button class="stage-tool" type="button" id="resetStage" aria-label="Arrange the modules by how you use them">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M4 12h13M4 17h6"/><path d="m17.5 14.5 2.5 2.5-2.5 2.5"/></svg>
+          <span>Arrange for me</span>
+        </button>
+      </div>
     </div>
-    <div class="world-copy">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Petros AI · intelligence core</p>
-      <h2 id="petros-title">Ask the world.<br>It answers.</h2>
-      <p class="lede">Gaming guidance, live coaching, a voice that speaks and an AI core that takes the shape of the answer. Every existing Petros AI feature stays connected behind this door.</p>
-      <span class="enter">Enter Petros AI <i aria-hidden="true">→</i></span>
-    </div>
-  </a>
 
-  <!-- C + D. SOCIAL and ARENA — one spatial composition, two separate doors. -->
-  <div class="world-pair">
-    <a id="social" class="world world--social" href="/social/" aria-label="Open Social — rooms, players, communities and posts">
-      <div class="world-media" aria-hidden="true">
-        <div class="lounge">
-          <div class="lounge-window"></div>
-          <div class="lounge-orbit lounge-orbit--a"></div>
-          <div class="lounge-orbit lounge-orbit--b"></div>
-          <div class="lounge-panel"></div>
-          <div class="lounge-panel lounge-panel--two"></div>
-          <div class="lounge-glow"></div>
-        </div>
-        <div class="world-veil"></div>
-      </div>
-      <div class="world-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span>Social · community lounge</p>
-        <h2 id="social-title">The lounge is live.</h2>
-        <p class="lede">Rooms, players, clubs and posts — your real communities, from the AIGAMERIA social backend.</p>
-        <span class="enter">Open Social <i aria-hidden="true">→</i></span>
-      </div>
-    </a>
-
-    <a id="arena" class="world world--arena" href="/arena/" aria-label="Open Arena — competitions, battles and tournaments">
-      <div class="world-media" aria-hidden="true">
-        <video class="world-video" muted loop playsinline preload="none" disablepictureinpicture data-lazy-video>
-          <source data-src="/media/sport-bg.mp4" type="video/mp4">
-        </video>
-        <div class="arena-beams"></div>
-        <div class="arena-floor"></div>
-        <div class="world-veil"></div>
-      </div>
-      <div class="world-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span>Arena · competition</p>
-        <h2 id="arena-title">The stadium breathes.</h2>
-        <p class="lede">Competitions, battles, tournaments and rankings under one cinematic roof.</p>
-        <span class="enter">Enter Arena <i aria-hidden="true">→</i></span>
-      </div>
-    </a>
+    <!-- Modules live here. Nothing about their number, shape or order is
+         written in this page: js/stage.js packs what the apps register. -->
+    <div class="stage" id="stage" aria-label="AIGAMERIA destinations"></div>
   </div>
-
-  <!-- E. CONSOLE — a premium gaming hardware gallery. -->
-  <a id="console" class="world world--console" href="/ai/console-tv.html" aria-label="Open the Universal Console Wall">
-    <div class="world-media" aria-hidden="true">
-      <video class="world-video" muted loop playsinline preload="none" disablepictureinpicture data-lazy-video>
-        <source data-src="/ai/console-boot/source/Consol-start.mp4" type="video/mp4">
-      </video>
-      <div class="console-gallery">
-        <div class="console-slab console-slab--a"></div>
-        <div class="console-slab console-slab--b"></div>
-        <div class="console-slab console-slab--c"></div>
-        <div class="console-screens"></div>
-      </div>
-      <div class="world-veil"></div>
-      <div class="world-glow world-glow--console"></div>
-    </div>
-    <div class="world-copy">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Console · the hardware archive</p>
-      <h2 id="console-title">Every generation, still switched on.</h2>
-      <p class="lede">PlayStation, Xbox, Nintendo, SEGA, Atari, Steam and the historical machines — a console wall built from the real catalog, with each platform's own store, library and player.</p>
-      <span class="enter">Enter the console wall <i aria-hidden="true">→</i></span>
-    </div>
-  </a>
-
-  <!-- F. GAME SUB — a translation and subtitle laboratory. -->
-  <a id="game-sub" class="world world--sub" href="#game-sub" data-open-game-sub aria-label="Open Game Sub — translate in-game dialogue into live subtitles">
-    <div class="world-media" aria-hidden="true">
-      <div class="sub-lab">
-        <div class="sub-screen">
-          <div class="sub-dialogue">
-            <span class="sub-tag">In-game dialogue</span>
-            <span class="sub-wave"><i></i><i></i><i></i><i></i><i></i></span>
-          </div>
-          <div class="sub-route"><span></span><i></i></div>
-          <div class="sub-dialogue sub-dialogue--out">
-            <span class="sub-tag">Live subtitle</span>
-            <span class="sub-lines"><i></i><i></i></span>
-          </div>
-        </div>
-        <div class="sub-scan"></div>
-        <div class="sub-glass"></div>
-      </div>
-      <div class="world-veil"></div>
-    </div>
-    <div class="world-copy">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Game Sub · translation laboratory</p>
-      <h2 id="game-sub-title">Every line, already understood.</h2>
-      <p class="lede">In-game dialogue becomes a readable subtitle, with live listening, a phone microphone or your own relay. The existing Game Sub panel opens from here.</p>
-      <span class="enter">Open Game Sub <i aria-hidden="true">→</i></span>
-    </div>
-  </a>
 
 </main>
 
-<footer class="world-footer">
+<footer class="foot">
   <span class="wordmark">AIGAMERIA</span>
   <nav aria-label="All AIGAMERIA destinations">
     <a href="#games">Games</a>
     <a href="/ai/">Petros AI</a>
     <a href="/social/">Social</a>
     <a href="/arena/">Arena</a>
-    <a href="/ai/console-tv.html">Console</a>
+    <a href="/ai/console.html">Console</a>
     <a href="#game-sub" data-open-game-sub>Game Sub</a>
   </nav>
 </footer>
 
 <div id="boot" class="boot" role="status"><span class="wordmark">AIGAMERIA</span><em>One living world</em></div>
 
-<script type="module" src="/js/app.js?v=2"></script>
-<script src="/js/agc.js?v=3" defer></script>
+<script src="/js/stage.js?v=1" defer></script>
+<script type="module" src="/js/app.js?v=3"></script>
+<script src="/js/agc.js?v=4" defer></script>
 <script src="/js/account.js?v=5" defer></script>
 </body>
 </html>

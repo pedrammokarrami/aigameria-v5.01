@@ -27,12 +27,13 @@
 .agc-sheet {
   position: fixed;
   inset-inline: 0;
-  top: calc(env(safe-area-inset-top) + 5.9rem);
+  /* clears the header at every width: 96px on a desktop, 156px on a phone */
+  top: calc(var(--header-h, 96px) + 8px + env(safe-area-inset-top));
   z-index: 60;
   display: none;
   margin: 0 auto;
   width: min(38rem, calc(100% - 1rem));
-  max-height: 66dvh;
+  max-height: min(66dvh, calc(100dvh - var(--header-h, 96px) - 24px));
   overflow: hidden;
   border-radius: 20px;
   border: 1px solid rgba(148, 163, 184, 0.22);
@@ -304,9 +305,10 @@
 }
 
 
-/* On a phone one card fills most of the track, so its words are never cut. */
+/* On a phone one card fills most of the track, so its words are never cut. The
+   sheet already clears the header through --header-h above, so only its cards
+   change here. */
 @media (max-width: 760px) {
-  .agc-sheet { top: calc(env(safe-area-inset-top) + 9.9rem); max-height: 68dvh; }
   .agc-type-console .agc-card { width: min(235px, 80vw); }
   .agc-type-gamesub .agc-card { width: min(235px, 80vw); }
 }
