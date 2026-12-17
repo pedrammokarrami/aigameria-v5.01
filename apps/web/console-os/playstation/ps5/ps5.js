@@ -1,27 +1,51 @@
-// PlayStation 5 environment: a cinematic horizontal home. The selected
-// game's cover becomes the room's light, one rail of tiles runs across the
-// middle, and the information strip, details panel, search and launch
-// splash all belong to this console alone.
+// PlayStation 5 environment: the home (cards, selected game, Play and
+// Details), the Store/Explore hub (Games, Media and Players) and the Store
+// search that reads every downloaded game from the AIGAMERIA server.
 
 import { coverFor } from '../../../game-library/cover-art.js';
 import { paintFavourite } from '../../../game-library/favourites.js';
 import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
-import { createConsoleStore } from '../../../console-store/console-store.js';
 import { searchGames, recentGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 import { reducedMotion } from '../../../console-themes/settings.js';
-import { esc, tileMarkup, ps5Markup } from './ps5-markup.js';
+import { esc, tileMarkup, storeCardMarkup, ps5Markup, PS5_APPS } from './ps5-markup.js';
 
-function clockText() {
-  const now = new Date();
-  const hours = String(now.getHours()).padStart(2, '0');
-  const minutes = String(now.getMinutes()).padStart(2, '0');
+const INSTALLED_KEY = 'aigameria.ps5.installed';
+
+function clockText(date = new Date()) {
+  const hours = String(date.getHours()).padStart(2, '0');
+  const minutes = String(date.getMinutes()).padStart(2, '0');
   return `${hours}:${minutes}`;
 }
 
-function playersLabel(value) {
-  return String(value) === '1' ? '1 player' : `${value} players`;
+// Every game the server gave is downloaded here: the set is kept in
+// localStorage and any newly read game is added to it.
+function readInstalled(games) {
+  const ids = new Set();
+  if (games.length) {
+    try {
+      const raw = window.localStorage ? JSON.parse(localStorage.getItem(INSTALLED_KEY) || '[]') : [];
+      if (Array.isArray(raw)) raw.forEach((id) => { if (typeof id === 'string') ids.add(id); });
+    } catch (error) {
+      /* a broken store starts again from this library */
+    }
+    let changed = false;
+    games.forEach((game) => {
+      if (game && game.id && !ids.has(game.id)) {
+        ids.add(game.id);
+        changed = true;
+      }
+    });
+    if (changed) {
+      try { localStorage.setItem(INSTALLED_KEY, JSON.stringify([...ids])); } catch (error) { /* private */ }
+    }
+  }
+  return ids;
+}
+
+function metaOf(game) {
+  return [game.genre || game.category, game.year || game.releaseDate].filter(Boolean).join(' \u00b7 ');
 }
 
 export function mountPs5({ root, entry, games, onLaunch, onExit }) {
@@ -33,20 +57,26 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     destroyed: false,
     launching: false,
     reduced: reducedMotion(),
+    installed: readInstalled(games),
+    storeTab: 'games',
+    query: '',
+    results: [],
+    resultIndex: 0,
   };
   let ignoreScrollUntil = 0;
   let scrollTimer = 0;
   let launchTimer = 0;
   let clockTimer = 0;
-  let resultIndex = 0;
-  let results = [];
+  let noteTimer = 0;
+  let speech = null;
 
   root.innerHTML = ps5Markup(entry);
 
   const el = {
     root: root.querySelector('.ps5'),
-    ambientArt: root.querySelector('.ps5-ambient-art'),
+    ambients: [...root.querySelectorAll('.ps5-ambient-art')],
     clock: root.querySelector('.ps5-clock'),
+    storeClock: root.querySelector('.ps5-store-clock'),
     recent: root.querySelector('.ps5-recent'),
     recentRow: root.querySelector('.ps5-recent-row'),
     rail: root.querySelector('.ps5-rail'),
@@ -60,21 +90,41 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     detailsMeta: root.querySelector('.ps5-details-meta'),
     detailsBody: root.querySelector('.ps5-details-body'),
     detailsGrid: root.querySelector('.ps5-details-grid'),
+    storeView: root.querySelector('.ps5-storeview'),
+    storeTabs: [...root.querySelectorAll('[data-storetab]')],
+    storePanels: [...root.querySelectorAll('[data-storepanel]')],
+    apps: root.querySelector('#ps5Apps'),
+    heroLive: root.querySelector('.ps5-hero-live'),
+    heroKicker: root.querySelector('.ps5-hero-kicker'),
+    heroTitle: root.querySelector('.ps5-hero-title'),
+    heroText: root.querySelector('.ps5-hero-text'),
+    heroRow: root.querySelector('#ps5HeroRow'),
+    storeGrid: root.querySelector('#ps5StoreGrid'),
     search: root.querySelector('.ps5-search'),
     searchInput: root.querySelector('.ps5-search-input'),
-    results: root.querySelector('.ps5-search-results'),
-    empty: root.querySelector('.ps5-search-empty'),
+    searchResults: root.querySelector('.ps5-search-results'),
+    searchEmpty: root.querySelector('.ps5-search-empty'),
+    searchNote: root.querySelector('.ps5-search-note'),
+    addons: root.querySelector('.ps5-search-addons'),
     launch: root.querySelector('.ps5-launch'),
     launchArt: root.querySelector('.ps5-launch-art'),
     launchKicker: root.querySelector('.ps5-launch-kicker'),
     launchTitle: root.querySelector('.ps5-launch-title'),
     launchMeta: root.querySelector('.ps5-launch-meta'),
+    launchBar: root.classList,
   };
 
-  // ------------------------------------------------------------------ home
+  // ------------------------------------------------------------- the home
 
   function updateClock() {
-    el.clock.textContent = clockText();
+    const text = clockText();
+    el.clock.textContent = text;
+    if (el.storeClock) el.storeClock.textContent = text;
+  }
+
+  function setAmbient(game) {
+    const cover = covers.get(game.id) || coverFor(game, entry);
+    el.ambients.forEach((art) => { art.style.backgroundImage = `url("${cover}")`; });
   }
 
   function select(index, { scroll = true } = {}) {
@@ -90,26 +140,30 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
       tile.setAttribute('aria-current', on ? 'true' : 'false');
     });
 
-    el.root.style.setProperty('--ps5-a', game.palette[0]);
-    el.root.style.setProperty('--ps5-b', game.palette[1]);
-    el.root.style.setProperty('--ps5-c', game.palette[2]);
-    el.ambientArt.style.backgroundImage = `url("${cover}")`;
+    const palette = game.palette || ['#071230', '#2f6bff', '#8fe9ff'];
+    el.root.style.setProperty('--ps5-a', palette[0]);
+    el.root.style.setProperty('--ps5-b', palette[1]);
+    el.root.style.setProperty('--ps5-c', palette[2]);
+    setAmbient(game);
 
-    el.kicker.textContent = game.genre;
+    el.kicker.textContent = game.genre || game.category || entry.name;
     el.title.textContent = game.title;
-    el.meta.textContent = `${game.developer} \u00b7 ${game.year} \u00b7 ${playersLabel(game.players)}`;
+    el.meta.textContent = metaOf(game);
 
     el.detailsArt.style.backgroundImage = `url("${cover}")`;
     el.detailsTitle.textContent = game.title;
     paintFavourite(el.details, entry.id, game.id);
-    el.detailsMeta.textContent = `${game.genre} \u00b7 ${game.year}`;
-    el.detailsBody.textContent = game.description;
-    el.detailsGrid.innerHTML = [
+    el.detailsMeta.textContent = [game.genre || game.category, game.year].filter(Boolean).join(' \u00b7 ');
+    el.detailsBody.textContent = game.description || '';
+    const rows = [
       ['Developer', game.developer],
       ['Publisher', game.publisher],
+      ['Release', game.releaseDate || game.year],
       ['Players', game.players],
-      ['Size', game.size],
-    ]
+      ['Rating', game.ratingValue ? [game.ratingLabel, game.ratingValue].filter(Boolean).join(' ') : ''],
+      ['Library', state.installed.has(game.id) ? 'Downloaded' : ''],
+    ].filter(([, value]) => value !== undefined && value !== null && value !== '');
+    el.detailsGrid.innerHTML = rows
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
 
@@ -120,6 +174,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
         tile.scrollIntoView({ behavior: state.reduced ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
       }
     }
+    if (state.overlay === 'store') renderStore();
   }
 
   function refreshRecent() {
@@ -157,62 +212,189 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     }, 150);
   }
 
-  // -------------------------------------------------------------- overlays
+  // ------------------------------------------------------------ the Store
 
-  function closeOverlay() {
-    if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur();
-    state.overlay = null;
-    el.search.hidden = true;
-    el.details.hidden = true;
-    delete el.root.dataset.overlay;
+  function appMarkup() {
+    return PS5_APPS.map((app) => {
+      const on = app.id === 'explore';
+      return `<button class="ps5-app${on ? ' is-on' : ''}" type="button" data-act="app" data-app="${esc(app.id)}"
+        data-label="${esc(app.label)}" aria-label="${esc(app.label)}">${app.icon}</button>`;
+    }).join('');
   }
 
-  function openSearch() {
-    closeOverlay();
-    state.overlay = 'search';
-    el.root.dataset.overlay = 'search';
-    el.search.hidden = false;
-    el.searchInput.value = '';
-    renderResults('');
-    window.setTimeout(() => el.searchInput.focus(), 40);
-  }
-
-  function openDetails() {
-    closeOverlay();
-    state.overlay = 'details';
-    el.root.dataset.overlay = 'details';
-    el.details.hidden = false;
-  }
-
-  function renderResults(query) {
-    results = searchGames(games, query);
-    resultIndex = 0;
-    el.empty.hidden = results.length > 0;
-    el.results.innerHTML = results
+  function renderStore() {
+    if (!games.length) {
+      el.storeGrid.innerHTML = '';
+      el.heroRow.innerHTML = '';
+      el.heroKicker.textContent = entry.name;
+      el.heroTitle.textContent = 'No PlayStation 5 games yet';
+      el.heroText.textContent = 'The AIGAMERIA server holds no PlayStation 5 games at the moment.';
+      return;
+    }
+    const selected = games[state.index] || games[0];
+    const heroCover = covers.get(selected.id) || coverFor(selected, entry);
+    el.heroLive.style.backgroundImage = `url("${heroCover}")`;
+    el.heroKicker.textContent = `PlayStation 5 \u00b7 ${selected.genre || selected.category || 'Games'} \u00b7 ${state.installed.has(selected.id) ? 'Downloaded' : entry.name}`;
+    el.heroTitle.textContent = selected.title;
+    el.heroText.textContent = metaOf(selected) || 'A game on the AIGAMERIA server, playable on this console.';
+    const heroGames = games.slice(0, 5);
+    el.heroRow.innerHTML = heroGames
       .map(
-        (game, position) =>
-          `<button class="ps5-result${position === 0 ? ' is-active' : ''}" type="button" role="option" data-game="${esc(game.id)}">
+        (game, i) =>
+          `<button class="ps5-hero-card" type="button" data-game="${esc(game.id)}" data-i="${i}">
             <img src="${covers.get(game.id)}" alt="" draggable="false">
-            <span><strong>${esc(game.title)}</strong><em>${esc(game.genre)} \u00b7 ${game.year}</em></span>
+            <span>${esc(game.title)}</span>
           </button>`
       )
       .join('');
+    el.storeGrid.innerHTML = games
+      .map((game) => storeCardMarkup(game, covers.get(game.id), { installed: state.installed.has(game.id) }))
+      .join('');
+
+    el.storeTabs.forEach((tab) => {
+      tab.setAttribute('aria-selected', String(tab.dataset.storetab === state.storeTab));
+    });
+    el.storePanels.forEach((panel) => {
+      panel.hidden = panel.dataset.storepanel !== state.storeTab;
+    });
   }
 
-  function highlightResult(next) {
-    if (!results.length) return;
-    resultIndex = (next + results.length) % results.length;
-    el.results.querySelectorAll('.ps5-result').forEach((button, position) => {
-      button.classList.toggle('is-active', position === resultIndex);
-    });
-    const active = el.results.children[resultIndex];
-    if (active) active.scrollIntoView({ block: 'nearest' });
+  function openStore() {
+    closeOverlay();
+    state.overlay = 'store';
+    state.storeTab = 'games';
+    el.root.dataset.overlay = 'store';
+    document.body.classList.add('ps5-overlay');
+    el.apps.innerHTML = appMarkup();
+    el.storeView.hidden = false;
+    renderStore();
+  }
+
+  function closeOverlay() {
+    if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur();
+    clearTimeout(noteTimer);
+    if (el.searchNote) el.searchNote.hidden = true;
+    stopSpeech();
+    state.overlay = null;
+    document.body.classList.remove('ps5-overlay');
+    el.search.hidden = true;
+    el.details.hidden = true;
+    el.storeView.hidden = true;
+    delete el.root.dataset.overlay;
+  }
+
+  // ------------------------------------------------------------ the search
+
+  function renderSearch(query) {
+    const trimmed = String(query || '').trim();
+    state.results = searchGames(games, trimmed);
+    state.resultIndex = 0;
+    const heading = trimmed
+      ? `PlayStation Store games for \u201c${trimmed}\u201d`
+      : 'PlayStation Store games';
+    if (!state.results.length) {
+      el.searchResults.innerHTML = '';
+      el.addons.hidden = true;
+      el.addons.innerHTML = '';
+      el.searchEmpty.hidden = false;
+      el.searchEmpty.textContent = games.length
+        ? 'No PlayStation 5 games on the AIGAMERIA server match that search.'
+        : 'No PlayStation 5 games are on the AIGAMERIA server yet.';
+      return;
+    }
+    el.searchEmpty.hidden = true;
+    el.searchResults.innerHTML =
+      `<h3 class="ps5-store-heading">${esc(heading)}</h3>` +
+      `<div class="ps5-store-grid">${state.results
+        .map((game) => storeCardMarkup(game, covers.get(game.id), { installed: state.installed.has(game.id) }))
+        .join('')}</div>`;
+    // Add-ons are only shown when the server actually holds them; none are
+    // invented for this console.
+    el.addons.hidden = true;
+    el.addons.innerHTML = '';
+  }
+
+  function openSearch() {
+    openStore();
+    openSearchOverlay();
+  }
+
+  function openSearchOverlay() {
+    closeOverlay();
+    state.overlay = 'search';
+    el.root.dataset.overlay = 'search';
+    document.body.classList.add('ps5-overlay');
+    el.search.hidden = false;
+    el.searchInput.value = state.query || '';
+    renderSearch(el.searchInput.value);
+    window.setTimeout(() => el.searchInput.focus(), 40);
   }
 
   function chooseResult(id) {
     const position = games.findIndex((game) => game.id === id);
     closeOverlay();
-    if (position >= 0) select(position);
+    if (position >= 0) {
+      select(position, { scroll: true });
+      openDetails();
+    }
+  }
+
+  function note(text) {
+    el.searchNote.textContent = text;
+    el.searchNote.hidden = false;
+    clearTimeout(noteTimer);
+    noteTimer = window.setTimeout(() => { el.searchNote.hidden = true; }, 3200);
+  }
+
+  function stopSpeech() {
+    const instance = speech;
+    speech = null;
+    if (instance) {
+      try { instance.stop(); } catch (error) { /* already stopped */ }
+    }
+  }
+
+  function startVoiceSearch() {
+    if (speech) {
+      stopSpeech();
+      return;
+    }
+    const SpeechClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    if (!SpeechClass) {
+      note('Voice search is not available in this browser.');
+      return;
+    }
+    let instance;
+    try { instance = new SpeechClass(); } catch (error) {
+      note('Voice search is not available in this browser.');
+      return;
+    }
+    instance.lang = /[\u0600-\u06FF]/.test(state.query || '') ? 'fa-IR' : 'en-US';
+    instance.continuous = false;
+    instance.interimResults = false;
+    instance.onresult = (event) => {
+      const said = event.results && event.results[0] && event.results[0][0] ? event.results[0][0].transcript : '';
+      if (said) {
+        state.query = said;
+        el.searchInput.value = said;
+        renderSearch(said);
+      }
+    };
+    instance.onerror = (event) => {
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        note('Microphone access was not granted.');
+      } else if (event.error !== 'aborted' && event.error !== 'no-speech') {
+        note('Voice search could not listen on this device.');
+      }
+      stopSpeech();
+    };
+    instance.onend = () => { if (speech === instance) speech = null; };
+    try {
+      instance.start();
+      speech = instance;
+    } catch (error) {
+      note('Voice search is not available in this browser.');
+    }
   }
 
   function startLaunch() {
@@ -221,11 +403,12 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     state.overlay = 'launch';
     state.launching = true;
     el.root.dataset.overlay = 'launch';
+    document.body.classList.add('ps5-overlay');
     el.launch.style.setProperty('--ps5-b', game.palette[1]);
     el.launchArt.style.backgroundImage = `url("${covers.get(game.id)}")`;
     el.launchKicker.textContent = entry.name;
     el.launchTitle.textContent = game.title;
-    el.launchMeta.textContent = `${game.genre} \u00b7 ${game.developer} \u00b7 ${game.year}`;
+    el.launchMeta.textContent = metaOf(game) || game.genre || '';
     el.launch.hidden = false;
     el.launch.classList.remove('is-running');
     void el.launch.offsetWidth;
@@ -239,6 +422,14 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     onLaunch(entry, games[state.index]);
   }
 
+  function openDetails() {
+    closeOverlay();
+    state.overlay = 'details';
+    el.root.dataset.overlay = 'details';
+    document.body.classList.add('ps5-overlay');
+    el.details.hidden = false;
+  }
+
   // ---------------------------------------------------------------- input
 
   function onKeyDown(event) {
@@ -247,6 +438,16 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
       if (event.key === 'Escape') {
         event.preventDefault();
         closeOverlay();
+      }
+      return;
+    }
+    if (state.overlay === 'store') {
+      if (event.key === 'Escape' || event.key === 'Backspace') {
+        event.preventDefault();
+        closeOverlay();
+      } else if (event.key === '/') {
+        event.preventDefault();
+        openSearchOverlay();
       }
       return;
     }
@@ -299,21 +500,20 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     }
   }
 
-  el.searchInput.addEventListener('input', () => renderResults(el.searchInput.value));
+  el.searchInput.addEventListener('input', () => {
+    state.query = el.searchInput.value;
+    renderSearch(state.query);
+  });
   el.searchInput.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowDown') {
+    if (event.key === 'Escape') {
       event.preventDefault();
-      highlightResult(resultIndex + 1);
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      highlightResult(resultIndex - 1);
+      event.stopPropagation();
+      closeOverlay();
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      const pick = results[resultIndex];
+      event.stopPropagation();
+      const pick = state.results[0] || null;
       if (pick) chooseResult(pick.id);
-    } else if (event.key === 'Escape') {
-      event.preventDefault();
-      closeOverlay();
     }
   });
 
@@ -326,11 +526,23 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     else select(position);
   });
 
-  el.results.addEventListener('click', (event) => {
-    const button = event.target.closest('.ps5-result');
+  el.searchResults.addEventListener('click', (event) => {
+    const button = event.target.closest('.ps5-store-card');
     if (button) chooseResult(button.dataset.game);
   });
-
+  el.storeGrid.addEventListener('click', (event) => {
+    const button = event.target.closest('.ps5-store-card');
+    if (button) chooseResult(button.dataset.game);
+  });
+  el.heroRow.addEventListener('click', (event) => {
+    const button = event.target.closest('.ps5-hero-card');
+    if (!button) return;
+    const position = games.findIndex((game) => game.id === button.dataset.game);
+    if (position < 0) return;
+    closeOverlay();
+    select(position, { scroll: true });
+    openDetails();
+  });
   el.recentRow.addEventListener('click', (event) => {
     const button = event.target.closest('.ps5-recent-item');
     if (!button) return;
@@ -338,17 +550,37 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     if (position >= 0) select(position);
   });
 
+  el.storeTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      state.storeTab = tab.dataset.storetab;
+      renderStore();
+    });
+  });
+
   el.root.addEventListener('click', (event) => {
     const target = event.target.closest('[data-act]');
     if (!target) return;
     const act = target.dataset.act;
     if (act === 'search') openSearch();
+    else if (act === 'store') openStore();
     else if (act === 'power') onExit();
+    else if (act === 'back') onExit();
     else if (act === 'close') closeOverlay();
+    else if (act === 'voice') startVoiceSearch();
     else if (act === 'play') {
       closeOverlay();
       startLaunch();
     } else if (act === 'details') openDetails();
+    else if (act === 'app') {
+      const app = target.dataset.app;
+      if (app === 'store') openSearchOverlay();
+      else if (app === 'explore') { state.storeTab = 'games'; renderStore(); }
+      else if (app === 'games') closeOverlay();
+      else if (app === 'gallery') {
+        closeOverlay();
+        gallery.open();
+      }
+    }
   });
 
   el.rail.addEventListener('scroll', onRailScroll, { passive: true });
@@ -356,13 +588,16 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
   const nav = createGamepadNav((event) => {
     if (!state.active || state.destroyed || event.type !== 'press') return;
     const name = event.name;
-    if (store.handlePad(name)) return;
     if (gallery.handlePad(name) || stats.handlePad(name)) return;
     if (state.overlay === 'search') {
-      if (name === 'down' || name === 'right') highlightResult(resultIndex + 1);
-      else if (name === 'up' || name === 'left') highlightResult(resultIndex - 1);
-      else if (name === 'a' && results[resultIndex]) chooseResult(results[resultIndex].id);
+      if (name === 'a' && state.results[0]) chooseResult(state.results[0].id);
       else if (name === 'b') closeOverlay();
+      else if (name === 'y') startVoiceSearch();
+      return;
+    }
+    if (state.overlay === 'store') {
+      if (name === 'b' || name === 'back') closeOverlay();
+      else if (name === 'y') openSearchOverlay();
       return;
     }
     if (state.overlay === 'launch') {
@@ -381,7 +616,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     else if (name === 'right') select(state.index + 1);
     else if (name === 'a') startLaunch();
     else if (name === 'x' || name === 'down') openDetails();
-    else if (name === 'y') openSearch();
+    else if (name === 'y') openStore();
     else if (name === 'b' || name === 'back') onExit();
   });
 
@@ -401,11 +636,6 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
   });
 
   const stats = createStats({ host: root.querySelector('.ps5'), entry, games, covers });
-  const store = createConsoleStore({
-    host: root.querySelector('.ps5'), entry, games, covers,
-    onDetails: (game) => { const at = games.findIndex((item) => item.id === (game && game.id)); if (at >= 0) select(at, { scroll: false }); openDetails(); },
-    onPlay: (game) => { const at = games.findIndex((item) => item.id === (game && game.id)); if (at >= 0) select(at, { scroll: false }); startLaunch(); },
-  });
   window.addEventListener('keydown', onKeyDown);
 
   // --------------------------------------------------------------- startup
@@ -432,7 +662,6 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
       if (active) nav.start();
       else nav.stop();
     },
-    // Called when the player exits back to this home screen.
     refocus() {
       state.launching = false;
       closeOverlay();
@@ -445,9 +674,12 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     destroy() {
       state.destroyed = true;
       nav.stop();
+      stopSpeech();
       clearTimeout(scrollTimer);
       clearTimeout(launchTimer);
+      clearTimeout(noteTimer);
       clearInterval(clockTimer);
+      document.body.classList.remove('ps5-overlay');
       window.removeEventListener('keydown', onKeyDown);
       root.innerHTML = '';
     },
