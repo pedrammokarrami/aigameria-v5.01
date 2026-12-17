@@ -64,5 +64,8 @@ jobs:
             exit 0
           fi
           git commit -m 'feat: generate the universal console sound library'
+          # Another commit may have landed on the branch while the sounds were
+          # building: replay this commit on top of it before pushing.
+          git pull --rebase origin feature/universal-console-sound-library
           git push origin HEAD:refs/heads/feature/universal-console-sound-library
           echo "pushed $(git rev-parse --short HEAD) to feature/universal-console-sound-library"
