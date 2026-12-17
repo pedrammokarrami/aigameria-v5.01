@@ -1,10 +1,9 @@
-name: Inspect the server intro film
+name: Bring the server intro film into the branch
 
-# Read-only inspection of the existing intro film on the server:
-# /opt/aigameria/Aigameria-v5.01/console-boot/source/Consol-start.mp4
-# It reports ffprobe, copies it and a small set of frames to the public web
-# path so the film can be played and looked at from a browser. The original
-# file is only read (never modified, never moved, never re-downloaded).
+# Copies the existing 51 MB intro film stored on the server (never modified,
+# never re-downloaded from Google Drive) into the branch as the same bytes, so
+# the preview and the site serve it same-origin and Console TV can sample the
+# colour of the frame behind the TV.
 on:
   workflow_dispatch:
   push:
@@ -13,10 +12,10 @@ on:
       - '.github/workflows/inspect-film.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  inspect:
+  bring:
     runs-on: ubuntu-latest
     env:
       HOST: 193.239.84.138
@@ -24,65 +23,29 @@ jobs:
       SSH_USER: root
       SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
       SRC: /opt/aigameria/Aigameria-v5.01/console-boot/source/Consol-start.mp4
-      WEB: /var/www/aigameria-hub/ai/console-boot/source
+      OUT: apps/web/console-boot/source/Consol-start.mp4
     steps:
+      - uses: actions/checkout@v4
       - name: Install the ssh client
         run: |
           if command -v sshpass >/dev/null; then exit 0; fi
           sudo apt-get install -y -qq sshpass && exit 0
           sudo apt-get update -qq || true
           sudo apt-get install -y -qq sshpass
-
-      - name: Probe the film on the server
+      - name: Copy the film from the server and commit it
         run: |
           set -euo pipefail
-          ssh_run() {
-            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
-          }
-          echo '--- the file as it is on the server'
-          ssh_run "ls -l '$SRC'; sha256sum '$SRC'; md5sum '$SRC'; file '$SRC' 2>/dev/null || true"
-          echo '--- tools available'
-          ssh_run "command -v ffprobe || echo no-ffprobe; command -v ffmpeg || echo no-ffmpeg; ffprobe -version | head -1 2>/dev/null || true"
-          echo '--- ffprobe streams and format'
-          ssh_run "ffprobe -v error -print_format json -show_format -show_streams '$SRC'" > probe.json || cat probe.json
-          cat probe.json | head -c 8000
-          echo
-          echo '--- duration and video stream summary'
-          ssh_run "ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,width,height,r_frame_rate,avg_frame_rate,pix_fmt,display_aspect_ratio,sample_aspect_ratio:format=duration,size,bit_rate,format_name -of default=noprint_wrappers=1 '$SRC' || true"
-          echo '--- audio streams'
-          ssh_run "ffprobe -v error -select_streams a -show_entries stream=index,codec_name,channels,channel_layout,sample_rate,bit_rate -of default=noprint_wrappers=1 '$SRC' || true"
-
-      - name: Publish the film and frames for browser inspection
-        run: |
-          set -euo pipefail
-          ssh_run() {
-            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
-          }
-          send() {
-            base64 -w0 "$1" | ssh_run "base64 -d > '$2'"
-          }
-          ssh_run "mkdir -p '$WEB/frames' && rm -f '$WEB/frames/'*.jpg"
-          # The film is copied to the web path as it is (same bytes, original
-          # kept on the server); the original at SRC is never touched.
-          ssh_run "cp -f '$SRC' '$WEB/Consol-start.mp4' && sha256sum '$SRC' '$WEB/Consol-start.mp4' && ls -l '$WEB/Consol-start.mp4'"
-          send probe.json "$WEB/probe.json"
-          echo '--- extracting one frame every 20 seconds'
-          ssh_run "ffmpeg -y -hide_banner -loglevel error -i '$SRC' -vf 'fps=1/20,scale=480:-2' -q:v 5 '$WEB/frames/every-%03d.jpg' || echo ffmpeg-every-failed; ls '$WEB/frames' | wc -l"
-          echo '--- extracting scene-change frames and their times'
-          ssh_run "ffmpeg -hide_banner -i '$SRC' -vf 'select=gt(scene,0.35),showinfo' -an -f null - 2>&1 | sed -n 's/.*pts_time:\([0-9.]*\).*/\1/p' > '$WEB/scene-times.txt' || true; wc -l '$WEB/scene-times.txt'; head -40 '$WEB/scene-times.txt'"
-          ssh_run "ffmpeg -y -hide_banner -loglevel error -i '$SRC' -vf 'select=gt(scene,0.35),scale=480:-2' -vsync vfr -q:v 5 '$WEB/frames/scene-%03d.jpg' || echo ffmpeg-scene-failed; ls '$WEB/frames' | wc -l"
-          echo '--- sample frame list'
-          ssh_run "ls '$WEB/frames' | head -20; ls '$WEB/frames' | tail -20"
-          echo '--- the published film answers'
-          ssh_run "ls -l '$WEB/Consol-start.mp4' '$WEB/probe.json' '$WEB/scene-times.txt'"
-          curl -sI "https://aigameria.com/ai/console-boot/source/Consol-start.mp4" | head -15 || true
-          echo '--- contact sheets: 16 frames per sheet, one frame every 4 seconds'
-          ssh_run "ffmpeg -y -hide_banner -loglevel error -i '$SRC' -vf 'fps=1/4,scale=480:-2,tile=4x4' -q:v 6 '$WEB/frames/sheet-%02d.jpg' || echo sheet-failed; ls '$WEB/frames/sheet-'*.jpg 2>/dev/null | wc -l"
-          echo '--- scene changes with their times and frames'
-          ssh_run "ffmpeg -hide_banner -i '$SRC' -vf 'select=gt(scene\\,0.30),showinfo' -an -f null - 2>&1 | head -30 || true"
-          ssh_run "ffmpeg -hide_banner -i '$SRC' -vf 'select=gt(scene\\,0.30),showinfo' -an -f null - 2>&1 | grep -o 'pts_time:[0-9.]*' | sed 's/pts_time://' > '$WEB/scene-times.txt' || true; wc -l '$WEB/scene-times.txt'; head -80 '$WEB/scene-times.txt'"
-          ssh_run "rm -f '$WEB/frames/scene-'*.jpg '$WEB/frames/cut-sheet-'*.jpg; ffmpeg -y -hide_banner -loglevel error -i '$SRC' -vf 'select=gt(scene\\,0.30),scale=320:-2' -fps_mode vfr -q:v 6 '$WEB/frames/scene-%03d.jpg' || ffmpeg -y -hide_banner -loglevel error -i '$SRC' -vf 'select=gt(scene\\,0.30),scale=320:-2' -vsync 0 -q:v 6 '$WEB/frames/scene-%03d.jpg' || echo scene-frames-failed; ls '$WEB/frames/scene-'*.jpg 2>/dev/null | wc -l"
-          ssh_run "if ls '$WEB/frames/scene-001.jpg' >/dev/null 2>&1; then ffmpeg -y -hide_banner -loglevel error -framerate 1 -i '$WEB/frames/scene-%03d.jpg' -vf 'tile=5x4' -q:v 6 '$WEB/frames/cut-sheet-%02d.jpg' || echo cut-sheet-failed; fi; ls '$WEB/frames/cut-sheet-'*.jpg 2>/dev/null | wc -l"
-          echo '--- frame list after both passes'
-          ssh_run "ls '$WEB/frames' | sed -n '1,140p'"
-          echo 'the film, frames, sheets and scene times are on the web path'
+          mkdir -p "$(dirname "$OUT")"
+          sshpass -p "$SSH_PASSWORD" scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -P "$PORT" \
+            "$SSH_USER@$HOST:$SRC" "$OUT"
+          ls -l "$OUT"
+          sha256sum "$OUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          if git diff --cached --quiet; then
+            echo 'the film is already in the branch'
+          else
+            git commit -m "assets: the existing server intro film (Consol-start.mp4), byte for byte"
+            git push origin HEAD:feat/console-tv-authentic
+          fi
