@@ -104,6 +104,64 @@
     top: auto; bottom: max(12px, env(safe-area-inset-bottom));
   }
 
+  /* The search box at the top of the page: every game the AIGAMERIA server
+     holds can be found and opened in its own console. */
+  .tv-search {
+    position: fixed; z-index: 38;
+    top: max(12px, env(safe-area-inset-top));
+    left: 50%; transform: translateX(-50%);
+    width: min(520px, calc(100vw - 156px));
+    height: 46px; padding: 0 12px;
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: linear-gradient(180deg, #24272e 0%, #16181d 100%);
+    box-shadow:
+      0 6px 0 #000,
+      0 10px 20px rgba(0, 0, 0, .5),
+      inset 0 1px 0 rgba(255, 255, 255, .16);
+  }
+  .tv-search > svg { width: 18px; height: 18px; color: #93a4b9; flex: none; pointer-events: none; }
+  .tv-search input {
+    flex: 1; min-width: 0; background: none; border: 0; outline: none;
+    color: var(--ink); font: 600 14px Inter, system-ui, sans-serif;
+  }
+  .tv-search input::placeholder { color: #8b96a8; font-weight: 500; }
+  .tv-search input::-webkit-search-cancel-button { display: none; }
+  .tv-search:focus-within { border-color: var(--edge); }
+  .tv-search-clear {
+    width: 24px; height: 24px; flex: none; padding: 0;
+    border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1);
+    color: #dbe6f4; font: 700 14px/1 Inter, sans-serif; cursor: pointer;
+  }
+  body:not([data-view="makers"]):not([data-view="consoles"]) .tv-search,
+  body:not([data-view="makers"]):not([data-view="consoles"]) .tv-results { display: none !important; }
+
+  .tv-results {
+    position: fixed; z-index: 37;
+    top: max(68px, calc(env(safe-area-inset-top) + 68px));
+    left: 50%; transform: translateX(-50%);
+    width: min(560px, calc(100vw - 24px)); max-height: min(62vh, 480px);
+    overflow: auto; padding: 8px;
+    border: 1px solid var(--line); border-radius: 16px;
+    background: rgba(10, 12, 16, .94);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
+    scrollbar-width: none;
+  }
+  .tv-results::-webkit-scrollbar { display: none; }
+  .tv-result {
+    width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px;
+    border: 0; border-radius: 12px; background: transparent; color: var(--ink);
+    text-align: left; font: inherit; cursor: pointer; touch-action: manipulation;
+  }
+  .tv-result:hover, .tv-result.is-on, .tv-result:focus-visible { background: rgba(255, 255, 255, .08); outline: none; }
+  .tv-result img { width: 40px; height: 53px; object-fit: cover; border-radius: 6px; background: #0b0f16; flex: none; }
+  .tv-result-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .tv-result-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tv-result-meta { font-size: 11px; color: #93a4b9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tv-result-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--edge); color: #cfe4fb; font-size: 10px; margin-right: 6px; }
+  .tv-results-note { padding: 12px; color: #9fb0c4; font-size: 12px; line-height: 1.45; text-align: center; }
+
   /* The two selection screens: makers, then one maker's consoles. Nothing but
      the marks is drawn on the cards. */
   .tv-pick {
@@ -117,7 +175,7 @@
     transition: opacity .18s ease, transform .18s ease;
   }
   .tv-pick.is-leaving { opacity: 0; transform: scale(.985); pointer-events: none; }
-  .tv-pick.is-entering { animation: pick-in .34s cubic-bezier(.2, .7, .2, 1) both; }
+  .tv-pick.is-entering { animation: pick-in .34s cubic-bezier(.2, .7, .2, 1); }
   .tv-grid {
     width: min(1080px, 100%); margin: auto;
     display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
@@ -148,7 +206,7 @@
     transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, opacity .3s ease;
     will-change: transform;
     touch-action: manipulation;
-    animation: card-in .42s cubic-bezier(.2, .7, .2, 1) both;
+    animation: card-in .42s cubic-bezier(.2, .7, .2, 1);
     animation-delay: calc(var(--i, 0) * 38ms);
   }
   .tv-card::before {
@@ -179,12 +237,12 @@
   .tv-grid.is-consoles .tv-card .logo { font-size: clamp(11px, 1.35vw, 18px); }
 
   @keyframes card-in {
-    0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(.96); }
-    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    0% { transform: translate3d(0, 14px, 0) scale(.96); }
+    100% { transform: translate3d(0, 0, 0) scale(1); }
   }
   @keyframes pick-in {
-    0% { opacity: 0; transform: scale(.985); }
-    100% { opacity: 1; transform: scale(1); }
+    0% { transform: scale(.985); }
+    100% { transform: scale(1); }
   }
 
   /* The TV: centred, 16:9 on a wide screen, the whole screen on a portrait
@@ -360,6 +418,13 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>
 </button>
 
+<form class="tv-search" id="tvSearchForm" role="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16 L20.5 20.5"/></svg>
+  <input id="tvSearchInput" type="search" placeholder="Search every game" aria-label="Search every game on the AIGAMERIA server" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button class="tv-search-clear" id="tvSearchClear" type="button" aria-label="Clear search" hidden>×</button>
+</form>
+<section class="tv-results" id="tvResults" hidden aria-label="Game search results"></section>
+
 <main class="tv-pick" id="tvPick" aria-label="Console TV"></main>
 
 <div class="tv-room" id="tvRoom" hidden aria-live="polite">
@@ -389,7 +454,7 @@
 import { loadCatalog } from './console-catalog/catalog.js';
 import { makersFor } from './console-catalog/makers.js';
 import { logoHtml } from './console-catalog/logos.js';
-import { loadConsoleCatalog } from './game-library/catalog-source.js';
+import { loadConsoleCatalog, loadEveryConsole } from './game-library/catalog-source.js';
 import { coverFor } from './game-library/cover-art.js';
 import { rememberPlayed } from './game-library/library.js';
 import { ENVIRONMENTS } from './console-os/environments.js';
@@ -409,6 +474,10 @@ const gamesEl = document.getElementById('tvGames');
 const detailEl = document.getElementById('tvDetail');
 const playerEl = document.getElementById('tvPlayer');
 const backBtn = document.getElementById('tvBack');
+const searchForm = document.getElementById('tvSearchForm');
+const searchInput = document.getElementById('tvSearchInput');
+const searchClear = document.getElementById('tvSearchClear');
+const resultsEl = document.getElementById('tvResults');
 
 const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const finePointer = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
@@ -427,6 +496,7 @@ const state = {
   film: null,
   environment: null,
   player: null,
+  search: { entries: null, loading: false, query: '', rows: [], index: -1, timer: 0 },
 };
 
 let catalog = null;
@@ -439,6 +509,8 @@ window.__consoleTV = {
   get film() { return state.film; },
   get environment() { return state.environment ? state.entry.id : null; },
   get games() { return state.items.length; },
+  get searchRows() { return state.search.rows.length; },
+  get searchQuery() { return state.search.query; },
 };
 
 function esc(s) {
@@ -570,6 +642,131 @@ function clearRoom() {
   detailEl.innerHTML = '';
 }
 
+// ------------------------------------------------------------------ search
+// Every game the AIGAMERIA server holds (through the game catalog adapter)
+// is searchable from the top of the page. A result opens its own console
+// straight into that console's interface with the game selected.
+
+function closeSearch({ blur = false } = {}) {
+  clearTimeout(state.search.timer);
+  state.search.timer = 0;
+  state.search.query = '';
+  state.search.rows = [];
+  state.search.index = -1;
+  searchInput.value = '';
+  searchClear.hidden = true;
+  resultsEl.hidden = true;
+  resultsEl.innerHTML = '';
+  if (blur) searchInput.blur();
+}
+
+function searchOpen() {
+  return !resultsEl.hidden || searchInput.value.trim().length > 0;
+}
+
+async function ensureSearchIndex() {
+  if (state.search.entries) return;
+  if (state.search.loading) return state.search.loading;
+  state.search.loading = (async () => {
+    try {
+      const entries = await loadEveryConsole(catalog.consoles);
+      const seen = new Set();
+      const rows = [];
+      let failed = 0;
+      for (const item of entries) {
+        if (item.error) failed++;
+        for (const game of item.games || []) {
+          if (!game || !game.id || seen.has(game.id)) continue;
+          seen.add(game.id);
+          rows.push({
+            entry: item.entry,
+            game,
+            cover: (item.covers && item.covers.get(game.id)) || coverFor(game, item.entry),
+            haystack: [
+              game.title || game.name || '',
+              game.genre || '',
+              game.category || '',
+              game.year || '',
+              item.entry.name || '',
+              item.entry.label || '',
+            ].join(' ').toLowerCase(),
+          });
+        }
+      }
+      state.search.entries = rows;
+      state.search.failed = failed;
+    } catch (error) {
+      state.search.entries = [];
+      state.search.failed = catalog.consoles.length;
+    } finally {
+      state.search.loading = false;
+    }
+  })();
+  return state.search.loading;
+}
+
+function highlightResult(index) {
+  const buttons = [...resultsEl.querySelectorAll('.tv-result')];
+  if (!buttons.length) return;
+  const next = Math.max(0, Math.min(buttons.length - 1, index));
+  state.search.index = next;
+  buttons.forEach((button, i) => button.classList.toggle('is-on', i === next));
+  const on = buttons[next];
+  if (on) on.scrollIntoView({ block: 'nearest' });
+}
+
+function renderSearchResults() {
+  const query = state.search.query.trim().toLowerCase();
+  if (!query) {
+    resultsEl.hidden = true;
+    resultsEl.innerHTML = '';
+    state.search.rows = [];
+    return;
+  }
+  resultsEl.hidden = false;
+  if (!state.search.entries) {
+    resultsEl.innerHTML = '<div class="tv-results-note">Reading every console\'s games from the AIGAMERIA server…</div>';
+    return;
+  }
+  const tokens = query.split(/\s+/).filter(Boolean);
+  const rows = state.search.entries.filter((row) => tokens.every((token) => row.haystack.includes(token)));
+  state.search.rows = rows;
+  if (!rows.length) {
+    state.search.index = -1;
+    const why = state.search.failed >= catalog.consoles.length
+      ? 'The AIGAMERIA server could not be read.'
+      : 'No game on the AIGAMERIA server matches "' + esc(state.search.query.trim()) + '".';
+    resultsEl.innerHTML = '<div class="tv-results-note">' + why + '</div>';
+    return;
+  }
+  const shown = rows.slice(0, 120);
+  state.search.index = 0;
+  resultsEl.innerHTML =
+    shown.map((row, i) =>
+      '<button class="tv-result' + (i === 0 ? ' is-on' : '') + '" type="button" data-i="' + i + '">' +
+        '<img loading="lazy" alt="" src="' + esc(row.cover || '') + '">' +
+        '<span class="tv-result-text">' +
+          '<span class="tv-result-title">' + esc(row.game.title || row.game.name || row.game.id) + '</span>' +
+          '<span class="tv-result-meta"><span class="tv-result-pill">' +
+            esc(row.entry.label || row.entry.name) + '</span>' +
+            esc([row.game.year, row.game.genre || row.game.category].filter(Boolean).join(' · ')) +
+          '</span>' +
+        '</span>' +
+      '</button>'
+    ).join('') +
+    (rows.length > shown.length
+      ? '<div class="tv-results-note">Showing 120 of ' + rows.length + ' games — type more to narrow it.</div>'
+      : '');
+}
+
+function pickResult(index) {
+  const rows = state.search.rows;
+  if (!rows.length) return;
+  const row = rows[Math.max(0, Math.min(rows.length - 1, index))];
+  if (!row) return;
+  openFromSearch(row.entry, row.game);
+}
+
 async function boot() {
   try {
     catalog = await loadCatalog();
@@ -624,6 +821,7 @@ function renderMakers() {
   state.entry = null;
   state.detail = null;
   state.busy = false;
+  closeSearch({ blur: true });
   document.body.dataset.view = 'makers';
   backBtn.setAttribute('aria-label', 'Back to the previous page');
   clearRoom();
@@ -640,6 +838,7 @@ function renderConsoles(maker) {
   state.entry = null;
   state.detail = null;
   state.busy = false;
+  closeSearch({ blur: true });
   document.body.dataset.view = 'consoles';
   backBtn.setAttribute('aria-label', 'Back to the manufacturers');
   clearRoom();
@@ -744,9 +943,36 @@ function launchPlayer(entry, game) {
   state.player.start();
 }
 
+const noop = (value) => value;
+
+// A game chosen in the search: its console's own interface opens straight
+// with that game selected (no intro film shown again).
+async function openFromSearch(entry, game) {
+  if (state.busy || !entry || !game) return;
+  state.busy = true;
+  const epoch = ++state.epoch;
+  closeSearch({ blur: true });
+  const maker = makersFor(catalog).find((m) => m.consoles.includes(entry.id)) || state.maker || null;
+  state.maker = maker;
+  state.view = 'poweron';
+  state.entry = entry;
+  state.detail = null;
+  document.body.dataset.view = 'tv';
+  backBtn.setAttribute('aria-label', 'Back to the console selection');
+  clearRoom();
+  pick.hidden = true;
+  pick.classList.remove('is-leaving');
+  room.hidden = false;
+  state.busy = false;
+  rememberConsole(entry.id, game.id);
+  rememberGame(entry.id, game.id);
+  await enterEnvironment(entry, epoch, game.id);
+}
+
 // After the intro film, the console's own environment (console-os) opens
-// inside the TV with its games from the AIGAMERIA server.
-async function enterEnvironment(entry, epoch) {
+// inside the TV with its games from the AIGAMERIA server. A game chosen in
+// search moves to the front so the interface starts with it selected.
+async function enterEnvironment(entry, epoch, startGameId = null) {
   let data;
   try {
     data = await loadConsoleCatalog(entry);
@@ -757,9 +983,15 @@ async function enterEnvironment(entry, epoch) {
   state.view = 'os';
   state.entry = entry;
   const games = data.games || [];
-  state.items = games;
+  const ordered = startGameId
+    ? [
+        ...games.filter((game) => game.id === startGameId),
+        ...games.filter((game) => game.id !== startGameId),
+      ]
+    : games;
+  state.items = ordered;
   state.covers = data.covers || new Map();
-  rememberConsole(entry.id, null);
+  rememberConsole(entry.id, startGameId || null);
   const mount = ENVIRONMENTS[entry.id];
   if (typeof mount !== 'function') {
     // A console with no environment module of its own keeps the honest
@@ -774,8 +1006,8 @@ async function enterEnvironment(entry, epoch) {
     state.environment = mount({
       root: osEl,
       entry,
-      games,
-      startGameId: null,
+      games: ordered,
+      startGameId: startGameId || null,
       onLaunch: launchPlayer,
       onExit: leaveTv,
     });
@@ -843,6 +1075,9 @@ async function backToPicker() {
 // Back: from the TV to the console selection; from the consoles to the
 // manufacturers; from the manufacturers to the previous page of the app.
 async function back() {
+  if (state.view === 'makers' || state.view === 'consoles') {
+    if (searchOpen()) { closeSearch({ blur: true }); return; }
+  }
   if (state.view === 'poweron' || state.view === 'boot') {
     state.epoch++;
     state.busy = false;
@@ -877,6 +1112,7 @@ async function leaveTv() {
   state.epoch++;
   state.busy = false;
   state.entry = null;
+  closeSearch({ blur: true });
   await backToPicker();
   renderConsoles(state.maker);
 }
@@ -891,6 +1127,7 @@ async function powerOn(entry) {
   if (state.busy) return;
   state.busy = true;
   const epoch = ++state.epoch;
+  closeSearch({ blur: true });
   state.view = 'poweron';
   state.entry = entry;
   state.detail = null;
@@ -956,6 +1193,71 @@ async function powerOn(entry) {
 
 // ---------------------------------------------------------------- input
 
+searchForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (state.search.rows.length) pickResult(Math.max(0, state.search.index));
+});
+
+searchInput.addEventListener('focus', () => {
+  ensureSearchIndex().then(() => {
+    if (state.search.query.trim()) renderSearchResults();
+  });
+});
+
+searchInput.addEventListener('input', () => {
+  state.search.query = searchInput.value;
+  searchClear.hidden = !state.search.query.trim();
+  clearTimeout(state.search.timer);
+  if (!state.search.query.trim()) {
+    state.search.rows = [];
+    state.search.index = -1;
+    resultsEl.hidden = true;
+    resultsEl.innerHTML = '';
+    return;
+  }
+  resultsEl.hidden = false;
+  if (!state.search.entries) {
+    renderSearchResults();
+    const query = state.search.query;
+    ensureSearchIndex().then(() => {
+      if (state.search.query === query) renderSearchResults();
+    });
+    return;
+  }
+  state.search.timer = window.setTimeout(renderSearchResults, 90);
+});
+
+searchInput.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (!state.search.rows.length) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const step = event.key === 'ArrowDown' ? 1 : -1;
+    highlightResult(Math.max(0, Math.min(119, (state.search.index < 0 ? 0 : state.search.index) + step)));
+  } else if (event.key === 'Enter') {
+    if (!state.search.rows.length) return;
+    event.preventDefault();
+    event.stopPropagation();
+    pickResult(Math.max(0, state.search.index));
+  } else if (event.key === 'Escape') {
+    event.preventDefault();
+    event.stopPropagation();
+    if (searchInput.value.trim()) closeSearch();
+    else closeSearch({ blur: true });
+  }
+});
+
+searchClear.addEventListener('click', () => {
+  closeSearch();
+  searchInput.focus();
+});
+
+resultsEl.addEventListener('click', (event) => {
+  const button = event.target.closest ? event.target.closest('.tv-result') : null;
+  if (!button) return;
+  pickResult(Number(button.dataset.i));
+});
+
 backBtn.addEventListener('click', back);
 
 pick.addEventListener('click', (e) => {
@@ -1009,7 +1311,12 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); back(); return; }
   if (state.view !== 'makers' && state.view !== 'consoles') return;
   if (!pick.querySelector('.tv-card')) return;
-  if (!/^(ArrowRight|ArrowLeft|ArrowDown|ArrowUp|Home|End)$/.test(e.key)) return;
+  if (!/^(ArrowRight|ArrowLeft|ArrowDown|ArrowUp|Home|End|\/)$/.test(e.key)) return;
+  if (e.key === '/') {
+    e.preventDefault();
+    searchInput.focus();
+    return;
+  }
   const tiles = [...pick.querySelectorAll('.tv-card')];
   if (!tiles.length) return;
   let i = tiles.indexOf(document.activeElement);
