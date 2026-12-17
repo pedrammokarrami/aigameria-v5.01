@@ -667,12 +667,21 @@ function searchOpen() {
   return !resultsEl.hidden || searchInput.value.trim().length > 0;
 }
 
+// A game that runs on several consoles opens the most console-like one first:
+// the list is read in this order, and each game appears once (its first one).
+const SEARCH_ORDER = ['ps5', 'ps4', 'ps3', 'switch', 'switch2', 'wiiu', 'wii', 'xboxseries', 'xboxone', 'xbox360', 'xbox', 'steam', 'steambigpicture', 'steamdeck', 'epicgames', 'gog', 'pcdesktop'];
+function searchRank(entry) {
+  const at = SEARCH_ORDER.indexOf(entry.id);
+  return at < 0 ? SEARCH_ORDER.length : at;
+}
+
 async function ensureSearchIndex() {
   if (state.search.entries) return;
   if (state.search.loading) return state.search.loading;
   state.search.loading = (async () => {
     try {
-      const entries = await loadEveryConsole(catalog.consoles);
+      const ranked = [...catalog.consoles].sort((a, b) => searchRank(a) - searchRank(b));
+      const entries = await loadEveryConsole(ranked);
       const seen = new Set();
       const rows = [];
       let failed = 0;
