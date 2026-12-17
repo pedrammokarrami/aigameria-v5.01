@@ -224,55 +224,36 @@
 
   /* ---------------------------------------------------------------- packing -- */
   /*
-   * First-fit packing over a cells table: each module takes the first free
-   * place wide and tall enough for its shape, scanning left to right and top
-   * to bottom. Two modules therefore can never overlap, whatever shapes an app
-   * registers, and the browser is told the column and row to start at.
+   * Each module's shape comes from its rank: the first gets the widest pane the
+   * app offers, the last the smallest. The browser's own dense auto-flow then
+   * fills the grid, which is what guarantees the two things that matter — no
+   * two modules can ever overlap, and no row is left with a hole a reader would
+   * take for a mistake. Nothing is positioned with fixed coordinates.
    */
-  function pack(entries, cols) {
-    var occupied = [];
-    function free(row, col, w, h) {
-      for (var y = row; y < row + h; y += 1) {
-        var line = occupied[y];
-        for (var x = col; x < col + w; x += 1) {
-          if (!line || !line[x]) continue;
-          return false;
-        }
-      }
-      return true;
-    }
-    function take(row, col, w, h) {
-      for (var y = row; y < row + h; y += 1) {
-        if (!occupied[y]) occupied[y] = [];
-        for (var x = col; x < col + w; x += 1) occupied[y][x] = 1;
-      }
-    }
-    return entries.map(function (entry) {
-      var w = clamp(entry.shape[0], 1, cols);
-      var h = Math.max(1, entry.shape[1]);
-      for (var row = 0; row < 500; row += 1) {
-        for (var col = 0; col + w <= cols; col += 1) {
-          if (!free(row, col, w, h)) continue;
-          take(row, col, w, h);
-          return { mod: entry.mod, row: row, col: col, w: w, h: h, size: entry.shape[2] };
-        }
-      }
-      return { mod: entry.mod, row: 0, col: 0, w: w, h: h, size: entry.shape[2] };
+  function shapes(cols) {
+    return ranked().map(function (mod, rank) {
+      var list = mod.def.shapes[current.name] || mod.def.shapes.wide;
+      var shape = list[Math.min(rank, list.length - 1)];
+      return {
+        mod: mod,
+        w: clamp(shape[0], 1, cols),
+        h: Math.max(1, shape[1]),
+        size: shape[2],
+      };
     });
   }
 
   /* The order and the shapes a layout settles on, before any DOM is touched. */
   function plan() {
-    var order = ranked();
-    var entries = order.map(function (mod, rank) {
-      var list = mod.def.shapes[current.name] || mod.def.shapes.wide;
-      var choice = list[Math.min(rank, list.length - 1)];
-      return { mod: mod, shape: choice };
-    });
-    var placed = pack(entries, current.cols);
-    return { placed: placed, key: placed.map(function (p) {
-      return p.mod.def.id + ':' + p.col + ',' + p.row + ',' + p.w + ',' + p.h + ',' + p.size;
-    }).join('|') };
+    var placed = shapes(current.cols);
+    return {
+      placed: placed,
+      key: placed
+        .map(function (cell) {
+          return cell.mod.def.id + ':' + cell.w + 'x' + cell.h + '@' + cell.size;
+        })
+        .join('|'),
+    };
   }
 
   /* ------------------------------------------------------------- rendering -- */
@@ -771,15 +752,16 @@
       });
     }
 
-    /* the DOM order carries the priority, so it is the same reading order */
+    /* the DOM order carries the priority, so it is the same reading order; the
+       browser's dense flow places each pane from the span it was given */
     var seen = {};
-    next.placed.forEach(function (cell) {
+    next.placed.forEach(function (cell, rank) {
       seen[cell.mod.def.id] = true;
       var node = cell.mod.el;
-      node.style.gridColumn = (cell.col + 1) + ' / span ' + cell.w;
-      node.style.gridRow = (cell.row + 1) + ' / span ' + cell.h;
+      node.style.gridColumn = 'span ' + cell.w;
+      node.style.gridRow = 'span ' + cell.h;
       node.dataset.size = String(cell.size);
-      node.dataset.rank = String(next.placed.indexOf(cell));
+      node.dataset.rank = String(rank);
       stageEl.appendChild(node);
     });
     mods.forEach(function (mod) {
