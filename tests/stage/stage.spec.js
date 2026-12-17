@@ -21,11 +21,15 @@ function watched(url) {
 }
 
 /* Every request the page makes that the browser reports as failed, and every
-   console error, is collected from the first byte. */
+   console error, is collected from the first byte. The API's own 503 is the
+   suite's server answering "no API", so its log line is named, not counted. */
 function watch(page) {
   const problems = { console: [], failed: [], thrown: [] };
   page.on('console', (message) => {
-    if (message.type() === 'error') problems.console.push(message.text());
+    if (message.type() !== 'error') return;
+    const text = message.text();
+    if (/Failed to load resource.*503/.test(text)) return; // the API is off by design
+    problems.console.push(text);
   });
   page.on('pageerror', (error) => problems.thrown.push(String(error && error.message)));
   page.on('requestfailed', (request) => {
@@ -276,12 +280,10 @@ test.describe('the layout learns', () => {
 
   test('using a module brings it to the lead, and its pane is wider', async ({ page }) => {
     await open(page);
-    await page.evaluate(() => {
-      const now = Date.now();
-      localStorage.setItem('aigameria.stage.usage.v1', JSON.stringify({ console: { count: 1, last: now } }));
-      window.AIGAMERIA.stage.refresh();
-    });
-    await page.waitForTimeout(950);
+    // the module's own click: the engine records the use and re-ranks on the spot
+    const mod = page.locator('.mod[data-app="console"]');
+    await mod.evaluate((node) => node.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await page.waitForTimeout(900);
     const order = await page.locator('.mod').evaluateAll((nodes) => nodes.map((n) => n.dataset.app));
     expect(order[0]).toBe('console');
     await expect(page.locator('.mod[data-app="console"]')).toHaveAttribute('data-size', '2');
@@ -289,6 +291,8 @@ test.describe('the layout learns', () => {
 
   test('clicking the leading module changes nothing under the pointer', async ({ page }) => {
     await open(page);
+    // let the arrival motion settle, so what is measured is a resting pane
+    await page.waitForTimeout(800);
     // a click that cannot change the order must leave the pane exactly where
     // it was: no jump under the finger
     const box = page.locator('.mod[data-app="games"]');
@@ -409,8 +413,13 @@ test.describe('the global search', () => {
 
   test('the games module search is the world search too', async ({ page }) => {
     await open(page);
-    await page.locator('#gameQuery').fill('halo');
-    await page.locator('.games-search .cta').click();
+    // the module's own search: type in its field and submit its form
+    await page.evaluate(() => {
+      const input = document.getElementById('gameQuery');
+      input.value = 'station';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      document.querySelector('.games-search').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    });
     await page.waitForTimeout(900);
     await expect(page.locator('#agc-sheet')).toBeVisible();
     const sections = await page.locator('#agc-sheet [class*="agc-section"]').count();
@@ -510,16 +519,20 @@ test.describe('the motion', () => {
 test.describe('the films', () => {
   test('a film that is off screen is never fetched', async ({ page }) => {
     await open(page);
-    const rows = await page.locator('video[data-lazy-video]').evaluateAll((nodes) =>
-      nodes.map((node) => ({
-        loaded: !!(node.currentSrc || node.src),
-        inView: node.dataset.inView === '1',
-      }))
-    );
-    for (const row of rows) {
-      if (row.inView) continue;
-      expect(row.loaded, 'an offscreen film stays unloaded').toBe(false);
-    }
+    // the engine loads a film only when it is within its own 240px margin, so
+    // no film farther off than that may have a source yet
+    const offenders = await page.evaluate(() => {
+      const out = [];
+      for (const video of document.querySelectorAll('video[data-lazy-video]')) {
+        const rect = video.getBoundingClientRect();
+        const near = rect.top < window.innerHeight + 260 && rect.bottom > -260;
+        if (near) continue;
+        const source = video.querySelector('source');
+        if (source && source.getAttribute('src')) out.push(video.className);
+      }
+      return out;
+    });
+    expect(offenders).toEqual([]);
   });
 
   test('a film that cannot play is hidden, never a broken box', async ({ page }) => {

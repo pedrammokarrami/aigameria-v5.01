@@ -709,15 +709,14 @@
     var isIn = signedIn();
     mods.forEach(function (mod) {
       var locked = mod.def.access === 'member' && !isIn;
-      mod.el.dataset.locked = locked ? '1' : '0';
+      /* always written as "1" or "0": an absent attribute is not "open" */
+      mod.el.setAttribute('data-locked', locked ? '1' : '0');
       mod.lock.hidden = !locked;
       var label = mod.cta.querySelector('.cta-label');
       if (label) {
         var base = (mod.def.cta && mod.def.cta.label) || 'Enter ' + mod.def.title;
         label.textContent = locked ? 'Sign in to open' : base;
       }
-      if (locked) mod.el.setAttribute('data-locked', '1');
-      else mod.el.removeAttribute('data-locked');
     });
     return isIn;
   }
