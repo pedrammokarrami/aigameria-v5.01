@@ -1,0 +1,79 @@
+name: Inspect the server intro film
+
+# Read-only inspection of the existing intro film on the server:
+# /opt/aigameria/Aigameria-v5.01/console-boot/source/Consol-start.mp4
+# It reports ffprobe, copies it and a small set of frames to the public web
+# path so the film can be played and looked at from a browser. The original
+# file is only read (never modified, never moved, never re-downloaded).
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/console-tv-authentic]
+    paths:
+      - '.github/workflows/inspect-film.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    env:
+      HOST: 193.239.84.138
+      PORT: '6579'
+      SSH_USER: root
+      SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+      SRC: /opt/aigameria/Aigameria-v5.01/console-boot/source/Consol-start.mp4
+      WEB: /var/www/aigameria-hub/ai/console-boot/source
+    steps:
+      - name: Install the ssh client
+        run: |
+          if command -v sshpass >/dev/null; then exit 0; fi
+          sudo apt-get install -y -qq sshpass && exit 0
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq sshpass
+
+      - name: Probe the film on the server
+        run: |
+          set -euo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          echo '--- the file as it is on the server'
+          ssh_run "ls -l '$SRC'; sha256sum '$SRC'; md5sum '$SRC'; file '$SRC' 2>/dev/null || true"
+          echo '--- tools available'
+          ssh_run "command -v ffprobe || echo no-ffprobe; command -v ffmpeg || echo no-ffmpeg; ffprobe -version | head -1 2>/dev/null || true"
+          echo '--- ffprobe streams and format'
+          ssh_run "ffprobe -v error -print_format json -show_format -show_streams '$SRC'" > probe.json || cat probe.json
+          cat probe.json | head -c 8000
+          echo
+          echo '--- duration and video stream summary'
+          ssh_run "ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,width,height,r_frame_rate,avg_frame_rate,pix_fmt,display_aspect_ratio,sample_aspect_ratio:format=duration,size,bit_rate,format_name -of default=noprint_wrappers=1 '$SRC' || true"
+          echo '--- audio streams'
+          ssh_run "ffprobe -v error -select_streams a -show_entries stream=index,codec_name,channels,channel_layout,sample_rate,bit_rate -of default=noprint_wrappers=1 '$SRC' || true"
+
+      - name: Publish the film and frames for browser inspection
+        run: |
+          set -euo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          send() {
+            base64 -w0 "$1" | ssh_run "base64 -d > '$2'"
+          }
+          ssh_run "mkdir -p '$WEB/frames' && rm -f '$WEB/frames/'*.jpg"
+          # The film is copied to the web path as it is (same bytes, original
+          # kept on the server); the original at SRC is never touched.
+          ssh_run "cp -f '$SRC' '$WEB/Consol-start.mp4' && sha256sum '$SRC' '$WEB/Consol-start.mp4' && ls -l '$WEB/Consol-start.mp4'"
+          send probe.json "$WEB/probe.json"
+          echo '--- extracting one frame every 20 seconds'
+          ssh_run "ffmpeg -y -hide_banner -loglevel error -i '$SRC' -vf 'fps=1/20,scale=480:-2' -q:v 5 '$WEB/frames/every-%03d.jpg' || echo ffmpeg-every-failed; ls '$WEB/frames' | wc -l"
+          echo '--- extracting scene-change frames and their times'
+          ssh_run "ffmpeg -hide_banner -i '$SRC' -vf 'select=gt(scene,0.35),showinfo' -an -f null - 2>&1 | sed -n 's/.*pts_time:\([0-9.]*\).*/\1/p' > '$WEB/scene-times.txt' || true; wc -l '$WEB/scene-times.txt'; head -40 '$WEB/scene-times.txt'"
+          ssh_run "ffmpeg -y -hide_banner -loglevel error -i '$SRC' -vf 'select=gt(scene,0.35),scale=480:-2' -vsync vfr -q:v 5 '$WEB/frames/scene-%03d.jpg' || echo ffmpeg-scene-failed; ls '$WEB/frames' | wc -l"
+          echo '--- sample frame list'
+          ssh_run "ls '$WEB/frames' | head -20; ls '$WEB/frames' | tail -20"
+          echo '--- the published film answers'
+          ssh_run "ls -l '$WEB/Consol-start.mp4' '$WEB/probe.json' '$WEB/scene-times.txt'"
+          curl -sI "https://aigameria.com/ai/console-boot/source/Consol-start.mp4" | head -15 || true
+          echo 'the film and frames are on the web path'
