@@ -5,7 +5,7 @@
 const MUTE_KEY = 'aigameria.console.mute';
 
 // An original chord per console startup; no sample is ever used.
-const NOTE_SETS = {
+export const NOTE_SETS = {
   ps5: [130.81, 196.0, 261.63, 329.63, 392.0, 523.25],
   ps3: [146.83, 220.0, 293.66, 369.99, 440.0, 587.33],
   wii: [261.63, 329.63, 392.0, 523.25, 659.25],

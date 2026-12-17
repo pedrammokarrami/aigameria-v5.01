@@ -463,6 +463,7 @@ import { rememberPlayed } from './game-library/library.js';
 import { ENVIRONMENTS } from './console-os/environments.js';
 import { Player } from './game-player/player.js';
 import { rememberConsole, rememberGame } from './console-themes/memory.js';
+import { loadConsoleSounds, playEvent as playSound, preload as preloadSounds, toggleSoundMuted } from './console-boot/console-audio.js';
 
 const pick = document.getElementById('tvPick');
 const room = document.getElementById('tvRoom');
@@ -514,6 +515,7 @@ window.__consoleTV = {
   get games() { return state.items.length; },
   get searchRows() { return state.search.rows.length; },
   get searchQuery() { return state.search.query; },
+  get sound() { return window.__consoleSounds ? window.__consoleSounds.volumes : null; },
 };
 
 function esc(s) {
@@ -651,6 +653,7 @@ function clearRoom() {
 // straight into that console's interface with the game selected.
 
 function closeSearch({ blur = false } = {}) {
+  const wasOpen = searchOpen();
   clearTimeout(state.search.timer);
   state.search.timer = 0;
   state.search.query = '';
@@ -661,6 +664,7 @@ function closeSearch({ blur = false } = {}) {
   resultsEl.hidden = true;
   resultsEl.innerHTML = '';
   if (blur) searchInput.blur();
+  if (wasOpen) playSound(state.entry ? state.entry.id : null, 'menu_close');
 }
 
 function searchOpen() {
@@ -776,6 +780,7 @@ function pickResult(index) {
   if (!rows.length) return;
   const row = rows[Math.max(0, Math.min(rows.length - 1, index))];
   if (!row) return;
+  playSound(row.entry.id, 'select');
   openFromSearch(row.entry, row.game);
 }
 
@@ -787,6 +792,7 @@ async function boot() {
     return;
   }
   state.films = await loadFilms();
+  loadConsoleSounds().catch(() => { /* the TV still works without sounds */ });
   for (const entry of catalog.consoles) consoleIndex.set(entry.id, entry);
   renderMakers();
 }
@@ -877,6 +883,7 @@ function playFilm(entry, film) {
       video.removeEventListener('error', onError);
       video.removeEventListener('timeupdate', onTime);
       window.__consoleTV.filmStatus = reason;
+      if (reason === 'error' || reason === 'timeout') playSound(entry ? entry.id : null, 'error');
       soundBtn.hidden = true;
       stopVideo();
       resolve(reason);
@@ -921,7 +928,12 @@ function playFilm(entry, film) {
 }
 
 soundBtn.addEventListener('click', () => {
-  if (video.hidden) return;
+  // With no film on screen the Sound button is the console sound mute.
+  if (video.hidden) {
+    const muted = toggleSoundMuted();
+    soundBtn.setAttribute('aria-label', muted ? 'Unmute console sounds' : 'Mute console sounds');
+    return;
+  }
   video.muted = false;
   soundBtn.hidden = true;
   video.play().catch(() => {});
@@ -994,6 +1006,7 @@ async function enterEnvironment(entry, epoch, startGameId = null) {
   if (epoch !== state.epoch) return;
   state.view = 'os';
   state.entry = entry;
+  playSound(entry.id, 'menu_open');
   const games = data.games || [];
   const ordered = startGameId
     ? [
@@ -1090,6 +1103,7 @@ async function back() {
   if (state.view === 'makers' || state.view === 'consoles') {
     if (searchOpen()) { closeSearch({ blur: true }); return; }
   }
+  playSound(state.entry ? state.entry.id : null, 'back');
   if (state.view === 'poweron' || state.view === 'boot') {
     state.epoch++;
     state.busy = false;
@@ -1121,6 +1135,7 @@ async function back() {
 // Leaving the console's UI (its own Back or the TV's Back) returns to the
 // console selection of the same manufacturer.
 async function leaveTv() {
+  playSound(state.entry ? state.entry.id : null, 'shutdown');
   state.epoch++;
   state.busy = false;
   state.entry = null;
@@ -1138,6 +1153,7 @@ function sameSiteReferrer() {
 async function powerOn(entry) {
   if (state.busy) return;
   state.busy = true;
+  playSound(entry.id, 'confirm');
   const epoch = ++state.epoch;
   closeSearch({ blur: true });
   state.view = 'poweron';
@@ -1160,6 +1176,7 @@ async function powerOn(entry) {
   room.hidden = false;
 
   // CRT power switch (Screenery reference component), then the intro film.
+  playSound(entry.id, 'startup');
   crtMark.innerHTML = logoHtml(entry, { compact: true });
   crtStage.hidden = false;
   crtPower.classList.remove('is-powering');
@@ -1211,6 +1228,8 @@ searchForm.addEventListener('submit', (event) => {
 });
 
 searchInput.addEventListener('focus', () => {
+  playSound(state.entry ? state.entry.id : null, 'menu_open');
+  preloadSounds(state.entry ? state.entry.id : null);
   ensureSearchIndex().then(() => {
     if (state.search.query.trim()) renderSearchResults();
   });
@@ -1245,6 +1264,7 @@ searchInput.addEventListener('keydown', (event) => {
     event.preventDefault();
     event.stopPropagation();
     const step = event.key === 'ArrowDown' ? 1 : -1;
+    playSound(state.entry ? state.entry.id : null, 'navigation');
     highlightResult(Math.max(0, Math.min(119, (state.search.index < 0 ? 0 : state.search.index) + step)));
   } else if (event.key === 'Enter') {
     if (!state.search.rows.length) return;
@@ -1275,6 +1295,7 @@ backBtn.addEventListener('click', back);
 pick.addEventListener('click', (e) => {
   const m = e.target.closest('[data-maker]');
   if (m) {
+    playSound(null, 'select');
     const maker = makersFor(catalog).find((x) => x.id === m.dataset.maker);
     if (maker) renderConsoles(maker);
     return;
@@ -1282,8 +1303,24 @@ pick.addEventListener('click', (e) => {
   const c = e.target.closest('[data-console]');
   if (c) {
     const entry = consoleIndex.get(c.dataset.console);
-    if (entry) powerOn(entry);
+    if (entry) {
+      preloadSounds(entry.id);
+      powerOn(entry);
+    }
   }
+});
+
+// Hovering or tabbing to a card plays that console's own soft hover cue.
+pick.addEventListener('pointerover', (e) => {
+  const card = e.target.closest && e.target.closest('.tv-card');
+  if (!card) return;
+  if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+  playSound(card.dataset.console || null, 'hover');
+});
+pick.addEventListener('focusin', (e) => {
+  const card = e.target.closest && e.target.closest('.tv-card');
+  if (!card) return;
+  playSound(card.dataset.console || null, 'hover');
 });
 
 gamesEl.addEventListener('click', (e) => {
@@ -1343,6 +1380,7 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'End') i = last;
   else return;
   e.preventDefault();
+  playSound(tiles[i].dataset.console || null, 'navigation');
   tiles[i].focus();
 });
 

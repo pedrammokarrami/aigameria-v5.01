@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<title>AIGAMERIA — Console Sound Test Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; --bg: #07080b; --ink: #eef3fb; --muted: #93a4b9; --line: rgba(255,255,255,.08); --edge: rgba(160,196,255,.32); --focus: #8ec5ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); }
+  body { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)); }
+  a { color: #9ecbff; }
+  h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: -.01em; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 26px 0 10px; }
+  p { margin: 0 0 8px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .back { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: linear-gradient(180deg, #24272e, #14161a); color: var(--ink); text-decoration: none; box-shadow: 0 6px 0 #000; }
+  .controls { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: rgba(20,22,27,.7); }
+  .controls label { display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: var(--muted); }
+  select, input[type="search"] { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: #101319; color: var(--ink); font: 600 13px Inter, sans-serif; }
+  input[type="range"] { width: 100%; accent-color: var(--focus); }
+  button { font: 600 12px Inter, sans-serif; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(180deg, #262a31, #15171c); padding: 8px 12px; cursor: pointer; box-shadow: 0 4px 0 #000; touch-action: manipulation; }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  button.is-on { border-color: var(--edge); background: linear-gradient(180deg, #2d3a50, #182030); }
+  .status { font-size: 12px; color: var(--muted); min-height: 18px; }
+  .status strong { color: var(--ink); }
+  .list { display: grid; gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: linear-gradient(180deg, rgba(30,33,40,.8), rgba(14,16,20,.8)); }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .card-name { font-size: 15px; font-weight: 800; }
+  .card-meta { font-size: 11px; color: var(--muted); }
+  .events { display: flex; flex-wrap: wrap; gap: 6px; }
+  .event { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 10px; }
+  .event em { font-style: normal; font-size: 9px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .event.is-fallback em { color: #e7b56c; }
+  .event.is-on { border-color: var(--edge); background: linear-gradient(180deg, #2b3a52, #17202f); }
+  details { margin-top: 10px; font-size: 11px; color: var(--muted); }
+  summary { cursor: pointer; color: #cfe4fb; font-weight: 600; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; margin: 8px 0 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+  code { font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; color: #cfe4fb; }
+  .compare { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: end; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: rgba(20,22,27,.7); }
+  .compare-row { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
+  .note { border-left: 2px solid rgba(231,181,108,.5); padding-left: 10px; color: #cbb58f; }
+  .empty { padding: 14px; color: var(--muted); font-size: 12px; text-align: center; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="./console-tv.html" aria-label="Back to Console TV">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>
+  </a>
+  <div>
+    <h1>Console Sound Test Lab</h1>
+    <p>Every sound is original synthesis made for its own console, never a recording from a console. OGG plays where the browser can decode it, MP3 otherwise.</p>
+  </div>
+</header>
+
+<div class="status" id="status">Reading the sound library…</div>
+
+<section class="controls" aria-label="Sound settings">
+  <label>Manufacturer
+    <select id="brand"><option value="">Every manufacturer</option></select>
+  </label>
+  <label>Console
+    <select id="console"><option value="">Every console</option></select>
+  </label>
+  <label>Search
+    <input id="query" type="search" placeholder="PlayStation, Wii, Atari…" autocomplete="off">
+  </label>
+  <label>Event
+    <select id="event"><option value="">Every event</option></select>
+  </label>
+  <label>Master volume <span id="masterValue"></span>
+    <input id="master" type="range" min="0" max="1" step="0.01">
+  </label>
+  <label>UI volume <span id="uiValue"></span>
+    <input id="ui" type="range" min="0" max="1" step="0.01">
+  </label>
+  <label>Startup volume <span id="startupValue"></span>
+    <input id="startup" type="range" min="0" max="1" step="0.01">
+  </label>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
+    <button id="mute" type="button">Mute</button>
+    <button id="stop" type="button">Stop all</button>
+  </div>
+</section>
+
+<h2>Play a console's events</h2>
+<div class="list" id="consoles"></div>
+
+<h2>Compare two consoles</h2>
+<section class="compare" aria-label="Compare two consoles">
+  <label>A <select id="compareA"></select></label>
+  <label>B <select id="compareB"></select></label>
+  <label>Event <select id="compareEvent"></select></label>
+  <div class="compare-row">
+    <button id="playA" type="button">Play A</button>
+    <button id="playB" type="button">Play B</button>
+    <button id="playAB" type="button">Play A, then B</button>
+    <span class="status" id="compareStatus"></span>
+  </div>
+</section>
+
+<h2>What is not here</h2>
+<p class="note" id="missing"></p>
+
+<h2>Source and licence of every sound</h2>
+<details>
+  <summary>The shared fallback sounds</summary>
+  <dl id="commonMeta"></dl>
+</details>
+<details>
+  <summary>Manifest details</summary>
+  <dl id="manifestMeta"></dl>
+</details>
+
+<script type="module">
+import { loadCatalog } from './console-catalog/catalog.js';
+import {
+  loadConsoleSounds,
+  resolveSound,
+  playEvent,
+  stopAll,
+  setVolume,
+  getVolumes,
+  isSoundMuted,
+  toggleSoundMuted,
+  recentSounds,
+  preload,
+} from './console-boot/console-audio.js';
+
+const $ = (id) => document.getElementById(id);
+const statusEl = $('status');
+const brandEl = $('brand');
+const consoleEl = $('console');
+const queryEl = $('query');
+const eventEl = $('event');
+const consolesEl = $('consoles');
+const compareA = $('compareA');
+const compareB = $('compareB');
+const compareEvent = $('compareEvent');
+const compareStatus = $('compareStatus');
+const muteEl = $('mute');
+
+const state = { catalog: null, manifest: null, consoles: [], events: [], playing: null, on: null };
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+function setStatus(text) {
+  statusEl.innerHTML = text;
+}
+
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes)) return '';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
+
+function soundFor(consoleId, event) {
+  return state.manifest ? resolveSound(consoleId, event) : null;
+}
+
+function renderEvents(consoleId) {
+  return state.events.map((event) => {
+    const resolved = soundFor(consoleId, event);
+    const fallback = resolved && resolved.source !== 'console';
+    return '<button class="event' + (fallback ? ' is-fallback' : '') + '" type="button" data-console="' +
+      esc(consoleId) + '" data-event="' + esc(event) + '" aria-label="Play ' + esc(event) + ' for ' + esc(consoleId) +
+      '">' + esc(event) + '<em>' + esc(fallback ? resolved.source : 'own') + '</em></button>';
+  }).join('');
+}
+
+function metaMarkup(consoleId, event) {
+  const resolved = soundFor(consoleId, event);
+  if (!resolved) return '';
+  const sound = resolved.sound;
+  const ogg = sound.ogg || {};
+  const mp3 = sound.mp3 || {};
+  return '<dl>' +
+    '<dt>Source</dt><dd>' + esc(resolved.source) + ' (console → brand → common)</dd>' +
+    '<dt>Authenticity</dt><dd>' + esc(sound.authenticity || 'generated_original') + '</dd>' +
+    '<dt>Licence</dt><dd>' + esc(sound.license || state.manifest.license || 'CC0-1.0') + '</dd>' +
+    '<dt>Commercial use</dt><dd>' + (state.manifest.commercial_use ? 'yes' : 'no') + '</dd>' +
+    '<dt>Attribution</dt><dd>' + (state.manifest.attribution_required ? 'required' : 'not required') + '</dd>' +
+    '<dt>Verification</dt><dd>' + esc(sound.verification_status || 'verified_generated') + '</dd>' +
+    '<dt>OGG</dt><dd><code>' + esc(ogg.src || '') + '</code> · ' + esc(ogg.codec || 'vorbis') + ' · ' +
+      formatBytes(ogg.size) + ' · ' + esc(ogg.duration) + ' s · sha256 <code>' + esc(ogg.sha256 || '') + '</code></dd>' +
+    '<dt>MP3</dt><dd><code>' + esc(mp3.src || '') + '</code> · ' + esc(mp3.codec || 'mp3') + ' · ' +
+      formatBytes(mp3.size) + ' · ' + esc(mp3.duration) + ' s · sha256 <code>' + esc(mp3.sha256 || '') + '</code></dd>' +
+  '</dl>';
+}
+
+function renderList() {
+  const brand = brandEl.value;
+  const wanted = consoleEl.value;
+  const query = queryEl.value.trim().toLowerCase();
+  const event = eventEl.value;
+  const rows = state.consoles.filter((entry) => {
+    if (brand && entry.brand !== brand) return false;
+    if (wanted && entry.id !== wanted) return false;
+    if (event && !state.events.includes(event)) return false;
+    if (query && !(entry.id + ' ' + entry.name + ' ' + entry.brand + ' ' + entry.family).toLowerCase().includes(query)) return false;
+    return true;
+  });
+  if (!rows.length) {
+    consolesEl.innerHTML = '<p class="empty">No console matches these filters.</p>';
+    return;
+  }
+  consolesEl.innerHTML = rows.map((entry) =>
+    '<article class="card" data-console="' + esc(entry.id) + '">' +
+      '<div class="card-head">' +
+        '<span class="card-name">' + esc(entry.name) + '</span>' +
+        '<span class="card-meta">' + esc(entry.brand) + ' · ' + esc(entry.family) + ' · ' + esc(entry.style || '') + '</span>' +
+      '</div>' +
+      '<div class="events">' +
+        state.events.map((name) => {
+          if (event && name !== event) return '';
+          const resolved = soundFor(entry.id, name);
+          const fallback = resolved && resolved.source !== 'console';
+          return '<button class="event' + (fallback ? ' is-fallback' : '') + (state.on === entry.id + ':' + name ? ' is-on' : '') +
+            '" type="button" data-console="' + esc(entry.id) + '" data-event="' + esc(name) +
+            '" aria-label="Play ' + esc(name) + ' for ' + esc(entry.name) + '">' + esc(name) +
+            '<em>' + esc(!resolved ? 'none' : fallback ? resolved.source : 'own') + '</em></button>';
+        }).join('') +
+      '</div>' +
+      '<details><summary>Source, licence and hashes</summary>' +
+        state.events.map((name) => '<div><strong>' + esc(name) + '</strong>' + metaMarkup(entry.id, name) + '</div>').join('') +
+      '</details>' +
+    '</article>'
+  ).join('');
+}
+
+function syncMute() {
+  const muted = isSoundMuted();
+  muteEl.textContent = muted ? 'Unmute' : 'Mute';
+  muteEl.classList.toggle('is-on', muted);
+  muteEl.setAttribute('aria-pressed', muted ? 'true' : 'false');
+}
+
+function syncVolumes() {
+  const volumes = getVolumes();
+  for (const channel of ['master', 'ui', 'startup']) {
+    const input = $(channel);
+    input.value = String(volumes[channel]);
+    $(channel + 'Value').textContent = Math.round(volumes[channel] * 100) + '%';
+  }
+}
+
+function play(consoleId, event, label) {
+  const resolved = soundFor(consoleId, event);
+  if (!resolved) {
+    compareStatus.textContent = 'No sound for ' + event + '.';
+    return false;
+  }
+  const started = playEvent(consoleId, event);
+  state.on = consoleId + ':' + event;
+  renderList();
+  const chosen = recentSounds().slice(-1)[0];
+  setStatus((started ? 'Playing ' : 'Waiting for your first tap to play ') +
+    '<strong>' + esc(label) + '</strong> · ' + esc(event) + ' · ' + esc(resolved.source) +
+    (chosen ? ' · ' + esc(chosen.format) : ''));
+  return started;
+}
+
+consolesEl.addEventListener('click', (event) => {
+  const button = event.target.closest ? event.target.closest('.event') : null;
+  if (!button) return;
+  play(button.dataset.console, button.dataset.event, button.dataset.console);
+});
+
+consoleEl.addEventListener('change', () => {
+  if (consoleEl.value) preload(consoleEl.value);
+  renderList();
+});
+brandEl.addEventListener('change', renderList);
+eventEl.addEventListener('change', renderList);
+queryEl.addEventListener('input', renderList);
+
+for (const channel of ['master', 'ui', 'startup']) {
+  $(channel).addEventListener('input', () => {
+    setVolume(channel, Number($(channel).value));
+    syncVolumes();
+  });
+}
+
+muteEl.addEventListener('click', () => {
+  toggleSoundMuted();
+  syncMute();
+  state.on = null;
+  renderList();
+});
+
+$('stop').addEventListener('click', () => {
+  stopAll();
+  state.on = null;
+  renderList();
+  setStatus('Stopped every sound.');
+});
+
+$('playA').addEventListener('click', () => {
+  play(compareA.value, compareEvent.value, 'A: ' + compareA.value);
+});
+$('playB').addEventListener('click', () => {
+  play(compareB.value, compareEvent.value, 'B: ' + compareB.value);
+});
+$('playAB').addEventListener('click', () => {
+  const event = compareEvent.value;
+  play(compareA.value, event, 'A: ' + compareA.value);
+  const cue = soundFor(compareB.value, event);
+  compareStatus.textContent = 'A then B: ' + compareA.value + ' → ' + compareB.value + (cue ? '' : ' (B has no sound)');
+  // B plays after A's cue is long enough to be heard on its own.
+  setTimeout(() => play(compareB.value, event, 'B: ' + compareB.value), 750);
+});
+
+async function boot() {
+  try {
+    state.catalog = await loadCatalog();
+  } catch (error) {
+    setStatus('The console catalog could not be read: ' + esc(String(error)));
+    return;
+  }
+  state.consoles = state.catalog.consoles.slice().sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id));
+  try {
+    state.manifest = await loadConsoleSounds();
+  } catch (error) {
+    setStatus('The sound library could not be read: ' + esc(String(error)) + '. No sound is played in place of another console\'s.');
+    return;
+  }
+  state.events = (state.manifest.events || []).slice();
+  const brands = [...new Set(state.consoles.map((entry) => entry.brand))].sort();
+  brandEl.innerHTML = '<option value="">Every manufacturer</option>' +
+    brands.map((brand) => '<option value="' + esc(brand) + '">' + esc(brand) + '</option>').join('');
+  consoleEl.innerHTML = '<option value="">Every console</option>' +
+    state.consoles.map((entry) => '<option value="' + esc(entry.id) + '">' + esc(entry.name) + '</option>').join('');
+  eventEl.innerHTML = '<option value="">Every event</option>' +
+    state.events.map((event) => '<option value="' + esc(event) + '">' + esc(event) + '</option>').join('');
+  compareEvent.innerHTML = state.events.map((event) => '<option value="' + esc(event) + '">' + esc(event) + '</option>').join('');
+  const options = state.consoles.map((entry) => '<option value="' + esc(entry.id) + '">' + esc(entry.name) + '</option>').join('');
+  compareA.innerHTML = options;
+  compareB.innerHTML = options;
+  compareA.value = state.consoles[0] ? state.consoles[0].id : '';
+  compareB.value = (state.consoles.find((entry) => entry.id === 'ps4') || state.consoles[1] || state.consoles[0] || {}).id || '';
+  if (state.events[0]) compareEvent.value = state.events[0];
+
+  syncVolumes();
+  syncMute();
+  renderList();
+
+  const missing = state.manifest.missing_authentic_audio || {};
+  $('missing').textContent = (missing.reason || 'No authentic hardware recordings are collected yet.') +
+    ' Consoles listed as missing an authentic recording: ' + (missing.consoles ? missing.consoles.length : 0) + ' of ' +
+    state.consoles.length + '.';
+  $('commonMeta').innerHTML = state.events.map((event) => {
+    const sound = state.manifest.common ? state.manifest.common[event] : null;
+    if (!sound) return '';
+    return '<dt>' + esc(event) + '</dt><dd><code>' + esc((sound.ogg && sound.ogg.src) || '') + '</code> · ' +
+      esc(sound.license || 'CC0-1.0') + ' · ' + esc(sound.authenticity || 'generated_original') +
+      ' · sha256 <code>' + esc((sound.ogg && sound.ogg.sha256) || '') + '</code></dd>';
+  }).join('');
+  $('manifestMeta').innerHTML =
+    '<dt>Generator</dt><dd>' + esc(state.manifest.generator || '') + '</dd>' +
+    '<dt>Synthesis</dt><dd>' + esc(state.manifest.synthesis || '') + '</dd>' +
+    '<dt>Licence</dt><dd>' + esc(state.manifest.license || 'CC0-1.0') + '</dd>' +
+    '<dt>Copyright</dt><dd>' + esc(state.manifest.copyright || '') + '</dd>' +
+    '<dt>Formats</dt><dd>' + esc((state.manifest.formats || []).join(', ')) + ' (preferred: ' + esc(state.manifest.preferred_format || 'ogg') + ')</dd>' +
+    '<dt>Consoles</dt><dd>' + esc(state.manifest.counts ? state.manifest.counts.consoles : state.consoles.length) + '</dd>' +
+    '<dt>Events</dt><dd>' + esc(state.events.join(', ')) + '</dd>' +
+    '<dt>Audio files</dt><dd>' + esc(state.manifest.counts ? state.manifest.counts.audio_files : '') + '</dd>';
+
+  setStatus('Ready · ' + state.consoles.length + ' consoles · ' + state.events.length +
+    ' events · ' + ((state.manifest.counts && state.manifest.counts.audio_files) || 0) +
+    ' files. Tap any button to hear it.');
+  window.__soundLab = { state, play, renderList };
+}
+
+boot();
+</script>
+</body>
+</html>

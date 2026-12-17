@@ -1,0 +1,68 @@
+name: console sounds
+
+# Builds the universal console sound library on the server and checks it:
+# original synthesis, one OGG (with MP3 fallback) per console and event, the
+# manifest and the Sound Test Lab. Runs on the sound library branch only and
+# pushes its generated files back to that same branch, never to main.
+
+on:
+  push:
+    branches: [feature/universal-console-sound-library]
+    paths:
+      - 'scripts/generate-console-sounds.mjs'
+      - 'apps/web/console-boot/sound.js'
+      - 'apps/web/console-catalog/catalog.json'
+      - 'apps/web/console-boot/console-audio.js'
+      - 'apps/web/sound-lab.html'
+      - 'tests/console-sound-library.test.mjs'
+      - '.github/workflows/console-sounds.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: console-sounds
+  cancel-in-progress: false
+
+jobs:
+  sounds:
+    name: generate and check the sound library
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/universal-console-sound-library
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Make sure ffmpeg is here
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -E 'libvorbis|libmp3lame'
+
+      - name: Generate every console's sounds
+        run: node scripts/generate-console-sounds.mjs
+
+      - name: Check the manifest, files, licences and fallbacks
+        run: node --test tests/console-sound-library.test.mjs
+
+      - name: Commit the generated library to this branch only
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/assets/sounds
+          if git diff --cached --quiet; then
+            echo 'the sound library is already up to date'
+            exit 0
+          fi
+          git commit -m 'feat: generate the universal console sound library'
+          git push origin HEAD:refs/heads/feature/universal-console-sound-library
+          echo "pushed $(git rev-parse --short HEAD) to feature/universal-console-sound-library"
