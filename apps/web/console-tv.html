@@ -55,7 +55,7 @@
     --edge: rgba(160, 196, 255, .32);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: var(--film-bg, #07080b); color: var(--ink); overflow: hidden; transition: background-color .22s linear; }
   body {
     font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -191,19 +191,21 @@
      phone. */
   .tv-room {
     position: fixed; inset: 0; display: grid; place-items: center;
-    background: #000; animation: room-in .28s ease both;
+    background: var(--film-bg, #000); animation: room-in .28s ease both;
+    transition: background-color .22s linear;
   }
   @keyframes room-in { 0% { opacity: 0; } 100% { opacity: 1; } }
   .tv-set {
     position: relative;
     width: min(100vw, calc(100vh * 16 / 9));
     aspect-ratio: 16 / 9; max-height: 100vh;
-    background: #000; overflow: hidden; isolation: isolate;
+    background: var(--film-bg, #000); overflow: hidden; isolation: isolate;
+    transition: background-color .22s linear;
   }
   @media (orientation: portrait) and (max-width: 720px) {
     .tv-set { width: 100vw; height: 100vh; max-height: none; aspect-ratio: auto; }
   }
-  .tv-crt { position: absolute; inset: 0; background: #000; overflow: hidden; }
+  .tv-crt { position: absolute; inset: 0; background: var(--film-bg, #000); overflow: hidden; transition: background-color .22s linear; }
 
   /* CRT power switch — the reference component from Screenery
      (https://screeneryui.com/animations/crt-power/, MIT licence), embedded
@@ -276,11 +278,12 @@
      stretched or cropped; it plays inside the TV and ends on its own. */
   .tv-boot-video {
     position: absolute; inset: 0; z-index: 4;
-    width: 100%; height: 100%; object-fit: contain; background: #000;
+    width: 100%; height: 100%; object-fit: contain; background: transparent;
   }
   .tv-missing {
     position: absolute; inset: 0; z-index: 4; display: grid; place-items: center;
-    text-align: center; background: #000; color: #b9c7d9; padding: 6%;
+    text-align: center; background: var(--film-bg, #000); color: #b9c7d9; padding: 6%;
+    transition: background-color .22s linear;
   }
   .tv-missing strong { display: block; font-size: clamp(12px, 1.4vw, 18px); color: #f2f7ff; margin-bottom: 8px; }
   .tv-missing span { font-size: clamp(9px, 1vw, 12px); line-height: 1.5; }
@@ -467,8 +470,68 @@ function filmFor(entry) {
   return film;
 }
 
+let sampleCanvas = null;
+let sampleTimer = 0;
+
+// The page background takes the colour of the film's own frame edges while a
+// film plays, so the black around the TV is gone and the picture sits in its
+// own colour. Sampled every 250 ms; a frame that cannot be read leaves the
+// colour as it was.
+function filmBackdrop() {
+  try {
+    if (video.readyState < 2 || video.videoWidth === 0) return;
+    if (!sampleCanvas) {
+      sampleCanvas = document.createElement('canvas');
+      sampleCanvas.width = 24; sampleCanvas.height = 14;
+    }
+    const g = sampleCanvas.getContext('2d', { willReadFrequently: true });
+    g.drawImage(video, 0, 0, 24, 14);
+    const d = g.getImageData(0, 0, 24, 14).data;
+    const buckets = new Map();
+    for (let y = 0; y < 14; y++) {
+      for (let x = 0; x < 24; x++) {
+        if (x > 1 && x < 22 && y > 1 && y < 12) continue;
+        const i = (y * 24 + x) * 4;
+        const key = `${d[i] >> 4},${d[i + 1] >> 4},${d[i + 2] >> 4}`;
+        const b = buckets.get(key) || { r: 0, g: 0, b: 0, n: 0 };
+        b.r += d[i]; b.g += d[i + 1]; b.b += d[i + 2]; b.n++;
+        buckets.set(key, b);
+      }
+    }
+    let best = null;
+    for (const b of buckets.values()) if (!best || b.n > best.n) best = b;
+    if (!best) return;
+    const hex = '#' + [best.r / best.n, best.g / best.n, best.b / best.n]
+      .map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+    document.documentElement.style.setProperty('--film-bg', hex);
+    document.body.style.setProperty('--film-bg', hex);
+  } catch (error) {
+    /* a frame the page may not read (cross-origin): the colour stays */
+  }
+}
+
+function startFilmBackdrop(film, entry) {
+  clearFilmBg();
+  const fallback = (film && typeof film.backdrop === 'string' && film.backdrop) ||
+    (entry && state.films && state.films.backdrops && state.films.backdrops[entry.id]) || '#000000';
+  if (fallback) {
+    document.documentElement.style.setProperty('--film-bg', fallback);
+    document.body.style.setProperty('--film-bg', fallback);
+  }
+  filmBackdrop();
+  sampleTimer = window.setInterval(filmBackdrop, 250);
+}
+
+function clearFilmBg() {
+  if (sampleTimer) clearInterval(sampleTimer);
+  sampleTimer = 0;
+  document.documentElement.style.removeProperty('--film-bg');
+  document.body.style.removeProperty('--film-bg');
+}
+
 function stopVideo() {
   soundBtn.hidden = true;
+  clearFilmBg();
   try { video.pause(); } catch {}
   if (video.getAttribute('src')) {
     video.removeAttribute('src');
@@ -625,6 +688,7 @@ function playFilm(entry, film) {
       }, { once: true });
     }
     video.src = film.src;
+    startFilmBackdrop(film, entry);
     video.muted = film.audio === true ? false : true;
     video.hidden = false;
     soundBtn.hidden = !(film.audio === true && video.muted);
