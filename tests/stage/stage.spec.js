@@ -274,32 +274,29 @@ test.describe('the layout learns', () => {
     expect(cleared).toEqual({});
   });
 
-  test('a click never moves the module under the pointer', async ({ page }) => {
+  test('using a module brings it to the lead, and its pane is wider', async ({ page }) => {
     await open(page);
-    const box = page.locator('.mod[data-app="console"]');
-    const before = await box.boundingBox();
     await page.evaluate(() => {
-      // one click only: not enough to outrank the leader
       const now = Date.now();
       localStorage.setItem('aigameria.stage.usage.v1', JSON.stringify({ console: { count: 1, last: now } }));
       window.AIGAMERIA.stage.refresh();
     });
-    await page.waitForTimeout(150);
-    const after = await box.boundingBox();
-    expect(Math.abs(after.x - before.x)).toBeLessThan(2);
-    expect(Math.abs(after.y - before.y)).toBeLessThan(2);
+    await page.waitForTimeout(950);
+    const order = await page.locator('.mod').evaluateAll((nodes) => nodes.map((n) => n.dataset.app));
+    expect(order[0]).toBe('console');
+    await expect(page.locator('.mod[data-app="console"]')).toHaveAttribute('data-size', '2');
   });
 
-  test('one click on a module records the use without moving it', async ({ page }) => {
+  test('clicking the leading module changes nothing under the pointer', async ({ page }) => {
     await open(page);
-    // a click that does not change the order must leave the pane exactly where
+    // a click that cannot change the order must leave the pane exactly where
     // it was: no jump under the finger
-    const box = page.locator('.mod[data-app="console"]');
+    const box = page.locator('.mod[data-app="games"]');
     const before = await box.boundingBox();
     await box.evaluate((node) => node.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     await page.waitForTimeout(250);
     const usage = await page.evaluate(() => window.AIGAMERIA.stage.usage());
-    expect(usage.console && usage.console.count).toBe(1);
+    expect(usage.games && usage.games.count).toBe(1);
     const after = await box.boundingBox();
     expect(Math.abs(after.x - before.x)).toBeLessThan(2);
     expect(Math.abs(after.y - before.y)).toBeLessThan(2);
@@ -368,7 +365,8 @@ test.describe('the global search', () => {
 
   test('the header search reaches every destination, not only games', async ({ page }) => {
     await open(page);
-    await page.locator('#q').fill('console');
+    // "station" is part of real machine names in the console catalog
+    await page.locator('#q').fill('station');
     await page.locator('#searchForm').dispatchEvent('submit');
     await page.waitForTimeout(900);
 

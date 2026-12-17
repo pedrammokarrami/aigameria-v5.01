@@ -65,6 +65,9 @@ const FIXTURES = {
     name: 'AIGAMERIA', short_name: 'AIGAMERIA', start_url: '/', display: 'standalone',
     background_color: '#05070d', theme_color: '#05070d',
   }) },
+  // a browser asks for this by itself; an empty answer keeps the console's own
+  // request from being the one failure the page is judged on
+  '/favicon.ico': { type: 'image/x-icon', body: '' },
 };
 
 function target(pathname) {
