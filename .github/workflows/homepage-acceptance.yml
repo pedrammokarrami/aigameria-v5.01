@@ -42,11 +42,13 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Playwright and its browser
+      - name: Install Playwright and its browsers
         working-directory: tests/stage
         run: |
+          # a phone project is WebKit — the iPhone profiles are Safari — and
+          # the desktop is Chromium, so both are installed
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
 
       - name: Everything parses
         run: |
@@ -82,7 +84,12 @@ jobs:
             const browser = await chromium.launch();
             const shots = [
               { name: 'desktop', context: { viewport: { width: 1440, height: 900 } } },
-              { name: 'phone', context: { ...devices['iPhone 15 Pro Max'] } },
+              { name: 'phone', context: (() => {
+                // the iPhone profile is a WebKit one; this browser is Chromium,
+                // so its viewport, scale and touch are kept and nothing else
+                const { defaultBrowserType, ...phone } = devices['iPhone 15 Pro Max'];
+                return phone;
+              })() },
             ];
             // the third-party fonts are not what is being pictured: a runner must
             // not wait on them, and the page's own fallback is what it is built on
