@@ -9,6 +9,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./console-themes/logos.css">
+<link rel="stylesheet" href="./console-themes/console-kit.css">
+<link rel="stylesheet" href="./console-themes/console-empty.css">
+<link rel="stylesheet" href="./console-themes/gallery.css">
+<link rel="stylesheet" href="./console-themes/stats.css">
+<link rel="stylesheet" href="./console-store/store-shell.css">
+<link rel="stylesheet" href="./console-store/playstation-store.css">
+<link rel="stylesheet" href="./console-store/xbox-store.css">
+<link rel="stylesheet" href="./console-store/nintendo-eshop.css">
+<link rel="stylesheet" href="./console-store/steam-store.css">
+<link rel="stylesheet" href="./console-store/sega-legacy.css">
+<link rel="stylesheet" href="./console-os/playstation/ps5/ps5.css">
+<link rel="stylesheet" href="./console-os/playstation/ps4/ps4.css">
+<link rel="stylesheet" href="./console-os/playstation/ps3/ps3.css">
+<link rel="stylesheet" href="./console-os/playstation/ps2/ps2.css">
+<link rel="stylesheet" href="./console-os/playstation/ps1/ps1.css">
+<link rel="stylesheet" href="./console-os/playstation/psp/psp.css">
+<link rel="stylesheet" href="./console-os/playstation/psvita/psvita.css">
+<link rel="stylesheet" href="./console-os/nintendo/wii/wii.css">
+<link rel="stylesheet" href="./console-os/nintendo/nintendo-homes-1.css">
+<link rel="stylesheet" href="./console-os/nintendo/nintendo-homes-2.css">
+<link rel="stylesheet" href="./console-os/sega/dreamcast/dreamcast.css">
+<link rel="stylesheet" href="./console-os/sega/sega-homes-1.css">
+<link rel="stylesheet" href="./console-os/sega/sega-homes-2.css">
+<link rel="stylesheet" href="./console-os/historic-homes-1.css">
+<link rel="stylesheet" href="./console-os/historic-homes-2.css">
+<link rel="stylesheet" href="./console-os/xbox/xbox360/xbox360.css">
+<link rel="stylesheet" href="./console-os/xbox/xbox360/xbox360-dashboards.css">
+<link rel="stylesheet" href="./console-os/xbox/xbox/xbox.css">
+<link rel="stylesheet" href="./console-os/xbox/xboxone/xboxone.css">
+<link rel="stylesheet" href="./console-os/xbox/xboxseries/xboxseries.css">
+<link rel="stylesheet" href="./console-os/pc-homes-1.css">
+<link rel="stylesheet" href="./console-os/pc-homes-2.css">
+<link rel="stylesheet" href="./game-player/player.css">
+<link rel="stylesheet" href="./game-player/keytest.css">
+<link rel="stylesheet" href="./game-player/photo.css">
+<link rel="stylesheet" href="./game-player/ambience.css">
 <style>
   :root {
     color-scheme: dark;
@@ -231,6 +267,8 @@
     100% { transform: scale(0, 0.004); filter: brightness(12); }
   }
 
+  /* The console's own intro film: contain keeps the aspect ratio, nothing is
+     stretched or cropped; it plays inside the TV and ends on its own. */
   .tv-boot-video {
     position: absolute; inset: 0; z-index: 4;
     width: 100%; height: 100%; object-fit: contain; background: #000;
@@ -241,8 +279,22 @@
   }
   .tv-missing strong { display: block; font-size: clamp(12px, 1.4vw, 18px); color: #f2f7ff; margin-bottom: 8px; }
   .tv-missing span { font-size: clamp(9px, 1vw, 12px); line-height: 1.5; }
+  .tv-sound {
+    position: absolute; z-index: 9; right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: 42px; height: 42px; display: grid; place-items: center; padding: 0;
+    border-radius: 50%; border: 1px solid rgba(160, 196, 255, .35);
+    background: rgba(6, 10, 16, .72); color: #dbe8f8; cursor: pointer;
+  }
+  .tv-sound svg { width: 20px; height: 20px; }
 
-  /* The console's own games, after the boot video. */
+  /* The console's own environment (console-os), mounted inside the TV, and the
+     mock player launched from it. */
+  .tv-os { position: absolute; inset: 0; z-index: 3; overflow: hidden; }
+  .tv-player { position: absolute; inset: 0; z-index: 8; overflow: hidden; background: #000; }
+
+  /* Kept for a console whose environment module is missing: its game
+     collection, from the AIGAMERIA server. */
   .tv-games {
     position: absolute; inset: 0; z-index: 3; overflow: auto;
     padding: max(6%, 44px) 4% 6%; scrollbar-width: none;
@@ -258,8 +310,7 @@
     border: 1px solid rgba(140, 170, 210, .2); background: #0b0f16;
     color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 0;
     display: flex; flex-direction: column; justify-content: flex-end;
-    transition: transform .16s ease, border-color .16s ease;
-    touch-action: manipulation;
+    transition: transform .16s ease, border-color .16s ease; touch-action: manipulation;
   }
   .tv-tile:hover, .tv-tile:focus-visible { border-color: rgba(130, 200, 255, .7); transform: translateY(-2px); }
   .tv-tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
@@ -269,12 +320,6 @@
     font-size: clamp(9px, 1vw, 12px); font-weight: 600; line-height: 1.25;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, .72) 45%, rgba(0, 0, 0, .9) 100%);
-  }
-  .tv-badge {
-    position: absolute; z-index: 2; top: 6px; right: 6px;
-    padding: 2px 6px; border-radius: 999px;
-    font-size: clamp(8px, .9vw, 11px); font-weight: 600;
-    background: rgba(4, 10, 18, .78); border: 1px solid rgba(140, 200, 255, .35); color: #cfe9ff;
   }
   .tv-empty { padding: 12% 8%; color: #9fb0c4; font-size: clamp(11px, 1.2vw, 15px); text-align: center; }
   .tv-empty strong { display: block; color: #eef4fc; margin-bottom: 6px; font-size: clamp(13px, 1.5vw, 19px); }
@@ -287,8 +332,6 @@
   .tv-detail p { margin: 0 0 8px; color: #93a4b9; font-size: clamp(10px, 1.05vw, 13px); line-height: 1.5; }
   .tv-detail .tv-note { color: #827b5f; border-left: 2px solid rgba(255, 200, 110, .35); padding-left: 10px; }
 
-  /* On a portrait phone the TV fills the screen, so the games keep clear of
-     the Back button above them. */
   @media (orientation: portrait) and (max-width: 720px) {
     .tv-games { padding: calc(68px + env(safe-area-inset-top)) 4% 6%; }
   }
@@ -322,9 +365,14 @@
         </div>
       </div>
       <video class="tv-boot-video" id="tvVideo" hidden playsinline muted></video>
+      <button class="tv-sound" id="tvSound" type="button" hidden aria-label="Enable sound">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path d="M16.5 9.5 L20.5 14.5 M20.5 9.5 L16.5 14.5"/></svg>
+      </button>
       <div class="tv-missing" id="tvMissing" hidden></div>
-      <div class="tv-games" id="tvGames"></div>
+      <div class="tv-os" id="tvOs" hidden></div>
+      <div class="tv-games" id="tvGames" hidden></div>
       <div class="tv-detail" id="tvDetail" hidden></div>
+      <div class="tv-player" id="tvPlayer" hidden></div>
     </div>
   </div>
 </div>
@@ -335,6 +383,10 @@ import { makersFor } from './console-catalog/makers.js';
 import { logoHtml } from './console-catalog/logos.js';
 import { loadConsoleCatalog } from './game-library/catalog-source.js';
 import { coverFor } from './game-library/cover-art.js';
+import { rememberPlayed } from './game-library/library.js';
+import { ENVIRONMENTS } from './console-os/environments.js';
+import { Player } from './game-player/player.js';
+import { rememberConsole, rememberGame } from './console-themes/memory.js';
 
 const pick = document.getElementById('tvPick');
 const room = document.getElementById('tvRoom');
@@ -342,9 +394,12 @@ const crtStage = document.getElementById('crtStage');
 const crtPower = document.getElementById('crtPower');
 const crtMark = document.getElementById('crtMark');
 const video = document.getElementById('tvVideo');
+const soundBtn = document.getElementById('tvSound');
 const missing = document.getElementById('tvMissing');
+const osEl = document.getElementById('tvOs');
 const gamesEl = document.getElementById('tvGames');
 const detailEl = document.getElementById('tvDetail');
+const playerEl = document.getElementById('tvPlayer');
 const backBtn = document.getElementById('tvBack');
 
 const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -360,10 +415,23 @@ const state = {
   busy: false,
   epoch: 0,
   stopBoot: null,
+  films: null,
+  film: null,
+  environment: null,
+  player: null,
 };
 
 let catalog = null;
 const consoleIndex = new Map();
+
+// What Console TV is doing, readable by a test or a person in the console.
+window.__consoleTV = {
+  get view() { return state.view; },
+  get consoleId() { return state.entry ? state.entry.id : null; },
+  get film() { return state.film; },
+  get environment() { return state.environment ? state.entry.id : null; },
+  get games() { return state.items.length; },
+};
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -373,7 +441,28 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// The films Console TV may play come from console-boot/videos/manifest.json:
+// only a film listed with verified: true and a source is played, so a missing or
+// unlicensed film is never replaced by another console's footage.
+async function loadFilms() {
+  try {
+    const response = await fetch('./console-boot/videos/manifest.json', { cache: 'no-store' });
+    if (!response.ok) return {};
+    const body = await response.json();
+    return body && body.films && typeof body.films === 'object' ? body.films : {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function filmFor(entry) {
+  const film = state.films && state.films[entry.id];
+  if (!film || film.verified !== true || typeof film.src !== 'string' || !film.src) return null;
+  return film;
+}
+
 function stopVideo() {
+  soundBtn.hidden = true;
   try { video.pause(); } catch {}
   if (video.getAttribute('src')) {
     video.removeAttribute('src');
@@ -382,13 +471,31 @@ function stopVideo() {
   video.hidden = true;
 }
 
+function teardownEnvironment() {
+  if (state.environment && typeof state.environment.destroy === 'function') state.environment.destroy();
+  state.environment = null;
+  osEl.hidden = true;
+  osEl.innerHTML = '';
+}
+
+function teardownPlayer() {
+  if (state.player && typeof state.player.destroy === 'function') state.player.destroy();
+  state.player = null;
+  playerEl.hidden = true;
+  playerEl.innerHTML = '';
+}
+
 function clearRoom() {
   state.stopBoot = null;
+  state.film = null;
   stopVideo();
+  teardownPlayer();
+  teardownEnvironment();
   crtStage.hidden = true;
   crtPower.classList.remove('is-powering');
   missing.hidden = true;
   missing.innerHTML = '';
+  gamesEl.hidden = true;
   gamesEl.innerHTML = '';
   detailEl.hidden = true;
   detailEl.innerHTML = '';
@@ -401,6 +508,7 @@ async function boot() {
     pick.innerHTML = '<div class="tv-empty"><strong>The console catalog could not be read.</strong>' + esc(String(err)) + '</div>';
     return;
   }
+  state.films = await loadFilms();
   for (const entry of catalog.consoles) consoleIndex.set(entry.id, entry);
   renderMakers();
 }
@@ -471,96 +579,90 @@ function renderConsoles(maker) {
   showPick(gridHtml(consoleCards(entries), 'consoles'));
 }
 
-// ------------------------------------------------------------------ the TV
+// ------------------------------------------------------------- intro film
 
-function probeBoot(entry) {
-  return fetch('./console-boot/videos/' + entry.id + '.mp4', { method: 'HEAD' }).then((r) => {
-    const type = r.headers.get('content-type') || '';
-    return !!(r.ok && type.indexOf('video/') === 0);
-  }).catch(() => false);
-}
-
-// The boot video plays once inside the TV; it ends on its own, on a failure,
-// after 15 s, or when Back leaves the TV. Only this console's own file is used.
-function playBoot(entry) {
+// The film plays inside the TV once: it starts when the console is chosen, the
+// next screen waits for the real ended event, and a failed or slow film falls
+// back honestly. It is always muted at first where a browser refuses sound
+// without a gesture; the Sound button (or any tap) unmutes it when allowed.
+function playFilm(entry, film) {
   return new Promise((resolve) => {
     let done = false;
-    const end = () => {
+    const finish = (reason) => {
       if (done) return;
       done = true;
-      if (state.stopBoot === end) state.stopBoot = null;
-      video.removeEventListener('ended', end);
-      video.removeEventListener('error', end);
+      if (state.stopBoot === finish) state.stopBoot = null;
+      video.removeEventListener('ended', onEnded);
+      video.removeEventListener('error', onError);
+      window.__consoleTV.filmStatus = reason;
+      soundBtn.hidden = true;
       stopVideo();
-      resolve();
+      resolve(reason);
     };
-    state.stopBoot = end;
-    video.addEventListener('ended', end);
-    video.addEventListener('error', end);
-    video.addEventListener('loadeddata', () => { video.play().catch(end); }, { once: true });
-    video.src = './console-boot/videos/' + entry.id + '.mp4';
+    const onEnded = () => finish('ended');
+    const onError = () => finish('error');
+    state.stopBoot = () => finish('cancelled');
+    video.addEventListener('ended', onEnded);
+    video.addEventListener('error', onError);
+    video.src = film.src;
+    video.muted = film.audio === true ? false : true;
     video.hidden = false;
-    setTimeout(end, 15000);
+    soundBtn.hidden = !(film.audio === true && video.muted);
+    const attempt = video.play();
+    if (attempt && attempt.catch) {
+      attempt.catch(() => {
+        // A browser refused sound before a gesture: play muted, offer the sound.
+        if (done) return;
+        video.muted = true;
+        soundBtn.hidden = false;
+        video.play().catch(() => finish('error'));
+      });
+    }
+    // Only a film that never starts is given up; a playing film ends itself.
+    setTimeout(() => {
+      if (!done && video.readyState < 2) finish('timeout');
+    }, 15000);
   });
 }
 
-async function powerOn(entry) {
-  if (state.busy) return;
-  state.busy = true;
-  const epoch = ++state.epoch;
-  state.view = 'poweron';
-  state.entry = entry;
-  state.detail = null;
-  document.body.dataset.view = 'tv';
-  backBtn.setAttribute('aria-label', 'Back to the console selection');
-  clearRoom();
-  state.items = [];
-  state.covers = new Map();
+soundBtn.addEventListener('click', () => {
+  if (video.hidden) return;
+  video.muted = false;
+  soundBtn.hidden = true;
+  video.play().catch(() => {});
+});
 
-  // The selection screen closes, the TV opens in its place.
-  if (!reduced) {
-    pick.classList.add('is-leaving');
-    await wait(150);
-    if (epoch !== state.epoch) { state.busy = false; return; }
-  }
-  pick.hidden = true;
-  pick.classList.remove('is-leaving');
-  room.hidden = false;
+// ------------------------------------------------------- the console's own UI
 
-  // CRT power switch (Screenery reference component), then the boot video.
-  crtMark.innerHTML = logoHtml(entry, { compact: true });
-  crtStage.hidden = false;
-  crtPower.classList.remove('is-powering');
-  void crtPower.offsetWidth;
-  crtPower.classList.add('is-powering');
-  await wait(reduced ? 0 : 900);
-  if (epoch !== state.epoch) { state.busy = false; return; }
-  crtStage.hidden = true;
-  crtPower.classList.remove('is-powering');
-
-  state.view = 'boot';
-  const has = await probeBoot(entry);
-  if (epoch !== state.epoch) { state.busy = false; return; }
-  if (has) {
-    await playBoot(entry);
-    if (epoch !== state.epoch) { state.busy = false; return; }
-  } else {
-    // No boot video is supplied for this console: say so inside the TV, then
-    // its game collection. Another console's video is never played instead.
-    missing.innerHTML = '<div><strong>' + esc(entry.name) + ' boot video</strong>' +
-      '<span>No boot video is supplied for this console yet (console-boot/videos/' + esc(entry.id) +
-      '.mp4). Showing the game collection instead.</span></div>';
-    missing.hidden = false;
-    await wait(reduced ? 300 : 1600);
-    if (epoch !== state.epoch) { state.busy = false; return; }
-    missing.hidden = true;
-    missing.innerHTML = '';
-  }
-  state.busy = false;
-  await renderCollection(entry, epoch);
+function launchPlayer(entry, game) {
+  if (state.player) return;
+  rememberPlayed(entry.id, game.id);
+  rememberGame(entry.id, game.id);
+  if (state.environment && typeof state.environment.setActive === 'function') state.environment.setActive(false);
+  state.view = 'player';
+  document.body.dataset.view = 'player';
+  osEl.hidden = true;
+  playerEl.hidden = false;
+  state.player = new Player({
+    root: playerEl,
+    entry,
+    game,
+    onExit: () => {
+      state.player = null;
+      playerEl.hidden = true;
+      playerEl.innerHTML = '';
+      state.view = 'os';
+      document.body.dataset.view = 'os';
+      osEl.hidden = false;
+      if (state.environment && typeof state.environment.refocus === 'function') state.environment.refocus();
+    },
+  });
+  state.player.start();
 }
 
-async function renderCollection(entry, epoch) {
+// After the intro film, the console's own environment (console-os) opens
+// inside the TV with its games from the AIGAMERIA server.
+async function enterEnvironment(entry, epoch) {
   let data;
   try {
     data = await loadConsoleCatalog(entry);
@@ -568,8 +670,43 @@ async function renderCollection(entry, epoch) {
     data = { games: [], covers: new Map(), error: String((err && err.message) || err) };
   }
   if (epoch !== state.epoch) return;
-  state.view = 'collection';
+  state.view = 'os';
   state.entry = entry;
+  const games = data.games || [];
+  state.items = games;
+  state.covers = data.covers || new Map();
+  rememberConsole(entry.id, null);
+  const mount = ENVIRONMENTS[entry.id];
+  if (typeof mount !== 'function') {
+    // A console with no environment module of its own keeps the honest
+    // collection, never another console's interface.
+    renderCollection(entry, data);
+    return;
+  }
+  document.body.dataset.view = 'os';
+  backBtn.setAttribute('aria-label', 'Back to the console selection');
+  osEl.hidden = false;
+  try {
+    state.environment = mount({
+      root: osEl,
+      entry,
+      games,
+      startGameId: null,
+      onLaunch: launchPlayer,
+      onExit: leaveTv,
+    });
+  } catch (err) {
+    osEl.hidden = true;
+    osEl.innerHTML = '';
+    state.environment = null;
+    renderCollection(entry, data);
+  }
+}
+
+// The honest fallback collection for a console with no environment module.
+function renderCollection(entry, data) {
+  state.view = 'collection';
+  gamesEl.hidden = false;
   const games = data.games || [];
   state.items = games;
   state.covers = data.covers || new Map();
@@ -580,11 +717,8 @@ async function renderCollection(entry, epoch) {
   }
   gamesEl.innerHTML = '<div class="tv-grid-games">' + games.map((game, i) => {
     const cover = state.covers.get(game.id) || coverFor(game, entry);
-    const badge = (game.genre || game.category)
-      ? '<span class="tv-badge">' + esc((game.genre || game.category).split(' ')[0]) + '</span>'
-      : '';
     return '<button class="tv-tile" type="button" data-game="' + esc(game.id) + '" data-i="' + i + '">' +
-      '<img class="tv-tile-art" loading="lazy" alt="" src="' + esc(cover || '') + '">' + badge +
+      '<img class="tv-tile-art" loading="lazy" alt="" src="' + esc(cover || '') + '">' +
       '<span class="tv-tile-name">' + esc(game.title || game.name || game.id) + '</span></button>';
   }).join('') + '</div>';
 }
@@ -633,6 +767,12 @@ async function back() {
     renderConsoles(state.maker);
     return;
   }
+  if (state.view === 'os' || state.view === 'player') {
+    state.epoch++;
+    state.busy = false;
+    leaveTv();
+    return;
+  }
   if (state.detail) { closeDetail(); return; }
   if (state.view === 'collection') {
     state.epoch++;
@@ -647,10 +787,87 @@ async function back() {
   else location.href = './console-selector.html';
 }
 
+// Leaving the console's UI (its own Back or the TV's Back) returns to the
+// console selection of the same manufacturer.
+async function leaveTv() {
+  state.epoch++;
+  state.busy = false;
+  state.entry = null;
+  await backToPicker();
+  renderConsoles(state.maker);
+}
+
 function sameSiteReferrer() {
   if (!document.referrer) return false;
   try { return new URL(document.referrer).origin === location.origin && history.length > 1; }
   catch { return false; }
+}
+
+async function powerOn(entry) {
+  if (state.busy) return;
+  state.busy = true;
+  const epoch = ++state.epoch;
+  state.view = 'poweron';
+  state.entry = entry;
+  state.detail = null;
+  document.body.dataset.view = 'tv';
+  backBtn.setAttribute('aria-label', 'Back to the console selection');
+  clearRoom();
+  state.items = [];
+  state.covers = new Map();
+
+  // The selection screen closes, the TV opens in its place.
+  if (!reduced) {
+    pick.classList.add('is-leaving');
+    await wait(150);
+    if (epoch !== state.epoch) { state.busy = false; return; }
+  }
+  pick.hidden = true;
+  pick.classList.remove('is-leaving');
+  room.hidden = false;
+
+  // CRT power switch (Screenery reference component), then the intro film.
+  crtMark.innerHTML = logoHtml(entry, { compact: true });
+  crtStage.hidden = false;
+  crtPower.classList.remove('is-powering');
+  void crtPower.offsetWidth;
+  crtPower.classList.add('is-powering');
+  await wait(reduced ? 0 : 900);
+  if (epoch !== state.epoch) { state.busy = false; return; }
+  crtStage.hidden = true;
+  crtPower.classList.remove('is-powering');
+
+  state.view = 'boot';
+  const film = filmFor(entry);
+  state.film = film;
+  if (film) {
+    const result = await playFilm(entry, film);
+    if (epoch !== state.epoch) { state.busy = false; return; }
+    if (result === 'error' || result === 'timeout') {
+      missing.innerHTML = '<div><strong>' + esc(entry.name) + ' intro film</strong>' +
+        '<span>The supplied film could not play (' + esc(result) + '). Opening the console interface instead.</span></div>';
+      missing.hidden = false;
+      await wait(reduced ? 300 : 1200);
+      if (epoch !== state.epoch) { state.busy = false; return; }
+      missing.hidden = true;
+      missing.innerHTML = '';
+    } else if (result === 'cancelled') {
+      state.busy = false;
+      return;
+    }
+  } else {
+    // No verified film is supplied for this console: say so honestly, never
+    // play another console's film, then open its own interface.
+    missing.innerHTML = '<div><strong>' + esc(entry.name) + ' intro film</strong>' +
+      '<span>No verified intro film is supplied for this console yet (console-boot/videos/manifest.json). Opening the console interface instead.</span></div>';
+    missing.hidden = false;
+    await wait(reduced ? 300 : 1600);
+    if (epoch !== state.epoch) { state.busy = false; return; }
+    missing.hidden = true;
+    missing.innerHTML = '';
+  }
+  state.busy = false;
+  await enterEnvironment(entry, epoch);
 }
 
 // ---------------------------------------------------------------- input
@@ -699,8 +916,12 @@ if (finePointer && !reduced) {
 }
 
 document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented) return;
   const t = e.target;
   if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  // Inside a console's own environment or the player, that console owns the
+  // keys (its own Back handler calls us back out).
+  if (state.view === 'os' || state.view === 'player') return;
   if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); back(); return; }
   if (state.view !== 'makers' && state.view !== 'consoles') return;
   if (!pick.querySelector('.tv-card')) return;
