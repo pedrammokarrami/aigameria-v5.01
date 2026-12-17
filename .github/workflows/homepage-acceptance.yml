@@ -66,82 +66,10 @@ jobs:
         working-directory: tests/stage
         run: npx playwright test
 
-      - name: Screenshots of the finished page
+      - name: The pictures the suite took
         if: always()
-        env:
-          NODE_PATH: ${{ github.workspace }}/tests/stage/node_modules
         run: |
-          set -euo pipefail
-          mkdir -p tests/stage/shots
-          ( cd tests/stage && node serve-static.js --port 4317 > /tmp/serve.log 2>&1 & echo $! > /tmp/serve.pid )
-          for attempt in 1 2 3 4 5; do
-            if curl -fsS -m 2 http://127.0.0.1:4317/ > /dev/null; then break; fi
-            sleep 2
-          done
-          cat > tests/stage/shots.js <<'JS'
-          const { chromium, devices } = require('@playwright/test');
-          (async () => {
-            const browser = await chromium.launch();
-            const shots = [
-              { name: 'desktop', context: { viewport: { width: 1440, height: 900 } } },
-              { name: 'phone', context: (() => {
-                // the iPhone profile is a WebKit one; this browser is Chromium,
-                // so its viewport, scale and touch are kept and nothing else
-                const { defaultBrowserType, ...phone } = devices['iPhone 15 Pro Max'];
-                return phone;
-              })() },
-            ];
-            // the third-party fonts are not what is being pictured: a runner must
-            // not wait on them, and the page's own fallback is what it is built on
-            const skipFonts = (page) =>
-              page.route(/fonts\.(googleapis|gstatic)\.com/, (route) =>
-                route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
-            const ready = async (page) => {
-              await page.goto('http://127.0.0.1:4317/', { waitUntil: 'domcontentloaded' });
-              await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage, null, { timeout: 20000 });
-            };
-            for (const shot of shots) {
-              const context = await browser.newContext(shot.context);
-              const page = await context.newPage();
-              await skipFonts(page);
-              await ready(page);
-              await page.waitForTimeout(1400);
-              await page.screenshot({ path: `tests/stage/shots/${shot.name}-entrance.png` });
-              await page.locator('#stage').scrollIntoViewIfNeeded();
-              await page.waitForTimeout(1000);
-              await page.screenshot({ path: `tests/stage/shots/${shot.name}-stage.png` });
-              await page.screenshot({ path: `tests/stage/shots/${shot.name}-full.png`, fullPage: true });
-              await context.close();
-            }
-            const context = await browser.newContext(shots[0].context);
-            const page = await context.newPage();
-            await skipFonts(page);
-            await ready(page);
-            await page.locator('#q').fill('console');
-            await page.locator('#searchForm').dispatchEvent('submit');
-            await page.waitForTimeout(1200);
-            await page.screenshot({ path: 'tests/stage/shots/desktop-search.png' });
-            await page.evaluate(() => {
-              localStorage.setItem('aigameria.token', 'shot');
-              localStorage.setItem('aigameria.user', JSON.stringify({ username: 'shot' }));
-              localStorage.setItem('aigameria.stage.usage.v1', JSON.stringify({
-                arena: { count: 6, last: Date.now() },
-                console: { count: 5, last: Date.now() - 1000 },
-              }));
-            });
-            await page.reload({ waitUntil: 'domcontentloaded' });
-            await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage, null, { timeout: 20000 });
-            await page.locator('#stage').scrollIntoViewIfNeeded();
-            await page.waitForTimeout(1200);
-            await page.screenshot({ path: 'tests/stage/shots/desktop-member-ranked.png' });
-            await context.close();
-            await browser.close();
-          })();
-          JS
-          ( cd tests/stage && node shots.js ) || echo 'the screenshots could not all be taken'
-          kill "$(cat /tmp/serve.pid)" 2>/dev/null || true
-          rm -f tests/stage/shots.js
-          ls -l tests/stage/shots || true
+          ls -l tests/stage/shots 2>/dev/null || echo 'the acceptance suite takes the pictures itself'
 
       - name: Keep the report and the screenshots
         if: always()
@@ -160,13 +88,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p docs/homepage
-          for file in entrance stage full search member-ranked; do
-            for size in desktop phone; do
-              [ -f "tests/stage/shots/$size-$file.png" ] && cp "tests/stage/shots/$size-$file.png" "docs/homepage/$size-$file.png"
-            done
+          for file in tests/stage/shots/*.png; do
+            [ -f "$file" ] || continue
+            cp "$file" "docs/homepage/$(basename "$file")"
           done
-          [ -f tests/stage/shots/desktop-search.png ] && cp tests/stage/shots/desktop-search.png docs/homepage/desktop-search.png
-          [ -f tests/stage/shots/desktop-member-ranked.png ] && cp tests/stage/shots/desktop-member-ranked.png docs/homepage/desktop-member-ranked.png
           if [ -f tests/stage/report/results.json ]; then
             node -e '
               const path = "./tests/stage/report/results.json";

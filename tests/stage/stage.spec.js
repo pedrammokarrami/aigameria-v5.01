@@ -8,6 +8,8 @@
 // API with 503, and the page is expected to say so instead of inventing games.
 
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const DESTINATIONS = ['games', 'petros', 'social', 'arena', 'console', 'game-sub'];
 
@@ -563,5 +565,23 @@ test.describe('the page is honest', () => {
     await page.waitForTimeout(1500);
     expect(problems.console, problems.console.join('\n')).toEqual([]);
     expect(problems.failed, problems.failed.join('\n')).toEqual([]);
+  });
+});
+
+/* ------------------------------------------------------------ screenshots --- */
+
+/* The pictures are taken by the same harness that accepts the page, so they
+   show the page that was really served, at each project's own viewport. */
+test.describe('the finished page, pictured', () => {
+  test('captures itself in its own viewport', async ({ page }, testInfo) => {
+    const dir = path.join(__dirname, 'shots');
+    fs.mkdirSync(dir, { recursive: true });
+    await open(page);
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-entrance.png`) });
+    await page.locator('#stage').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-stage.png`) });
+    await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-full.png`), fullPage: true });
   });
 });
