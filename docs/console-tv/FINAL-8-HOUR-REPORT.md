@@ -1,62 +1,65 @@
-# Console TV — 8-hour autonomous mission report
+# Console TV — corrected final report (existing server intro film)
 
 ## A. Executive summary
 
-- Work done in this session (bounded by the tools of this phone, not a literal 8 hours of wall-clock work):
-  - Baseline audit and backup (`backup/console-tv-before-8h`), dedicated branch `feat/console-tv-authentic`.
-  - Intro film engine rebuilt: films come only from `console-boot/videos/manifest.json` with `verified: true`; real `ended` event drives the transition; error/timeout fallback is honest; autoplay refusal falls back to muted playback with a Sound button; aspect ratio kept with `object-fit: contain`; a console never plays another console's film; state exposed on `window.__consoleTV` for evidence.
-  - After the intro, the console's own `console-os` environment now mounts inside the TV (53 modules via `console-os/environments.js`), fed by the real server game list, with its own mock player (`game-player/player.js`), its own Back/Exit returning to the console selection, and Back/Escape/Backspace chain preserved.
-  - CRT power switch (Screenery reference component, MIT) kept.
-- What actually works: manufacturer/console selection (UI tested on preview), PS5 environment inside the TV (browser test: `#tvOs .ps5` mounted, 12 fixture games on preview, 191 live games on `aigameria.com`), Back returns to Sony consoles.
-- What is incomplete: **no authentic intro film for any console** (no accessible/licensed footage); no reference-image comparison for the console environments; production was not republished from this branch because mandatory intro films did not pass.
-- Production deployment: not made (existing `main` remains on `ae3ceac`).
+- **Correction:** the previous report wrongly marked all 53 consoles BLOCKED. The intro film **exists on the server** and was inspected: 51 MB MP4, 10:06.76, 1280×720 60 fps h264 + AAC stereo.
+- The film is a **generation-by-generation compilation of short authentic startup snippets** (Windows Expert, "Iconic Game Bootups Compilation 1975–2025"), not one film per console. It was segmented by verified time ranges in the same file (no re-encode, original preserved).
+- **30 of 53** catalog consoles now have their own verified startup range in the manifest; they play that range through a valid HTTPS URL, transition on the media's real end, then open their own `console-os` environment.
+- Browser playback verified: PS5 range 481.0–494.8 s (`currentTime` 481.13 → ended; `filmStatus: ended`; PS5 environment mounted) and PS1 range 214.5–223.5 s (ended; PS1 CD Player/Memory Card environment mounted). Native video element on `aigameria.com` played the full file (readyState 4, duration 606.71, unmuted).
+- **23 consoles have no footage in this film** (PSP, Game Boy family, most Atari, Steam/PC, Commodore, SNK Pocket, etc.) → BLOCKED for intro film, honest no-film fallback kept.
+- Production `main` was not changed or deployed from this branch, per the mission's rule that acceptance must pass first.
 
 ## B. Manufacturer results
 
-- **Sony**: environment modules for PS1–PS5, PSP, PS Vita mounted by id; intro films BLOCKED (no verified asset); game data live through the server (`ps5` 191, `ps4` 3).
-- **Xbox**: xbox, xbox360 (Blades/NXE/Metro), xboxone, xboxseries modules mounted; films BLOCKED; server data for `xbox` family.
-- **Nintendo**: 13 modules (NES…3DS) mounted; films BLOCKED; `switch` has server games, others honest empty states.
-- **SEGA**: 9 modules (SG-1000…Dreamcast) mounted; films BLOCKED; empty states honest.
-- **Atari**: 5 modules mounted; films BLOCKED; empty states honest.
-- **Valve/Steam**: 6 PC/Steam modules mounted; films BLOCKED; `pc` server games.
-- **NEC**: PC Engine / TurboGrafx-16 modules mounted; films BLOCKED; empty states honest.
-- **SNK**: Neo Geo / Pocket modules mounted; films BLOCKED; empty states honest.
-- **Commodore/others**: C64, Amiga, MSX, 3DO, WonderSwan modules mounted; films BLOCKED; empty states honest.
+- **Sony**: ps1, ps2, ps3, ps4, ps5, psvita verified segments; psp BLOCKED (not in film).
+- **Xbox**: xbox, xbox360, xboxone, xboxseries verified segments.
+- **Nintendo**: snes, n64, gamecube, wii, wiiu, switch, switch2, ds, 3ds verified; nes only via Famicom Disk System (PARTIAL); gameboy/gbc/gba BLOCKED.
+- **SEGA**: mastersystem, genesis, megadrive, segacd, saturn, dreamcast verified; sg1000/sega32x/gamegear BLOCKED.
+- **Atari**: atari2600 (medium confidence) only; 5200/7800/Lynx/Jaguar BLOCKED.
+- **NEC**: turbografx16 (TurboGrafx CD) verified; pcengine separately BLOCKED.
+- **SNK**: neogeo verified; neogeopocket BLOCKED.
+- **Valve/Steam**: all 6 BLOCKED (film has Windows XP intro, not Steam).
+- **Commodore/other**: 3do verified; c64/amiga/msx/wonderswan BLOCKED.
 
 ## C. Per-console results
 
-Every one of the 53 consoles in `catalog.json` has the same verified row shape:
-intro film source = none (manifest empty) → BLOCKED; UI = its own `console-os` module (PARTIAL, not compared against reference footage); navigation test = preview/manual only; game collection = server `platforms` filter, empty state when none; desktop verified on preview for PS5, phone not re-tested for all; final classification = **BLOCKED** (mandatory intro film unavailable). No console is COMPLETE.
+For every mapped console: film source = `Consol-start.mp4` segment (manifest); playback = verified range by frame inspection, actual browser playback tested for PS5 and PS1; audio = AAC stereo in file (`audio: true`; unmuted plays, autoplay refusal falls back to muted + Sound button); UI = its own `console-os` module mounted inside the TV; UI fidelity = PARTIAL (no reference footage comparison); navigation = Back/Escape returns to console selection; game collection = server `/api/v1/games` via catalog-source; desktop/phone = PS5 preview desktop test + PS1 preview phone test, other consoles inherit the same engine but were not individually re-tested; classification = **PARTIAL** for the 30 mapped (mandatory reference comparison and per-console device pass outstanding), **BLOCKED** for the 23 unmapped.
 
 ## D. Visual comparison
 
-No side-by-side with original reference footage could be produced: no reference captures exist in the repository and the reference Drive link is not readable. The comparison sheets required by the mission are therefore not claimed.
+Segments were checked against frame captures in `docs/console-tv/frames/` and timeline screenshots with burned timestamps. No original console reference screenshots exist in the repository, so a formal side-by-side fidelity score is still not claimed.
 
 ## E. Test evidence
 
-- Preview browser (desktop): Console TV makers → Sony → PS5 → CRT → `#tvOs` visible, `.ps5` mounted, 12 fixture tiles, `window.__consoleTV = {view:"os", environment:"ps5"}`.
-- Live browser (earlier commit on `main`): Console button → `/ai/console-tv.html`; 9 makers; Sony 7 consoles; PS5 → 191 live games from `/api/v1/games`.
-- Not run: full Playwright journey matrix (suite is not on `main`), video playback of real films (no asset), iPhone Safari pass for every environment.
+- ffprobe output: `https://aigameria.com/ai/console-boot/source/probe.json`; inspection job 154174436303 (success) and job 154177218877 (success).
+- Preview PS5: `currentTime=481.13, duration=606.71, readyState=4, paused=false, muted=false, 1280x720`; then `filmStatus=ended`, `environment=ps5`, `view=os`.
+- Preview PS1: `currentTime=214.76, paused=false, muted=false, readyState=4`; then `filmStatus=ended`, `environment=ps1`, `.ps1` mounted.
+- Native video on aigameria.com: `currentTime=27.56, duration=606.71, readyState=4, paused=false, muted=false, videoWidth=1280, videoHeight=720`.
+- Not run: full Playwright matrix (suite not on main), per-console phone/desktop pass for all 53.
 
 ## F. Repository changes
 
-- Added: `apps/web/console-os/environments.js`, `apps/web/console-boot/videos/manifest.json`, `docs/console-tv/hour-01-baseline.md`, `docs/console-tv/research-matrix.md`, `docs/console-tv/FINAL-8-HOUR-REPORT.md`.
-- Changed: `apps/web/console-tv.html`.
-- Reused: all 53 `console-os` modules, `catalog-source.js`, `store-adapter.js`, `game-player/player.js`, Screenery CRT CSS (MIT).
-- Backup: git branch `backup/console-tv-before-8h` at `ae3ceac`.
-- Commit on `feat/console-tv-authentic`; not pushed to `main`, no production deploy.
+- `apps/web/console-tv.html`: verified-film manifest loading, segment playback (`start`/`end`), real `ended`/`timeupdate` end, muted fallback + Sound button, console-os environment mount + mock player, Back moved to bottom corner inside environments.
+- `apps/web/console-boot/videos/manifest.json`: source metadata (sha256, probe, duration) + 30 verified console ranges + unmapped list.
+- `apps/web/console-os/environments.js`: one map of all 53 console environment modules.
+- `.github/workflows/inspect-film.yml`: read-only inspection workflow.
+- `.github/workflows/publish.yml`: copies the existing server file back to the web path after `/ai/` is rewritten.
+- `docs/console-tv/frames/*`: extracted evidence frames/sheets; `docs/console-tv/*.md`: reports.
+- Commit on `feat/console-tv-authentic` (pushed); backup branch `backup/console-tv-before-8h`.
 
 ## G. Honest limitations
 
-1. **Intro films**: unavailable – no verified/licensed film in the repo and no readable reference source; nothing was invented or substituted.
-2. **Reference comparison**: original reference footage/screenshots are not available here; fidelity of the console interfaces is unmeasured.
-3. **Real hardware**: no gamepad hardware test in this session; `console-os` modules are mounted inside a 16:9 TV on desktop while some were laid out for a full viewport, so geometry may overflow on desktop (exact on phone full-screen).
-4. **Tests**: no Playwright run in this session; no CI deployment made.
+- The film is a third-party compilation (Windows Expert), not per-console official footage; rights/licence document is not in the repository.
+- Segments are frame-range playback in the same file (boundaries verified at 1–2 s sampling); no per-console re-encoded clips.
+- PS4 home/PS5 home snippet at 448–511 is not mapped as startup (used PS4 welcome 403.5–427 and PS5 startup 481–494.8).
+- Famicom Disk System is not an NES console boot (nes PARTIAL).
+- GameCube/PS3/Wii/etc. environments are existing project modules; not reference-compared and not individually device-tested.
+- code-studio's hub deploy workflow is not deployed from this branch; its copy of the film line remains uncommitted.
 
 ## H. Completion statistics
 
 - Consoles identified: 53.
-- Consoles with their own environment mounted in Console TV: 53 (UI PARTIAL).
-- Intro films playing: 0 of 53 (0%).
-- COMPLETE: 0 / 53 (0%). PARTIAL: 53. FAILED: 0. BLOCKED: 53 (intro film). NOT STARTED: 0.
-- Percentage of consoles fully completed: **0%**.
+- With verified film segment: 30 (56.6%). Without: 23 (43.4%).
+- Working verified intro playback demonstrated in browser: 2 consoles (PS5, PS1); film segments verified by frames: 30.
+- UI environment modules available: 53; reference-compared authentic UI: 0 (not yet measured).
+- COMPLETE: 0. PARTIAL: 30. BLOCKED: 23. FAILED: 0. NOT STARTED: 0. Fully completed: **0%**; verified intro film: **56.6%**; mapped interactive interface present: **100%** (authenticity measurement pending).

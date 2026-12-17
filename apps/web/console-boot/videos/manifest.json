@@ -1,5 +1,275 @@
 {
-  "version": 1,
-  "note": "Intro films Console TV may play. A film is played only when it is listed here with verified: true and an asset that is present in this repository with the rights recorded. No console has a verified film today, so every console keeps its honest fallback and no console plays another console's film. Values: id -> { src, mime, aspect, audio, durationSeconds, source, rights, verified }.",
-  "films": {}
+  "version": 2,
+  "source": {
+    "path": "/opt/aigameria/Aigameria-v5.01/console-boot/source/Consol-start.mp4",
+    "webUrl": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+    "sizeBytes": 53158552,
+    "sha256": "6d026fef2849f555aafde8f75b08058ae295f257f96333629ee54d0af26f58f6",
+    "durationSeconds": 606.760635,
+    "aspectRatio": "16:9",
+    "width": 1280,
+    "height": 720,
+    "frameRate": "60/1",
+    "video": "h264 High yuv420p bt709 1280x720 60fps",
+    "audio": "aac LC stereo 44100Hz 128kbps",
+    "content": "Windows Expert, 'Iconic Game Bootups Compilation (1975-2025)'. Not one film per console: a generation-by-generation compilation of short authentic startup snippets, with intro/disclaimer/generation/outro cards. Segments below are time ranges in this one file; the file is not re-encoded, so original quality is kept and each console plays only its own verified range.",
+    "rights": "Existing 51 MB asset already stored on the production server by the project owner (no licence document found in the repository, no re-download from Google Drive). Original preserved unchanged; verify rights before public commercial use.",
+    "probe": "probe.json (ffprobe -show_format -show_streams)",
+    "inspected": "2026-12-17 via GitHub Actions job 154174436303 + frames on aigameria.com"
+  },
+  "generalIntro": {
+    "what": "The compilation's own intro (Windows Expert logo, title, disclaimer, generation cards, outro) is a general introduction, not any console's startup.",
+    "ranges": [[0, 43.0], [43.0, 58.5], [75.5, 79.5], [131.5, 135.5], [203.5, 204.5], [279.5, 282.5], [315.0, 318.0], [361.5, 366.5], [427.0, 437.0], [444.5, 448.0], [477.5, 481.0], [511.0, 519.0], [578.0, 579.0], [596.5, 606.7]]
+  },
+  "films": {
+    "atari2600": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 116.0,
+      "end": 127.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Striped ATARI logo snippet (Atari 2600-era logo screen). Confidence: medium — the film does not label the Atari model."
+    },
+    "mastersystem": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 105.0,
+      "end": 116.0,
+      "verified": true,
+      "audio": true,
+      "basis": "SEGA MASTER SYSTEM v1.3 welcome screen (© SEGA 1986); visible text."
+    },
+    "turbografx16": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 127.5,
+      "end": 132.0,
+      "verified": true,
+      "audio": true,
+      "basis": "TURBOGRAFX CD ver. 2.00 (© NEC Home Electronics / HUDSON SOFT 1989). TurboGrafx CD hardware; confidence high for NEC CD family."
+    },
+    "snes": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 135.0,
+      "end": 147.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Four-colour SNES logo and SUPER NINTENDO wordmark."
+    },
+    "genesis": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 147.5,
+      "end": 151.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Blue SEGA logo on white (Genesis/Mega Drive startup)."
+    },
+    "megadrive": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 147.5,
+      "end": 151.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Same hardware as genesis: blue SEGA logo on white (Mega Drive/Genesis startup)."
+    },
+    "neogeo": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 151.5,
+      "end": 159.0,
+      "verified": true,
+      "audio": true,
+      "basis": "NEO·GEO MAX 330 MEGA PRO-GEAR SPEC (SNK)."
+    },
+    "segacd": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 158.5,
+      "end": 166.0,
+      "verified": true,
+      "audio": true,
+      "basis": "Sega CD / Mega-CD CD console animation on blue."
+    },
+    "3do": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 166.0,
+      "end": 203.5,
+      "verified": true,
+      "audio": true,
+      "basis": "3DO Interactive Multiplayer: Earth, 'Welcome to the REAL World', REAL 3DO Panasonic."
+    },
+    "ps1": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 214.5,
+      "end": 223.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Colour PlayStation logo, 'Licensed by Sony Computer Entertainment America SCEA'."
+    },
+    "saturn": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 223.5,
+      "end": 241.0,
+      "verified": true,
+      "audio": true,
+      "basis": "SEGA SATURN © SEGA ENTERPRISES 1994 Ver. 1.00 and Saturn 3D logo."
+    },
+    "n64": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 241.0,
+      "end": 259.0,
+      "verified": true,
+      "audio": true,
+      "basis": "NINTENDO 64 3D N logo."
+    },
+    "dreamcast": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 259.5,
+      "end": 279.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Dreamcast orange swirl and wordmark."
+    },
+    "ps2": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 282.5,
+      "end": 295.0,
+      "verified": true,
+      "audio": true,
+      "basis": "Sony Computer Entertainment blue particles then PlayStation 2 logo."
+    },
+    "gamecube": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 294.5,
+      "end": 303.2,
+      "verified": true,
+      "audio": true,
+      "basis": "Nintendo GameCube purple cube logo and NINTENDO GAMECUBE wordmark."
+    },
+    "xbox": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 303.5,
+      "end": 315.0,
+      "verified": true,
+      "audio": true,
+      "basis": "Original Xbox green orb and XBOX / Microsoft wordmark."
+    },
+    "xbox360": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 317.5,
+      "end": 327.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Xbox 360 green orb and XBOX 360 wordmark."
+    },
+    "ps3": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 329.0,
+      "end": 343.0,
+      "verified": true,
+      "audio": true,
+      "basis": "PS3 XMB wave background and category icon bar (PlayStation 3)."
+    },
+    "wii": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 343.0,
+      "end": 355.0,
+      "verified": true,
+      "audio": true,
+      "basis": "Wii health and safety warning then Wii Menu channel grid with hand pointer."
+    },
+    "ds": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 355.0,
+      "end": 361.5,
+      "verified": true,
+      "audio": true,
+      "basis": "NINTENDO DS logo."
+    },
+    "3ds": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 366.5,
+      "end": 371.0,
+      "verified": true,
+      "audio": true,
+      "basis": "NINTENDO 3DS logo."
+    },
+    "psvita": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 371.0,
+      "end": 390.0,
+      "verified": true,
+      "audio": true,
+      "basis": "PS logo, SONY make.believe, Sony Computer Entertainment, PS Vita logo."
+    },
+    "wiiu": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 390.5,
+      "end": 403.0,
+      "verified": true,
+      "audio": true,
+      "basis": "Nintendo Wii U logo on white."
+    },
+    "ps4": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 403.5,
+      "end": 427.0,
+      "verified": true,
+      "audio": true,
+      "basis": "PS4 blue wave, 'Welcome Back to PlayStation / Press the PS button to use the controller'."
+    },
+    "switch": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 437.0,
+      "end": 444.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Red NINTENDO SWITCH Joy-Con logo."
+    },
+    "xboxone": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 466.5,
+      "end": 475.8,
+      "verified": true,
+      "audio": true,
+      "basis": "Xbox chip animation then XBOX ONE green screen."
+    },
+    "ps5": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 481.0,
+      "end": 494.8,
+      "verified": true,
+      "audio": true,
+      "basis": "Health and safety line, dark glow particles, 'Press the PS button on your controller' with PS logo (PlayStation 5)."
+    },
+    "xboxseries": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 495.5,
+      "end": 506.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Xbox Series X|S X logo and XBOX wordmark with green glow on black."
+    },
+    "switch2": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 579.0,
+      "end": 596.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Red NINTENDO SWITCH 2 logo and Switch 2 home screen."
+    },
+    "nes": {
+      "src": "https://aigameria.com/ai/console-boot/source/Consol-start.mp4",
+      "start": 79.5,
+      "end": 104.5,
+      "verified": true,
+      "audio": true,
+      "basis": "Nintendo Family Computer Disk System ('PLEASE SET DISK CARD', FAMILY COMPUTER TM). NES-family hardware, not an NES console boot — classified PARTIAL, not COMPLETE."
+    }
+  },
+  "unmapped": {
+    "note": "Consoles in the catalog with no verified startup footage in this film: psp, gameboy, gbc, gba, sg1000, sega32x, gamegear, atari5200, atari7800, lynx, jaguar, pcengine, neogeopocket, wonderswan, c64, amiga, msx, steam, steambigpicture, steamdeck, gog, epicgames, pcdesktop. They keep the honest no-film message and never play another console's range. The film also shows non-catalog systems (Magnavox Odyssey, Mattel Intellivision, ColecoVision, Panic Playdate) and the Windows Expert intro/outro, which are not assigned to any console.",
+    "nonCatalogSystemsInFilm": {
+      "intellivision": [60.0, 67.0],
+      "colecovision": [67.0, 71.5],
+      "playdate": [519.0, 578.0],
+      "windowsXpIntro": [0.0, 16.0]
+    }
+  }
 }

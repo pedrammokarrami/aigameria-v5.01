@@ -98,6 +98,11 @@
       inset 0 1px 0 rgba(255, 255, 255, .12);
   }
   .tv-back:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  /* Inside a console's own environment the console owns the top bar, so the
+     way out sits at the bottom corner instead of over its header. */
+  body[data-view="os"] .tv-back, body[data-view="player"] .tv-back {
+    top: auto; bottom: max(12px, env(safe-area-inset-bottom));
+  }
 
   /* The two selection screens: makers, then one maker's consoles. Nothing but
      the marks is drawn on the cards. */
@@ -447,16 +452,17 @@ function wait(ms) {
 async function loadFilms() {
   try {
     const response = await fetch('./console-boot/videos/manifest.json', { cache: 'no-store' });
-    if (!response.ok) return {};
+    if (!response.ok) return { films: {} };
     const body = await response.json();
-    return body && body.films && typeof body.films === 'object' ? body.films : {};
+    if (!body || typeof body !== 'object') return { films: {} };
+    return body;
   } catch (error) {
-    return {};
+    return { films: {} };
   }
 }
 
 function filmFor(entry) {
-  const film = state.films && state.films[entry.id];
+  const film = state.films && state.films.films && state.films.films[entry.id];
   if (!film || film.verified !== true || typeof film.src !== 'string' || !film.src) return null;
   return film;
 }
@@ -588,12 +594,14 @@ function renderConsoles(maker) {
 function playFilm(entry, film) {
   return new Promise((resolve) => {
     let done = false;
+    const endAt = Number(film.end) > 0 ? Number(film.end) : null;
     const finish = (reason) => {
       if (done) return;
       done = true;
       if (state.stopBoot === finish) state.stopBoot = null;
       video.removeEventListener('ended', onEnded);
       video.removeEventListener('error', onError);
+      video.removeEventListener('timeupdate', onTime);
       window.__consoleTV.filmStatus = reason;
       soundBtn.hidden = true;
       stopVideo();
@@ -601,9 +609,21 @@ function playFilm(entry, film) {
     };
     const onEnded = () => finish('ended');
     const onError = () => finish('error');
+    // A verified segment of the compilation ends when the media element's own
+    // clock reaches its verified end, never by an unrelated timeout.
+    const onTime = () => {
+      if (endAt && video.currentTime >= endAt) finish('ended');
+    };
     state.stopBoot = () => finish('cancelled');
     video.addEventListener('ended', onEnded);
     video.addEventListener('error', onError);
+    video.addEventListener('timeupdate', onTime);
+    const startAt = Number(film.start) > 0 ? Number(film.start) : 0;
+    if (startAt > 0) {
+      video.addEventListener('loadedmetadata', () => {
+        try { video.currentTime = startAt; } catch (error) { /* starts at 0 */ }
+      }, { once: true });
+    }
     video.src = film.src;
     video.muted = film.audio === true ? false : true;
     video.hidden = false;

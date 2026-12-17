@@ -128,6 +128,11 @@ jobs:
           # The core is apps/web of the same checkout on the server: its
           # console wall (console.html) and folders are served beside it at /ai/.
           ssh_run "rm -rf $TARGET/ai && mkdir -p $TARGET/ai && cp -a $TREE/apps/web/. $TARGET/ai/ && find $TARGET/ai -name index.html | head -1"
+          # The verified intro film is the existing 51 MB file already stored on
+          # the server (source file, never modified or re-downloaded): it is
+          # copied back to the web path after /ai/ is rewritten, so the manifest
+          # and Console TV keep finding it.
+          ssh_run "film=/opt/aigameria/Aigameria-v5.01/console-boot/source/Consol-start.mp4; if [ -f \"\$film\" ]; then mkdir -p $TARGET/ai/console-boot/source && cp -f \"\$film\" $TARGET/ai/console-boot/source/Consol-start.mp4 && ls -l $TARGET/ai/console-boot/source/Consol-start.mp4; else echo 'the source intro film is not on the server'; fi"
 
       - name: The coach, from its own Compose project
         run: |
