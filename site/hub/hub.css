@@ -306,6 +306,9 @@ img, video, svg { display: block; max-width: 100%; }
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--spring);
 }
 .hdr-icon svg { width: 24px; height: 24px; }
+/* account.js marks every locked link with a "[LOCKED]" sticker; the bell keeps
+   its own look, and its lock state is still in the attribute for a reader */
+.hdr-icon[data-locked]::after { content: none; }
 .hdr-icon:hover { background: rgba(143, 220, 255, 0.18); border-color: rgba(143, 220, 255, 0.58); }
 .hdr-icon:active { transform: scale(0.95); }
 

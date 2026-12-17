@@ -37,7 +37,11 @@ function watch(page) {
   page.on('requestfailed', (request) => {
     const url = request.url();
     if (watched(url)) return;
-    problems.failed.push(url + ' — ' + (request.failure() || {}).errorText);
+    const failure = request.failure() || {};
+    // a film the page lets go of when its pane leaves the viewport is aborted
+    // by the browser itself, not a missing file
+    if (/\/media\//.test(url) && /ERR_ABORTED/.test(failure.errorText || '')) return;
+    problems.failed.push(url + ' — ' + failure.errorText);
   });
   page.on('response', (response) => {
     const url = response.url();
@@ -282,13 +286,32 @@ test.describe('the layout learns', () => {
 
   test('using a module brings it to the lead, and its pane is wider', async ({ page }) => {
     await open(page);
-    // the module's own click: the engine records the use and re-ranks on the spot
-    const mod = page.locator('.mod[data-app="console"]');
-    await mod.evaluate((node) => node.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    // the module is a link to its own destination, so a click navigates away;
+    // its recorded use is what the engine reads on the next visit
+    await page.evaluate(() => {
+      localStorage.setItem(
+        'aigameria.stage.usage.v1',
+        JSON.stringify({ console: { count: 1, last: Date.now() } })
+      );
+    });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage);
     await page.waitForTimeout(900);
     const order = await page.locator('.mod').evaluateAll((nodes) => nodes.map((n) => n.dataset.app));
-    expect(order[0]).toBe('console');
-    await expect(page.locator('.mod[data-app="console"]')).toHaveAttribute('data-size', '2');
+    expect(order[0], 'the used module leads').toBe('console');
+    // the leading pane wears the first shape the app offers it at this width:
+    // wide 6 columns at size 2, mid full width at size 1, phone 2 at size 1
+    const shown = await page.evaluate(() => {
+      const node = document.querySelector('.mod[data-app="console"]');
+      return {
+        breakpoint: window.AIGAMERIA.stage.breakpoint(),
+        size: node.dataset.size,
+        span: parseInt((node.style.gridColumn || '').replace(/[^0-9]/g, ''), 10),
+      };
+    });
+    const widest = { wide: { size: '2', span: 6 }, mid: { size: '1', span: 6 }, phone: { size: '1', span: 2 } }[shown.breakpoint];
+    expect(shown.size, 'the leading pane is its widest size').toBe(widest.size);
+    expect(shown.span, 'the leading pane spans its widest shape').toBe(widest.span);
   });
 
   test('clicking the leading module changes nothing under the pointer', async ({ page }) => {
