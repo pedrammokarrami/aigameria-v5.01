@@ -236,6 +236,20 @@ if (stageEl) {
   stageWatch.observe(stageEl, { childList: true, subtree: true });
 }
 
+/* The reveal is decoration, never a gate: if anything about the observer keeps a
+   pane from arriving — a browser that never fires it, a module drawn after the
+   first scroll — the stage is shown whole rather than left blank. */
+setTimeout(() => {
+  const stage = $('#stage');
+  if (!stage) return;
+  const missed = $$('.mod:not(.is-in)', stage).filter((mod) => {
+    const rect = mod.getBoundingClientRect();
+    return rect.top < window.innerHeight && rect.bottom > 0;
+  });
+  if (!missed.length) return;
+  document.documentElement.classList.add('reveal-fallback');
+}, 3000);
+
 /* code-studio: the service worker is always checked, never served from a cache */
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker

@@ -11,8 +11,9 @@ const PORT = Number(process.env.SITE_PORT || 4317);
 
 module.exports = defineConfig({
   testDir: '.',
-  timeout: 60_000,
-  expect: { timeout: 10_000 },
+  // a page that hangs is a failure worth reading, not a run worth waiting on
+  timeout: 30_000,
+  expect: { timeout: 8_000 },
   fullyParallel: false,
   workers: 1,
   retries: 0,

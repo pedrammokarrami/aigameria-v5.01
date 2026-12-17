@@ -119,6 +119,9 @@
   opacity: 1;
   transform: none;
 }
+/* A module the engine places above the fold must never wait for a scroll that
+   will not come: whatever has not settled by this point settles anyway. */
+.reveal-fallback .mod { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal-active .mod { opacity: 1; transform: none; }
 }

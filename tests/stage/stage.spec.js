@@ -23,10 +23,11 @@ function watched(url) {
 /* Every request the page makes that the browser reports as failed, and every
    console error, is collected from the first byte. */
 function watch(page) {
-  const problems = { console: [], failed: [] };
+  const problems = { console: [], failed: [], thrown: [] };
   page.on('console', (message) => {
     if (message.type() === 'error') problems.console.push(message.text());
   });
+  page.on('pageerror', (error) => problems.thrown.push(String(error && error.message)));
   page.on('requestfailed', (request) => {
     const url = request.url();
     if (watched(url)) return;
@@ -40,10 +41,35 @@ function watch(page) {
   return problems;
 }
 
+/* The page's two fonts are not part of what is being accepted, and a runner must
+   not wait on a third-party host to see the layout: they are answered empty and
+   the system font the page already falls back to is used. */
+async function localFonts(page) {
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) =>
+    route.fulfill({ status: 200, contentType: 'text/css', body: '' })
+  );
+}
+
 async function open(page) {
   const problems = watch(page);
-  await page.goto('/', { waitUntil: 'load' });
-  await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage);
+  await localFonts(page);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  try {
+    await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage, null, { timeout: 15_000 });
+  } catch (error) {
+    // a page that never answers says why, rather than only timing out
+    const state = await page.evaluate(() => ({
+      ready: document.readyState,
+      scripts: Array.from(document.scripts).map((s) => s.src || '(inline)'),
+      mods: document.querySelectorAll('.mod').length,
+    })).catch(() => null);
+    throw new Error(
+      'the stage engine never started.\n' +
+        'thrown: ' + (problems.thrown.join(' | ') || 'none') + '\n' +
+        'console: ' + (problems.console.join(' | ') || 'none') + '\n' +
+        'page: ' + JSON.stringify(state)
+    );
+  }
   return problems;
 }
 
