@@ -64,15 +64,16 @@
 }
 
 .agc-close {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.09);
   color: #e2e8f0;
-  width: 1.8rem;
-  height: 1.8rem;
-  border-radius: 10px;
-  font-size: 0.8rem;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
   line-height: 1;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .agc-scroll {
@@ -134,11 +135,12 @@
 .agc-card {
   flex: 0 0 auto;
   scroll-snap-align: start;
-  border-radius: 16px;
-  padding: 0.9rem 1rem;
+  border-radius: 18px;
+  padding: 1.05rem 1.15rem;
   position: relative;
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
@@ -156,27 +158,27 @@
 
 .agc-badge {
   display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 0.2rem 0.55rem;
-  border-radius: 8px;
-  margin-bottom: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9px;
+  margin-bottom: 0.55rem;
 }
 
 .agc-card-title {
-  font-size: 0.92rem;
+  font-size: 1.02rem;
   font-weight: 700;
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.35rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .agc-card-sub {
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   color: var(--agc-muted);
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.45;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -185,7 +187,7 @@
 
 /* 1. the game card (Intro): floating, soft, an invitation */
 .agc-type-intro .agc-card {
-  width: 210px;
+  width: 230px;
   background: linear-gradient(145deg, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.9));
   border: 1px solid rgba(56, 189, 248, 0.25);
   box-shadow: 0 8px 24px -6px rgba(2, 132, 199, 0.2);
@@ -199,7 +201,7 @@
 
 /* 2. the lesson card (Tutorial): a step at a time, snapped */
 .agc-type-tutorial .agc-card {
-  width: 195px;
+  width: 215px;
   background: rgba(17, 24, 39, 0.85);
   border: 1px solid rgba(52, 211, 153, 0.22);
   border-right: 3px solid #10b981;
@@ -213,7 +215,7 @@
 
 /* 3. the social card (Social): a bubble, warm and friendly */
 .agc-type-social .agc-card {
-  width: 225px;
+  width: 240px;
   background: rgba(36, 26, 54, 0.78);
   border: 1px solid rgba(192, 132, 252, 0.28);
   border-radius: 18px 18px 4px 18px;
@@ -227,7 +229,7 @@
 
 /* 4. the match card (Arena): pulsing, live and competitive */
 .agc-type-arena .agc-card {
-  width: 215px;
+  width: 235px;
   background: linear-gradient(135deg, rgba(45, 22, 16, 0.88), rgba(20, 14, 18, 0.95));
   border: 1px solid rgba(251, 146, 60, 0.45);
   animation: agcArenaSnap 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards, agcArenaPulse 2.4s ease-in-out infinite alternate;
@@ -240,7 +242,7 @@
 
 /* 5. the console card: a precise piece of hardware glass */
 .agc-type-console .agc-card {
-  width: 220px;
+  width: 240px;
   background: linear-gradient(145deg, rgba(18, 33, 58, 0.88), rgba(7, 13, 24, 0.96));
   border: 1px solid rgba(120, 180, 255, 0.32);
   border-left: 3px solid #4e8dff;
@@ -254,7 +256,7 @@
 
 /* 6. the Game Sub card: a live subtitle surface */
 .agc-type-gamesub .agc-card {
-  width: 225px;
+  width: 240px;
   background: linear-gradient(145deg, rgba(9, 35, 32, 0.88), rgba(5, 14, 18, 0.96));
   border: 1px solid rgba(143, 243, 196, 0.3);
   animation: agcIntroEnter 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
@@ -304,17 +306,17 @@
 
 /* On a phone one card fills most of the track, so its words are never cut. */
 @media (max-width: 760px) {
-  .agc-sheet { top: calc(env(safe-area-inset-top) + 7.9rem); max-height: 68dvh; }
-  .agc-type-console .agc-card { width: min(220px, 78vw); }
-  .agc-type-gamesub .agc-card { width: min(225px, 80vw); }
+  .agc-sheet { top: calc(env(safe-area-inset-top) + 8.6rem); max-height: 68dvh; }
+  .agc-type-console .agc-card { width: min(235px, 80vw); }
+  .agc-type-gamesub .agc-card { width: min(235px, 80vw); }
 }
 
 @media (max-width: 480px) {
-  .agc-type-intro .agc-card { width: min(210px, 76vw); }
-  .agc-type-tutorial .agc-card { width: min(195px, 72vw); }
-  .agc-type-social .agc-card { width: min(225px, 80vw); }
-  .agc-type-arena .agc-card { width: min(215px, 78vw); }
-  .agc-type-console .agc-card { width: min(220px, 78vw); }
-  .agc-type-gamesub .agc-card { width: min(225px, 80vw); }
+  .agc-type-intro .agc-card { width: min(230px, 80vw); }
+  .agc-type-tutorial .agc-card { width: min(215px, 78vw); }
+  .agc-type-social .agc-card { width: min(240px, 82vw); }
+  .agc-type-arena .agc-card { width: min(235px, 80vw); }
+  .agc-type-console .agc-card { width: min(235px, 80vw); }
+  .agc-type-gamesub .agc-card { width: min(235px, 80vw); }
   .agc-scroll-track { padding-inline: 0.9rem; scroll-padding-inline-start: 0.9rem; }
 }
