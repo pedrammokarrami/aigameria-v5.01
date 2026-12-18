@@ -1,8 +1,9 @@
-const { chromium } = require('playwright');
+const { chromium, webkit, devices } = require('playwright');
 
-(async () => {
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+async function run(name, type, options) {
+  console.log('== ' + name);
+  const browser = await type.launch();
+  const page = await browser.newPage(options);
   page.on('console', (m) => console.log('console', m.type(), m.text().slice(0, 300)));
   page.on('pageerror', (e) => console.log('pageerror', e.message));
   page.on('requestfailed', (r) => console.log('requestfailed', r.url(), r.failure() && r.failure().errorText));
@@ -25,7 +26,6 @@ const { chromium } = require('playwright');
         note: (document.getElementById('gameNote') || {}).textContent,
         archive: (document.getElementById('worldServer') || {}).textContent,
         rooms: (document.getElementById('worldDoors') || {}).textContent,
-        scripts: [...document.scripts].map((s) => s.src),
       })),
       new Promise((_, rej) => setTimeout(() => rej(new Error('evaluate timeout')), 15000)),
     ]);
@@ -34,5 +34,11 @@ const { chromium } = require('playwright');
   }
   console.log('data', JSON.stringify(data));
   await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))]);
+}
+
+(async () => {
+  const desk = { viewport: { width: 430, height: 932 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+  await run('chromium-phone', chromium, desk);
+  await run('webkit-iphone', webkit, { ...devices['iPhone 15 Pro Max'] });
   process.exit(0);
 })();

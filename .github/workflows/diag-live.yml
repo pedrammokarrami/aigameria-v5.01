@@ -18,5 +18,5 @@ jobs:
         working-directory: tests/stage
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
           node diag-live.js
