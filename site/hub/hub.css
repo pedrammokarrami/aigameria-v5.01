@@ -937,7 +937,7 @@ img, video, svg { display: block; max-width: 100%; }
 /* Every room the page can be scrolled to sits clear of the fixed header. */
 .hero, .stage-wrap, .manifesto, .depths, .doors { scroll-margin-top: calc(var(--header-h) + 10px); }
 .depths-pin {
-  position: sticky;
+  position: relative;
   top: 0;
   height: 100svh;
   min-height: 560px;
@@ -948,6 +948,16 @@ img, video, svg { display: block; max-width: 100%; }
   padding: calc(var(--header-h) + 14px) var(--shell-pad) 26px;
   overflow: hidden;
   isolation: isolate;
+}
+/* The engine pins the frame while the section is under the reader; the tall
+   section stays in the page as its own space. Without script the frame simply
+   starts the section, and no content is hidden behind a position it cannot hold. */
+.depths.is-pinned .depths-pin {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
 }
 .depths-pin::before {
   content: "";
@@ -1512,8 +1522,8 @@ img, video, svg { display: block; max-width: 100%; }
   .worldline { -webkit-mask-image: none; mask-image: none; }
   .worldline-group[aria-hidden="true"] { display: none; }
   .depths { height: auto !important; }
-  .depths-pin {
-    position: static;
+  .depths-pin, .depths.is-pinned .depths-pin {
+    position: static !important;
     height: auto !important;
     min-height: 0;
     display: block;

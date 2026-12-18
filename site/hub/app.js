@@ -481,6 +481,7 @@ if ('serviceWorker' in navigator) {
 
   function paintDepths() {
     if (!depthSection || !depthStages.length) return;
+    depthSection.classList.remove('is-pinned');
     if (worldReduce.matches) {
       depthStages.forEach((stage) => {
         stage.classList.add('is-on');
@@ -490,7 +491,9 @@ if ('serviceWorker' in navigator) {
       return;
     }
     const rect = depthSection.getBoundingClientRect();
-    const travel = depthSection.offsetHeight - (window.innerHeight || 1);
+    const viewport = window.innerHeight || 1;
+    const travel = depthSection.offsetHeight - viewport;
+    if (rect.top <= 0 && rect.bottom > 0) depthSection.classList.add('is-pinned');
     const progress = travel > 0 ? clampUnit(-rect.top / travel) : 0;
     const mapped = depthMap(progress);
     const index = mapped < 0.5 ? 0 : mapped < 1.5 ? 1 : 2;
