@@ -18,7 +18,16 @@ async function open(page) {
   });
   page.on('requestfailed', (request) => problems.push('request: ' + request.url()));
   await page.goto('/tests/console-ps5/preview.html', { waitUntil: 'load' });
-  await page.waitForFunction(() => document.querySelectorAll('.ps5-tile').length === 6 && window.__ps5, null, { timeout: 15_000 });
+  try {
+    await page.waitForFunction(() => document.querySelectorAll('.ps5-tile').length === 6 && window.__ps5, null, { timeout: 15_000 });
+  } catch (error) {
+    const state = await page.evaluate(() => ({
+      ready: document.readyState,
+      root: (document.getElementById('root') || {}).innerHTML || '',
+      tiles: document.querySelectorAll('.ps5-tile').length,
+    })).catch(() => null);
+    throw new Error('the PS5 preview did not mount: ' + JSON.stringify(state) + '\n' + problems.join('\n'));
+  }
   await page.waitForTimeout(1000);
   return problems;
 }
