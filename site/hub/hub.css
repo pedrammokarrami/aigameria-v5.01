@@ -925,12 +925,13 @@ img, video, svg { display: block; max-width: 100%; }
   position: relative;
   z-index: 2;
   height: 240vh;
-  overflow: clip;
   background:
     radial-gradient(80% 70% at 76% 34%, rgba(78, 141, 255, 0.18), transparent 70%),
     radial-gradient(60% 50% at 18% 72%, rgba(255, 189, 114, 0.09), transparent 72%),
     linear-gradient(180deg, #060a13 0%, #05070d 56%, #070b15 100%);
 }
+/* Every room the page can be scrolled to sits clear of the fixed header. */
+.hero, .stage-wrap, .manifesto, .depths, .doors { scroll-margin-top: calc(var(--header-h) + 10px); }
 .depths-pin {
   position: sticky;
   top: 0;
@@ -1310,19 +1311,19 @@ img, video, svg { display: block; max-width: 100%; }
 .door-foot {
   margin-top: auto;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 10px;
   min-width: 0;
 }
 .door-state {
   font-size: 9px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.5;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--faint);
-  max-width: 24ch;
 }
 .door .cta { width: min(340px, 100%); flex: none; }
 .door-cta { pointer-events: none; }
@@ -1467,8 +1468,8 @@ img, video, svg { display: block; max-width: 100%; }
   .door[data-door="arena"] .door-text,
   .door[data-door="subtitles"] .door-text,
   .door[data-door="profile"] .door-text { display: none; }
-  .door-foot { flex-direction: column; align-items: stretch; gap: 9px; }
-  .door-state { max-width: none; font-size: 8.5px; letter-spacing: 0.14em; }
+  .door-foot { gap: 9px; }
+  .door-state { font-size: 8.5px; letter-spacing: 0.14em; }
   .door .cta {
     width: 100%;
     min-height: 60px;
