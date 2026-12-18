@@ -1165,3 +1165,55 @@
   .mod:hover { transform: none; }
   .mod::after { display: none; }
 }
+
+
+
+/* ------------------------------------------------------ the one button -- */
+
+/* Every door is one quiet button: a simple glass surface and a hairline edge.
+   No glow, no halo, no second ring around the arrow. */
+.cta,
+.mod[data-size="1"] .cta,
+.mod[data-size="0"] .cta,
+.mod[data-locked="1"] .cta,
+.games-search .cta,
+.stage[data-cols="2"] .cta,
+.stage[data-cols="2"] .mod[data-span^="1x"] .cta {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(10, 16, 28, 0.58);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.cta i,
+.mod[data-span$="x1"] .cta i,
+.mod[data-span="1x1"] .cta i,
+.mod[data-span="2x2"] .cta i,
+.stage[data-cols="2"] .games-search .cta i,
+.stage[data-cols="2"] .mod[data-span^="1x"] .cta i {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: currentColor;
+  font-size: 20px;
+  transition: transform 0.45s var(--spring-out);
+}
+.cta:hover,
+.cta:focus-visible,
+.stage[data-cols="2"] .cta:hover,
+.stage[data-cols="2"] .cta:focus-visible {
+  transform: none;
+  border-color: rgba(143, 220, 255, 0.58);
+  background: rgba(17, 26, 46, 0.72);
+  box-shadow: none;
+}
+.cta:hover i,
+.cta:focus-visible i {
+  transform: translateX(3px);
+  background: none;
+}
+.cta:active { transform: none; }

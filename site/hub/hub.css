@@ -1679,3 +1679,43 @@ img, video, svg { display: block; max-width: 100%; }
   .search { gap: 8px; padding: 0 6px 0 14px; }
   #q { font-size: 15px; letter-spacing: 0; }
 }
+
+
+
+/* The controls around the doors are simple buttons too: one quiet glass
+   surface, one hairline edge, no layered glow. */
+.stage-tool,
+.foot a,
+.foot button {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 16, 28, 0.54);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.stage-tool:hover,
+.foot a:hover,
+.foot button:hover {
+  transform: none;
+  border-color: rgba(143, 220, 255, 0.58);
+  background: rgba(17, 26, 46, 0.7);
+  box-shadow: none;
+}
+.stage-tool:active,
+.foot a:active,
+.foot button:active { transform: none; }
+.search-submit {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 16, 28, 0.54);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.search-submit:hover {
+  transform: none;
+  border-color: rgba(143, 220, 255, 0.58);
+  background: rgba(17, 26, 46, 0.7);
+  box-shadow: none;
+}
+.search-submit:active { transform: none; }
