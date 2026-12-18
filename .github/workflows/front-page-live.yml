@@ -40,7 +40,8 @@ jobs:
           git checkout -B front-page-live FETCH_HEAD
           git checkout "$GITHUB_SHA" -- \
             site/hub/index.html site/hub/hub.css site/hub/app.js \
-            site/hub/sw.js site/hub/stage.js site/hub/stage.css
+            site/hub/sw.js site/hub/stage.js site/hub/stage.css \
+            .github/workflows/publish.yml
           if git diff --cached --quiet; then
             echo 'the front page on main is already this one'
             exit 0
