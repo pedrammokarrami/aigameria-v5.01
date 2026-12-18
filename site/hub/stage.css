@@ -195,6 +195,7 @@
 .mod-tilt {
   position: absolute;
   inset: 0;
+  z-index: 2;
   transform-style: preserve-3d;
   transition: transform 0.6s var(--spring-out);
   will-change: transform;
@@ -405,12 +406,25 @@
 .mod[data-span^="1x"] .mod-state { font-size: 9px; letter-spacing: 0.1em; }
 .mod[data-span^="1x"] .cta {
   width: 100%;
-  padding: 6px 6px 6px 14px;
+  padding: 8px 10px;
+  justify-content: center;
   gap: 6px;
   font-size: 16px;
+  text-align: center;
 }
-.mod[data-span^="1x"] .cta i { width: 36px; height: 36px; font-size: 18px; }
-.mod[data-span^="1x"] .cta-label { line-height: 1.15; }
+.mod[data-span^="1x"] .cta i { display: none; }
+.mod[data-span^="1x"] .cta-label { line-height: 1.15; white-space: normal; }
+
+/* A square piece is a small door, not a squeezed row: the name and its button
+   fit its own glass without a glyph or an arrow hanging out of it. */
+.mod[data-span="1x1"] .mod-body {
+  padding: 13px 12px;
+  gap: 5px;
+  justify-content: center;
+}
+.mod[data-span="1x1"] .mod-title { font-size: clamp(1.15rem, 4.9vw, 1.35rem); }
+.mod[data-span="1x1"] .mod-state { font-size: 8px; letter-spacing: 0.06em; }
+.mod[data-span="1x1"] .cta { min-height: 60px; }
 
 /* The profile's face: a small glass orb on the corner of its piece. */
 .mod-face {

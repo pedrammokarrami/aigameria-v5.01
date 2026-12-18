@@ -183,7 +183,7 @@
         phone: [[2, 2, 2], [2, 1, 1], [1, 1, 2]],
       },
       state: { guest: 'The world’s own search' },
-      cta: { label: 'Search the world', icon: '→' },
+      cta: { label: 'Search', icon: '→' },
     },
     {
       id: 'profile',
