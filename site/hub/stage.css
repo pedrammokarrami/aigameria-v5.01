@@ -360,11 +360,23 @@
 .mod[data-span$="x1"] .cta {
   width: auto;
   min-width: 0;
-  padding: 6px 6px 6px clamp(12px, 1.4vw, 20px);
-  gap: 8px;
+  padding: 10px;
+  gap: 0;
   font-size: 16px;
 }
-.mod[data-span$="x1"] .cta-label { white-space: nowrap; overflow: visible; text-overflow: clip; }
+/* A bar of glass is itself the door: its arrow is the control and its name
+   is still read by a screen reader, never squeezed beside the button. */
+.mod[data-span$="x1"] .cta-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 .mod[data-span$="x1"] .cta i { width: 40px; height: 40px; font-size: 20px; }
 
 /* A two-row piece is a compact block: the glyph, the name, the state and the
@@ -413,7 +425,19 @@
   text-align: center;
 }
 .mod[data-span^="1x"] .cta i { display: none; }
-.mod[data-span^="1x"] .cta-label { line-height: 1.15; white-space: normal; }
+.mod[data-span="1x1"] .cta i { display: inline-flex; width: 36px; height: 36px; font-size: 18px; }
+.mod[data-span^="1x"] .cta-label {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  clip-path: none;
+  line-height: 1.15;
+  white-space: normal;
+  overflow: visible;
+}
 
 /* A square piece is a small door, not a squeezed row: the name and its button
    fit its own glass without a glyph or an arrow hanging out of it. */
