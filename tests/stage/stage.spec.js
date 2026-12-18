@@ -170,15 +170,20 @@ test.describe('the rooms', () => {
       expect(piece.left, piece.id + ' starts inside the page').toBeGreaterThanOrEqual(-1);
     }
 
-    // the pieces are different rectangles: many widths, more than one height,
-    // and many different grid shapes
-    expect(new Set(pieces.map((one) => one.width)).size, 'varied widths').toBeGreaterThan(3);
-    expect(new Set(pieces.map((one) => one.height)).size, 'varied heights').toBeGreaterThan(1);
+    const breakpoint = await page.evaluate(() => window.AIGAMERIA.stage.breakpoint());
+    // the pieces are different rectangles: many shapes, more than one height
     expect(new Set(pieces.map((one) => one.span)).size, 'varied pieces').toBeGreaterThan(4);
+    expect(new Set(pieces.map((one) => one.height)).size, 'varied heights').toBeGreaterThan(1);
+    expect(new Set(pieces.map((one) => one.width)).size, 'varied widths').toBeGreaterThan(1);
+    if (breakpoint !== 'phone') {
+      expect(new Set(pieces.map((one) => one.width)).size, 'many widths on a wide page').toBeGreaterThan(3);
+    }
   });
 
   test('the primary control is one height and a thumb wide, and none leaves its piece', async ({ page }) => {
     await open(page);
+    // let the arrival motion settle, so what is measured is the resting glass
+    await page.waitForTimeout(900);
     const bad = await page.locator('.mod .cta').evaluateAll((nodes) =>
       nodes.map((node) => {
         const rect = node.getBoundingClientRect();

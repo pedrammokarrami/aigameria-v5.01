@@ -51,7 +51,7 @@
       content: 'games',
       accent: '143, 220, 255',
       access: 'guest',
-      weight: 1.3,
+      weight: 1,
       media: { kind: 'video', src: '/media/story-bg.mp4' },
       shapes: {
         wide: [[8, 4, 3], [7, 3, 3], [6, 3, 2]],
@@ -69,7 +69,7 @@
       href: '/ai/',
       accent: '143, 220, 255',
       access: 'guest',
-      weight: 1.15,
+      weight: 1,
       media: { kind: 'lab' },
       shapes: {
         wide: [[5, 4, 3], [4, 4, 3], [2, 4, 2]],
@@ -86,7 +86,7 @@
       href: '/ai/console.html',
       accent: '114, 196, 255',
       access: 'guest',
-      weight: 1.06,
+      weight: 1,
       media: { kind: 'gallery' },
       shapes: {
         wide: [[8, 3, 3], [6, 3, 2], [7, 2, 2]],
@@ -104,7 +104,7 @@
       open: 'game-sub',
       accent: '143, 243, 196',
       access: 'guest',
-      weight: 1.03,
+      weight: 1,
       media: { kind: 'sub' },
       shapes: {
         wide: [[7, 3, 3], [5, 3, 2], [5, 2, 2]],
@@ -121,7 +121,7 @@
       href: '/social/',
       accent: '197, 166, 255',
       access: 'member',
-      weight: 1.02,
+      weight: 1,
       media: { kind: 'lounge' },
       shapes: {
         wide: [[5, 4, 3], [4, 3, 2], [4, 2, 2]],
@@ -139,7 +139,7 @@
       href: '/arena/',
       accent: '255, 189, 114',
       access: 'member',
-      weight: 1.01,
+      weight: 1,
       media: { kind: 'arena' },
       shapes: {
         wide: [[5, 4, 3], [3, 3, 2], [3, 2, 2]],
@@ -160,8 +160,8 @@
       weight: 1,
       media: { kind: 'lab' },
       shapes: {
-        wide: [[5, 4, 3], [4, 3, 2], [3, 3, 2]],
-        mid: [[4, 3, 2], [3, 3, 2], [2, 3, 2]],
+        wide: [[5, 4, 3], [4, 3, 2], [2, 2, 2]],
+        mid: [[4, 3, 2], [3, 3, 2], [2, 2, 2]],
         phone: [[2, 3, 3], [1, 3, 2], [1, 3, 2]],
       },
       cta: { label: 'Enter the coach', icon: '→' },
@@ -178,7 +178,7 @@
       weight: 1,
       media: { kind: 'gallery' },
       shapes: {
-        wide: [[5, 2, 2], [4, 2, 2], [4, 1, 1]],
+        wide: [[5, 2, 2], [4, 2, 2], [3, 1, 1]],
         mid: [[3, 2, 2], [3, 2, 2], [3, 1, 1]],
         phone: [[2, 2, 2], [2, 1, 1], [1, 1, 1]],
       },
