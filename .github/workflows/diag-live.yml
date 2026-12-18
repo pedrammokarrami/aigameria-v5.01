@@ -6,6 +6,9 @@ on:
       - 'tests/stage/diag-live.js'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   diag:
     runs-on: ubuntu-latest
@@ -18,5 +21,19 @@ jobs:
         working-directory: tests/stage
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium webkit
+          npx playwright install --with-deps chromium
           node diag-live.js
+      - name: Keep the live phone picture
+        run: |
+          set -euo pipefail
+          ls -l docs/homepage/live-iphone-15-pro-max-full.png
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/homepage/live-iphone-15-pro-max-full.png
+          if git diff --cached --quiet; then
+            echo 'the live picture is already kept'
+            exit 0
+          fi
+          git commit -m 'docs: the live front page in an iPhone viewport, with the server games [skip ci]'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
