@@ -436,7 +436,7 @@
     var input = document.createElement('input');
     input.type = 'search';
     input.id = 'gameQuery';
-    input.placeholder = 'Search games, consoles, players, AI…';
+    input.placeholder = 'Search games, consoles…';
     input.setAttribute('aria-label', 'Search AIGAMERIA across games, Petros AI, social, arena, consoles and Game Sub');
     input.setAttribute('autocomplete', 'off');
     input.setAttribute('autocapitalize', 'off');
