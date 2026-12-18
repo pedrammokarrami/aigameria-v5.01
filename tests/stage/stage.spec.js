@@ -618,8 +618,8 @@ test.describe('the living world', () => {
     await expect(page.locator('.door[data-door="profile"] .door-link')).toHaveAttribute('data-ag-profile', '');
     await expect(page.locator('.door[data-door="search"] .door-link')).toHaveAttribute('data-world-search', '');
     // the doors are packed like tetrominoes: not seven equal boxes
-    const spans = await doors.evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).gridColumnEnd));
-    expect(new Set(spans).size, 'the doors are not one repeated box').toBeGreaterThan(1);
+    const widths = await doors.evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().width)));
+    expect(new Set(widths).size, 'the doors are not one repeated box').toBeGreaterThan(1);
   });
 
   test('the world reads its own account, its doors and the archive it is given', async ({ page }) => {
@@ -725,13 +725,20 @@ test.describe('the living world', () => {
 
   test('none of the new rooms reaches outside the width of the page', async ({ page }) => {
     await open(page);
-    const overflow = await page.evaluate(() =>
-      ['worldlineBox', 'manifesto', 'depths', 'doors'].map((id) => {
-        const node = document.getElementById(id);
-        return { id, over: node.scrollWidth - node.clientWidth };
-      })
-    );
-    expect(overflow.filter((row) => row.over > 1), JSON.stringify(overflow)).toEqual([]);
+    const overflow = await page.evaluate(() => {
+      const width = window.innerWidth;
+      const doc = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      const boxes = ['worldlineBox', 'manifesto', 'depths', 'doors'].map((id) => {
+        const rect = document.getElementById(id).getBoundingClientRect();
+        return { id, left: Math.round(rect.left), right: Math.round(rect.right) };
+      });
+      return { width, doc, boxes };
+    });
+    expect(overflow.doc, 'the page itself never scrolls sideways').toBeLessThanOrEqual(1);
+    for (const box of overflow.boxes) {
+      expect(box.left, `${box.id} starts inside the page`).toBeGreaterThanOrEqual(-1);
+      expect(box.right, `${box.id} ends inside the page`).toBeLessThanOrEqual(overflow.width + 1);
+    }
   });
 });
 

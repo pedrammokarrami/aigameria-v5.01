@@ -320,8 +320,10 @@ if ('serviceWorker' in navigator) {
       if (!door) return;
       const state = $('.door-state', door);
       const label = $('.door-cta-label', door);
+      const link = $('.door-link', door);
       const locked = !account;
       door.classList.toggle('is-locked', locked);
+      if (link) link.setAttribute('data-locked', locked ? '1' : '0');
       if (state) state.textContent = locked ? (state.dataset.guest || 'Sign in to open') : (state.dataset.member || state.textContent);
       if (label) label.textContent = locked ? (label.dataset.guest || 'Sign in') : (label.dataset.member || label.textContent);
     });
