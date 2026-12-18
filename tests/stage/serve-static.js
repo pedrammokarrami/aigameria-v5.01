@@ -49,10 +49,10 @@ const PORT = Number(portIndex >= 0 ? args[portIndex + 1] : process.env.SITE_PORT
 const FLAT = [
   ['index.html', ''],
   ['app.js', 'js'],
-  ['stage.js', 'js'],
+  ['rooms.js', 'js', 'stage.js'],
   ['agc.js', 'js'],
   ['hub.css', 'css'],
-  ['stage.css', 'css'],
+  ['rooms.css', 'css', 'stage.css'],
   ['agc.css', 'css'],
   ['sw.js', ''],
 ];
@@ -78,9 +78,9 @@ function target(pathname) {
   if (fixture) return { fixture: fixture };
 
   // the hub's own files, where the deployment puts them
-  for (const [name, folder] of FLAT) {
+  for (const [name, folder, source] of FLAT) {
     const url = '/' + (folder ? folder + '/' : '') + name;
-    if (clean === url) return { file: join(HUB, name) };
+    if (clean === url) return { file: join(HUB, source || name) };
   }
   if (clean === '/media/' || clean.startsWith('/media/')) {
     return { file: join(HUB, 'media', clean.replace(/^\/media\/?/, '')) };

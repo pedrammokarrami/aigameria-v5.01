@@ -96,10 +96,10 @@ jobs:
           T=$TARGET
           send site/hub/index.html "$T/index.html" "$T"
           send site/hub/app.js "$T/js/app.js" "$T/js"
-          send site/hub/stage.js "$T/js/stage.js" "$T/js"
+          send site/hub/stage.js "$T/js/rooms.js" "$T/js"
           send site/hub/agc.js "$T/js/agc.js" "$T/js"
           send site/hub/hub.css "$T/css/hub.css" "$T/css"
-          send site/hub/stage.css "$T/css/stage.css" "$T/css"
+          send site/hub/stage.css "$T/css/rooms.css" "$T/css"
           send site/hub/sw.js "$T/sw.js" "$T"
           send site/ai/coach-room.js "$T/js/coach-room.js" "$T/js"
           send site/ai/coach-room.css "$T/css/coach-room.css" "$T/css"
@@ -187,9 +187,9 @@ jobs:
             grep -q "$2" "$tmp/page" || { echo "$3" >&2; exit 1; }
           }
           live "https://aigameria.com/" 'js/agc.js' 'the hub is not served'
-          live "https://aigameria.com/" 'js/stage.js' 'the stage engine is not served'
-          live "https://aigameria.com/js/stage.js" 'AIGAMERIA.stage' 'the stage engine is not the one on disk'
-          live "https://aigameria.com/css/stage.css" 'mod-tilt' 'the stage stylesheet is not served'
+          live "https://aigameria.com/" 'js/rooms.js' 'the stage engine is not served'
+          live "https://aigameria.com/js/rooms.js" 'AIGAMERIA.stage' 'the stage engine is not the one on disk'
+          live "https://aigameria.com/css/rooms.css" 'mod-tilt' 'the stage stylesheet is not served'
           live "https://aigameria.com/ai/console.html" 'console-themes/wall-chooser.css' 'the console wall is not served'
           live "https://aigameria.com/ai/console-catalog/catalog.json" '"ps5"' 'the console catalog is not served'
           live "https://aigameria.com/js/account.js" 'walletRead' 'the account page is not served'
