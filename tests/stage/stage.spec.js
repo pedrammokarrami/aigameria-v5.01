@@ -596,6 +596,145 @@ test.describe('the page is honest', () => {
   });
 });
 
+/* ---------------------------------------------------------- the living world -- */
+
+test.describe('the living world', () => {
+  test('the seven doors hold the seven capabilities and their real destinations', async ({ page }) => {
+    await open(page);
+    const doors = page.locator('.door');
+    await expect(doors).toHaveCount(7);
+    for (const door of ['social', 'coach', 'arena', 'consoles', 'subtitles', 'profile', 'search']) {
+      const one = page.locator(`.door[data-door="${door}"]`);
+      await expect(one, `${door} is one of the doors`).toHaveCount(1);
+      await expect(one.locator('.door-link')).toHaveCount(1);
+      await expect(one.locator('.door-title')).not.toBeEmpty();
+      await expect(one.locator('.cta')).toBeVisible();
+    }
+    await expect(page.locator('.door[data-door="social"] .door-link')).toHaveAttribute('href', '/social/');
+    await expect(page.locator('.door[data-door="coach"] .door-link')).toHaveAttribute('href', '/coach/');
+    await expect(page.locator('.door[data-door="arena"] .door-link')).toHaveAttribute('href', '/arena/');
+    await expect(page.locator('.door[data-door="consoles"] .door-link')).toHaveAttribute('href', '/ai/console.html');
+    await expect(page.locator('.door[data-door="subtitles"] .door-link')).toHaveAttribute('data-open-game-sub', '');
+    await expect(page.locator('.door[data-door="profile"] .door-link')).toHaveAttribute('data-ag-profile', '');
+    await expect(page.locator('.door[data-door="search"] .door-link')).toHaveAttribute('data-world-search', '');
+    // the doors are packed like tetrominoes: not seven equal boxes
+    const spans = await doors.evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).gridColumnEnd));
+    expect(new Set(spans).size, 'the doors are not one repeated box').toBeGreaterThan(1);
+  });
+
+  test('the world reads its own account, its doors and the archive it is given', async ({ page }) => {
+    await open(page);
+    await signOut(page);
+    await expect(page.locator('#worldAccess')).toHaveText('Guest');
+    await expect(page.locator('#worldDoors')).toHaveText('07');
+    await expect(page.locator('.door[data-door="social"] .door-state')).toHaveText('Sign in to open');
+    await expect(page.locator('.door[data-door="social"] .door-link')).toHaveAttribute('data-locked', '1');
+    await expect(page.locator('.door[data-door="profile"] .door-face')).toHaveText('?');
+    await expect(page.locator('#worldServer')).toContainText('Server unavailable');
+    await expect(page.locator('.door[data-door="search"] .door-state')).toContainText('Server unavailable');
+
+    await signIn(page);
+    await expect(page.locator('#worldAccess')).toHaveText('Tester');
+    await expect(page.locator('.door[data-door="social"] .door-link')).toHaveAttribute('data-locked', '0');
+    await expect(page.locator('.door[data-door="social"] .door-state')).toHaveText('Rooms, players and clubs');
+    await expect(page.locator('.door[data-door="social"] .door-cta-label')).toHaveText('Open Social');
+    await expect(page.locator('.door[data-door="profile"] .door-face')).toHaveText('T');
+    await expect(page.locator('.door[data-door="profile"] .door-cta-label')).toHaveText('Open your profile');
+
+    // a guest's social door still asks for the sign-in, never a dead end
+    await signOut(page);
+    await expect(page.locator('.door[data-door="social"] .door-link')).toHaveAttribute('data-locked', '1');
+    await page.locator('.door[data-door="social"] .door-link').click();
+    await page.waitForTimeout(300);
+    expect(new URL(page.url()).pathname).toBe('/');
+  });
+
+  test('the search door opens the world search in the header', async ({ page }) => {
+    await open(page);
+    await page.locator('.door[data-door="search"] .door-link').click();
+    await page.waitForTimeout(400);
+    const focused = await page.evaluate(() => document.activeElement && document.activeElement.id);
+    expect(focused, 'the header search answers the door').toBe('q');
+    expect(new URL(page.url()).pathname).toBe('/');
+  });
+
+  test('the profile door opens the account, and the subtitles door opens Game Sub', async ({ page }) => {
+    await open(page);
+    await signOut(page);
+    await page.locator('.door[data-door="profile"] .door-link').click();
+    await page.waitForTimeout(300);
+    await expect(page.locator('#ag-wrap')).toBeVisible();
+
+    await open(page);
+    await page.locator('.door[data-door="subtitles"] .door-link').click();
+    await page.waitForTimeout(300);
+    await expect(page.locator('#ag-sub')).toBeVisible();
+  });
+
+  test('the three depths turn with the scroll, and the rule fills as it is read', async ({ page }) => {
+    await open(page);
+    await page.waitForTimeout(160);
+    const firstFill = await page.locator('.fill-line').first().evaluate((node) => node.style.getPropertyValue('--fill'));
+    expect(firstFill, 'the rule is not dim before the scroll is read').not.toBe('0%');
+
+    await page.evaluate(() => {
+      const rule = document.getElementById('manifesto');
+      window.scrollTo({ top: rule.offsetTop + rule.offsetHeight, behavior: 'instant' });
+    });
+    await page.waitForTimeout(300);
+    const lastFill = await page.locator('.fill-line').first().evaluate((node) => node.style.getPropertyValue('--fill'));
+    expect(lastFill, 'the rule fills when it has been read').toBe('0%');
+
+    await page.evaluate(() => {
+      const depths = document.getElementById('depths');
+      window.scrollTo({ top: depths.offsetTop + (depths.offsetHeight - window.innerHeight) * 0.95, behavior: 'instant' });
+    });
+    await page.waitForTimeout(300);
+    await expect(page.locator('.depth.is-on')).toHaveAttribute('data-depth', '2');
+    await expect(page.locator('#depthNum')).toHaveText('03');
+
+    await page.evaluate(() => {
+      const depths = document.getElementById('depths');
+      window.scrollTo({ top: depths.offsetTop + (depths.offsetHeight - window.innerHeight) * 0.5, behavior: 'instant' });
+    });
+    await page.waitForTimeout(300);
+    await expect(page.locator('.depth.is-on')).toHaveAttribute('data-depth', '1');
+    await expect(page.locator('#depthNum')).toHaveText('02');
+  });
+
+  test('the line of the world is the real modules, and nothing in it is a second link', async ({ page }) => {
+    await open(page);
+    const data = await page.evaluate(() => {
+      const titles = Array.from(document.querySelectorAll('.mod .mod-title')).map((node) => node.textContent.trim());
+      const words = Array.from(document.querySelectorAll('#worldline .worldline-word')).map((node) => node.textContent.trim());
+      return {
+        titles,
+        words,
+        groups: document.querySelectorAll('#worldline .worldline-group').length,
+        links: document.querySelectorAll('#worldline a, #worldline button').length,
+        hidden: document.getElementById('worldlineBox').hidden,
+      };
+    });
+    expect(data.hidden).toBe(false);
+    expect(data.titles.length).toBe(6);
+    expect(data.words.length).toBe(12); // the real titles, read twice to loop
+    expect(data.groups).toBe(2);
+    expect(data.links, 'the line is decoration, not another set of controls').toBe(0);
+    expect(data.words.slice(0, 6)).toEqual(data.titles);
+  });
+
+  test('none of the new rooms reaches outside the width of the page', async ({ page }) => {
+    await open(page);
+    const overflow = await page.evaluate(() =>
+      ['worldlineBox', 'manifesto', 'depths', 'doors'].map((id) => {
+        const node = document.getElementById(id);
+        return { id, over: node.scrollWidth - node.clientWidth };
+      })
+    );
+    expect(overflow.filter((row) => row.over > 1), JSON.stringify(overflow)).toEqual([]);
+  });
+});
+
 /* ------------------------------------------------------------ screenshots --- */
 
 /* The pictures are taken by the same harness that accepts the page, so they
@@ -610,6 +749,20 @@ test.describe('the finished page, pictured', () => {
     await page.locator('#stage').scrollIntoViewIfNeeded();
     await page.waitForTimeout(700);
     await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-stage.png`) });
+    await page.locator('#manifesto').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-manifesto.png`) });
+    await page.evaluate(() => {
+      const depths = document.getElementById('depths');
+      window.scrollTo({ top: depths.offsetTop + depths.offsetHeight * 0.45, behavior: 'instant' });
+    });
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-depths.png`) });
+    await page.locator('#doors').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-doors.png`) });
+    await page.locator('.foot').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-full.png`), fullPage: true });
   });
 });

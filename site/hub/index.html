@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/hub.css?v=8">
+<link rel="stylesheet" href="/css/hub.css?v=9">
 <link rel="stylesheet" href="/css/stage.css?v=3">
 <link rel="stylesheet" href="/css/agc.css?v=6">
 <link rel="manifest" href="/manifest.json?v=4">
@@ -81,15 +81,21 @@
     <div class="hero-glow" aria-hidden="true"></div>
 
     <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>One living world · six destinations</p>
-      <h1 id="world-title">Every world begins with a game.</h1>
-      <p class="lede">Search the whole archive, ask the intelligence core, meet the players in the lounge, enter the arena, switch on every console generation and read every line of dialogue. It is one page, one atmosphere, one door after another.</p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span>Seven ways into one world</p>
+      <h1 id="world-title"><span class="w" style="--i:0"><i>Every</i></span> <span class="w" style="--i:1"><i>world</i></span> <span class="w" style="--i:2"><i>begins</i></span> <span class="w" style="--i:3"><i>with</i></span> <span class="w" style="--i:4"><i>a</i></span> <span class="w" style="--i:5"><i>game.</i></span></h1>
+      <p class="lede">Search the whole archive, ask Petros AI, meet the players in the lounge, enter the arena, switch on every console generation and read every line of dialogue. It is one page, one atmosphere, one door after another.</p>
       <div class="hero-actions">
         <a class="cta" href="#stage">
           <span>Enter the world</span>
           <i aria-hidden="true">→</i>
         </a>
-        <span class="hero-hint">Scroll, or jump straight in</span>
+        <span class="hero-hint">Scroll, or search the world above</span>
+      </div>
+      <div class="world-facts glass" aria-label="The world right now">
+        <div class="fact"><span>Local time</span><b id="worldClock" class="tnum">--:--</b></div>
+        <div class="fact"><span>Your access</span><b id="worldAccess">Guest</b></div>
+        <div class="fact"><span>Ways in</span><b id="worldDoors" class="tnum">07</b></div>
+        <div class="fact"><span>The archive</span><b id="worldServer">Reading</b></div>
       </div>
     </div>
 
@@ -116,10 +122,185 @@
     <div class="stage" id="stage" aria-label="AIGAMERIA destinations"></div>
   </div>
 
+  <!-- The world's own line, written by the modules the engine registers. -->
+  <div class="worldline" id="worldlineBox" aria-hidden="true"><div class="worldline-track" id="worldline"></div></div>
+
+  <!-- The rule of the world: the page says what it is and what it is not. -->
+  <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+    <div class="manifesto-inner">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>The world's own rule</p>
+      <h2 class="manifesto-title" id="manifesto-title">
+        <span class="fill-line" data-fill>This is not a shelf of apps.</span>
+        <span class="fill-line" data-fill>It is one world that answers the name you give it.</span>
+        <span class="fill-line" data-fill>Search it, ask it, or step through a door.</span>
+      </h2>
+      <p class="manifesto-foot">Nothing here is a mock feed. The archive is read from AIGAMERIA's own server, the lock state is your account's own, and every door opens what it says it opens.</p>
+    </div>
+  </section>
+
+  <!-- Three depths: the page under the page, read by the scroll. -->
+  <section class="depths" id="depths" aria-labelledby="depths-title">
+    <div class="depths-pin">
+      <div class="depths-stage">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Beneath the surface</p>
+        <h2 class="depths-title" id="depths-title">One page, three depths.</h2>
+        <div class="depth-stages">
+          <article class="depth is-on" data-depth="0">
+            <span class="depth-num">01 — Name</span>
+            <h3>Give the world a name.</h3>
+            <p>Type a game into the world search, or say a title the archive has never heard. The world answers the name, not a menu.</p>
+            <div class="depth-actions"><button class="line-link" type="button" data-world-search>Open the search <i aria-hidden="true">→</i></button></div>
+          </article>
+          <article class="depth" data-depth="1" aria-hidden="true">
+            <span class="depth-num">02 — Read</span>
+            <h3>Let the core read it.</h3>
+            <p>Petros AI reads the game's field log with you, in your language, on the page and in the coach's room.</p>
+            <div class="depth-actions"><a class="line-link" href="/ai/">Enter Petros AI <i aria-hidden="true">→</i></a></div>
+          </article>
+          <article class="depth" data-depth="2" aria-hidden="true">
+            <span class="depth-num">03 — Enter</span>
+            <h3>Step into the wall.</h3>
+            <p>The console wall starts with the makers and carries their own mark into every generation that still switches on.</p>
+            <div class="depth-actions"><a class="line-link" href="/ai/console.html">Enter the console wall <i aria-hidden="true">→</i></a></div>
+          </article>
+        </div>
+        <div class="depth-rail" aria-hidden="true"><span id="depthNum">01</span><i><b id="depthBar"></b></i><span>03</span></div>
+      </div>
+      <div class="depths-hud" aria-hidden="true">
+        <svg viewBox="0 0 360 360" fill="none">
+          <circle class="orbit orbit--a" cx="180" cy="180" r="150"/>
+          <circle class="orbit orbit--b" cx="180" cy="180" r="98"/>
+          <circle class="orbit orbit--c" cx="180" cy="180" r="46"/>
+          <g class="depth-node is-on" data-hud="0"><circle cx="180" cy="30" r="9"/><path d="M180 39V138"/><circle cx="180" cy="146" r="4"/></g>
+          <g class="depth-node" data-hud="1"><circle cx="300" cy="180" r="9"/><path d="M291 180H84"/><circle cx="76" cy="180" r="4"/></g>
+          <g class="depth-node" data-hud="2"><circle cx="180" cy="330" r="9"/><path d="M180 321V222"/><circle cx="180" cy="214" r="4"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seven doors: every capability is a different room of the same world. -->
+  <section class="doors" id="doors" aria-labelledby="doors-title">
+    <div class="doors-head">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>Seven doors · one world</p>
+      <h2 class="doors-title" id="doors-title">There is more than one way in.</h2>
+      <p class="doors-lede">Each door opens a different room of the same world: the people, the coach, the arena, the consoles, the words under the game, your own profile and the search that reaches all of them.</p>
+    </div>
+    <ol class="door-field" id="doorField">
+      <li class="door" data-door="social">
+        <a class="door-link" href="/social/">
+          <span class="door-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.4 5.2a3 3 0 0 1 0 5.6M17.6 14.2a4.6 4.6 0 0 1 3 4.8"/></svg></span>
+          <span class="door-copy">
+            <span class="door-no">01 — Social</span>
+            <h3 class="door-title">The people.</h3>
+            <span class="door-text">Rooms, players, clubs and posts from the AIGAMERIA social backend. Guests meet the sign-in first; members walk straight into the rooms.</span>
+          </span>
+          <span class="door-foot">
+            <span class="door-state" data-member="Rooms, players and clubs" data-guest="Sign in to open">Rooms, players and clubs</span>
+            <span class="cta door-cta"><span class="door-cta-label" data-member="Open Social" data-guest="Sign in">Open Social</span><i aria-hidden="true">→</i></span>
+          </span>
+        </a>
+      </li>
+
+      <li class="door" data-door="coach">
+        <a class="door-link" href="/coach/">
+          <span class="door-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13v-1a7 7 0 0 1 14 0v1"/><rect x="3.5" y="12.5" width="3.5" height="6" rx="1.5"/><rect x="17" y="12.5" width="3.5" height="6" rx="1.5"/><path d="M19 18.5v.5a2.5 2.5 0 0 1-2.5 2.5H13"/></svg></span>
+          <span class="door-copy">
+            <span class="door-no">02 — Coach</span>
+            <h3 class="door-title">The core that answers.</h3>
+            <span class="door-text">Petros AI reads the game with you in the coaching room: guidance, live coaching and a voice that answers in your language.</span>
+          </span>
+          <span class="door-foot">
+            <span class="door-state">Petros AI · coaching</span>
+            <span class="cta door-cta"><span class="door-cta-label">Enter the coach</span><i aria-hidden="true">→</i></span>
+          </span>
+        </a>
+      </li>
+
+      <li class="door" data-door="arena">
+        <a class="door-link" href="/arena/">
+          <span class="door-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0Z"/><path d="M8 5.5H5.5a2.5 2.5 0 0 0 2.5 4M16 5.5h2.5a2.5 2.5 0 0 1-2.5 4M12 12v4M8.5 19.5h7M10 16h4v3.5h-4Z"/></svg></span>
+          <span class="door-copy">
+            <span class="door-no">03 — Arena</span>
+            <h3 class="door-title">The competition.</h3>
+            <span class="door-text">Matches, tournaments and rankings under one roof. Guests meet the sign-in first; members enter the arena and find their standing.</span>
+          </span>
+          <span class="door-foot">
+            <span class="door-state" data-member="Matches and tournaments" data-guest="Sign in to open">Matches and tournaments</span>
+            <span class="cta door-cta"><span class="door-cta-label" data-member="Enter Arena" data-guest="Sign in">Enter Arena</span><i aria-hidden="true">→</i></span>
+          </span>
+        </a>
+      </li>
+
+      <li class="door" data-door="consoles">
+        <a class="door-link" href="/ai/console.html">
+          <span class="door-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="11" rx="3"/><path d="M8 20h8M12 17v3M8.5 10.5v2M7.5 11.5h2M15.5 11.5h.01M16.5 12.5h.01"/></svg></span>
+          <span class="door-copy">
+            <span class="door-no">04 — Consoles</span>
+            <h3 class="door-title">Every generation, still on.</h3>
+            <span class="door-text">PlayStation, Xbox, Nintendo, SEGA, Atari, Steam and the makers' own marks, carried from the first generation to the one still switched on.</span>
+          </span>
+          <span class="door-foot">
+            <span class="door-state">Makers and generations</span>
+            <span class="cta door-cta"><span class="door-cta-label">Enter the console wall</span><i aria-hidden="true">→</i></span>
+          </span>
+        </a>
+      </li>
+
+      <li class="door" data-door="subtitles">
+        <button class="door-link" type="button" data-open-game-sub>
+          <span class="door-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h4M13 10h4M7 14h6M15 14h2"/></svg></span>
+          <span class="door-copy">
+            <span class="door-no">05 — Subtitles</span>
+            <span class="door-title">The words under the game.</span>
+            <span class="door-text">In-game dialogue becomes a readable subtitle, line by line, as it is spoken. Open Game Sub to read it or listen to it live.</span>
+          </span>
+          <span class="door-foot">
+            <span class="door-state">English → Persian · live</span>
+            <span class="cta door-cta"><span class="door-cta-label">Open Game Sub</span><i aria-hidden="true">→</i></span>
+          </span>
+        </button>
+      </li>
+
+      <li class="door" data-door="profile">
+        <button class="door-link" type="button" data-ag-profile>
+          <span class="door-glyph door-glyph--face" aria-hidden="true"><span class="door-face">?</span></span>
+          <span class="door-copy">
+            <span class="door-no">06 — Profile</span>
+            <span class="door-title">Your own room.</span>
+            <span class="door-text">Your account, your ten game avatars, your wallet and your password, kept by AIGAMERIA on this device and in the account.</span>
+          </span>
+          <span class="door-foot">
+            <span class="door-state" data-member="Signed in" data-guest="Not signed in">Not signed in</span>
+            <span class="cta door-cta"><span class="door-cta-label" data-member="Open your profile" data-guest="Sign in">Sign in</span><i aria-hidden="true">→</i></span>
+          </span>
+        </button>
+      </li>
+
+      <li class="door" data-door="search">
+        <button class="door-link" type="button" data-world-search>
+          <span class="door-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="6.3"/><path d="m15.5 15.5 4.4 4.4"/></svg></span>
+          <span class="door-copy">
+            <span class="door-no">07 — Search</span>
+            <span class="door-title">The field that reaches everything.</span>
+            <span class="door-text">One field asks the archive, the rooms, the arena, the console catalog and Petros AI together. It opens the world search at the top of the page.</span>
+          </span>
+          <span class="door-foot">
+            <span class="door-state" id="doorSearchState">The world's own search</span>
+            <span class="cta door-cta"><span class="door-cta-label">Search the world</span><i aria-hidden="true">→</i></span>
+          </span>
+        </button>
+      </li>
+    </ol>
+  </section>
+
 </main>
 
 <footer class="foot">
-  <span class="wordmark">AIGAMERIA</span>
+  <div class="foot-head">
+    <span class="wordmark">AIGAMERIA</span>
+    <p>One living world — built from the games the server keeps, the people in the rooms and the doors on this page.</p>
+  </div>
   <nav aria-label="All AIGAMERIA destinations">
     <a href="#games">Games</a>
     <a href="/ai/">Petros AI</a>
@@ -133,7 +314,7 @@
 <div id="boot" class="boot" role="status"><span class="wordmark">AIGAMERIA</span><em>One living world</em></div>
 
 <script src="/js/stage.js?v=3" defer></script>
-<script type="module" src="/js/app.js?v=4"></script>
+<script type="module" src="/js/app.js?v=5"></script>
 <script src="/js/agc.js?v=4" defer></script>
 <script src="/js/account.js?v=5" defer></script>
 </body>

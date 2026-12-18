@@ -735,3 +735,810 @@ img, video, svg { display: block; max-width: 100%; }
   .reveal-active .hero-copy > * { opacity: 1; transform: none; }
   .film, .film-clip { transition: none; }
 }
+
+
+/* ==========================================================================
+   THE LIVING WORLD — the homepage's own motion, depth and doors.
+   Original AIGAMERIA work. The scroll-fill, pinned-stage hold map, masked
+   marquee and door tilt are adapted from patterns studied in Lumen and VOLT Arc
+   (MIT, Copyright 2026 MiddleSugar7000, https://github.com/MiddleSugar7000/
+   lumen-saas-landing-page-template and volt-arc-landing-page-template) and
+   from the scroll choreography of adrianhajdin/gsap_macbook_landing. The
+   implementation below is native HTML, CSS and JavaScript: no framework, no
+   GSAP and no new files. See docs/homepage/SOURCES.md for the licence record.
+   ========================================================================== */
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------- the header -- */
+
+.hdr.is-solid {
+  background:
+    linear-gradient(180deg, rgba(5, 8, 15, 0.96), rgba(5, 8, 15, 0.82) 76%, rgba(5, 8, 15, 0.54));
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ------------------------------------------------------------- the entrance -- */
+
+/* The title arrives word by word from below its own line; no word is read
+   before it has settled. The title itself is never hidden, so the words are
+   the only thing the entrance owns. */
+.hero h1 .w {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+  vertical-align: bottom;
+}
+.hero h1 .w > i { display: inline-block; font-style: inherit; }
+.reveal-active .hero-copy > h1 { opacity: 1; transform: none; transition: none; }
+.reveal-active .hero h1 .w > i {
+  transform: translate3d(0, 112%, 0) rotate(2deg);
+  opacity: 0;
+  transition:
+    transform 0.7s var(--spring-out),
+    opacity 0.5s ease;
+  transition-delay: calc(var(--i, 0) * 32ms + 20ms);
+}
+.reveal-active .hero.is-in h1 .w > i { transform: none; opacity: 1; }
+.reveal-active .hero-copy > *:nth-child(5) { transition-delay: 0.34s; }
+
+/* The world right now: four true readings of this page, never invented. */
+.world-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: clamp(24px, 4vh, 40px);
+  padding: 6px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.fact {
+  display: grid;
+  gap: 5px;
+  padding: 10px 16px;
+  min-width: 0;
+}
+.fact + .fact { border-left: 1px solid var(--line); }
+.fact span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.fact b {
+  font-size: clamp(13px, 1.3vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------- the world line -- */
+
+/* The real module titles the engine registered, read once more in a line. It
+   is decoration behind a screen reader, never a second link. */
+.worldline {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0.66), rgba(8, 13, 24, 0.82));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.worldline-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: worldlineRun 46s linear infinite;
+}
+.worldline:hover .worldline-track { animation-play-state: paused; }
+.worldline-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 36px);
+  padding-right: clamp(18px, 2.6vw, 36px);
+}
+.worldline-word {
+  font-family: var(--font-brand);
+  font-size: clamp(17px, 2vw, 28px);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(238, 244, 255, 0.46);
+}
+.worldline-dot {
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cool);
+  box-shadow: 0 0 16px rgba(143, 220, 255, 0.7);
+  opacity: 0.76;
+}
+@keyframes worldlineRun { to { transform: translate3d(-50%, 0, 0); } }
+
+/* --------------------------------------------------------------- the rule -- */
+
+.manifesto {
+  position: relative;
+  z-index: 2;
+  overflow: clip;
+  padding: clamp(96px, 15vh, 190px) var(--shell-pad);
+  background:
+    radial-gradient(70% 60% at 14% 8%, rgba(78, 141, 255, 0.12), transparent 68%),
+    linear-gradient(180deg, rgba(5, 7, 13, 0.9), rgba(8, 13, 24, 0.98));
+}
+.manifesto-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(18px, 3vh, 30px);
+}
+.manifesto-title {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-brand);
+  font-size: clamp(1.75rem, 4.1vw, 4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* Each line is dim until the reader's scroll has passed it. The default is
+   written, so a page without script — or a full-page capture — still reads. */
+.fill-line {
+  display: block;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+  background: linear-gradient(90deg, var(--frost) 50%, rgba(238, 244, 255, 0.17) 50%);
+  background-size: 200% 100%;
+  background-position: var(--fill, 0%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.fill-line + .fill-line { margin-top: 0.1em; }
+.manifesto-foot {
+  margin: 0;
+  max-width: 62ch;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  line-height: 1.7;
+  color: rgba(238, 244, 255, 0.6);
+}
+
+/* ------------------------------------------------------------- the depths -- */
+
+/* A pinned stage, read by the scroll: no scroll-jacking, no script required
+   for the page to end. The section is tall on the page; its frame sticks to
+   the viewport while the three depths pass through. */
+.depths {
+  position: relative;
+  z-index: 2;
+  height: 240vh;
+  overflow: clip;
+  background:
+    radial-gradient(80% 70% at 76% 34%, rgba(78, 141, 255, 0.18), transparent 70%),
+    radial-gradient(60% 50% at 18% 72%, rgba(255, 189, 114, 0.09), transparent 72%),
+    linear-gradient(180deg, #060a13 0%, #05070d 56%, #070b15 100%);
+}
+.depths-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 34vw);
+  align-items: center;
+  gap: clamp(20px, 5vw, 72px);
+  padding: calc(var(--header-h) + 14px) var(--shell-pad) 26px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.depths-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.6px, transparent 0.6px);
+  background-size: 24px 24px;
+  opacity: 0.35;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 40% 46%, #000, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 70% at 40% 46%, #000, transparent 78%);
+}
+.depths-pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 7, 13, 0.84) 0%, rgba(5, 7, 13, 0.36) 56%, rgba(5, 7, 13, 0.7) 100%),
+    linear-gradient(180deg, rgba(5, 7, 13, 0.64) 0%, transparent 30%, rgba(5, 7, 13, 0.9) 100%);
+}
+.depths-stage { position: relative; max-width: 760px; }
+.depths-title {
+  margin: 0 0 clamp(16px, 3vh, 30px);
+  max-width: 17ch;
+  font-family: var(--font-brand);
+  font-size: clamp(1.8rem, 4vw, 3.7rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.depth-stages {
+  position: relative;
+  min-height: clamp(228px, 31vh, 320px);
+}
+.depth {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 28px, 0);
+  filter: blur(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.7s var(--spring-out),
+    transform 0.9s var(--spring-out),
+    filter 0.7s ease,
+    visibility 0s linear 0.9s;
+}
+.depth.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.depth-num {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cool);
+}
+.depth h3 {
+  margin: 0;
+  font-family: var(--font-brand);
+  font-size: clamp(1.35rem, 2.7vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--frost);
+}
+.depth p {
+  margin: 0;
+  max-width: 48ch;
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  line-height: 1.68;
+  color: rgba(238, 244, 255, 0.72);
+}
+.depth-actions { margin-top: 6px; }
+
+/* A hairline action, never a boxed button. */
+.line-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: rgba(238, 244, 255, 0.82);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.3s ease, transform 0.6s var(--spring-out);
+}
+.line-link i {
+  font-style: normal;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.6s var(--spring-out);
+}
+.line-link:hover, .line-link:focus-visible { color: var(--frost); }
+.line-link:hover i, .line-link:focus-visible i { transform: translateX(5px); }
+.line-link:active { transform: translateY(1px); }
+
+.depth-rail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(18px, 3vh, 28px);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.depth-rail i {
+  flex: 1;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line);
+}
+.depth-rail b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cool), var(--amber));
+  transform-origin: left center;
+  transform: scaleX(0.333);
+  transition: transform 0.8s var(--spring-out);
+}
+
+/* The world instrument beside the three depths: three orbits that light with
+   the depth in force. Pure decoration, behind a screen reader. */
+.depths-hud {
+  position: relative;
+  align-self: stretch;
+  min-height: 300px;
+  pointer-events: none;
+}
+.depths-hud svg {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(100%, 420px);
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  overflow: visible;
+  animation: instrumentTurn 80s linear infinite;
+}
+@keyframes instrumentTurn { to { transform: rotate(360deg); } }
+.depths-hud .orbit {
+  stroke: rgba(143, 220, 255, 0.14);
+  stroke-width: 1;
+  stroke-dasharray: 3 9;
+}
+.depths-hud .orbit--b { stroke: rgba(143, 220, 255, 0.2); stroke-dasharray: 1 5; }
+.depths-hud .orbit--c { stroke: rgba(143, 220, 255, 0.28); stroke-dasharray: none; }
+.depth-node { opacity: 0.22; transition: opacity 0.7s ease; }
+.depth-node circle {
+  fill: #071323;
+  stroke: rgba(143, 220, 255, 0.48);
+  stroke-width: 1.4;
+  transition: fill 0.6s ease, stroke 0.6s ease;
+}
+.depth-node path { stroke: rgba(143, 220, 255, 0.3); stroke-width: 1; }
+.depth-node.is-on { opacity: 1; }
+.depth-node.is-on circle {
+  fill: var(--cool);
+  stroke: var(--frost);
+  filter: drop-shadow(0 0 14px rgba(143, 220, 255, 0.7));
+}
+
+/* -------------------------------------------------------------- the doors -- */
+
+.doors {
+  position: relative;
+  z-index: 2;
+  overflow: clip;
+  padding: clamp(92px, 13vh, 176px) var(--shell-pad);
+  background:
+    radial-gradient(70% 55% at 86% 6%, rgba(143, 220, 255, 0.1), transparent 68%),
+    radial-gradient(60% 50% at 10% 96%, rgba(255, 189, 114, 0.07), transparent 70%),
+    linear-gradient(180deg, rgba(5, 7, 13, 0.96), rgba(7, 12, 22, 0.99));
+}
+.doors-head {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 880px;
+  margin: 0 auto clamp(32px, 6vh, 62px);
+  text-align: center;
+}
+.doors-head .eyebrow { margin: 0; }
+.doors-title {
+  margin: 0;
+  max-width: 19ch;
+  font-family: var(--font-brand);
+  font-size: clamp(1.8rem, 4.1vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.doors-lede {
+  margin: 0;
+  max-width: 64ch;
+  font-size: clamp(0.95rem, 1.22vw, 1.1rem);
+  line-height: 1.7;
+  color: rgba(238, 244, 255, 0.68);
+}
+
+/* The doors pack like tetrominoes at each width; none is a clone of another. */
+.door-field {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: clamp(12px, 1.8vw, 22px);
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0;
+}
+.door { position: relative; display: flex; min-width: 0; min-height: clamp(250px, 30vh, 330px); }
+.door[data-door="social"] { grid-column: span 7; }
+.door[data-door="coach"] { grid-column: span 5; }
+.door[data-door="arena"] { grid-column: span 4; }
+.door[data-door="consoles"] { grid-column: span 8; }
+.door[data-door="subtitles"] { grid-column: span 5; }
+.door[data-door="profile"] { grid-column: span 3; }
+.door[data-door="search"] { grid-column: span 4; }
+
+.door-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(18px, 2.3vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.07), transparent 52%),
+    linear-gradient(158deg, rgba(18, 31, 54, 0.7), rgba(8, 14, 26, 0.88) 56%, rgba(6, 10, 18, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 24px 62px rgba(0, 0, 0, 0.32);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 0.65s var(--spring-out),
+    translate 0.65s var(--spring-out),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  will-change: transform;
+}
+.door-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.72;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(143, 220, 255, 0.16), transparent 56%);
+  transition: opacity 0.45s ease;
+}
+.door-link::after { content: none; }
+.door-link[data-locked="1"]::after { content: none; }
+.door:hover .door-link,
+.door:focus-within .door-link {
+  translate: 0 -4px;
+  border-color: rgba(143, 220, 255, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 32px 82px rgba(0, 0, 0, 0.44),
+    0 0 46px rgba(143, 220, 255, 0.1);
+}
+.door.is-locked .door-link {
+  border-color: rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.035), transparent 52%),
+    linear-gradient(158deg, rgba(14, 23, 40, 0.56), rgba(8, 13, 24, 0.82) 56%, rgba(6, 10, 18, 0.94));
+}
+.door.is-locked .door-glyph { opacity: 0.62; }
+
+.door-glyph {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 48% 52% 50% 50% / 52% 46% 54% 48%;
+  border: 1px solid rgba(143, 220, 255, 0.28);
+  background: linear-gradient(145deg, rgba(143, 220, 255, 0.16), rgba(78, 141, 255, 0.06));
+  color: var(--cool);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 26px rgba(0, 0, 0, 0.26);
+}
+.door-glyph svg { width: 26px; height: 26px; }
+.door-glyph--face {
+  font-family: var(--font-brand);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--frost);
+}
+.door-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.door-no {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.door-title {
+  display: block;
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--font-brand);
+  font-size: clamp(1.25rem, 2.1vw, 2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--frost);
+  text-wrap: balance;
+}
+.door-text {
+  display: block;
+  margin: 0;
+  max-width: 48ch;
+  font-size: 14px;
+  line-height: 1.62;
+  color: rgba(238, 244, 255, 0.68);
+}
+.door-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.door-state {
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+  max-width: 24ch;
+}
+.door .cta { width: min(340px, 100%); flex: none; }
+.door-cta { pointer-events: none; }
+.door-link:focus-visible { outline-offset: 6px; }
+
+/* The wider doors carry their type larger; the narrower ones keep their weight. */
+.door[data-door="social"] .door-title,
+.door[data-door="consoles"] .door-title { font-size: clamp(1.5rem, 2.6vw, 2.4rem); max-width: 13ch; }
+.door[data-door="profile"] .door-title { max-width: 8ch; }
+
+/* ----------------------------------------------------------------- footer -- */
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(24px, 3.6vh, 44px);
+  padding: clamp(42px, 7vh, 82px) var(--shell-pad) calc(32px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(70% 60% at 12% 100%, rgba(78, 141, 255, 0.09), transparent 70%),
+    linear-gradient(180deg, rgba(5, 7, 13, 0.84), rgba(4, 6, 11, 0.99));
+}
+.foot-head { display: grid; gap: 12px; min-width: 0; }
+.foot-head .wordmark {
+  font-family: var(--font-brand);
+  font-size: clamp(2.2rem, 5.4vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.foot-head p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  line-height: 1.68;
+  color: rgba(238, 244, 255, 0.56);
+}
+.foot nav {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 18px);
+  width: 100%;
+  justify-content: stretch;
+}
+.foot a, .foot button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: rgba(238, 244, 255, 0.62);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.3s ease, transform 0.5s var(--spring-out);
+}
+.foot a:hover, .foot button:hover {
+  color: var(--frost);
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+.foot a:active, .foot button:active { transform: translateY(0); }
+
+/* ------------------------------------------------------------- responsive -- */
+
+@media (max-width: 1100px) {
+  .door-field { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .door[data-door="social"] { grid-column: span 4; }
+  .door[data-door="coach"] { grid-column: span 2; }
+  .door[data-door="arena"] { grid-column: span 2; }
+  .door[data-door="consoles"] { grid-column: span 4; }
+  .door[data-door="subtitles"] { grid-column: span 3; }
+  .door[data-door="profile"] { grid-column: span 3; }
+  .door[data-door="search"] { grid-column: span 6; }
+  .door[data-door="coach"] .door-text,
+  .door[data-door="arena"] .door-text { display: none; }
+  .door[data-door="coach"] .door-title,
+  .door[data-door="arena"] .door-title { max-width: 12ch; }
+  .depths-pin { grid-template-columns: minmax(0, 1fr) minmax(200px, 30vw); }
+  .foot nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .world-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact { padding: 9px 12px; }
+  .fact:nth-child(3) { border-left: 0; }
+  .fact:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .fact b { font-size: 13px; }
+  .manifesto { padding: 84px var(--shell-pad) 92px; }
+  .manifesto-title { font-size: clamp(1.7rem, 7.6vw, 2.7rem); max-width: 20ch; }
+  .manifesto-foot { font-size: 14px; }
+
+  .worldline { padding: 16px 0; }
+  .worldline-word { font-size: 15px; }
+  .worldline-dot { width: 4px; height: 4px; }
+
+  .depths { height: 210vh; }
+  .depths-pin {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(var(--header-h) + 10px) var(--shell-pad) 22px;
+    min-height: 0;
+  }
+  .depths-title { font-size: clamp(1.7rem, 7.2vw, 2.5rem); margin-bottom: 14px; }
+  .depths-hud { display: none; }
+  .depth-stages { min-height: clamp(240px, 34vh, 300px); }
+  .depth h3 { font-size: clamp(1.3rem, 5.6vw, 1.7rem); }
+  .depth p { font-size: 15px; }
+  .depth-rail { margin-top: 16px; }
+
+  .doors { padding: 84px 16px 96px; }
+  .doors-head { margin-bottom: 28px; }
+  .doors-title { font-size: clamp(1.7rem, 7.6vw, 2.6rem); }
+  .doors-lede { font-size: 14px; }
+  .door-field { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .door { min-height: 0; }
+  .door[data-door="social"] { grid-column: span 2; }
+  .door[data-door="coach"] { grid-column: span 1; }
+  .door[data-door="arena"] { grid-column: span 1; }
+  .door[data-door="consoles"] { grid-column: span 2; }
+  .door[data-door="subtitles"] { grid-column: span 1; }
+  .door[data-door="profile"] { grid-column: span 1; }
+  .door[data-door="search"] { grid-column: span 2; }
+  .door-link { padding: 16px; gap: 11px; border-radius: 22px; }
+  .door-glyph { width: 48px; height: 48px; }
+  .door-glyph svg { width: 22px; height: 22px; }
+  .door-glyph--face { font-size: 20px; }
+  .door-title { font-size: clamp(1.2rem, 5vw, 1.55rem); }
+  .door[data-door="social"] .door-title,
+  .door[data-door="consoles"] .door-title { font-size: clamp(1.4rem, 6vw, 1.85rem); }
+  .door-text { font-size: 12.5px; line-height: 1.55; }
+  .door[data-door="coach"] .door-text,
+  .door[data-door="arena"] .door-text,
+  .door[data-door="subtitles"] .door-text,
+  .door[data-door="profile"] .door-text { display: none; }
+  .door-foot { flex-direction: column; align-items: stretch; gap: 9px; }
+  .door-state { max-width: none; font-size: 8.5px; letter-spacing: 0.14em; }
+  .door .cta {
+    width: 100%;
+    min-height: 60px;
+    padding: 8px 8px 8px 16px;
+    gap: 10px;
+    font-size: 16px;
+  }
+  .door .cta i { width: 34px; height: 34px; font-size: 20px; }
+  .door[data-door="coach"] .door-cta-label,
+  .door[data-door="arena"] .door-cta-label { white-space: normal; }
+
+  .foot { padding: 36px var(--shell-pad) calc(28px + env(safe-area-inset-bottom)); gap: 22px; }
+  .foot-head .wordmark { font-size: clamp(2rem, 9vw, 3rem); }
+  .foot nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot a, .foot button { font-size: 14px; min-height: 48px; }
+}
+
+@media (max-width: 380px) {
+  .fact b { font-size: 12px; }
+  .door-link { padding: 14px; }
+  .door .cta { font-size: 16px; padding-left: 12px; gap: 8px; }
+  .door .cta i { width: 30px; height: 30px; font-size: 18px; }
+}
+
+/* A phone laid on its side has little height for a pinned stage: the three
+   depths are read in the page instead. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .depths { height: auto; }
+  .depths-pin { position: static; height: auto; min-height: 0; grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--header-h) + 8px); }
+  .depths-hud { display: none; }
+  .depth-stages { position: static; min-height: 0; display: grid; gap: 15px; margin-top: 12px; }
+  .depth { position: static; opacity: 1; visibility: visible; transform: none; filter: none; pointer-events: auto; }
+  .depth-rail { display: none; }
+}
+
+/* The same page, standing still, for a reader who asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-active .hero-copy > h1 { opacity: 1; transform: none; transition: none; }
+  .reveal-active .hero h1 .w > i {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+    transition-delay: 0s !important;
+  }
+  .worldline-track { animation: none !important; }
+  .worldline { -webkit-mask-image: none; mask-image: none; }
+  .worldline-group[aria-hidden="true"] { display: none; }
+  .depths { height: auto !important; }
+  .depths-pin {
+    position: static;
+    height: auto !important;
+    min-height: 0;
+    display: block;
+    padding: calc(var(--header-h) + 10px) var(--shell-pad) 28px;
+  }
+  .depths-pin::before, .depths-pin::after { display: none; }
+  .depth-stages { position: static; min-height: 0; display: grid; gap: 18px; }
+  .depth {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    filter: none;
+    pointer-events: auto;
+    transition: none;
+  }
+  .depths-hud, .depth-rail { display: none; }
+  .fill-line { background-position: 0% 0 !important; }
+  .depths-hud svg { animation: none !important; }
+  .door-link { transform: none !important; transition: none !important; }
+  .door:hover .door-link { translate: 0 0; }
+  .depth-rail b { transition: none; }
+}
