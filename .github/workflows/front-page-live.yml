@@ -1,0 +1,48 @@
+name: the front page on the server
+
+# The homepage (site/hub) was built and accepted on this branch. This puts only
+# the four files that are the front page on main — the console work already
+# committed on this branch goes nowhere near main — and then asks publish to
+# read main, so the server's front page is the new one and everything else on
+# the server stays what it was.
+
+on:
+  push:
+    branches:
+      - 'feat/one-living-world-homepage'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: front-page-to-main
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: put the front page on main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Only the four front page files go to main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --depth 1 origin main
+          git checkout -B front-page-live FETCH_HEAD
+          git checkout "$GITHUB_SHA" -- \
+            site/hub/index.html site/hub/hub.css site/hub/app.js site/hub/sw.js
+          if git diff --cached --quiet; then
+            echo 'the front page on main is already this one'
+            exit 0
+          fi
+          git commit -m 'feat: the front page becomes one living world, with seven real doors'
+          git push origin HEAD:main
+          echo 'main now holds the new front page, and only it'
+          gh workflow run publish.yml --ref main
