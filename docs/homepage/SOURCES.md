@@ -23,7 +23,7 @@ Three.js and no new runtime dependency were added. The console wall in
   destinations and Game Sub button are preserved, as are all element IDs the
   account, search and stage engines use.
 - **`site/hub/hub.css`** — the new homepage styles: native word masks, the facts
-  strip, the masked line, the scroll-fill rule, the sticky three-depth stage,
+  strip, the masked line, the scroll-fill rule, the pinned three-depth stage,
   the tetromino-sized door field and the footer. Every new animation has a
   `prefers-reduced-motion: reduce` rule; every new region is clipped to the page
   width so no section can scroll the page sideways.
