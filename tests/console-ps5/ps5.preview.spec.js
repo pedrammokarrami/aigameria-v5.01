@@ -50,7 +50,7 @@ test('the PlayStation 5 home is one living film with the chosen game at its size
     const grain = document.querySelector('.ps5-grain');
     return {
       count: tiles.length,
-      chosen: chosen ? chosen.dataset.app : null,
+      chosen: chosen ? chosen.dataset.game : null,
       chosenWidth: chosen ? Math.round(chosen.getBoundingClientRect().width) : 0,
       otherWidth: tiles[1] ? Math.round(tiles[1].getBoundingClientRect().width) : 0,
       chosenHeight: chosen ? Math.round(chosen.getBoundingClientRect().height) : 0,
@@ -107,7 +107,7 @@ test('the PlayStation 5 home is one living film with the chosen game at its size
     const style = getComputedStyle(art);
     const on = [...document.querySelectorAll('.ps5-ambient-art')].filter((layer) => layer.getAttribute('data-on') === '1');
     return {
-      app: chosen.dataset.app,
+      app: chosen.dataset.game,
       width: Math.round(chosen.getBoundingClientRect().width),
       border: style.borderTopWidth,
       radius: style.borderTopLeftRadius,
