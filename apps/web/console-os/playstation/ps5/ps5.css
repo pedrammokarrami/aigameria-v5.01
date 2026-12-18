@@ -681,12 +681,13 @@
   height: clamp(190px, 34vh, 330px);
   margin: 0 0 26px;
   border: 0;
-  border-radius: 0;
+  /* an organic leaf, not a banner: the cover dissolves into the page */
+  border-radius: 54% 46% 38% 62% / 22% 26% 74% 78%;
   background-size: cover;
-  background-position: center;
-  filter: saturate(0.84) contrast(1.05) brightness(0.9);
-  -webkit-mask-image: linear-gradient(180deg, #000 42%, rgba(0, 0, 0, 0.5) 76%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 42%, rgba(0, 0, 0, 0.5) 76%, transparent 100%);
+  background-position: center 28%;
+  filter: saturate(0.62) sepia(0.12) contrast(1.05) brightness(0.82);
+  -webkit-mask-image: linear-gradient(180deg, #000 52%, rgba(0, 0, 0, 0.55) 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 52%, rgba(0, 0, 0, 0.55) 80%, transparent 100%);
 }
 
 .ps5-details-title {
@@ -1071,11 +1072,13 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   border: 0;
-  border-radius: 0;
+  /* a pebble of art, never a tile in a grid of cards */
+  border-radius: 46% 54% 50% 50% / 24% 30% 70% 76%;
   overflow: hidden;
   background: transparent;
-  -webkit-mask-image: linear-gradient(180deg, #000 78%, rgba(0, 0, 0, 0.4) 94%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 78%, rgba(0, 0, 0, 0.4) 94%, transparent 100%);
+  filter: saturate(0.74) sepia(0.1) contrast(1.04);
+  -webkit-mask-image: linear-gradient(180deg, #000 84%, rgba(0, 0, 0, 0.5) 96%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 84%, rgba(0, 0, 0, 0.5) 96%, transparent 100%);
 }
 
 .ps5-store-art img {

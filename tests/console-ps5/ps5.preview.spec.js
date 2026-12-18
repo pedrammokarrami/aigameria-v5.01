@@ -173,8 +173,8 @@ test('the PlayStation 5 home is one living film with the chosen game at its size
   expect(store.hidden).toBe(false);
   expect(store.count).toBeGreaterThan(0);
   expect(store.artBorder, 'a shelf tile is its art, no frame').toBe('0px');
-  expect(store.artRadius, 'a shelf tile has no box radius').toBe('0px');
   expect(store.cardBackground, 'a shelf tile is not a card').toBe('rgba(0, 0, 0, 0)');
+  expect(store.artRadius, 'a shelf tile is an organic pebble, not a rectangle').not.toBe('0px');
   expect(store.grain).toContain('data:image/svg+xml');
   await page.screenshot({ path: path.join(SHOTS, `${project}-ps5-store.png`), animations: 'disabled' });
 
