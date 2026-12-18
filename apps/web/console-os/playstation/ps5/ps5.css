@@ -40,6 +40,12 @@
   font-family: inherit;
 }
 
+/* A layer the engine has not opened is not on screen, whatever its own
+   display is. */
+.ps5 [hidden] {
+  display: none !important;
+}
+
 .ps5 :is(button, input):focus-visible {
   outline: 1px solid rgba(205, 181, 143, 0.8);
   outline-offset: 5px;

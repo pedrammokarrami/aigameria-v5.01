@@ -66,6 +66,9 @@ test('the PlayStation 5 home is one living film with the chosen game at its size
       kickerSpacing: kickerStyle ? parseFloat(kickerStyle.letterSpacing) : 0,
       grain: grain ? getComputedStyle(grain).backgroundImage : '',
       layers: document.querySelectorAll('.ps5-ambient-art').length,
+      launchDisplay: getComputedStyle(document.querySelector('.ps5-launch')).display,
+      storeDisplay: getComputedStyle(document.querySelector('.ps5-storeview')).display,
+      searchDisplay: getComputedStyle(document.querySelector('.ps5-search')).display,
       first: tiles[0] ? tiles[0].dataset.game : '',
       second: tiles[1] ? tiles[1].dataset.game : '',
     };
@@ -75,6 +78,9 @@ test('the PlayStation 5 home is one living film with the chosen game at its size
   expect(home.count).toBeGreaterThanOrEqual(2);
   expect(home.chosen, 'a game is chosen').toBe(home.first);
   expect(home.layers, 'two film layers crossfade the world').toBe(2);
+  expect(home.launchDisplay, 'the launch layer waits until a game starts').toBe('none');
+  expect(home.storeDisplay, 'the store waits until it is opened').toBe('none');
+  expect(home.searchDisplay, 'the search waits until it is opened').toBe('none');
   expect(home.artBorder, 'the chosen art has no frame').toBe('0px');
   expect(home.artRadius, 'the chosen art has no box radius').toBe('0px');
   expect(home.chosenWidth, 'the chosen pane is an asymmetric strip').toBeGreaterThanOrEqual(160);
