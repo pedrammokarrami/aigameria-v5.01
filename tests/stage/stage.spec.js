@@ -670,22 +670,29 @@ test.describe('the finished page, pictured', () => {
     const dir = path.join(__dirname, 'shots');
     fs.mkdirSync(dir, { recursive: true });
     await open(page);
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(700);
     await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-entrance.png`) });
     await page.locator('.mod[data-app="games"]').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(800);
     await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-stage.png`) });
     await page.locator('.mod[data-app="coach"]').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(800);
     await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-modules.png`) });
     await page.locator('.mod[data-app="profile"]').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(800);
     await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-profile.png`) });
+    // walk the whole world once, as a visitor does, so every piece has arrived
+    const pieces = page.locator('.mod');
+    const count = await pieces.count();
+    for (let i = 0; i < count; i += 1) {
+      await pieces.nth(i).scrollIntoViewIfNeeded();
+      await page.waitForTimeout(140);
+    }
     await page.locator('.foot').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(450);
+    await page.waitForTimeout(900);
     // the fixed header stays at the top of the full-page picture
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-full.png`), fullPage: true });
   });
 });

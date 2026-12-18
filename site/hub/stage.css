@@ -342,6 +342,9 @@
   min-height: var(--row-h, 92px);
   padding: 10px clamp(14px, 1.8vw, 22px);
 }
+/* A one-row piece is a bar of glass, not a stage with art in it. */
+.mod[data-span$="x1"] .mod-media,
+.mod[data-span$="x1"] .mod-scrim { display: none; }
 .mod[data-span$="x1"] .mod-kicker,
 .mod[data-span$="x1"] .mod-lede,
 .mod[data-span$="x1"] .mod-state { display: none; }
@@ -352,15 +355,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.mod[data-span$="x1"] .mod-cta { flex: none; margin: 0; max-width: 62%; }
+.mod[data-span$="x1"] .mod-cta { flex: none; margin: 0; width: auto; max-width: none; }
 .mod[data-span$="x1"] .cta {
   width: auto;
   min-width: 0;
   padding: 6px 6px 6px clamp(12px, 1.4vw, 20px);
-  gap: 10px;
+  gap: 8px;
   font-size: 16px;
 }
-.mod[data-span$="x1"] .cta-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mod[data-span$="x1"] .cta-label { white-space: nowrap; overflow: visible; text-overflow: clip; }
 .mod[data-span$="x1"] .cta i { width: 40px; height: 40px; font-size: 20px; }
 
 /* A two-row piece is a compact block: the glyph, the name, the state and the
@@ -379,9 +382,12 @@
 .mod[data-span$="x2"] .mod-rank { top: 14px; left: 14px; padding: 5px 8px; font-size: 8.5px; }
 .mod[data-span$="x2"] .mod-scrim {
   background:
-    linear-gradient(184deg, rgba(5, 7, 13, 0.4) 0%, rgba(5, 7, 13, 0.72) 46%, rgba(5, 7, 13, 0.96) 100%),
-    radial-gradient(80% 70% at 18% 100%, rgba(var(--acc), 0.16), transparent 70%);
+    linear-gradient(184deg, rgba(5, 7, 13, 0.68) 0%, rgba(5, 7, 13, 0.86) 46%, rgba(5, 7, 13, 0.98) 100%),
+    radial-gradient(80% 70% at 18% 100%, rgba(var(--acc), 0.14), transparent 70%);
 }
+.mod[data-span="2x2"] .mod-cta { width: 100%; }
+.mod[data-span="2x2"] .cta { padding: 6px 6px 6px 10px; gap: 5px; }
+.mod[data-span="2x2"] .cta i { width: 30px; height: 30px; font-size: 16px; }
 .mod[data-span$="x2"] .mod-cta { margin-top: 1px; }
 
 /* a half-width phone piece is a vertical rectangle: the glyph stays small,
