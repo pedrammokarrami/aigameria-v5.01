@@ -152,16 +152,22 @@ test.describe('the stage', () => {
     }
   });
 
-  test('the modules are not all one size', async ({ page }) => {
+  test('the modules are all one size and one shape', async ({ page }) => {
     await open(page);
-    const areas = await page.locator('.mod').evaluateAll((nodes) =>
-      nodes.map((node) => {
-        const rect = node.getBoundingClientRect();
-        return Math.round(rect.width * rect.height);
-      })
+    const panes = await page.locator('.mod').evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        app: node.dataset.app,
+        size: node.dataset.size,
+        span: parseInt((node.style.gridColumn || '').replace(/[^0-9]/g, ''), 10),
+        rows: parseInt((node.style.gridRow || '').replace(/[^0-9]/g, ''), 10),
+      }))
     );
-    const distinct = new Set(areas);
-    expect(distinct.size, 'at least three different module sizes').toBeGreaterThanOrEqual(3);
+    expect(panes.length).toBe(6);
+    const breakpoint = await page.evaluate(() => window.AIGAMERIA.stage.breakpoint());
+    // every destination wears the same pane: no card is bigger than its neighbour
+    const pane = { wide: '6×2', mid: '3×2', phone: '2×2' }[breakpoint];
+    expect(new Set(panes.map((one) => one.size)), 'one size').toEqual(new Set(['2']));
+    expect(new Set(panes.map((one) => one.span + '×' + one.rows)), 'one shape').toEqual(new Set([pane]));
   });
 
   test('the primary control is one size across the whole page', async ({ page }) => {
@@ -271,8 +277,8 @@ test.describe('the layout learns', () => {
     const after = await page.locator('.mod').evaluateAll((nodes) => nodes.map((n) => n.dataset.app));
     expect(after[0], 'the most used destination leads').toBe('arena');
     expect(after[1]).toBe('console');
-    // the first module wears the widest shape the app offers it
-    await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('data-size', '1');
+    // the first module wears the one shape every module wears
+    await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('data-size', '2');
 
     // the history really survived the reload
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('aigameria.stage.usage.v1') || '{}'));
@@ -284,7 +290,7 @@ test.describe('the layout learns', () => {
     expect(cleared).toEqual({});
   });
 
-  test('using a module brings it to the lead, and its pane is wider', async ({ page }) => {
+  test('using a module brings it to the lead, and it keeps the one shape', async ({ page }) => {
     await open(page);
     // the module is a link to its own destination, so a click navigates away;
     // its recorded use is what the engine reads on the next visit
@@ -299,8 +305,8 @@ test.describe('the layout learns', () => {
     await page.waitForTimeout(900);
     const order = await page.locator('.mod').evaluateAll((nodes) => nodes.map((n) => n.dataset.app));
     expect(order[0], 'the used module leads').toBe('console');
-    // the leading pane wears the first shape the app offers it at this width:
-    // wide 6 columns at size 2, mid full width at size 1, phone 2 at size 1
+    // the leading pane wears the same one shape at this width:
+    // wide 6 columns, mid 3, phone 2, at size 2
     const shown = await page.evaluate(() => {
       const node = document.querySelector('.mod[data-app="console"]');
       return {
@@ -309,9 +315,9 @@ test.describe('the layout learns', () => {
         span: parseInt((node.style.gridColumn || '').replace(/[^0-9]/g, ''), 10),
       };
     });
-    const widest = { wide: { size: '2', span: 6 }, mid: { size: '1', span: 6 }, phone: { size: '1', span: 2 } }[shown.breakpoint];
-    expect(shown.size, 'the leading pane is its widest size').toBe(widest.size);
-    expect(shown.span, 'the leading pane spans its widest shape').toBe(widest.span);
+    const one = { wide: { size: '2', span: 6 }, mid: { size: '2', span: 3 }, phone: { size: '2', span: 2 } }[shown.breakpoint];
+    expect(shown.size, 'the leading pane keeps the one size').toBe(one.size);
+    expect(shown.span, 'the leading pane keeps the one shape').toBe(one.span);
   });
 
   test('clicking the leading module changes nothing under the pointer', async ({ page }) => {
@@ -482,8 +488,7 @@ test.describe('the layouts', () => {
     await expect(page.locator('.mod')).toHaveCount(6);
   });
 
-  test('every control is at least a thumb wide on a phone', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'desktop', 'touch targets are a phone measure');
+  test('every control is at least a thumb wide on a phone', async ({ page }) => {
     await open(page);
     const small = await page.locator('.mod .cta, #resetStage, .search-submit, .avatar').evaluateAll((nodes) =>
       nodes
