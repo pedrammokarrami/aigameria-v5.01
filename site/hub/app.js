@@ -234,17 +234,22 @@ if ('serviceWorker' in navigator) {
   function paintAccess() {
     const account = accountNow();
     const access = $('#worldAccess');
-    if (access) access.textContent = account ? account.name : 'Guest';
+    const accessText = account ? account.name : 'Guest';
+    if (access && access.textContent !== accessText) access.textContent = accessText;
 
     const profile = $('.mod[data-app="profile"]');
     if (profile) {
       const face = $('.mod-face', profile);
       const state = $('.mod-state', profile);
       const label = $('.cta-label', profile);
-      profile.classList.toggle('is-signed', !!account);
-      if (face) face.textContent = account ? account.initial : '?';
-      if (state) state.textContent = account ? (account.name || 'Signed in') : 'Not signed in';
-      if (label) label.textContent = account ? 'Your profile' : 'Sign in';
+      const signed = !!account;
+      if (profile.classList.contains('is-signed') !== signed) profile.classList.toggle('is-signed', signed);
+      const faceText = account ? account.initial : '?';
+      if (face && face.textContent !== faceText) face.textContent = faceText;
+      const stateText = account ? (account.name || 'Signed in') : 'Not signed in';
+      if (state && state.textContent !== stateText) state.textContent = stateText;
+      const labelText = account ? 'Your profile' : 'Sign in';
+      if (label && label.textContent !== labelText) label.textContent = labelText;
     }
   }
   paintAccess();

@@ -1,3 +1,5 @@
+// The live page in WebKit: the paint only writes what changed, so WebKit's
+// textContent never starts a mutation loop against the stage's observer.
 const { webkit, devices } = require('playwright');
 
 (async () => {

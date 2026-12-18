@@ -805,24 +805,26 @@
     mods.forEach(function (mod) {
       var locked = mod.def.access === 'member' && !isIn;
       /* always written as "1" or "0": an absent attribute is not "open" */
-      mod.el.setAttribute('data-locked', locked ? '1' : '0');
-      mod.lock.hidden = !locked;
+      var lockState = locked ? '1' : '0';
+      if (mod.el.getAttribute('data-locked') !== lockState) mod.el.setAttribute('data-locked', lockState);
+      if (mod.lock.hidden !== !locked) mod.lock.hidden = !locked;
       var label = mod.cta.querySelector('.cta-label');
       if (label) {
         var base = (mod.def.cta && mod.def.cta.label) || 'Enter ' + mod.def.title;
-        label.textContent = locked ? 'Sign in to open' : base;
+        var nextLabel = locked ? 'Sign in to open' : base;
+        if (label.textContent !== nextLabel) label.textContent = nextLabel;
       }
       if (mod.state && mod.def.state) {
         var words = locked ? mod.def.state.guest : mod.def.state.member;
         if (!words) words = '';
         if (mod.state.textContent !== words) mod.state.textContent = words;
-        mod.state.hidden = !words;
+        if (mod.state.hidden !== !words) mod.state.hidden = !words;
       }
       if (mod.face) {
-        mod.face.hidden = false;
-        if (!isIn) mod.face.textContent = '?';
+        if (mod.face.hidden) mod.face.hidden = false;
+        if (!isIn && mod.face.textContent !== '?') mod.face.textContent = '?';
       }
-      mod.el.classList.toggle('is-locked', locked);
+      if (mod.el.classList.contains('is-locked') !== locked) mod.el.classList.toggle('is-locked', locked);
     });
     return isIn;
   }
