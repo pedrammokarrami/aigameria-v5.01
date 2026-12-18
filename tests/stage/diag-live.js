@@ -1,5 +1,6 @@
 // The live page in WebKit: the paint only writes what changed, so WebKit's
 // textContent never starts a mutation loop against the stage's observer.
+// Run again against the deployed guarded readings.
 const { webkit, devices } = require('playwright');
 
 (async () => {
