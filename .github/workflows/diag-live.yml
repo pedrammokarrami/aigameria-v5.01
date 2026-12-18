@@ -1,0 +1,22 @@
+name: diag live
+
+on:
+  push:
+    paths:
+      - 'tests/stage/diag-live.js'
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run
+        working-directory: tests/stage
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node diag-live.js
