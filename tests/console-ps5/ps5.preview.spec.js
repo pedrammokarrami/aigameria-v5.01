@@ -82,7 +82,7 @@ test('the PlayStation 5 home is one living film with the chosen game at its size
   expect(home.storeDisplay, 'the store waits until it is opened').toBe('none');
   expect(home.searchDisplay, 'the search waits until it is opened').toBe('none');
   expect(home.artBorder, 'the chosen art has no frame').toBe('0px');
-  expect(home.artRadius, 'the chosen art has no box radius').toBe('0px');
+  expect(home.artRadius, 'the chosen art is one organic form, not a box').not.toBe('0px');
   expect(home.chosenWidth, 'the chosen pane is an asymmetric strip').toBeGreaterThanOrEqual(160);
   expect(home.otherWidth, 'an unchosen thumb is small').toBeLessThanOrEqual(72);
   expect(home.chosenWidth).toBeGreaterThan(home.otherWidth * 2);
@@ -125,7 +125,7 @@ test('the PlayStation 5 home is one living film with the chosen game at its size
   expect(picked.app).toBe(home.second);
   expect(picked.width, 'the chosen pane opens').toBeGreaterThanOrEqual(160);
   expect(picked.border).toBe('0px');
-  expect(picked.radius).toBe('0px');
+  expect(picked.radius, 'the opened form stays organic, never a card').not.toBe('0px');
   expect(picked.layersOn, 'one film layer is lit').toBe(1);
   expect(picked.cover, 'the chosen cover became the whole world').toContain('url(');
   expect(picked.title.length, 'the page names the game in its own voice').toBeGreaterThan(0);

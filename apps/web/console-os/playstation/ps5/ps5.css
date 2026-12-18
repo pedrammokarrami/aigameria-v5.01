@@ -62,15 +62,18 @@
 }
 
 /* The two art layers are the crossfade: one holds the game that was chosen,
-   the other takes the one now chosen, and the eye sees a form change. */
+   the other takes the one now chosen, and the eye sees a form change. The
+   game's colours are quieted to one warm film: no neon, and the cover's own
+   lettering falls outside the frame so the page's title is the only title. */
 .ps5-ambient-art {
   position: absolute;
   inset: -6%;
   background-size: cover;
   background-position: center 38%;
-  filter: saturate(0.64) contrast(1.06) brightness(0.6);
+  filter: saturate(0.34) sepia(0.16) contrast(1.08) brightness(0.5);
   opacity: 0;
-  transform: scale(1.05);
+  transform: scale(1.16);
+  transform-origin: 50% 0;
   transition:
     opacity 1.3s var(--ps5-ease),
     transform 2.4s var(--ps5-ease);
@@ -80,7 +83,7 @@
 
 .ps5-ambient-art[data-on="1"] {
   opacity: 0.94;
-  transform: scale(1);
+  transform: scale(1.12);
 }
 
 @keyframes ps5-film-drift {
@@ -346,8 +349,8 @@
 
 /* A destination is not a card. Unselected, it is a small organic thumb and a
    number. Chosen, its own form opens: the thumb widens into an asymmetric
-   strip that bleeds into the film, and its number grows to the size of a page
-   figure. The frame is never drawn. */
+   organic strip that bleeds into the film, and its number grows to the size of
+   a page figure. No frame, no box, no straight edge is ever drawn. */
 .ps5-tile {
   position: relative;
   flex: 0 0 auto;
@@ -377,7 +380,7 @@
   width: 100%;
   height: 56px;
   border: 0;
-  border-radius: 50% 50% 50% 50% / 58% 42% 58% 42%;
+  border-radius: 48% 52% 54% 46% / 56% 46% 54% 44%;
   overflow: hidden;
   background: #151516;
   box-shadow: none;
@@ -391,13 +394,17 @@
   mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
 }
 
+/* The art is cropped to its upper field, so the cover's own lettering never
+   competes with the page's title in the rail or under the strip. */
 .ps5-tile-art img {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
+  object-position: 50% 0;
+  transform: scale(1.24);
+  transform-origin: 50% 0;
   pointer-events: none;
-  transform: scale(1.01);
   transition: transform 1.2s var(--ps5-ease);
 }
 
@@ -439,13 +446,13 @@
 
 .ps5-tile.is-selected .ps5-tile-art {
   height: var(--ps5-strip-h);
-  border-radius: 0;
-  filter: none;
+  border-radius: 58% 42% 36% 64% / 26% 32% 68% 74%;
+  filter: saturate(0.72) contrast(1.04) brightness(0.88);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 78%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 78%, transparent 100%);
 }
 
-.ps5-tile.is-selected .ps5-tile-art img { transform: scale(1); }
+.ps5-tile.is-selected .ps5-tile-art img { transform: scale(1.2); }
 
 .ps5-tile.is-selected .ps5-tile-copy {
   top: 0;
@@ -649,9 +656,7 @@
   padding: calc(64px + env(safe-area-inset-top)) clamp(24px, 4vw, 54px) calc(28px + env(safe-area-inset-bottom)) clamp(64px, 8vw, 120px);
   border: 0;
   border-radius: 0;
-  background: linear-gradient(90deg, rgba(10, 10, 11, 0) 0%, rgba(10, 10, 11, 0.9) 14%, rgba(10, 10, 11, 0.98) 42%, var(--ps5-ink) 100%);
-  -webkit-backdrop-filter: blur(26px) saturate(130%);
-  backdrop-filter: blur(26px) saturate(130%);
+  background: linear-gradient(90deg, rgba(10, 10, 11, 0) 0%, rgba(10, 10, 11, 0.86) 16%, rgba(10, 10, 11, 0.98) 42%, var(--ps5-ink) 100%);
   box-shadow: none;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -975,11 +980,16 @@
 
 .ps5-hero-row::-webkit-scrollbar { display: none; }
 
+/* The other games in the store are named, not turned into a row of dots:
+   a small organic thumb and the title in micro type, no box around either. */
 .ps5-hero-card {
   position: relative;
   flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: auto;
+  height: auto;
   padding: 0;
   border: 0;
   background: none;
@@ -990,18 +1000,30 @@
 }
 
 .ps5-hero-card:hover,
-.ps5-hero-card:focus-visible { opacity: 1; transform: translateY(-3px); }
+.ps5-hero-card:focus-visible { opacity: 1; transform: translateY(-2px); }
 
 .ps5-hero-card img {
   display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50% 50% 50% 50% / 56% 44% 56% 44%;
+  width: 22px;
+  height: 22px;
+  border-radius: 48% 52% 54% 46% / 56% 46% 54% 44%;
   object-fit: cover;
-  filter: grayscale(0.4) brightness(0.88);
+  object-position: 50% 0;
+  filter: grayscale(0.45) brightness(0.86);
 }
 
-.ps5-hero-card span { display: none; }
+.ps5-hero-card span {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ps5-ash);
+}
+
+.ps5-hero-card:hover span,
+.ps5-hero-card:focus-visible span { color: var(--ps5-bone); }
 
 .ps5-store-shelf { padding-top: clamp(22px, 4vh, 40px); }
 
