@@ -1,0 +1,151 @@
+name: console art direction preview
+
+# The PlayStation 5 home, seen in a real browser under the new art direction:
+# one living film, no cards, and a form that changes when a game is chosen.
+# It runs here because a browser is what the device working on this page cannot
+# start. It never deploys and never touches main; it writes the screenshots and
+# the result back to the branch it ran on, so the picture is real rather than a
+# claim.
+
+on:
+  push:
+    branches:
+      - 'feat/console-art-direction'
+      - 'feat/one-living-world-homepage'
+    paths:
+      - 'apps/web/console-os/playstation/ps5/**'
+      - 'apps/web/game-library/**'
+      - 'tests/console-ps5/**'
+      - '.github/workflows/console-art-preview.yml'
+  pull_request:
+    paths:
+      - 'apps/web/console-os/playstation/ps5/**'
+      - 'tests/console-ps5/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: console-art-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: the PS5 home in a real browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          node --check apps/web/console-os/playstation/ps5/ps5.js
+          node --check apps/web/console-os/playstation/ps5/ps5-markup.js
+          node --check tests/console-ps5/serve.js
+          node --check tests/console-ps5/playwright.config.js
+          node --check tests/console-ps5/ps5.preview.spec.js
+          echo 'every script parses'
+
+      - name: Install Playwright and its browser
+        working-directory: tests/console-ps5
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: The PS5 preview
+        working-directory: tests/console-ps5
+        run: npx playwright test
+
+      - name: Keep the report and the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-art-preview
+          path: |
+            tests/console-ps5/report
+            tests/console-ps5/test-results
+            docs/console-art
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Write the evidence back to the branch
+        if: always() && github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          mkdir -p docs/console-art
+          if [ -f tests/console-ps5/report/results.json ]; then
+            node -e '
+              const report = require("./tests/console-ps5/report/results.json");
+              const rows = [];
+              const walk = (suite, project) => {
+                for (const spec of suite.specs || []) {
+                  for (const test of spec.tests || []) {
+                    for (const result of test.results || []) {
+                      rows.push({
+                        project: test.projectName || project || "",
+                        title: spec.title,
+                        status: result.status,
+                        ms: result.duration,
+                        error: (result.error && result.error.message) || "",
+                      });
+                    }
+                  }
+                }
+                for (const child of suite.suites || []) walk(child, project);
+              };
+              for (const suite of report.suites || []) walk(suite);
+              const failed = rows.filter((row) => row.status !== "passed");
+              const summary = {
+                ran: new Date().toISOString(),
+                run: process.env.GITHUB_RUN_ID || "",
+                passed: rows.length - failed.length,
+                failed: failed.length,
+                rows,
+              };
+              require("fs").writeFileSync("docs/console-art/preview.json", JSON.stringify(summary, null, 2));
+              for (const row of rows) console.log(`${row.status}\t${row.project}\t${row.title}`);
+              console.log("");
+              console.log(`${summary.passed} passed, ${summary.failed} not passed`);
+              if (summary.failed) process.exitCode = 1;
+            '
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/console-art
+          if git diff --cached --quiet; then
+            echo 'the evidence is already up to date'
+            exit 0
+          fi
+          git commit -m 'docs: the PS5 home under the new art direction [skip ci]'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+
+      - name: The result
+        if: always()
+        run: |
+          if [ -f docs/console-art/preview.json ]; then
+            {
+              echo '### The PS5 art direction preview'
+              echo ''
+              echo '| project | result | test |'
+              echo '| --- | --- | --- |'
+              node -e '
+                const summary = require("./docs/console-art/preview.json");
+                for (const row of summary.rows) {
+                  console.log(`| ${row.project} | ${row.status} | ${row.title.replace(/\|/g, "/")} |`);
+                }
+                console.log("");
+                console.log(`${summary.passed} passed, ${summary.failed} not passed`);
+                if (summary.failed) process.exitCode = 1;
+              '
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'the art direction report was not written' >> "$GITHUB_STEP_SUMMARY"
+          fi

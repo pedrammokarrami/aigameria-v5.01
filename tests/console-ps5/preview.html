@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlayStation 5 — art direction preview</title>
+<link rel="stylesheet" href="/apps/web/console-os/playstation/ps5/ps5.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0a0b; }
+  #root { position: fixed; inset: 0; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+  import { mountPs5 } from '/apps/web/console-os/playstation/ps5/ps5.js';
+  import { gamesFor } from '/apps/web/game-library/library.js';
+
+  const games = await gamesFor('ps5');
+  const entry = { id: 'ps5', name: 'PlayStation 5', os: 'ps5', label: 'PlayStation 5' };
+  window.__ps5 = mountPs5({
+    root: document.getElementById('root'),
+    entry,
+    games,
+    onLaunch() {},
+    onExit() {},
+  });
+</script>
+</body>
+</html>

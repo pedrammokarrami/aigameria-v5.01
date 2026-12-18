@@ -58,6 +58,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     launching: false,
     reduced: reducedMotion(),
     installed: readInstalled(games),
+    ambientSide: -1,
     storeTab: 'games',
     query: '',
     results: [],
@@ -122,9 +123,18 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     if (el.storeClock) el.storeClock.textContent = text;
   }
 
+  /* The chosen game's own artwork takes the whole world: the small tile leaves
+     its frame and becomes the full-bleed canvas, crossfading through two film
+     layers so the form changes without a cut. */
   function setAmbient(game) {
     const cover = covers.get(game.id) || coverFor(game, entry);
-    el.ambients.forEach((art) => { art.style.backgroundImage = `url("${cover}")`; });
+    const total = el.ambients.length || 1;
+    const next = (state.ambientSide + 1) % total;
+    state.ambientSide = next;
+    el.ambients.forEach((art, side) => {
+      if (side === next) art.style.backgroundImage = `url("${cover}")`;
+      art.setAttribute('data-on', side === next ? '1' : '0');
+    });
   }
 
   function select(index, { scroll = true } = {}) {
@@ -170,8 +180,15 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     if (scroll) {
       const tile = el.tiles.querySelectorAll('.ps5-tile')[next];
       if (tile) {
-        ignoreScrollUntil = performance.now() + 700;
+        ignoreScrollUntil = performance.now() + 1500;
         tile.scrollIntoView({ behavior: state.reduced ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+        // the pane changes its form while it scrolls: once the form has
+        // settled it is set in the middle with no cut to the eye
+        window.setTimeout(() => {
+          if (!state.active || state.overlay || state.index !== next) return;
+          const settled = el.tiles.querySelectorAll('.ps5-tile')[next];
+          if (settled) settled.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
+        }, 880);
       }
     }
     if (state.overlay === 'store') renderStore();
@@ -640,7 +657,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
 
   // --------------------------------------------------------------- startup
 
-  el.tiles.innerHTML = games.map((game) => tileMarkup(game, covers.get(game.id))).join('');
+  el.tiles.innerHTML = games.map((game, index) => tileMarkup(game, covers.get(game.id), index)).join('');
   updateClock();
   clockTimer = window.setInterval(updateClock, 20000);
   refreshRecent();
