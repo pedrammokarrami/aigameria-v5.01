@@ -109,7 +109,7 @@
       shapes: {
         wide: [[7, 3, 3], [5, 3, 2], [5, 2, 2]],
         mid: [[4, 3, 3], [4, 2, 2], [3, 2, 2]],
-        phone: [[2, 2, 3], [1, 2, 2], [1, 2, 2]],
+        phone: [[2, 2, 3], [2, 1, 2], [2, 1, 2]],
       },
       cta: { label: 'Open Game Sub', icon: '→' },
     },
@@ -144,7 +144,7 @@
       shapes: {
         wide: [[5, 4, 3], [3, 3, 2], [3, 2, 2]],
         mid: [[3, 3, 2], [3, 2, 2], [2, 2, 2]],
-        phone: [[2, 2, 3], [2, 1, 2], [2, 1, 1]],
+        phone: [[2, 2, 3], [2, 1, 2], [1, 1, 2]],
       },
       state: { member: 'Matches and tournaments', guest: 'Sign in to open' },
       cta: { label: 'Enter Arena', icon: '→', member: 'Enter Arena', guest: 'Sign in' },
@@ -162,7 +162,7 @@
       shapes: {
         wide: [[5, 4, 3], [4, 3, 2], [2, 2, 2]],
         mid: [[4, 3, 2], [3, 3, 2], [2, 2, 2]],
-        phone: [[2, 3, 3], [1, 3, 2], [1, 3, 2]],
+        phone: [[2, 3, 3], [1, 3, 2], [2, 3, 2]],
       },
       cta: { label: 'Enter the coach', icon: '→' },
     },
@@ -180,7 +180,7 @@
       shapes: {
         wide: [[5, 2, 2], [4, 2, 2], [3, 1, 1]],
         mid: [[3, 2, 2], [3, 2, 2], [3, 1, 1]],
-        phone: [[2, 2, 2], [2, 1, 1], [1, 1, 1]],
+        phone: [[2, 2, 2], [2, 1, 1], [1, 1, 2]],
       },
       state: { guest: 'The world’s own search' },
       cta: { label: 'Search the world', icon: '→' },
@@ -199,7 +199,7 @@
       shapes: {
         wide: [[5, 2, 2], [4, 2, 2], [3, 1, 1]],
         mid: [[3, 2, 2], [3, 2, 2], [3, 1, 1]],
-        phone: [[2, 2, 2], [2, 1, 1], [1, 1, 1]],
+        phone: [[2, 2, 2], [2, 1, 1], [1, 2, 2]],
       },
       state: { member: 'Signed in', guest: 'Not signed in' },
       cta: { label: 'Your profile', icon: '→', member: 'Your profile', guest: 'Sign in' },

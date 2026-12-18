@@ -683,6 +683,9 @@ test.describe('the finished page, pictured', () => {
     await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-profile.png`) });
     await page.locator('.foot').scrollIntoViewIfNeeded();
     await page.waitForTimeout(450);
+    // the fixed header stays at the top of the full-page picture
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(250);
     await page.screenshot({ path: path.join(dir, `${testInfo.project.name}-full.png`), fullPage: true });
   });
 });
