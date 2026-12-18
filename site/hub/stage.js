@@ -28,15 +28,18 @@
   var USER_KEY = 'aigameria.user';
 
   var BREAKPOINTS = [
-    { name: 'wide', min: 1180, cols: 12, row: 190, gap: 16 },
-    { name: 'mid', min: 760, cols: 6, row: 178, gap: 14 },
-    { name: 'phone', min: 0, cols: 2, row: 176, gap: 12 },
+    { name: 'wide', min: 1180, cols: 12, row: 92, gap: 16 },
+    { name: 'mid', min: 760, cols: 6, row: 88, gap: 14 },
+    { name: 'phone', min: 0, cols: 2, row: 86, gap: 12 },
   ];
 
   /* ------------------------------------------------------------ module table -- */
 
   /* Every module is a definition: id, title, destination, the shapes it can
-     wear at each width, what access it needs, and its colour. A new app adds
+     wear at each width (leading, second, the rest), what access it needs, and
+     its colour. Every module is a tetromino piece of the one modular spatial
+     UI, never one repeated card: the piece that leads wears the bigger shape,
+     the second wears its shape, all the others keep their own. A new app adds
      one of these; the engine never needs to know about it in advance. */
   var BUILTIN = [
     {
@@ -48,17 +51,15 @@
       content: 'games',
       accent: '143, 220, 255',
       access: 'guest',
-      weight: 1.2,
+      weight: 1.3,
       media: { kind: 'video', src: '/media/story-bg.mp4' },
-      /* One world, one pane: every destination wears the same shape at the same
-         width, so no card is bigger than its neighbour and the eye reads one grid. */
       shapes: {
-        wide: [[6, 2, 2]],
-        mid: [[3, 2, 2]],
-        phone: [[2, 2, 2]],
+        wide: [[8, 4, 3], [7, 3, 3], [6, 3, 2]],
+        mid: [[6, 3, 3], [6, 3, 2], [4, 3, 2]],
+        phone: [[2, 5, 3], [2, 4, 2], [2, 4, 2]],
       },
       announce: true,
-      cta: { label: 'Search the world', icon: '→', action: 'search' },
+      cta: { label: 'Search', icon: '→', action: 'search' },
     },
     {
       id: 'petros',
@@ -68,65 +69,31 @@
       href: '/ai/',
       accent: '143, 220, 255',
       access: 'guest',
-      weight: 1.05,
+      weight: 1.15,
       media: { kind: 'lab' },
       shapes: {
-        wide: [[6, 2, 2]],
-        mid: [[3, 2, 2]],
-        phone: [[2, 2, 2]],
+        wide: [[5, 4, 3], [4, 4, 3], [2, 4, 2]],
+        mid: [[4, 4, 3], [3, 3, 2], [2, 3, 2]],
+        phone: [[2, 3, 3], [1, 3, 2], [1, 3, 2]],
       },
       cta: { label: 'Enter Petros AI', icon: '→' },
-    },
-    {
-      id: 'social',
-      title: 'Social',
-      kicker: 'Community lounge',
-      lede: 'Rooms, players, clubs and posts from the AIGAMERIA social backend.',
-      href: '/social/',
-      accent: '197, 166, 255',
-      access: 'member',
-      weight: 1,
-      media: { kind: 'lounge' },
-      shapes: {
-        wide: [[6, 2, 2]],
-        mid: [[3, 2, 2]],
-        phone: [[2, 2, 2]],
-      },
-      cta: { label: 'Open Social', icon: '→' },
-    },
-    {
-      id: 'arena',
-      title: 'Arena',
-      kicker: 'Competition',
-      lede: 'Competitions, battles, tournaments and rankings under one cinematic roof.',
-      href: '/arena/',
-      accent: '255, 189, 114',
-      access: 'member',
-      weight: 1,
-      media: { kind: 'arena' },
-      shapes: {
-        wide: [[6, 2, 2]],
-        mid: [[3, 2, 2]],
-        phone: [[2, 2, 2]],
-      },
-      cta: { label: 'Enter Arena', icon: '→' },
     },
     {
       id: 'console',
       title: 'Console',
       kicker: 'The hardware archive',
-      lede: 'PlayStation, Xbox, Nintendo, SEGA, Atari and Steam — every generation, still switched on.',
+      lede: 'PlayStation, Xbox, Nintendo, SEGA, Atari and Steam — every generation, its stores and its games.',
       href: '/ai/console.html',
-      accent: '143, 220, 255',
+      accent: '114, 196, 255',
       access: 'guest',
-      weight: 1,
+      weight: 1.06,
       media: { kind: 'gallery' },
       shapes: {
-        wide: [[6, 2, 2]],
-        mid: [[3, 2, 2]],
-        phone: [[2, 2, 2]],
+        wide: [[8, 3, 3], [6, 3, 2], [7, 2, 2]],
+        mid: [[6, 2, 3], [4, 2, 2], [3, 2, 2]],
+        phone: [[2, 3, 3], [2, 2, 2], [2, 2, 2]],
       },
-      cta: { label: 'Enter the console wall', icon: '→' },
+      cta: { label: 'Enter the consoles', icon: '→' },
     },
     {
       id: 'game-sub',
@@ -137,14 +104,105 @@
       open: 'game-sub',
       accent: '143, 243, 196',
       access: 'guest',
-      weight: 1,
+      weight: 1.03,
       media: { kind: 'sub' },
       shapes: {
-        wide: [[6, 2, 2]],
-        mid: [[3, 2, 2]],
-        phone: [[2, 2, 2]],
+        wide: [[7, 3, 3], [5, 3, 2], [5, 2, 2]],
+        mid: [[4, 3, 3], [4, 2, 2], [3, 2, 2]],
+        phone: [[2, 2, 3], [1, 2, 2], [1, 2, 2]],
       },
       cta: { label: 'Open Game Sub', icon: '→' },
+    },
+    {
+      id: 'social',
+      title: 'Social',
+      kicker: 'Community lounge',
+      lede: 'Rooms, players, clubs and posts from the AIGAMERIA social backend.',
+      href: '/social/',
+      accent: '197, 166, 255',
+      access: 'member',
+      weight: 1.02,
+      media: { kind: 'lounge' },
+      shapes: {
+        wide: [[5, 4, 3], [4, 3, 2], [4, 2, 2]],
+        mid: [[3, 3, 2], [3, 2, 2], [3, 2, 2]],
+        phone: [[2, 2, 3], [1, 2, 2], [1, 2, 2]],
+      },
+      state: { member: 'Rooms, players and clubs', guest: 'Sign in to open' },
+      cta: { label: 'Open Social', icon: '→', member: 'Open Social', guest: 'Sign in' },
+    },
+    {
+      id: 'arena',
+      title: 'Arena',
+      kicker: 'Competition',
+      lede: 'Matches, tournaments and rankings under one cinematic roof.',
+      href: '/arena/',
+      accent: '255, 189, 114',
+      access: 'member',
+      weight: 1.01,
+      media: { kind: 'arena' },
+      shapes: {
+        wide: [[5, 4, 3], [3, 3, 2], [3, 2, 2]],
+        mid: [[3, 3, 2], [3, 2, 2], [2, 2, 2]],
+        phone: [[2, 2, 3], [2, 1, 2], [2, 1, 1]],
+      },
+      state: { member: 'Matches and tournaments', guest: 'Sign in to open' },
+      cta: { label: 'Enter Arena', icon: '→', member: 'Enter Arena', guest: 'Sign in' },
+    },
+    {
+      id: 'coach',
+      title: 'Coach',
+      kicker: 'Petros AI game rooms',
+      lede: 'A game’s own coaching room: Petros AI reads the game with you, in your language.',
+      href: '/coach/',
+      accent: '120, 214, 255',
+      access: 'guest',
+      weight: 1,
+      media: { kind: 'lab' },
+      shapes: {
+        wide: [[5, 4, 3], [4, 3, 2], [3, 3, 2]],
+        mid: [[4, 3, 2], [3, 3, 2], [2, 3, 2]],
+        phone: [[2, 3, 3], [1, 3, 2], [1, 3, 2]],
+      },
+      cta: { label: 'Enter the coach', icon: '→' },
+    },
+    {
+      id: 'search',
+      title: 'Search',
+      kicker: 'The field over everything',
+      lede: 'One field asks the archive, the rooms, the arena, the console catalog and Petros AI together.',
+      href: '#top',
+      open: 'search',
+      accent: '170, 228, 255',
+      access: 'guest',
+      weight: 1,
+      media: { kind: 'gallery' },
+      shapes: {
+        wide: [[5, 2, 2], [4, 2, 2], [4, 1, 1]],
+        mid: [[3, 2, 2], [3, 2, 2], [3, 1, 1]],
+        phone: [[2, 2, 2], [2, 1, 1], [1, 1, 1]],
+      },
+      state: { guest: 'The world’s own search' },
+      cta: { label: 'Search the world', icon: '→' },
+    },
+    {
+      id: 'profile',
+      title: 'Profile',
+      kicker: 'Account & wallet',
+      lede: 'Your account, your ten game avatars, your wallet and your password, kept by AIGAMERIA.',
+      tag: 'button',
+      open: 'account',
+      accent: '255, 214, 162',
+      access: 'guest',
+      weight: 1,
+      media: { kind: 'lounge' },
+      shapes: {
+        wide: [[5, 2, 2], [4, 2, 2], [3, 1, 1]],
+        mid: [[3, 2, 2], [3, 2, 2], [3, 1, 1]],
+        phone: [[2, 2, 2], [2, 1, 1], [1, 1, 1]],
+      },
+      state: { member: 'Signed in', guest: 'Not signed in' },
+      cta: { label: 'Your profile', icon: '→', member: 'Your profile', guest: 'Sign in' },
     },
   ];
 
@@ -274,6 +332,19 @@
     if (!noteEl) return;
     noteEl.textContent = message;
   }
+
+  /* One line glyph for each piece: the piece is the room it opens. */
+  var GLYPH = {
+    games: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="6.3"/><path d="m15.5 15.5 4.4 4.4"/></svg>',
+    petros: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(-28 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(32 12 12)"/></svg>',
+    console: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="11" rx="3"/><path d="M8 20h8M12 16.5V20M8.2 10h3M9.7 8.5v3M15.4 9.4h.01M17 11h.01"/></svg>',
+    'game-sub': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h4M13 10h4M7 14h6M15 14h2"/></svg>',
+    social: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.4 5.2a3 3 0 0 1 0 5.6M17.6 14.2a4.6 4.6 0 0 1 3 4.8"/></svg>',
+    arena: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0Z"/><path d="M8 5.5H5.5a2.5 2.5 0 0 0 2.5 4M16 5.5h2.5a2.5 2.5 0 0 1-2.5 4M12 12v4M8.5 19.5h7M10 16h4v3.5h-4Z"/></svg>',
+    coach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13v-1a7 7 0 0 1 14 0v1"/><rect x="3.5" y="12.5" width="3.5" height="6" rx="1.5"/><rect x="17" y="12.5" width="3.5" height="6" rx="1.5"/><path d="M19 18.5v.5a2.5 2.5 0 0 1-2.5 2.5H13"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="6.3"/><path d="m15.5 15.5 4.4 4.4M8 10.7h5.4M10.7 8v5.4"/></svg>',
+    profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>',
+  };
 
   var MEDIA = {
     video: function (def, host) {
@@ -430,6 +501,7 @@
     node.className = 'mod';
     node.dataset.app = def.id;
     node.style.setProperty('--acc', def.accent || '143, 220, 255');
+    if (tag === 'button') node.type = 'button';
     if (tag === 'a') {
       node.href = def.href;
       node.setAttribute('aria-label', def.cta && def.cta.label ? def.cta.label + ' — ' + def.title : def.title);
@@ -438,6 +510,8 @@
       node.href = '#game-sub';
       node.setAttribute('data-open-game-sub', '');
     }
+    if (def.open === 'search') node.setAttribute('data-world-search', '');
+    if (def.open === 'account') node.setAttribute('data-ag-profile', '');
 
     var media = el('div', 'mod-media');
     media.setAttribute('aria-hidden', 'true');
@@ -456,7 +530,19 @@
 
     var tilt = el('div', 'mod-tilt');
     var body = el('div', 'mod-body');
-    body.appendChild(el('span', 'mod-kicker', def.kicker || def.title));
+    var kick = el('span', 'mod-kicker');
+    var glyph = el('span', 'mod-glyph');
+    glyph.innerHTML = GLYPH[def.id] || GLYPH.games;
+    glyph.setAttribute('aria-hidden', 'true');
+    kick.appendChild(glyph);
+    kick.appendChild(document.createTextNode(def.kicker || def.title));
+    body.appendChild(kick);
+
+    if (def.open === 'account') {
+      var face = el('span', 'mod-face', '?');
+      face.setAttribute('aria-hidden', 'true');
+      node.appendChild(face);
+    }
 
     var copy = el('div', 'mod-copy');
     /* the hero level: the page's own title is the h1, so a module's name is
@@ -466,6 +552,9 @@
     title.textContent = def.title;
     copy.appendChild(title);
     if (def.lede) copy.appendChild(el('p', 'mod-lede', def.lede));
+    if (def.state) {
+      copy.appendChild(el('span', 'mod-state', def.state.guest || def.state.member || ''));
+    }
     body.appendChild(copy);
 
     var ctaTag = def.content === 'games' ? 'button' : 'span';
@@ -485,7 +574,11 @@
     tilt.appendChild(body);
     node.appendChild(tilt);
 
-    var mod = { def: def, el: node, cta: cta, lock: lock, rank: rank, body: body };
+    var mod = {
+      def: def, el: node, cta: cta, lock: lock, rank: rank, body: body,
+      state: node.querySelector('.mod-state'),
+      face: node.querySelector('.mod-face'),
+    };
 
     node.addEventListener('pointermove', function (event) {
       if (!FINE.matches || REDUCE.matches) return;
@@ -719,6 +812,17 @@
         var base = (mod.def.cta && mod.def.cta.label) || 'Enter ' + mod.def.title;
         label.textContent = locked ? 'Sign in to open' : base;
       }
+      if (mod.state && mod.def.state) {
+        var words = locked ? mod.def.state.guest : mod.def.state.member;
+        if (!words) words = '';
+        if (mod.state.textContent !== words) mod.state.textContent = words;
+        mod.state.hidden = !words;
+      }
+      if (mod.face) {
+        mod.face.hidden = false;
+        if (!isIn) mod.face.textContent = '?';
+      }
+      mod.el.classList.toggle('is-locked', locked);
     });
     return isIn;
   }
@@ -762,6 +866,7 @@
       node.style.gridColumn = 'span ' + cell.w;
       node.style.gridRow = 'span ' + cell.h;
       node.dataset.size = String(cell.size);
+      node.dataset.span = cell.w + 'x' + cell.h;
       node.dataset.rank = String(rank);
       stageEl.appendChild(node);
     });
