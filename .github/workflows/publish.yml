@@ -111,13 +111,15 @@ jobs:
             [ -f "site/account/level/$file" ] || continue
             send "site/account/level/$file" "$T/level/$file" "$T/level"
           done
-          if [ -f site/hub/media/sport-bg.mp4 ] && [ -f site/hub/media/story-bg.mp4 ]; then
-            ssh_run "mkdir -p $T/media"
-            sshpass -p "$SSH_PASSWORD" scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -P "$PORT" \
-              site/hub/media/sport-bg.mp4 site/hub/media/story-bg.mp4 "$SSH_USER@$HOST:$T/media/"
-          else
-            echo 'the two films are not in this branch; the ones served stay'
-          fi
+          ssh_run "mkdir -p $T/media"
+          for file in sport-bg.mp4 story-bg.mp4 social-hub.gif; do
+            if [ -f "site/hub/media/$file" ]; then
+              sshpass -p "$SSH_PASSWORD" scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -P "$PORT" \
+                "site/hub/media/$file" "$SSH_USER@$HOST:$T/media/$file"
+            else
+              echo "site/hub/media/$file is not in this branch; the one served stays"
+            fi
+          done
           ssh_run "ls $T/index.html $T/js/account.js $T/level/index.html $T/social/index.html | wc -l"
           echo 'the hub, the account page, the level and the social page are served'
 
@@ -190,6 +192,9 @@ jobs:
           live "https://aigameria.com/" 'js/rooms.js' 'the stage engine is not served'
           live "https://aigameria.com/js/rooms.js" 'AIGAMERIA.stage' 'the stage engine is not the one on disk'
           live "https://aigameria.com/css/rooms.css" 'mod-tilt' 'the stage stylesheet is not served'
+          live "https://aigameria.com/css/rooms.css" 'social-hub.gif' 'the Social room background style is not served'
+          curl -fsS -m 20 "https://aigameria.com/media/social-hub.gif" -o "$tmp/social.gif"
+          [ -s "$tmp/social.gif" ] || { echo 'the Social room GIF is not served' >&2; exit 1; }
           live "https://aigameria.com/ai/console.html" 'console-themes/wall-chooser.css' 'the console wall is not served'
           live "https://aigameria.com/ai/console-catalog/catalog.json" '"ps5"' 'the console catalog is not served'
           live "https://aigameria.com/js/account.js" 'walletRead' 'the account page is not served'

@@ -334,6 +334,7 @@ test.describe('the live backend contracts', () => {
     const styles = [
       { path: '/css/hub.css', includes: '.cta' },
       { path: '/css/rooms.css', includes: 'mod-tilt' },
+      { path: '/css/rooms.css', includes: 'social-hub.gif' },
       { path: '/css/agc.css', includes: 'agc' },
       { path: '/css/coach-room.css', includes: '.coach-drawer' },
       { path: '/social/app.css', includes: 'dock' },
@@ -373,5 +374,11 @@ test.describe('the live backend contracts', () => {
       const bytes = await answer.body();
       expect(bytes.length, `${film} streams real bytes`).toBeGreaterThan(0);
     }
+
+    const socialGif = await request.get('/media/social-hub.gif', { failOnStatusCode: false });
+    expect(socialGif.status(), 'the Social room GIF is served').toBe(200);
+    expect(socialGif.headers()['content-type'] || '').toContain('image/gif');
+    const gifBytes = await socialGif.body();
+    expect(gifBytes.length, 'the Social room GIF has real image bytes').toBeGreaterThan(1000);
   });
 });

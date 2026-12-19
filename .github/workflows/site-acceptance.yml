@@ -78,6 +78,7 @@ jobs:
             ['/js/agc.js', 'CONSOLES'],
             ['/js/account.js', 'bindGameSub'],
             ['/social/app.css', '[hidden] { display: none !important; }'],
+            ['/css/rooms.css', 'social-hub.gif'],
           ];
           const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
           (async () => {
@@ -95,6 +96,16 @@ jobs:
                   ok = false;
                   console.log('waiting for', path, String(error.message || error));
                 }
+              }
+              try {
+                const gif = await fetch('https://aigameria.com/media/social-hub.gif?live=' + Date.now());
+                if (!gif.ok || !String(gif.headers.get('content-type')).includes('image/gif')) {
+                  ok = false;
+                  console.log('waiting for /media/social-hub.gif', gif.status, gif.headers.get('content-type'));
+                }
+              } catch (error) {
+                ok = false;
+                console.log('waiting for /media/social-hub.gif', String(error.message || error));
               }
               if (ok) {
                 console.log('the live site carries this branch');

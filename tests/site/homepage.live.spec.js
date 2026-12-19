@@ -55,6 +55,13 @@ test.describe('the live homepage', () => {
     await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute('data-open-game-sub', '');
     await expect(page.locator('.mod[data-app="search"]')).toHaveAttribute('data-world-search', '');
     await expect(page.locator('.mod[data-app="profile"]')).toHaveAttribute('data-ag-profile', '');
+    const socialBackground = await page
+      .locator('.mod[data-app="social"] .mod-media')
+      .evaluate((node) => getComputedStyle(node).backgroundImage);
+    expect(socialBackground, 'the Social room wears the GIF background').toContain(
+      '/media/social-hub.gif'
+    );
+    await expect(page.locator('.mod[data-app="social"] .scene-lounge')).toBeHidden();
 
     await expect(page.locator('#worldAccess')).toHaveText('Guest');
     await expect(page.locator('#worldDoors')).toHaveText('09');
