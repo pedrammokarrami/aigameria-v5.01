@@ -1,0 +1,81 @@
+name: coach preview acceptance
+
+# The coach page acceptance suite, run against the published preview in real
+# browsers (desktop Chrome, iPhone 15 Pro Max and Pixel 7 profiles). It never
+# deploys and never touches main.
+
+on:
+  push:
+    branches:
+      - 'feat/coach-preview-acceptance'
+    paths:
+      - 'tests/site/frontend.coach.live.spec.js'
+      - 'tests/site/playwright.config.js'
+      - '.github/workflows/coach-preview-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coach-preview-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  accept:
+    name: the coach page, live in a real browser
+    runs-on: ubuntu-latest
+    env:
+      SITE_BASE_URL: https://aipetros-game-coaching-room-uyhb--preview.freemilk.app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright and Chromium
+        working-directory: tests/site
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Wait for the preview to answer
+        run: |
+          node -e '
+            const url = (process.env.SITE_BASE_URL || "").replace(/\/+$/, "");
+            const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+            (async () => {
+              for (let attempt = 0; attempt < 12; attempt += 1) {
+                try {
+                  const answer = await fetch(url + "/?live=" + Date.now());
+                  const text = await answer.text();
+                  if (answer.ok && text.includes("AIGAMERIA")) {
+                    console.log("the preview answers with the app");
+                    return;
+                  }
+                  console.log("waiting for the preview", answer.status);
+                } catch (error) {
+                  console.log("waiting for the preview", String(error.message || error));
+                }
+                await sleep(5000);
+              }
+              console.log("the preview did not answer with the app root");
+            })();
+          '
+
+      - name: The coach acceptance suite
+        working-directory: tests/site
+        run: npx playwright test frontend.coach.live.spec.js --project=desktop --project=iphone-15-pro-max --project=pixel-7
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coach-preview-acceptance
+          path: |
+            tests/site/report
+            tests/site/test-results
+          if-no-files-found: warn
