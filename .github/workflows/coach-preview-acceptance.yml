@@ -1,14 +1,16 @@
 name: coach preview acceptance
 
-# The coach page acceptance suite, run against the published preview in real
-# browsers (desktop Chrome, iPhone 15 Pro Max and Pixel 7 profiles). It never
-# deploys and never touches main.
+# Build the coach app from its public repository with this branch's files,
+# serve the real production build locally and run the coach acceptance suite
+# in real browsers: desktop Chrome, iPhone 15 Pro Max and Pixel 7 profiles.
+# It never deploys and never touches main.
 
 on:
   push:
     branches:
       - 'feat/coach-preview-acceptance'
     paths:
+      - 'tests/coach-app/**'
       - 'tests/site/frontend.coach.live.spec.js'
       - 'tests/site/playwright.config.js'
       - '.github/workflows/coach-preview-acceptance.yml'
@@ -26,7 +28,7 @@ jobs:
     name: the coach page, live in a real browser
     runs-on: ubuntu-latest
     env:
-      SITE_BASE_URL: https://aipetros-game-coaching-room-uyhb--preview.freemilk.app
+      SITE_BASE_URL: http://127.0.0.1:4173
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,39 +38,47 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Build the coach app with this branch's files
+        run: |
+          git clone --depth 1 https://github.com/elikhademi68-sketch/Aipetros-Game-Coaching-Room.git coach-app
+          cp -r tests/coach-app/. coach-app/
+          cd coach-app
+          npm install --no-audit --no-fund
+          npm run build
+
       - name: Install Playwright and Chromium
         working-directory: tests/site
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
 
-      - name: Wait for the preview to answer
+      - name: Serve the built app
         run: |
+          (cd coach-app && npm run preview -- --host 127.0.0.1 --port 4173 > preview.log 2>&1 &)
           node -e '
-            const url = (process.env.SITE_BASE_URL || "").replace(/\/+$/, "");
             const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
             (async () => {
-              for (let attempt = 0; attempt < 12; attempt += 1) {
+              for (let attempt = 0; attempt < 30; attempt += 1) {
                 try {
-                  const answer = await fetch(url + "/?live=" + Date.now());
+                  const answer = await fetch("http://127.0.0.1:4173/");
                   const text = await answer.text();
                   if (answer.ok && text.includes("AIGAMERIA")) {
-                    console.log("the preview answers with the app");
+                    console.log("the local preview answers with the app");
                     return;
                   }
-                  console.log("waiting for the preview", answer.status);
+                  console.log("waiting for the local preview", answer.status);
                 } catch (error) {
-                  console.log("waiting for the preview", String(error.message || error));
+                  console.log("waiting for the local preview", String(error.message || error));
                 }
-                await sleep(5000);
+                await sleep(1000);
               }
-              console.log("the preview did not answer with the app root");
+              console.log("the local preview did not answer with the app root");
             })();
           '
 
       - name: The coach acceptance suite
         working-directory: tests/site
-        run: npx playwright test frontend.coach.live.spec.js --project=desktop --grep "the preview fills" --timeout=60000 --retries=0
+        run: npx playwright test frontend.coach.live.spec.js --project=desktop --retries=0
 
       - name: Keep the report
         if: always()
@@ -78,4 +88,5 @@ jobs:
           path: |
             tests/site/report
             tests/site/test-results
+            coach-app/preview.log
           if-no-files-found: warn
