@@ -63,6 +63,23 @@ test.describe('the live homepage', () => {
     );
     await expect(page.locator('.mod[data-app="social"] .scene-lounge')).toBeHidden();
 
+    const buttons = await page.locator('.mod .cta').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const style = getComputedStyle(node);
+        const label = node.querySelector('.cta-label');
+        return {
+          label: node.textContent.trim(),
+          glass: style.backdropFilter || style.webkitBackdropFilter || '',
+          fade: label ? getComputedStyle(label).animationName : '',
+        };
+      })
+    );
+    expect(buttons.length, 'every room has a button').toBe(9);
+    for (const button of buttons) {
+      expect(button.glass, `${button.label} is liquid glass`).toContain('blur');
+      expect(button.fade, `${button.label} fades like a game title`).toBe('ctaTextFade');
+    }
+
     await expect(page.locator('#worldAccess')).toHaveText('Guest');
     await expect(page.locator('#worldDoors')).toHaveText('09');
     await expect(page.locator('#worldClock')).toHaveText(/^\d{2}:\d{2}$/);

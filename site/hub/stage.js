@@ -208,6 +208,7 @@
 
   var defs = [];
   var mods = [];            /* live modules, in the order they were accepted */
+  var built = 0;            /* each button fades on its own offset */
   var stageEl = null;
   var noteEl = null;        /* the one line that tells a visitor what re-arranged */
   var current = null;       /* the breakpoint in force */
@@ -501,6 +502,8 @@
     node.className = 'mod';
     node.dataset.app = def.id;
     node.style.setProperty('--acc', def.accent || '143, 220, 255');
+    built += 1;
+    node.style.setProperty('--fade-delay', (((built - 1) % 9) * 0.7).toFixed(1) + 's');
     if (tag === 'button') node.type = 'button';
     if (tag === 'a') {
       node.href = def.href;
@@ -761,6 +764,26 @@
     });
   }
 
+  /* The server can keep one game under two ids ("dota-2" and "dota2", "…-2" and
+     "…-ii"): a game is one game in the archive, so a title the list repeats is
+     read once and the count on the rail is the count of games the archive
+     really holds. A bracketed label ("Call of Duty (HQ)") is not a title. */
+  function oneOfEach(list) {
+    var seen = {};
+    var out = [];
+    list.forEach(function (game) {
+      var name = text(game && (game.name || game.title || '')).toLowerCase()
+        .replace(/\s*\([^)]*\)\s*$/, ' ')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+      var key = name || text(game && (game.game_id || game.id));
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      out.push(game);
+    });
+    return out;
+  }
+
   function loadGames(host) {
     gamesHost = host;
     fetch(GAMES_API, { headers: { Accept: 'application/json' } })
@@ -771,7 +794,7 @@
       .then(function (body) {
         var list = body && body.data && Array.isArray(body.data.games) ? body.data.games : null;
         if (!list) throw new Error('the answer held no game list');
-        allGames = sortGames(list.filter(function (game) { return game && gameId(game); }));
+        allGames = sortGames(oneOfEach(list).filter(function (game) { return game && gameId(game); }));
         if (!allGames.length) {
           host.rail.replaceChildren();
           if (host.count) host.count.textContent = '0 games';
