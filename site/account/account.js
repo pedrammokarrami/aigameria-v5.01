@@ -420,6 +420,23 @@
     }
   }
 
+  // The ONE LIVING WORLD homepage has its own Game Sub surface. It opens the
+  // same live subtitle panel as the old hub button, for signed-out and signed-in
+  // visitors alike, without changing the existing button path.
+  function bindGameSub() {
+    var nodes = document.querySelectorAll('[data-open-game-sub]');
+    for (var i = 0; i < nodes.length; i += 1) {
+      var node = nodes[i];
+      if (node.getAttribute('data-game-sub-bound') === '1') continue;
+      node.setAttribute('data-game-sub-bound', '1');
+      node.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openSub();
+      }, true);
+    }
+  }
+
   // The hub already has one account button at the top right: its avatar. The card
   // uses that button rather than adding a second one beside it, so the profile and
   // the sign in are never two controls drawn on top of each other.
@@ -2668,13 +2685,15 @@
     roomWatch();
     roomLoad();
     window.agRoom = { open: roomOpen, close: roomClose, games: roomGames };
+    window.AigameriaGameSub = { open: openSub, close: closeSub };
     document.addEventListener('click', gate, true);
     document.addEventListener('click', socialClick, true);
     document.addEventListener('click', profileClick, true);
     chip();
     renameHubButton();
+    bindGameSub();
     restore();
-    setInterval(function () { chip(); renameHubButton(); }, 4000);
+    setInterval(function () { chip(); renameHubButton(); bindGameSub(); }, 4000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
