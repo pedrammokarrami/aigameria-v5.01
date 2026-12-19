@@ -1,0 +1,172 @@
+name: site acceptance
+
+# The whole live site, accepted from the outside: every backend contract
+# (games archive, unified search, social, clubs, arena, storefront, account,
+# wallet, coach, speech and deployed files) and every frontend page in a real
+# browser (homepage, Petros AI, Console Wall, Console TV, Sound Test Lab,
+# Coach, Social, Competitive Arena, Level and the live PWA assets).
+#
+# The suite talks to https://aigameria.com only. It never deploys and never
+# touches main. It writes the report and the screenshots back to the branch it
+# ran on, so the result is a real log and a real picture rather than a claim.
+
+on:
+  push:
+    branches:
+      - 'feat/one-living-world-homepage'
+    paths:
+      - 'tests/site/**'
+      - 'site/**'
+      - 'apps/web/**'
+      - 'apps/api/**'
+      - 'server/**'
+      - '.github/workflows/site-acceptance.yml'
+      - '.github/workflows/publish.yml'
+  pull_request:
+    paths:
+      - 'tests/site/**'
+      - '.github/workflows/site-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  accept:
+    name: the whole site, live
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright and its browsers
+        working-directory: tests/site
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium webkit
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          for file in tests/site/playwright.config.js tests/site/helpers.live.js \
+            tests/site/api.live.spec.js tests/site/frontend.live.spec.js \
+            tests/site/homepage.live.spec.js; do
+            node --check "$file"
+          done
+          node --check site/hub/stage.js
+          node --check site/hub/app.js
+          node --check site/hub/agc.js
+          node --check site/hub/sw.js
+          echo 'every test and site script parses'
+
+      - name: The live site acceptance suite
+        working-directory: tests/site
+        env:
+          SITE_BASE_URL: https://aigameria.com
+        run: npx playwright test
+
+      - name: Keep the report and the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-acceptance
+          path: |
+            tests/site/report
+            tests/site/shots
+            tests/site/test-results
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Write the evidence back to the branch
+        if: always() && github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          mkdir -p docs/site
+          for file in tests/site/shots/*.png; do
+            [ -f "$file" ] || continue
+            cp "$file" "docs/site/$(basename "$file")"
+          done
+          if [ -f tests/site/report/results.json ]; then
+            node -e '
+              const fs = require("fs");
+              const report = require("./tests/site/report/results.json");
+              const rows = [];
+              const walk = (suite, project, file) => {
+                const suiteFile = suite.file || file || "";
+                for (const spec of suite.specs || []) {
+                  for (const test of spec.tests || []) {
+                    const results = test.results || [];
+                    const last = results[results.length - 1] || {};
+                    rows.push({
+                      project: test.projectName || project || "",
+                      file: spec.file || suiteFile || "",
+                      title: spec.title,
+                      status: last.status || "unknown",
+                      ms: last.duration || 0,
+                      attempts: results.length,
+                      error: (last.error && last.error.message) || "",
+                    });
+                  }
+                }
+                for (const child of suite.suites || []) walk(child, project, suiteFile);
+              };
+              for (const suite of report.suites || []) walk(suite, "", "");
+              const failed = rows.filter((row) => row.status !== "passed");
+              const summary = {
+                ran: new Date().toISOString(),
+                run: process.env.GITHUB_RUN_ID || "",
+                baseURL: "https://aigameria.com",
+                passed: rows.length - failed.length,
+                failed: failed.length,
+                rows,
+              };
+              fs.writeFileSync("docs/site/acceptance.json", JSON.stringify(summary, null, 2));
+              for (const row of rows) {
+                console.log(`${row.status}\t${row.project}\t${row.file}\t${row.title}${row.error ? "\n  " + row.error.split("\n")[0] : ""}`);
+              }
+              console.log("");
+              console.log(`${summary.passed} passed, ${summary.failed} not passed`);
+            '
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/site
+          if git diff --cached --quiet; then
+            echo 'the evidence is already up to date'
+            exit 0
+          fi
+          git commit -m 'docs: the live site acceptance run and its screenshots [skip ci]'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+
+      - name: The result
+        if: always()
+        run: |
+          if [ -f docs/site/acceptance.json ]; then
+            {
+              echo '### The live site acceptance'
+              echo ''
+              echo '| project | result | file | test |'
+              echo '| --- | --- | --- | --- |'
+              node -e '
+                const summary = require("./docs/site/acceptance.json");
+                for (const row of summary.rows) {
+                  console.log(`| ${row.project} | ${row.status} | ${row.file} | ${String(row.title).replace(/\|/g, "/")} |`);
+                }
+                console.log("");
+                console.log(`${summary.passed} passed, ${summary.failed} not passed`);
+                if (summary.failed) process.exitCode = 1;
+              '
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'the live site acceptance report was not written' >> "$GITHUB_STEP_SUMMARY"
+          fi
