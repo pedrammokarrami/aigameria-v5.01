@@ -66,7 +66,13 @@ Blue-sky limits of this audit, stated up front:
 Every finding below was reproduced in the live browser unless marked. Severity:
 P0 critical, P1 major, P2 significant, P3 minor.
 
-### QA-01 — P1 — Global search: the console and Game Sub results are invisible and clipped
+### QA-01 — P1 — Global search: the console and Game Sub results are invisible
+
+> **Correction (Phase 2, re-measured in production with the screen on)**: the sheet is
+> **not** clipped. The sheet's own `scrollHeight` was measured, not its scroller's:
+> `.agc-scroll` inside it is `overflow-y: auto` and scrolls (clientHeight 564,
+> scrollHeight 618). The confirmed defect is the invisible cards alone. See
+> `PHASE-2-FIX-REPORT.md` §0.
 
 - **Where**: `/` → type `station` → Enter (`#agc-sheet`).
 - **Expected**: every suggestion card is visible; the sheet scrolls to the last group.

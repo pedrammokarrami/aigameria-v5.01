@@ -29,7 +29,7 @@ keeps its own identity. Every id the server kept a game under is remembered in
 wall their tokens. The five PC stores (Steam, Big Picture, Steam Deck, GOG, Epic, PC
 desktop) are the PC. An Xbox 360 is `xbox360`, not "xbox".
 
-**A game is on its own consoles.** `GAME_PLATFORMS` gives 195 canonical games the
+**A game is on its own consoles.** `GAME_PLATFORMS` gives the 194 canonical games the
 consoles they really shipped on — PC only where it is PC only (CS2, Dota 2, StarCraft,
 Valorant, Factorio, Lethal Company …), PS4 only where it is (Bloodborne), PS5 only where
 it is (Demon's Souls), the real handheld and retro platforms where they are (Skyrim on
@@ -55,7 +55,7 @@ Run in the real browser against the deployed API:
 
 | assertion | before the fix | after the fix |
 |---|---|---|
-| no title listed twice in the merged list | fails (5 titles repeated) | passes (1 Dota 2) |
+| no title listed twice in the merged list | fails (5 titles repeated once, one of them three times → 6 extra rows) | passes (194 games, one Dota 2) |
 | `catalogProblems(merged)` is empty | fails | passes |
 | every id the server kept Dota 2 under finds it | n/a | `aliases` holds `dota2` |
 | a game is on its own platforms | `dota-2` → pc/ps5/xbox | `dota-2` → `["pc"]` |
@@ -74,8 +74,9 @@ the old behaviour.
 - **Launch routes**: a game keeps its id; the duplicate ids are aliases of it, so an
   old `?game=<duplicate id>` link still resolves (the game's own detail and Play route
   is unchanged). No game was deleted.
-- **Counts**: the hub's rail and fact strip count the merged list: `count: 200` becomes
-  195 unique games once the client reads the merged catalog.
+- **Counts**: the hub's rail and fact strip count the merged list: the server's 200 rows
+  are **194 distinct games** (6 repeated entries), and the live hub already reads 194
+  games today — the merged client catalog agrees with that number.
 - **The 246 fixture games** on the console wall are untouched. Unifying them with the
   server's catalog would mean either deleting them or inventing retro platform data on
   the server; neither was done.

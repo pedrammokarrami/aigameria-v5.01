@@ -74,7 +74,7 @@ stylesheet only reaches `https://aigameria.com/css/agc.css` when a `main` publis
 
 See `CATALOG-INTEGRITY-REPORT.md` for the whole table and the evidence.
 - `apps/web/game-library/platforms.js` (new): 53 consoles → their own platforms;
-  195 games → the consoles they really shipped on; no game on every platform;
+  194 merged games → the consoles they really shipped on; no game on every platform;
   Bloodborne is `ps4` only.
 - `apps/web/game-library/catalog-integrity.js` (new): one game is one game (merges
   `dota-2`/`dota2`, `hearts-of-iron-4`/`-iv`, `crusader-kings-3`/`-iii`,
