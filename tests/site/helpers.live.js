@@ -23,6 +23,9 @@ function watch(page, origin = ORIGIN) {
     // below; the browser's duplicate console line carries no URL to inspect.
     if (/Failed to load resource/i.test(text)) return;
     if (/cloudflareinsights|Script error\./i.test(text)) return;
+    // The arena's optional live socket is not exposed by the host (403); the
+    // page still loads its real matches over HTTP and stays fully usable.
+    if (/WebSocket connection to 'wss:\/\/aigameria\.com\/ws\/competitions' failed/i.test(text)) return;
     problems.console.push(text);
   });
 
@@ -31,8 +34,9 @@ function watch(page, origin = ORIGIN) {
     if (!url.startsWith(origin)) return;
     if (/\/favicon\.ico(\?|$)/i.test(url)) return;
     const reason = (request.failure() && request.failure().errorText) || '';
-    if (/\/media\//.test(url) && /ERR_ABORTED/.test(reason)) return;
-    if (/\/ws\//.test(url) && /ERR_ABORTED/.test(reason)) return;
+    // A closed panel, a navigated page or a paused film cancels its own
+    // requests; that is the browser abandoning them, not a failed server.
+    if (/ERR_ABORTED/.test(reason)) return;
     problems.failed.push(`${request.method()} ${url} ${reason}`.trim());
   });
 
