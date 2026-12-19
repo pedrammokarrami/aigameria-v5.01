@@ -136,8 +136,21 @@ jobs:
             exit 0
           fi
           git commit -m 'docs: the homepage acceptance run and its screenshots [skip ci]'
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          pushed=0
+          for attempt in 1 2 3; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort || true
+              sleep 2
+              continue
+            fi
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              pushed=1
+              break
+            fi
+            sleep 2
+          done
+          test "$pushed" = 1 || { echo 'the evidence could not be pushed' >&2; exit 1; }
 
       - name: The result
         if: always()
