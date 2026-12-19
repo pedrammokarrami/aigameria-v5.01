@@ -60,6 +60,15 @@ async function create(page, prompt) {
 
 async function expectLargePreview(page, shell, iframe) {
   const viewport = page.viewportSize();
+  await expect
+    .poll(
+      async () => {
+        const box = await page.locator('.workspace-sheet').boundingBox();
+        return box ? Math.round(box.height) : 0;
+      },
+      { timeout: 6000 },
+    )
+    .toBeGreaterThanOrEqual(viewport.height - 2);
   const sheet = await page.locator('.workspace-sheet').boundingBox();
   const box = await iframe.boundingBox();
   expect(sheet, 'the sheet fills the viewport').not.toBeNull();
