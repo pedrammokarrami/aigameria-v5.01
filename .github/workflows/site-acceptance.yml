@@ -68,6 +68,45 @@ jobs:
           node --check site/hub/sw.js
           echo 'every test and site script parses'
 
+      - name: Wait for the live files to be this branch's
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const cache = fs.readFileSync('site/hub/sw.js', 'utf8').match(/CACHE_NAME = '([^']+)'/)[1];
+          const expected = [
+            ['/sw.js', cache],
+            ['/js/agc.js', 'CONSOLES'],
+            ['/js/account.js', 'bindGameSub'],
+            ['/social/app.css', '[hidden] { display: none !important; }'],
+          ];
+          const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+          (async () => {
+            for (let attempt = 0; attempt < 30; attempt += 1) {
+              let ok = true;
+              for (const [path, needle] of expected) {
+                try {
+                  const answer = await fetch('https://aigameria.com' + path + '?live=' + Date.now());
+                  const text = await answer.text();
+                  if (!text.includes(needle)) {
+                    ok = false;
+                    console.log('waiting for', path, 'to carry', needle);
+                  }
+                } catch (error) {
+                  ok = false;
+                  console.log('waiting for', path, String(error.message || error));
+                }
+              }
+              if (ok) {
+                console.log('the live site carries this branch');
+                return;
+              }
+              await sleep(10_000);
+            }
+            console.error('the live site did not reach this branch in time');
+            process.exit(1);
+          })();
+          NODE
+
       - name: The live site acceptance suite
         working-directory: tests/site
         env:

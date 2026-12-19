@@ -42,7 +42,10 @@ test.describe('the live frontend pages', () => {
     await page.locator('.wall-search-open').click();
     const input = page.locator('.wall-search-input');
     await expect(input).toBeVisible();
-    await input.fill('Mario');
+    // The search builds its index from the local library first; wait for that
+    // real list before typing, then a game that is really in it.
+    await expect(page.locator('.wall-search-meta')).toContainText(/games? on \d+ consoles?/);
+    await input.fill('Astral Drift');
     await expect(page.locator('.wall-search-results .ws-row').first()).toBeVisible();
     expect(await page.locator('.wall-search-results .ws-row').count()).toBeGreaterThan(0);
     await page.locator('.wall-search-close').click();
@@ -55,12 +58,14 @@ test.describe('the live frontend pages', () => {
     await openPage(page, '/ai/console-tv.html');
     await expect(page).toHaveTitle('AIGAMERIA — Console TV');
     await expect(page.locator('body[data-view="makers"]')).toHaveCount(1);
+    await expect(page.locator('.tv-card').first()).toBeVisible();
     const makers = page.locator('.tv-card');
     expect(await makers.count(), 'Console TV lists the makers').toBeGreaterThanOrEqual(8);
     await expect(page.locator('#tvSearchInput')).toBeVisible();
 
     await page.locator('.tv-card[data-maker="sony"]').click();
     await expect(page.locator('body[data-view="consoles"]')).toHaveCount(1);
+    await expect(page.locator('.tv-card').first()).toBeVisible();
     const consoles = page.locator('.tv-card');
     expect(await consoles.count(), 'Sony has its consoles').toBeGreaterThanOrEqual(5);
     await expect(page.locator('#tvBack')).toHaveAttribute(
@@ -198,7 +203,9 @@ test.describe('the live frontend pages', () => {
       await page.locator('[data-testid="deck-open-arena"]').click();
       await expect(page.locator('[data-testid="competitions-arena-host"]')).toBeVisible();
       await expect(page.locator('[data-testid="match-center-grid"]')).toBeVisible();
-      await expect(page.locator('body')).toContainText(String(matches[0].title));
+      // The card shows the live sides of the record, not necessarily its title.
+      const side = matches[0].sides && matches[0].sides.a ? matches[0].sides.a.name : '';
+      await expect(page.locator('body')).toContainText(String(side || matches[0].title));
     } else {
       await expect(page.locator('body')).toContainText('Arena feed is empty');
     }

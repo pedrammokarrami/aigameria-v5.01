@@ -40,13 +40,15 @@ jobs:
           git checkout -B front-page-live FETCH_HEAD
           git checkout "$GITHUB_SHA" -- \
             site/hub/index.html site/hub/hub.css site/hub/app.js \
+            site/hub/agc.js site/hub/agc.css \
             site/hub/sw.js site/hub/stage.js site/hub/stage.css \
+            site/account/account.js site/social/app.css site/social/index.html \
             .github/workflows/publish.yml
           if git diff --cached --quiet; then
             echo 'the front page on main is already this one'
             exit 0
           fi
-          git commit -m 'feat: the front page is the working platform, one modular spatial UI'
+          git commit -m 'feat: the front page is the working platform, with the sheets it calls'
           git push origin HEAD:main
           echo 'main now holds the new front page, and only it'
           gh workflow run publish.yml --ref main

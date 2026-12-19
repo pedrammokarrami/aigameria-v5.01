@@ -300,7 +300,7 @@ test.describe('the live backend contracts', () => {
       { path: '/ai/', type: 'text/html', includes: 'src/main.js' },
       { path: '/ai/console.html', type: 'text/html', includes: 'console-themes/app.js' },
       { path: '/ai/console-tv.html', type: 'text/html', includes: 'tv-pick' },
-      { path: '/ai/sound-lab.html', type: 'text/html', includes: 'sound-lab' },
+      { path: '/ai/sound-lab.html', type: 'text/html', includes: 'id="consoles"' },
       { path: '/coach/', type: 'text/html', includes: '' },
       { path: '/social/', type: 'text/html', includes: 'id="dock"' },
       { path: '/level/index.html', type: 'text/html', includes: 'three.min.js' },
