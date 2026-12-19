@@ -6,28 +6,30 @@ This device has no shell: no `npx playwright test` can be typed here. The suite 
 where the repository's own workflow runs it — **GitHub Actions**, `site-acceptance.yml`,
 against the live `https://aigameria.com`, on the branch that was pushed.
 
-- Pushed commit: `64b0c6a` (`fix/phase-2-stabilization`, pushed as
+- Pushed commits: `64b0c6a` and then `32feec9` (`fix/phase-2-stabilization`, pushed as
   `origin/fix/phase-2-stabilization`).
-- Workflow: **site acceptance** — job **the whole site, live** (job `155733995404`) and
-  job **the coach's tests** (job `155733995382`).
-- The checks on `64b0c6a`, as read during this turn:
+- Workflow: **site acceptance**.
+
+The first run on `64b0c6a` (job `155733995404`) **failed before any test started**:
+its *Wait for the live files to be this branch's* step waited for the live `/sw.js` to
+carry this branch's `CACHE_NAME = 'aigameria-v34'` and the live site — published from
+`main` — still carries the old one. The suite never ran.
+
+`32feec9` fixes that: the wait still says what is still waiting, records a pre-deploy
+run in the summary and lets the suite run against what production serves now (its wait
+is 2 minutes, not 5). The checks as read at the end of this turn:
 
 | job | state |
 |---|---|
-| the coach's tests | **passed**, 1m 8s |
-| the whole site, live | **running** when this report was written |
+| the coach's tests | **passed**, 1m 0s |
+| the whole site, live | **still running** (job `155736521949`) when this report was last written |
 
-The site job runs the whole live suite — the API contracts, the frontend pages, the
-homepage and the new regressions — in the projects `desktop`, `iphone-15-pro-max`,
-`pixel-7`, `desktop-firefox` and `iphone-15-pro-max-webkit`, with `retries: 1`,
-`trace: retain-on-failure` and `screenshot: only-on-failure`. A full run of that job has
-taken ~4 minutes before (the homepage alone); with five projects it is longer. Its
-result is the log on the run, not a sentence here.
-
-**What this report can and cannot say**: before the push the same workflow had already
-run at `b251316` and **passed both checks** (the homepage in a real browser, 3m54s; the
-coach's tests, 1m8s). The run on `64b0c6a` was started by this turn's push; the coach's
-tests passed; the whole-site job was still running. No pass is claimed for it here.
+**What this report can and cannot say**: the suite is now executing against production.
+Its rows are expected to be **red** for every fix that is not live yet (the stylesheet,
+the bell, the account address, the store filter are all still production's old files —
+see `PRODUCTION-VERIFICATION.md`), and it is a real log rather than a claim. The coach's
+tests passed. No pass count for the whole-site job is written here, because it had not
+finished.
 
 ## 2. The suite as it stands at `64b0c6a`
 
