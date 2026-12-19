@@ -1,9 +1,9 @@
 // AIGAMERIA Service Worker — offline first PWA
-const CACHE_NAME = 'aigameria-v32';
+const CACHE_NAME = 'aigameria-v33';
 const ASSETS = [
   './',
   './css/hub.css?v=15',
-  './css/rooms.css?v=2',
+  './css/rooms.css?v=3',
   './css/agc.css?v=7',
   './js/rooms.js?v=2',
   './js/app.js?v=7',
