@@ -101,15 +101,68 @@ test.describe('the live frontend pages', () => {
     assertClean(problems);
   });
 
-  test('the Coach room loads its world controls and the live 3D stage', async ({ page }) => {
+  test('the Coach page wakes the core, opens the workspace and previews the creation', async ({
+    page,
+  }) => {
     const problems = watch(page);
     await openPage(page, '/coach/');
     await expect(page).toHaveTitle(/Petros/);
-    await expect(page.locator('body')).toContainText('Game Coaching Room');
-    await expect(page.locator('canvas').first()).toBeVisible();
-    for (const name of ['Sport', 'Story', 'Strategy', 'Shooter', 'Racing']) {
-      await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
-    }
+
+    // The entry: one core at the centre, nothing else on the page.
+    const shell = page.locator('[data-testid="coach-page"]');
+    await expect(shell).toHaveAttribute('data-phase', 'idle');
+    await expect(page.locator('[data-testid="creation-core"]')).toBeVisible();
+    await expect(page.locator('[data-testid="core-hint"]')).toBeVisible();
+    await expect(page.locator('[data-testid="workspace"]')).toHaveAttribute('data-open', 'false');
+
+    // Touch the core: it docks to the top and the workspace rises beneath it.
+    await page.locator('[data-testid="creation-core"]').click();
+    await expect(shell).toHaveAttribute('data-phase', 'workspace', { timeout: 5000 });
+    await expect(page.locator('[data-testid="core-dock"]')).toHaveAttribute('data-docked', 'true');
+    await expect(page.locator('[data-testid="core-hint"]')).toHaveCount(0);
+    await expect(page.locator('[data-testid="workspace"]')).toHaveAttribute('data-open', 'true');
+
+    const input = page.locator('[data-testid="creation-input"]');
+    await expect(input).toBeVisible();
+    await expect(page.locator('[data-testid="creation-submit"]')).toBeDisabled();
+    await input.fill('Generate a website for my football tactics');
+    await expect(page.locator('[data-testid="creation-submit"]')).toBeEnabled();
+    await page.locator('[data-testid="creation-submit"]').click();
+
+    // The engine runs; the result materialises in a sandboxed iframe.
+    await expect(page.locator('[data-testid="creation-progress"]')).toBeVisible();
+    await expect(page.locator('[data-testid="creation-preview"]')).toBeVisible({ timeout: 20_000 });
+    const frame = page.locator('[data-testid="creation-iframe"]');
+    await expect(frame).toBeVisible();
+    await expect(frame).toHaveAttribute('sandbox', '');
+    const preview = page.frameLocator('[data-testid="creation-iframe"]');
+    await expect(preview.locator('h1')).toBeVisible();
+    await expect(preview.locator('h1')).toContainText('Generate a website for my football tactics');
+
+    // Close the result and start another creation.
+    await page.locator('[data-testid="preview-close"]').click();
+    await expect(shell).toHaveAttribute('data-phase', 'workspace', { timeout: 5000 });
+    await expect(page.locator('[data-testid="creation-preview"]')).toHaveCount(0);
+    await expect(input).toHaveValue('');
+    await expect(input).toBeVisible();
+    assertClean(problems);
+  });
+
+  test('the Coach page creates and previews a Persian creation', async ({ page }) => {
+    const problems = watch(page);
+    await openPage(page, '/coach/');
+    const shell = page.locator('[data-testid="coach-page"]');
+    await page.locator('[data-testid="creation-core"]').click();
+    await expect(shell).toHaveAttribute('data-phase', 'workspace', { timeout: 5000 });
+    await page
+      .locator('[data-testid="creation-input"]')
+      .fill('یک وب‌سایت برای تاکتیک فوتبال بساز');
+    await page.locator('[data-testid="creation-submit"]').click();
+    await expect(shell).toHaveAttribute('data-language', 'fa');
+    await expect(shell).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('[data-testid="creation-preview"]')).toBeVisible({ timeout: 20_000 });
+    const preview = page.frameLocator('[data-testid="creation-iframe"]');
+    await expect(preview.locator('h1')).toContainText('یک وب‌سایت برای تاکتیک فوتبال بساز');
     assertClean(problems);
   });
 
