@@ -46,7 +46,25 @@ module.exports = defineConfig({
     {
       name: 'iphone-15-pro-max',
       use: { ...devices['iPhone 15 Pro Max'], browserName: 'chromium' },
-      testMatch: /(homepage|frontend)\.live\.spec\.js/,
+      testMatch: /(homepage|frontend|qa-regression)\.live\.spec\.js/,
+    },
+    {
+      name: 'pixel-7',
+      use: { ...devices['Pixel 7'] },
+      testMatch: /(homepage|frontend|qa-regression)\.live\.spec\.js/,
+    },
+    // Firefox and WebKit where the runner can install them: the phone profile
+    // runs the homepage and the regressions in each engine, so a page that
+    // only works in Chromium is a failure and not a surprise.
+    {
+      name: 'desktop-firefox',
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } },
+      testMatch: /(homepage|frontend|qa-regression)\.live\.spec\.js/,
+    },
+    {
+      name: 'iphone-15-pro-max-webkit',
+      use: { ...devices['iPhone 15 Pro Max'], browserName: 'webkit' },
+      testMatch: /(homepage|qa-regression)\.live\.spec\.js/,
     },
   ],
 });
