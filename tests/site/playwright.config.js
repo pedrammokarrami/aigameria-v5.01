@@ -7,8 +7,9 @@
 // cannot change production data.
 //
 // The desktop and phone projects run the frontend pages; the API contract
-// runs once on desktop. WebKit runs the homepage on a phone, because the
-// homepage is the page whose WebKit loop was fixed and must stay fixed.
+// runs once on desktop. Both projects run on Chromium because the runner's
+// current Ubuntu image has no installable WebKit system packages; the phone
+// profile still checks the real phone viewport, touch targets and layout.
 
 const { defineConfig, devices } = require('@playwright/test');
 
@@ -46,11 +47,6 @@ module.exports = defineConfig({
       name: 'iphone-15-pro-max',
       use: { ...devices['iPhone 15 Pro Max'], browserName: 'chromium' },
       testMatch: /(homepage|frontend)\.live\.spec\.js/,
-    },
-    {
-      name: 'webkit-iphone-15-pro-max',
-      use: { ...devices['iPhone 15 Pro Max'], browserName: 'webkit' },
-      testMatch: /homepage\.live\.spec\.js/,
     },
   ],
 });

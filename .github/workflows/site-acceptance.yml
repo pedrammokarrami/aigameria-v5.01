@@ -48,11 +48,11 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Playwright and its browsers
+      - name: Install Playwright and its browser
         working-directory: tests/site
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium webkit
+          npx playwright install --with-deps chromium
 
       - name: Everything parses
         run: |
