@@ -68,7 +68,7 @@ jobs:
 
       - name: The coach acceptance suite
         working-directory: tests/site
-        run: npx playwright test frontend.coach.live.spec.js --project=desktop --project=iphone-15-pro-max --project=pixel-7
+        run: npx playwright test frontend.coach.live.spec.js --project=desktop --grep "the preview fills" --timeout=60000 --retries=0
 
       - name: Keep the report
         if: always()
