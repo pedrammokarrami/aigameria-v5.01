@@ -40,11 +40,16 @@ export async function loadConsoleCatalog(entry) {
   };
 }
 
-// One game of one console, from the same source its home uses.
+// One game of one console, from the same source its home uses. The id the
+// server kept a game under is found too, so an older link still opens it.
 export async function findGame(entry, gameId) {
   if (!entry || !gameId) return null;
   const catalog = await loadConsoleCatalog(entry);
-  return catalog.games.find((game) => game.id === gameId) || null;
+  return (
+    catalog.games.find((game) => game.id === gameId) ||
+    catalog.games.find((game) => Array.isArray(game.aliases) && game.aliases.includes(String(gameId))) ||
+    null
+  );
 }
 
 // Every console's games, for the wall-wide screens (search and the lists

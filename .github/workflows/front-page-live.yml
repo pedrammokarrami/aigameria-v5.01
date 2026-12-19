@@ -43,7 +43,9 @@ jobs:
             site/hub/agc.js site/hub/agc.css \
             site/hub/sw.js site/hub/stage.js site/hub/stage.css \
             site/hub/media/social-hub.gif \
-            site/account/account.js site/social/app.css site/social/index.html \
+            site/account/account.js site/account/index.html \
+            site/social/app.css site/social/index.html \
+            site/social/app.js site/social/notifications.js \
             .github/workflows/publish.yml
           if git diff --cached --quiet; then
             echo 'the front page on main is already this one'

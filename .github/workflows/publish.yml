@@ -100,13 +100,16 @@ jobs:
           send site/hub/agc.js "$T/js/agc.js" "$T/js"
           send site/hub/hub.css "$T/css/hub.css" "$T/css"
           send site/hub/stage.css "$T/css/rooms.css" "$T/css"
+          send site/hub/agc.css "$T/css/agc.css" "$T/css"
           send site/hub/sw.js "$T/sw.js" "$T"
           send site/ai/coach-room.js "$T/js/coach-room.js" "$T/js"
           send site/ai/coach-room.css "$T/css/coach-room.css" "$T/css"
           send site/account/account.js "$T/js/account.js" "$T/js"
+          send site/account/index.html "$T/account/index.html" "$T/account"
           send site/social/index.html "$T/social/index.html" "$T/social"
           send site/social/app.css "$T/social/app.css" "$T/social"
           send site/social/app.js "$T/social/app.js" "$T/social"
+          send site/social/notifications.js "$T/social/notifications.js" "$T/social"
           for file in index.html README.md LICENSE three.min.js; do
             [ -f "site/account/level/$file" ] || continue
             send "site/account/level/$file" "$T/level/$file" "$T/level"
@@ -193,6 +196,9 @@ jobs:
           live "https://aigameria.com/js/rooms.js" 'AIGAMERIA.stage' 'the stage engine is not the one on disk'
           live "https://aigameria.com/css/rooms.css" 'mod-tilt' 'the stage stylesheet is not served'
           live "https://aigameria.com/css/rooms.css" 'social-hub.gif' 'the Social room background style is not served'
+          live "https://aigameria.com/css/agc.css" '.agc-type-gamesub .agc-card' 'the suggestions stylesheet is not the one on disk'
+          live "https://aigameria.com/social/notifications.js" 'AIGAMERIA_NOTIFY' 'the notification centre is not served'
+          live "https://aigameria.com/" 'notifBadge' 'the hub has no notification bell count'
           curl -fsS -m 20 "https://aigameria.com/media/social-hub.gif" -o "$tmp/social.gif"
           [ -s "$tmp/social.gif" ] || { echo 'the Social room GIF is not served' >&2; exit 1; }
           live "https://aigameria.com/ai/console.html" 'console-themes/wall-chooser.css' 'the console wall is not served'

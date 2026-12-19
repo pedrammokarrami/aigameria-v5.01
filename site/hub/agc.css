@@ -146,7 +146,10 @@
   -webkit-backdrop-filter: blur(14px);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
   will-change: transform, opacity;
-  opacity: 0;
+  /* A card is visible in its resting state: the entrance animation only adds
+     motion. A card whose animation never runs — a reduced-motion visitor, a
+     type with no rule, a paint that never happens — is still there to read. */
+  opacity: 1;
 }
 
 .agc-card:hover {
@@ -311,6 +314,19 @@
 @media (max-width: 760px) {
   .agc-type-console .agc-card { width: min(235px, 80vw); }
   .agc-type-gamesub .agc-card { width: min(235px, 80vw); }
+}
+
+/* A reader who asked for less motion: every card is simply there, in its own
+   colours, with no entrance to wait for. */
+@media (prefers-reduced-motion: reduce) {
+  .agc-card,
+  .agc-scroll-track {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media (max-width: 480px) {

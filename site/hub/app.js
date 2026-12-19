@@ -18,6 +18,10 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.documentElement.classList.add('reveal-active');
 
+/* The boot line leaves as soon as the rooms are on the stage: the page's own
+   critical start is the engine packing its modules, never a fixed wait. A slow
+   start still has a ceiling, and a page whose own script throws is let out at
+   once, so no visitor is ever left behind the boot line. */
 let booted = false;
 function doneBoot() {
   if (booted) return;
@@ -25,9 +29,41 @@ function doneBoot() {
   const boot = $('#boot');
   if (boot) boot.classList.add('is-done');
   document.body.classList.add('is-ready');
+  document.documentElement.classList.add('booted');
 }
-setTimeout(doneBoot, 2200);
-window.addEventListener('load', () => setTimeout(doneBoot, 350));
+function roomsPacked() {
+  return !!document.querySelector('#stage .mod');
+}
+function bootWhenReady() {
+  if (roomsPacked()) {
+    window.requestAnimationFrame(doneBoot);
+    return;
+  }
+  const stage = $('#stage');
+  if (!stage) {
+    window.requestAnimationFrame(doneBoot);
+    return;
+  }
+  const watcher = new MutationObserver(() => {
+    if (!roomsPacked()) return;
+    watcher.disconnect();
+    window.requestAnimationFrame(doneBoot);
+  });
+  watcher.observe(stage, { childList: true });
+  // A stage that never packs — the engine itself failed — still opens the page.
+  window.setTimeout(() => {
+    watcher.disconnect();
+    doneBoot();
+  }, 900);
+}
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', bootWhenReady, { once: true });
+} else {
+  bootWhenReady();
+}
+window.addEventListener('load', () => bootWhenReady(), { once: true });
+window.addEventListener('error', doneBoot);
+window.addEventListener('unhandledrejection', doneBoot);
 
 /* ------------------------------------------------------------- entrance -- */
 
@@ -341,6 +377,39 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('scroll', askWorldFrame, { passive: true });
   window.addEventListener('resize', askWorldFrame);
   askWorldFrame();
+
+  /* the bell's count: the notification centre's unread records. It is the same
+     store the Alerts view lists, so the number on the bell is never a number the
+     room it opens cannot show. */
+  function paintNoticeBadge() {
+    const badge = $('#notifBadge');
+    if (!badge) return;
+    const centre = window.AIGAMERIA_NOTIFY;
+    const waiting = centre ? centre.unread() : 0;
+    badge.hidden = waiting === 0;
+    badge.textContent = waiting > 99 ? '99+' : String(waiting);
+  }
+  paintNoticeBadge();
+  if (window.AIGAMERIA_NOTIFY) window.AIGAMERIA_NOTIFY.subscribe(paintNoticeBadge);
+  window.addEventListener('storage', paintNoticeBadge);
+  window.setInterval(paintNoticeBadge, 4000);
+
+  /* An address that names the account (/account/, or ?account=1) opens the hub
+     with the account sheet open: the profile is the hub's own sheet, so a
+     shared link to it lands on it rather than on the page it sits in. */
+  function openAccountFromAddress() {
+    let named = false;
+    try {
+      const query = new URLSearchParams(location.search);
+      named = query.get('account') === '1' || location.hash === '#account';
+    } catch (error) {
+      named = false;
+    }
+    if (!named) return;
+    const door = document.querySelector('[data-ag-profile]');
+    if (door) window.setTimeout(() => door.click(), 60);
+  }
+  openAccountFromAddress();
 
   /* the search piece: the header field is the world's search */
   document.addEventListener('click', (event) => {

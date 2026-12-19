@@ -260,6 +260,22 @@
   max-width: 100%;
 }
 
+/* A console's name is never cut: "XBOX" and its "SERIES X|S" badge share the
+   card, and the badge takes a second line rather than losing the word to an
+   ellipsis. */
+.wall-products .product-mark .logo {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 2px;
+  white-space: normal;
+  overflow: visible;
+}
+
+.wall-products .product-mark .logo-word {
+  overflow: visible;
+  text-overflow: clip;
+}
+
 .wall-makers .maker-mark:hover,
 .wall-products .product-mark:hover {
   border-color: rgba(180, 228, 255, 0.34);

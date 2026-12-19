@@ -14,6 +14,7 @@ on:
   push:
     branches:
       - 'feat/one-living-world-homepage'
+      - 'fix/phase-2-stabilization'
     paths:
       - 'tests/site/**'
       - 'site/**'
@@ -52,7 +53,10 @@ jobs:
         working-directory: tests/site
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium firefox
+          # WebKit where the runner can install it: a runner that cannot still
+          # runs the other projects, and the log says which engines ran.
+          npx playwright install --with-deps webkit || echo 'WebKit is not installable on this runner'
 
       - name: Everything parses
         run: |

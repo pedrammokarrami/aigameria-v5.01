@@ -9,18 +9,21 @@
 <title>AIGAMERIA — One World of Working Rooms</title>
 <script>
   document.documentElement.classList.add('has-js');
+  // The boot line leaves as soon as the rooms are on the stage (js/app.js). If
+  // that script never runs — a blocked module, a slow network, a browser that
+  // does not load it — the page still comes out from behind it: the fail-safe
+  // sets the same mark, and the stylesheet shows the page it was holding back.
   setTimeout(function () {
-    if (!document.documentElement.classList.contains('reveal-active')) {
-      document.documentElement.classList.add('no-reveal');
-    }
+    if (document.documentElement.classList.contains('booted')) return;
+    document.documentElement.classList.add('boot-failed');
   }, 2500);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/hub.css?v=15">
-<link rel="stylesheet" href="/css/rooms.css?v=3">
-<link rel="stylesheet" href="/css/agc.css?v=7">
+<link rel="stylesheet" href="/css/hub.css?v=16">
+<link rel="stylesheet" href="/css/rooms.css?v=4">
+<link rel="stylesheet" href="/css/agc.css?v=8">
 <link rel="manifest" href="/manifest.json?v=4">
 </head>
 <body data-state="IDLE">
@@ -59,8 +62,9 @@
   </div>
 
   <div class="hdr-actions">
-    <a class="hdr-icon" href="/social/" aria-label="Notifications">
+    <a class="hdr-icon" href="/social/?tab=alerts" aria-label="Notifications">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.6a5.4 5.4 0 0 1 10.8 0c0 4 1.4 5.8 2 6.4H4.6c.6-.6 2-2.4 2-6.4z"/><path d="M10.2 19a1.9 1.9 0 0 0 3.6 0"/></svg>
+      <span class="hdr-badge" id="notifBadge" hidden>0</span>
     </a>
     <button class="avatar" type="button" aria-label="Your profile"><span class="av-face">?</span><span class="status" aria-hidden="true"></span></button>
   </div>
@@ -120,7 +124,8 @@
 <div id="boot" class="boot" role="status"><span class="wordmark">AIGAMERIA</span><em>One world of working rooms</em></div>
 
 <script src="/js/rooms.js?v=2" defer></script>
-<script type="module" src="/js/app.js?v=7"></script>
+<script src="/social/notifications.js?v=1" defer></script>
+<script type="module" src="/js/app.js?v=8"></script>
 <script src="/js/agc.js?v=5" defer></script>
 <script src="/js/account.js?v=6" defer></script>
 </body>

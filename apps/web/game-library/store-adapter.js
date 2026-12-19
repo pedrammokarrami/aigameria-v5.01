@@ -8,6 +8,8 @@
 
 import { gamesFor } from './library.js';
 import { coverFor } from './cover-art.js';
+import { canonicalGames } from './catalog-integrity.js';
+import { platformsOf as consolePlatformsOf, platformsForGame } from './platforms.js';
 
 const API_ROOT = '/api/v1/games';
 const FIXTURE_FLAG = 'aigameria.console.fixtures';
@@ -15,22 +17,12 @@ const CACHE_MS = 5 * 60 * 1000;
 const RETRY_MS = 30 * 1000;
 const TIMEOUT_MS = 7000;
 
-// Each console's own platform, as the server names it.
-const PLATFORMS_OF = {
-  ps5: ['ps5'],
-  ps4: ['ps4'],
-  switch: ['switch'],
-  steam: ['pc'],
-  steambigpicture: ['pc'],
-  steamdeck: ['pc'],
-  pcdesktop: ['pc'],
-  gog: ['pc'],
-  epicgames: ['pc'],
-  xbox: ['xbox'],
-  xbox360: ['xbox'],
-  xboxone: ['xbox'],
-  xboxseries: ['xbox'],
-};
+// Each console's own platform, from the one vocabulary every console of the
+// wall shares (platforms.js): a console is its own platform, and the five PC
+// stores are the PC.
+export function platformsOf(entry) {
+  return consolePlatformsOf(entry);
+}
 
 const STORE_BY_BRAND = {
   sony: 'playstation',
@@ -59,10 +51,6 @@ export function storeKindFor(entry) {
 
 export function storeNameFor(entry) {
   return STORE_NAMES[storeKindFor(entry)];
-}
-
-export function platformsOf(entry) {
-  return (entry && PLATFORMS_OF[entry.id]) || [];
 }
 
 // Development fixtures: the local mock games are used only when asked for
@@ -119,6 +107,10 @@ function fromServer(game, entry) {
   return {
     id,
     title: String(game.name || game.title || id),
+    // The consoles this game is really on, and the other ids the server kept
+    // the same game under, so a link made with either id still finds it.
+    platforms: platformsForGame(id, game.platforms),
+    aliases: Array.isArray(game.aliases) ? game.aliases.map(String) : [id],
     genre: prettyGenre(game.genre || ''),
     category: game.realm ? prettyGenre(game.realm) : '',
     developer: game.developer ? String(game.developer) : '',
@@ -176,7 +168,10 @@ async function readServer() {
       const body = await response.json();
       const list = body && body.data && Array.isArray(body.data.games) ? body.data.games : null;
       if (!list) throw new Error('the answer held no game list');
-      next = { at: Date.now(), games: list, error: '' };
+      // One game is one game: the same title under two ids of the server is
+      // merged before any screen sees it, and every id it had still finds it.
+      const merged = canonicalGames(list);
+      next = { at: Date.now(), games: merged.games, byId: merged.byId, total: list.length, error: '' };
     } catch (error) {
       const message =
         error && error.name === 'AbortError'
@@ -249,8 +244,10 @@ export async function loadStore(entry, provider = {}) {
   const tokens = platformsOf(entry);
   const picked = tokens.length
     ? result.games.filter((game) => {
-        if (!Array.isArray(game.platforms)) return false;
-        return game.platforms.some((name) => tokens.includes(String(name).toLowerCase()));
+        // The console's own platform decides: a game on another console is
+        // never in this store, whatever else the list says about it.
+        const on = platformsForGame(game.game_id || game.id, game.platforms);
+        return on.some((name) => tokens.includes(name));
       })
     : [];
   const games = picked.map((game) => fromServer(game, entry)).filter(Boolean);

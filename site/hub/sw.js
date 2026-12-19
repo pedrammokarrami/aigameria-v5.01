@@ -1,14 +1,15 @@
 // AIGAMERIA Service Worker — offline first PWA
-const CACHE_NAME = 'aigameria-v33';
+const CACHE_NAME = 'aigameria-v34';
 const ASSETS = [
   './',
-  './css/hub.css?v=15',
+  './css/hub.css?v=16',
   './css/rooms.css?v=3',
-  './css/agc.css?v=7',
+  './css/agc.css?v=8',
   './js/rooms.js?v=2',
-  './js/app.js?v=7',
+  './js/app.js?v=8',
   './js/agc.js?v=5',
   './js/account.js?v=6',
+  './social/notifications.js?v=1',
   './manifest.json?v=4',
   'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Michroma&display=swap'
 ];
@@ -49,6 +50,43 @@ self.addEventListener('fetch', (e) => {
         return response;
       })
       .catch(() => caches.match(e.request).then((cached) => cached || new Response('Offline', { status: 503 })))
+  );
+});
+
+// A push the server sent: only what the message itself carries is shown. A
+// message with no title is not invented one, and a click opens the room the
+// message names (never another host).
+self.addEventListener('push', (e) => {
+  let payload = {};
+  try { payload = e.data ? e.data.json() : {}; } catch (error) { payload = {}; }
+  const title = payload && payload.title ? String(payload.title) : 'AIGAMERIA';
+  const body = payload && payload.body ? String(payload.body) : '';
+  const url = payload && typeof payload.url === 'string' && payload.url.charAt(0) === '/' ? payload.url : '/';
+  const tag = payload && payload.tag ? String(payload.tag) : undefined;
+  e.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      tag,
+      data: { url },
+      icon: '/icon-192.png',
+      badge: '/icon-192.png',
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const target = (e.notification.data && e.notification.data.url) || '/';
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if (client.url.indexOf(self.location.origin) === 0 && 'focus' in client) {
+          client.navigate(target).catch(() => {});
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(target);
+    })
   );
 });
 

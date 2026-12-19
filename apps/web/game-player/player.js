@@ -43,6 +43,7 @@ export class Player {
     this.toastTimer = 0;
     this.statusTimer = 0;
     this.touchOn = touchControlsOn();
+    this.touchForced = false;
     this.onKeyDown = this.handleKeyDown.bind(this);
     this.onKeyUp = this.handleKeyUp.bind(this);
     this.onBlur = this.releaseAll.bind(this);
@@ -81,7 +82,7 @@ export class Player {
             <button type="button" class="touch-btn touch-down" data-dir="down" aria-label="Direction down">&#9660;</button>
           </div>
           <div class="touch-face">
-            <button type="button" class="touch-btn touch-b" data-press="pause" aria-label="Pause">B</button>
+            <button type="button" class="touch-btn touch-b" data-press="pause" aria-label="Pause">&#10074;&#10074;</button>
             <button type="button" class="touch-btn touch-a" data-press="action" aria-label="Action">A</button>
           </div>
         </div>
@@ -342,6 +343,7 @@ export class Player {
     if (action === 'close') this.closePanel();
     else if (action === 'touch') {
       this.touchOn = !this.touchOn;
+      this.touchForced = this.touchOn;
       setTouchControls(this.touchOn);
       this.applyTouchVisibility();
       this.el.panel.innerHTML = this.panelMarkup('settings');
@@ -391,8 +393,14 @@ export class Player {
     this.toast(`State loaded from slot ${slot}`);
   }
 
+  /* The pad is for a finger. On a machine with no touch screen — a mouse and a
+     keyboard — it would sit over the game for nothing, so it stays out of the
+     way there; the setting still opens it when the visitor asks for it. */
   applyTouchVisibility() {
-    this.el.touch.hidden = !this.touchOn;
+    const touchable =
+      (typeof window.matchMedia === 'function' && window.matchMedia('(any-pointer: coarse)').matches) ||
+      (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+    this.el.touch.hidden = !(this.touchOn && (touchable || this.touchForced));
   }
 
   toast(text) {

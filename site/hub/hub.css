@@ -292,6 +292,26 @@ img, video, svg { display: block; max-width: 100%; }
 .clear:active, .search-submit:active { transform: scale(0.94); }
 
 .hdr-actions { display: flex; align-items: center; gap: 10px; justify-self: end; }
+/* The bell's own count: a number the Alerts view can back with its own list. */
+.hdr-icon { position: relative; }
+.hdr-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: #1a1002;
+  background: #ffb81c;
+  box-shadow: 0 0 0 2px rgba(5, 7, 13, 0.9);
+}
+.hdr-badge[hidden] { display: none; }
 .hdr-icon {
   display: inline-flex;
   align-items: center;
@@ -680,6 +700,14 @@ img, video, svg { display: block; max-width: 100%; }
 .boot .wordmark { color: var(--ink); font-size: 17px; letter-spacing: 0.2em; }
 .boot.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
 .boot em { font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* The fail-safe: the boot line has outlived its time (the page's own script
+   did not run, or ran late). It is gone at once, and what the entrance was
+   holding back is shown, so no visitor is ever left behind a black page. */
+.boot-failed .boot { display: none; }
+.boot-failed .reveal-active .mod,
+.boot-failed .reveal-active .hero-copy > * { opacity: 1; transform: none; }
+.boot-failed .reveal-active .hero h1 .w > i { opacity: 1; transform: none; }
 
 /* ------------------------------------------------------------- responsive -- */
 
