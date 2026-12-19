@@ -134,10 +134,11 @@ test.describe('the live frontend pages', () => {
     await expect(page.locator('[data-testid="creation-preview"]')).toBeVisible({ timeout: 20_000 });
     const frame = page.locator('[data-testid="creation-iframe"]');
     await expect(frame).toBeVisible();
-    await expect(frame).toHaveAttribute('sandbox', '');
+    await expect(frame).toHaveAttribute('sandbox', 'allow-scripts');
+    await expect(page.locator('[data-testid="preview-expand"]')).toBeVisible();
     const preview = page.frameLocator('[data-testid="creation-iframe"]');
-    await expect(preview.locator('h1')).toBeVisible();
     await expect(preview.locator('h1')).toContainText('Generate a website for my football tactics');
+    await expect(preview.locator('.hero-svg')).toBeVisible();
 
     // Close the result and start another creation.
     await page.locator('[data-testid="preview-close"]').click();
@@ -163,6 +164,7 @@ test.describe('the live frontend pages', () => {
     await expect(page.locator('[data-testid="creation-preview"]')).toBeVisible({ timeout: 20_000 });
     const preview = page.frameLocator('[data-testid="creation-iframe"]');
     await expect(preview.locator('h1')).toContainText('یک وب‌سایت برای تاکتیک فوتبال بساز');
+    await expect(preview.locator('.hero-svg')).toBeVisible();
     assertClean(problems);
   });
 
