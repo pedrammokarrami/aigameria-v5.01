@@ -1,0 +1,284 @@
+name: playable expansion
+
+# The playable-games expansion phase of AIGAMERIA: the plan from the measured
+# audit, the shared re-judged rule, the standard legal Import path (the files a
+# visitor owns, checked and kept in this browser), and the report that says
+# what changed between the audit and now.
+#
+#   plan    builds the expansion plan and the asset requirements from the
+#           measured audit rows, and checks them.
+#   verify  checks the Import path in a real browser: the shelf, one game's
+#           requirement, synthetic files of this test, validation, the vault,
+#           a reload, and removal — and the runtime reading the new evidence.
+#   report  re-judges every row with the shared rule, writes the before/after
+#           report and the evidence module the TV reads, and commits it.
+#
+# Only on its own branch; never merges into main and never deploys.
+
+on:
+  push:
+    branches:
+      - 'mission/playable-expansion'
+    paths:
+      - 'scripts/playability/expansion-*.mjs'
+      - 'tests/playability/**'
+      - 'apps/web/game-library/asset-*.js'
+      - 'apps/web/game-library/asset-import.css'
+      - 'apps/web/console-tv.html'
+      - '.github/workflows/playable-expansion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: playable-expansion
+  cancel-in-progress: true
+
+env:
+  AUDIT_BASE_URL: http://127.0.0.1:4173
+
+jobs:
+  plan:
+    name: Expansion plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mission/playable-expansion
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Job start
+        run: echo "$(date +%s%3N)" > .timing-start
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          node --check scripts/playability/expansion-plan.mjs
+          node --check scripts/playability/expansion-report.mjs
+          node --check tests/playability/verdict.mjs
+          node --check tests/playability/expansion.test.mjs
+          node --check tests/playability/import-ui.mjs
+          cp apps/web/game-library/asset-vault.js /tmp/asset-vault.mjs && node --check /tmp/asset-vault.mjs
+          node --check apps/web/game-library/asset-import.js
+          echo 'the expansion scripts parse'
+
+      - name: Build the expansion plan from the measured audit
+        run: node scripts/playability/expansion-plan.mjs --out docs/game-playability --audit docs/game-playability/audit.json --catalog tests/playability/catalog.json --requirements apps/web/game-library/asset-requirements.js --plan tests/playability/expansion-plan.json
+
+      - name: The plan agrees with the audit
+        run: node --test tests/playability/expansion.test.mjs
+
+      - name: Write the job timing
+        if: always()
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const start = Number(fs.readFileSync(".timing-start", "utf8").trim() || 0);
+            const end = Date.now();
+            fs.mkdirSync("timing", { recursive: true });
+            fs.writeFileSync("timing/timing-plan.json", JSON.stringify({ job: "plan", startedAt: start, endedAt: end, durationMs: end - start }, null, 2));
+          '
+
+      - name: Keep the plan
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expansion-plan
+          path: |
+            docs/game-playability/EXPANSION-PLAN.md
+            tests/playability/expansion-plan.json
+            apps/web/game-library/asset-requirements.js
+            timing/timing-plan.json
+          if-no-files-found: error
+          retention-days: 14
+
+  verify:
+    name: Import path, real browser
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mission/playable-expansion
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Job start
+        run: echo "$(date +%s%3N)" > .timing-start
+
+      - name: Take the plan this run built
+        uses: actions/download-artifact@v4
+        with:
+          name: expansion-plan
+          path: plan-artifact
+
+      - name: Place the plan where the check reads it
+        run: |
+          set -euo pipefail
+          cp plan-artifact/tests/playability/expansion-plan.json tests/playability/expansion-plan.json
+          cp plan-artifact/apps/web/game-library/asset-requirements.js apps/web/game-library/asset-requirements.js
+          cp plan-artifact/docs/game-playability/EXPANSION-PLAN.md docs/game-playability/EXPANSION-PLAN.md
+
+      - name: Install Playwright and Chromium
+        working-directory: tests/playability
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: The Import path in the Console TV
+        run: |
+          set -euo pipefail
+          node scripts/playability/serve.mjs 4173 tests/playability/catalog.json &
+          SERVER=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/console-tv.html > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          AUDIT_BASE_URL=http://127.0.0.1:4173 node tests/playability/import-ui.mjs
+          kill "$SERVER" || true
+
+      - name: Write the job timing
+        if: always()
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const start = Number(fs.readFileSync(".timing-start", "utf8").trim() || 0);
+            const end = Date.now();
+            fs.mkdirSync("timing", { recursive: true });
+            fs.writeFileSync("timing/timing-verify.json", JSON.stringify({ job: "verify", startedAt: start, endedAt: end, durationMs: end - start }, null, 2));
+          '
+
+      - name: Keep the verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expansion-verify
+          path: |
+            timing/timing-verify.json
+            docs/game-playability/EXPANSION-PLAN.md
+          if-no-files-found: warn
+          retention-days: 14
+
+  report:
+    name: Expansion report and evidence
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mission/playable-expansion
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Job start
+        run: echo "$(date +%s%3N)" > .timing-start
+
+      - name: Take every artifact this run wrote
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Assemble them
+        run: |
+          set -euo pipefail
+          mkdir -p timing tests/playability docs/game-playability apps/web/game-library
+          find artifacts -name 'timing-*.json' -exec cp {} timing/ \;
+          cp artifacts/expansion-plan/tests/playability/expansion-plan.json tests/playability/expansion-plan.json
+          cp artifacts/expansion-plan/apps/web/game-library/asset-requirements.js apps/web/game-library/asset-requirements.js
+          cp artifacts/expansion-plan/docs/game-playability/EXPANSION-PLAN.md docs/game-playability/EXPANSION-PLAN.md
+          ls -la timing | head -20
+
+      - name: Re-judge every row and write the before/after report
+        run: node scripts/playability/expansion-report.mjs --out docs/game-playability --audit docs/game-playability/audit.json --plan tests/playability/expansion-plan.json --catalog tests/playability/catalog.json --evidence apps/web/game-library/playability-audit.js
+
+      - name: The expansion report agrees with itself
+        run: node --test tests/playability/expansion.test.mjs
+
+      - name: Every module parses
+        run: |
+          set -euo pipefail
+          for file in apps/web/game-library/playability-audit.js apps/web/game-library/asset-requirements.js apps/web/game-library/asset-vault.js apps/web/game-library/asset-import.js apps/web/game-library/inner-verified.js apps/web/game-library/store-adapter.js apps/web/game-library/catalog-source.js apps/web/game-player/runtime.js; do
+            base="$(basename "$file" .js)"
+            cp "$file" "/tmp/$base.mjs"
+            node --check "/tmp/$base.mjs"
+          done
+          echo 'the evidence and the import modules parse'
+
+      - name: Install Playwright for the runtime check
+        working-directory: tests/playability
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: The runtime reads the re-judged evidence
+        run: |
+          set -euo pipefail
+          node scripts/playability/serve.mjs 4173 tests/playability/catalog.json &
+          SERVER=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/console-tv.html > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          AUDIT_BASE_URL=http://127.0.0.1:4173 node tests/playability/verify-runtime.mjs
+          kill "$SERVER" || true
+
+      - name: Write the timing and the wall clock
+        if: always()
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const start = Number(fs.readFileSync(".timing-start", "utf8").trim() || 0);
+            const end = Date.now();
+            fs.mkdirSync("timing", { recursive: true });
+            fs.writeFileSync("timing/timing-report.json", JSON.stringify({ job: "report", startedAt: start, endedAt: end, durationMs: end - start }, null, 2));
+            const files = fs.readdirSync("timing").filter((one) => /^timing-.*\.json$/.test(one));
+            const all = files.map((one) => JSON.parse(fs.readFileSync("timing/" + one, "utf8"))).filter((one) => typeof one.startedAt === "number" && typeof one.endedAt === "number");
+            if (!all.length) { console.log("no timing to write"); return; }
+            const first = Math.min(...all.map((one) => one.startedAt));
+            const last = Math.max(...all.map((one) => one.endedAt));
+            const work = all.reduce((sum, one) => sum + (one.endedAt - one.startedAt), 0);
+            const lines = ["# The time of the expansion run", "", "| job | started (ms since epoch) | ended (ms since epoch) | duration |", "|---|---|---|---|"];
+            for (const one of all.slice().sort((a, b) => a.startedAt - b.startedAt)) lines.push(`| ${one.job || "job"} | ${one.startedAt} | ${one.endedAt} | ${((one.endedAt - one.startedAt) / 1000).toFixed(1)} s |`);
+            lines.push("", `| total wall clock | **${((last - first) / 1000).toFixed(1)} s** |`, `| sum of every job | ${(work / 1000).toFixed(1)} s |`, `| observed speed-up | ${(work / (last - first)).toFixed(2)}× |`, "");
+            fs.writeFileSync("docs/game-playability/EXPANSION-TIMING.md", lines.join("\n"));
+            console.log("WALL", last - first, "ms; WORK", work, "ms");
+          '
+
+      - name: Keep the report, the plan and the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expansion-report
+          path: |
+            docs/game-playability
+            apps/web/game-library/playability-audit.js
+            apps/web/game-library/asset-requirements.js
+            timing
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Commit the expansion to this branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/game-playability apps/web/game-library apps/web/console-tv.html scripts/playability tests/playability/verdict.mjs tests/playability/expansion.test.mjs tests/playability/expansion-plan.json tests/playability/import-ui.mjs timing
+          if git diff --cached --quiet; then
+            echo 'the expansion wrote no change this run'
+          else
+            git commit -m "docs: the playable expansion — the shared verdict, the legal import path and the before/after report [skip ci]"
+            git push origin HEAD:mission/playable-expansion
+            echo 'pushed the expansion to mission/playable-expansion'
+          fi

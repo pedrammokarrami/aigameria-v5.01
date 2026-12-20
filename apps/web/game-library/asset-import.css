@@ -1,0 +1,82 @@
+/* The standard Import path of the Console TV: the shelf and the dialog.
+   The same glass and glow as the TV, in the screen's own dark palette. */
+.ai-overlay {
+  position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+  padding: 3vh 4vw; background: rgba(3, 6, 11, .82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  color: #eaf1fb; font: inherit;
+}
+.ai-sheet {
+  width: min(760px, 100%); max-height: min(86vh, 860px); display: flex; flex-direction: column;
+  border-radius: 22px; border: 1px solid rgba(150, 190, 255, .22);
+  background: linear-gradient(180deg, rgba(18, 26, 40, .96), rgba(8, 12, 20, .96));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
+  overflow: hidden;
+}
+.ai-head {
+  display: flex; align-items: center; gap: 12px; padding: 16px 20px;
+  border-bottom: 1px solid rgba(150, 190, 255, .14); background: rgba(8, 13, 22, .7);
+}
+.ai-head strong { font-size: clamp(15px, 1.7vw, 19px); letter-spacing: .01em; }
+.ai-meta { flex: 1; color: #8ea3bd; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.ai-x {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(150, 190, 255, .25);
+  background: rgba(20, 30, 46, .8); color: #dfe9f7; font-size: 20px; line-height: 1; cursor: pointer;
+}
+.ai-body { padding: 16px 20px 20px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+.ai-note { margin: 0; color: #9fb2c9; font-size: 13px; line-height: 1.55; }
+.ai-needs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ai-needs li {
+  padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(150, 190, 255, .16);
+  background: rgba(14, 22, 34, .7); font-size: 13px; line-height: 1.45;
+}
+.ai-needs li.is-ok { border-color: rgba(110, 231, 183, .5); background: rgba(16, 40, 32, .55); }
+.ai-needs li.is-ok::before { content: "✓ "; color: #6ee7b7; font-weight: 700; }
+.ai-formats { display: block; margin-top: 4px; color: #7f93ad; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ai-have { margin: 0; color: #9fb2c9; font-size: 12.5px; }
+.ai-drop {
+  border: 1px dashed rgba(150, 190, 255, .35); border-radius: 16px; padding: 16px; text-align: center;
+  background: rgba(12, 20, 32, .55);
+}
+.ai-drop.is-over { border-color: #7fb7ff; background: rgba(20, 40, 70, .6); }
+.ai-drop p { margin: 0 0 10px; color: #9fb2c9; font-size: 13px; }
+.ai-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ai-foot { justify-content: flex-start; }
+.ai-btn {
+  border-radius: 999px; border: 1px solid rgba(150, 190, 255, .3); padding: 9px 16px;
+  background: rgba(22, 34, 52, .9); color: #e8f0fb; font-size: 13px; cursor: pointer;
+}
+.ai-btn:disabled { opacity: .45; cursor: not-allowed; }
+.ai-save { border-color: rgba(110, 231, 183, .55); color: #c7f9e6; }
+.ai-remove { border-color: rgba(255, 160, 150, .45); color: #ffd5cf; }
+.ai-result { margin: 0; min-height: 1.2em; font-size: 12.5px; color: #9fb2c9; }
+.ai-result.is-ok { color: #86efac; }
+.ai-result.is-missing { color: #fca5a5; }
+.ai-find input {
+  width: 100%; border-radius: 12px; border: 1px solid rgba(150, 190, 255, .22); padding: 10px 14px;
+  background: rgba(10, 16, 26, .8); color: #eaf1fb; font-size: 13px;
+}
+.ai-list { display: flex; flex-direction: column; gap: 8px; }
+.ai-row {
+  display: flex; flex-direction: column; gap: 3px; align-items: flex-start; width: 100%; text-align: left;
+  padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(150, 190, 255, .16);
+  background: rgba(14, 22, 34, .7); color: #eaf1fb; cursor: pointer;
+}
+.ai-row:hover, .ai-row:focus-visible { border-color: rgba(150, 190, 255, .45); background: rgba(20, 32, 50, .85); }
+.ai-row-title { font-size: 13.5px; font-weight: 600; }
+.ai-row-meta { color: #8ea3bd; font-size: 12px; }
+.ai-none { margin: 0; color: #9fb2c9; font-size: 13px; }
+
+.tv-files {
+  position: fixed; left: 18px; top: 18px; z-index: 40; display: none;
+  border-radius: 999px; border: 1px solid rgba(150, 190, 255, .28);
+  padding: 8px 14px; background: rgba(10, 16, 26, .72); color: #dfe9f7;
+  font-size: 12px; letter-spacing: .04em; cursor: pointer; backdrop-filter: blur(10px);
+}
+body[data-view="makers"] .tv-files { display: inline-flex; align-items: center; gap: 6px; }
+
+@media (max-width: 640px) {
+  .ai-overlay { padding: 0; align-items: stretch; }
+  .ai-sheet { width: 100%; max-height: none; height: 100%; border-radius: 0; }
+  .ai-head { padding: 14px 16px; }
+  .ai-body { padding: 14px 16px 22px; }
+}

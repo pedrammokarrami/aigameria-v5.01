@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./console-themes/logos.css">
 <link rel="stylesheet" href="./console-themes/console-kit.css">
 <link rel="stylesheet" href="./console-themes/console-empty.css">
+<link rel="stylesheet" href="./game-library/asset-import.css">
 <link rel="stylesheet" href="./console-themes/gallery.css">
 <link rel="stylesheet" href="./console-themes/stats.css">
 <link rel="stylesheet" href="./console-store/store-shell.css">
@@ -444,6 +445,7 @@
 <button class="tv-back" id="tvBack" type="button" aria-label="Back">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>
 </button>
+<button class="tv-files" id="tvFiles" type="button" aria-label="Import game files">Import game files</button>
 
 <form class="tv-search" id="tvSearchForm" role="search">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16 L20.5 20.5"/></svg>
@@ -483,13 +485,16 @@ import { loadCatalog } from './console-catalog/catalog.js';
 import { makersFor } from './console-catalog/makers.js';
 import { logoHtml } from './console-catalog/logos.js';
 import { loadConsoleCatalog, loadEveryConsole } from './game-library/catalog-source.js';
-import { loadArchive, archiveOnlyConsoles, ARCHIVE_MAKER } from './game-library/archive-source.js';
+import { loadArchive, archiveOnlyConsoles, ARCHIVE_MAKER, fromArchive } from './game-library/archive-source.js';
 import { openRuntime, gameRuntime } from './game-player/runtime.js';
 import { coverFor } from './game-library/cover-art.js';
 import { rememberPlayed } from './game-library/library.js';
 import { ENVIRONMENTS } from './console-os/environments.js';
 import { rememberConsole, rememberGame } from './console-themes/memory.js';
 import { loadConsoleSounds, playEvent as playSound, preload as preloadSounds, stopAll as stopConsoleSounds, toggleSoundMuted } from './console-boot/console-audio.js';
+import { assetRequirementFor } from './game-library/asset-requirements.js';
+import { openImportDialog, openImportShelf, importedNote, syncImported, watchImported } from './game-library/asset-import.js';
+import { auditShowable } from './game-library/playability-audit.js';
 
 const pick = document.getElementById('tvPick');
 const room = document.getElementById('tvRoom');
@@ -1163,11 +1168,16 @@ function openDetail(game) {
   }
   const runtime = gameRuntime(game);
   const playLabel = runtime.embeddable ? 'Play' : 'Not playable in AIGAMERIA';
+  const requirement = assetRequirementFor(game.id);
+  const imported = importedNote(game.id);
   const actions =
     '<div class="tv-detail-actions">' +
     (runtime.embeddable
       ? '<button type="button" data-play="1">' + esc(playLabel) + '</button>'
       : '<button type="button" disabled>' + esc(playLabel) + '</button>') +
+    (requirement
+      ? '<button type="button" data-import="1">' + esc(imported ? 'Manage imported files' : 'Import game files') + '</button>'
+      : '') +
     (game.sourceUrl
       ? '<a href="' + esc(game.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Source</a>'
       : '') +
@@ -1433,11 +1443,45 @@ gamesEl.addEventListener('click', (e) => {
 });
 
 detailEl.addEventListener('click', (e) => {
+  if (e.target.closest && e.target.closest('[data-import]') && state.detail) {
+    openImportDialog({
+      game: state.detail,
+      onClose: () => { if (state.detail) openDetail(state.detail); },
+    });
+    return;
+  }
   const play = e.target.closest ? e.target.closest('[data-play]') : null;
   if (!play || !state.detail || !state.entry) return;
   playSound(state.entry.id, 'confirm');
   launchPlayer(state.entry, state.detail);
 });
+
+// The Import path: the games the audit hides that have a port booting the
+// visitor's own files are one click away; imported notes repaint the detail.
+const shelfBtn = document.getElementById('tvFiles');
+if (shelfBtn) {
+  shelfBtn.addEventListener('click', async () => {
+    let archive;
+    try {
+      archive = await loadArchive();
+    } catch (err) {
+      archive = { games: [], error: String((err && err.message) || err) };
+    }
+    const games = (archive.games || [])
+      .map((g) => fromArchive(g, ARCHIVE_MAKER))
+      .filter((mapped) => mapped && !auditShowable(mapped.id) && assetRequirementFor(mapped.id))
+      .map((mapped) => ({
+        id: mapped.id,
+        title: mapped.title || mapped.id,
+        console: (mapped.platforms || []).join(', '),
+        requirement: assetRequirementFor(mapped.id),
+        need: (mapped.assetRequirements || []).slice(0, 1).join(' · ') || 'needs your own files',
+      }));
+    openImportShelf({ games });
+  });
+  watchImported(() => { if (state.detail) openDetail(state.detail); });
+  syncImported();
+}
 
 // Tilt on a hovering pointer: the card turns toward it by a few degrees.
 if (finePointer && !reduced) {
