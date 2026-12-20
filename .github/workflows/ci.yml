@@ -103,3 +103,5 @@ jobs:
           echo '--- failing assertions ---'
           grep -n -A 16 '^not ok' /tmp/catalog.tap || true
           exit $status
+      - name: The report of every console
+        run: node scripts/console-catalog-report.mjs

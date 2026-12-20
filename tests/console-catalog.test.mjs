@@ -113,12 +113,14 @@ test('every live game has its own platforms, from the one table', () => {
     assert.ok(tokens.length > 0, `${game.game_id} is on a platform`);
     tokens.forEach((token) => assert.ok(knownPlatforms().includes(token), `${game.game_id}: unknown token ${token}`));
   }
-  // No game claims to be everywhere, except the four that really shipped on
-  // every modern platform.
+  // No game claims to be on every modern platform, except the four that
+  // really shipped on all nine.
   const everywhere = ['fortnite', 'minecraft', 'nba2k', 'stardew-valley'];
+  const MODERN_NINE = ['pc', 'ps4', 'ps5', 'xboxone', 'xboxseries', 'switch', 'switch2', 'ios', 'android'];
   merged.forEach((game) => {
     const on = platformsOfGame(game);
-    if (on.length === 9 && everywhere.includes(game.game_id) === false) {
+    const allNine = on.length === MODERN_NINE.length && MODERN_NINE.every((token) => on.includes(token));
+    if (allNine && everywhere.includes(game.game_id) === false) {
       assert.fail(`${game.game_id} claims to be on nine platforms it did not ship on`);
     }
   });
