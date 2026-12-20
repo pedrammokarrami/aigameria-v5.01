@@ -30,7 +30,7 @@ const CASES = [
   { maker: 'sony', id: 'ps5', empty: true, has: [], not: ['Gran Turismo 7', 'Astral Drift', 'Neon Ronin'] },
   { maker: 'sony', id: 'ps1', empty: false, has: ['Tomb Raider', 'Crash Bash'], not: ['Astral Drift', 'Turbo Circuit'] },
   { maker: 'atari', id: 'atari2600', empty: false, has: ['River Raid'], not: ['Outlaw Canyon', 'Combat Tanks'] },
-  { maker: 'nintendo', id: 'nes', empty: false, has: ['Battle City', 'Zelda II'], not: ['Pixel Knight', 'Tank Brigade'] },
+  { maker: 'nintendo', id: 'nes', empty: false, has: ['Battle City', 'Zelda II: The Adventure of Link'], not: ['Pixel Knight', 'Tank Brigade'] },
   { maker: 'nintendo', id: 'switch', empty: true, has: [], not: ['Mario Kart 8 Deluxe', 'Wonder Isles'] },
   { maker: 'microsoft', id: 'xboxseries', empty: true, has: [], not: ['Halo Infinite', 'Bloodborne'] },
   { maker: 'microsoft', id: 'xbox', empty: false, has: ['Halo: Combat Evolved'], not: ['Crimson Sector'] },
