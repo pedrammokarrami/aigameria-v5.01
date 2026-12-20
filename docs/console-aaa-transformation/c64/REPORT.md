@@ -1,6 +1,6 @@
 # Commodore 64 — Phase 5 AAA console transformation
 
-Generated: 2026-12-20T20:32:01.283Z · Commit: `2783683` · Status: **FAIL** · Evidence run 4124 ms
+Generated: 2026-12-20T20:39:59.627Z · Commit: `bb9ea38` · Status: **FAIL** · Evidence run 4726 ms
 
 Scope: **C64 only**, captured at desktop **1280x800** and mobile **390x844**. The 53 stored desktop reference images in `tests/console-home/references` were only read and remain untouched; no other console home source changed.
 
@@ -69,7 +69,7 @@ Before source: docs/console-benchmark/scores.json (untouched).
 ### Visual Identity — 10/10
 
 - Rubric: 3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)
-- Measured: authenticityScore=10 · maxSimilarity=0 · mostSimilarTo=undefined · hueFamilies=5 · logoMarks=9 · brandPresent=true
+- Measured: authenticityScore=10 · maxSimilarity=0.558 · mostSimilarTo=steambigpicture · hueFamilies=5 · logoMarks=9 · brandPresent=true
 
 ## Authenticity — new measurement
 
@@ -90,9 +90,9 @@ Score: **10/10** · penalty 0 · anti-pattern violations: none
 ## Similarity — before and after
 
 - Before (untouched baseline): max similarity 0.7625 to gba
-- After: max similarity **0.5596** to **steambigpicture** (same lineage: false)
+- After: max similarity **0.558** to **steambigpicture** (same lineage: false)
 - Flagged pairs at 0.85 involving C64: none
-- Similarity descriptor drift from the old C64 reference: 0.3253
+- Similarity descriptor drift from the old C64 reference: 0.3251
 - Comparison set: the 52 stored console-home reference images (untouched and matching the unchanged homes)
 
 ## Captures and reference comparison
@@ -100,8 +100,8 @@ Score: **10/10** · penalty 0 · anti-pattern violations: none
 - Desktop capture: docs/console-aaa-transformation/c64/after-desktop.png (from the transformed home) · before: docs/console-aaa-transformation/c64/before-desktop.png
 - Mobile capture: docs/console-aaa-transformation/c64/after-mobile.png · before: docs/console-aaa-transformation/c64/before-mobile.png
 - Comparison image (old reference | transformed | diff): docs/console-aaa-transformation/c64/compare-reference-vs-after.png
-- Desktop vs old reference: layout_drift, difference 85.6927, layout 8.0583%, colour 77.6344%
-- Mobile vs old mobile baseline: layout_drift, difference 92.7017, layout 13.9747%, colour 78.7271%
+- Desktop vs old reference: layout_drift, difference 85.7072, layout 8.0646%, colour 77.6427%
+- Mobile vs old mobile baseline: layout_drift, difference 92.843, layout 13.9902%, colour 78.8528%
 - Capture errors (desktop): none
 - Capture errors (mobile): none
 - Desktop capture evidence: 180/251 visible elements, fonts ["Courier New", monospace / "C64 Pixel", "Courier New", monospace], layout {"hasNav":true,"menuLike":true,"sidebarLike":true,"horizontalBar":false,"gridLike":false,"horizontalRow":false,"listLike":true,"channelGrid":false,"bubbleHome":false,"terminalLike":true,"cartridgeLike":false,"discListLike":false,"memoryCardLike":false,"dashboardLike":false,"tabsLike":false,"tileRowLike":false,"tileGridLike":false,"logoText":true,"clockText":true}
@@ -111,8 +111,14 @@ Score: **10/10** · penalty 0 · anti-pattern violations: none
 
 | View | OK | Checks | Errors | Failures |
 | --- | --- | --- | --- | --- |
-| desktop | not run | not run | none | none |
-| mobile | not run | not run | none | none |
+| desktop | FAIL | homeMounted=true, brandAndScreen=true, sideMenu=true, buttonsLabelled=true, directoryCommand=true, loadFlow=true, keyboardFKeys=true, searchOverlay=true, reducedMotion=false, minTarget44=true, noOverflow=true, noOffscreen=true, noClippedText=true, noErrors=true | none | reducedMotion: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected substring: [32m"c64-cursor-blink"[39m
+Received string:    [31m""[39m |
+| mobile | FAIL | homeMounted=true, brandAndScreen=true, sideMenu=true, buttonsLabelled=true, directoryCommand=true, loadFlow=true, keyboardFKeys=true, searchOverlay=true, reducedMotion=false, minTarget44=true, noOverflow=true, noOffscreen=true, noClippedText=true, noErrors=true | none | reducedMotion: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected substring: [32m"c64-cursor-blink"[39m
+Received string:    [31m""[39m |
 
 Interaction evidence files: `docs/console-aaa-transformation/c64/test-results/desktop.json` and `docs/console-aaa-transformation/c64/test-results/mobile.json`.
 
@@ -125,15 +131,21 @@ Interaction evidence files: `docs/console-aaa-transformation/c64/test-results/de
 | animation_at_least_8 | PASS |
 | lighting_at_least_8 | PASS |
 | material_at_least_8 | PASS |
-| zero_layout_overflow | FAIL |
+| zero_layout_overflow | PASS |
 | zero_unusable_mobile_controls | FAIL |
 | zero_console_network_errors | FAIL |
 | interactions_ok | FAIL |
 
 ## Remaining problems
 
-- desktop interaction test was not run
-- mobile interaction test was not run
+- desktop failures: reducedMotion: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected substring: [32m"c64-cursor-blink"[39m
+Received string:    [31m""[39m
+- mobile failures: reducedMotion: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected substring: [32m"c64-cursor-blink"[39m
+Received string:    [31m""[39m
 
 ## Changed files
 
