@@ -251,7 +251,7 @@ jobs:
             fs.writeFileSync("timing/timing-report.json", JSON.stringify({ job: "report", startedAt: start, endedAt: end, durationMs: end - start }, null, 2));
             const files = fs.readdirSync("timing").filter((one) => /^timing-.*\.json$/.test(one));
             const all = files.map((one) => JSON.parse(fs.readFileSync("timing/" + one, "utf8"))).filter((one) => typeof one.startedAt === "number" && typeof one.endedAt === "number");
-            if (!all.length) { console.log("no timing to write"); return; }
+            if (!all.length) { console.log("no timing to write"); process.exit(0); }
             const first = Math.min(...all.map((one) => one.startedAt));
             const last = Math.max(...all.map((one) => one.endedAt));
             const work = all.reduce((sum, one) => sum + (one.endedAt - one.startedAt), 0);
