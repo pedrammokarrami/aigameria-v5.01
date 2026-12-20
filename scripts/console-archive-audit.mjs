@@ -57,10 +57,12 @@ for (const game of archive.games) {
   const mapped = fromArchive(game, withConsole);
   const info = gameRuntime(mapped);
   if (info.embeddable) playable.push(`${game.id} → ${info.launchUrl}`);
-  const ports = game.webPorts.map((port) => {
+  const ports = (game.web_ports || []).map((port) => {
     const kind = classifyPort(port);
     counts[kind.kind] += 1;
-    return `${kind.status} · ${kind.kind} · ${port.launchMethod} · ${port.launchUrl || 'no url'} · ${port.license || 'no license'}`;
+    const method = port.launch_method || port.launchMethod || 'external';
+    const url = port.launch_url || port.launchUrl || 'no url';
+    return `${kind.status} · ${kind.kind} · ${method} · ${url} · ${port.license || 'no license'}`;
   });
   rows.push({
     id: game.id,

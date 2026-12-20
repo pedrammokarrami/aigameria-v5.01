@@ -74,7 +74,7 @@ test('the archive web ports are classified truthfully and Play follows the archi
     const archive = await source.loadArchive();
     const counts = { native: 0, emulator: 0, external: 0, 'not-playable': 0 };
     for (const game of archive.games) {
-      for (const port of game.webPorts) counts[runtime.classifyPort(port).kind] += 1;
+      for (const port of game.web_ports || []) counts[runtime.classifyPort(port).kind] += 1;
     }
     const entry = { id: 'atari2600', name: 'Atari 2600', brand: 'atari', accent: '#ff7a1a' };
     const pick = (id) => {
