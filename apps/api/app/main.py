@@ -23,7 +23,8 @@ from .deep_search import DeepSearch
 from .diagnostics import recent as recent_diagnostics
 from .pipeline import AigameriaPipeline
 from .router import BridgeRouter
-from .schemas import AskRequest, AskResponse, SayRequest, SpeechRequest
+from .schemas import AskRequest, AskResponse, SayRequest, ServiceAskRequest, SpeechRequest
+from .s2s import ServiceGuard, safe_settings_summary
 from .singleflight import SingleFlight
 from .speech import genre_of, speech_plan
 from .hear import hear
@@ -64,6 +65,7 @@ async def lifespan(app: FastAPI):
     )
 
     app.state.settings = settings
+    guard = ServiceGuard(settings)
     app.state.services = SimpleNamespace(
         settings=settings,
         client=client,
@@ -72,6 +74,7 @@ async def lifespan(app: FastAPI):
         search=search,
         agent=agent,
         pipeline=pipeline,
+        guard=guard,
     )
     log.info(
         "%s %s listening on %s:%s (bridges=%s, redis=%s)",
@@ -140,6 +143,7 @@ async def health() -> Dict[str, Any]:
         "redis": "ok" if redis_ok else "unavailable",
         "adk_enabled": services.settings.adk_enabled,
         "bridges": services.router.health(),
+        "service_route": safe_settings_summary(services.settings),
         "inflight": services.pipeline.singleflight.inflight_count,
         "diagnostics": recent_diagnostics(5),
     }
@@ -219,6 +223,52 @@ async def ask(req: AskRequest) -> AskResponse:
         ) from exc
     except Exception as exc:  # noqa: BLE001
         log.exception("ask failed")
+        raise HTTPException(status_code=502, detail=f"upstream error: {exc}") from exc
+
+
+SERVICE_QUESTIONS = {
+    "fa": "چطور این مرحله را رد کنم؟",
+    "en": "How do I pass this level?",
+}
+
+
+@app.post("/api/v1/service/ask", response_model=AskResponse)
+async def service_ask(req: ServiceAskRequest, request: Request) -> AskResponse:
+    """The server-to-server route of AIGAMERIA (docs/AIFREEFORVER_S2S_CONTRACT).
+
+    A trusted service calls this route with its dedicated secret: Bearer or
+    X-Aigameria-Secret, or X-Aigameria-Timestamp with X-Aigameria-Signature =
+    HMAC-SHA256(secret, timestamp + "." + body). An optional IP allowlist and
+    a per-client rate limit guard it. The secret, the cookie and the image are
+    never written to the log.
+    """
+    services = _services()
+    host = request.client.host if request.client else ""
+    body = await request.body()
+    status, reason, retry_after = services.guard.check(host, dict(request.headers), body)
+    if status != 200:
+        headers = {"Retry-After": str(retry_after)} if retry_after else None
+        raise HTTPException(status_code=status, detail=reason, headers=headers)
+    fixed = req
+    if not req.question.strip():
+        if not (req.image or "").strip():
+            raise HTTPException(status_code=422, detail="a question or a photo is required")
+        lang = (req.language or "fa").strip().lower()[:2]
+        fixed = req.model_copy(
+            update={"question": SERVICE_QUESTIONS.get(lang, SERVICE_QUESTIONS["en"])}
+        )
+    try:
+        return await asyncio.wait_for(
+            services.pipeline.ask(fixed),
+            timeout=services.settings.request_timeout,
+        )
+    except asyncio.TimeoutError as exc:
+        raise HTTPException(
+            status_code=504,
+            detail="The answer took too long; ask again with a shorter question.",
+        ) from exc
+    except Exception as exc:  # noqa: BLE001
+        log.exception("service ask failed")
         raise HTTPException(status_code=502, detail=f"upstream error: {exc}") from exc
 
 

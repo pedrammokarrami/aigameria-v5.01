@@ -17,6 +17,13 @@ class AskRequest(BaseModel):
     image: Optional[str] = Field(default=None, max_length=6_000_000)
 
 
+class ServiceAskRequest(AskRequest):
+    """The body of the AIGAMERIA server-to-server route: a photo may come with
+    no words at all, and the question is then the default photo question."""
+
+    question: str = Field(default="", max_length=2000)
+
+
 class Source(BaseModel):
     title: str = ""
     url: str = ""

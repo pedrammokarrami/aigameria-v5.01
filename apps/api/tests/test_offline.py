@@ -584,3 +584,105 @@ def test_the_site_cookie_travels_with_the_request_only_when_it_is_set() -> None:
     assert headers["x-email-gate"] == "own"
     router.settings = Settings(aifree_cookie="")
     assert "Cookie" not in router._aifree_headers(bridge)
+
+
+def test_the_service_route_signs_each_request_with_the_shared_secret() -> None:
+    import time
+
+    from app.s2s import sign_body, verify_signature
+
+    timestamp = str(int(time.time()))
+    body = b'{"model":"gpt-6-3-astra","question":"how do I pass this level?"}'
+    signature = sign_body("the-shared-secret", timestamp, body)
+    assert verify_signature("the-shared-secret", timestamp, body, signature) is True
+    assert verify_signature("another-secret", timestamp, body, signature) is False
+    assert verify_signature("the-shared-secret", timestamp, body + b" ", signature) is False
+    assert verify_signature("the-shared-secret", "1000", body, signature) is False
+
+
+def test_the_service_route_checks_secret_address_and_rate() -> None:
+    from app.config import Settings
+    from app.s2s import ServiceGuard
+
+    settings = Settings(
+        s2s_secret="dedicated-service-secret",
+        s2s_allow="10.0.0.0/8, 203.0.113.7",
+        s2s_rate_per_minute=2,
+    )
+    guard = ServiceGuard(settings)
+    bearer = {"Authorization": "Bearer dedicated-service-secret", "X-Aigameria-Client": "ci"}
+    assert guard.check("10.1.2.3", bearer)[0] == 200
+    assert guard.check("203.0.113.7", bearer)[0] == 200
+    status, reason, retry_after = guard.check("10.1.2.3", bearer)
+    assert status == 429 and "rate limit" in reason and retry_after >= 1
+    assert guard.check("8.8.8.8", bearer)[0] == 403
+    assert guard.check("10.9.9.9", {"X-Aigameria-Secret": "wrong"})[0] == 401
+    assert ServiceGuard(Settings()).check("10.1.2.3", bearer)[0] == 503
+
+
+def test_the_service_route_accepts_a_signed_body_without_the_secret() -> None:
+    import time
+
+    from app.config import Settings
+    from app.s2s import ServiceGuard, sign_body
+
+    secret = "dedicated-service-secret"
+    guard = ServiceGuard(Settings(s2s_secret=secret, s2s_rate_per_minute=10))
+    timestamp = str(int(time.time()))
+    body = b'{"question":"how do I pass this level?"}'
+    headers = {
+        "x-aigameria-client": "aigameria-web",
+        "x-aigameria-timestamp": timestamp,
+        "x-aigameria-signature": sign_body(secret, timestamp, body),
+    }
+    assert guard.check("10.0.0.5", headers, body)[0] == 200
+    assert guard.check("10.0.0.5", headers, body + b"!")[0] == 401
+    assert secret not in str(headers)
+
+
+def test_the_site_service_route_is_signed_and_personal_cookies_are_left_alone() -> None:
+    import time
+
+    from app.config import Settings
+    from app.s2s import service_headers, service_path, verify_signature
+
+    settings = Settings(
+        aifree_s2s_path="/api/internal/aigameria/answer",
+        aifree_s2s_secret="site-shared-secret",
+    )
+    assert service_path(settings) == "/api/internal/aigameria/answer"
+    assert service_path(Settings(aifree_s2s_path="/api/internal/aigameria/answer")) == ""
+    body = b'{"model":"gpt-6-3-astra","question":"what is shown?"}'
+    headers = service_headers(settings, body)
+    assert "Cookie" not in headers
+    assert "site-shared-secret" not in str(headers)
+    assert headers["x-aigameria-client"] == "aigameria-coach"
+    assert verify_signature(
+        "site-shared-secret",
+        headers["x-aigameria-timestamp"],
+        body,
+        headers["x-aigameria-signature"],
+    )
+    assert abs(time.time() - float(headers["x-aigameria-timestamp"])) < 10
+
+
+def test_the_health_summary_names_the_service_route_with_no_secret_in_it() -> None:
+    from app.config import Settings
+    from app.s2s import safe_settings_summary
+
+    settings = Settings(
+        s2s_secret="dedicated-service-secret",
+        s2s_allow="10.0.0.0/8",
+        aifree_s2s_path="/api/internal/aigameria/answer",
+        aifree_s2s_secret="site-shared-secret",
+        aifree_cookie="aiff_visit=private-session",
+    )
+    summary = safe_settings_summary(settings)
+    text = str(summary)
+    assert summary["service_route"] is True
+    assert summary["site_route"] is True
+    assert summary["site_route_signed"] is True
+    assert summary["allow_listed"] is True
+    assert "dedicated-service-secret" not in text
+    assert "site-shared-secret" not in text
+    assert "private-session" not in text

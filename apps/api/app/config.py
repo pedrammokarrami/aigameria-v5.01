@@ -71,6 +71,20 @@ class Settings(BaseSettings):
     # set it travels with each AIFreeForever request so the email gate and its
     # human check do not hold the coach. Never logged, never sent to the page.
     aifree_cookie: str = ""
+    # The site's own service-to-server route for AIGAMERIA (see
+    # docs/AIFREEFORVER_S2S_CONTRACT.md): the coach signs each request with
+    # AIFREE_S2S_SECRET; no cookie and no human check is needed on that route.
+    aifree_s2s_path: str = ""
+    aifree_s2s_secret: str = ""
+    # The dedicated server-to-server route of this service, POST
+    # /api/v1/service/ask. Empty S2S_SECRET leaves the route off (503).
+    s2s_secret: str = ""
+    s2s_allow: str = ""  # optional comma separated IPs / CIDRs
+    s2s_rate_per_minute: int = 30
+
+    @property
+    def service_route_enabled(self) -> bool:
+        return bool((self.s2s_secret or "").strip())
     pollinations_base: str = "https://text.pollinations.ai"
     # Newest model on the anonymous tier: GET /models on 2026-12-14 answered
     # "openai-fast" — GPT-6 Luna, no reasoning (Azure). "openai" is still an

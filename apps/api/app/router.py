@@ -751,11 +751,30 @@ class BridgeRouter:
         chosen = model or bridge.model
         payload["model"] = chosen
         payload.update(aifree_client_fields(await self._aifree_nonce(bridge), question))
-        response = await self.client.post(
-            f"{bridge.base}{self._aifree_endpoint(chosen)}",
-            json=payload,
-            headers=self._aifree_headers(bridge),
-        )
+        from .s2s import service_headers, service_path
+
+        s2s_path = service_path(self.settings)
+        if s2s_path:
+            # The site's own authenticated service route: the body is signed
+            # with the shared secret (the secret itself never travels), and no
+            # personal cookie or human check is involved.
+            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            headers = {
+                **self._aifree_headers(bridge),
+                **service_headers(self.settings, body),
+            }
+            headers.pop("Cookie", None)
+            response = await self.client.post(
+                f"{bridge.base}{s2s_path}",
+                content=body,
+                headers=headers,
+            )
+        else:
+            response = await self.client.post(
+                f"{bridge.base}{self._aifree_endpoint(chosen)}",
+                json=payload,
+                headers=self._aifree_headers(bridge),
+            )
         # The email gate answers some routes with HTTP 503 and its reason in
         # x-error-reason ("email requests: email for everything"). That is the
         # site's verification, not a model error: it is raised as a check.
