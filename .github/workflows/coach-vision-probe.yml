@@ -38,14 +38,14 @@ jobs:
 
       - name: What the node runs and where the gateway listens
         run: |
-          set -euo pipefail
+          set -uo pipefail
           ssh_run() {
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
-          echo '--- the AI services'
-          ssh_run "for u in aigameria-free-llm aigameria-backend aigameria-adk-backend; do echo \"== \$u\"; systemctl cat \$u.service 2>/dev/null | grep -E '^(Description|ExecStart|WorkingDirectory|EnvironmentFile|Environment)=' || true; done"
           echo '--- listening ports'
           ssh_run "ss -lntp 2>/dev/null | grep -E '18900|8095|8080|8090|8096' || true"
+          echo '--- the free model unit'
+          ssh_run "systemctl cat aigameria-free-llm.service 2>/dev/null | grep -E '^(Description|ExecStart|WorkingDirectory|EnvironmentFile|Environment)=' || true"
           echo '--- the gateway folder'
           ssh_run "ls -la /opt/aigameria/aigameria-free-ai-gateway 2>/dev/null | head -20; ls /opt/aigameria/aigameria-free-ai-gateway/src 2>/dev/null | head -20"
           echo '--- the gateway env names only'
@@ -53,129 +53,100 @@ jobs:
           echo '--- the coach env names only'
           ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria-v5.01/apps/api/.env 2>/dev/null | grep -iE 'AIGAMERIA|PORT' | head -60"
           echo '--- the gateway routes'
-          ssh_run "grep -rhoE \"app\\.(get|post|use)\\([^)]*\" /opt/aigameria/aigameria-free-ai-gateway/src 2>/dev/null | sort -u | head -40"
+          ssh_run "grep -rhoE 'app[.](get|post|use)[(][^)]*' /opt/aigameria/aigameria-free-ai-gateway/src 2>/dev/null | sort -u | head -40"
           echo '--- the coach as it runs now'
-          ssh_run "curl -s -m 8 http://127.0.0.1:8095/health | head -c 1200"
-          echo
+          ssh_run "curl -s -m 8 http://127.0.0.1:8095/health | head -c 1500; echo"
           echo '--- can the coach container reach the gateway'
-          ssh_run "docker exec aigameria-adk-backend sh -c 'curl -s -m 6 http://127.0.0.1:18900/health; echo; curl -s -m 6 http://host.docker.internal:18900/health; echo; getent hosts host.docker.internal' 2>&1 | head -c 1200"
-          echo
+          ssh_run "docker exec aigameria-adk-backend sh -c 'curl -s -m 6 http://127.0.0.1:18900/health; echo; curl -s -m 6 http://host.docker.internal:18900/health; echo; getent hosts host.docker.internal' 2>&1 | head -c 1200; echo"
           echo '--- the coach container hosts and network'
-          ssh_run "docker inspect aigameria-adk-backend --format 'extra={{json .HostConfig.ExtraHosts}} mode={{.HostConfig.NetworkMode}}' 2>&1"
+          ssh_run "docker inspect aigameria-adk-backend --format 'extra={{json .HostConfig.ExtraHosts}} mode={{.HostConfig.NetworkMode}}' 2>&1 || true"
 
       - name: What the gateway answers and which vision model it serves
         run: |
-          set -euo pipefail
+          set -uo pipefail
           ssh_run() {
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
           cat > /tmp/vision_gateway_probe.py <<'PY'
-#!/usr/bin/env python3
-"""Read-only probe of the node's free model gateway for a vision request."""
-import base64
-import glob
-import json
-import urllib.error
-import urllib.request
+          import base64, glob, json, urllib.error, urllib.request
 
-BASE = "http://127.0.0.1:18900"
+          BASE = "http://127.0.0.1:18900"
 
+          def call(path, payload=None, headers=None, timeout=30):
+              url = BASE + path
+              data, method = None, "GET"
+              if payload is not None:
+                  data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+                  method = "POST"
+              all_headers = {"Accept": "application/json", "Content-Type": "application/json"}
+              if headers:
+                  all_headers.update(headers)
+              req = urllib.request.Request(url, data=data, headers=all_headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=timeout) as response:
+                      return response.status, response.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as exc:
+                  return exc.code, exc.read().decode("utf-8", "replace")
+              except Exception as exc:
+                  return 0, f"{type(exc).__name__}: {exc}"
 
-def call(path, payload=None, headers=None, timeout=30):
-    url = BASE + path
-    data = None
-    method = "GET"
-    if payload is not None:
-        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        method = "POST"
-    all_headers = {"Accept": "application/json", "Content-Type": "application/json"}
-    if headers:
-        all_headers.update(headers)
-    req = urllib.request.Request(url, data=data, headers=all_headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as response:
-            return response.status, response.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as exc:
-        return exc.code, exc.read().decode("utf-8", "replace")
-    except Exception as exc:  # noqa: BLE001
-        return 0, f"{type(exc).__name__}: {exc}"
+          status, body = call("/health", timeout=8)
+          print(f"gateway /health: HTTP {status} {body[:400]}")
+          status, body = call("/v1/models", timeout=20)
+          print(f"gateway /v1/models: HTTP {status} ({len(body)} chars)")
+          models = []
+          try:
+              payload = json.loads(body)
+              models = payload.get("data") if isinstance(payload, dict) else payload
+              models = models if isinstance(models, list) else []
+          except Exception:
+              models = []
+          print(f"models: {len(models)}")
+          vision = []
+          for entry in models:
+              if not isinstance(entry, dict):
+                  continue
+              model_id = str(entry.get("id") or entry.get("name") or "")
+              architecture = entry.get("architecture") if isinstance(entry.get("architecture"), dict) else {}
+              modalities = [str(item).lower() for item in (entry.get("input_modalities") or architecture.get("input_modalities") or [])]
+              modality = str(architecture.get("modality") or entry.get("modality") or "")
+              if "image" in modalities or "image" in modality.lower() or any(token in model_id.lower() for token in ("-vl", "vl-", "vision", "omni")):
+                  vision.append(model_id)
+              print(f"  {model_id} | modalities={modalities} modality={modality!r} keys={sorted(entry.keys())}")
+          print("vision candidates: " + ", ".join(vision[:12]))
 
-
-status, body = call("/health", timeout=8)
-print(f"gateway /health: HTTP {status} {body[:400]}")
-
-status, body = call("/v1/models", timeout=20)
-print(f"gateway /v1/models: HTTP {status} ({len(body)} chars)")
-models = []
-try:
-    payload = json.loads(body)
-    models = payload.get("data") if isinstance(payload, dict) else payload
-    if not isinstance(models, list):
-        models = []
-except Exception:  # noqa: BLE001
-    models = []
-print(f"models: {len(models)}")
-vision = []
-for entry in models:
-    if not isinstance(entry, dict):
-        continue
-    model_id = str(entry.get("id") or entry.get("name") or "")
-    architecture = entry.get("architecture") if isinstance(entry.get("architecture"), dict) else {}
-    modalities = [str(item).lower() for item in (
-        entry.get("input_modalities") or architecture.get("input_modalities") or []
-    ) or []]
-    modality = str(architecture.get("modality") or entry.get("modality") or "")
-    if "image" in modalities or "image" in modality.lower() or any(
-        token in model_id.lower() for token in ("-vl", "vl-", "vision", "omni")
-    ):
-        vision.append(model_id)
-    print(
-        f"  {model_id} | modalities={modalities} modality={modality!r} "
-        f"arch={sorted(architecture.keys())} keys={sorted(entry.keys())}"
-    )
-print("vision candidates: " + ", ".join(vision[:12]))
-
-image_paths = []
-for pattern in (
-    "/opt/aigameria-v5.01/tests/console-home/references/*.png",
-    "/opt/aigameria-v5.01/apps/web/console-catalog/*.png",
-    "/opt/aigameria-v5.01/apps/web/assets/*.png",
-):
-    image_paths.extend(sorted(glob.glob(pattern)))
-    if image_paths:
-        break
-print(f"image: {image_paths[0] if image_paths else 'none'}")
-if image_paths and vision:
-    with open(image_paths[0], "rb") as handle:
-        raw = handle.read()
-    data_url = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
-    print(f"image bytes={len(raw)} data_url={len(data_url)}")
-    for model in vision[:3]:
-        payload = {
-            "model": "any" if False else model,
-            "messages": [
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": "Describe what this image shows in one short sentence."},
-                        {"type": "image_url", "image_url": {"url": data_url}},
-                    ],
-                }
-            ],
-            "max_tokens": 200,
-        }
-        status, body = call(
-            "/v1/chat/completions",
-            payload,
-            headers={"Authorization": "Bearer aigameria"},
-            timeout=90,
-        )
-        print(f"gateway vision {model}: HTTP {status} {body[:800]}")
-    # The same without a token, to see whether the gateway needs one.
-    payload["model"] = vision[0]
-    status, body = call("/v1/chat/completions", payload, timeout=90)
-    print(f"gateway vision no-token {vision[0]}: HTTP {status} {body[:500]}")
-PY
+          paths = []
+          for pattern in (
+              "/opt/aigameria-v5.01/tests/console-home/references/ps5.png",
+              "/opt/aigameria-v5.01/tests/console-home/references/*.png",
+              "/var/www/aigameria-hub/ai/**/*.png",
+          ):
+              found = sorted(glob.glob(pattern, recursive=True))
+              if found:
+                  paths = found
+                  break
+          print(f"image: {paths[0] if paths else 'none'}")
+          if paths and vision:
+              with open(paths[0], "rb") as handle:
+                  raw = handle.read()
+              data_url = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+              print(f"image bytes={len(raw)} data_url={len(data_url)}")
+              for model in vision[:3]:
+                  payload = {
+                      "model": model,
+                      "messages": [{"role": "user", "content": [
+                          {"type": "text", "text": "Describe what this image shows in one short sentence."},
+                          {"type": "image_url", "image_url": {"url": data_url}},
+                      ]}],
+                      "max_tokens": 200,
+                  }
+                  status, body = call("/v1/chat/completions", payload, headers={"Authorization": "Bearer aigameria"}, timeout=90)
+                  print(f"gateway vision {model}: HTTP {status} {body[:700]}")
+              payload["model"] = vision[0]
+              status, body = call("/v1/chat/completions", payload, timeout=90)
+              print(f"gateway vision no-token {vision[0]}: HTTP {status} {body[:500]}")
+          PY
+          sed -i 's/^          //' /tmp/vision_gateway_probe.py
           base64 -w0 /tmp/vision_gateway_probe.py | ssh_run "base64 -d > /tmp/vision_gateway_probe.py && python3 /tmp/vision_gateway_probe.py"
           echo
           echo '--- the gateway from a GitHub runner'
