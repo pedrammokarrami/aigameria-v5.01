@@ -5,7 +5,9 @@
 
 It reads /health and /v1/models, names the vision models the gateway lists,
 and sends one real screenshot with a vision model, printing the status and the
-answer. Nothing is written; no secret is printed.
+answer. When the model list is not readable it asks the models its router's
+existing preferred list names (source of the game coaching room's router).
+Nothing is written; no secret is printed.
 """
 
 from __future__ import annotations
@@ -16,6 +18,24 @@ import glob
 import json
 import urllib.error
 import urllib.request
+
+# The models the project's existing router (Aipetros game coaching room,
+# app/llm_router.py PREFERRED_FREE_MODELS) asks the same gateway for, in order.
+PREFERRED_MODELS = [
+    "deepseek-v4.1-flash-free",
+    "kimi-k3",
+    "particle-ai/particle-1:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "openrouter/free",
+    "kilo-auto/free",
+    "liquid/lfm-3-1.7b:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "recursive/flint-v1.0:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "baidu/ernie-5.5-flash-preview:free",
+]
+VISION_TOKENS = ("-vl", "vl-", "vision", "omni", "gemma-3", "gpt-4o", "qwen2.5-vl")
 
 
 def call(base: str, path: str, payload=None, headers=None, timeout: float = 30.0):
@@ -39,30 +59,19 @@ def call(base: str, path: str, payload=None, headers=None, timeout: float = 30.0
         return 0, f"{type(exc).__name__}: {exc}"
 
 
-def vision_models(models: list) -> list:
-    found = []
-    for entry in models:
-        if not isinstance(entry, dict):
-            continue
-        model_id = str(entry.get("id") or entry.get("name") or "")
-        architecture = entry.get("architecture") if isinstance(entry.get("architecture"), dict) else {}
-        modalities = [
-            str(item).lower()
-            for item in (
-                entry.get("input_modalities")
-                or architecture.get("input_modalities")
-                or []
-            )
-        ]
-        modality = str(architecture.get("modality") or entry.get("modality") or "")
-        name = model_id.lower()
-        if (
-            "image" in modalities
-            or "image" in modality.lower()
-            or any(token in name for token in ("-vl", "vl-", "vision", "omni", "gemma-3", "gpt-4o", "qwen2.5-vl"))
-        ):
-            found.append(model_id)
-    return found
+def model_ids(body: str) -> list:
+    try:
+        payload = json.loads(body)
+    except Exception:  # noqa: BLE001
+        return []
+    models = payload.get("data") if isinstance(payload, dict) else payload
+    if not isinstance(models, list):
+        return []
+    return [
+        str(entry.get("id") or entry.get("name") or "")
+        for entry in models
+        if isinstance(entry, dict) and (entry.get("id") or entry.get("name"))
+    ]
 
 
 def main() -> int:
@@ -72,25 +81,29 @@ def main() -> int:
     parser.add_argument("--image", default="/opt/aigameria-v5.01/tests/console-home/references/ps5.png")
     parser.add_argument("--timeout", type=float, default=90.0)
     args = parser.parse_args()
+    auth = {"Authorization": f"Bearer {args.token}"}
 
     status, body = call(args.base, "/health", timeout=8)
-    print(f"gateway /health: HTTP {status} {body[:400]}")
+    print(f"gateway /health: HTTP {status} {body[:300]}")
 
-    status, body = call(args.base, "/v1/models", timeout=20)
-    print(f"gateway /v1/models: HTTP {status} ({len(body)} chars)")
-    models = []
-    try:
-        payload = json.loads(body)
-        models = payload.get("data") if isinstance(payload, dict) else payload
-        if not isinstance(models, list):
-            models = []
-    except Exception:  # noqa: BLE001
-        models = []
-    print(f"models: {len(models)}")
-    ids = [str(entry.get("id") or entry.get("name") or "") for entry in models if isinstance(entry, dict)]
-    print("model ids: " + ", ".join(ids[:60]))
-    vision = vision_models(models)
-    print("vision candidates: " + ", ".join(vision[:20]))
+    for path in ("/v1/models", "/models"):
+        for label, headers in (("no token", None), ("token", auth)):
+            status, body = call(args.base, path, headers=headers, timeout=20)
+            ids = model_ids(body)
+            print(f"{path} ({label}): HTTP {status} ({len(body)} chars, {len(ids)} models)")
+            if status == 200:
+                print("  ids: " + ", ".join(ids[:60]))
+                vision = [
+                    model for model in ids
+                    if any(token in model.lower() for token in VISION_TOKENS)
+                ]
+                print("  vision ids: " + ", ".join(vision[:12]))
+                break
+            else:
+                print(f"  body: {body[:200]}")
+        else:
+            continue
+        break
 
     paths = sorted(glob.glob(args.image))
     print(f"image: {paths[0] if paths else 'none'}")
@@ -101,8 +114,20 @@ def main() -> int:
     data_url = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
     print(f"image bytes={len(raw)} data_url={len(data_url)}")
 
-    candidates = vision[:3] or ids[:1]
-    for model in candidates:
+    # A text request first, to see the gateway answer at all.
+    for model in ["deepseek-v4.1-flash-free", "openrouter/free", "any"]:
+        payload = {
+            "model": model,
+            "messages": [{"role": "user", "content": "Say hello in one word."}],
+            "max_tokens": 30,
+        }
+        status, body = call(args.base, "/v1/chat/completions", payload, headers=auth, timeout=30)
+        print(f"gateway text {model}: HTTP {status} {body[:300]}")
+        if status == 200:
+            break
+
+    vision_models = ["nvidia/nemotron-3.5-super-vl:free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"]
+    for model in vision_models:
         payload = {
             "model": model,
             "messages": [
@@ -114,19 +139,12 @@ def main() -> int:
                     ],
                 }
             ],
-            "max_tokens": 200,
+            "max_tokens": 120,
         }
-        status, body = call(
-            args.base,
-            "/v1/chat/completions",
-            payload,
-            headers={"Authorization": f"Bearer {args.token}"},
-            timeout=args.timeout,
-        )
-        print(f"gateway vision {model} with token: HTTP {status} {body[:800]}")
-    payload["model"] = candidates[0]
-    status, body = call(args.base, "/v1/chat/completions", payload, timeout=args.timeout)
-    print(f"gateway vision {candidates[0]} no token: HTTP {status} {body[:500]}")
+        status, body = call(args.base, "/v1/chat/completions", payload, headers=auth, timeout=args.timeout)
+        print(f"gateway vision {model} (token): HTTP {status} {body[:500]}")
+        status, body = call(args.base, "/v1/chat/completions", payload, timeout=args.timeout)
+        print(f"gateway vision {model} (no token): HTTP {status} {body[:400]}")
     return 0
 
 

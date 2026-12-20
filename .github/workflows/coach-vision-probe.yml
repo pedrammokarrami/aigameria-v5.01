@@ -28,42 +28,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install the ssh client
-        run: |
-          if command -v sshpass >/dev/null; then exit 0; fi
-          sudo apt-get install -y -qq sshpass && exit 0
-          sudo apt-get update -qq || true
-          sudo apt-get install -y -qq sshpass
+      - name: sshpass
+        run: command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass
 
-      - name: The node's routers and the coach's reach to the gateway
+      - name: The gateway's answer to a real screenshot
         run: |
-          set -uo pipefail
+          sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "base64 -d > /tmp/p.py && python3 /tmp/p.py" < <(base64 apps/api/scripts/vision_gateway_probe.py)
+
+      - name: The coach and its reach to the gateway
+        run: |
           ssh_run() {
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
           echo '--- ports'
-          ssh_run "ss -lntp 2>/dev/null | grep -E '18900|8095|8080' || true"
+          ssh_run "ss -lntp | grep -E '18900|8095|8080' | head -6"
           echo '--- free model unit'
-          ssh_run "systemctl cat aigameria-free-llm.service 2>/dev/null | grep -E '^(ExecStart|WorkingDirectory|EnvironmentFile|Environment)=' || true"
-          echo '--- gateway env names'
-          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria/aigameria-free-ai-gateway/.env 2>/dev/null | head -20"
-          echo '--- coach env names'
-          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria-v5.01/apps/api/.env 2>/dev/null | grep -iE 'AIGAMERIA|PORT' | head -30"
-          echo '--- coach bridge pool now'
-          ssh_run "curl -s -m 8 http://127.0.0.1:8095/health | python3 -c 'import json,sys; d=json.load(sys.stdin); print([(b[\"name\"], b.get(\"state\"), b.get(\"model\")) for b in d.get(\"bridges\", [])])' 2>&1 | head -c 900"
+          ssh_run "systemctl cat aigameria-free-llm.service 2>/dev/null | grep -E '^(ExecStart|WorkingDirectory|EnvironmentFile|Environment)=' | head -8"
+          echo '--- gateway env'
+          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria/aigameria-free-ai-gateway/.env 2>/dev/null | head -12"
+          echo '--- coach env'
+          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria-v5.01/apps/api/.env 2>/dev/null | grep -iE 'AIGAMERIA|PORT' | head -20"
+          echo '--- coach container to gateway'
+          ssh_run "docker exec aigameria-adk-backend sh -c 'echo localhost:; curl -s -m 6 http://127.0.0.1:18900/health; echo; echo hostdocker:; curl -s -m 6 http://host.docker.internal:18900/health; echo' 2>&1 | head -c 600"
           echo
-          echo '--- the coach container to the gateway'
-          ssh_run "docker exec aigameria-adk-backend sh -c 'echo 127.0.0.1:; curl -s -m 6 http://127.0.0.1:18900/health; echo; echo hostdocker:; curl -s -m 6 http://host.docker.internal:18900/health; echo; getent hosts host.docker.internal' 2>&1 | head -c 800"
-          echo
-          echo '--- container network'
-          ssh_run "docker inspect aigameria-adk-backend --format 'extra={{json .HostConfig.ExtraHosts}} mode={{.HostConfig.NetworkMode}}' 2>&1 || true"
-          echo '--- gateway routes'
-          ssh_run "ls /opt/aigameria/aigameria-free-ai-gateway/src 2>/dev/null | head -10"
-
-      - name: One real screenshot through the gateway's vision model
-        run: |
-          set -uo pipefail
-          ssh_run() {
-            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
-          }
-          base64 -w0 apps/api/scripts/vision_gateway_probe.py | ssh_run "base64 -d > /tmp/vision_gateway_probe.py && python3 /tmp/vision_gateway_probe.py --base http://127.0.0.1:18900 --token aigameria --timeout 90"
+          ssh_run "docker inspect aigameria-adk-backend --format 'extra={{json .HostConfig.ExtraHosts}} mode={{.HostConfig.NetworkMode}}'"
