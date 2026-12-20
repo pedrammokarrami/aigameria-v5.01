@@ -1,12 +1,12 @@
 {
   "schema": "aigameria.console-aaa-transformation/1",
   "phase": 6,
-  "generated_at": "2026-12-20T23:19:28.856Z",
-  "commit": "e3d0236",
+  "generated_at": "2026-12-20T23:31:57.642Z",
+  "commit": "54ae6e5",
   "console": "sega32x",
   "name": "Sega 32X",
   "maker": "Sega",
-  "duration_ms": 4468,
+  "duration_ms": 4513,
   "scope": "Sega 32X only; desktop 1280x800 and mobile 390x844; stored references read only",
   "measurement_note": "Uses the corrected CSS-rule reader from the C64 Phase 5 pass (CSSRuleList index walk and CSSStyleRule before nested cssRules). docs/console-benchmark and the stored references were not regenerated or edited.",
   "before": {
@@ -55,21 +55,21 @@
   },
   "after": {
     "quality": {
-      "average": 9.67,
-      "total": 87,
-      "aaa_gap": 0.33,
+      "average": 9.78,
+      "total": 88,
+      "aaa_gap": 0.22,
       "weakest": [
         "identity",
         "lighting",
-        "responsive"
+        "animation"
       ],
       "criteria": {
         "material": {
           "score": 10,
           "rubric": "2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)",
           "evidence": {
-            "gradients": 21,
-            "gradientRules": 25,
+            "gradients": 22,
+            "gradientRules": 31,
             "shadows": 8,
             "shadowRules": 18,
             "borders": 19,
@@ -91,7 +91,7 @@
             "glowMarks": 1,
             "blendModes": 1,
             "filters": 1,
-            "gradients": 21,
+            "gradients": 22,
             "textures": 3
           },
           "label": "Lighting & Reflections"
@@ -108,7 +108,7 @@
             "sizeCount": 15,
             "weightCount": 5,
             "letterSpacingCount": 36,
-            "uppercaseCount": 32,
+            "uppercaseCount": 33,
             "textShadowCount": 2,
             "italicCount": 16,
             "categories": [
@@ -139,7 +139,7 @@
           "score": 10,
           "rubric": "2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2)",
           "evidence": {
-            "backgroundLayers": 24,
+            "backgroundLayers": 25,
             "radialGradients": 4,
             "textures": 3,
             "pseudoLayers": 5,
@@ -155,7 +155,7 @@
             "shadows": 8,
             "transforms": 0,
             "perspective": 0,
-            "distinctBackgrounds": 42,
+            "distinctBackgrounds": 41,
             "overlays": 6
           },
           "label": "Depth & Layering"
@@ -164,7 +164,7 @@
           "score": 10,
           "rubric": "2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)",
           "evidence": {
-            "transitionRules": 9,
+            "transitionRules": 17,
             "animationRules": 3,
             "keyframesUsed": 3,
             "keyframesDeclared": 90,
@@ -173,13 +173,13 @@
               "s32-boot-in",
               "s32-blink"
             ],
-            "reducedMotionRules": 6,
+            "reducedMotionRules": 7,
             "interactionCode": true
           },
           "label": "Animation & Transitions"
         },
         "responsive": {
-          "score": 9,
+          "score": 10,
           "rubric": "mobile 390x844: 2 no horizontal overflow, 2 no off-screen controls, 2 no targets under 32px, 2 no clipped text, 2 console media-query rules (each 0-2)",
           "evidence": {
             "mobileReady": true,
@@ -187,10 +187,10 @@
             "scrollWidth": 390,
             "innerWidth": 390,
             "offscreenCount": 0,
-            "smallTargets": 1,
+            "smallTargets": 0,
             "clippedText": 0,
             "interactiveCount": 4,
-            "responsiveRules": 43
+            "responsiveRules": 51
           },
           "label": "Responsive Quality"
         },
@@ -199,7 +199,7 @@
           "rubric": "3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)",
           "evidence": {
             "authenticityScore": 10,
-            "maxSimilarity": 0.7142,
+            "maxSimilarity": 0.7191,
             "mostSimilarTo": "genesis",
             "hueFamilies": 5,
             "logoMarks": 2,
@@ -220,19 +220,19 @@
           "hits": [
             {
               "token": "black",
-              "share": 0.1902
+              "share": 0.1893
             },
             {
               "token": "red",
-              "share": 0.0245
+              "share": 0.0248
             },
             {
               "token": "blue",
-              "share": 0.6787
+              "share": 0.6792
             },
             {
               "token": "white",
-              "share": 0.0188
+              "share": 0.0189
             }
           ],
           "misses": []
@@ -327,26 +327,26 @@
       },
       "palette": {
         "hues": {
-          "red": 0.0245,
+          "red": 0.0248,
           "orange": 0,
           "yellow": 0,
           "green": 0,
           "cyan": 0.0004,
-          "blue": 0.6787,
+          "blue": 0.6792,
           "indigo": 0.0324,
           "violet": 0.0199,
           "pink": 0.0303,
           "brown": 0,
-          "black": 0.1902,
+          "black": 0.1893,
           "grey": 0.0047,
-          "white": 0.0188
+          "white": 0.0189
         },
         "luminanceMean": 29.6,
         "sampled": 128000
       }
     },
     "similarity": {
-      "max_similarity": 0.7142,
+      "max_similarity": 0.7191,
       "most_similar_to": "genesis",
       "same_lineage": true,
       "flagged_pairs_with_this": [],
@@ -354,7 +354,7 @@
       "comparison_set": "the current console set: transformed captures where completed, stored references for untouched consoles"
     },
     "functional_fidelity": {
-      "score": 0,
+      "score": 10,
       "max": 10,
       "rubric": {
         "mount_and_honest_state": "2 mounts with zero page errors and renders the authentic honest system state",
@@ -365,14 +365,14 @@
       },
       "groups": {
         "mount_and_honest_state": {
-          "score": 0,
+          "score": 2,
           "checks": [
             "homeMounted",
             "honestState"
           ]
         },
         "controls_labelled_and_sized": {
-          "score": 0,
+          "score": 2,
           "checks": [
             "buttonsLabelled",
             "minTarget44",
@@ -380,14 +380,14 @@
           ]
         },
         "layout_clean": {
-          "score": 0,
+          "score": 2,
           "checks": [
             "noOverflow",
             "noClippedText"
           ]
         },
         "interaction_and_navigation": {
-          "score": 0,
+          "score": 2,
           "checks": [
             "pointerCommands",
             "keyboardNavigation",
@@ -395,7 +395,7 @@
           ]
         },
         "search_reduced_motion_and_errors": {
-          "score": 0,
+          "score": 2,
           "checks": [
             "searchOverlay",
             "searchShowsEmpty",
@@ -404,26 +404,26 @@
           ]
         }
       },
-      "desktop_passed": "13/14",
-      "mobile_passed": "13/14",
-      "desktop_ok": false,
-      "mobile_ok": false
+      "desktop_passed": "14/14",
+      "mobile_passed": "14/14",
+      "desktop_ok": true,
+      "mobile_ok": true
     },
     "palette": {
       "hues": {
-        "red": 0.0245,
+        "red": 0.0248,
         "orange": 0,
         "yellow": 0,
         "green": 0,
         "cyan": 0.0004,
-        "blue": 0.6787,
+        "blue": 0.6792,
         "indigo": 0.0324,
         "violet": 0.0199,
         "pink": 0.0303,
         "brown": 0,
-        "black": 0.1902,
+        "black": 0.1893,
         "grey": 0.0047,
-        "white": 0.0188
+        "white": 0.0189
       },
       "luminanceMean": 29.6,
       "sampled": 128000
@@ -550,7 +550,7 @@
           "400"
         ],
         "italicCount": 16,
-        "uppercaseCount": 32,
+        "uppercaseCount": 33,
         "letterSpacingCount": 36,
         "textShadowCount": 2
       },
@@ -558,11 +558,11 @@
         "palette": [
           {
             "hex": "#f2f2f6",
-            "count": 73
+            "count": 72
           },
           {
             "hex": "#ffffff",
-            "count": 29
+            "count": 30
           },
           {
             "hex": "#9a9aa8",
@@ -585,6 +585,14 @@
             "count": 4
           },
           {
+            "hex": "#ff8a83",
+            "count": 3
+          },
+          {
+            "hex": "#1b1d25",
+            "count": 3
+          },
+          {
             "hex": "#11131c",
             "count": 3
           },
@@ -597,15 +605,7 @@
             "count": 2
           },
           {
-            "hex": "#ff8a83",
-            "count": 2
-          },
-          {
             "hex": "#ffe4e1",
-            "count": 2
-          },
-          {
-            "hex": "#1b1d25",
             "count": 2
           },
           {
@@ -637,10 +637,10 @@
             "count": 2
           }
         ],
-        "distinctBackgrounds": 42
+        "distinctBackgrounds": 41
       },
       "signals": {
-        "gradients": 21,
+        "gradients": 22,
         "radialGradients": 4,
         "textures": 3,
         "shadows": 8,
@@ -650,7 +650,7 @@
         "blendModes": 1,
         "borders": 19,
         "radii": 16,
-        "roundedLarge": 2,
+        "roundedLarge": 1,
         "transforms": 0,
         "perspective": 0,
         "zIndex": 15,
@@ -690,8 +690,8 @@
         "clockText": true
       },
       "css": {
-        "rulesMatched": 201,
-        "transitionRules": 9,
+        "rulesMatched": 223,
+        "transitionRules": 17,
         "animationRules": 3,
         "animationNames": [
           "s32-grid-drift",
@@ -700,18 +700,18 @@
         ],
         "keyframesUsed": 3,
         "keyframesDeclared": 90,
-        "gradientRules": 25,
+        "gradientRules": 31,
         "backdropRules": 0,
         "shadowRules": 18,
-        "radiusRules": 20,
-        "fontRules": 56,
+        "radiusRules": 27,
+        "fontRules": 63,
         "textShadowRules": 3,
         "blendRules": 1,
         "filterRules": 1,
         "transformRules": 1,
         "zIndexRules": 14,
-        "responsiveRules": 54,
-        "reducedMotionRules": 6,
+        "responsiveRules": 62,
+        "reducedMotionRules": 7,
         "fontDeclaredFamilies": [
           "inherit",
           "Inter",
@@ -736,7 +736,7 @@
         "scrollHeight": 800,
         "horizontalOverflow": false,
         "offscreenCount": 0,
-        "smallTargets": 1,
+        "smallTargets": 0,
         "clippedText": 0,
         "interactiveCount": 4,
         "hasViewportMeta": true
@@ -845,11 +845,10 @@
         "weights": [
           "900",
           "700",
-          "800",
-          "600"
+          "800"
         ],
         "italicCount": 11,
-        "uppercaseCount": 15,
+        "uppercaseCount": 16,
         "letterSpacingCount": 19,
         "textShadowCount": 1
       },
@@ -857,11 +856,11 @@
         "palette": [
           {
             "hex": "#f2f2f6",
-            "count": 61
+            "count": 60
           },
           {
             "hex": "#ffffff",
-            "count": 19
+            "count": 20
           },
           {
             "hex": "#ff4136",
@@ -880,6 +879,14 @@
             "count": 4
           },
           {
+            "hex": "#ff8a83",
+            "count": 3
+          },
+          {
+            "hex": "#1b1d25",
+            "count": 3
+          },
+          {
             "hex": "#11131c",
             "count": 3
           },
@@ -889,14 +896,6 @@
           },
           {
             "hex": "#9a9aa8",
-            "count": 2
-          },
-          {
-            "hex": "#ff8a83",
-            "count": 2
-          },
-          {
-            "hex": "#1b1d25",
             "count": 2
           },
           {
@@ -936,10 +935,10 @@
             "count": 1
           }
         ],
-        "distinctBackgrounds": 37
+        "distinctBackgrounds": 36
       },
       "signals": {
-        "gradients": 20,
+        "gradients": 21,
         "radialGradients": 4,
         "textures": 2,
         "shadows": 7,
@@ -949,7 +948,7 @@
         "blendModes": 1,
         "borders": 17,
         "radii": 15,
-        "roundedLarge": 2,
+        "roundedLarge": 1,
         "transforms": 0,
         "perspective": 0,
         "zIndex": 13,
@@ -989,8 +988,8 @@
         "clockText": true
       },
       "css": {
-        "rulesMatched": 162,
-        "transitionRules": 9,
+        "rulesMatched": 184,
+        "transitionRules": 17,
         "animationRules": 3,
         "animationNames": [
           "s32-grid-drift",
@@ -999,18 +998,18 @@
         ],
         "keyframesUsed": 3,
         "keyframesDeclared": 90,
-        "gradientRules": 25,
+        "gradientRules": 31,
         "backdropRules": 0,
         "shadowRules": 9,
-        "radiusRules": 20,
-        "fontRules": 47,
+        "radiusRules": 27,
+        "fontRules": 54,
         "textShadowRules": 2,
         "blendRules": 1,
         "filterRules": 1,
         "transformRules": 1,
         "zIndexRules": 12,
-        "responsiveRules": 43,
-        "reducedMotionRules": 6,
+        "responsiveRules": 51,
+        "reducedMotionRules": 7,
         "fontDeclaredFamilies": [
           "inherit",
           "Inter",
@@ -1035,7 +1034,7 @@
         "scrollHeight": 844,
         "horizontalOverflow": false,
         "offscreenCount": 0,
-        "smallTargets": 1,
+        "smallTargets": 0,
         "clippedText": 0,
         "interactiveCount": 4,
         "hasViewportMeta": true
@@ -1047,21 +1046,21 @@
   "reference_drift": {
     "desktop": {
       "status": "layout_drift",
-      "difference_score": 40.3628,
-      "layout_score": 6.3381,
-      "color_score": 34.0247,
-      "layout_pixels": 64902,
-      "color_pixels": 348413
+      "difference_score": 40.4865,
+      "layout_score": 6.3393,
+      "color_score": 34.1473,
+      "layout_pixels": 64914,
+      "color_pixels": 349668
     },
     "mobile": {
       "status": "layout_drift",
-      "difference_score": 36.0791,
-      "layout_score": 8.3856,
-      "color_score": 27.6935,
-      "layout_pixels": 27602,
-      "color_pixels": 91156
+      "difference_score": 37.9812,
+      "layout_score": 8.4157,
+      "color_score": 29.5656,
+      "layout_pixels": 27701,
+      "color_pixels": 97318
     },
-    "before_after_similarity": 0.3031
+    "before_after_similarity": 0.3094
   },
   "interactions": {
     "desktop": {
@@ -1070,11 +1069,11 @@
       "viewport": "desktop",
       "width": 1280,
       "height": 800,
-      "ok": false,
+      "ok": true,
       "checks": {
         "homeMounted": true,
         "honestState": true,
-        "buttonsLabelled": false,
+        "buttonsLabelled": true,
         "minTarget44": true,
         "noOverflow": true,
         "noOffscreen": true,
@@ -1111,10 +1110,10 @@
         },
         {
           "label": "Open the store",
-          "width": 56.3,
-          "height": 26,
-          "left": 1134.8,
-          "right": 1191.1
+          "width": 56.5,
+          "height": 32,
+          "left": 1128.7,
+          "right": 1185.1
         }
       ],
       "layout": {
@@ -1133,9 +1132,7 @@
         0
       ],
       "errors": [],
-      "failures": [
-        "buttonsLabelled: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
-      ],
+      "failures": [],
       "interactions": {
         "commands": true,
         "keyboardNavigation": true,
@@ -1144,7 +1141,7 @@
         "searchShowsEmpty": true,
         "reducedMotion": true
       },
-      "checked_at": "2026-12-20T23:19:16.530Z"
+      "checked_at": "2026-12-20T23:31:45.756Z"
     },
     "mobile": {
       "console": "sega32x",
@@ -1152,12 +1149,12 @@
       "viewport": "mobile",
       "width": 390,
       "height": 844,
-      "ok": false,
+      "ok": true,
       "checks": {
         "homeMounted": true,
         "honestState": true,
         "buttonsLabelled": true,
-        "minTarget44": false,
+        "minTarget44": true,
         "noOverflow": true,
         "noOffscreen": true,
         "noClippedText": true,
@@ -1193,10 +1190,10 @@
         },
         {
           "label": "Open the store",
-          "width": 56.3,
-          "height": 26,
-          "left": 266.8,
-          "right": 323.1
+          "width": 50.5,
+          "height": 44,
+          "left": 266.6,
+          "right": 317.1
         }
       ],
       "layout": {
@@ -1215,9 +1212,7 @@
         0
       ],
       "errors": [],
-      "failures": [
-        "minTarget44: CARTRIDGE:112x58, 32X BIOS:112x58, SEARCH:112x58, Open the store:56.3x26\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
-      ],
+      "failures": [],
       "interactions": {
         "commands": true,
         "keyboardNavigation": true,
@@ -1226,22 +1221,22 @@
         "searchShowsEmpty": true,
         "reducedMotion": true
       },
-      "checked_at": "2026-12-20T23:19:23.251Z"
+      "checked_at": "2026-12-20T23:31:52.345Z"
     }
   },
   "targets": {
     "aaa_at_least_8_5": true,
     "authenticity_at_least_8_5": true,
-    "functional_fidelity_at_least_8_5": false,
+    "functional_fidelity_at_least_8_5": true,
     "animation_at_least_8": true,
     "lighting_at_least_8": true,
     "material_at_least_8": true,
-    "zero_layout_overflow": false,
-    "zero_unusable_mobile_controls": false,
-    "zero_console_network_errors": false,
-    "interactions_ok": false
+    "zero_layout_overflow": true,
+    "zero_unusable_mobile_controls": true,
+    "zero_console_network_errors": true,
+    "interactions_ok": true
   },
-  "ok": false,
+  "ok": true,
   "images": {
     "before_desktop": "docs/console-aaa-transformation/sega32x/before-desktop.png",
     "after_desktop": "docs/console-aaa-transformation/sega32x/after-desktop.png",
