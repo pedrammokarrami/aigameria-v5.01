@@ -1,6 +1,6 @@
 # Commodore 64 — Phase 5 AAA console transformation
 
-Generated: 2026-12-20T20:39:59.627Z · Commit: `bb9ea38` · Status: **FAIL** · Evidence run 4726 ms
+Generated: 2026-12-20T20:41:03.097Z · Commit: `0bc1569` · Status: **PASS** · Evidence run 4774 ms
 
 Scope: **C64 only**, captured at desktop **1280x800** and mobile **390x844**. The 53 stored desktop reference images in `tests/console-home/references` were only read and remain untouched; no other console home source changed.
 
@@ -111,14 +111,8 @@ Score: **10/10** · penalty 0 · anti-pattern violations: none
 
 | View | OK | Checks | Errors | Failures |
 | --- | --- | --- | --- | --- |
-| desktop | FAIL | homeMounted=true, brandAndScreen=true, sideMenu=true, buttonsLabelled=true, directoryCommand=true, loadFlow=true, keyboardFKeys=true, searchOverlay=true, reducedMotion=false, minTarget44=true, noOverflow=true, noOffscreen=true, noClippedText=true, noErrors=true | none | reducedMotion: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
-
-Expected substring: [32m"c64-cursor-blink"[39m
-Received string:    [31m""[39m |
-| mobile | FAIL | homeMounted=true, brandAndScreen=true, sideMenu=true, buttonsLabelled=true, directoryCommand=true, loadFlow=true, keyboardFKeys=true, searchOverlay=true, reducedMotion=false, minTarget44=true, noOverflow=true, noOffscreen=true, noClippedText=true, noErrors=true | none | reducedMotion: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
-
-Expected substring: [32m"c64-cursor-blink"[39m
-Received string:    [31m""[39m |
+| desktop | PASS | homeMounted=true, brandAndScreen=true, sideMenu=true, buttonsLabelled=true, directoryCommand=true, loadFlow=true, keyboardFKeys=true, searchOverlay=true, reducedMotion=true, minTarget44=true, noOverflow=true, noOffscreen=true, noClippedText=true, noErrors=true | none | none |
+| mobile | PASS | homeMounted=true, brandAndScreen=true, sideMenu=true, buttonsLabelled=true, directoryCommand=true, loadFlow=true, keyboardFKeys=true, searchOverlay=true, reducedMotion=true, minTarget44=true, noOverflow=true, noOffscreen=true, noClippedText=true, noErrors=true | none | none |
 
 Interaction evidence files: `docs/console-aaa-transformation/c64/test-results/desktop.json` and `docs/console-aaa-transformation/c64/test-results/mobile.json`.
 
@@ -132,20 +126,13 @@ Interaction evidence files: `docs/console-aaa-transformation/c64/test-results/de
 | lighting_at_least_8 | PASS |
 | material_at_least_8 | PASS |
 | zero_layout_overflow | PASS |
-| zero_unusable_mobile_controls | FAIL |
-| zero_console_network_errors | FAIL |
-| interactions_ok | FAIL |
+| zero_unusable_mobile_controls | PASS |
+| zero_console_network_errors | PASS |
+| interactions_ok | PASS |
 
 ## Remaining problems
 
-- desktop failures: reducedMotion: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
-
-Expected substring: [32m"c64-cursor-blink"[39m
-Received string:    [31m""[39m
-- mobile failures: reducedMotion: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
-
-Expected substring: [32m"c64-cursor-blink"[39m
-Received string:    [31m""[39m
+- No measured C64 problems remain in the quality, authenticity, capture and interaction evidence.
 
 ## Changed files
 
