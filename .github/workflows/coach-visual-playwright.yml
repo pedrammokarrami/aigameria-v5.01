@@ -1,0 +1,100 @@
+name: coach visual playwright
+
+# The coach's permanent vision path in a real browser, on the live site:
+# eleven real game screenshots attached to aigameria.com/ai/ on the desktop,
+# iPhone 15 Pro Max and Pixel 7 profiles. The run never deploys and never
+# touches main; it writes the Playwright report for the photos it tried.
+
+on:
+  push:
+    branches:
+      - 'fix/coach-visual-understanding'
+    paths:
+      - 'tests/site/frontend.coach.visual.live.spec.js'
+      - 'tests/site/playwright.config.js'
+      - 'apps/api/scripts/visual_images.json'
+      - '.github/workflows/coach-visual-playwright.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coach-visual-playwright
+  cancel-in-progress: false
+
+jobs:
+  coach-visual:
+    name: Coach photo path, live
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright and its browser
+        working-directory: tests/site
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          node --check tests/site/frontend.coach.visual.live.spec.js
+          node --check tests/site/playwright.config.js
+          node --check tests/site/helpers.live.js
+          node -e 'const i = require("./apps/api/scripts/visual_images.json"); if (!Array.isArray(i) || i.length < 10) process.exit(1); console.log(i.length + " real screenshots")'
+          echo 'the coach visual suite parses'
+
+      - name: The ten photos against the live site, desktop and phones
+        working-directory: tests/site
+        env:
+          SITE_BASE_URL: https://aigameria.com
+        run: |
+          npx playwright test frontend.coach.visual.live.spec.js --retries=0 \
+            --project=desktop --project=iphone-15-pro-max --project=pixel-7
+
+      - name: Keep the report and the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coach-visual-playwright
+          path: |
+            tests/site/report
+            tests/site/shots
+            tests/site/test-results
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: The result
+        if: always()
+        run: |
+          if [ -f tests/site/report/results.json ]; then
+            node -e '
+              const report = require("./tests/site/report/results.json");
+              const rows = [];
+              const walk = (suite, project, file) => {
+                const suiteFile = suite.file || file || "";
+                for (const spec of suite.specs || []) {
+                  for (const test of spec.tests || []) {
+                    const results = test.results || [];
+                    const last = results[results.length - 1] || {};
+                    rows.push({ project: test.projectName || project || "", title: spec.title, status: last.status || "unknown", error: (last.error && last.error.message) || "" });
+                  }
+                }
+                for (const child of suite.suites || []) walk(child, project, suiteFile);
+              };
+              for (const suite of report.suites || []) walk(suite, "", "");
+              const failed = rows.filter((row) => row.status !== "passed");
+              for (const row of rows) console.log(`${row.status}\t${row.project}\t${row.title}${row.error ? "\n  " + row.error.split("\n")[0] : ""}`);
+              console.log("");
+              console.log(`${rows.length - failed.length} passed, ${failed.length} not passed`);
+            '
+          else
+            echo 'the coach visual report was not written' >&2
+            exit 1
+          fi

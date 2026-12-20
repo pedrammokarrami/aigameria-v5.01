@@ -17,6 +17,11 @@ services:
       - allkeys-lru
     volumes:
       - aigameria-adk-redis-data:/data
+    # The backend runs on the host network to reach the node's own free model
+    # gateway on 127.0.0.1:18900 (it listens on loopback only), so its Redis
+    # and the translator are reached on loopback ports.
+    ports:
+      - "127.0.0.1:16379:6379"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -30,7 +35,7 @@ services:
         max-file: "3"
 
   # Keyless self-hosted translation for fa/ar/es so public endpoints' 429/503
-  # never blocks native output. Internal only: no published port.
+  # never blocks native output. Internal only: no public port.
   # First boot downloads the Argos models for the listed languages (a few
   # hundred MB); after that it works offline.
   aigameria-adk-libretranslate:
@@ -41,6 +46,8 @@ services:
       LT_DISABLE_WEB_UI: "true"
     volumes:
       - aigameria-adk-lt-data:/home/libretranslate/.local
+    ports:
+      - "127.0.0.1:15000:5000"
     restart: unless-stopped
     logging:
       driver: json-file
@@ -53,15 +60,24 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: aigameria-adk-backend
+    # Host network: the node's existing free model gateway (127.0.0.1:18900)
+    # binds loopback only, so the coach reaches it there. It listens on
+    # 127.0.0.1:8095 as before, where Nginx proxies /aigameria-ai/.
+    network_mode: host
     env_file:
       - .env
     environment:
       PORT: "8095"
-      AIGAMERIA_REDIS_URL: redis://aigameria-adk-redis:6379/3
+      AIGAMERIA_HOST: "127.0.0.1"
       AIGAMERIA_PORT: "8095"
-      AIGAMERIA_LIBRETRANSLATE_URL: http://aigameria-adk-libretranslate:5000
-    ports:
-      - "127.0.0.1:8095:8095"
+      AIGAMERIA_REDIS_URL: redis://127.0.0.1:16379/3
+      AIGAMERIA_LIBRETRANSLATE_URL: http://127.0.0.1:15000
+      # The node's own free model gateway: its local key is written into the
+      # server's .env by publish (never in git), or stays empty and the
+      # gateway answers 401 and the next bridge is asked.
+      AIGAMERIA_LOCAL_OPENAI_BASE: "http://127.0.0.1:18900/v1"
+      AIGAMERIA_LOCAL_OPENAI_MODEL: ""
+      AIGAMERIA_AIFREE_ENABLED: "false"
     depends_on:
       aigameria-adk-redis:
         condition: service_healthy

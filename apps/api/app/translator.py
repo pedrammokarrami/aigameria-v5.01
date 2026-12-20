@@ -555,7 +555,9 @@ def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[
     """
     entries: List[Tuple[str, int, str]] = [("summary", 0, str(bundle.get("summary") or ""))]
     entries.append(("topic", 0, str(bundle.get("topic") or "")))
-    for key in ("steps", "loadout_or_settings", "pro_tips"):
+    for key in ("scene", "objective", "what_to_do"):
+        entries.append((key, 0, str(bundle.get(key) or "")))
+    for key in ("steps", "loadout_or_settings", "pro_tips", "warnings"):
         for index, item in enumerate(bundle.get(key) or []):
             entries.append((key, index, str(item)))
     entries = [entry for entry in entries if entry[2].strip()]
@@ -577,10 +579,10 @@ def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[
         raise ValueError(f"line count changed: {len(lines)} != {len(entries)}")
 
     out = dict(bundle)
-    for key in ("steps", "loadout_or_settings", "pro_tips"):
+    for key in ("steps", "loadout_or_settings", "pro_tips", "warnings"):
         out[key] = list(bundle.get(key) or [])
     for (key, index, _), line in zip(entries, lines):
-        if key in ("summary", "topic"):
+        if key in ("summary", "topic", "scene", "objective", "what_to_do"):
             out[key] = line
         else:
             out[key][index] = line
@@ -712,7 +714,9 @@ BUNDLE_SYSTEM = (
 async def _translate_bundle_bridge(bundle: dict, target: str, router: BridgeRouter) -> dict:
     entries: List[Tuple[str, int, str]] = [("summary", 0, str(bundle.get("summary") or ""))]
     entries.append(("topic", 0, str(bundle.get("topic") or "")))
-    for key in ("steps", "loadout_or_settings", "pro_tips"):
+    for key in ("scene", "objective", "what_to_do"):
+        entries.append((key, 0, str(bundle.get(key) or "")))
+    for key in ("steps", "loadout_or_settings", "pro_tips", "warnings"):
         for index, item in enumerate(bundle.get(key) or []):
             entries.append((key, index, str(item)))
     entries = [entry for entry in entries if entry[2].strip()]
@@ -748,15 +752,16 @@ async def _translate_bundle_bridge(bundle: dict, target: str, router: BridgeRout
         )
 
     out = dict(bundle)
-    for key in ("steps", "loadout_or_settings", "pro_tips"):
+    for key in ("steps", "loadout_or_settings", "pro_tips", "warnings"):
         out[key] = list(bundle.get(key) or [])
     for entry, value in zip(entries, (collapse(str(item)) for item in parsed)):
         key, index, _ = entry
-        if key in ("summary", "topic"):
+        if key in ("summary", "topic", "scene", "objective", "what_to_do"):
             if value:
                 out[key] = value
-        elif value:
-            out[key][index] = value
+        elif key in out and isinstance(out.get(key), list):
+            if value:
+                out[key][index] = value
     out["language"] = target
     out["game"] = bundle.get("game", "")
     out["sources"] = list(bundle.get("sources", []) or [])

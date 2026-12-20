@@ -1,0 +1,1251 @@
+{
+  "schema": "aigameria.console-aaa-transformation/1",
+  "phase": 6,
+  "generated_at": "2026-12-20T21:13:00.080Z",
+  "commit": "aa555aa",
+  "console": "genesis",
+  "name": "Sega Genesis",
+  "maker": "Sega",
+  "duration_ms": 3662,
+  "scope": "Sega Genesis only; desktop 1280x800 and mobile 390x844; stored references read only",
+  "measurement_note": "Uses the corrected CSS-rule reader from the C64 Phase 5 pass (CSSRuleList index walk and CSSStyleRule before nested cssRules). docs/console-benchmark and the stored references were not regenerated or edited.",
+  "before": {
+    "source": "docs/console-benchmark/scores.json (untouched)",
+    "quality_average": 4.56,
+    "quality_scores": {
+      "material": 2,
+      "lighting": 0,
+      "typography": 10,
+      "iconography": 8,
+      "background": 3,
+      "depth": 4,
+      "animation": 2,
+      "responsive": 7,
+      "identity": 5
+    },
+    "authenticity_score": 4.17,
+    "similarity": {
+      "max_similarity": 0.9826,
+      "most_similar_to": "atari7800",
+      "same_lineage": false
+    },
+    "regression": {
+      "desktop": {
+        "status": "match",
+        "difference_score": 0,
+        "layout_score": 0,
+        "color_score": 0,
+        "layout_pixels": 0,
+        "color_pixels": 0,
+        "error": ""
+      }
+    },
+    "mobile_responsive": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "horizontalOverflow": false,
+      "offscreenCount": 0,
+      "smallTargets": 2,
+      "clippedText": 0,
+      "interactiveCount": 2,
+      "hasViewportMeta": true
+    }
+  },
+  "after": {
+    "quality": {
+      "average": 9.89,
+      "total": 89,
+      "aaa_gap": 0.11,
+      "weakest": [
+        "lighting",
+        "animation",
+        "background"
+      ],
+      "criteria": {
+        "material": {
+          "score": 10,
+          "rubric": "2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)",
+          "evidence": {
+            "gradients": 22,
+            "gradientRules": 24,
+            "shadows": 8,
+            "shadowRules": 10,
+            "borders": 19,
+            "radii": 16,
+            "backdropFilters": 0,
+            "filters": 1,
+            "blendModes": 1,
+            "textures": 3,
+            "pseudoLayers": 5
+          },
+          "label": "Material Quality"
+        },
+        "lighting": {
+          "score": 9,
+          "rubric": "2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2)",
+          "evidence": {
+            "radialGradients": 4,
+            "coloredShadows": 3,
+            "glowMarks": 1,
+            "blendModes": 1,
+            "filters": 1,
+            "gradients": 22,
+            "textures": 3
+          },
+          "label": "Lighting & Reflections"
+        },
+        "typography": {
+          "score": 10,
+          "rubric": "2 two or more font families, 2 four or more sizes, 2 three or more weights, 2 tracking/uppercase/text-shadow, 2 distinct display/logo face (each 0-2)",
+          "evidence": {
+            "familyCount": 12,
+            "families": [
+              "\"Helvetica Neue\", Arial, sans-serif",
+              "\"Arial Black\", Impact, \"Helvetica Neue\", sans-serif"
+            ],
+            "sizeCount": 13,
+            "weightCount": 5,
+            "letterSpacingCount": 36,
+            "uppercaseCount": 33,
+            "textShadowCount": 2,
+            "italicCount": 16,
+            "categories": [
+              "retro-sans",
+              "mono",
+              "serif",
+              "modern-sans",
+              "display-italic"
+            ]
+          },
+          "label": "Typography"
+        },
+        "iconography": {
+          "score": 10,
+          "rubric": "2 at least two custom icon marks, 2 two or more drawn svg/art marks, 2 zero emoji, 2 labelled controls, 2 logo/wordmark mark (each 0-2)",
+          "evidence": {
+            "iconMarks": 12,
+            "svgCount": 5,
+            "imgCount": 5,
+            "emojis": 0,
+            "buttonsWithTextRatio": 1,
+            "logoMarks": 2
+          },
+          "label": "Iconography"
+        },
+        "background": {
+          "score": 10,
+          "rubric": "2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2)",
+          "evidence": {
+            "backgroundLayers": 25,
+            "radialGradients": 4,
+            "textures": 3,
+            "pseudoLayers": 5,
+            "hueFamilies": 5
+          },
+          "label": "Background & Environment"
+        },
+        "depth": {
+          "score": 10,
+          "rubric": "2 z-index/stacking, 2 layered shadows, 2 transform/perspective depth, 2 three or more surface tones, 2 blur/filter/overlay separation (each 0-2)",
+          "evidence": {
+            "zIndex": 29,
+            "shadows": 8,
+            "transforms": 0,
+            "perspective": 0,
+            "distinctBackgrounds": 40,
+            "overlays": 6
+          },
+          "label": "Depth & Layering"
+        },
+        "animation": {
+          "score": 10,
+          "rubric": "2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)",
+          "evidence": {
+            "transitionRules": 6,
+            "animationRules": 3,
+            "keyframesUsed": 3,
+            "keyframesDeclared": 69,
+            "animationNames": [
+              "gn-grid-drift",
+              "gn-blink",
+              "gn-boot-in"
+            ],
+            "reducedMotionRules": 4,
+            "interactionCode": true
+          },
+          "label": "Animation & Transitions"
+        },
+        "responsive": {
+          "score": 10,
+          "rubric": "mobile 390x844: 2 no horizontal overflow, 2 no off-screen controls, 2 no targets under 32px, 2 no clipped text, 2 console media-query rules (each 0-2)",
+          "evidence": {
+            "mobileReady": true,
+            "horizontalOverflow": false,
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "offscreenCount": 0,
+            "smallTargets": 0,
+            "clippedText": 0,
+            "interactiveCount": 4,
+            "responsiveRules": 38
+          },
+          "label": "Responsive Quality"
+        },
+        "identity": {
+          "score": 10,
+          "rubric": "3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)",
+          "evidence": {
+            "authenticityScore": 10,
+            "maxSimilarity": 0.5527,
+            "mostSimilarTo": "c64",
+            "hueFamilies": 5,
+            "logoMarks": 2,
+            "brandPresent": true
+          },
+          "label": "Visual Identity"
+        }
+      },
+      "problems": [],
+      "suggestions": []
+    },
+    "authenticity": {
+      "score": 10,
+      "criteria": {
+        "palette": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            {
+              "token": "black",
+              "share": 0.2022
+            },
+            {
+              "token": "blue",
+              "share": 0.6584
+            },
+            {
+              "token": "gold",
+              "share": 0.0424
+            },
+            {
+              "token": "white",
+              "share": 0.0323
+            }
+          ],
+          "misses": []
+        },
+        "typography": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "retro-sans",
+            "display-italic"
+          ],
+          "misses": [],
+          "detected": [
+            "retro-sans",
+            "mono",
+            "serif",
+            "modern-sans",
+            "display-italic"
+          ],
+          "matchedFamilies": {
+            "retro-sans": "\"Helvetica Neue\", Arial, sans-serif",
+            "mono": "\"Courier New\"",
+            "serif": "sans-serif",
+            "modern-sans": "\"Segoe UI\""
+          }
+        },
+        "layout": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "tile-grid",
+            "list",
+            "side-menu"
+          ],
+          "misses": [],
+          "signals": {
+            "hasNav": true,
+            "menuLike": true,
+            "sidebarLike": true,
+            "horizontalBar": true,
+            "gridLike": true,
+            "horizontalRow": false,
+            "listLike": true,
+            "channelGrid": false,
+            "bubbleHome": false,
+            "terminalLike": true,
+            "cartridgeLike": true,
+            "discListLike": false,
+            "memoryCardLike": false,
+            "dashboardLike": true,
+            "tabsLike": true,
+            "tileRowLike": false,
+            "tileGridLike": true,
+            "logoText": true,
+            "clockText": true
+          }
+        },
+        "icons": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "pictograms",
+            "minimal-glyphs"
+          ],
+          "misses": [],
+          "iconMarks": 12,
+          "svgCount": 5
+        },
+        "signature": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "Genesis",
+            "SEGA"
+          ],
+          "misses": []
+        }
+      },
+      "violations": [],
+      "penalty": 0,
+      "gaps": [],
+      "suggestions": [],
+      "rubric": {
+        "palette": "0-2: matched expected hue families in the rendered screenshot (each expected family counted once)",
+        "typography": "0-2: matched expected typography categories in computed/declared fonts and italic style",
+        "layout": "0-2: matched expected menu/layout signals in the rendered DOM and geometry",
+        "icons": "0-2: matched expected icon traits in the rendered icon/svg/text-label evidence",
+        "signature": "0-2: matched expected console signature keywords in rendered text, classes and aria labels",
+        "avoid": "up to -1: anti-authenticity patterns detected in CSS/DOM (glassmorphism, neon glow, modern cards, generic dashboard, stock photo)"
+      },
+      "palette": {
+        "hues": {
+          "red": 0,
+          "orange": 0.0097,
+          "yellow": 0.0424,
+          "green": 0,
+          "cyan": 0,
+          "blue": 0.6584,
+          "indigo": 0.0001,
+          "violet": 0,
+          "pink": 0,
+          "brown": 0.0501,
+          "black": 0.2022,
+          "grey": 0.0047,
+          "white": 0.0323
+        },
+        "luminanceMean": 52.7,
+        "sampled": 128000
+      }
+    },
+    "similarity": {
+      "max_similarity": 0.5527,
+      "most_similar_to": "c64",
+      "same_lineage": false,
+      "flagged_pairs_with_this": [],
+      "threshold": 0.85,
+      "comparison_set": "the current console set: transformed captures where completed, stored references for untouched consoles"
+    },
+    "functional_fidelity": {
+      "score": 10,
+      "max": 10,
+      "rubric": {
+        "mount_and_honest_state": "2 mounts with zero page errors and renders the authentic honest system state",
+        "controls_labelled_and_sized": "2 every visible control is labelled, reachable and at least 44px on mobile (32px desktop)",
+        "layout_clean": "2 no horizontal overflow and no clipped text",
+        "interaction_and_navigation": "2 pointer commands, keyboard navigation and Enter confirmation change real state",
+        "search_reduced_motion_and_errors": "2 search overlay opens/closes with its honest empty state, reduced motion is honoured and no console/network errors occur"
+      },
+      "groups": {
+        "mount_and_honest_state": {
+          "score": 2,
+          "checks": [
+            "homeMounted",
+            "honestState"
+          ]
+        },
+        "controls_labelled_and_sized": {
+          "score": 2,
+          "checks": [
+            "buttonsLabelled",
+            "minTarget44",
+            "noOffscreen"
+          ]
+        },
+        "layout_clean": {
+          "score": 2,
+          "checks": [
+            "noOverflow",
+            "noClippedText"
+          ]
+        },
+        "interaction_and_navigation": {
+          "score": 2,
+          "checks": [
+            "pointerCommands",
+            "keyboardNavigation",
+            "confirmAction"
+          ]
+        },
+        "search_reduced_motion_and_errors": {
+          "score": 2,
+          "checks": [
+            "searchOverlay",
+            "searchShowsEmpty",
+            "reducedMotion",
+            "noErrors"
+          ]
+        }
+      },
+      "desktop_passed": "14/14",
+      "mobile_passed": "14/14",
+      "desktop_ok": true,
+      "mobile_ok": true
+    },
+    "palette": {
+      "hues": {
+        "red": 0,
+        "orange": 0.0097,
+        "yellow": 0.0424,
+        "green": 0,
+        "cyan": 0,
+        "blue": 0.6584,
+        "indigo": 0.0001,
+        "violet": 0,
+        "pink": 0,
+        "brown": 0.0501,
+        "black": 0.2022,
+        "grey": 0.0047,
+        "white": 0.0323
+      },
+      "luminanceMean": 52.7,
+      "sampled": 128000
+    },
+    "desktop_evidence": {
+      "viewport": {
+        "label": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      "view": "os|0",
+      "elementCount": 160,
+      "visibleCount": 89,
+      "marksText": "genesis\nsega of america\n16-bit\ncartridge\nslot 1\ncontroller\n3-button pad\nsearch\ndirectory\npower\ncartridge slot 1 · no cartridge\nmodel 1 · 1989 · high definition\nsega genesis\n16-bit\nhigh definition graphics · stereo sound\nstore\n12:00\ncartridge slot 1\ngen-01\nthe next level\nhigh definition 16-bit cartridge\nno cartridge in slot 1\n0 games in the archive\nslot 1 ready\n\nsystem board\n\ngenesis\n\ncpu\n68000\nsound\nym2612 + sn76489\nvideo\n320 × 224\nregion\nntsc-u\n\nslot 1 empty · insert a cartridge from the archive\n\nf1 cartridge · f2 controller · f3 search · arrows select · enter open · esc back tv-os console-env env-genesis gn-room gn-grid gn-ambient-glow gn-menu gn-menu-head gn-brand gn-mark gn-wordmark gn-plate gn-menu-nav gn-menu-btn is-on gn-icon gn-menu-copy env-search gn-menu-foot gn-power gn-led gn-status gn-fine gn-stage gn-header-band gn-header-title gn-headline gn-headline-bit gn-header-side gn-header-fine gn-status-side env-store env-clock gn-body gn-slot-panel gn-slot-top gn-slot-label gn-slot-code gn-slot-frame gn-slot-mouth gn-slot-tab gn-label gn-label-mark gn-label-copy gn-list gn-row gn-empty gn-empty-title gn-empty-sub gn-prompt gn-cursor gn-info-panel gn-info-kicker gn-info-title gn-info-grid gn-info-note env-hint ck                     sega genesis system controls                                    genesis commands                                                                                                                                    open the store            genesis cartridge slot                                                        genesis cartridge list                        genesis system information                                                                           ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-genesis",
+        "gn-room",
+        "gn-grid",
+        "gn-ambient-glow",
+        "gn-menu",
+        "gn-menu-head",
+        "gn-brand",
+        "gn-mark",
+        "gn-wordmark",
+        "gn-plate",
+        "gn-menu-nav",
+        "gn-menu-btn",
+        "is-on",
+        "gn-icon",
+        "gn-menu-copy",
+        "env-search",
+        "gn-menu-foot",
+        "gn-power",
+        "gn-led",
+        "gn-status",
+        "gn-fine",
+        "gn-stage",
+        "gn-header-band",
+        "gn-header-title",
+        "gn-headline",
+        "gn-headline-bit",
+        "gn-header-side",
+        "gn-header-fine",
+        "gn-status-side",
+        "env-store",
+        "env-clock",
+        "gn-body",
+        "gn-slot-panel",
+        "gn-slot-top",
+        "gn-slot-label",
+        "gn-slot-code",
+        "gn-slot-frame",
+        "gn-slot-mouth",
+        "gn-slot-tab",
+        "gn-label",
+        "gn-label-mark",
+        "gn-label-copy",
+        "gn-list",
+        "gn-row",
+        "gn-empty",
+        "gn-empty-title",
+        "gn-empty-sub",
+        "gn-prompt",
+        "gn-cursor",
+        "gn-info-panel",
+        "gn-info-kicker",
+        "gn-info-title",
+        "gn-info-grid",
+        "gn-info-note",
+        "env-hint",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"Helvetica Neue\", Arial, sans-serif",
+            "count": 19
+          },
+          {
+            "family": "\"Arial Black\", Impact, \"Helvetica Neue\", sans-serif",
+            "count": 17
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "\"Courier New\"",
+          "monospace",
+          "\"Trebuchet MS\"",
+          "Arial",
+          "sans-serif",
+          "\"Helvetica Neue\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Segoe UI\""
+        ],
+        "sizes": [
+          7.5,
+          8,
+          8.5,
+          9,
+          9.5,
+          10,
+          11,
+          13,
+          15,
+          16,
+          20,
+          26,
+          34
+        ],
+        "weights": [
+          "900",
+          "700",
+          "800",
+          "600",
+          "400"
+        ],
+        "italicCount": 16,
+        "uppercaseCount": 33,
+        "letterSpacingCount": 36,
+        "textShadowCount": 2
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#f2f5ff",
+            "count": 70
+          },
+          {
+            "hex": "#9fb2d8",
+            "count": 16
+          },
+          {
+            "hex": "#ffffff",
+            "count": 15
+          },
+          {
+            "hex": "#ffd166",
+            "count": 14
+          },
+          {
+            "hex": "#f5f5f5",
+            "count": 11
+          },
+          {
+            "hex": "#161000",
+            "count": 9
+          },
+          {
+            "hex": "#1a48c8",
+            "count": 7
+          },
+          {
+            "hex": "#12100a",
+            "count": 4
+          },
+          {
+            "hex": "#f2b632",
+            "count": 3
+          },
+          {
+            "hex": "#201400",
+            "count": 3
+          },
+          {
+            "hex": "#11131c",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#0a0d16",
+            "count": 2
+          },
+          {
+            "hex": "#4a5a86",
+            "count": 2
+          },
+          {
+            "hex": "#3a2600",
+            "count": 2
+          },
+          {
+            "hex": "#141b2d",
+            "count": 2
+          },
+          {
+            "hex": "#56648c",
+            "count": 2
+          },
+          {
+            "hex": "#2a1c00",
+            "count": 2
+          },
+          {
+            "hex": "#8aa6ff",
+            "count": 2
+          },
+          {
+            "hex": "#141824",
+            "count": 2
+          }
+        ],
+        "distinctBackgrounds": 40
+      },
+      "signals": {
+        "gradients": 22,
+        "radialGradients": 4,
+        "textures": 3,
+        "shadows": 8,
+        "coloredShadows": 3,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 19,
+        "radii": 16,
+        "roundedLarge": 1,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 15,
+        "pseudoLayers": 5,
+        "svgCount": 5,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 12,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": true,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": false,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": true,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": true,
+        "tabsLike": true,
+        "tileRowLike": false,
+        "tileGridLike": true,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 170,
+        "transitionRules": 6,
+        "animationRules": 3,
+        "animationNames": [
+          "gn-grid-drift",
+          "gn-blink",
+          "gn-boot-in"
+        ],
+        "keyframesUsed": 3,
+        "keyframesDeclared": 69,
+        "gradientRules": 24,
+        "backdropRules": 0,
+        "shadowRules": 10,
+        "radiusRules": 18,
+        "fontRules": 39,
+        "textShadowRules": 2,
+        "blendRules": 1,
+        "filterRules": 1,
+        "transformRules": 2,
+        "zIndexRules": 14,
+        "responsiveRules": 41,
+        "reducedMotionRules": 4,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "\"Courier New\"",
+          "monospace",
+          "\"Trebuchet MS\"",
+          "Arial",
+          "sans-serif",
+          "\"Helvetica Neue\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Segoe UI\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1280,
+        "scrollHeight": 800,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "mobile_evidence": {
+      "viewport": {
+        "label": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "view": "os|0",
+      "elementCount": 160,
+      "visibleCount": 83,
+      "marksText": "genesis\nsega of america\n16-bit\ncartridge\ncontroller\nsearch\npower\ncartridge slot 1 · no cartridge\nsega genesis\n16-bit\nstore\n12:00\ncartridge slot 1\ngen-01\nthe next level\nhigh definition 16-bit cartridge\nno cartridge in slot 1\n0 games in the archive\nslot 1 ready\n\nsystem board\n\ngenesis\n\ncpu\n68000\nsound\nym2612 + sn76489\nvideo\n320 × 224\nregion\nntsc-u\n\nslot 1 empty · insert a cartridge from the archive tv-os console-env env-genesis gn-room gn-grid gn-ambient-glow gn-menu gn-menu-head gn-brand gn-mark gn-wordmark gn-plate gn-menu-nav gn-menu-btn is-on gn-icon gn-menu-copy env-search gn-menu-foot gn-power gn-led gn-status gn-stage gn-header-band gn-header-title gn-headline gn-headline-bit gn-header-side gn-status-side env-store env-clock gn-body gn-slot-panel gn-slot-top gn-slot-label gn-slot-code gn-slot-frame gn-slot-mouth gn-slot-tab gn-label gn-label-mark gn-label-copy gn-list gn-row gn-empty gn-empty-title gn-empty-sub gn-prompt gn-cursor gn-info-panel gn-info-kicker gn-info-title gn-info-grid gn-info-note ck                     sega genesis system controls                                    genesis commands                                                                                                                open the store            genesis cartridge slot                                                        genesis cartridge list                        genesis system information                                                                       ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-genesis",
+        "gn-room",
+        "gn-grid",
+        "gn-ambient-glow",
+        "gn-menu",
+        "gn-menu-head",
+        "gn-brand",
+        "gn-mark",
+        "gn-wordmark",
+        "gn-plate",
+        "gn-menu-nav",
+        "gn-menu-btn",
+        "is-on",
+        "gn-icon",
+        "gn-menu-copy",
+        "env-search",
+        "gn-menu-foot",
+        "gn-power",
+        "gn-led",
+        "gn-status",
+        "gn-stage",
+        "gn-header-band",
+        "gn-header-title",
+        "gn-headline",
+        "gn-headline-bit",
+        "gn-header-side",
+        "gn-status-side",
+        "env-store",
+        "env-clock",
+        "gn-body",
+        "gn-slot-panel",
+        "gn-slot-top",
+        "gn-slot-label",
+        "gn-slot-code",
+        "gn-slot-frame",
+        "gn-slot-mouth",
+        "gn-slot-tab",
+        "gn-label",
+        "gn-label-mark",
+        "gn-label-copy",
+        "gn-list",
+        "gn-row",
+        "gn-empty",
+        "gn-empty-title",
+        "gn-empty-sub",
+        "gn-prompt",
+        "gn-cursor",
+        "gn-info-panel",
+        "gn-info-kicker",
+        "gn-info-title",
+        "gn-info-grid",
+        "gn-info-note",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"Arial Black\", Impact, \"Helvetica Neue\", sans-serif",
+            "count": 17
+          },
+          {
+            "family": "\"Helvetica Neue\", Arial, sans-serif",
+            "count": 13
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "\"Courier New\"",
+          "monospace",
+          "\"Trebuchet MS\"",
+          "Arial",
+          "sans-serif",
+          "\"Helvetica Neue\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Segoe UI\""
+        ],
+        "sizes": [
+          7.5,
+          8.5,
+          9,
+          9.5,
+          10,
+          11,
+          12,
+          13,
+          16,
+          20,
+          21
+        ],
+        "weights": [
+          "900",
+          "700",
+          "800"
+        ],
+        "italicCount": 16,
+        "uppercaseCount": 27,
+        "letterSpacingCount": 30,
+        "textShadowCount": 2
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#f2f5ff",
+            "count": 68
+          },
+          {
+            "hex": "#ffffff",
+            "count": 15
+          },
+          {
+            "hex": "#ffd166",
+            "count": 14
+          },
+          {
+            "hex": "#f5f5f5",
+            "count": 11
+          },
+          {
+            "hex": "#9fb2d8",
+            "count": 10
+          },
+          {
+            "hex": "#161000",
+            "count": 9
+          },
+          {
+            "hex": "#1a48c8",
+            "count": 7
+          },
+          {
+            "hex": "#12100a",
+            "count": 4
+          },
+          {
+            "hex": "#f2b632",
+            "count": 3
+          },
+          {
+            "hex": "#201400",
+            "count": 3
+          },
+          {
+            "hex": "#11131c",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#0a0d16",
+            "count": 2
+          },
+          {
+            "hex": "#4a5a86",
+            "count": 2
+          },
+          {
+            "hex": "#141b2d",
+            "count": 2
+          },
+          {
+            "hex": "#56648c",
+            "count": 2
+          },
+          {
+            "hex": "#8aa6ff",
+            "count": 2
+          },
+          {
+            "hex": "#141824",
+            "count": 2
+          },
+          {
+            "hex": "#3a4a70",
+            "count": 2
+          },
+          {
+            "hex": "#c7d6ff",
+            "count": 2
+          }
+        ],
+        "distinctBackgrounds": 38
+      },
+      "signals": {
+        "gradients": 22,
+        "radialGradients": 4,
+        "textures": 3,
+        "shadows": 8,
+        "coloredShadows": 3,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 19,
+        "radii": 16,
+        "roundedLarge": 1,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 14,
+        "pseudoLayers": 5,
+        "svgCount": 5,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 12,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": false,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": true,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": true,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": true,
+        "tabsLike": true,
+        "tileRowLike": false,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 147,
+        "transitionRules": 6,
+        "animationRules": 3,
+        "animationNames": [
+          "gn-grid-drift",
+          "gn-blink",
+          "gn-boot-in"
+        ],
+        "keyframesUsed": 3,
+        "keyframesDeclared": 69,
+        "gradientRules": 24,
+        "backdropRules": 0,
+        "shadowRules": 9,
+        "radiusRules": 18,
+        "fontRules": 38,
+        "textShadowRules": 2,
+        "blendRules": 1,
+        "filterRules": 1,
+        "transformRules": 2,
+        "zIndexRules": 12,
+        "responsiveRules": 38,
+        "reducedMotionRules": 4,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "\"Courier New\"",
+          "monospace",
+          "\"Trebuchet MS\"",
+          "Arial",
+          "sans-serif",
+          "\"Helvetica Neue\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Segoe UI\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 844,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "desktop_errors": [],
+    "mobile_errors": []
+  },
+  "reference_drift": {
+    "desktop": {
+      "status": "layout_drift",
+      "difference_score": 81.1675,
+      "layout_score": 6.3459,
+      "color_score": 74.8216,
+      "layout_pixels": 64982,
+      "color_pixels": 766173
+    },
+    "mobile": {
+      "status": "layout_drift",
+      "difference_score": 77.9177,
+      "layout_score": 11.447,
+      "color_score": 66.4707,
+      "layout_pixels": 37679,
+      "color_pixels": 218795
+    },
+    "before_after_similarity": 0.2224
+  },
+  "interactions": {
+    "desktop": {
+      "console": "genesis",
+      "name": "Sega Genesis",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "CARTRIDGE\nSLOT 1",
+          "width": 184,
+          "height": 58,
+          "left": 37,
+          "right": 221
+        },
+        {
+          "label": "CONTROLLER\n3-BUTTON PAD",
+          "width": 184,
+          "height": 58,
+          "left": 37,
+          "right": 221
+        },
+        {
+          "label": "SEARCH\nDIRECTORY",
+          "width": 184,
+          "height": 58,
+          "left": 37,
+          "right": 221
+        },
+        {
+          "label": "Open the store",
+          "width": 64.3,
+          "height": 32,
+          "left": 1124.9,
+          "right": 1189.1
+        }
+      ],
+      "layout": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "CARTRIDGE SLOT 1 · NO CARTRIDGE",
+        "CONTROLLER PORT 1 · 3-BUTTON PAD"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-20T21:12:48.941Z"
+    },
+    "mobile": {
+      "console": "genesis",
+      "name": "Sega Genesis",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "CARTRIDGE",
+          "width": 112,
+          "height": 58,
+          "left": 21,
+          "right": 133
+        },
+        {
+          "label": "CONTROLLER",
+          "width": 112,
+          "height": 58,
+          "left": 139,
+          "right": 251
+        },
+        {
+          "label": "SEARCH",
+          "width": 112,
+          "height": 58,
+          "left": 257,
+          "right": 369
+        },
+        {
+          "label": "Open the store",
+          "width": 56.5,
+          "height": 44,
+          "left": 266.7,
+          "right": 323.1
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "CARTRIDGE SLOT 1 · NO CARTRIDGE",
+        "CONTROLLER PORT 1 · 3-BUTTON PAD"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-20T21:12:55.756Z"
+    }
+  },
+  "targets": {
+    "aaa_at_least_8_5": true,
+    "authenticity_at_least_8_5": true,
+    "functional_fidelity_at_least_8_5": true,
+    "animation_at_least_8": true,
+    "lighting_at_least_8": true,
+    "material_at_least_8": true,
+    "zero_layout_overflow": true,
+    "zero_unusable_mobile_controls": true,
+    "zero_console_network_errors": true,
+    "interactions_ok": true
+  },
+  "ok": true,
+  "images": {
+    "before_desktop": "docs/console-aaa-transformation/genesis/before-desktop.png",
+    "after_desktop": "docs/console-aaa-transformation/genesis/after-desktop.png",
+    "before_mobile": "docs/console-aaa-transformation/genesis/before-mobile.png",
+    "after_mobile": "docs/console-aaa-transformation/genesis/after-mobile.png",
+    "comparison": "docs/console-aaa-transformation/genesis/compare-reference-vs-after.png"
+  },
+  "changed_files": [
+    "apps/web/console-os/sega/genesis/genesis.js",
+    "apps/web/console-os/sega/sega-homes-1.css",
+    "tests/console-transformation/consoles.js",
+    "tests/console-transformation/console.spec.js",
+    "tests/console-transformation/run-console.js",
+    "tests/console-transformation/playwright.config.js",
+    ".github/workflows/console-aaa-transformation.yml",
+    "docs/console-aaa-transformation/genesis/REPORT.md",
+    "docs/console-aaa-transformation/genesis/scores.json",
+    "docs/console-aaa-transformation/genesis/before-desktop.png",
+    "docs/console-aaa-transformation/genesis/after-desktop.png",
+    "docs/console-aaa-transformation/genesis/before-mobile.png",
+    "docs/console-aaa-transformation/genesis/after-mobile.png",
+    "docs/console-aaa-transformation/genesis/compare-reference-vs-after.png",
+    "docs/console-aaa-transformation/genesis/test-results/desktop.json",
+    "docs/console-aaa-transformation/genesis/test-results/mobile.json"
+  ]
+}

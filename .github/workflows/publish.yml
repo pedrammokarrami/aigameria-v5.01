@@ -149,8 +149,10 @@ jobs:
           }
           # The coach is apps/api of the same checkout: a fresh checkout has no
           # .env, so the example's defaults are copied and an existing .env is
-          # never overwritten.
-          ssh_run "cd $TREE/apps/api && ([ -f .env ] || cp .env.example .env) && docker compose up -d --build"
+          # never overwritten. The node's own free model gateway key (its
+          # local forwardKey) is written into that .env beside it, never
+          # printed and never in git.
+          base64 -w0 apps/api/scripts/sync_local_gateway_key.py | ssh_run "base64 -d > /tmp/sync_local_gateway_key.py && cd $TREE/apps/api && ([ -f .env ] || cp .env.example .env) && python3 /tmp/sync_local_gateway_key.py --env .env && docker compose up -d --build"
           health=''
           for attempt in 1 2 3 4 5 6; do
             if ssh_run "curl -fsS -m 10 http://127.0.0.1:8095/health"; then

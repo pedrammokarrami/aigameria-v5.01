@@ -60,12 +60,36 @@ class Settings(BaseSettings):
 
     # Keyless bridge pool. No API keys, no signups, no credit cards.
     #
-    # AIFreeForever (aifreeforever.com): the first bridge, no key at all. Its
-    # model list is read live (GET /api/chat-models) and the best model answers
-    # first — GPT-6.3 Astra — and reads a photo sent with the question.
-    aifree_enabled: bool = True
+    # The node's own free model gateway (an OpenAI-compatible router on the
+    # same server, 127.0.0.1:18900) is the first bridge for a photo: its live
+    # /v1/models list names the vision models it serves, and its own local key
+    # is passed with each request. Nothing on another site has to change.
+    #
+    # AIFreeForever (aifreeforever.com) is optional and off by default: its
+    # email gate and human check held the photo, so the pool no longer waits
+    # on that site. Turn it on with AIFREE_ENABLED=true when wanted.
+    aifree_enabled: bool = False
     aifree_base: str = "https://aifreeforever.com"
     aifree_model: str = "gpt-6-3-astra"
+    # Optional: the site's own session cookie after its email gate was passed
+    # once in a browser (aiff_visit=… or the cookie the gate sets). When it is
+    # set it travels with each AIFreeForever request so the email gate and its
+    # human check do not hold the coach. Never logged, never sent to the page.
+    aifree_cookie: str = ""
+    # The site's own service-to-server route for AIGAMERIA (see
+    # docs/AIFREE_SERVICE_ROUTE.md): the coach signs each request with
+    # AIFREE_SERVICE_SECRET; no cookie and no human check is needed there.
+    aifree_s2s_path: str = ""
+    aifree_s2s_secret: str = ""
+    # The dedicated server-to-server route of this service, POST
+    # /api/v1/service/ask. Empty S2S_SECRET leaves the route off (503).
+    s2s_secret: str = ""
+    s2s_allow: str = ""  # optional comma separated IPs / CIDRs
+    s2s_rate_per_minute: int = 30
+
+    @property
+    def service_route_enabled(self) -> bool:
+        return bool((self.s2s_secret or "").strip())
     pollinations_base: str = "https://text.pollinations.ai"
     # Newest model on the anonymous tier: GET /models on 2026-12-14 answered
     # "openai-fast" — GPT-6 Luna, no reasoning (Azure). "openai" is still an

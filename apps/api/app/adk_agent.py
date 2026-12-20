@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any, Dict, List, Optional
 
 from .config import Settings
@@ -54,25 +55,32 @@ Rules:
   of guessing it.
 """
 
-PHOTO_PROMPT_TEMPLATE = """The player sent a photo of their screen with this question: {question}
+PHOTO_PROMPT_TEMPLATE = """The player sent a photo of their screen (a screenshot of their game) with this question: {question}
 
-Read the photo first: the game, the exact place, boss, menu or screen it shows,
-the objective on screen and any button prompt it shows (L3, R3, R1, Circle, X …).
-Then answer how the player gets past the part the photo shows.
+Read the photo itself. Name the game and the exact place or screen it shows,
+the HUD or button prompts, the enemies, the items and the player's character,
+and say what the player is looking at. Then answer how the player gets past
+this part of the game.
 
 Return ONLY a JSON object with this exact shape:
-{{"game": "string", "topic": "string", "summary": "string",
+{{"game": "string", "scene": "what the screenshot shows: the place, enemies, HUD, items and the player",
+  "objective": "what the player is trying to do here",
+  "what_to_do": "the one next move, in one or two sentences",
+  "topic": "short topic", "summary": "summary of the answer",
   "steps": ["step 1", "step 2", "..."],
-  "loadout_or_settings": ["exact setting or loadout value"],
-  "pro_tips": ["tip"]}}
+  "loadout_or_settings": ["exact setting or item"],
+  "warnings": ["warning or hidden mechanic to know"],
+  "pro_tips": ["tip"],
+  "confidence": 0.0}}
 
 Rules:
 - Write in English, even if the question was translated from another language.
-- Every step must follow from what the photo shows and be doable in order.
-- Name the button prompts the platform in the photo uses; keep L1, L2, R1, R2,
-  X, Circle, Triangle and Square unchanged.
-- If the photo does not show enough to tell the exact step, say what is missing
-  in "summary" instead of inventing a place, a boss or a button.
+- Every step must follow from what the screenshot shows and be doable in order.
+- Keep button prompts unchanged: L1, L2, L3, R1, R2, R3, X, Circle, Triangle, Square.
+- "confidence" is from 0 to 1: how sure you are that the game and the place are right.
+- If the screenshot does not show enough to tell the game or the place, leave
+  "game" empty, say what is missing in "summary", keep "steps" empty and set
+  "confidence" to 0 — do not invent a guide, a place, a boss or a button.
 """
 
 
@@ -255,12 +263,15 @@ class GamingAgent:
     async def reason_photo(self, *, question: str, image: str) -> Optional[Dict[str, Any]]:
         """Answer from the photo itself: the model is given the photo the player
         sent and the question about it, and answers what the photo shows."""
+        # The file name the page adds to the question ("Attached image: …") is
+        # not part of what the player asked: the game is read from the photo.
+        asked = re.sub(r"(?im)^\s*attached\s+(?:image|video|file|audio)[^\n]*$\n?", "", question or "").strip()
         messages = [
             {"role": "system", "content": SYSTEM_INSTRUCTION + " Output valid JSON only."},
             {
                 "role": "user",
                 "content": [
-                    {"type": "text", "text": PHOTO_PROMPT_TEMPLATE.format(question=question)},
+                    {"type": "text", "text": PHOTO_PROMPT_TEMPLATE.format(question=asked or question)},
                     {"type": "image_url", "image_url": {"url": image}},
                 ],
             },
