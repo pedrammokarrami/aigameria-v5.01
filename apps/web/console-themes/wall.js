@@ -7,7 +7,13 @@ import { glyphFor, logoHtml } from '../console-catalog/logos.js';
 import { makerOfConsole } from '../console-catalog/makers.js';
 import { gameById } from '../game-library/library.js';
 import { coverFor } from '../game-library/cover-art.js';
-import { isMuted, toggleMuted } from '../console-boot/sound.js';
+import {
+  isSoundMuted,
+  toggleSoundMuted,
+  loadConsoleSounds,
+  playEvent as playConsoleSound,
+  preload as preloadConsoleSound,
+} from '../console-boot/console-audio.js';
 import { createGamepadNav } from './input.js';
 import { createWallSearch } from './wall-search.js';
 import { createWallSettings } from './wall-settings.js';
@@ -193,6 +199,7 @@ export class ConsoleWall {
     window.addEventListener('keydown', this.onKeyDown);
 
     this.syncMute();
+    loadConsoleSounds().catch(() => { /* the wall works silently without them */ });
     const firstReady = this.catalog.consoles.find((entry) => this.canStart(entry)) || this.catalog.consoles[0];
     // Restore the console that was last opened; a stored id the catalog no
     // longer has falls back to the default selection.
@@ -203,16 +210,37 @@ export class ConsoleWall {
     this.setActive(true);
     this.showContinue();
     this.favouritesCard.refresh();
+    this.bindSounds();
+  }
+
+  // The wall's console chips and product marks play the chosen console's hover
+  // and selection cues. Only its own clips are preloaded, and the first gesture
+  // unlocks sound before any of them starts.
+  bindSounds() {
+    const consoleIdOf = (target) => {
+      const node = target && target.closest ? target.closest('[data-console]') : null;
+      return node ? node.getAttribute('data-console') || '' : '';
+    };
+    this.root.addEventListener('pointerover', (event) => {
+      const id = consoleIdOf(event.target);
+      if (!id) return;
+      if (event.relatedTarget && event.target.contains(event.relatedTarget)) return;
+      playConsoleSound(id, 'hover');
+    });
+    this.root.addEventListener('focusin', (event) => {
+      const id = consoleIdOf(event.target);
+      if (id) playConsoleSound(id, 'hover');
+    });
   }
 
   syncMute() {
-    if (!this.muteButton) return; const muted = isMuted();
+    if (!this.muteButton) return; const muted = isSoundMuted();
     this.muteButton.textContent = muted ? 'Sound off' : 'Sound on';
     this.muteButton.setAttribute('aria-pressed', String(muted));
   }
 
   toggleMute() {
-    toggleMuted();
+    toggleSoundMuted();
     this.syncMute();
   }
 
@@ -232,6 +260,7 @@ export class ConsoleWall {
     if (this.busy || !this.search) return;
     if (this.chooser && this.chooser.isOpen) this.chooser.close();
     if (this.settings && this.settings.isOpen) this.settings.close(); if (this.history && this.history.isOpen) this.history.close();
+    if (this.selected) playConsoleSound(this.selected, 'menu_open');
     this.search.open();
   }
 
@@ -256,6 +285,7 @@ export class ConsoleWall {
     const entry = this.entries.get(typeof id === 'string' ? id : this.selected);
     if (!entry) return;
     this.select(entry.id);
+    playConsoleSound(entry.id, 'select');
     this.chooser.open(entry);
   }
 
@@ -354,6 +384,7 @@ export class ConsoleWall {
       this.openChooser(this.selected);
     } else if (event.key === 'Escape' && this.maker) {
       event.preventDefault();
+      if (this.selected) playConsoleSound(this.selected, 'back');
       this.line.leave();
     } else if (event.key === 'Home') {
       this.step(-this.order.length);
@@ -370,7 +401,9 @@ export class ConsoleWall {
     const current = this.order.indexOf(this.selected);
     const next = Math.max(0, Math.min(this.order.length - 1, current + delta));
     if (next === current) return;
-    this.select(this.order[next]);
+    const id = this.order[next];
+    this.select(id);
+    playConsoleSound(id, 'navigation');
   }
 
   pick(id) {
@@ -382,6 +415,11 @@ export class ConsoleWall {
     const entry = this.entries.get(id);
     if (!entry) return;
     this.selected = id;
+    loadConsoleSounds()
+      .then(() => {
+        if (this.selected === id) preloadConsoleSound(id);
+      })
+      .catch(() => { /* the wall works silently without them */ });
     if (this.line && this.line.products.isOpen) this.line.products.select(id);
     this.root.querySelectorAll('.console-chip').forEach((chip) => {
       const on = chip.dataset.console === id;

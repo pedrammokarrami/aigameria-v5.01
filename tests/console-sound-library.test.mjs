@@ -181,3 +181,20 @@ test('the Sound Test Lab page is reachable beside Console TV', () => {
   const tv = readFileSync(join(webRoot, 'console-tv.html'), 'utf8');
   assert.ok(tv.includes('./console-boot/console-audio.js'), 'Console TV uses the sound manager');
 });
+
+test('every console surface plays its own sounds and keeps mute and volume', () => {
+  const read = (path) => readFileSync(join(webRoot, path), 'utf8');
+  const audio = read('console-boot/console-audio.js');
+  assert.ok(audio.includes('let pendingCue = null'), 'one cue waits for the first gesture');
+  assert.ok(audio.includes('stopAll();'), 'a new cue stops the previous one');
+  assert.ok(audio.includes('if (preloadedFor !== chosenId)'), 'only the chosen console is preloaded');
+  assert.ok(read('console-boot/boot.js').includes('playConsoleSound(entry.id, \'startup\')'), 'boot plays the console startup sound');
+  assert.ok(read('console-themes/wall.js').includes('preloadConsoleSound(id)'), 'the wall preloads the chosen console');
+  assert.ok(read('console-themes/settings.js').includes('export function soundVolume'), 'settings expose the sound volume');
+  assert.ok(read('console-themes/wall-settings.js').includes('data-wsg-volume'), 'the settings sheet has a volume control');
+  assert.ok(read('console-themes/wall-settings.js').includes('data-wsg-toggle="sound"'), 'the settings sheet keeps mute');
+  assert.ok(read('console-store/console-store.js').includes('playConsoleSound(consoleId, event)'), 'the stores play console sounds');
+  const player = read('game-player/player.js');
+  assert.ok(player.includes('data-panel-volume'), 'the player has a volume control');
+  assert.ok(player.includes('data-act="mute"') && player.includes('data-panel-act="mute"'), 'the player keeps mute');
+});

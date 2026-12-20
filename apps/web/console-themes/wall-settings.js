@@ -5,6 +5,8 @@
 import {
   soundOn,
   setSound,
+  soundVolume,
+  setSoundVolume,
   reducedMotion,
   setReducedMotion,
   touchControlsOn,
@@ -42,6 +44,16 @@ export function createWallSettings({ root, onChange, onTestPad, onRestore }) {
               <span class="wsg-switch-track" aria-hidden="true"><i></i></span>
               <span class="wsg-switch-label">Off</span>
             </button>
+          </div>
+          <div class="wsg-row">
+            <div class="wsg-text">
+              <strong>Volume</strong>
+              <span>Master level for every console sound</span>
+            </div>
+            <div class="wsg-volume">
+              <input class="wsg-range" type="range" min="0" max="100" step="1" value="65" data-wsg-volume="master" aria-label="Sound volume">
+              <span class="wsg-volume-value" data-wsg-volume-value>65%</span>
+            </div>
           </div>
           <div class="wsg-row">
             <div class="wsg-text">
@@ -126,6 +138,8 @@ export function createWallSettings({ root, onChange, onTestPad, onRestore }) {
 
   const statusEl = overlay.querySelector('.wsg-status');
   const fileInput = overlay.querySelector('.wsg-file');
+  const volumeInput = overlay.querySelector('[data-wsg-volume]');
+  const volumeValue = overlay.querySelector('[data-wsg-volume-value]');
   const switches = {
     sound: overlay.querySelector('[data-wsg-toggle="sound"]'),
     motion: overlay.querySelector('[data-wsg-toggle="motion"]'),
@@ -155,8 +169,16 @@ export function createWallSettings({ root, onChange, onTestPad, onRestore }) {
     if (label) label.textContent = on ? 'On' : 'Off';
   }
 
+  function paintVolume() {
+    if (!volumeInput) return;
+    const percent = Math.round(Math.max(0, Math.min(1, Number(soundVolume()) || 0)) * 100);
+    volumeInput.value = String(percent);
+    if (volumeValue) volumeValue.textContent = `${percent}%`;
+  }
+
   function refresh() {
     Object.keys(switches).forEach(paintSwitch);
+    paintVolume();
     statusEl.textContent = '';
   }
 
@@ -256,6 +278,15 @@ export function createWallSettings({ root, onChange, onTestPad, onRestore }) {
     const skipped = result.skipped ? `, ${result.skipped} skipped` : '';
     statusEl.textContent = `Restored ${result.restored} ${result.restored === 1 ? 'item' : 'items'}${skipped}.`;
   });
+
+  if (volumeInput) {
+    volumeInput.addEventListener('input', () => {
+      const percent = Math.round(Math.max(0, Math.min(100, Number(volumeInput.value) || 0)));
+      const level = setSoundVolume(percent / 100);
+      if (volumeValue) volumeValue.textContent = `${Math.round(level * 100)}%`;
+      if (typeof onChange === 'function') onChange('volume', level);
+    });
+  }
 
   overlay.addEventListener('click', (event) => {
     const target = event.target;

@@ -17,7 +17,7 @@ third-party sound is copied in.
 | `apps/web/assets/sounds/consoles/common/brands/<brand>/<brand>-<event>.ogg\|.mp3` | Brand fallbacks for `menu_open`, `menu_close`, `confirm`, `error`, `shutdown`. |
 | `apps/web/assets/sounds/consoles/common/common-<event>.ogg\|.mp3` | The common fallback set, one per event. |
 | `apps/web/assets/sounds/console-sound-manifest.json` | The manifest: events, volumes, licence, synthesis profile per console, every sound with OGG and MP3 `src`, `size`, `sha256`, `duration`, `mime`, `codec`, `license`, `authenticity`, `verification_status`, and what is not present (`missing_authentic_audio`). |
-| `apps/web/console-boot/console-audio.js` | The runtime manager: manifest load, first-gesture unlock, no autoplay, OGG with MP3 fallback, preload of short cues, lazy startup/shutdown, no overlap per cue, console → brand → common fallback, shared mute, volumes. |
+| `apps/web/console-boot/console-audio.js` | The runtime manager: manifest load, first-gesture unlock, no autoplay, OGG with MP3 fallback, preload of only the chosen console's clips, one cue at a time so no two overlap, console → brand → common fallback, shared mute, volumes. |
 | `apps/web/sound-lab.html` | Sound Test Lab: browse and filter consoles and events, play one, compare two consoles on the same event, see source, licence, authenticity, hashes and missing items, adjust volumes and mute. |
 | `tests/console-sound-library.test.mjs` | Checks manifest schema, counts, catalog match, files, sizes, sha256, no shared sources, fallback order and licence claims. |
 
@@ -27,42 +27,54 @@ from pages at `./assets/sounds/console-sound-manifest.json`.
 
 ## Permission and play rules
 
-- Nothing plays on page load. The manager waits for the first tap, click or key,
-  then plays one queued cue at most. The existing startup chime in `sound.js`
-  keeps working as before.
+- Nothing plays on page load. The manager arms its unlock on its first gesture
+  (tap, click or key), so the gesture that presses a console button unlocks
+  before that button's click asks for its cue. At most one cue waits for the
+  first gesture, and only one cue plays at a time: a new cue stops the previous
+  one, so two cues never overlap.
 - A browser that can decode OGG Vorbis gets OGG. If `canPlayType` says no (Safari
   on iOS) the manifest's MP3 of the same cue is used. If a browser accepts OGG
   and then fails to decode it, the MP3 is tried once.
-- A cue never overlaps itself: playing `ps5/startup` again stops the previous one.
-- Short UI cues (`hover`, `select`, `back`, `navigation`) may be preloaded once
-  the manifest is read; `startup` and `shutdown` are loaded only when played.
+- Only the chosen console's clips are preloaded: selecting a console preloads its
+  own resolved sounds (console → brand → common), and switching to another
+  console drops the previous console's preloaded set. The wall, Console TV, the
+  console environments and the store all ask for the chosen console only.
 - Mute is the same preference the chime uses (`aigameria.console.mute`): muting
-  stops every cue and silences the chime too.
+  stops every cue and silences the chime too. The settings sheet and the player
+  both keep the mute switch and the master volume slider.
 - Volumes: master 0.65, UI 0.6, startup 0.85, kept in
   `aigameria.console.sound.volumes`. UI events use the UI level; `startup` and
-  `shutdown` use the startup level.
+  `shutdown` use the startup level. A stored volume of 0 stays 0.
 - A console missing a sound falls back to its own brand's sound, then the common
   sound, then silence. It never borrows another console's sound.
+- When the sound library cannot be read or `Audio` cannot play, every surface
+  catches the failure and the console keeps working silently.
 - The Sound button in Console TV doubles as the console-sound mute when no film is
   playing. `window.__consoleSounds` exposes `ready`, `events`, `consoles`,
   `volumes`, `muted`, `playing`, `recent`, `resolve`, `play`, `preload`,
   `stopAll`, `unlock`, `setVolume`, `toggleMuted`.
 
-## Where it sounds in Console TV
+## Where it sounds
 
-- Manufacturer and console cards: `hover` on pointer over or keyboard focus,
-  `select` on click, arrow keys play `navigation`.
-- Powering a console on: `confirm`, then `startup` with the CRT power switch.
-  Film failures play `error`. Opening the console's own interface plays
-  `menu_open`; leaving the TV plays `menu_close` and `shutdown`.
-- Search: focus opens the search (`menu_open`), closing it plays `menu_close`,
-  arrow keys play `navigation`, choosing a result plays `select`.
-- Back (Escape, Backspace, the Back button) plays `back` for each step.
-- The console wall (`console.html`) has a **Sound** button in its top bar
-  beside Search, History and Settings that opens the Sound Test Lab
-  (`sound-lab.html`).
-- The console wall (`console.html`, `console-themes/wall.js`) keeps its own
-  startup chime through `sound.js`; it does not play the new library yet.
+- **Console TV** (`console-tv.html`): maker and console cards play `hover` on
+  pointer over or keyboard focus, `navigation` on arrows, `select` on click,
+  `confirm` on power, `startup` with the CRT power switch, and `back` on every
+  step back; a film with its own sound stops the console cues first.
+- **Console wall** (`console.html`, `console-themes/wall.js`): console chips and
+  product marks play the chosen console's `hover`, choosing a console plays its
+  `select`, arrows play its `navigation`, search opens with `menu_open` and
+  leaving a maker plays `back`; the selected console's clips are preloaded.
+- **Console environments** (`console-themes/console-kit.js`,
+  `console-os/environments.js`): each console's own menus, search, details,
+  gallery, stats and launch play that console's `hover`, `navigation`, `select`,
+  `confirm` and `back`; its boot module plays the library's own `startup` sound
+  and keeps the fallback chime quiet so two startup cues never overlap.
+- **Console stores** (`console-store/console-store.js`): the chosen console's
+  store menu opens and closes with `menu_open` / `menu_close`; store buttons,
+  tiles and tabs play `hover`, `select`, `confirm` on Play, and `back` on a
+  detail's Back button.
+- **Player** (`game-player/player.js`): its settings panel keeps the mute switch
+  and master volume slider; the player bar also has a Sound toggle.
 
 ## Generate it
 
@@ -81,10 +93,9 @@ commit only a full run.
 
 ## Status
 
-- Generator, manager, Sound Test Lab, tests, workflow and docs are written.
-- The audio files and manifest are produced by the workflow (nothing could be
-  generated on the phone). Until that run commits them, `loadConsoleSounds()`
-  throws, the manager resolves no sound and the TV stays silent: no placeholder
-  or another console's sound is played.
-- Authentic recordings from real hardware do not exist here. See
+- Generator, manager, Sound Test Lab, tests, workflow, docs and every console
+  surface (wall, boot, environments, stores, settings sheet and player) are
+  written and wired.
+- Authentic recordings from real hardware do not exist here. Every sound is
+  original synthesis per console, labelled `generated_original` and CC0-1.0; see
   `docs/audio/SOUND-LICENSE-REPORT.md`.

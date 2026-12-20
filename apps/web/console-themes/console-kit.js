@@ -12,7 +12,7 @@ import { createGallery } from './console-gallery.js';
 import { createGenreFilter } from './console-genres.js';
 import { createStats } from './console-stats.js';
 import { createConsoleStore } from '../console-store/console-store.js';
-import { playEvent as playConsoleSound, loadConsoleSounds } from '../console-boot/console-audio.js';
+import { playEvent as playConsoleSound, loadConsoleSounds, preload as preloadConsoleSound } from '../console-boot/console-audio.js';
 
 // Every console environment plays its own sounds through the one manager:
 // console -> its brand -> the common set, never another console's sound.
@@ -27,7 +27,9 @@ export function esc(value) {
 }
 
 export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
-  loadConsoleSounds().catch(() => { /* the console works silently without them */ });
+  loadConsoleSounds()
+    .then(() => preloadConsoleSound(entry && entry.id))
+    .catch(() => { /* the console works silently without them */ });
   const state = {
     overlay: null,
     launching: false,
@@ -432,7 +434,9 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
 // Drives a home layout: the repeated key and gamepad routing, the clock and
 // the nav lifecycle. Each home passes its own move() and confirm().
 export function attachConsole({ host, kit, onExit, clockEl, move, confirm }) {
-  loadConsoleSounds().catch(() => { /* the console works silently without them */ });
+  loadConsoleSounds()
+    .then(() => preloadConsoleSound(kit.consoleId))
+    .catch(() => { /* the console works silently without them */ });
   let live = true;
   let destroyed = false;
   let clockTimer = 0;

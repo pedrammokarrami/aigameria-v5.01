@@ -5,6 +5,7 @@
 import { ConsoleWall } from './wall.js';
 import { createGamepadNav } from './input.js';
 import { runBoot, hasBoot } from '../console-boot/boot.js';
+import { loadConsoleSounds } from '../console-boot/console-audio.js';
 import { isMuted } from '../console-boot/sound.js';
 import { mountPs5 } from '../console-os/playstation/ps5/ps5.js';
 import { mountPs4 } from '../console-os/playstation/ps4/ps4.js';
@@ -275,6 +276,9 @@ function handleExit() {
 }
 
 async function main() {
+  // The sound manifest is read before a console is chosen; only the chosen
+  // console's clips are preloaded, when it is selected or powered on.
+  loadConsoleSounds().catch(() => { /* the console works silently without them */ });
   // The Favourite button inside every console's own details card.
   document.addEventListener('click', (event) => {
     const button = event.target && event.target.closest ? event.target.closest('[data-act="fav"]') : null;

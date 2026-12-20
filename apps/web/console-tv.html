@@ -463,7 +463,7 @@ import { rememberPlayed } from './game-library/library.js';
 import { ENVIRONMENTS } from './console-os/environments.js';
 import { Player } from './game-player/player.js';
 import { rememberConsole, rememberGame } from './console-themes/memory.js';
-import { loadConsoleSounds, playEvent as playSound, preload as preloadSounds, toggleSoundMuted } from './console-boot/console-audio.js';
+import { loadConsoleSounds, playEvent as playSound, preload as preloadSounds, stopAll as stopConsoleSounds, toggleSoundMuted } from './console-boot/console-audio.js';
 
 const pick = document.getElementById('tvPick');
 const room = document.getElementById('tvRoom');
@@ -910,6 +910,8 @@ function playFilm(entry, film) {
     video.muted = film.audio === true ? false : true;
     video.hidden = false;
     soundBtn.hidden = !(film.audio === true && video.muted);
+    // A film with its own sound starts it alone, never over the startup cue.
+    if (film.audio === true && video.muted === false) stopConsoleSounds();
     const attempt = video.play();
     if (attempt && attempt.catch) {
       attempt.catch(() => {
@@ -934,6 +936,7 @@ soundBtn.addEventListener('click', () => {
     soundBtn.setAttribute('aria-label', muted ? 'Unmute console sounds' : 'Mute console sounds');
     return;
   }
+  stopConsoleSounds();
   video.muted = false;
   soundBtn.hidden = true;
   video.play().catch(() => {});
@@ -1229,7 +1232,7 @@ searchForm.addEventListener('submit', (event) => {
 
 searchInput.addEventListener('focus', () => {
   playSound(state.entry ? state.entry.id : null, 'menu_open');
-  preloadSounds(state.entry ? state.entry.id : null);
+  if (state.entry) preloadSounds(state.entry.id);
   ensureSearchIndex().then(() => {
     if (state.search.query.trim()) renderSearchResults();
   });

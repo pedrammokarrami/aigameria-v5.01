@@ -6,6 +6,12 @@
 import { createMockGame } from './mock-game.js';
 import { createGamepadNav, padName } from '../console-themes/input.js';
 import { touchControlsOn, setTouchControls } from '../console-themes/settings.js';
+import {
+  getVolumes,
+  isSoundMuted,
+  toggleSoundMuted,
+  setVolume,
+} from '../console-boot/console-audio.js';
 import { coverFor } from '../game-library/cover-art.js';
 import { keymap, actionForCode, keyLabel } from './keymap.js';
 import { createKeyTest } from './keytest.js';
@@ -68,6 +74,7 @@ export class Player {
           <div class="player-actions">
             <button type="button" data-act="save">Save State</button>
             <button type="button" data-act="load">Load State</button>
+            <button type="button" data-act="mute" aria-pressed="false">Sound on</button>
             <button type="button" data-act="settings">Controller</button>
             <button type="button" data-act="photo" aria-label="Photo mode">Camera</button>
             <button type="button" data-act="fullscreen" aria-label="Toggle fullscreen">Fullscreen</button>
@@ -102,6 +109,7 @@ export class Player {
     this.mock = createMockGame(this.el.canvas, { input: this.input, game: this.game });
     this.mock.start();
     this.bindControls();
+    this.syncSoundButton();
     window.addEventListener('keydown', this.onKeyDown);
     window.addEventListener('keyup', this.onKeyUp);
     window.addEventListener('blur', this.onBlur);
@@ -124,6 +132,7 @@ export class Player {
       const act = button.dataset.act;
       if (act === 'fullscreen') this.toggleFullscreen();
       else if (act === 'photo' && this.photo) this.photo.toggle();
+      else if (act === 'mute') this.toggleSound();
       else if (act === 'exit') this.openPanel('exit');
       else this.openPanel(act);
     });
@@ -132,6 +141,16 @@ export class Player {
       const button = event.target.closest('[data-panel-act]');
       if (!button) return;
       this.handlePanelAction(button.dataset.panelAct, button.dataset.slot);
+    });
+
+    this.el.panel.addEventListener('input', (event) => {
+      const range = event.target.closest && event.target.closest('[data-panel-volume]');
+      if (!range) return;
+      const percent = Math.max(0, Math.min(100, Number(range.value) || 0));
+      const level = setVolume('master', percent / 100).master;
+      const label = this.el.panel.querySelector('[data-panel-volume-value]');
+      if (label) label.textContent = `${Math.round(level * 100)}%`;
+      this.syncSoundButton();
     });
 
     this.el.touch.addEventListener('pointerdown', (event) => {
@@ -297,7 +316,18 @@ export class Player {
     }
     if (kind === 'settings') {
       const keys = keymap();
+      const muted = isSoundMuted();
+      const volume = Math.round(getVolumes().master * 100);
       return `<div class="panel-head"><h2>Controller Settings</h2>${close}</div>
+        <div class="panel-row">
+          <div><strong>Sound</strong><span>Console and game sounds</span></div>
+          <button type="button" class="panel-toggle${muted ? '' : ' is-on'}" data-panel-act="mute" aria-pressed="${muted}">${muted ? 'Off' : 'On'}</button>
+        </div>
+        <div class="panel-row">
+          <div><strong>Volume</strong><span>Master level of every sound</span></div>
+          <input class="panel-range" type="range" min="0" max="100" step="1" value="${volume}" data-panel-volume aria-label="Sound volume">
+          <span class="panel-value" data-panel-volume-value>${volume}%</span>
+        </div>
         <div class="panel-row">
           <div><strong>Touch controls</strong><span>On-screen pad and buttons</span></div>
           <button type="button" class="panel-toggle${this.touchOn ? ' is-on' : ''}" data-panel-act="touch" aria-pressed="${this.touchOn}">${this.touchOn ? 'On' : 'Off'}</button>
@@ -337,10 +367,37 @@ export class Player {
     if (this.panel !== 'settings' || !this.el.panel) return;
     const pad = this.el.panel.querySelector('.panel-pad');
     if (pad) pad.textContent = padName() || 'No gamepad connected';
+    const muted = isSoundMuted();
+    const mute = this.el.panel.querySelector('[data-panel-act="mute"]');
+    if (mute) {
+      mute.classList.toggle('is-on', !muted);
+      mute.setAttribute('aria-pressed', String(muted));
+      mute.textContent = muted ? 'Off' : 'On';
+    }
+    const volume = Math.round(getVolumes().master * 100);
+    const range = this.el.panel.querySelector('[data-panel-volume]');
+    if (range && document.activeElement !== range) range.value = String(volume);
+    const label = this.el.panel.querySelector('[data-panel-volume-value]');
+    if (label) label.textContent = `${volume}%`;
+  }
+
+  syncSoundButton() {
+    const button = this.el && this.el.actions ? this.el.actions.querySelector('[data-act="mute"]') : null;
+    if (!button) return;
+    const muted = isSoundMuted();
+    button.textContent = muted ? 'Sound off' : 'Sound on';
+    button.setAttribute('aria-pressed', String(muted));
+  }
+
+  toggleSound() {
+    toggleSoundMuted();
+    this.syncSoundButton();
+    if (this.panel === 'settings') this.refreshPanelStatus();
   }
 
   handlePanelAction(action, slot) {
     if (action === 'close') this.closePanel();
+    else if (action === 'mute') this.toggleSound();
     else if (action === 'touch') {
       this.touchOn = !this.touchOn;
       this.touchForced = this.touchOn;

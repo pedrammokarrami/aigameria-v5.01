@@ -3,7 +3,8 @@
 // take effect at once; every module that checks a preference asks here so
 // the settings sheet and the rest of the console agree on one value.
 
-import { isMuted, setMuted } from '../console-boot/sound.js';
+import { isMuted } from '../console-boot/sound.js';
+import { getVolumes, setSoundMuted, setVolume } from '../console-boot/console-audio.js';
 
 const MOTION_KEY = 'aigameria.console.motion';
 const TOUCH_KEY = 'aigameria.console.touch';
@@ -58,7 +59,18 @@ export function soundOn() {
 }
 
 export function setSound(on) {
-  setMuted(!on);
+  setSoundMuted(!on);
+}
+
+// The master volume of every console sound, kept with the sound library so the
+// settings sheet, the player and the Sound Test Lab all read one value.
+export function soundVolume() {
+  return getVolumes().master;
+}
+
+export function setSoundVolume(value) {
+  const next = setVolume('master', Number(value));
+  return next.master;
 }
 
 export function touchControlsOn() {

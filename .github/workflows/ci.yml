@@ -29,3 +29,39 @@ jobs:
         run: pytest -q tests
       - name: every module parses
         run: python -m compileall -q app
+
+  console-sounds:
+    name: the console sounds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Every console sound module parses
+        run: |
+          set -euo pipefail
+          for file in \
+            apps/web/console-boot/console-audio.js \
+            apps/web/console-boot/boot.js \
+            apps/web/console-boot/sound.js \
+            apps/web/console-themes/settings.js \
+            apps/web/console-themes/wall-settings.js \
+            apps/web/console-themes/wall.js \
+            apps/web/console-themes/console-kit.js \
+            apps/web/console-themes/app.js \
+            apps/web/console-store/console-store.js \
+            apps/web/game-player/player.js; do
+            node --check "$file"
+          done
+          node -e '
+            const fs = require("node:fs");
+            const html = fs.readFileSync("apps/web/console-tv.html", "utf8");
+            const scripts = [...html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
+            if (!scripts.length) throw new Error("console-tv.html has no module script");
+            fs.writeFileSync("/tmp/console-tv.mjs", scripts[scripts.length - 1][1]);
+          '
+          node --check /tmp/console-tv.mjs
+          echo 'every console sound module parses'
+      - name: The sound library manifest, files and fallbacks
+        run: node --test tests/console-sound-library.test.mjs

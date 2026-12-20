@@ -2,6 +2,12 @@
 // A console without its own module has no startup yet; the wall says so
 // and nothing generic is played in its place.
 
+import {
+  loadConsoleSounds,
+  playEvent as playConsoleSound,
+  preload as preloadConsoleSound,
+} from './console-audio.js';
+
 import { ps5Boot } from './playstation/ps5-boot.js';
 import { ps4Boot } from './playstation/ps4-boot.js';
 import { ps3Boot } from './playstation/ps3-boot.js';
@@ -122,6 +128,31 @@ export async function runBoot(layer, entry, options = {}) {
   const boot = BOOTS[entry.boot];
   if (!boot) return false;
   layer.innerHTML = '';
-  await boot(layer, entry, options);
+
+  // The chosen console's own startup and boot audio come from the sound
+  // library. The boot module keeps its own synthesised chime quiet when that
+  // library answered, so two startup cues never overlap; when the library
+  // cannot be read, the console still starts on its own chime or in silence.
+  let library = false;
+  if (typeof window !== 'undefined') {
+    try {
+      await Promise.race([
+        loadConsoleSounds().then(() => {
+          library = true;
+        }),
+        new Promise((resolve) => window.setTimeout(resolve, 900)),
+      ]);
+    } catch (error) {
+      library = false;
+    }
+  }
+  let muted = options.muted;
+  if (library && entry && entry.id) {
+    preloadConsoleSound(entry.id);
+    playConsoleSound(entry.id, 'startup');
+    muted = true;
+  }
+
+  await boot(layer, entry, { ...options, muted });
   return true;
 }
