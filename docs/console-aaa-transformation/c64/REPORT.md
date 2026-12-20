@@ -1,6 +1,6 @@
 # Commodore 64 — Phase 5 AAA console transformation
 
-Generated: 2026-12-20T20:41:03.097Z · Commit: `0bc1569` · Status: **PASS** · Evidence run 4774 ms
+Generated: 2026-12-20T21:23:33.870Z · Commit: `17fbe67` · Status: **PASS** · Evidence run 4214 ms
 
 Scope: **C64 only**, captured at desktop **1280x800** and mobile **390x844**. The 53 stored desktop reference images in `tests/console-home/references` were only read and remain untouched; no other console home source changed.
 
@@ -29,7 +29,7 @@ Before source: docs/console-benchmark/scores.json (untouched).
 ### Material Quality — 10/10
 
 - Rubric: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)
-- Measured: gradients=74 · gradientRules=27 · shadows=13 · shadowRules=13 · borders=69 · radii=66 · backdropFilters=0 · filters=3 · blendModes=2 · textures=6 · pseudoLayers=4
+- Measured: gradients=74 · gradientRules=29 · shadows=13 · shadowRules=15 · borders=69 · radii=66 · backdropFilters=0 · filters=3 · blendModes=2 · textures=6 · pseudoLayers=4
 
 ### Lighting & Reflections — 9/10
 
@@ -39,7 +39,7 @@ Before source: docs/console-benchmark/scores.json (untouched).
 ### Typography — 10/10
 
 - Rubric: 2 two or more font families, 2 four or more sizes, 2 three or more weights, 2 tracking/uppercase/text-shadow, 2 distinct display/logo face (each 0-2)
-- Measured: familyCount=9 · families=["\"Courier New\", monospace","\"C64 Pixel\", \"Courier New\", monospace"] · sizeCount=13 · weightCount=3 · letterSpacingCount=38 · uppercaseCount=37 · textShadowCount=10 · italicCount=0 · categories=["mono","pixel","modern-sans","retro-sans","serif"]
+- Measured: familyCount=13 · families=["\"Courier New\", monospace","\"C64 Pixel\", \"Courier New\", monospace"] · sizeCount=13 · weightCount=3 · letterSpacingCount=38 · uppercaseCount=37 · textShadowCount=10 · italicCount=0 · categories=["mono","pixel","retro-sans","serif","modern-sans"]
 
 ### Iconography — 10/10
 
@@ -59,12 +59,12 @@ Before source: docs/console-benchmark/scores.json (untouched).
 ### Animation & Transitions — 10/10
 
 - Rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)
-- Measured: transitionRules=4 · animationRules=4 · keyframesUsed=4 · keyframesDeclared=66 · animationNames=["c64-boot-in","c64-scan-drift","c64-cursor-blink","c64-led-pulse"] · reducedMotionRules=3 · interactionCode=true
+- Measured: transitionRules=8 · animationRules=4 · keyframesUsed=4 · keyframesDeclared=72 · animationNames=["c64-boot-in","c64-scan-drift","c64-cursor-blink","c64-led-pulse"] · reducedMotionRules=5 · interactionCode=true
 
 ### Responsive Quality — 10/10
 
 - Rubric: mobile 390x844: 2 no horizontal overflow, 2 no off-screen controls, 2 no targets under 32px, 2 no clipped text, 2 console media-query rules (each 0-2)
-- Measured: mobileReady=true · horizontalOverflow=false · scrollWidth=390 · innerWidth=390 · offscreenCount=0 · smallTargets=0 · clippedText=0 · interactiveCount=4 · responsiveRules=48
+- Measured: mobileReady=true · horizontalOverflow=false · scrollWidth=390 · innerWidth=390 · offscreenCount=0 · smallTargets=0 · clippedText=0 · interactiveCount=4 · responsiveRules=53
 
 ### Visual Identity — 10/10
 

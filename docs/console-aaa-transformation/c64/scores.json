@@ -1,11 +1,11 @@
 {
   "schema": "aigameria.console-aaa-transformation/1",
-  "generated_at": "2026-12-20T20:41:03.097Z",
-  "commit": "0bc1569",
+  "generated_at": "2026-12-20T21:23:33.870Z",
+  "commit": "17fbe67",
   "console": "c64",
   "name": "Commodore 64",
   "maker": "Commodore",
-  "duration_ms": 4774,
+  "duration_ms": 4214,
   "scope": "C64 only; desktop 1280x800 and mobile 390x844; stored references read only",
   "measurement_note": "tests/console-benchmark/capture.js now walks CSSRuleList by index and reads a CSSStyleRule before any nested cssRules, so CSS-rule-derived evidence is measured instead of being zero for every console. docs/console-benchmark and the 53 stored reference images were not regenerated or edited.",
   "before": {
@@ -68,9 +68,9 @@
           "rubric": "2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)",
           "evidence": {
             "gradients": 74,
-            "gradientRules": 27,
+            "gradientRules": 29,
             "shadows": 13,
-            "shadowRules": 13,
+            "shadowRules": 15,
             "borders": 69,
             "radii": 66,
             "backdropFilters": 0,
@@ -99,7 +99,7 @@
           "score": 10,
           "rubric": "2 two or more font families, 2 four or more sizes, 2 three or more weights, 2 tracking/uppercase/text-shadow, 2 distinct display/logo face (each 0-2)",
           "evidence": {
-            "familyCount": 9,
+            "familyCount": 13,
             "families": [
               "\"Courier New\", monospace",
               "\"C64 Pixel\", \"Courier New\", monospace"
@@ -113,9 +113,9 @@
             "categories": [
               "mono",
               "pixel",
-              "modern-sans",
               "retro-sans",
-              "serif"
+              "serif",
+              "modern-sans"
             ]
           },
           "label": "Typography"
@@ -162,17 +162,17 @@
           "score": 10,
           "rubric": "2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)",
           "evidence": {
-            "transitionRules": 4,
+            "transitionRules": 8,
             "animationRules": 4,
             "keyframesUsed": 4,
-            "keyframesDeclared": 66,
+            "keyframesDeclared": 72,
             "animationNames": [
               "c64-boot-in",
               "c64-scan-drift",
               "c64-cursor-blink",
               "c64-led-pulse"
             ],
-            "reducedMotionRules": 3,
+            "reducedMotionRules": 5,
             "interactionCode": true
           },
           "label": "Animation & Transitions"
@@ -189,7 +189,7 @@
             "smallTargets": 0,
             "clippedText": 0,
             "interactiveCount": 4,
-            "responsiveRules": 48
+            "responsiveRules": 53
           },
           "label": "Responsive Quality"
         },
@@ -247,16 +247,16 @@
           "detected": [
             "mono",
             "pixel",
-            "modern-sans",
             "retro-sans",
-            "serif"
+            "serif",
+            "modern-sans"
           ],
           "matchedFamilies": {
             "mono": "\"Courier New\", monospace",
             "pixel": "\"C64 Pixel\", \"Courier New\", monospace",
-            "modern-sans": "\"Segoe UI\"",
-            "retro-sans": "Arial",
-            "serif": "sans-serif"
+            "retro-sans": "\"Arial Black\"",
+            "serif": "sans-serif",
+            "modern-sans": "\"Segoe UI\""
           }
         },
         "layout": {
@@ -477,10 +477,14 @@
           "inherit",
           "\"Courier New\"",
           "monospace",
-          "\"C64 Pixel\"",
-          "\"Segoe UI\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "sans-serif",
           "Arial",
-          "sans-serif"
+          "\"C64 Pixel\"",
+          "\"Amiga Pixel\"",
+          "\"Segoe UI\""
         ],
         "sizes": [
           6.5,
@@ -643,8 +647,8 @@
         "clockText": true
       },
       "css": {
-        "rulesMatched": 190,
-        "transitionRules": 4,
+        "rulesMatched": 207,
+        "transitionRules": 8,
         "animationRules": 4,
         "animationNames": [
           "c64-boot-in",
@@ -653,27 +657,31 @@
           "c64-led-pulse"
         ],
         "keyframesUsed": 4,
-        "keyframesDeclared": 66,
-        "gradientRules": 27,
+        "keyframesDeclared": 72,
+        "gradientRules": 29,
         "backdropRules": 0,
-        "shadowRules": 13,
-        "radiusRules": 19,
-        "fontRules": 39,
-        "textShadowRules": 3,
+        "shadowRules": 15,
+        "radiusRules": 21,
+        "fontRules": 45,
+        "textShadowRules": 4,
         "blendRules": 2,
         "filterRules": 3,
         "transformRules": 2,
         "zIndexRules": 13,
-        "responsiveRules": 50,
-        "reducedMotionRules": 3,
+        "responsiveRules": 57,
+        "reducedMotionRules": 5,
         "fontDeclaredFamilies": [
           "inherit",
           "\"Courier New\"",
           "monospace",
-          "\"C64 Pixel\"",
-          "\"Segoe UI\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "sans-serif",
           "Arial",
-          "sans-serif"
+          "\"C64 Pixel\"",
+          "\"Amiga Pixel\"",
+          "\"Segoe UI\""
         ]
       },
       "responsive": {
@@ -778,10 +786,14 @@
           "inherit",
           "\"Courier New\"",
           "monospace",
-          "\"C64 Pixel\"",
-          "\"Segoe UI\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "sans-serif",
           "Arial",
-          "sans-serif"
+          "\"C64 Pixel\"",
+          "\"Amiga Pixel\"",
+          "\"Segoe UI\""
         ],
         "sizes": [
           8,
@@ -939,8 +951,8 @@
         "clockText": true
       },
       "css": {
-        "rulesMatched": 169,
-        "transitionRules": 4,
+        "rulesMatched": 182,
+        "transitionRules": 8,
         "animationRules": 4,
         "animationNames": [
           "c64-boot-in",
@@ -949,27 +961,31 @@
           "c64-led-pulse"
         ],
         "keyframesUsed": 4,
-        "keyframesDeclared": 66,
-        "gradientRules": 27,
+        "keyframesDeclared": 72,
+        "gradientRules": 29,
         "backdropRules": 0,
         "shadowRules": 13,
-        "radiusRules": 19,
-        "fontRules": 39,
+        "radiusRules": 21,
+        "fontRules": 43,
         "textShadowRules": 3,
         "blendRules": 2,
         "filterRules": 3,
         "transformRules": 2,
         "zIndexRules": 11,
-        "responsiveRules": 48,
-        "reducedMotionRules": 3,
+        "responsiveRules": 53,
+        "reducedMotionRules": 5,
         "fontDeclaredFamilies": [
           "inherit",
           "\"Courier New\"",
           "monospace",
-          "\"C64 Pixel\"",
-          "\"Segoe UI\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "sans-serif",
           "Arial",
-          "sans-serif"
+          "\"C64 Pixel\"",
+          "\"Amiga Pixel\"",
+          "\"Segoe UI\""
         ]
       },
       "responsive": {
@@ -1075,7 +1091,7 @@
         "searchOverlay": true,
         "reducedMotion": true
       },
-      "checked_at": "2026-12-20T20:40:49.099Z"
+      "checked_at": "2026-12-20T21:23:21.306Z"
     },
     "mobile": {
       "console": "c64",
@@ -1144,7 +1160,7 @@
         "searchOverlay": true,
         "reducedMotion": true
       },
-      "checked_at": "2026-12-20T20:40:57.348Z"
+      "checked_at": "2026-12-20T21:23:28.907Z"
     }
   },
   "targets": {
