@@ -139,16 +139,77 @@ All tests run on GitHub Actions (the device has no shell):
 - Evidence (run id, job results, commit SHA) is recorded in section 4 once
   the branch is pushed and the checks finish.
 
-## 3. Out of scope / not changed
+## 4. Evidence (real GitHub Actions runs)
 
-- No merge, no production deploy, no production API or database change.
-- Backend repository `Aipetros-Game-Coaching-Room` unchanged; push 403 still
-  needs Write access for `@pedrammokarrami` (or the owner pushes, or
-  approves FreeMilk's GitHub App). Local commit `b58c52c` untouched.
-- The production site does not yet host `/api/catalog/archive`; until it
-  does, the frontend falls back to the archive's GitHub API exactly as
-  today (no regression).
+Final verified code commit: **`430d1cf`** on branch
+`feat/console-catalog-stabilization` (pushed to
+`https://github.com/pedrammokarrami/aigameria-v5.01`), run
+`https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50642402226`.
 
-## 4. Evidence
+| check | job | result |
+| --- | --- | --- |
+| The catalog core, identity, migration and API tests (`catalog-core`) | 156267032341 | **passed** — 11s; 9 snapshot + 8 identity + 3 migration dry-run + 7 API/HTTP + 6 frontend fallback + 9 existing archive tests = 42 tests, 0 failed |
+| Console TV catalog in a real browser (`catalog-browser`) | 156267031938 | **passed** — 7m 17s; **21 / 21** Playwright tests on `desktop`, `pixel-7`, `iphone-13`; artifact `console-catalog-browser` (id 17372609661) |
+| the console and games catalog (existing CI) | 156265319750 | passed — 13s |
+| the console sounds (existing CI) | 156265319732 | passed — 12s |
+| the coach's tests (existing CI) | 156265319491 | passed — 1m 2s |
+| Console TV runtime, desktop and phones (`console-runtime-local.yml`) | 156260875265 (on `43523bc`, same frontend/tests) | **passed** — 6m 16s |
 
-_To be filled from the real GitHub Actions run._
+The 21 browser tests on `430d1cf`:
+
+- `Console TV reads the catalog snapshot over the network, not GitHub and
+  not the legacy API` — desktop / pixel-7 / iphone-13 passed. Network
+  captured: `GET http://127.0.0.1:4173/api/catalog/archive` → HTTP 200;
+  zero requests to `raw.githubusercontent.com`; zero requests to
+  `/api/v1/games`; loaded snapshot `source: snapshot`, `stale: false`,
+  48 games, 38 platforms, sha256 present.
+- `every console shows only its own archive games, and an empty console is
+  honest` — passed ×3. PS1: Tomb Raider + Crash Bash only; NES: Battle
+  City + Zelda II: The Adventure of Link only; Xbox: Halo: Combat Evolved
+  only; PS5: 0 games, honest empty sentence, no other console's title.
+- `a failed snapshot endpoint falls back to the last-known-good snapshot on
+  the device` — passed ×3. Endpoint answered 503 and GitHub was blocked
+  with `route.abort()`; the TV still showed River Raid from
+  `local-snapshot`, `stale: true`, 48 games, no error screen, no GitHub
+  request.
+- `a non-playable archive game is never shown as playable` — passed ×3.
+  Exactly 6 playable games (`a-dark-room`, `astray`, `battle-city`,
+  `chrome-dino`, `hextris`, `river-raid`); Zelda II is `NEEDS_ASSETS`,
+  `playable: false` even though it keeps its link; Halo is `playable:
+  false`; River Raid and Battle City are playable.
+- Existing runtime suite (6 tests × 3 profiles) also passed in the same
+  run: Atari 2600 River Raid runs inside the TV, web ports classified
+  truthfully, search finds a real archive game.
+
+Core job proof (from the job log):
+
+- Migration dry-run: 200 legacy rows (194 titles after 5 explicit merges /
+  6 duplicate rows), 33 topics and 2 combos migrated on a temporary SQLite
+  copy; second run changed 0 rows; rollback restored the pre-migration
+  fingerprint and removed the new tables; explicit archive-link run kept
+  all 33 topics and 2 combos (193 coach_game rows, 241 identities).
+- Unified API: `/api/catalog/archive` 200 + ETag + 304, 503 on empty or
+  corrupt snapshot, `/api/catalog/health` ok / degraded / 503,
+  `/api/coach/games` 30 games / 33 topics, `/api/game/river-raid`
+  playable, `/api/game/zelda-ii` and `/api/game/tomb-raider` not playable,
+  real HTTP socket test passed.
+
+Bugs the real runs caught and that were fixed before this result (all on
+the branch): the review-candidate check used the wrong identity index
+(`18312c2`); a linked archive identity skipped its legacy topics in the
+migration (`43523bc`); the HTTP service called the API factory instead of
+its `handle` (`430d1cf`); a browser assertion wrongly expected a
+`NEEDS_ASSETS` game to have no link (`43523bc`).
+
+## 5. Merge-readiness and open items
+
+- Ready to review/merge; **not merged and not deployed** — waiting for the
+  user's confirmation.
+- The production site does not yet route `/api/catalog/archive` to the new
+  service; until it does, the frontend falls back to the archive's GitHub
+  API exactly as before (no regression). To serve it in production, the
+  host must mount `server/catalog/service.js` (or a proxy) at
+  `/api/catalog/*` and run `store.sync()` on a schedule or on demand.
+- Backend `Aipetros-Game-Coaching-Room` is untouched; push 403 still needs
+  Write access for `@pedrammokarrami` (or the owner pushes, or approves
+  FreeMilk's GitHub App). Local commit `b58c52c` remains preserved.
