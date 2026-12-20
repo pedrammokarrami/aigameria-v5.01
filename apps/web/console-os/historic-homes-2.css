@@ -1116,6 +1116,10 @@
 
 .env-msx .mx-hint-line { margin: auto 0 0; padding-top: 8px; border-top: 2px dashed rgba(46, 230, 255, 0.5); font-family: "Courier New", monospace; font-size: 10px; font-weight: 700; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mx-cyan); }
 
+.env-msx .env-store { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 44px; margin-right: 6px; padding: 4px 8px; border: 2px solid var(--mx-cyan); border-radius: 0; background-color: #00008c; color: #ffffff; font-family: "Courier New", monospace; font-size: 8.5px; font-weight: 700; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-msx .env-store:hover { background-color: var(--mx-white); color: #00008c; }
+
 .env-msx .env-hint { color: rgba(200, 208, 255, 0.66); font-family: "Courier New", monospace; font-size: 9.5px; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: none; }
 
 @keyframes mx-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
@@ -1155,5 +1159,6 @@
   .env-msx .mx-ready { font-size: 12px; }
   .env-msx .mx-hint-line { display: none; }
   .env-msx .mx-list .mx-game { min-height: 44px; font-size: 11px; }
+  .env-msx .env-store { min-height: 44px; min-width: 44px; padding: 0 8px; font-size: 8px; }
   .env-msx .env-hint { display: none; }
 }
