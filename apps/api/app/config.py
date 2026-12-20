@@ -59,6 +59,13 @@ class Settings(BaseSettings):
     bridge_cooldown_seconds: float = 90.0
 
     # Keyless bridge pool. No API keys, no signups, no credit cards.
+    #
+    # AIFreeForever (aifreeforever.com): the first bridge, no key at all. Its
+    # model list is read live (GET /api/chat-models) and the best model answers
+    # first — GPT-6.3 Astra — and reads a photo sent with the question.
+    aifree_enabled: bool = True
+    aifree_base: str = "https://aifreeforever.com"
+    aifree_model: str = "gpt-6-3-astra"
     pollinations_base: str = "https://text.pollinations.ai"
     # Newest model on the anonymous tier: GET /models on 2026-12-14 answered
     # "openai-fast" — GPT-6 Luna, no reasoning (Azure). "openai" is still an
@@ -66,6 +73,12 @@ class Settings(BaseSettings):
     # the pool onto an older model without saying so. See docs/MODEL_SOURCES.md.
     pollinations_model: str = "openai-fast"
     pollinations_token: str = ""  # optional free token, not required
+    # The model gateway (gen.pollinations.ai/v1) serves every model its catalog
+    # names and needs the key above; its list is read live too (no key needed to
+    # list it). pollinations_gateway_model pins one model when set.
+    pollinations_gateway_base: str = "https://gen.pollinations.ai/v1"
+    pollinations_gateway_model: str = ""
+    model_catalog_ttl: int = 300
     ddg_base: str = "https://duckduckgo.com"
     ddg_model: str = "gpt-4o-mini"
     # Optional local / already-free OpenAI-compatible endpoint, comma separated.

@@ -171,10 +171,19 @@ Copy `.env.example` → `.env` and edit. Key values:
 - `AIGAMERIA_REDIS_URL` — `redis://aigameria-adk-redis:6379/3` inside Compose.
 - `AIGAMERIA_REDIS_PREFIX` — `aigameria_adk:` (never collides with other services).
 - `AIGAMERIA_LOCAL_OPENAI_BASE` — optional free OpenAI-compatible endpoints, comma separated; tried **before** the keyless public bridges.
-- `AIGAMERIA_POLLINATIONS_MODEL` — the newest model the keyless pool can ask for
-  (`openai-fast`, GPT-6 Luna); what each source can and cannot serve, and why
-  AIFreeForever is not one of them, is in
-  [`docs/MODEL_SOURCES.md`](./docs/MODEL_SOURCES.md).
+- `AIGAMERIA_AIFREE_BASE` — the first bridge: AIFreeForever
+  (`https://aifreeforever.com`), **no key and no sign-up**. Its model list is
+  read live (`GET /api/chat-models`, cached for `AIGAMERIA_MODEL_CATALOG_TTL`)
+  and the best model is asked first — GPT-6.3 Astra — and it reads a photo sent
+  with the question; `AIGAMERIA_AIFREE_MODEL` pins a model and
+  `AIGAMERIA_AIFREE_ENABLED=false` turns the bridge off.
+- `AIGAMERIA_POLLINATIONS_MODEL` — the newest model the classic keyless pool can
+  ask for (`openai-fast`, GPT-6 Luna); what each source can and cannot serve is
+  in [`docs/MODEL_SOURCES.md`](./docs/MODEL_SOURCES.md).
+- `AIGAMERIA_POLLINATIONS_TOKEN` — optional free key from
+  [enter.pollinations.ai/keys](https://enter.pollinations.ai/keys): it adds the
+  `pollinations-gateway` bridge (`AIGAMERIA_POLLINATIONS_GATEWAY_BASE`), which
+  reads the gateway's live catalog and asks its best model first too.
 - `AIGAMERIA_ADK_ENABLED` — `false` on the 512Mi platform (ADK+LiteLlm is heavy and its model call loops back through this container); set `true` on a larger VPS, optionally with `AIGAMERIA_ADK_MODEL_BASE` pointing at an external keyless OpenAI-compatible base.
 - `AIGAMERIA_CORS_ORIGINS` — `*` or a comma separated origin list.
 - `AIGAMERIA_LIBRETRANSLATE_URL` — keyless LibreTranslate base URL

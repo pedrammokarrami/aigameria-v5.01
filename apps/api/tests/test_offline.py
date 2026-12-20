@@ -4,7 +4,16 @@ from app.cache import digest
 from app.adk_agent import PHOTO_PROMPT_TEMPLATE
 from app.deep_search import DeepSearch
 from app.pipeline import clean_image, guess_game, guess_topic, render_markdown
-from app.router import has_image
+from app.router import (
+    aifree_catalog,
+    aifree_payload,
+    has_image,
+    model_tier,
+    model_version,
+    parse_aifree_answer,
+    parse_catalog,
+    rank_models,
+)
 from app.translator import _chunk_text, detect_language, mask_terms, unmask_terms
 from app.utils import as_string_list, collapse, extract_json
 
@@ -152,3 +161,148 @@ def test_the_photo_prompt_asks_how_to_get_past_what_it_shows() -> None:
     assert "چطور این مرحله را رد کنم؟" in prompt
     assert "photo" in prompt.lower()
     assert "steps" in prompt
+
+
+AIFREE_MODELS = {
+    "models": [
+        {"id": "gpt-6-3-astra", "name": "GPT-6.3 Astra", "available": True},
+        {"id": "gpt-6-2-astra-pro", "name": "GPT-6.2 Astra Pro", "available": True},
+        {"id": "gpt-6-2-astra", "name": "GPT-6.2 Astra", "available": False},
+        {"id": "gpt-6-luna", "name": "GPT-6 Luna", "available": True},
+        {"id": "deepseek-v4-1-flash-1214", "name": "DeepSeek V4.1 Flash 1214", "available": True},
+    ]
+}
+
+
+def test_aifreeforever_lists_its_available_models_and_astra_comes_first() -> None:
+    catalog = aifree_catalog(AIFREE_MODELS)
+    ids = [entry["id"] for entry in catalog]
+    assert "gpt-6-3-astra" in ids
+    assert "gpt-6-2-astra" not in ids  # the catalog marks it unavailable
+    ranked = rank_models(catalog)
+    assert ranked[0] == "gpt-6-3-astra"
+    assert ranked[1] == "gpt-6-2-astra-pro"
+    assert "gpt-6-luna" in ranked
+    # Every AIFreeForever model takes the photo with the question.
+    assert "gpt-6-3-astra" in rank_models(catalog, image=True)
+
+
+def test_aifreeforever_gets_one_question_and_its_photo() -> None:
+    photo = "data:image/jpeg;base64,/9j/4AAQSkZJRg"
+    messages = [
+        {"role": "system", "content": "You are Aigameria, a gaming coach."},
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "how do I pass this level?"},
+                {"type": "image_url", "image_url": {"url": photo}},
+            ],
+        },
+    ]
+    payload = aifree_payload(messages)
+    assert "how do I pass this level?" in payload["question"]
+    assert "You are Aigameria" in payload["question"]
+    assert payload["file"] == {
+        "data": "/9j/4AAQSkZJRg",
+        "type": "image/jpeg",
+        "name": "photo.jpg",
+    }
+    assert payload["language"] == "en"
+    assert payload["conversationHistory"] == []
+    # Without a photo no file is sent.
+    assert "file" not in aifree_payload([{"role": "user", "content": "hi"}])
+
+
+def test_aifreeforever_answers_are_read_token_by_token() -> None:
+    stream = 'data: {"token":"AST"}\n\ndata: {"token":"RA 9"}\n\ndata: [DONE]\n\n'
+    assert parse_aifree_answer(stream) == "ASTRA 9"
+    assert parse_aifree_answer('{"answer": "one answer"}') == "one answer"
+    assert parse_aifree_answer("") == ""
+    try:
+        parse_aifree_answer('data: {"error":"Unknown model"}\n\n')
+    except RuntimeError as err:
+        assert "Unknown model" in str(err)
+    else:  # pragma: no cover - the error must raise
+        raise AssertionError("an error event must raise")
+
+
+CATALOG = [
+    {
+        "id": "openai/gpt-6.3-astra", "category": "text", "paid_only": True, "created": 1796947200,
+        "input_modalities": ["text", "image"], "supported_endpoints": ["/v1/chat/completions"],
+        "health": {"status": "down", "success_rate": 47.0},
+    },
+    {
+        "id": "openai/gpt-6.2-astra", "category": "text", "paid_only": False, "created": 1794873600,
+        "input_modalities": ["text", "image"], "supported_endpoints": ["/v1/chat/completions"],
+        "health": {"status": "healthy", "success_rate": 100.0},
+    },
+    {
+        "id": "openai/gpt-6.1-terra", "category": "text", "paid_only": False, "created": 1792972800,
+        "input_modalities": ["text", "image"], "supported_endpoints": ["/v1/chat/completions"],
+        "health": {"status": "healthy", "success_rate": 99.0},
+    },
+    {
+        "id": "openai/gpt-6-luna", "category": "text", "paid_only": False, "created": 1792022400,
+        "input_modalities": ["text"], "supported_endpoints": ["/v1/chat/completions"],
+        "health": {"status": "healthy", "success_rate": 99.0},
+    },
+    {
+        "id": "google/gemini-4-neon", "category": "text", "paid_only": True, "created": 1794960000,
+        "input_modalities": ["text", "image"], "supported_endpoints": ["/v1/chat/completions"],
+        "health": {"status": "healthy", "success_rate": 100.0},
+    },
+    {
+        "id": "openai/gpt-image-2", "category": "image", "paid_only": True, "created": 1796000000,
+        "input_modalities": ["text"], "supported_endpoints": ["/v1/images/generations"],
+    },
+    {
+        "id": "community/pollinations-ai/polli", "category": "text", "paid_only": False,
+        "created": 1797000000, "input_modalities": ["text", "image"],
+        "supported_endpoints": ["/v1/chat/completions"],
+    },
+]
+
+
+def test_a_model_id_names_its_tier_and_version() -> None:
+    assert model_tier("openai/gpt-6.3-astra") == 4
+    assert model_tier("gpt-6-3-astra") == 4
+    assert model_tier("openai/gpt-6.2-sol") == 3
+    assert model_tier("openai/gpt-6.1-terra") == 2
+    assert model_tier("openai/gpt-6-luna") == 1
+    assert model_tier("google/gemini-4-neon") == 0
+    assert model_version("openai/gpt-6.3-astra") == (6, 3)
+    assert model_version("gpt-6-3-astra") == (6, 3)
+    assert model_version("openai/gpt-6-luna") == (6,)
+
+
+def test_the_newest_top_tier_model_is_asked_first() -> None:
+    ranked = rank_models(CATALOG)
+    assert ranked[0] == "openai/gpt-6.3-astra"
+    assert ranked[1] == "openai/gpt-6.2-astra"
+    assert ranked[2] == "openai/gpt-6.1-terra"
+    assert ranked[3] == "openai/gpt-6-luna"
+    assert "google/gemini-4-neon" in ranked
+    # An image model is not a chat model, and a community model is not this pool.
+    assert "openai/gpt-image-2" not in ranked
+    assert "community/pollinations-ai/polli" not in ranked
+
+
+def test_a_model_without_a_paid_balance_is_left_out() -> None:
+    ranked = rank_models(CATALOG, allow_paid=False)
+    assert "openai/gpt-6.3-astra" not in ranked
+    assert "google/gemini-4-neon" not in ranked
+    assert ranked[0] == "openai/gpt-6.2-astra"
+
+
+def test_a_photo_goes_only_to_a_model_that_reads_images() -> None:
+    ranked = rank_models(CATALOG, image=True)
+    assert all(model != "openai/gpt-6-luna" for model in ranked)
+    assert ranked[0] == "openai/gpt-6.3-astra"
+
+
+def test_a_catalog_answer_is_read_in_both_shapes() -> None:
+    assert parse_catalog({"object": "list", "data": CATALOG})[0]["id"] == "openai/gpt-6.3-astra"
+    assert parse_catalog([{"name": "openai-fast"}])[0]["name"] == "openai-fast"
+    assert parse_catalog({"error": "nope"}) == []
+    assert parse_catalog(None) == []

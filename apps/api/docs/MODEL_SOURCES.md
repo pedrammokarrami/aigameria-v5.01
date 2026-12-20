@@ -1,7 +1,7 @@
 # Model sources
 
 What this service can ask for a model, which model it asks for, and what it was
-offered and could not use. Audited 2026-12-14.
+offered and could not use. Audited 2026-12-20.
 
 ## The pool today
 
@@ -12,10 +12,65 @@ puts a failing one on a cooldown (`AIGAMERIA_BRIDGE_FAILURE_THRESHOLD`,
 | Bridge | Kind | Model asked for | What it actually serves |
 |---|---|---|---|
 | `local-openai-1..n` | `openai_chat` | `AIGAMERIA_LOCAL_OPENAI_MODEL` | whatever free OpenAI-compatible endpoint you point it at |
+| `aifreeforever` | `aifree_chat` | the live catalog, best first (GPT-6.3 Astra) | AIFreeForever's own chat, no key and no sign-up, reads a photo too |
+| `pollinations-gateway` | `openai_chat` | the live catalog, best first (GPT-6.3 Astra) | every model of the gateway, with a key (`AIGAMERIA_POLLINATIONS_TOKEN`) |
 | `pollinations-openai` | `openai_chat` | `AIGAMERIA_POLLINATIONS_MODEL` | GPT-6 Luna, no reasoning (Azure), anonymous tier |
 | `pollinations-text-post` | `text_post` | same | same, JSON body instead of a long URL |
 | `duckduckgo-ai-chat` | `ddg_chat` | `AIGAMERIA_DDG_MODEL` | DuckDuckGo's own chat models |
 | `pollinations-text` | `text_get` | same | same, via the short path-based GET |
+
+### The model is checked, never assumed
+
+The pool does not trust one pinned name: each bridge that lists its models has
+its live catalog read (`GET {base}/models`, or `/api/chat-models` for
+AIFreeForever, cached for `AIGAMERIA_MODEL_CATALOG_TTL`) and the model is
+ranked from it, best first:
+
+1. the tier — `astra`, then `sol`, then `terra`, then `luna`, then the other
+   families the catalog carries;
+2. the version number the id holds — `gpt-6.3-astra` before `gpt-6.2-astra`
+   before `gpt-6.1-terra`;
+3. whether the catalog has seen it answer (`health.status`, `success_rate`);
+4. how recently it was added (`created`).
+
+Only chat models (`/v1/chat/completions`) are kept, image models, embedding
+models and `community/` models are not part of this pool, and a model without
+the key's paid balance (`paid_only`) is left out when no key is set. A photo
+goes only to a bridge marked `vision`: AIFreeForever and the gateway models
+read images, the anonymous classic model reads text only.
+
+When a model refuses — `401`/`402` (key or balance), `404` (gone) or `429`
+(rate limit) — it is paused for a while (`MODEL_PAUSE_SECONDS`) and the next
+model of the ranked list is asked, so one down model never costs the answer.
+`/health` names the model each bridge last answered with.
+
+## AIFreeForever (`https://aifreeforever.com`)
+
+The user's own site, and the first bridge of the pool: **no key and no
+sign-up**. Audited 2026-12-20 in a real browser.
+
+- **The chat endpoint:** `POST /api/generate-ai-answer-openrouter`. It takes
+  `{model, question, tone, format, language, file?, timeZone}` and answers one
+  body: server-sent events of `data: {"token": "..."}` lines ending in
+  `data: [DONE]` (a plain JSON `{answer}` or `{error}` when it refuses).
+- **No email gate on this route.** `/api/generate-ai-answer` answers "Please
+  connect your email to keep chatting" (`verify: true`) for the chat pages,
+  while `/api/generate-ai-answer-openrouter` — the one the tool pages such as
+  `/tools/free-chatgpt-no-login` use — answers with no cookie and no email. The
+  call sends `x-email-gate: own` and an `x-chat-id`, as the page does.
+- **The model list:** `GET /api/chat-models` answers 204 entries with
+  `{id, name, available}`; the ones marked `available: false` are skipped.
+  `gpt-6-3-astra` (GPT-6.3 Astra) is listed and available, and answers in
+  about 4 seconds. So is `gpt-6-2-astra-openai`.
+- **The photo:** `file: {data: <base64 without the data: prefix>, type, name}`
+  goes in the same request. Sent with an image of the text "ASTRA 9", GPT-6.3
+  Astra answered "ASTRA 9", and DeepSeek V4.1 Flash 1214 answered the same way
+  with a different picture.
+- **The HTML pages are behind Cloudflare** (`GET /` answers 403 to a plain HTTP
+  client); the `/api/` routes answer JSON. Nothing is fetched from the HTML
+  pages: only the API routes above.
+
+## Pollinations, the keyless fallback
 
 `GET https://text.pollinations.ai/models` answered on 2026-12-14 with one
 anonymous-tier entry:
@@ -25,30 +80,17 @@ anonymous-tier entry:
   "tier":"anonymous","aliases":["openai","gpt-oss","gpt-oss-20b","ovh-reasoning"]}]
 ```
 
-That is the newest model the pool can reach without a key, so it is now pinned by
-name (`AIGAMERIA_POLLINATIONS_MODEL=openai-fast`) instead of through the
-`openai` alias, which could be re-pointed at an older model without the service
-noticing. Nothing else changed: the bridge names stay the same, so the health
-payload and the audits read exactly as before.
+That is the newest model the classic pool can reach without a key, so it is
+pinned by name (`AIGAMERIA_POLLINATIONS_MODEL=openai-fast`). The classic route
+answers `404` for any other model (`openai/gpt-6.2-astra` on 2026-12-20) and
+limits a prompt to 16,000 characters — a base64 photo is refused with `413` —
+so a photo is answered by the AIFreeForever bridge instead.
 
-## AIFreeForever (`https://aifreeforever.com`)
-
-Audited as a model source: **it is not one.** Its chat is a web app, not an API.
-
-- **No public API.** `https://aifreeforever.com/api/chat` and
-  `https://aifreeforever.com/api/v1/chat` answer `404` with the site's own
-  "browse other tools" page. `llms.txt` and `aifreeforever.md` list tools, models
-  and pages only, with no endpoint, no key and no SDK.
-- **Its "API Tester" is the other direction.** It tests a third-party REST API you
-  paste in, with your own key, and explains the response; it does not hand out a
-  free endpoint of theirs.
-- **The chat page is behind Cloudflare.** `GET /` answers `403` with the
-  "verifying you are not a bot" interstitial, and after the first few messages the
-  site asks for a one-time code by email, with daily per-model limits under its
-  fair-use policy.
-- So a bridge to it would mean driving a Cloudflare-protected browser session
-  with a verified mailbox, inside a $0 keyless service, against the site's own
-  limits — it would fail on the first challenge and stays out of the pool.
+The gateway (`https://gen.pollinations.ai/v1`, model catalog at `/models`)
+names 527 models on 2026-12-20, `openai/gpt-6.3-astra` and
+`openai/gpt-6.2-astra` among them, and answers `401` for every text call
+without a key: the gateway bridge is added only when
+`AIGAMERIA_POLLINATIONS_TOKEN` is set.
 
 ## The newest and best model, per its tracker
 
