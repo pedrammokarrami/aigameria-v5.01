@@ -640,6 +640,58 @@ def test_the_service_route_accepts_a_signed_body_without_the_secret() -> None:
     assert secret not in str(headers)
 
 
+def test_a_signed_request_cannot_be_replayed() -> None:
+    import time
+
+    from app.config import Settings
+    from app.s2s import ServiceGuard, sign_body
+
+    secret = "dedicated-service-secret"
+    guard = ServiceGuard(Settings(s2s_secret=secret, s2s_rate_per_minute=10))
+    timestamp = str(int(time.time()))
+    body = b'{"question":"what is on the screen?"}'
+    headers = {
+        "x-aigameria-client": "aigameria-web",
+        "x-aigameria-timestamp": timestamp,
+        "x-aigameria-signature": sign_body(secret, timestamp, body),
+    }
+    assert guard.check("10.0.0.5", headers, body)[0] == 200
+    status, reason, _ = guard.check("10.0.0.5", headers, body)
+    assert status == 401 and "already used" in reason
+    # A new body with the same timestamp is another signature and is accepted.
+    other = b'{"question":"what is on the screen? "}'
+    fresh = {**headers, "x-aigameria-signature": sign_body(secret, timestamp, other)}
+    assert guard.check("10.0.0.5", fresh, other)[0] == 200
+
+
+def test_no_log_line_carries_the_image_the_cookie_or_the_secret(caplog) -> None:
+    import logging
+    import time
+
+    from app.config import Settings
+    from app.s2s import ServiceGuard, safe_settings_summary, sign_body
+
+    secret = "dedicated-service-secret"
+    cookie = "aiff_visit=private-session"
+    image = "data:image/png;base64,QUJDREVGR0hJSktMTU5PUA=="
+    guard = ServiceGuard(Settings(s2s_secret=secret, s2s_rate_per_minute=5))
+    timestamp = str(int(time.time()))
+    headers = {
+        "x-aigameria-client": "aigameria-web",
+        "x-aigameria-timestamp": timestamp,
+        "x-aigameria-signature": sign_body(secret, timestamp, image.encode()),
+        "cookie": cookie,
+    }
+    with caplog.at_level(logging.DEBUG):
+        assert guard.check("10.0.0.5", headers, image.encode())[0] == 200
+        assert guard.check("10.0.0.5", headers, image.encode())[0] == 401
+        summary = safe_settings_summary(Settings(s2s_secret=secret, aifree_cookie=cookie))
+    text = caplog.text + str(summary)
+    assert "QUJDREVGR0hJSktMTU5PUA" not in text
+    assert secret not in text
+    assert cookie not in text
+
+
 def test_the_site_service_route_is_signed_and_personal_cookies_are_left_alone() -> None:
     import time
 

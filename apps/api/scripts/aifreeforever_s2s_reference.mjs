@@ -21,6 +21,7 @@ const SECRET = () => (process.env.AIFREE_SERVICE_SECRET || '').trim();
 const RATE = () => Math.max(1, Number(process.env.AIFREE_SERVICE_RATE || 30));
 const WINDOW_MS = 300_000; // a signature is good for five minutes
 const hits = new Map();
+const seen = new Map(); // a signed body works once inside its window
 
 function sign(secret, timestamp, body) {
   return crypto.createHmac('sha256', secret).update(timestamp).update('.').update(body).digest('hex');
@@ -66,6 +67,10 @@ export async function POST({ request }) {
   if (expected.length !== given.length || !crypto.timingSafeEqual(expected, given)) {
     return unauthorized();
   }
+  // The same signed body again inside its window is a replay.
+  const now = Date.now();
+  for (const [key, until] of seen) if (until <= now) seen.delete(key);
+  if (seen.has(signature)) return unauthorized();
   const client = String(request.headers.get('x-aigameria-client') || 'aigameria').slice(0, 40);
   const retryAfter = allowed(client);
   if (retryAfter) {
@@ -74,6 +79,7 @@ export async function POST({ request }) {
       headers: { 'content-type': 'application/json', 'retry-after': String(retryAfter) },
     });
   }
+  seen.set(signature, Number(timestamp) * 1000 + WINDOW_MS);
 
   // Never log the signature, the headers or file.data.
   let body;

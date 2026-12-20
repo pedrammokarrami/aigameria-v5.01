@@ -58,6 +58,7 @@ class ServiceGuard:
         self.rate_per_minute = max(1, int(settings.s2s_rate_per_minute or 30))
         self._allow = self._parse_allow(settings.s2s_allow or "")
         self._hits: Dict[str, Deque[float]] = {}
+        self._seen: Dict[str, float] = {}
         self._lock = threading.Lock()
 
     @staticmethod
@@ -98,6 +99,10 @@ class ServiceGuard:
         timestamp = lowered.get("x-aigameria-timestamp", "").strip()
         if signature:
             valid = verify_signature(self.secret, timestamp, body, signature)
+            if valid and self._replayed(signature):
+                # The same signed body again inside its window: a captured
+                # request cannot be used a second time.
+                return 401, "this signed request was already used", 0
         else:
             valid = bool(secret) and hmac.compare_digest(secret, self.secret)
         if not valid:
@@ -106,7 +111,25 @@ class ServiceGuard:
         retry_after = self._take(client)
         if retry_after:
             return 429, f"the service rate limit is {self.rate_per_minute} requests a minute", retry_after
+        if signature:
+            self._remember(signature, float(timestamp) + SIGNATURE_WINDOW_SECONDS)
         return 200, "", 0
+
+    def _replayed(self, signature: str) -> bool:
+        with self._lock:
+            until = self._seen.get(signature, 0.0)
+            if until and until > time.time():
+                return True
+            if until:
+                self._seen.pop(signature, None)
+            return False
+
+    def _remember(self, signature: str, until: float) -> None:
+        now = time.time()
+        with self._lock:
+            if len(self._seen) > 4096:
+                self._seen = {key: value for key, value in self._seen.items() if value > now}
+            self._seen[signature] = until
 
     def _take(self, client: str) -> int:
         """Take one request for ``client``; 0 when allowed, else Retry-After."""

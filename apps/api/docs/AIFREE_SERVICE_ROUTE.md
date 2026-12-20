@@ -56,9 +56,11 @@ The site must:
    so a captured request cannot be replayed later.
 3. Reject a wrong or missing signature with `401 {"error":"unauthorized"}`; do
    not say which part (secret, timestamp or body) was wrong in the body.
-4. Rate limit each client name (`x-aigameria-client`): **30 requests a minute**
+4. Remember each signature for its five-minute window and reject the same
+   signed body again (`401`), so a captured request works once only.
+5. Rate limit each client name (`x-aigameria-client`): **30 requests a minute**
    by default; over it answer `429` with `Retry-After` (seconds).
-5. Never log the signature, the secret, the headers or the `file.data` bytes.
+6. Never log the signature, the secret, the headers or the `file.data` bytes.
    Log the method, path, status, duration and client name only.
 
 ## Request body
