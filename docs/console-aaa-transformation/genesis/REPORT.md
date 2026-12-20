@@ -1,6 +1,6 @@
 # Sega Genesis — Phase 6 AAA console transformation
 
-Generated: 2026-12-20T21:07:14.381Z · Commit: `60bd01b` · Status: **PASS** · Evidence run 4874 ms
+Generated: 2026-12-20T21:13:00.080Z · Commit: `aa555aa` · Status: **PASS** · Evidence run 3662 ms
 
 Scope: **Sega Genesis (`genesis`) only**, captured at desktop **1280x800** and mobile **390x844**. The 53 stored desktop references were only read and remain untouched; no other console source changed in this pass.
 
@@ -55,7 +55,7 @@ Score: **10/10** · desktop checks passed 14/14 (PASS) · mobile checks passed 1
 - **Depth & Layering — 10/10**: zIndex=29 · shadows=8 · transforms=0 · perspective=0 · distinctBackgrounds=40 · overlays=6
 - **Animation & Transitions — 10/10**: transitionRules=6 · animationRules=3 · keyframesUsed=3 · keyframesDeclared=69 · animationNames=["gn-grid-drift","gn-blink","gn-boot-in"] · reducedMotionRules=4 · interactionCode=true
 - **Responsive Quality — 10/10**: mobileReady=true · horizontalOverflow=false · scrollWidth=390 · innerWidth=390 · offscreenCount=0 · smallTargets=0 · clippedText=0 · interactiveCount=4 · responsiveRules=38
-- **Visual Identity — 10/10**: authenticityScore=10 · maxSimilarity=0.5531 · mostSimilarTo=ps2 · hueFamilies=5 · logoMarks=2 · brandPresent=true
+- **Visual Identity — 10/10**: authenticityScore=10 · maxSimilarity=0.5527 · mostSimilarTo=c64 · hueFamilies=5 · logoMarks=2 · brandPresent=true
 
 ## Authenticity — new measurement
 
@@ -63,25 +63,25 @@ Score: **10/10** · penalty 0 · anti-pattern violations: none
 
 | Criterion | Score | Max | Hits | Misses |
 | --- | ---: | ---: | --- | --- |
-| palette | 2 | 2 | black 0.2022, blue 0.6586, gold 0.0423, white 0.0323 | — |
+| palette | 2 | 2 | black 0.2022, blue 0.6584, gold 0.0424, white 0.0323 | — |
 | typography | 2 | 2 | retro-sans, display-italic | — |
 | layout | 2 | 2 | tile-grid, list, side-menu | — |
 | icons | 2 | 2 | pictograms, minimal-glyphs | — |
 | signature | 2 | 2 | Genesis, SEGA | — |
 
-- Palette measured: `{"hues":{"red":0,"orange":0.0097,"yellow":0.0423,"green":0,"cyan":0,"blue":0.6586,"indigo":0.0001,"violet":0,"pink":0,"brown":0.0501,"black":0.2022,"grey":0.0047,"white":0.0323},"luminanceMean":53.6,"sampled":128000}`
+- Palette measured: `{"hues":{"red":0,"orange":0.0097,"yellow":0.0424,"green":0,"cyan":0,"blue":0.6584,"indigo":0.0001,"violet":0,"pink":0,"brown":0.0501,"black":0.2022,"grey":0.0047,"white":0.0323},"luminanceMean":52.7,"sampled":128000}`
 - Gaps: none
 - Suggestions: none
 
 ## Similarity and reference comparison
 
 - Before: max similarity 0.9826 to atari7800
-- After: max similarity **0.5531** to **ps2** (same lineage: false)
+- After: max similarity **0.5527** to **c64** (same lineage: false)
 - Flagged pairs at 0.85 involving this console: none
 - Comparison set: the current console set: transformed captures where completed, stored references for untouched consoles
-- Descriptor drift from the old reference: 0.2239
-- Desktop vs old reference: layout_drift, difference 81.1677, layout 6.3485%, colour 74.8191%
-- Mobile vs old mobile baseline: layout_drift, difference 92.5085, layout 11.3774%, colour 81.1311%
+- Descriptor drift from the old reference: 0.2224
+- Desktop vs old reference: layout_drift, difference 81.1675, layout 6.3459%, colour 74.8216%
+- Mobile vs old mobile baseline: layout_drift, difference 77.9177, layout 11.447%, colour 66.4707%
 - Images: docs/console-aaa-transformation/genesis/before-desktop.png, docs/console-aaa-transformation/genesis/before-mobile.png, docs/console-aaa-transformation/genesis/after-desktop.png, docs/console-aaa-transformation/genesis/after-mobile.png, docs/console-aaa-transformation/genesis/compare-reference-vs-after.png
 
 ## Acceptance targets
