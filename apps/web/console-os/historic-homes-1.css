@@ -290,3 +290,190 @@
     width: 112px;
   }
 }
+
+
+
+/* =========================================================== Phase 6 PC Engine */
+
+.env-pcengine { --hu-white: #f2f0ea; --hu-white-bright: #ffffff; --hu-orange: #ff7a1a; --hu-orange-bright: #ffa050; --hu-grey: #b8b6b0; --hu-grey-dark: #7a7872; --hu-black: #0a0a0e; --hu-ink: #1a1a1e; --hu-muted: #66645e; background-color: #111116; background-image: radial-gradient(58% 50% at 82% 8%, rgba(255, 122, 26, 0.22) 0%, rgba(255, 122, 26, 0) 62%), radial-gradient(54% 52% at 14% 84%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 64%), linear-gradient(180deg, #1c1c22 0%, #111116 48%, #0c0c10 100%); color: var(--hu-ink); font-family: "Helvetica Neue", Arial, sans-serif; --ck-bg: rgba(10, 10, 14, 0.96); --ck-panel: linear-gradient(170deg, #f2f0ea, #c8c6c0); --ck-line: var(--hu-orange); --ck-accent: var(--hu-orange); --ck-accent-ink: #1a1200; --ck-ink: var(--hu-ink); --ck-muted: var(--hu-muted); --ck-radius: 3px; --ck-font: "Helvetica Neue", Arial, sans-serif; --ck-title-font: "Arial Black", Impact, "Helvetica Neue", sans-serif; --ck-shadow: 0 24px 46px rgba(0, 0, 0, 0.65); }
+
+.env-pcengine, .env-pcengine *, .env-pcengine *::before, .env-pcengine *::after { box-sizing: border-box; }
+
+.env-pcengine .hu-room { position: relative; isolation: isolate; display: grid; place-items: center; width: 100%; height: 100%; padding: 20px 22px 30px; overflow: hidden; background-color: #131318; background-image: repeating-linear-gradient(0deg, rgba(255, 122, 26, 0.05) 0 1px, rgba(0, 0, 0, 0) 1px 5px); }
+
+.env-pcengine .hu-room::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(86% 74% at 52% 48%, rgba(8, 8, 12, 0) 44%, rgba(5, 5, 8, 0.58) 100%); }
+
+.env-pcengine .hu-grid { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; background-color: transparent; background-image: repeating-linear-gradient(45deg, rgba(255, 122, 26, 0.1) 0 2px, rgba(0, 0, 0, 0) 2px 40px), repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 1px, rgba(0, 0, 0, 0) 1px 52px); animation: hu-grid-drift 9s steps(18, end) infinite; }
+
+.env-pcengine .hu-ambient-glow { position: absolute; top: -14%; right: 6%; z-index: 0; display: block; width: 56%; height: 46%; pointer-events: none; background-image: radial-gradient(50% 50% at 58% 46%, rgba(255, 122, 26, 0.24) 0%, rgba(255, 122, 26, 0.06) 44%, rgba(255, 122, 26, 0) 72%), radial-gradient(40% 42% at 24% 72%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 72%); filter: blur(2px); mix-blend-mode: screen; }
+
+.env-pcengine .hu-shell { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 10px; width: min(100%, 1020px); padding: 14px 14px 12px; overflow: hidden; border: 2px solid #d8d6d0; border-top-color: #ffffff; border-bottom-color: #8c8a84; border-radius: 8px; background-color: var(--hu-white); background-image: linear-gradient(180deg, #ffffff 0%, #f0eee8 36%, #d8d6d0 88%, #c2c0ba 100%); box-shadow: 0 26px 46px rgba(0, 0, 0, 0.62), 0 5px 0 rgba(0, 0, 0, 0.3); }
+
+.env-pcengine .hu-top-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 8px 12px; border: 2px solid #1a1a1e; border-left: 10px solid var(--hu-orange); border-radius: 3px; background-color: var(--hu-white); background-image: linear-gradient(180deg, #ffffff, #e8e6e0); }
+
+.env-pcengine .hu-brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; color: var(--hu-ink); }
+
+.env-pcengine .hu-mark { flex: none; }
+
+.env-pcengine .hu-mark rect { fill: currentColor; }
+
+.env-pcengine .hu-wordmark { display: block; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 24px; font-weight: 900; font-style: italic; line-height: 0.95; letter-spacing: 0.01em; text-transform: uppercase; color: var(--hu-ink); }
+
+.env-pcengine .hu-brand small { display: block; margin-top: 3px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; color: #56544e; }
+
+.env-pcengine .hu-strip-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.env-pcengine .hu-strip-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: #5a5852; text-align: right; }
+
+.env-pcengine .hu-status-side { display: inline-flex; align-items: center; gap: 8px; }
+
+.env-pcengine .hu-status-side .env-clock { color: var(--hu-ink); font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 12px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.02em; opacity: 1; }
+
+.env-pcengine .env-store { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 4px 11px; border: 2px solid #1a1a1e; border-radius: 3px; background-color: var(--hu-orange); background-image: linear-gradient(180deg, #ffa050, #dc5f00); color: #1a1000; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 9px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-pcengine .env-store:hover { background-color: #1a1a1e; color: #ffffff; }
+
+.env-pcengine .hu-menu { display: flex; flex-direction: row; gap: 8px; width: 100%; }
+
+.env-pcengine .hu-menu-btn { flex: 1 1 0; display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 56px; padding: 8px 10px; border: 2px solid #1a1a1e; border-top-color: #ffffff; border-bottom-color: #6a6862; border-radius: 3px; background-color: #d8d6d0; background-image: linear-gradient(180deg, #f2f0ea, #c2c0ba); color: var(--hu-ink); font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 11px; font-weight: 800; font-style: italic; line-height: 1.2; letter-spacing: 0.02em; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end), border-color 0.1s steps(2, end); }
+
+.env-pcengine .hu-menu-btn:hover { border-color: var(--hu-orange); background-color: #ffffff; color: #1a1a1e; }
+
+.env-pcengine .hu-menu-btn.is-on { border-color: #1a1a1e; background-color: var(--hu-orange); background-image: linear-gradient(180deg, #ffa050, #dc5f00); color: #1a1000; box-shadow: 0 0 18px rgba(255, 122, 26, 0.35); }
+
+.env-pcengine .hu-menu-btn:focus-visible, .env-pcengine .env-store:focus-visible, .env-pcengine .hu-row:focus-visible { outline: 2px solid #1a1a1e; outline-offset: -3px; }
+
+.env-pcengine .hu-icon { flex: none; width: 20px; height: 20px; }
+
+.env-pcengine .hu-icon rect { fill: currentColor; }
+
+.env-pcengine .hu-menu-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.env-pcengine .hu-menu-copy strong { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 11px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: inherit; }
+
+.env-pcengine .hu-menu-copy em { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; font-style: normal; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: #4e4c46; }
+
+.env-pcengine .hu-menu-btn.is-on .hu-menu-copy em { color: #3a2000; }
+
+.env-pcengine .hu-main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; min-height: 0; flex: 1; }
+
+.env-pcengine .hu-screen { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 356px; padding: 18px 20px 16px; overflow: hidden; border: 2px solid #24242a; border-top-color: #06060a; border-radius: 4px; background-color: var(--hu-black); background-image: radial-gradient(88% 76% at 50% 30%, rgba(255, 122, 26, 0.24) 0%, rgba(10, 10, 14, 0) 64%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, rgba(0, 0, 0, 0) 1px 4px), linear-gradient(180deg, #181820 0%, #0a0a0e 54%, #15151c 100%); box-shadow: 0 16px 28px rgba(0, 0, 0, 0.5), 0 0 32px rgba(255, 122, 26, 0.16); animation: hu-boot-in 420ms steps(4, end) both; }
+
+.env-pcengine .hu-screen::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: radial-gradient(120% 90% at 50% 50%, rgba(4, 4, 8, 0) 54%, rgba(2, 2, 5, 0.56) 100%), linear-gradient(118deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 18%, rgba(255, 255, 255, 0) 38%); }
+
+.env-pcengine .hu-screen > :not(.hu-scanline) { position: relative; z-index: 2; }
+
+.env-pcengine .hu-scanline { position: absolute; inset: 0; z-index: 3; display: block; pointer-events: none; background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.32) 0 1px, rgba(0, 0, 0, 0) 1px 3px); mix-blend-mode: multiply; }
+
+.env-pcengine .hu-boot { margin: 0 0 6px; color: #ffffff; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 28px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; text-shadow: 0 0 10px rgba(255, 122, 26, 0.4); }
+
+.env-pcengine .hu-line { margin: 0; color: #f4f0e8; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 800; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.env-pcengine .hu-ready { display: flex; align-items: center; gap: 4px; margin: auto 0 0; color: var(--hu-orange-bright); font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 14px; font-weight: 900; font-style: italic; line-height: 1.4; letter-spacing: 0.04em; }
+
+.env-pcengine .hu-cursor { display: inline-block; width: 0.62em; height: 1.02em; background-color: var(--hu-orange-bright); animation: hu-blink 1s steps(2, end) infinite; }
+
+.env-pcengine .hu-panel { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 12px 12px 12px; border: 2px solid #8a8882; border-top-color: #ffffff; border-radius: 4px; background-color: var(--hu-grey); background-image: linear-gradient(180deg, #d4d2cc 0%, #b6b4ae 50%, #96948e 100%); box-shadow: 0 14px 24px rgba(0, 0, 0, 0.35); }
+
+.env-pcengine .hu-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.env-pcengine .hu-panel-label { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 10px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-pcengine .hu-panel-code { padding: 2px 6px; border: 1px solid #56544e; border-radius: 2px; background-color: #f2f0ea; color: #1a1a1e; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.2; letter-spacing: 0.08em; }
+
+.env-pcengine .hu-card-door { position: relative; display: block; height: 44px; overflow: hidden; border: 2px solid #1a1a1e; border-top-color: #06060a; border-radius: 3px; background-color: #1a1a1e; background-image: linear-gradient(180deg, #0a0a0e, #2e2e36 58%, #16161c); box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.68); }
+
+.env-pcengine .hu-card-mouth { position: absolute; left: 14px; right: 14px; bottom: 10px; height: 4px; background-color: #020204; }
+
+.env-pcengine .hu-card-tab { position: absolute; top: 8px; right: 16px; width: 64px; height: 16px; border: 1px solid #56544e; border-radius: 2px; background-color: #f2f0ea; background-image: linear-gradient(180deg, #ffffff, #b8b6b0); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+
+.env-pcengine .hu-orange-plate { display: flex; flex-direction: column; gap: 3px; flex: 1; min-height: 90px; padding: 10px 12px; border: 2px solid #1a1a1e; border-radius: 3px; background-color: var(--hu-orange); background-image: radial-gradient(90% 80% at 24% 18%, rgba(255, 200, 150, 0.45) 0%, rgba(255, 122, 26, 0) 64%), linear-gradient(160deg, #ffa050 0%, #ff7a1a 46%, #c24e00 100%); color: #1a1000; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.35); }
+
+.env-pcengine .hu-orange-title { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 22px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: #1a1000; }
+
+.env-pcengine .hu-orange-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: #3a1c00; }
+
+.env-pcengine .hu-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; scrollbar-width: none; }
+
+.env-pcengine .hu-list::-webkit-scrollbar { display: none; }
+
+.env-pcengine .hu-list li { display: block; }
+
+.env-pcengine .hu-row { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 8px 9px; border: 1px solid #1a1a1e; border-left: 3px solid var(--hu-orange); border-radius: 2px; background-color: #f2f0ea; }
+
+.env-pcengine .hu-list .hu-row { display: flex; flex-direction: column; }
+
+.env-pcengine .hu-empty-title { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 13px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-pcengine .hu-empty-sub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: #56544e; }
+
+.env-pcengine .hu-prompt { display: inline-flex; align-items: center; gap: 4px; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 9px; font-weight: 900; font-style: italic; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-pcengine .hu-game { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 4px 6px; border: 1px solid #1a1a1e; border-radius: 2px; background-color: #f2f0ea; color: #1a1a1e; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 11px; font-weight: 800; font-style: italic; line-height: 1.25; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-pcengine .hu-game:hover { background-color: #ffffff; }
+
+.env-pcengine .hu-game.is-selected { background-color: var(--hu-orange); color: #1a1000; }
+
+.env-pcengine .hu-row-num { flex: none; width: 24px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; letter-spacing: 0.06em; }
+
+.env-pcengine .hu-row-name { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+.env-pcengine .hu-row-ext { flex: none; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; letter-spacing: 0.06em; }
+
+.env-pcengine .hu-status { margin: auto 0 0; padding-top: 6px; border-top: 1px solid #8a8882; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 9px; font-weight: 800; font-style: italic; line-height: 1.35; letter-spacing: 0.02em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-pcengine .hu-shell-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; padding: 4px 10px; border-top: 2px solid #a8a6a0; background-color: #d8d6d0; background-image: linear-gradient(180deg, #e8e6e0, #c2c0ba); }
+
+.env-pcengine .hu-power { display: inline-flex; align-items: center; gap: 6px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-pcengine .hu-led { display: inline-block; flex: none; width: 7px; height: 7px; border: 1px solid #5a2a00; border-radius: 50%; background-color: var(--hu-orange); background-image: radial-gradient(circle at 35% 30%, #fff0d0 0 18%, #ff9a3c 44%, #9a4a00 100%); box-shadow: 0 0 8px rgba(255, 122, 26, 0.8); }
+
+.env-pcengine .hu-foot-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5px; font-weight: 800; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: #56544e; }
+
+.env-pcengine .env-hint { color: rgba(244, 240, 232, 0.62); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5px; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: none; }
+
+@keyframes hu-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes hu-grid-drift { 0% { background-position: 0 0; } 100% { background-position: 40px 40px; } }
+
+@keyframes hu-boot-in { 0% { opacity: 0.25; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-pcengine .hu-grid, .env-pcengine .hu-cursor, .env-pcengine .hu-screen { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .env-pcengine .hu-menu-btn, .env-pcengine .env-store, .env-pcengine .hu-game { transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 700px) {
+  .env-pcengine .hu-room { align-content: start; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+  .env-pcengine .hu-shell { padding: 9px 9px 8px; gap: 7px; border-radius: 6px; }
+  .env-pcengine .hu-top-strip { min-height: 48px; padding: 6px 8px; gap: 8px; border-left-width: 7px; flex-wrap: wrap; }
+  .env-pcengine .hu-wordmark { font-size: 19px; }
+  .env-pcengine .hu-brand small { font-size: 7px; }
+  .env-pcengine .hu-strip-note { display: none; }
+  .env-pcengine .env-store { min-height: 44px; min-width: 44px; padding: 0 9px; font-size: 8.5px; }
+  .env-pcengine .hu-status-side .env-clock { font-size: 11px; }
+  .env-pcengine .hu-menu { gap: 5px; }
+  .env-pcengine .hu-menu-btn { min-height: 58px; flex-direction: column; justify-content: center; gap: 3px; padding: 5px 3px; text-align: center; }
+  .env-pcengine .hu-menu-copy { align-items: center; gap: 0; }
+  .env-pcengine .hu-menu-copy strong { font-size: 9px; letter-spacing: 0.01em; }
+  .env-pcengine .hu-menu-copy em { display: none; }
+  .env-pcengine .hu-main { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .env-pcengine .hu-screen { min-height: 208px; padding: 10px 10px 8px; gap: 3px; }
+  .env-pcengine .hu-boot { font-size: 21px; margin-bottom: 2px; }
+  .env-pcengine .hu-line { font-size: 9.5px; line-height: 1.45; }
+  .env-pcengine .hu-ready { font-size: 11px; }
+  .env-pcengine .hu-panel { padding: 8px 9px; gap: 6px; }
+  .env-pcengine .hu-card-door { height: 30px; }
+  .env-pcengine .hu-card-tab { top: 5px; height: 12px; }
+  .env-pcengine .hu-orange-plate { min-height: 58px; padding: 7px 9px; flex: 0 0 auto; }
+  .env-pcengine .hu-orange-title { font-size: 17px; }
+  .env-pcengine .hu-row { padding: 6px 7px; gap: 3px; }
+  .env-pcengine .hu-empty-title { font-size: 10.5px; }
+  .env-pcengine .hu-empty-sub { font-size: 8px; }
+  .env-pcengine .hu-game { min-height: 44px; font-size: 10px; }
+  .env-pcengine .hu-status { font-size: 8px; }
+  .env-pcengine .hu-shell-foot { min-height: 28px; padding: 3px 8px; }
+  .env-pcengine .hu-foot-note { display: none; }
+  .env-pcengine .env-hint { display: none; }
+}

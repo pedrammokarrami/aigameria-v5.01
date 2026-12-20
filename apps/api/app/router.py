@@ -84,7 +84,10 @@ HUMAN_CHECK_PAUSE_SECONDS = 600.0
 AIFREE_PATH = "/api/generate-ai-answer-openrouter"
 AIFREE_CATALOG_PATH = "/api/chat-models"
 AIFREE_NONCE_PATH = "/api/chat-nonce"
-CATALOG_PATHS = {"gateway": "/models", "classic": "/models", "aifree": AIFREE_CATALOG_PATH}
+CATALOG_PATHS = {"gateway": "/models", "classic": "/models", "aifree": AIFREE_CATALOG_PATH, "local": "/models"}
+# A model the node's free gateway lists reads a photo when its own id says so:
+# the gateway's /v1/models list names no modality, so the id is all it gives.
+VISION_MODEL_HINTS = ("-vl", "vl-", "vision", "omni", "gemma-3", "gpt-4o")
 
 
 def has_image(messages: List[Dict[str, Any]]) -> bool:
@@ -104,6 +107,36 @@ def parse_catalog(payload: Any) -> List[Dict[str, Any]]:
     if not isinstance(entries, list):
         return []
     return [entry for entry in entries if isinstance(entry, dict)]
+
+
+def local_catalog(payload: Any) -> List[Dict[str, Any]]:
+    """The node's free gateway models as catalog entries.
+
+    The gateway's own ``/v1/models`` list gives each model's id, context
+    window and efforts; it names no modality, so a vision model is the one
+    whose own id says so (``-vl``, ``omni``, ``vision``). Every one of them is
+    a chat model of the local OpenAI-compatible gateway.
+    """
+    entries: List[Dict[str, Any]] = []
+    for entry in parse_catalog(payload):
+        model_id = str(entry.get("id") or "").strip()
+        if not model_id:
+            continue
+        lowered = model_id.lower()
+        vision = any(token in lowered for token in VISION_MODEL_HINTS)
+        entries.append(
+            {
+                "id": model_id,
+                "title": str(entry.get("name") or model_id),
+                "category": "text",
+                "input_modalities": ["text", "image"] if vision else ["text"],
+                "supported_endpoints": ["/v1/chat/completions"],
+                "paid_only": False,
+                "health": {"status": "healthy", "success_rate": 100.0},
+                "created": entry.get("created") or 0,
+            }
+        )
+    return entries
 
 
 def aifree_catalog(payload: Any) -> List[Dict[str, Any]]:
@@ -420,7 +453,7 @@ class BridgeRouter:
         bridges: List[Bridge] = []
 
         if self.settings.local_openai_bases:
-            model = self.settings.local_openai_model or "local-model"
+            model = self.settings.local_openai_model or ""
             for index, base in enumerate(self.settings.local_openai_bases):
                 bridges.append(
                     Bridge(
@@ -431,6 +464,7 @@ class BridgeRouter:
                         model=model,
                         api_key=self.settings.local_openai_key or "dummy",
                         vision=True,
+                        catalog="local",
                     )
                 )
 
@@ -597,6 +631,13 @@ class BridgeRouter:
                         self._pause_model(model, MODEL_PAUSE_SECONDS[status])
                         errors.append(f"{bridge.name}/{model}: HTTP {status}")
                         continue
+                    if status >= 500 or (bridge.catalog == "local" and status in (400, 404, 422)):
+                        # One model's own failure (a provider's screen check
+                        # or a bad request for that model), not the gateway's:
+                        # the next model in its list is asked.
+                        self._pause_model(model, 60.0)
+                        errors.append(f"{bridge.name}/{model}: HTTP {status}")
+                        continue
                     self._record_failure(bridge, exc)
                     errors.append(f"{bridge.name}/{model}: {type(exc).__name__}: {exc}")
                     break
@@ -650,7 +691,12 @@ class BridgeRouter:
             response = await self.client.get(f"{bridge.base}{path}", headers=headers)
             response.raise_for_status()
             payload = response.json()
-            entries = aifree_catalog(payload) if bridge.catalog == "aifree" else parse_catalog(payload)
+            if bridge.catalog == "aifree":
+                entries = aifree_catalog(payload)
+            elif bridge.catalog == "local":
+                entries = local_catalog(payload)
+            else:
+                entries = parse_catalog(payload)
         except Exception as exc:  # noqa: BLE001 - the list is an optimisation
             log.warning("could not read the %s model list: %s", bridge.catalog, exc)
             entries = []
@@ -664,7 +710,7 @@ class BridgeRouter:
         ranked = rank_models(
             await self._catalog(bridge),
             image=image,
-            allow_paid=bool(bridge.api_key) or bridge.catalog == "aifree",
+            allow_paid=bool(bridge.api_key) or bridge.catalog in ("aifree", "local"),
         )
         pinned = bridge.model.strip()
         if pinned and pinned in ranked:
@@ -821,9 +867,10 @@ class BridgeRouter:
             "temperature": max(0.0, min(1.2, temperature)),
             "max_tokens": max(64, min(4096, max_tokens)),
         }
-        if bridge.catalog != "gateway":
-            # The classic route names the app on every call; the gateway reads
-            # the key and its own catalog instead.
+        if bridge.catalog == "classic":
+            # The classic route names the app on every call; the keyless
+            # gateway and the node's own gateway read the key and its catalog
+            # instead.
             payload["private"] = True
             payload["referrer"] = "aigameria.ai"
         response = await self.client.post(f"{bridge.base}{bridge.path}", json=payload, headers=headers)

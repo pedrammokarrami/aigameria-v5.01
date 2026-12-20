@@ -944,3 +944,212 @@
     gap: 8px;
   }
 }
+
+
+
+/* ================================================================ Phase 6 GBC */
+
+.env-gbc { --cgb-grey: #a4a4a8; --cgb-grey-light: #c8c8cc; --cgb-grey-dark: #6e6e74; --cgb-black: #141418; --cgb-blue: #0a1a3e; --cgb-blue-mid: #1c3a72; --cgb-red: #e63946; --cgb-yellow: #ffd23b; --cgb-white: #f4f4f4; --cgb-ink: #1a1a1e; --cgb-muted: #5a5a62; background-color: #101014; background-image: radial-gradient(56% 50% at 82% 8%, rgba(230, 57, 70, 0.2) 0%, rgba(230, 57, 70, 0) 62%), radial-gradient(54% 52% at 12% 84%, rgba(28, 58, 114, 0.38) 0%, rgba(28, 58, 114, 0) 68%), linear-gradient(180deg, #1c1c22 0%, #101014 48%, #0c0c10 100%); color: var(--cgb-ink); font-family: "Courier New", monospace; --ck-bg: rgba(10, 10, 14, 0.97); --ck-panel: linear-gradient(170deg, #c8c8cc, #8e8e94); --ck-line: var(--cgb-red); --ck-accent: var(--cgb-blue-mid); --ck-accent-ink: #ffffff; --ck-ink: var(--cgb-ink); --ck-muted: var(--cgb-muted); --ck-radius: 4px; --ck-font: "Courier New", monospace; --ck-title-font: "Game Boy Pixel", "Courier New", monospace; --ck-shadow: 0 24px 46px rgba(0, 0, 0, 0.68); }
+
+.env-gbc, .env-gbc *, .env-gbc *::before, .env-gbc *::after { box-sizing: border-box; }
+
+.env-gbc .cgb-room { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 10px; width: 100%; height: 100%; padding: 14px 18px 20px; overflow: hidden; background-color: #121216; background-image: linear-gradient(180deg, #1b1b21 0%, #121216 44%, #0c0c10 100%); }
+
+.env-gbc .cgb-tile-grid { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; background-color: transparent; background-image: repeating-linear-gradient(0deg, rgba(230, 57, 70, 0.07) 0 1px, rgba(0, 0, 0, 0) 1px 8px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, rgba(0, 0, 0, 0) 1px 8px); animation: cgb-grid-drift 7s steps(14, end) infinite; }
+
+.env-gbc .cgb-ambient-glow { position: absolute; top: -12%; left: 34%; z-index: 0; display: block; width: 54%; height: 44%; pointer-events: none; background-image: radial-gradient(50% 50% at 52% 48%, rgba(255, 210, 59, 0.16) 0%, rgba(255, 210, 59, 0.04) 44%, rgba(255, 210, 59, 0) 72%), radial-gradient(42% 44% at 24% 70%, rgba(28, 58, 114, 0.3) 0%, rgba(28, 58, 114, 0) 72%); filter: blur(2px); mix-blend-mode: screen; }
+
+.env-gbc .cgb-top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 7px 12px; border: 1px solid #3a3a42; border-top-color: #5a5a64; border-bottom-color: #1e1e24; border-radius: 4px; background-color: #1b1b21; background-image: linear-gradient(180deg, #2a2a32, #16161b); box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45); }
+
+.env-gbc .cgb-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: #ffffff; }
+
+.env-gbc .cgb-mark { flex: none; }
+
+.env-gbc .cgb-wordmark { display: block; font-family: "Game Boy Pixel", "Courier New", monospace; font-size: 19px; font-weight: 900; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; text-shadow: 0 0 8px rgba(230, 57, 70, 0.35); }
+
+.env-gbc .cgb-brand small { display: block; margin-top: 3px; font-family: "Courier New", monospace; font-size: 7.5px; font-weight: 700; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cgb-yellow); }
+
+.env-gbc .cgb-top-side { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.env-gbc .cgb-top-note { font-family: "Courier New", monospace; font-size: 8px; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: #a8a8b2; text-align: right; }
+
+.env-gbc .cgb-status-side { display: inline-flex; align-items: center; gap: 8px; }
+
+.env-gbc .cgb-status-side .env-clock { color: #ffffff; font-family: "Courier New", monospace; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: 0.04em; opacity: 1; }
+
+.env-gbc .env-store { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 4px 10px; border: 1px solid #0a0a0c; border-radius: 4px; background-color: var(--cgb-grey); background-image: linear-gradient(180deg, #d8d8dc, #9a9aa0); color: #1a1a1e; font-family: "Courier New", monospace; font-size: 9px; font-weight: 700; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-gbc .env-store:hover { background-color: var(--cgb-blue-mid); color: #ffffff; }
+
+.env-gbc .cgb-main { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 16px; flex: 1; min-height: 0; }
+
+.env-gbc .cgb-panel { display: flex; flex-direction: column; gap: 10px; width: 292px; min-width: 0; padding: 12px 12px 12px; border: 2px solid #101014; border-top-color: #4a4a54; border-radius: 6px; background-color: var(--cgb-grey); background-image: linear-gradient(180deg, #c2c2c6 0%, #9e9ea4 48%, #7a7a82 100%); box-shadow: 0 18px 32px rgba(0, 0, 0, 0.5); }
+
+.env-gbc .cgb-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.env-gbc .cgb-panel-title { font-family: "Game Boy Pixel", "Courier New", monospace; font-size: 12px; font-weight: 900; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-gbc .cgb-panel-code { padding: 2px 6px; border: 1px solid #1a1a1e; border-radius: 3px; background-color: #141418; color: #f4f4f4; font-family: "Courier New", monospace; font-size: 8px; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; }
+
+.env-gbc .cgb-pak { position: relative; display: flex; flex-direction: column; gap: 0; height: 136px; overflow: hidden; border: 2px solid #101014; border-radius: 4px; background-color: #f0e8d0; background-image: linear-gradient(180deg, #fff6d8, #ccc4b0); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.4); }
+
+.env-gbc .cgb-pak-bar-red, .env-gbc .cgb-pak-bar-blue, .env-gbc .cgb-pak-bar-yellow { display: block; height: 26px; border-bottom: 2px solid #101014; }
+
+.env-gbc .cgb-pak-bar-red { background-color: var(--cgb-red); background-image: linear-gradient(180deg, #ff5a66, #b01c28); }
+
+.env-gbc .cgb-pak-bar-blue { background-color: #1a4ed8; background-image: linear-gradient(180deg, #4a78ff, #12308a); }
+
+.env-gbc .cgb-pak-bar-yellow { background-color: var(--cgb-yellow); background-image: linear-gradient(180deg, #ffe88a, #c89a00); }
+
+.env-gbc .cgb-pak-label { display: grid; place-items: center; flex: 1; padding: 8px; font-family: "Game Boy Pixel", "Courier New", monospace; font-size: 16px; font-weight: 900; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-gbc .cgb-list { flex: 1; min-height: 0; max-height: 190px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; scrollbar-width: none; }
+
+.env-gbc .cgb-list::-webkit-scrollbar { display: none; }
+
+.env-gbc .cgb-list li { display: block; }
+
+.env-gbc .cgb-row { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 8px 9px; border: 2px solid #101014; border-left: 4px solid var(--cgb-red); border-radius: 3px; background-color: #f0e8d0; }
+
+.env-gbc .cgb-list .cgb-row { display: flex; flex-direction: column; }
+
+.env-gbc .cgb-empty-title { font-family: "Game Boy Pixel", "Courier New", monospace; font-size: 13px; font-weight: 900; line-height: 1.2; letter-spacing: 0.03em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-gbc .cgb-empty-sub { font-family: "Courier New", monospace; font-size: 9px; font-weight: 700; line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; color: #4a4a52; }
+
+.env-gbc .cgb-prompt { display: inline-flex; align-items: center; gap: 4px; font-family: "Game Boy Pixel", "Courier New", monospace; font-size: 10px; font-weight: 900; line-height: 1.3; letter-spacing: 0.03em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-gbc .cgb-cursor { display: inline-block; width: 0.62em; height: 1.02em; background-color: var(--cgb-yellow); animation: cgb-blink 1s steps(2, end) infinite; }
+
+.env-gbc .cgb-status { margin: auto 0 0; padding-top: 7px; border-top: 1px solid #5a5a62; font-family: "Courier New", monospace; font-size: 8.5px; font-weight: 700; line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-gbc .cgb-handheld { display: flex; flex-direction: column; gap: 10px; width: 420px; max-width: 100%; padding: 13px 15px 12px; border: 2px solid #101014; border-top-color: #d8d8dc; border-bottom-color: #54545c; border-radius: 8px; background-color: var(--cgb-grey); background-image: linear-gradient(180deg, #c2c2c6 0%, #a0a0a6 42%, #7e7e86 100%), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 2px, rgba(0, 0, 0, 0) 2px 6px); box-shadow: 0 24px 42px rgba(0, 0, 0, 0.6); }
+
+.env-gbc .cgb-bezel { padding: 11px; border: 2px solid #08080a; border-top-color: #000000; border-bottom-color: #4a4a54; border-radius: 6px; background-color: var(--cgb-black); background-image: linear-gradient(180deg, #1c1c22 0%, #101014 54%, #1a1a20 100%); box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.7); }
+
+.env-gbc .cgb-lcd { position: relative; display: flex; flex-direction: column; gap: 3px; min-height: 226px; padding: 14px 14px 12px; overflow: hidden; border: 2px solid #040a1c; border-radius: 3px; background-color: var(--cgb-blue); background-image: radial-gradient(86% 74% at 50% 30%, rgba(72, 112, 220, 0.38) 0%, rgba(10, 26, 62, 0) 62%), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, rgba(0, 0, 0, 0) 1px 3px), linear-gradient(180deg, #1a3466 0%, #0a1a3e 54%, #071026 100%); color: #e8f0ff; font-family: "Courier New", monospace; animation: cgb-boot-in 420ms steps(4, end) both; }
+
+.env-gbc .cgb-lcd::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: radial-gradient(120% 90% at 50% 50%, rgba(4, 8, 22, 0) 52%, rgba(2, 4, 12, 0.56) 100%), linear-gradient(118deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 18%, rgba(255, 255, 255, 0) 38%); }
+
+.env-gbc .cgb-lcd > :not(.cgb-scanline) { position: relative; z-index: 2; }
+
+.env-gbc .cgb-scanline { position: absolute; inset: 0; z-index: 3; display: block; pointer-events: none; background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, rgba(0, 0, 0, 0) 1px 3px); mix-blend-mode: multiply; }
+
+.env-gbc .cgb-lcd-top { margin: 0 0 4px; color: #ffffff; font-family: "Game Boy Pixel", "Courier New", monospace; font-size: 19px; font-weight: 900; line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; text-shadow: 0 0 8px rgba(160, 190, 255, 0.4); }
+
+.env-gbc .cgb-lcd-line { margin: 0; color: #cfe0ff; font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: 0.02em; text-transform: uppercase; }
+
+.env-gbc .cgb-lcd-ready { display: flex; align-items: center; gap: 4px; margin: auto 0 0; color: var(--cgb-yellow); font-family: "Game Boy Pixel", "Courier New", monospace; font-size: 12px; font-weight: 900; line-height: 1.4; letter-spacing: 0.03em; }
+
+.env-gbc .cgb-controls { display: grid; grid-template-columns: 62px repeat(3, minmax(0, 1fr)) 62px; align-items: center; gap: 7px; min-height: 66px; }
+
+.env-gbc .cgb-dpad { grid-column: 1; display: block; width: 54px; height: 54px; border: 2px solid #101014; border-radius: 6px; background-color: #303038; background-image: linear-gradient(180deg, #4a4a54, #1c1c22); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6); }
+
+.env-gbc .cgb-dpad i { display: block; width: 34px; height: 34px; margin: 8px auto; border-radius: 3px; background-color: #1a1a20; background-image: linear-gradient(180deg, #2c2c34, #121216); }
+
+.env-gbc .cgb-menu-btn { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 56px; padding: 5px 5px; border: 2px solid #101014; border-top-color: #f0f0f4; border-bottom-color: #54545c; border-radius: 6px; background-color: #c8c8cc; background-image: linear-gradient(180deg, #e4e4e8, #a8a8ae); color: #1a1a1e; font-family: "Courier New", monospace; font-size: 9px; font-weight: 700; line-height: 1.2; text-align: center; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end), border-color 0.1s steps(2, end), transform 0.1s steps(2, end); }
+
+.env-gbc .cgb-menu-btn:hover { border-color: var(--cgb-red); background-color: #ffffff; color: #1a1a1e; transform: translateY(-2px); }
+
+.env-gbc .cgb-menu-btn.is-on { border-color: var(--cgb-red); background-color: var(--cgb-red); background-image: linear-gradient(180deg, #ff5a66, #b01c28); color: #ffffff; box-shadow: 0 0 16px rgba(230, 57, 70, 0.35); }
+
+.env-gbc .cgb-menu-btn:focus-visible, .env-gbc .env-store:focus-visible, .env-gbc .cgb-row:focus-visible { outline: 2px solid var(--cgb-yellow); outline-offset: -3px; }
+
+.env-gbc .cgb-btn-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+.env-gbc .cgb-btn-copy strong { font-family: "Game Boy Pixel", "Courier New", monospace; font-size: 9px; font-weight: 900; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; color: inherit; }
+
+.env-gbc .cgb-btn-copy em { font-family: "Courier New", monospace; font-size: 6.5px; font-weight: 700; font-style: normal; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; color: #4a4a52; }
+
+.env-gbc .cgb-menu-btn.is-on .cgb-btn-copy em { color: #ffe0e2; }
+
+.env-gbc .cgb-icon { flex: none; width: 16px; height: 16px; }
+
+.env-gbc .cgb-icon rect { fill: currentColor; }
+
+.env-gbc .cgb-shell-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid #6a6a72; }
+
+.env-gbc .cgb-power { display: inline-flex; align-items: center; gap: 5px; font-family: "Courier New", monospace; font-size: 7.5px; font-weight: 700; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; color: #1a1a1e; }
+
+.env-gbc .cgb-led { display: inline-block; flex: none; width: 6px; height: 6px; border: 1px solid #5a2a00; border-radius: 50%; background-color: var(--cgb-red); background-image: radial-gradient(circle at 35% 30%, #ffd0d4 0 18%, #ff5a66 44%, #8a1a20 100%); }
+
+.env-gbc .cgb-shell-note { font-family: "Courier New", monospace; font-size: 7px; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: #3a3a42; text-align: right; }
+
+.env-gbc .cgb-info { display: flex; flex-direction: column; gap: 9px; width: 276px; min-width: 0; padding: 14px 13px; border: 2px solid #101014; border-top-color: #4a4a54; border-radius: 6px; background-color: #1b1b21; background-image: linear-gradient(180deg, #2a2a32, #141418); box-shadow: 0 18px 32px rgba(0, 0, 0, 0.5); }
+
+.env-gbc .cgb-info-kicker { margin: 0; font-family: "Courier New", monospace; font-size: 8px; font-weight: 700; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cgb-yellow); }
+
+.env-gbc .cgb-info-title { margin: 0; font-family: "Game Boy Pixel", "Courier New", monospace; font-size: 26px; font-weight: 900; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; text-shadow: 0 0 10px rgba(230, 57, 70, 0.35); }
+
+.env-gbc .cgb-info-grid { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 9px 0; border-top: 1px solid #3a3a44; border-bottom: 1px solid #3a3a44; }
+
+.env-gbc .cgb-info-grid div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+
+.env-gbc .cgb-info-grid dt { font-family: "Courier New", monospace; font-size: 8px; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: #a8a8b2; }
+
+.env-gbc .cgb-info-grid dd { margin: 0; font-family: "Courier New", monospace; font-size: 9px; font-weight: 700; line-height: 1.3; letter-spacing: 0.03em; text-transform: uppercase; color: #ffffff; text-align: right; overflow-wrap: anywhere; }
+
+.env-gbc .cgb-info-note { margin: auto 0 0; font-family: "Courier New", monospace; font-size: 8px; font-weight: 700; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cgb-yellow); }
+
+.env-gbc .cgb-game { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 5px 7px; border: 2px solid #101014; border-radius: 3px; background-color: #f0e8d0; color: #1a1a1e; font-family: "Game Boy Pixel", "Courier New", monospace; font-size: 10px; font-weight: 900; line-height: 1.2; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-gbc .cgb-game:hover { background-color: #ffffff; }
+
+.env-gbc .cgb-game.is-selected { background-color: var(--cgb-yellow); color: #1a1a1e; }
+
+.env-gbc .cgb-row-num { flex: none; width: 24px; font-family: "Courier New", monospace; font-size: 8px; font-weight: 700; }
+
+.env-gbc .cgb-row-name { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+.env-gbc .cgb-row-ext { flex: none; font-family: "Courier New", monospace; font-size: 8px; font-weight: 700; }
+
+.env-gbc .env-hint { color: rgba(244, 244, 244, 0.56); font-family: "Courier New", monospace; font-size: 9px; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: none; }
+
+@keyframes cgb-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes cgb-grid-drift { 0% { background-position: 0 0; } 100% { background-position: 8px 8px; } }
+
+@keyframes cgb-boot-in { 0% { opacity: 0.25; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-gbc .cgb-tile-grid, .env-gbc .cgb-cursor, .env-gbc .cgb-lcd { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .env-gbc .cgb-menu-btn, .env-gbc .env-store, .env-gbc .cgb-game { transition-duration: 0.01ms !important; }
+  .env-gbc .cgb-menu-btn:hover { transform: none; }
+}
+
+@media (max-width: 700px) {
+  .env-gbc .cgb-room { align-content: start; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+  .env-gbc .cgb-top { min-height: 44px; padding: 6px 8px; gap: 6px; flex-wrap: wrap; }
+  .env-gbc .cgb-wordmark { font-size: 15px; }
+  .env-gbc .cgb-brand small { font-size: 7px; }
+  .env-gbc .cgb-top-note { display: none; }
+  .env-gbc .env-store { min-height: 44px; min-width: 44px; padding: 0 8px; font-size: 8px; }
+  .env-gbc .cgb-status-side .env-clock { font-size: 10px; }
+  .env-gbc .cgb-main { align-items: flex-start; justify-content: flex-start; gap: 8px; }
+  .env-gbc .cgb-handheld { order: 1; width: 100%; gap: 7px; padding: 8px 9px 8px; }
+  .env-gbc .cgb-panel { order: 2; width: 100%; gap: 7px; padding: 9px 9px; }
+  .env-gbc .cgb-info { display: none; }
+  .env-gbc .cgb-bezel { padding: 7px; }
+  .env-gbc .cgb-lcd { min-height: 190px; padding: 10px 10px 8px; gap: 2px; }
+  .env-gbc .cgb-lcd-top { font-size: 15px; }
+  .env-gbc .cgb-lcd-line { font-size: 9px; line-height: 1.45; }
+  .env-gbc .cgb-lcd-ready { font-size: 10px; }
+  .env-gbc .cgb-controls { grid-template-columns: 44px repeat(3, minmax(0, 1fr)) 0; gap: 5px; min-height: 58px; }
+  .env-gbc .cgb-dpad { width: 42px; height: 42px; }
+  .env-gbc .cgb-dpad i { width: 26px; height: 26px; margin: 6px auto; }
+  .env-gbc .cgb-menu-btn { min-height: 58px; flex-direction: column; gap: 2px; padding: 4px 2px; }
+  .env-gbc .cgb-btn-copy strong { font-size: 8px; }
+  .env-gbc .cgb-btn-copy em { display: none; }
+  .env-gbc .cgb-icon { width: 14px; height: 14px; }
+  .env-gbc .cgb-shell-foot { padding-top: 4px; }
+  .env-gbc .cgb-shell-note { display: none; }
+  .env-gbc .cgb-pak { height: 84px; }
+  .env-gbc .cgb-pak-bar-red, .env-gbc .cgb-pak-bar-blue, .env-gbc .cgb-pak-bar-yellow { height: 16px; }
+  .env-gbc .cgb-pak-label { font-size: 12px; }
+  .env-gbc .cgb-list { max-height: 100px; }
+  .env-gbc .cgb-row { padding: 6px 7px; gap: 3px; }
+  .env-gbc .cgb-empty-title { font-size: 10.5px; }
+  .env-gbc .cgb-empty-sub { font-size: 8px; }
+  .env-gbc .cgb-game { min-height: 44px; font-size: 9.5px; }
+  .env-gbc .env-hint { display: none; }
+}

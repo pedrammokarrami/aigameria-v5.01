@@ -577,3 +577,213 @@
   .env-genesis .env-store { min-height: 44px; min-width: 44px; padding: 0 10px; font-size: 9px; }
   .env-genesis .env-hint { display: none; }
 }
+
+
+
+/* ========================================================= Phase 6 Mega Drive */
+
+.env-megadrive { --mdr-gold: #f2b632; --mdr-gold-bright: #ffd166; --mdr-blue: #1a48c8; --mdr-blue-deep: #0c2461; --mdr-white: #f5f5f5; --mdr-black: #080a0f; --mdr-ink: #f2f5ff; --mdr-muted: #a8b4d0; background-color: #080a0f; background-image: radial-gradient(56% 50% at 82% 8%, rgba(242, 182, 50, 0.2) 0%, rgba(242, 182, 50, 0) 62%), radial-gradient(54% 52% at 12% 84%, rgba(26, 72, 200, 0.3) 0%, rgba(26, 72, 200, 0) 68%), linear-gradient(180deg, #12151e 0%, #080a0f 48%, #0d1322 100%); color: var(--mdr-ink); font-family: "Helvetica Neue", Arial, sans-serif; --ck-bg: rgba(8, 10, 15, 0.97); --ck-panel: linear-gradient(170deg, #202636, #0b0e15); --ck-line: var(--mdr-gold); --ck-accent: var(--mdr-gold); --ck-accent-ink: #1a1200; --ck-ink: var(--mdr-ink); --ck-muted: var(--mdr-muted); --ck-radius: 2px; --ck-font: "Helvetica Neue", Arial, sans-serif; --ck-title-font: "Arial Black", Impact, "Helvetica Neue", sans-serif; --ck-shadow: 0 24px 46px rgba(0, 0, 0, 0.7); }
+
+.env-megadrive, .env-megadrive *, .env-megadrive *::before, .env-megadrive *::after { box-sizing: border-box; }
+
+.env-megadrive .mdr-room { position: relative; isolation: isolate; display: grid; grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0; width: 100%; height: 100%; padding: 18px 20px 26px; overflow: hidden; background-color: #0b0e15; background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 1px, rgba(0, 0, 0, 0) 1px 5px); }
+
+.env-megadrive .mdr-room::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(88% 74% at 52% 48%, rgba(4, 6, 12, 0) 42%, rgba(2, 4, 8, 0.62) 100%); }
+
+.env-megadrive .mdr-grid { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; background-color: transparent; background-image: repeating-linear-gradient(135deg, rgba(242, 182, 50, 0.08) 0 2px, rgba(0, 0, 0, 0) 2px 42px), repeating-linear-gradient(45deg, rgba(26, 72, 200, 0.12) 0 2px, rgba(0, 0, 0, 0) 2px 58px); animation: mdr-grid-drift 9s steps(18, end) infinite; }
+
+.env-megadrive .mdr-ambient-glow { position: absolute; top: -16%; left: 30%; z-index: 0; display: block; width: 56%; height: 44%; pointer-events: none; background-image: radial-gradient(50% 50% at 52% 48%, rgba(242, 182, 50, 0.2) 0%, rgba(242, 182, 50, 0.05) 44%, rgba(242, 182, 50, 0) 72%), radial-gradient(42% 44% at 24% 72%, rgba(45, 90, 255, 0.2) 0%, rgba(45, 90, 255, 0) 72%); filter: blur(2px); mix-blend-mode: screen; }
+
+.env-megadrive .mdr-menu { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 12px; width: 100%; height: 100%; min-height: 0; padding: 14px 12px 13px; overflow: hidden; border: 2px solid #2c3550; border-top-color: var(--mdr-gold); border-right: 4px solid var(--mdr-gold); border-radius: 2px; background-color: var(--mdr-black); background-image: linear-gradient(155deg, rgba(242, 182, 50, 0.16) 0%, rgba(8, 10, 15, 0) 34%), repeating-linear-gradient(45deg, rgba(242, 182, 50, 0.06) 0 2px, rgba(0, 0, 0, 0) 2px 14px), linear-gradient(180deg, #121725 0%, #080a0f 70%); box-shadow: 0 22px 38px rgba(0, 0, 0, 0.55); }
+
+.env-megadrive .mdr-menu-head { display: flex; flex-direction: column; gap: 7px; padding: 2px 2px 10px; border-bottom: 2px solid var(--mdr-gold); }
+
+.env-megadrive .mdr-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; color: var(--mdr-gold-bright); }
+
+.env-megadrive .mdr-mark { flex: none; fill: currentColor; }
+
+.env-megadrive .mdr-wordmark { display: block; max-width: 156px; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 34px; font-weight: 900; font-style: italic; line-height: 0.86; letter-spacing: 0.01em; text-transform: uppercase; color: var(--mdr-gold); text-shadow: 0 3px 0 rgba(60, 36, 0, 0.7); overflow-wrap: anywhere; }
+
+.env-megadrive .mdr-kicker { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mdr-muted); }
+
+.env-megadrive .mdr-badge { align-self: flex-start; padding: 4px 10px; border: 2px solid #1a1200; border-radius: 2px; background-color: var(--mdr-gold); background-image: linear-gradient(180deg, #ffe08a, #d88e12); color: #1a1200; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 12px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.04em; }
+
+.env-megadrive .mdr-menu-nav { display: flex; flex-direction: column; gap: 7px; min-height: 0; }
+
+.env-megadrive .mdr-menu-btn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding: 7px 8px; border: 1px solid #34405e; border-top-color: #5a6a94; border-bottom-color: #1c2438; border-radius: 2px; background-color: #141b2d; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 44%, rgba(0, 0, 0, 0.24)); color: var(--mdr-ink); font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 11px; font-weight: 700; font-style: italic; line-height: 1.2; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.12s steps(2, end), color 0.12s steps(2, end), border-color 0.12s steps(2, end), transform 0.12s steps(2, end); }
+
+.env-megadrive .mdr-menu-btn:hover { border-color: var(--mdr-gold-bright); background-color: #1c2842; color: #ffffff; transform: translateX(2px); }
+
+.env-megadrive .mdr-menu-btn.is-on { border-color: #ffe08a; background-color: var(--mdr-gold); background-image: linear-gradient(180deg, #ffe08a, #d88e12); color: #161000; box-shadow: 0 0 18px rgba(242, 182, 50, 0.32); }
+
+.env-megadrive .mdr-menu-btn:focus-visible, .env-megadrive .env-store:focus-visible, .env-megadrive .mdr-row:focus-visible { outline: 2px solid #ffffff; outline-offset: -3px; }
+
+.env-megadrive .mdr-icon { flex: none; width: 20px; height: 20px; }
+
+.env-megadrive .mdr-menu-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.env-megadrive .mdr-menu-copy strong { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 11px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: inherit; }
+
+.env-megadrive .mdr-menu-copy em { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; font-style: normal; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mdr-muted); }
+
+.env-megadrive .mdr-menu-btn.is-on .mdr-menu-copy em { color: #3a2600; }
+
+.env-megadrive .mdr-label { display: flex; flex-direction: column; gap: 3px; min-height: 76px; padding: 9px 10px; border: 2px solid #ffffff; border-radius: 2px; background-color: var(--mdr-white); background-image: linear-gradient(180deg, #ffffff, #e6e6e6); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4); color: #14161f; }
+
+.env-megadrive .mdr-label-title { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 16px; font-weight: 900; font-style: italic; line-height: 1.1; letter-spacing: 0.03em; text-transform: uppercase; color: #14161f; }
+
+.env-megadrive .mdr-label-sub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: #3c4660; }
+
+.env-megadrive .mdr-menu-foot { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 9px; border-top: 1px solid #2a3350; }
+
+.env-megadrive .mdr-status { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mdr-gold-bright); }
+
+.env-megadrive .mdr-fine { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5px; font-weight: 600; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mdr-muted); }
+
+.env-megadrive .mdr-stage { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; padding-left: 16px; }
+
+.env-megadrive .mdr-banner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 64px; padding: 10px 18px; overflow: hidden; border: 2px solid #ffe08a; border-bottom-color: #b7760c; border-radius: 2px; background-color: var(--mdr-gold); background-image: linear-gradient(100deg, #ffd166 0%, #f2b632 44%, #c98716 78%, #8c5c0a 100%); box-shadow: 0 18px 32px rgba(0, 0, 0, 0.5); }
+
+.env-megadrive .mdr-banner::after { content: ""; position: absolute; top: -24%; right: 14%; width: 170px; height: 164%; pointer-events: none; background-image: repeating-linear-gradient(90deg, rgba(20, 20, 10, 0.14) 0 8px, rgba(0, 0, 0, 0) 8px 18px); transform: skewX(-18deg); }
+
+.env-megadrive .mdr-banner-title { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.env-megadrive .mdr-banner-16 { padding: 5px 12px; border: 2px solid #12100a; border-radius: 2px; background-color: #12100a; color: var(--mdr-gold-bright); font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 24px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.02em; }
+
+.env-megadrive .mdr-banner-text { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 14px; font-weight: 900; font-style: italic; line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: #1a1200; }
+
+.env-megadrive .mdr-status-side { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; }
+
+.env-megadrive .mdr-banner-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: #2a1c00; text-align: right; }
+
+.env-megadrive .mdr-status-side .env-clock { color: #1a1200; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 13px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.02em; opacity: 1; }
+
+.env-megadrive .env-store { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 4px 11px; border: 2px solid #12100a; border-radius: 2px; background-color: #161006; background-image: linear-gradient(180deg, #3a2e14, #161006); color: var(--mdr-gold-bright); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color 0.12s steps(2, end), color 0.12s steps(2, end); }
+
+.env-megadrive .env-store:hover { background-color: #12100a; color: #ffffff; }
+
+.env-megadrive .mdr-body { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 14px; flex: 1; min-height: 0; }
+
+.env-megadrive .mdr-bay { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; padding: 14px 16px 14px; overflow: hidden; border: 2px solid var(--mdr-blue); border-top-color: #7a9cff; border-bottom-color: #081a56; border-radius: 2px; background-color: var(--mdr-blue); background-image: radial-gradient(80% 70% at 24% 16%, rgba(110, 150, 255, 0.44) 0%, rgba(26, 72, 200, 0) 64%), linear-gradient(160deg, #2a5ce8 0%, #1a48c8 46%, #0c2461 100%); box-shadow: 0 22px 42px rgba(0, 0, 0, 0.55), 0 0 38px rgba(26, 72, 200, 0.28); animation: mdr-boot-in 380ms steps(4, end) both; }
+
+.env-megadrive .mdr-bay::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: repeating-linear-gradient(0deg, rgba(6, 14, 48, 0.2) 0 1px, rgba(0, 0, 0, 0) 1px 4px); }
+
+.env-megadrive .mdr-bay > * { position: relative; z-index: 2; }
+
+.env-megadrive .mdr-bay-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.env-megadrive .mdr-bay-label { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 12px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; }
+
+.env-megadrive .mdr-bay-code { padding: 3px 8px; border: 1px solid #a8bcff; border-radius: 2px; background-color: #0c2461; color: #e4ecff; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; line-height: 1.2; letter-spacing: 0.1em; }
+
+.env-megadrive .mdr-slot-frame { position: relative; display: block; height: 62px; overflow: hidden; border: 2px solid #06080e; border-top-color: #04050a; border-radius: 2px; background-color: #0a0d14; background-image: linear-gradient(180deg, #04060a 0%, #1a2030 56%, #0b0d14 100%); box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.72); }
+
+.env-megadrive .mdr-slot-frame::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 13px; background-image: repeating-linear-gradient(90deg, #2a3242 0 6px, #0c0f18 6px 12px); opacity: 0.85; }
+
+.env-megadrive .mdr-slot-line { position: absolute; left: 22px; right: 22px; bottom: 13px; height: 4px; background-color: #030407; }
+
+.env-megadrive .mdr-slot-tab { position: absolute; top: 17px; right: 24px; width: 76px; height: 20px; border: 1px solid #5a5e68; border-radius: 1px; background-color: #c9c6bc; background-image: linear-gradient(180deg, #dedbd0, #8d8a81); box-shadow: 0 3px 5px rgba(0, 0, 0, 0.55); }
+
+.env-megadrive .mdr-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; scrollbar-width: none; }
+
+.env-megadrive .mdr-list::-webkit-scrollbar { display: none; }
+
+.env-megadrive .mdr-list li { display: block; }
+
+.env-megadrive .mdr-row { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 10px 12px; border: 1px solid #a8bcff; border-left: 4px solid var(--mdr-gold); border-radius: 2px; background-color: rgba(7, 20, 64, 0.68); }
+
+.env-megadrive .mdr-list .mdr-row { display: flex; flex-direction: column; }
+
+.env-megadrive .mdr-empty-title { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 16px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: #ffffff; }
+
+.env-megadrive .mdr-empty-sub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5px; font-weight: 800; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: #c6d4ff; }
+
+.env-megadrive .mdr-prompt { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 10px; font-weight: 900; font-style: italic; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mdr-gold-bright); }
+
+.env-megadrive .mdr-cursor { display: inline-block; width: 0.62em; height: 1.02em; background-color: var(--mdr-gold-bright); animation: mdr-blink 1s steps(2, end) infinite; }
+
+.env-megadrive .mdr-game { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 5px 8px; border: 1px solid #a8bcff; border-radius: 2px; background-color: rgba(7, 20, 64, 0.72); color: #ffffff; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 12px; font-weight: 800; font-style: italic; line-height: 1.25; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end), border-color 0.1s steps(2, end); }
+
+.env-megadrive .mdr-game:hover { border-color: #ffffff; background-color: #143890; color: #ffffff; }
+
+.env-megadrive .mdr-game.is-selected { border-color: #ffffff; background-color: var(--mdr-gold); background-image: linear-gradient(180deg, #ffe08a, #d88e12); color: #161000; }
+
+.env-megadrive .mdr-row-num { flex: none; width: 28px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; opacity: 0.82; }
+
+.env-megadrive .mdr-row-name { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+.env-megadrive .mdr-row-ext { flex: none; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; }
+
+.env-megadrive .mdr-bay-note { margin: 0; padding-top: 8px; border-top: 1px solid #6a8ae0; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: #c6d4ff; }
+
+.env-megadrive .mdr-focus { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 2px solid #080a0f; border-radius: 2px; background-color: var(--mdr-black); box-shadow: 0 22px 38px rgba(0, 0, 0, 0.55), 0 0 32px rgba(242, 182, 50, 0.18); }
+
+.env-megadrive .mdr-focus-gold { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; flex: 1; min-height: 0; padding: 18px 18px 16px; overflow: hidden; background-color: var(--mdr-gold); background-image: radial-gradient(90% 80% at 24% 18%, rgba(255, 170, 170, 0.36) 0%, rgba(242, 182, 50, 0) 64%), linear-gradient(160deg, #ffd166 0%, #f2b632 46%, #b7760c 100%); }
+
+.env-megadrive .mdr-focus-gold::after { content: ""; position: absolute; top: -10%; right: -20%; width: 180px; height: 140%; pointer-events: none; background-image: repeating-linear-gradient(90deg, rgba(20, 16, 10, 0.12) 0 8px, rgba(0, 0, 0, 0) 8px 18px); transform: skewX(-18deg); }
+
+.env-megadrive .mdr-focus-mark { position: relative; z-index: 2; display: inline-flex; color: #1a1200; }
+
+.env-megadrive .mdr-focus-16 { position: relative; z-index: 2; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 52px; font-weight: 900; font-style: italic; line-height: 0.86; letter-spacing: 0.01em; text-transform: uppercase; color: #1a1200; }
+
+.env-megadrive .mdr-focus-name { position: relative; z-index: 2; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: #1a1200; }
+
+.env-megadrive .mdr-focus-blue { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-top: 2px solid #080a0f; background-color: var(--mdr-blue-deep); background-image: linear-gradient(180deg, #17388f 0%, #0c2461 100%); }
+
+.env-megadrive .mdr-focus-kicker { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mdr-gold-bright); }
+
+.env-megadrive .mdr-focus-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: #c6d4ff; }
+
+.env-megadrive .env-hint { color: rgba(242, 245, 255, 0.6); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5px; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: none; }
+
+@keyframes mdr-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes mdr-grid-drift { 0% { background-position: 0 0; } 100% { background-position: 42px 42px; } }
+
+@keyframes mdr-boot-in { 0% { opacity: 0.28; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-megadrive .mdr-grid, .env-megadrive .mdr-cursor, .env-megadrive .mdr-bay { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .env-megadrive .mdr-menu-btn, .env-megadrive .env-store, .env-megadrive .mdr-game { transition-duration: 0.01ms !important; }
+  .env-megadrive .mdr-menu-btn:hover { transform: none; }
+}
+
+@media (max-width: 700px) {
+  .env-megadrive .mdr-room { align-content: start; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+  .env-megadrive .mdr-menu { height: auto; gap: 7px; padding: 9px 9px; border-right-width: 2px; }
+  .env-megadrive .mdr-menu-head { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px; padding: 0 1px 7px; }
+  .env-megadrive .mdr-brand { flex-direction: row; align-items: center; gap: 6px; }
+  .env-megadrive .mdr-wordmark { max-width: none; font-size: 22px; white-space: nowrap; }
+  .env-megadrive .mdr-kicker { font-size: 7px; }
+  .env-megadrive .mdr-badge { padding: 3px 7px; font-size: 9px; }
+  .env-megadrive .mdr-menu-nav { flex-direction: row; gap: 5px; }
+  .env-megadrive .mdr-menu-btn { flex: 1 1 0; min-width: 0; min-height: 58px; flex-direction: column; justify-content: center; gap: 3px; padding: 5px 3px; text-align: center; }
+  .env-megadrive .mdr-menu-copy { align-items: center; gap: 0; }
+  .env-megadrive .mdr-menu-copy strong { font-size: 9px; letter-spacing: 0.01em; }
+  .env-megadrive .mdr-menu-copy em { display: none; }
+  .env-megadrive .mdr-label { display: none; }
+  .env-megadrive .mdr-menu-foot { flex-direction: row; align-items: center; justify-content: space-between; margin-top: 0; padding-top: 6px; gap: 4px 8px; }
+  .env-megadrive .mdr-fine { display: none; }
+  .env-megadrive .mdr-status { font-size: 8px; }
+  .env-megadrive .mdr-stage { gap: 8px; padding-left: 0; }
+  .env-megadrive .mdr-banner { min-height: 48px; padding: 7px 9px; gap: 6px; flex-wrap: wrap; }
+  .env-megadrive .mdr-banner-16 { padding: 3px 7px; font-size: 17px; }
+  .env-megadrive .mdr-banner-text { display: none; }
+  .env-megadrive .mdr-banner-note { display: none; }
+  .env-megadrive .env-store { min-height: 44px; min-width: 44px; padding: 0 8px; font-size: 8.5px; }
+  .env-megadrive .mdr-status-side .env-clock { font-size: 11px; }
+  .env-megadrive .mdr-body { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .env-megadrive .mdr-bay { padding: 10px; gap: 8px; }
+  .env-megadrive .mdr-slot-frame { height: 42px; }
+  .env-megadrive .mdr-row { padding: 8px 9px; gap: 4px; }
+  .env-megadrive .mdr-empty-title { font-size: 13px; }
+  .env-megadrive .mdr-empty-sub { font-size: 8.5px; }
+  .env-megadrive .mdr-game { min-height: 44px; font-size: 10.5px; }
+  .env-megadrive .mdr-bay-note { display: none; }
+  .env-megadrive .mdr-focus-gold { padding: 12px; gap: 4px; flex: 0 0 auto; min-height: 120px; }
+  .env-megadrive .mdr-focus-16 { font-size: 36px; }
+  .env-megadrive .mdr-focus-name { font-size: 14px; }
+  .env-megadrive .mdr-focus-blue { padding: 8px 10px; gap: 3px; }
+  .env-megadrive .mdr-focus-note { font-size: 7px; }
+  .env-megadrive .env-hint { display: none; }
+}
