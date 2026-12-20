@@ -1,0 +1,100 @@
+name: console tv archive acceptance
+
+# Console TV at https://aigameria.com/ai/console-tv.html, in a real browser:
+# the makers, PlayStation, Atari, Nintendo, Xbox and the older consoles, on a
+# desktop viewport and on two phone profiles. Every console's games come over
+# the network from the AIGAMERIA HTML5 & WASM Game Archive; the run captures
+# those requests and their answers as the proof. It never deploys.
+
+on:
+  push:
+    branches:
+      - 'fix/console-tv-archive-live-test'
+    paths:
+      - 'tests/site/console-tv.live.spec.js'
+      - 'tests/site/playwright.config.js'
+      - '.github/workflows/console-tv-archive-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: console-tv-archive-acceptance
+  cancel-in-progress: false
+
+jobs:
+  console-tv:
+    name: Console TV, live
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright and its browser
+        working-directory: tests/site
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          node --check tests/site/console-tv.live.spec.js
+          node --check tests/site/playwright.config.js
+          node --check tests/site/helpers.live.js
+          echo 'the console TV suite parses'
+
+      - name: Console TV against the live site
+        working-directory: tests/site
+        env:
+          SITE_BASE_URL: https://aigameria.com
+        run: |
+          npx playwright test console-tv.live.spec.js --retries=0 \
+            --project=desktop --project=iphone-15-pro-max --project=pixel-7
+
+      - name: Keep the report and the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-tv-archive-acceptance
+          path: |
+            tests/site/report
+            tests/site/shots
+            tests/site/test-results
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: The result
+        if: always()
+        run: |
+          if [ -f tests/site/report/results.json ]; then
+            node -e '
+              const report = require("./tests/site/report/results.json");
+              const rows = [];
+              const walk = (suite, project, file) => {
+                const suiteFile = suite.file || file || "";
+                for (const spec of suite.specs || []) {
+                  for (const test of spec.tests || []) {
+                    const results = test.results || [];
+                    const last = results[results.length - 1] || {};
+                    rows.push({ project: test.projectName || project || "", title: spec.title, status: last.status || "unknown", error: (last.error && last.error.message) || "" });
+                  }
+                }
+                for (const child of suite.suites || []) walk(child, project, suiteFile);
+              };
+              for (const suite of report.suites || []) walk(suite, "", "");
+              const failed = rows.filter((row) => row.status !== "passed");
+              for (const row of rows) console.log(`${row.status}\t${row.project}\t${row.title}${row.error ? "\n  " + row.error.split("\n")[0] : ""}`);
+              console.log("");
+              console.log(`${rows.length - failed.length} passed, ${failed.length} not passed`);
+              if (failed.length) process.exitCode = 1;
+            '
+          else
+            echo 'the console TV report was not written' >&2
+            exit 1
+          fi
