@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           target="${{ github.event.inputs.console }}"
           if [ -z "$target" ]; then
-            msg="$(git log -1 --pretty=%B)"
+            msg="$(git log -1 --no-merges --pretty=%B)"
             target="$(printf '%s' "$msg" | sed -n 's/.*\[console:\([a-z0-9]*\)\].*/\1/p' | head -n1)"
           fi
           if [ -z "$target" ]; then target="c64"; fi
