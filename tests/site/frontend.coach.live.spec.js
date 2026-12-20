@@ -7,6 +7,53 @@
 // merely because some HTML was generated.
 
 const { test, expect } = require('@playwright/test');
+const zlib = require('node:zlib');
+
+function crc32(buffer) {
+  let crc = 0xffffffff;
+  for (const byte of buffer) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit += 1) {
+      crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+    }
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type, data) {
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length, 0);
+  const body = Buffer.concat([Buffer.from(type, 'ascii'), data]);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(body), 0);
+  return Buffer.concat([length, body, crc]);
+}
+
+// A solid-colour PNG made here, so the photo test carries no fixture file.
+function solidPng(width, height, rgb) {
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  header[8] = 8;
+  header[9] = 2;
+  const rows = Buffer.alloc((width * 3 + 1) * height);
+  for (let y = 0; y < height; y += 1) {
+    const row = y * (width * 3 + 1);
+    rows[row] = 0;
+    for (let x = 0; x < width; x += 1) {
+      const at = row + 1 + x * 3;
+      rows[at] = rgb[0];
+      rows[at + 1] = rgb[1];
+      rows[at + 2] = rgb[2];
+    }
+  }
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    pngChunk('IHDR', header),
+    pngChunk('IDAT', zlib.deflateSync(rows)),
+    pngChunk('IEND', Buffer.alloc(0)),
+  ]);
+}
 
 function watch(page) {
   const problems = [];
@@ -637,6 +684,53 @@ test.describe('the cinematic coach page', () => {
       await frame.locator('html').evaluate((node) => getComputedStyle(node).getPropertyValue('--accent').trim()),
     ).toBe('#ff4655');
     await expectGamingIntelligence(frame, 'تحلیل تخصصی اسلحه');
+    expectClean(problems);
+  });
+
+  test('a photo of the game is analysed before the answer and used in it', async ({ page }) => {
+    const problems = watch(page);
+    await page.goto('/');
+    const shell = page.locator('[data-testid="coach-page"]');
+    await page.locator('[data-testid="creation-core"]').click();
+    await expect(shell).toHaveAttribute('data-phase', 'workspace', { timeout: 8000 });
+
+    await expect(page.locator('[data-testid="media-add"]')).toBeVisible();
+    await expect(page.locator('[data-testid="creation-submit"]')).toBeDisabled();
+
+    const photo = solidPng(64, 36, [46, 160, 80]);
+    await page.locator('[data-testid="media-input"]').setInputFiles({
+      name: 'game-photo.png',
+      mimeType: 'image/png',
+      buffer: photo,
+    });
+    await expect(page.locator('[data-testid="media-chip"]')).toHaveAttribute('data-kind', 'image');
+
+    // The photo is read before anything is created, on the page itself.
+    const analysis = page.locator('[data-testid="media-analysis"]');
+    await expect(analysis).toHaveAttribute('data-ready', 'true', { timeout: 8000 });
+    await expect(analysis).toHaveAttribute('data-readable', 'true');
+    await expect(analysis).toContainText('Analysis of your photo/video');
+    await expect(analysis).toContainText('64×36');
+    await expect(analysis).toContainText('Green field or outdoor arena');
+    await expect(analysis.locator('[data-testid="media-swatches"] span').first()).toBeVisible();
+
+    // With the photo attached the answer is created without a typed request,
+    // and the reading is shown while it runs and in the answer itself.
+    await expect(page.locator('[data-testid="creation-submit"]')).toBeEnabled();
+    await page.locator('[data-testid="creation-submit"]').click();
+    await expect(page.locator('[data-testid="creating-analysis"]')).toBeVisible();
+    await expect(shell).toHaveAttribute('data-phase', 'preview', { timeout: 30_000 });
+    await expect(page.locator('[data-testid="preview-analysis"]')).toBeVisible();
+    await expect(page.locator('[data-testid="preview-analysis"]')).toContainText(
+      'Analysed first, and used in this answer',
+    );
+
+    const frame = page.frameLocator('[data-testid="creation-iframe"]');
+    const insights = frame.locator('[data-testid="media-insights"]');
+    await expect(insights).toBeVisible();
+    await expect(insights).toHaveAttribute('data-readable', 'true');
+    await expect(insights).toContainText('Analysed first, and used in this answer');
+    await expect(insights).toContainText('Green field or outdoor arena');
     expectClean(problems);
   });
 });
