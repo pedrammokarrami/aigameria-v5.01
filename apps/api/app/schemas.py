@@ -12,6 +12,9 @@ class AskRequest(BaseModel):
     language: Optional[str] = Field(default=None, max_length=12)
     include_sources: bool = True
     use_cache: bool = True
+    # A photo of the screen the player sent with the question: a base64 data URL
+    # of the image, scaled on the page before it is sent.
+    image: Optional[str] = Field(default=None, max_length=6_000_000)
 
 
 class Source(BaseModel):

@@ -37,6 +37,12 @@
       "type": "boolean",
       "default": true,
       "description": "Whether a stored answer may be reused."
+    },
+    "image": {
+      "type": "string",
+      "maxLength": 6000000,
+      "pattern": "^data:image/(jpeg|jpg|png|webp);base64,",
+      "description": "A photo of the screen sent with the question, as a base64 image data URL."
     }
   }
 }

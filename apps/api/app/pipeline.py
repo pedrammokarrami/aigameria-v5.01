@@ -150,6 +150,21 @@ def _headings(lang: str) -> Dict[str, str]:
     return HEADINGS.get(lang, HEADINGS["en"])
 
 
+# The photo the page sends with a question: a base64 data URL of the screen.
+IMAGE_PREFIXES = ("data:image/jpeg", "data:image/jpg", "data:image/png", "data:image/webp")
+
+
+def clean_image(raw: Optional[str]) -> str:
+    """The photo that came with the question, or '' when what arrived is not a
+    base64 image data URL."""
+    text = str(raw or "").strip()
+    if not text or not text.lower().startswith(IMAGE_PREFIXES):
+        return ""
+    if ";base64," not in text[:64]:
+        return ""
+    return text
+
+
 def render_markdown(answer: Dict[str, Any]) -> str:
     """Render the structured answer as readable Markdown in its own language."""
     labels = _headings(str(answer.get("language") or "en"))
@@ -206,8 +221,10 @@ class AigameriaPipeline:
         started = time.perf_counter()
         deadline = started + max(15.0, self.settings.request_timeout - 3.0)
         question = collapse(req.question)
+        image = clean_image(req.image)
         lang = (req.language or "").strip().lower() or detect_language(question)
-        small = greeting_reply(question, lang)
+        # A photo is not a greeting: it is answered from what it shows.
+        small = greeting_reply(question, lang) if not image else None
         if small is not None:
             # A greeting is not a question for the web: the coach answers it
             # itself, in the language it was said in, and asks for the game.
@@ -227,7 +244,12 @@ class AigameriaPipeline:
         question_en = await normalize_question(question, lang, self.router)
         game = collapse(req.game or "") or guess_game(question_en)
         topic = collapse(req.topic or "") or guess_topic(question_en)
-        key_id = digest(game, topic, question_en)
+        if image:
+            # The same words with another screen are another answer, so the
+            # photo is part of the cache key.
+            key_id = digest(game, topic, question_en, digest(image)[:24])
+        else:
+            key_id = digest(game, topic, question_en)
         lang_key = f"{lang}:{key_id}"
         prefix = self.settings.redis_prefix
 
@@ -266,7 +288,7 @@ class AigameriaPipeline:
         if bundle is None:
             bundle, leader = await self.singleflight.do(
                 "shared:" + key_id,
-                lambda: self._research(game, topic, question_en, key_id, deadline),
+                lambda: self._research(game, topic, question_en, key_id, deadline, image=image),
             )
             tier = "miss" if leader else "singleflight"
 
@@ -322,8 +344,22 @@ class AigameriaPipeline:
         question_en: str,
         key_id: str,
         deadline: Optional[float] = None,
+        image: str = "",
     ) -> Dict[str, Any]:
         deadline = deadline or (time.perf_counter() + 40.0)
+        if image:
+            # The photo is what the player is looking at: the coach reads it
+            # first and answers how to get past the part it shows. When the
+            # photo pass fails, the web research below answers instead.
+            structured = await self._photo_pass(image, question_en, deadline)
+            if structured and structured.get("steps"):
+                bundle = self._normalize_structured(structured, game, topic, [])
+                await self.cache.set_json(
+                    self.settings.redis_prefix + "shared:" + key_id,
+                    bundle,
+                    ttl=self.settings.shared_cache_ttl,
+                )
+                return bundle
         search = await self.search.run(game=game, topic=topic, question=question_en)
         sources = list(search.sources)
 
@@ -404,6 +440,23 @@ class AigameriaPipeline:
         return bundle
 
     # -- shaping -------------------------------------------------------
+    async def _photo_pass(
+        self,
+        image: str,
+        question: str,
+        deadline: float,
+    ) -> Optional[Dict[str, Any]]:
+        """The coach looks at the photo itself and answers from what it shows."""
+        remaining = max(5.0, deadline - time.perf_counter())
+        try:
+            return await asyncio.wait_for(
+                self.agent.reason_photo(image=image, question=question),
+                timeout=min(remaining, self.settings.upstream_timeout),
+            )
+        except asyncio.TimeoutError:
+            log.warning("the photo pass exceeded the step budget")
+            return None
+
     def _normalize_structured(
         self,
         data: Dict[str, Any],

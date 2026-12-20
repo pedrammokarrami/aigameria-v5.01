@@ -30,6 +30,21 @@ class AllBridgesFailed(RuntimeError):
     """Raised when every keyless bridge in the pool failed."""
 
 
+# The bridges that pass an OpenAI content array (text + photo) to the model.
+IMAGE_BRIDGES = {"openai_chat"}
+
+
+def has_image(messages: List[Dict[str, Any]]) -> bool:
+    """Whether any message carries a photo part in an OpenAI content array."""
+    for message in messages or []:
+        content = message.get("content")
+        if isinstance(content, list) and any(
+            isinstance(part, dict) and part.get("type") == "image_url" for part in content
+        ):
+            return True
+    return False
+
+
 @dataclass
 class Bridge:
     name: str
@@ -144,14 +159,19 @@ class BridgeRouter:
     # -- public API ----------------------------------------------------
     async def chat(
         self,
-        messages: List[Dict[str, str]],
+        messages: List[Dict[str, Any]],
         *,
         temperature: float = 0.4,
         max_tokens: int = 1800,
         timeout: Optional[float] = None,
     ) -> str:
         errors: List[str] = []
+        # A message that carries a photo goes only to the bridges that hand the
+        # photo on to the model: a text-only path would drop it silently.
+        with_image = has_image(messages)
         for bridge in self._order():
+            if with_image and bridge.kind not in IMAGE_BRIDGES:
+                continue
             try:
                 text = await asyncio.wait_for(
                     self._call(bridge, messages, temperature, max_tokens),
@@ -168,6 +188,8 @@ class BridgeRouter:
                 continue
             bridge.failures = 0
             return text
+        if with_image and not errors:
+            errors.append("no bridge in the pool takes a photo")
         raise AllBridgesFailed("; ".join(errors) or "no bridges configured")
 
     def health(self) -> List[Dict[str, Any]]:
@@ -185,7 +207,7 @@ class BridgeRouter:
     async def _call(
         self,
         bridge: Bridge,
-        messages: List[Dict[str, str]],
+        messages: List[Dict[str, Any]],
         temperature: float,
         max_tokens: int,
     ) -> str:
@@ -200,7 +222,7 @@ class BridgeRouter:
     async def _openai_chat(
         self,
         bridge: Bridge,
-        messages: List[Dict[str, str]],
+        messages: List[Dict[str, Any]],
         temperature: float,
         max_tokens: int,
     ) -> str:
@@ -227,7 +249,7 @@ class BridgeRouter:
         message = choices[0].get("message") or {}
         return _content_to_text(message.get("content"))
 
-    async def _text_get(self, bridge: Bridge, messages: List[Dict[str, str]]) -> str:
+    async def _text_get(self, bridge: Bridge, messages: List[Dict[str, Any]]) -> str:
         prompt = _flatten(messages)
         if not prompt:
             raise RuntimeError("empty prompt")
@@ -241,7 +263,7 @@ class BridgeRouter:
     async def _text_post(
         self,
         bridge: Bridge,
-        messages: List[Dict[str, str]],
+        messages: List[Dict[str, Any]],
         temperature: float,
         max_tokens: int,
     ) -> str:
@@ -264,7 +286,7 @@ class BridgeRouter:
     async def _ddg_chat(
         self,
         bridge: Bridge,
-        messages: List[Dict[str, str]],
+        messages: List[Dict[str, Any]],
         temperature: float,
         max_tokens: int,
     ) -> str:
@@ -338,7 +360,7 @@ class BridgeRouter:
         return "".join(chunks)
 
 
-def _flatten(messages: List[Dict[str, str]]) -> str:
+def _flatten(messages: List[Dict[str, Any]]) -> str:
     parts: List[str] = []
     for message in messages or []:
         role = str(message.get("role") or "user")

@@ -259,6 +259,13 @@ window.AigameriaAPI = {
 
 The answer may also be a plain string. Until one is set, sending says so.
 
+The built-in client posts to the coach's `POST /api/v1/ask`. A photo attached
+to the message is scaled to 1024 px on the page and sent with the question as
+one base64 JPEG data URL in `image` (a `blob:` URL stays in the page and the
+backend cannot fetch it). A photo sent with no words asks how to pass the level
+(`چطور این مرحله را رد کنم؟`, or `How do I pass this level?` when the page is
+set to another language), so the coach reads the screen and answers from it.
+
 `window.Aigameria` exposes `submit`, `presentMedia` and `dismissMedia` for a
 host page that wants to drive the core directly.
 

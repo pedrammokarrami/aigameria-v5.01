@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 from app.cache import digest
+from app.adk_agent import PHOTO_PROMPT_TEMPLATE
 from app.deep_search import DeepSearch
-from app.pipeline import guess_game, guess_topic, render_markdown
+from app.pipeline import clean_image, guess_game, guess_topic, render_markdown
+from app.router import has_image
 from app.translator import _chunk_text, detect_language, mask_terms, unmask_terms
 from app.utils import as_string_list, collapse, extract_json
 
@@ -117,3 +119,36 @@ def test_reddit_urls_rewritten_for_fetching() -> None:
         DeepSearch._reddit_readable_url("https://example.com/guide")
         == "https://example.com/guide"
     )
+
+
+def test_the_photo_the_page_sends_is_a_base64_image_data_url() -> None:
+    photo = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ"
+    assert clean_image(photo) == photo
+    assert clean_image("data:image/png;base64,AAAA") == "data:image/png;base64,AAAA"
+    # The words around a photo, or a link to it, are not the photo itself.
+    assert clean_image("Attached image: screen.jpg") == ""
+    assert clean_image("https://example.com/shot.jpg") == ""
+    assert clean_image("data:image/jpeg,/9j/4AAQ") == ""
+    assert clean_image(None) == ""
+
+
+def test_a_message_with_a_photo_is_named_as_one() -> None:
+    plain = [{"role": "user", "content": "how do I pass this level?"}]
+    photo = [
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "how do I pass this level?"},
+                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,AAAA"}},
+            ],
+        }
+    ]
+    assert has_image(plain) is False
+    assert has_image(photo) is True
+
+
+def test_the_photo_prompt_asks_how_to_get_past_what_it_shows() -> None:
+    prompt = PHOTO_PROMPT_TEMPLATE.format(question="چطور این مرحله را رد کنم؟")
+    assert "چطور این مرحله را رد کنم؟" in prompt
+    assert "photo" in prompt.lower()
+    assert "steps" in prompt

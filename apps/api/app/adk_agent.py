@@ -54,6 +54,27 @@ Rules:
   of guessing it.
 """
 
+PHOTO_PROMPT_TEMPLATE = """The player sent a photo of their screen with this question: {question}
+
+Read the photo first: the game, the exact place, boss, menu or screen it shows,
+the objective on screen and any button prompt it shows (L3, R3, R1, Circle, X …).
+Then answer how the player gets past the part the photo shows.
+
+Return ONLY a JSON object with this exact shape:
+{{"game": "string", "topic": "string", "summary": "string",
+  "steps": ["step 1", "step 2", "..."],
+  "loadout_or_settings": ["exact setting or loadout value"],
+  "pro_tips": ["tip"]}}
+
+Rules:
+- Write in English, even if the question was translated from another language.
+- Every step must follow from what the photo shows and be doable in order.
+- Name the button prompts the platform in the photo uses; keep L1, L2, R1, R2,
+  X, Circle, Triangle and Square unchanged.
+- If the photo does not show enough to tell the exact step, say what is missing
+  in "summary" instead of inventing a place, a boss or a button.
+"""
+
 
 class GamingAgent:
     """Internal Aigameria gaming specialist built on Google ADK.
@@ -228,6 +249,38 @@ class GamingAgent:
             parsed = await self._repair_json(raw)
         if not isinstance(parsed, dict):
             log.warning("agent did not return usable JSON")
+            return None
+        return parsed
+
+    async def reason_photo(self, *, question: str, image: str) -> Optional[Dict[str, Any]]:
+        """Answer from the photo itself: the model is given the photo the player
+        sent and the question about it, and answers what the photo shows."""
+        messages = [
+            {"role": "system", "content": SYSTEM_INSTRUCTION + " Output valid JSON only."},
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": PHOTO_PROMPT_TEMPLATE.format(question=question)},
+                    {"type": "image_url", "image_url": {"url": image}},
+                ],
+            },
+        ]
+        try:
+            raw = await self.router.chat(
+                messages,
+                temperature=0.35,
+                max_tokens=2000,
+                timeout=self.settings.upstream_timeout,
+            )
+        except Exception as exc:  # noqa: BLE001
+            log.warning("the photo pass failed: %s", exc)
+            return None
+
+        parsed = extract_json(raw)
+        if not isinstance(parsed, dict):
+            parsed = await self._repair_json(raw)
+        if not isinstance(parsed, dict):
+            log.warning("the photo pass did not return usable JSON")
             return None
         return parsed
 

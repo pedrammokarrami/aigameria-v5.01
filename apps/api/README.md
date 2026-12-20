@@ -91,6 +91,22 @@ Response:
 
 `cache_tier` is one of `memory`, `redis`, `redis-shared`, `singleflight`, `miss`.
 
+A photo of the screen the player is looking at travels with the question in
+`image` as a base64 data URL (`data:image/jpeg;base64,…`, scaled on the page to
+1024 px before it is sent):
+
+```json
+{
+  "question": "چطور این مرحله را رد کنم؟",
+  "image": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD…"
+}
+```
+
+The coach then reads the photo first — the game, the place and the button
+prompts it shows — and answers how to get past what it shows; only when that
+pass fails does the web research answer instead. The photo is part of the cache
+key, so the same words with another screen ask again.
+
 ## Deploy on the VPS (isolated from gaming-ai-router)
 
 Everything lives in `/opt/aigameria-adk-backend`, in its own Compose project

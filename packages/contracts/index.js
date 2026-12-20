@@ -10,7 +10,8 @@ export const HEALTH_PATH = '/aigameria-ai/health';
 
 export const CACHE_TIERS = ['memory', 'redis', 'redis-shared', 'singleflight', 'miss'];
 
-const REQUEST_KEYS = ['question', 'game', 'topic', 'language', 'include_sources', 'use_cache'];
+const REQUEST_KEYS = ['question', 'game', 'topic', 'language', 'include_sources', 'use_cache', 'image'];
+const IMAGE_DATA_URL = /^data:image\/(jpeg|jpg|png|webp);base64,/;
 
 export function isAskRequest(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -24,6 +25,9 @@ export function isAskRequest(value) {
   }
   for (const key of ['include_sources', 'use_cache']) {
     if (value[key] !== undefined && typeof value[key] !== 'boolean') return false;
+  }
+  if (value.image !== undefined) {
+    if (typeof value.image !== 'string' || !IMAGE_DATA_URL.test(value.image)) return false;
   }
   return true;
 }

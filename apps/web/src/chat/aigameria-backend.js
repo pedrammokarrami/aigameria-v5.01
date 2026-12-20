@@ -1,9 +1,10 @@
 // The Aigameria backend behind the chat.
 //
 // The site's own backend answers `POST /api/v1/ask` with the question in
-// `question`, and answers with `{ ok, markdown, media? }`. This module turns
-// that into the `window.AigameriaAPI` object the chat sends to, so the page
-// talks to the real bot instead of saying that no API is connected.
+// `question` and the photo in `image` when one was sent, and answers with
+// `{ ok, markdown, media? }`. This module turns that into the
+// `window.AigameriaAPI` object the chat sends to, so the page talks to the real
+// bot instead of saying that no API is connected.
 //
 // A host page may still set `window.AigameriaAPI` itself, before or after load:
 // that one wins and nothing here is called.
@@ -11,6 +12,16 @@
 const ASK_PATH = '/api/v1/ask';
 const TOKEN_KEY = 'aigameria.token';
 const SITE_ORIGIN = 'https://aigameria.com';
+// The photo is read at this size: the coach reads the screen the photo shows,
+// and the request stays small for the proxy in front of the backend.
+const PHOTO_EDGE = 1024;
+const PHOTO_QUALITY = 0.82;
+// A photo sent with no words still asks what it is for, in the language the
+// page is used in (Persian unless a host page names another).
+const PHOTO_QUESTIONS = {
+  fa: 'چطور این مرحله را رد کنم؟',
+  en: 'How do I pass this level?',
+};
 
 // On the site itself the backend is same-origin; anywhere else it is reached at
 // the site's own address, which a host page may also name first.
@@ -28,13 +39,56 @@ function sessionToken() {
   }
 }
 
-// A file that has no URL of its own cannot be seen by the backend yet, so the
-// question says what was attached and where it was shown.
+// A blob: URL lives in this page and the backend cannot fetch it, so a photo
+// travels in `image` as a data URL instead, and the words only name what came
+// with the message.
 function describeAttachment(attachment) {
   const kind = attachment?.kind || 'file';
   const name = attachment?.name || kind;
-  if (attachment?.url) return `Attached ${kind}: ${name} - ${attachment.url}`;
   return `Attached ${kind}: ${name}`;
+}
+
+function photoQuestion() {
+  const named = String(
+    (typeof window !== 'undefined' && window.AIGAMERIA_SPEECH_LANG) || '',
+  ).toLowerCase();
+  return named && !named.startsWith('fa') ? PHOTO_QUESTIONS.en : PHOTO_QUESTIONS.fa;
+}
+
+function loadPhoto(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error('the photo could not be read'));
+    image.src = url;
+  });
+}
+
+// The photo is drawn to a small canvas and sent as one JPEG data URL. Nothing
+// is sent when the browser cannot read the file. Its own URL is made here,
+// because the page releases the attachment's preview URL as it sends.
+async function photoDataUrl(attachment) {
+  const blob = attachment?.file;
+  if (!blob) return '';
+  const url = URL.createObjectURL(blob);
+  try {
+    const image = await loadPhoto(url);
+    const width = image.naturalWidth || image.width;
+    const height = image.naturalHeight || image.height;
+    if (!width || !height) return '';
+    const scale = Math.min(1, PHOTO_EDGE / Math.max(width, height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', PHOTO_QUALITY);
+  } catch {
+    return '';
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 
 function mediaOf(body) {
@@ -51,7 +105,13 @@ function mediaOf(body) {
 export function backendAPI(base = backendBase()) {
   return {
     async send({ text = '', attachments = [] } = {}) {
-      const question = [String(text || '').trim(), ...attachments.map(describeAttachment)]
+      const said = String(text || '').trim();
+      const photo = attachments.find((item) => item?.kind === 'image');
+      const image = photo ? await photoDataUrl(photo) : '';
+      const question = [
+        said || (image ? photoQuestion() : ''),
+        ...attachments.map(describeAttachment),
+      ]
         .filter(Boolean)
         .join('\n\n');
       if (!question) return '';
@@ -65,7 +125,7 @@ export function backendAPI(base = backendBase()) {
         response = await fetch(`${base}${ASK_PATH}`, {
           method: 'POST',
           headers,
-          body: JSON.stringify({ question }),
+          body: JSON.stringify(image ? { question, image } : { question }),
         });
       } catch {
         throw new Error('The Aigameria backend is not reachable from this page.');
