@@ -1,0 +1,49 @@
+name: console inner runtime probe
+
+# Does each playable Game Archive game really run inside Console TV? One
+# Playwright run loads every candidate top-level and inside a frame of a page
+# (the way Console TV runs it) and records: error page in the frame, rendered
+# picture, animation and a change caused by real input. It never deploys.
+
+on:
+  push:
+    branches:
+      - 'feat/console-tv-inner-verified'
+    paths:
+      - 'tests/inner-runtime/**'
+      - '.github/workflows/console-inner-runtime.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: console-inner-runtime
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Inner runtime probe, every playable game
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        working-directory: tests/inner-runtime
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Probe every game, top-level and in a frame
+        working-directory: tests/inner-runtime
+        run: npx playwright test --retries=0
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-inner-runtime
+          path: tests/inner-runtime/report
+          if-no-files-found: warn
+          retention-days: 14
