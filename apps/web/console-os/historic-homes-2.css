@@ -786,3 +786,196 @@
     flex: 0 0 auto;
   }
 }
+
+
+
+
+/* ============================================================== Phase 6 Amiga */
+
+.env-amiga { --wbm-grey: #a8a8a8; --wbm-grey-light: #c8c8c8; --wbm-grey-dark: #6e6e6e; --wbm-blue: #0055aa; --wbm-blue-deep: #073a78; --wbm-orange: #ff8a00; --wbm-white: #f4f4f4; --wbm-black: #101218; --wbm-ink: #101218; background-color: #072c62; background-image: radial-gradient(60% 50% at 80% 12%, rgba(255, 138, 0, 0.16) 0%, rgba(255, 138, 0, 0) 60%), radial-gradient(55% 55% at 12% 82%, rgba(0, 85, 170, 0.38) 0%, rgba(0, 85, 170, 0) 68%), linear-gradient(180deg, #0b3a7e 0%, #072c62 50%, #10242f 100%); color: var(--wbm-ink); font-family: "Helvetica Neue", Arial, sans-serif; --ck-bg: rgba(8, 12, 20, 0.96); --ck-panel: linear-gradient(170deg, #d0d0d0, #989898); --ck-line: var(--wbm-blue); --ck-accent: var(--wbm-orange); --ck-accent-ink: #1a1000; --ck-ink: var(--wbm-black); --ck-muted: #3a4a62; --ck-radius: 2px; --ck-font: "Helvetica Neue", Arial, sans-serif; --ck-title-font: "Amiga Pixel", "Courier New", monospace; --ck-shadow: 0 24px 46px rgba(0, 0, 0, 0.65); }
+
+.env-amiga, .env-amiga *, .env-amiga *::before, .env-amiga *::after { box-sizing: border-box; }
+
+.env-amiga .wbm-room { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 10px; width: 100%; height: 100%; padding: 16px 20px 14px; overflow: hidden; background-color: var(--wbm-grey); background-image: linear-gradient(180deg, #c0c0c0 0%, #a8a8a8 42%, #8d8d8d 100%); }
+
+.env-amiga .wbm-room::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: radial-gradient(88% 74% at 52% 46%, rgba(8, 10, 16, 0) 44%, rgba(6, 8, 12, 0.42) 100%); }
+
+.env-amiga .wbm-grid { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; background-color: transparent; background-image: repeating-linear-gradient(0deg, rgba(0, 85, 170, 0.14) 0 1px, rgba(0, 0, 0, 0) 1px 2px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, rgba(0, 0, 0, 0) 1px 2px); animation: wbm-dither-drift 6s steps(12, end) infinite; }
+
+.env-amiga .wbm-ambient-glow { position: absolute; top: -12%; right: 8%; z-index: 0; display: block; width: 52%; height: 46%; pointer-events: none; background-image: radial-gradient(50% 50% at 56% 46%, rgba(255, 138, 0, 0.22) 0%, rgba(255, 138, 0, 0.05) 44%, rgba(255, 138, 0, 0) 72%), radial-gradient(42% 44% at 26% 68%, rgba(120, 170, 255, 0.22) 0%, rgba(120, 170, 255, 0) 72%); filter: blur(2px); mix-blend-mode: screen; }
+
+.env-amiga .wbm-screen { position: relative; z-index: 2; display: grid; grid-template-columns: 214px minmax(0, 1fr); gap: 12px; flex: 1; min-height: 0; }
+
+.env-amiga .wbm-menu { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 12px; width: 100%; height: 100%; min-height: 0; padding: 12px 11px 12px; overflow: hidden; border: 2px solid var(--wbm-black); border-top-color: #e8e8e8; border-bottom-color: #444a56; border-radius: 2px; background-color: #b0b0b0; background-image: linear-gradient(160deg, #d2d2d2 0%, #b4b4b4 44%, #8e8e8e 100%); box-shadow: 0 16px 28px rgba(0, 0, 0, 0.45); }
+
+.env-amiga .wbm-menu-head { display: flex; flex-direction: column; gap: 7px; padding: 4px 4px 10px; border-bottom: 2px solid var(--wbm-blue-deep); background-color: rgba(0, 85, 170, 0.12); }
+
+.env-amiga .wbm-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--wbm-blue-deep); }
+
+.env-amiga .wbm-mark { flex: none; }
+
+.env-amiga .wbm-wordmark { display: block; font-family: "Amiga Pixel", "Courier New", monospace; font-size: 18px; font-weight: 900; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--wbm-blue-deep); }
+
+.env-amiga .wbm-brand small { display: block; margin-top: 3px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #34465e; }
+
+.env-amiga .wbm-badge { align-self: flex-start; padding: 4px 10px; border: 2px solid #1a1000; border-radius: 2px; background-color: var(--wbm-orange); background-image: linear-gradient(180deg, #ffb14d, #e27300); color: #1a1000; font-family: "Amiga Pixel", "Courier New", monospace; font-size: 12px; font-weight: 900; line-height: 1; letter-spacing: 0.06em; }
+
+.env-amiga .wbm-menu-nav { display: flex; flex-direction: column; gap: 7px; min-height: 0; }
+
+.env-amiga .wbm-menu-btn { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 56px; padding: 8px 9px; border: 2px solid var(--wbm-black); border-top-color: #f0f0f0; border-bottom-color: #4c5564; border-radius: 2px; background-color: var(--wbm-grey-light); background-image: linear-gradient(180deg, #dedede 0%, #bcbcbc 48%, #9a9a9a 100%); color: var(--wbm-black); font-family: "Amiga Pixel", "Courier New", monospace; font-size: 11px; font-weight: 900; line-height: 1.2; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end), border-color 0.1s steps(2, end); }
+
+.env-amiga .wbm-menu-btn:hover { border-color: var(--wbm-blue); background-color: #ffffff; color: var(--wbm-blue-deep); }
+
+.env-amiga .wbm-menu-btn.is-on { border-color: #5a2a00; background-color: var(--wbm-orange); background-image: linear-gradient(180deg, #ffb14d, #e27300); color: #1a1000; box-shadow: 0 0 16px rgba(255, 138, 0, 0.35); }
+
+.env-amiga .wbm-menu-btn:focus-visible, .env-amiga .env-store:focus-visible, .env-amiga .wbm-drawer:focus-visible { outline: 2px solid var(--wbm-blue); outline-offset: -3px; }
+
+.env-amiga .wbm-icon { flex: none; width: 20px; height: 20px; }
+
+.env-amiga .wbm-menu-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.env-amiga .wbm-menu-copy strong { font-family: "Amiga Pixel", "Courier New", monospace; font-size: 12px; font-weight: 900; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: inherit; }
+
+.env-amiga .wbm-menu-copy em { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; font-style: normal; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: #33445c; }
+
+.env-amiga .wbm-menu-btn.is-on .wbm-menu-copy em { color: #3a2200; }
+
+.env-amiga .wbm-menu-foot { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 9px; border-top: 2px solid #7a808a; }
+
+.env-amiga .wbm-power { display: inline-flex; align-items: center; gap: 6px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wbm-blue-deep); }
+
+.env-amiga .wbm-led { display: inline-block; flex: none; width: 7px; height: 7px; border: 1px solid #5a2a00; border-radius: 50%; background-color: #ff9a24; background-image: radial-gradient(circle at 35% 30%, #fff0c4 0 18%, #ff9a24 44%, #9a4a00 100%); box-shadow: 0 0 8px rgba(255, 154, 36, 0.8); }
+
+.env-amiga .wbm-status { font-family: "Amiga Pixel", "Courier New", monospace; font-size: 9px; font-weight: 900; line-height: 1.35; letter-spacing: 0.03em; text-transform: uppercase; color: var(--wbm-black); }
+
+.env-amiga .wbm-fine { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5px; font-weight: 700; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: #3c4c60; }
+
+.env-amiga .wbm-dashboard { position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 2px solid var(--wbm-black); border-radius: 2px; background-color: var(--wbm-blue); background-image: radial-gradient(80% 70% at 20% 16%, rgba(120, 170, 255, 0.32) 0%, rgba(0, 85, 170, 0) 64%), linear-gradient(180deg, #0a62c2 0%, #0055aa 46%, #073a78 100%); box-shadow: 0 20px 34px rgba(0, 0, 0, 0.45); }
+
+.env-amiga .wbm-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 34px; padding: 4px 10px; border-bottom: 2px solid var(--wbm-black); background-color: var(--wbm-blue); background-image: linear-gradient(180deg, #1472d8, #0055aa); color: #ffffff; }
+
+.env-amiga .wbm-topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+.env-amiga .wbm-top-item { font-family: "Amiga Pixel", "Courier New", monospace; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: 0.02em; color: #ffffff; white-space: nowrap; }
+
+.env-amiga .wbm-top-item::after { content: ""; display: inline-block; width: 9px; height: 2px; margin-left: 5px; background-color: #ffffff; vertical-align: middle; }
+
+.env-amiga .wbm-status-side { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+
+.env-amiga .wbm-topbar-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #cfe4ff; }
+
+.env-amiga .wbm-status-side .env-clock { color: #ffffff; font-family: "Amiga Pixel", "Courier New", monospace; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: 0.04em; opacity: 1; }
+
+.env-amiga .env-store { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 4px 10px; border: 2px solid var(--wbm-black); border-radius: 2px; background-color: #ffffff; background-image: linear-gradient(180deg, #ffffff, #c8c8c8); color: var(--wbm-black); font-family: "Amiga Pixel", "Courier New", monospace; font-size: 9px; font-weight: 700; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-amiga .env-store:hover { background-color: var(--wbm-orange); color: #1a1000; }
+
+.env-amiga .wbm-window { display: flex; flex-direction: column; flex: 1; min-height: 0; margin: 10px 10px 12px; overflow: hidden; border: 2px solid var(--wbm-black); border-radius: 2px; background-color: var(--wbm-white); background-image: linear-gradient(180deg, #ffffff 0%, #ececec 100%); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 138, 0, 0.16); animation: wbm-window-in 360ms steps(4, end) both; }
+
+.env-amiga .wbm-window-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; padding: 4px 10px; border-bottom: 2px solid var(--wbm-black); background-color: var(--wbm-blue); background-image: linear-gradient(180deg, #1472d8, #004a94); color: #ffffff; }
+
+.env-amiga .wbm-window-title { font-family: "Amiga Pixel", "Courier New", monospace; font-size: 13px; font-weight: 900; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; }
+
+.env-amiga .wbm-window-gadgets { display: inline-flex; align-items: center; gap: 4px; }
+
+.env-amiga .wbm-window-gadgets i { display: block; width: 12px; height: 12px; border: 1px solid var(--wbm-black); background-color: var(--wbm-grey-light); }
+
+.env-amiga .wbm-window-gadgets i:nth-child(1) { background-color: var(--wbm-orange); }
+
+.env-amiga .wbm-window-body { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; padding: 14px 16px 14px; overflow: hidden; background-color: var(--wbm-white); }
+
+.env-amiga .wbm-icons { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #b8b8b8; }
+
+.env-amiga .wbm-icon-box { display: grid; place-items: center; width: 46px; height: 44px; border: 2px solid var(--wbm-black); border-radius: 2px; background-color: #d8d8d8; background-image: linear-gradient(180deg, #f0f0f0, #b8b8b8); color: var(--wbm-blue-deep); }
+
+.env-amiga .wbm-prompt { margin: 0; padding: 7px 10px; border: 1px solid var(--wbm-blue); border-left: 4px solid var(--wbm-orange); border-radius: 0; background-color: #e6eefc; color: var(--wbm-blue-deep); font-family: "Amiga Pixel", "Courier New", monospace; font-size: 12px; font-weight: 900; line-height: 1.35; letter-spacing: 0.03em; text-transform: uppercase; }
+
+.env-amiga .wbm-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; scrollbar-width: none; }
+
+.env-amiga .wbm-list::-webkit-scrollbar { display: none; }
+
+.env-amiga .wbm-list li { display: block; }
+
+.env-amiga .wbm-row { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 10px 12px; border: 1px solid var(--wbm-blue); border-left: 4px solid var(--wbm-orange); border-radius: 0; background-color: #eef2f8; }
+
+.env-amiga .wbm-list .wbm-row { display: flex; flex-direction: column; }
+
+.env-amiga .wbm-empty-title { font-family: "Amiga Pixel", "Courier New", monospace; font-size: 14px; font-weight: 900; line-height: 1.2; letter-spacing: 0.03em; text-transform: uppercase; color: var(--wbm-black); }
+
+.env-amiga .wbm-empty-sub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10px; font-weight: 700; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: #3a4c64; }
+
+.env-amiga .wbm-empty-prompt { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-family: "Amiga Pixel", "Courier New", monospace; font-size: 10px; font-weight: 700; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; color: var(--wbm-blue); }
+
+.env-amiga .wbm-cursor { display: inline-block; width: 0.62em; height: 1.02em; background-color: var(--wbm-orange); animation: wbm-blink 1s steps(2, end) infinite; }
+
+.env-amiga .wbm-drawer { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 5px 8px; border: 1px solid var(--wbm-blue); border-radius: 0; background-color: #eef2f8; color: var(--wbm-black); font-family: "Amiga Pixel", "Courier New", monospace; font-size: 11px; font-weight: 700; line-height: 1.25; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-amiga .wbm-drawer:hover { background-color: #ffffff; color: var(--wbm-blue-deep); }
+
+.env-amiga .wbm-drawer.is-selected { background-color: var(--wbm-orange); background-image: linear-gradient(180deg, #ffb14d, #e27300); color: #1a1000; }
+
+.env-amiga .wbm-drawer-icon { display: inline-flex; flex: none; }
+
+.env-amiga .wbm-drawer-name { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+.env-amiga .wbm-drawer-size { flex: none; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; letter-spacing: 0.06em; }
+
+.env-amiga .wbm-window-note { margin: auto 0 0; padding-top: 8px; border-top: 1px solid #b8b8b8; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: #3a4c64; }
+
+.env-amiga .wbm-chassis { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; padding: 5px 12px; border: 2px solid var(--wbm-black); border-radius: 2px; background-color: var(--wbm-black); background-image: linear-gradient(180deg, #22252e 0%, #101218 100%); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); }
+
+.env-amiga .wbm-chassis-brand { font-family: "Amiga Pixel", "Courier New", monospace; font-size: 12px; font-weight: 900; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; }
+
+.env-amiga .wbm-chassis-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 700; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; color: #c8ccd4; }
+
+.env-amiga .env-hint { color: rgba(244, 244, 244, 0.82); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5px; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: none; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
+
+@keyframes wbm-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes wbm-dither-drift { 0% { background-position: 0 0; } 100% { background-position: 2px 2px; } }
+
+@keyframes wbm-window-in { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-amiga .wbm-grid, .env-amiga .wbm-cursor, .env-amiga .wbm-window { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .env-amiga .wbm-menu-btn, .env-amiga .env-store, .env-amiga .wbm-drawer { transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 700px) {
+  .env-amiga .wbm-room { align-content: start; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+  .env-amiga .wbm-screen { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .env-amiga .wbm-menu { height: auto; gap: 8px; padding: 10px 10px; }
+  .env-amiga .wbm-menu-head { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 2px 2px 8px; }
+  .env-amiga .wbm-wordmark { font-size: 16px; }
+  .env-amiga .wbm-menu-nav { flex-direction: row; gap: 6px; }
+  .env-amiga .wbm-menu-btn { flex: 1 1 0; min-width: 0; min-height: 58px; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 4px; text-align: center; }
+  .env-amiga .wbm-menu-copy { align-items: center; gap: 0; }
+  .env-amiga .wbm-menu-copy strong { font-size: 10px; letter-spacing: 0.01em; }
+  .env-amiga .wbm-menu-copy em { display: none; }
+  .env-amiga .wbm-menu-foot { flex-direction: row; align-items: center; justify-content: space-between; margin-top: 0; padding-top: 8px; gap: 4px 8px; }
+  .env-amiga .wbm-fine { display: none; }
+  .env-amiga .wbm-status { font-size: 8px; }
+  .env-amiga .wbm-topbar { min-height: 40px; padding: 4px 8px; gap: 6px; }
+  .env-amiga .wbm-topbar-left { gap: 7px; }
+  .env-amiga .wbm-top-item { font-size: 9px; }
+  .env-amiga .wbm-top-item::after { width: 6px; margin-left: 3px; }
+  .env-amiga .wbm-topbar-note { display: none; }
+  .env-amiga .env-store { min-height: 44px; min-width: 44px; padding: 0 8px; font-size: 8.5px; }
+  .env-amiga .wbm-status-side .env-clock { font-size: 10px; }
+  .env-amiga .wbm-window { margin: 8px 8px 10px; }
+  .env-amiga .wbm-window-bar { min-height: 28px; padding: 4px 9px; }
+  .env-amiga .wbm-window-title { font-size: 11px; }
+  .env-amiga .wbm-window-body { gap: 8px; padding: 10px; }
+  .env-amiga .wbm-icons { gap: 8px; padding-bottom: 8px; }
+  .env-amiga .wbm-icon-box { width: 40px; height: 38px; }
+  .env-amiga .wbm-prompt { font-size: 10px; padding: 6px 8px; }
+  .env-amiga .wbm-row { padding: 8px 9px; gap: 4px; }
+  .env-amiga .wbm-empty-title { font-size: 12px; }
+  .env-amiga .wbm-empty-sub { font-size: 9px; }
+  .env-amiga .wbm-drawer { min-height: 44px; font-size: 10px; }
+  .env-amiga .wbm-window-note { font-size: 8px; }
+  .env-amiga .wbm-chassis { min-height: 28px; padding: 4px 8px; }
+  .env-amiga .wbm-chassis-brand { font-size: 10px; }
+  .env-amiga .wbm-chassis-note { display: none; }
+  .env-amiga .env-hint { display: none; }
+}
