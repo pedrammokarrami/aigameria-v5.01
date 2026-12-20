@@ -71,6 +71,9 @@ jobs:
       - name: Build the expansion plan from the measured audit
         run: node scripts/playability/expansion-plan.mjs --out docs/game-playability --audit docs/game-playability/audit.json --catalog tests/playability/catalog.json --requirements apps/web/game-library/asset-requirements.js --plan tests/playability/expansion-plan.json
 
+      - name: Re-judge the rows so the checks see the new evidence
+        run: node scripts/playability/expansion-report.mjs --out docs/game-playability --audit docs/game-playability/audit.json --plan tests/playability/expansion-plan.json --catalog tests/playability/catalog.json --evidence apps/web/game-library/playability-audit.js
+
       - name: The plan agrees with the audit
         run: node --test tests/playability/expansion.test.mjs
 
@@ -127,6 +130,9 @@ jobs:
           cp plan-artifact/tests/playability/expansion-plan.json tests/playability/expansion-plan.json
           cp plan-artifact/apps/web/game-library/asset-requirements.js apps/web/game-library/asset-requirements.js
           cp plan-artifact/docs/game-playability/EXPANSION-PLAN.md docs/game-playability/EXPANSION-PLAN.md
+
+      - name: Re-judge the rows so the browser checks read the new evidence
+        run: node scripts/playability/expansion-report.mjs --out docs/game-playability --audit docs/game-playability/audit.json --plan tests/playability/expansion-plan.json --catalog tests/playability/catalog.json --evidence apps/web/game-library/playability-audit.js
 
       - name: Install Playwright and Chromium
         working-directory: tests/playability
