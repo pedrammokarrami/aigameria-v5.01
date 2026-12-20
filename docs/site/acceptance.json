@@ -1,16 +1,16 @@
 {
-  "ran": "2026-12-19T08:58:16.342Z",
-  "run": "50467475411",
+  "ran": "2026-12-20T11:23:11.530Z",
+  "run": "50609031877",
   "baseURL": "https://aigameria.com",
-  "passed": 39,
-  "failed": 0,
+  "passed": 57,
+  "failed": 162,
   "rows": [
     {
       "project": "desktop",
       "file": "api.live.spec.js",
       "title": "the games archive answers with the complete live list",
       "status": "passed",
-      "ms": 598,
+      "ms": 573,
       "attempts": 1,
       "error": ""
     },
@@ -19,7 +19,7 @@
       "file": "api.live.spec.js",
       "title": "the unified search returns real hits for a real query",
       "status": "passed",
-      "ms": 261,
+      "ms": 248,
       "attempts": 1,
       "error": ""
     },
@@ -28,7 +28,7 @@
       "file": "api.live.spec.js",
       "title": "social lounges, a lounge history and the open rooms answer honestly",
       "status": "passed",
-      "ms": 767,
+      "ms": 383,
       "attempts": 1,
       "error": ""
     },
@@ -37,7 +37,7 @@
       "file": "api.live.spec.js",
       "title": "clubs list and, when one exists, its detail and roster answer",
       "status": "passed",
-      "ms": 521,
+      "ms": 754,
       "attempts": 1,
       "error": ""
     },
@@ -46,7 +46,7 @@
       "file": "api.live.spec.js",
       "title": "the arena API and the competition adapter both answer with real matches",
       "status": "passed",
-      "ms": 538,
+      "ms": 507,
       "attempts": 1,
       "error": ""
     },
@@ -55,7 +55,7 @@
       "file": "api.live.spec.js",
       "title": "the storefront lists its real items with prices and totals",
       "status": "passed",
-      "ms": 192,
+      "ms": 181,
       "attempts": 1,
       "error": ""
     },
@@ -64,7 +64,7 @@
       "file": "api.live.spec.js",
       "title": "the account API validates without mutating production",
       "status": "passed",
-      "ms": 1158,
+      "ms": 1157,
       "attempts": 1,
       "error": ""
     },
@@ -73,7 +73,7 @@
       "file": "api.live.spec.js",
       "title": "the coach service is healthy, keyless and reachable through the site",
       "status": "passed",
-      "ms": 890,
+      "ms": 841,
       "attempts": 1,
       "error": ""
     },
@@ -82,7 +82,7 @@
       "file": "api.live.spec.js",
       "title": "the coach greeting answers itself in English and Persian, without upstream search",
       "status": "passed",
-      "ms": 690,
+      "ms": 650,
       "attempts": 1,
       "error": ""
     },
@@ -91,7 +91,7 @@
       "file": "api.live.spec.js",
       "title": "speech planning, voice validation and the real audio answer behave",
       "status": "passed",
-      "ms": 1720,
+      "ms": 1660,
       "attempts": 1,
       "error": ""
     },
@@ -100,34 +100,844 @@
       "file": "api.live.spec.js",
       "title": "every deployed script, stylesheet, film and catalog is served with its real type",
       "status": "passed",
-      "ms": 12114,
+      "ms": 11493,
       "attempts": 1,
       "error": ""
     },
     {
       "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the creation workspace speaks the language of an AI gaming agent",
+      "status": "failed",
+      "ms": 18232,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the creation workspace speaks the language of an AI gaming agent",
+      "status": "failed",
+      "ms": 18832,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the creation workspace speaks the language of an AI gaming agent",
+      "status": "failed",
+      "ms": 18864,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the creation workspace speaks the language of an AI gaming agent",
+      "status": "failed",
+      "ms": 18223,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the preview fills the viewport, scrolls itself and expands",
+      "status": "failed",
+      "ms": 18644,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the preview fills the viewport, scrolls itself and expands",
+      "status": "failed",
+      "ms": 18797,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the preview fills the viewport, scrolls itself and expands",
+      "status": "failed",
+      "ms": 18774,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the preview fills the viewport, scrolls itself and expands",
+      "status": "failed",
+      "ms": 18205,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a FIFA football tactics editor draws the pitch, eleven players and live controls",
+      "status": "failed",
+      "ms": 18259,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a FIFA football tactics editor draws the pitch, eleven players and live controls",
+      "status": "failed",
+      "ms": 18758,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a FIFA football tactics editor draws the pitch, eleven players and live controls",
+      "status": "failed",
+      "ms": 18679,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a FIFA football tactics editor draws the pitch, eleven players and live controls",
+      "status": "failed",
+      "ms": 18277,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a GTA-inspired pause menu opens its panes, toggles settings and resumes",
+      "status": "failed",
+      "ms": 18122,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a GTA-inspired pause menu opens its panes, toggles settings and resumes",
+      "status": "failed",
+      "ms": 19085,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a GTA-inspired pause menu opens its panes, toggles settings and resumes",
+      "status": "failed",
+      "ms": 18769,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a GTA-inspired pause menu opens its panes, toggles settings and resumes",
+      "status": "failed",
+      "ms": 18272,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Need for Speed racing garage upgrades, repaints and test-drives the car",
+      "status": "failed",
+      "ms": 18375,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Need for Speed racing garage upgrades, repaints and test-drives the car",
+      "status": "failed",
+      "ms": 18862,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Need for Speed racing garage upgrades, repaints and test-drives the car",
+      "status": "failed",
+      "ms": 18992,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Need for Speed racing garage upgrades, repaints and test-drives the car",
+      "status": "failed",
+      "ms": 18920,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Counter-Strike tactical map selects callouts, plays a lineup and shows the coach",
+      "status": "failed",
+      "ms": 18001,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Counter-Strike tactical map selects callouts, plays a lineup and shows the coach",
+      "status": "failed",
+      "ms": 18911,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Counter-Strike tactical map selects callouts, plays a lineup and shows the coach",
+      "status": "failed",
+      "ms": 18852,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Counter-Strike tactical map selects callouts, plays a lineup and shows the coach",
+      "status": "failed",
+      "ms": 18194,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Tomb Raider inventory filters categories, equips items and rests at camp",
+      "status": "failed",
+      "ms": 18416,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Tomb Raider inventory filters categories, equips items and rests at camp",
+      "status": "failed",
+      "ms": 18781,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Tomb Raider inventory filters categories, equips items and rests at camp",
+      "status": "failed",
+      "ms": 18746,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Tomb Raider inventory filters categories, equips items and rests at camp",
+      "status": "failed",
+      "ms": 18188,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Max Payne-inspired game menu navigates, toggles bullet time and loads a chapter",
+      "status": "failed",
+      "ms": 18533,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Max Payne-inspired game menu navigates, toggles bullet time and loads a chapter",
+      "status": "failed",
+      "ms": 18758,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Max Payne-inspired game menu navigates, toggles bullet time and loads a chapter",
+      "status": "failed",
+      "ms": 18630,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a Max Payne-inspired game menu navigates, toggles bullet time and loads a chapter",
+      "status": "failed",
+      "ms": 18242,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a modern responsive gaming website filters games and opens a play dialog",
+      "status": "failed",
+      "ms": 18160,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a modern responsive gaming website filters games and opens a play dialog",
+      "status": "failed",
+      "ms": 19095,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a modern responsive gaming website filters games and opens a play dialog",
+      "status": "failed",
+      "ms": 18851,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a modern responsive gaming website filters games and opens a play dialog",
+      "status": "failed",
+      "ms": 17977,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a game tactics interface draws a grid battlefield and moves a unit",
+      "status": "failed",
+      "ms": 18050,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a game tactics interface draws a grid battlefield and moves a unit",
+      "status": "failed",
+      "ms": 18845,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a game tactics interface draws a grid battlefield and moves a unit",
+      "status": "failed",
+      "ms": 18942,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a game tactics interface draws a grid battlefield and moves a unit",
+      "status": "failed",
+      "ms": 18222,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "an image prompt becomes an illustrated poster that can be recoloured",
+      "status": "failed",
+      "ms": 18047,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "an image prompt becomes an illustrated poster that can be recoloured",
+      "status": "failed",
+      "ms": 18821,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "an image prompt becomes an illustrated poster that can be recoloured",
+      "status": "failed",
+      "ms": 18661,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "an image prompt becomes an illustrated poster that can be recoloured",
+      "status": "failed",
+      "ms": 18294,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the Persian creation is right-to-left inside the same large preview",
+      "status": "failed",
+      "ms": 18628,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the Persian creation is right-to-left inside the same large preview",
+      "status": "failed",
+      "ms": 18612,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the Persian creation is right-to-left inside the same large preview",
+      "status": "failed",
+      "ms": 18968,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "the Persian creation is right-to-left inside the same large preview",
+      "status": "failed",
+      "ms": 18231,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a shooter tactics request becomes a Tactical Analysis board with routes",
+      "status": "failed",
+      "ms": 18593,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a shooter tactics request becomes a Tactical Analysis board with routes",
+      "status": "failed",
+      "ms": 19340,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a shooter tactics request becomes a Tactical Analysis board with routes",
+      "status": "failed",
+      "ms": 18510,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a shooter tactics request becomes a Tactical Analysis board with routes",
+      "status": "failed",
+      "ms": 18308,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a map and attack-route request opens the Tactical Analysis routes",
+      "status": "failed",
+      "ms": 18528,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a map and attack-route request opens the Tactical Analysis routes",
+      "status": "failed",
+      "ms": 18806,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a map and attack-route request opens the Tactical Analysis routes",
+      "status": "failed",
+      "ms": 18342,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a map and attack-route request opens the Tactical Analysis routes",
+      "status": "failed",
+      "ms": 18233,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a weapon analysis request becomes a Weapon Intelligence panel",
+      "status": "failed",
+      "ms": 18235,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a weapon analysis request becomes a Weapon Intelligence panel",
+      "status": "failed",
+      "ms": 19303,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a weapon analysis request becomes a Weapon Intelligence panel",
+      "status": "failed",
+      "ms": 18948,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a weapon analysis request becomes a Weapon Intelligence panel",
+      "status": "failed",
+      "ms": 18229,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a character guide request becomes a Character Profile with strengths and weaknesses",
+      "status": "failed",
+      "ms": 18442,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a character guide request becomes a Character Profile with strengths and weaknesses",
+      "status": "failed",
+      "ms": 19022,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a character guide request becomes a Character Profile with strengths and weaknesses",
+      "status": "failed",
+      "ms": 18407,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a character guide request becomes a Character Profile with strengths and weaknesses",
+      "status": "failed",
+      "ms": 18251,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a sports game strategy request becomes a Strategy Blueprint map",
+      "status": "failed",
+      "ms": 18380,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a sports game strategy request becomes a Strategy Blueprint map",
+      "status": "failed",
+      "ms": 18767,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a sports game strategy request becomes a Strategy Blueprint map",
+      "status": "failed",
+      "ms": 18375,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a sports game strategy request becomes a Strategy Blueprint map",
+      "status": "failed",
+      "ms": 18245,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a mission guide request becomes a Mission Intelligence briefing",
+      "status": "failed",
+      "ms": 18503,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a mission guide request becomes a Mission Intelligence briefing",
+      "status": "failed",
+      "ms": 18751,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a mission guide request becomes a Mission Intelligence briefing",
+      "status": "failed",
+      "ms": 18399,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a mission guide request becomes a Mission Intelligence briefing",
+      "status": "failed",
+      "ms": 17969,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a game comparison request becomes a Gaming Comparison with a live verdict",
+      "status": "failed",
+      "ms": 18600,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a game comparison request becomes a Gaming Comparison with a live verdict",
+      "status": "failed",
+      "ms": 18692,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a game comparison request becomes a Gaming Comparison with a live verdict",
+      "status": "failed",
+      "ms": 18653,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a game comparison request becomes a Gaming Comparison with a live verdict",
+      "status": "failed",
+      "ms": 17953,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a tutorial request becomes an Interactive Tutorial with visual steps",
+      "status": "failed",
+      "ms": 18304,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a tutorial request becomes an Interactive Tutorial with visual steps",
+      "status": "failed",
+      "ms": 18729,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a tutorial request becomes an Interactive Tutorial with visual steps",
+      "status": "failed",
+      "ms": 18902,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a tutorial request becomes an Interactive Tutorial with visual steps",
+      "status": "failed",
+      "ms": 17985,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a recognised game tints the intelligence output with its own palette",
+      "status": "failed",
+      "ms": 18127,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a recognised game tints the intelligence output with its own palette",
+      "status": "failed",
+      "ms": 18868,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a recognised game tints the intelligence output with its own palette",
+      "status": "failed",
+      "ms": 18751,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a recognised game tints the intelligence output with its own palette",
+      "status": "failed",
+      "ms": 18238,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator(':root')\nExpected pattern: \u001b[32m/Petros/\u001b[39m\nReceived string:  \u001b[31m\"AIGAMERIA — One World of Working Rooms\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveTitle with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    19 × locator resolved to <html lang=\"en\" class=\"has-js reveal-active booted\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"AIGAMERIA — One World of Working Rooms\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a photo of the game is analysed before the answer and used in it",
+      "status": "failed",
+      "ms": 18112,
+      "attempts": 2,
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"creation-core\"]')\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a photo of the game is analysed before the answer and used in it",
+      "status": "failed",
+      "ms": 18820,
+      "attempts": 2,
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"creation-core\"]')\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a photo of the game is analysed before the answer and used in it",
+      "status": "failed",
+      "ms": 18294,
+      "attempts": 2,
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"creation-core\"]')\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.coach.live.spec.js",
+      "title": "a photo of the game is analysed before the answer and used in it",
+      "status": "failed",
+      "ms": 18248,
+      "attempts": 2,
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"creation-core\"]')\u001b[22m\n"
+    },
+    {
+      "project": "desktop",
       "file": "frontend.live.spec.js",
       "title": "Petros AI core loads, takes a message and shows the real answer",
-      "status": "passed",
-      "ms": 6590,
-      "attempts": 1,
-      "error": ""
+      "status": "failed",
+      "ms": 18377,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('a.console-entry')\nExpected string: \u001b[32m\"./console\u001b[7m-tv\u001b[27m.html\"\u001b[39m\nReceived string: \u001b[31m\"./console.html\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveAttribute with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('a.console-entry')\u001b[22m\n\u001b[2m    18 × locator resolved to <a class=\"console-entry\" href=\"./console.html\" title=\"Universal Console Wall\" aria-label=\"Open the Universal Console Wall\">…</a>\u001b[22m\n\u001b[2m       - unexpected value \"./console.html\"\u001b[22m\n"
     },
     {
       "project": "iphone-15-pro-max",
       "file": "frontend.live.spec.js",
       "title": "Petros AI core loads, takes a message and shows the real answer",
-      "status": "passed",
-      "ms": 7459,
-      "attempts": 1,
-      "error": ""
+      "status": "failed",
+      "ms": 18869,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('a.console-entry')\nExpected string: \u001b[32m\"./console\u001b[7m-tv\u001b[27m.html\"\u001b[39m\nReceived string: \u001b[31m\"./console.html\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveAttribute with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('a.console-entry')\u001b[22m\n\u001b[2m    18 × locator resolved to <a class=\"console-entry\" href=\"./console.html\" title=\"Universal Console Wall\" aria-label=\"Open the Universal Console Wall\">…</a>\u001b[22m\n\u001b[2m       - unexpected value \"./console.html\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.live.spec.js",
+      "title": "Petros AI core loads, takes a message and shows the real answer",
+      "status": "failed",
+      "ms": 18509,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('a.console-entry')\nExpected string: \u001b[32m\"./console\u001b[7m-tv\u001b[27m.html\"\u001b[39m\nReceived string: \u001b[31m\"./console.html\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveAttribute with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('a.console-entry')\u001b[22m\n\u001b[2m    18 × locator resolved to <a class=\"console-entry\" href=\"./console.html\" title=\"Universal Console Wall\" aria-label=\"Open the Universal Console Wall\">…</a>\u001b[22m\n\u001b[2m       - unexpected value \"./console.html\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.live.spec.js",
+      "title": "Petros AI core loads, takes a message and shows the real answer",
+      "status": "failed",
+      "ms": 17416,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('#stage canvas')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveCount with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#stage canvas')\u001b[22m\n\u001b[2m    19 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
     },
     {
       "project": "desktop",
       "file": "frontend.live.spec.js",
       "title": "the Console Wall loads its makers, consoles and real game search",
       "status": "passed",
-      "ms": 4356,
+      "ms": 3856,
       "attempts": 1,
       "error": ""
     },
@@ -136,16 +946,34 @@
       "file": "frontend.live.spec.js",
       "title": "the Console Wall loads its makers, consoles and real game search",
       "status": "passed",
-      "ms": 4218,
+      "ms": 4146,
       "attempts": 1,
       "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.live.spec.js",
+      "title": "the Console Wall loads its makers, consoles and real game search",
+      "status": "passed",
+      "ms": 3897,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.live.spec.js",
+      "title": "the Console Wall loads its makers, consoles and real game search",
+      "status": "failed",
+      "ms": 17564,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.wall[data-screen=\"makers\"]')\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.wall[data-screen=\"makers\"]')\u001b[22m\n"
     },
     {
       "project": "desktop",
       "file": "frontend.live.spec.js",
       "title": "Console TV chooses a maker, shows its consoles and goes back",
       "status": "passed",
-      "ms": 2535,
+      "ms": 2987,
       "attempts": 1,
       "error": ""
     },
@@ -154,16 +982,34 @@
       "file": "frontend.live.spec.js",
       "title": "Console TV chooses a maker, shows its consoles and goes back",
       "status": "passed",
-      "ms": 2732,
+      "ms": 3274,
       "attempts": 1,
       "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.live.spec.js",
+      "title": "Console TV chooses a maker, shows its consoles and goes back",
+      "status": "passed",
+      "ms": 2946,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.live.spec.js",
+      "title": "Console TV chooses a maker, shows its consoles and goes back",
+      "status": "failed",
+      "ms": 17327,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.tv-card').first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.tv-card').first()\u001b[22m\n"
     },
     {
       "project": "desktop",
       "file": "frontend.live.spec.js",
       "title": "the Sound Test Lab reads the catalog and lists real consoles",
       "status": "passed",
-      "ms": 2485,
+      "ms": 2573,
       "attempts": 1,
       "error": ""
     },
@@ -172,25 +1018,97 @@
       "file": "frontend.live.spec.js",
       "title": "the Sound Test Lab reads the catalog and lists real consoles",
       "status": "passed",
-      "ms": 2293,
+      "ms": 2466,
       "attempts": 1,
       "error": ""
     },
     {
+      "project": "pixel-7",
+      "file": "frontend.live.spec.js",
+      "title": "the Sound Test Lab reads the catalog and lists real consoles",
+      "status": "passed",
+      "ms": 2063,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.live.spec.js",
+      "title": "the Sound Test Lab reads the catalog and lists real consoles",
+      "status": "failed",
+      "ms": 16842,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('#status')\nExpected string: \u001b[32m\"Read\u001b[7my ·\u001b[27m\"\u001b[39m\nReceived string: \u001b[31m\"Read\u001b[7ming the sound library…\u001b[27m\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toContainText with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#status')\u001b[22m\n\u001b[2m    19 × locator resolved to <div id=\"status\" class=\"status\">Reading the sound library…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Reading the sound library…\"\u001b[22m\n"
+    },
+    {
       "project": "desktop",
       "file": "frontend.live.spec.js",
-      "title": "the Coach room loads its world controls and the live 3D stage",
+      "title": "the Coach page wakes the core, opens the workspace and previews the creation",
       "status": "passed",
-      "ms": 30278,
+      "ms": 6338,
       "attempts": 1,
       "error": ""
     },
     {
       "project": "iphone-15-pro-max",
       "file": "frontend.live.spec.js",
-      "title": "the Coach room loads its world controls and the live 3D stage",
+      "title": "the Coach page wakes the core, opens the workspace and previews the creation",
       "status": "passed",
-      "ms": 27863,
+      "ms": 7566,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.live.spec.js",
+      "title": "the Coach page wakes the core, opens the workspace and previews the creation",
+      "status": "passed",
+      "ms": 7162,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.live.spec.js",
+      "title": "the Coach page wakes the core, opens the workspace and previews the creation",
+      "status": "passed",
+      "ms": 8431,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop",
+      "file": "frontend.live.spec.js",
+      "title": "the Coach page creates and previews a Persian creation",
+      "status": "passed",
+      "ms": 5065,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "frontend.live.spec.js",
+      "title": "the Coach page creates and previews a Persian creation",
+      "status": "passed",
+      "ms": 6663,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.live.spec.js",
+      "title": "the Coach page creates and previews a Persian creation",
+      "status": "passed",
+      "ms": 6289,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.live.spec.js",
+      "title": "the Coach page creates and previews a Persian creation",
+      "status": "passed",
+      "ms": 5834,
       "attempts": 1,
       "error": ""
     },
@@ -199,7 +1117,7 @@
       "file": "frontend.live.spec.js",
       "title": "Social loads real lounges, opens a room and switches every tab",
       "status": "passed",
-      "ms": 6003,
+      "ms": 3298,
       "attempts": 1,
       "error": ""
     },
@@ -208,16 +1126,34 @@
       "file": "frontend.live.spec.js",
       "title": "Social loads real lounges, opens a room and switches every tab",
       "status": "passed",
-      "ms": 5437,
+      "ms": 4533,
       "attempts": 1,
       "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.live.spec.js",
+      "title": "Social loads real lounges, opens a room and switches every tab",
+      "status": "passed",
+      "ms": 3438,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.live.spec.js",
+      "title": "Social loads real lounges, opens a room and switches every tab",
+      "status": "failed",
+      "ms": 19665,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('#view')\nExpected string: \u001b[32m\"Sign in at the hub to keep your \u001b[7mfollowers here.\u001b[27m\"\u001b[39m\nReceived string: \u001b[31m\"Sign in at the hub to keep your \u001b[7mnotifications here.Sign in at the hub\u001b[27m\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toContainText with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#view')\u001b[22m\n\u001b[2m    19 × locator resolved to <main id=\"view\" class=\"view\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"Sign in at the hub to keep your notifications here.Sign in at the hub\"\u001b[22m\n"
     },
     {
       "project": "desktop",
       "file": "frontend.live.spec.js",
       "title": "the Competitive Arena shows five worlds and its real match center",
       "status": "passed",
-      "ms": 5120,
+      "ms": 4632,
       "attempts": 1,
       "error": ""
     },
@@ -226,16 +1162,34 @@
       "file": "frontend.live.spec.js",
       "title": "the Competitive Arena shows five worlds and its real match center",
       "status": "passed",
-      "ms": 5461,
+      "ms": 4931,
       "attempts": 1,
       "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.live.spec.js",
+      "title": "the Competitive Arena shows five worlds and its real match center",
+      "status": "passed",
+      "ms": 5402,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.live.spec.js",
+      "title": "the Competitive Arena shows five worlds and its real match center",
+      "status": "failed",
+      "ms": 5898,
+      "attempts": 2,
+      "error": "Error: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  WebGL creation failed: \n* AllowWebgl2:false restricts context creation on this system. ()\nTHREE.WebGLRenderer: A WebGL context could not be created. Reason:  WebGL creation failed: \n* AllowWebgl2:false restricts context creation on this system. ()\nTHREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"THREE.WebGLRenderer: A WebGL context could not be created. Reason:  WebGL creation failed: \u001b[39m\n\u001b[31m+ * AllowWebgl2:false restricts context creation on this system. ()\",\u001b[39m\n\u001b[31m+   \"THREE.WebGLRenderer: A WebGL context could not be created. Reason:  WebGL creation failed: \u001b[39m\n\u001b[31m+ * AllowWebgl2:false restricts context creation on this system. ()\",\u001b[39m\n\u001b[31m+   \"THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
     },
     {
       "project": "desktop",
       "file": "frontend.live.spec.js",
       "title": "the Level game loads Three.js, its art and its HUD",
       "status": "passed",
-      "ms": 5545,
+      "ms": 4898,
       "attempts": 1,
       "error": ""
     },
@@ -244,16 +1198,34 @@
       "file": "frontend.live.spec.js",
       "title": "the Level game loads Three.js, its art and its HUD",
       "status": "passed",
-      "ms": 6035,
+      "ms": 6299,
       "attempts": 1,
       "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.live.spec.js",
+      "title": "the Level game loads Three.js, its art and its HUD",
+      "status": "passed",
+      "ms": 5756,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.live.spec.js",
+      "title": "the Level game loads Three.js, its art and its HUD",
+      "status": "failed",
+      "ms": 19136,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('canvas').first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('canvas').first()\u001b[22m\n"
     },
     {
       "project": "desktop",
       "file": "frontend.live.spec.js",
       "title": "the social chat address resolves to the live social app",
       "status": "passed",
-      "ms": 1061,
+      "ms": 1088,
       "attempts": 1,
       "error": ""
     },
@@ -262,7 +1234,25 @@
       "file": "frontend.live.spec.js",
       "title": "the social chat address resolves to the live social app",
       "status": "passed",
-      "ms": 1737,
+      "ms": 1934,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "frontend.live.spec.js",
+      "title": "the social chat address resolves to the live social app",
+      "status": "passed",
+      "ms": 1355,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "frontend.live.spec.js",
+      "title": "the social chat address resolves to the live social app",
+      "status": "passed",
+      "ms": 2176,
       "attempts": 1,
       "error": ""
     },
@@ -270,26 +1260,53 @@
       "project": "desktop",
       "file": "homepage.live.spec.js",
       "title": "the nine rooms, the live archive and the facts strip are real",
-      "status": "passed",
-      "ms": 3791,
-      "attempts": 1,
-      "error": ""
+      "status": "failed",
+      "ms": 19054,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('.mod[data-app=\"console\"]')\nExpected string: \u001b[32m\"/ai/console\u001b[7m-tv\u001b[27m.html\"\u001b[39m\nReceived string: \u001b[31m\"/ai/console.html\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveAttribute with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.mod[data-app=\"console\"]')\u001b[22m\n\u001b[2m    19 × locator resolved to <a data-size=\"2\" data-rank=\"2\" data-span=\"7x2\" data-locked=\"0\" data-recent=\"0\" class=\"mod is-in\" data-app=\"console\" href=\"/ai/console.html\" aria-label=\"Enter the consoles — Console\">…</a>\u001b[22m\n\u001b[2m       - unexpected value \"/ai/console.html\"\u001b[22m\n"
     },
     {
       "project": "iphone-15-pro-max",
       "file": "homepage.live.spec.js",
       "title": "the nine rooms, the live archive and the facts strip are real",
-      "status": "passed",
-      "ms": 4651,
-      "attempts": 1,
-      "error": ""
+      "status": "failed",
+      "ms": 19329,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('.mod[data-app=\"console\"]')\nExpected string: \u001b[32m\"/ai/console\u001b[7m-tv\u001b[27m.html\"\u001b[39m\nReceived string: \u001b[31m\"/ai/console.html\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveAttribute with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.mod[data-app=\"console\"]')\u001b[22m\n\u001b[2m    19 × locator resolved to <a class=\"mod\" data-size=\"2\" data-rank=\"2\" data-span=\"2x2\" data-locked=\"0\" data-recent=\"0\" data-app=\"console\" href=\"/ai/console.html\" aria-label=\"Enter the consoles — Console\">…</a>\u001b[22m\n\u001b[2m       - unexpected value \"/ai/console.html\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "homepage.live.spec.js",
+      "title": "the nine rooms, the live archive and the facts strip are real",
+      "status": "failed",
+      "ms": 18890,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('.mod[data-app=\"console\"]')\nExpected string: \u001b[32m\"/ai/console\u001b[7m-tv\u001b[27m.html\"\u001b[39m\nReceived string: \u001b[31m\"/ai/console.html\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveAttribute with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.mod[data-app=\"console\"]')\u001b[22m\n\u001b[2m    19 × locator resolved to <a class=\"mod\" data-size=\"2\" data-rank=\"2\" data-span=\"2x2\" data-locked=\"0\" data-recent=\"0\" data-app=\"console\" href=\"/ai/console.html\" aria-label=\"Enter the consoles — Console\">…</a>\u001b[22m\n\u001b[2m       - unexpected value \"/ai/console.html\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "homepage.live.spec.js",
+      "title": "the nine rooms, the live archive and the facts strip are real",
+      "status": "failed",
+      "ms": 3855,
+      "attempts": 2,
+      "error": "Error: GET https://aigameria.com/media/story-bg.mp4 NS_ERROR_PARSED_DATA_CACHED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"GET https://aigameria.com/media/story-bg.mp4 NS_ERROR_PARSED_DATA_CACHED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "homepage.live.spec.js",
+      "title": "the nine rooms, the live archive and the facts strip are real",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
     },
     {
       "project": "desktop",
       "file": "homepage.live.spec.js",
       "title": "the archive search narrows games and the header search reaches every room",
       "status": "passed",
-      "ms": 4420,
+      "ms": 4983,
       "attempts": 1,
       "error": ""
     },
@@ -298,34 +1315,88 @@
       "file": "homepage.live.spec.js",
       "title": "the archive search narrows games and the header search reaches every room",
       "status": "passed",
-      "ms": 4137,
+      "ms": 4622,
       "attempts": 1,
       "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "homepage.live.spec.js",
+      "title": "the archive search narrows games and the header search reaches every room",
+      "status": "failed",
+      "ms": 16888,
+      "attempts": 2,
+      "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded."
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "homepage.live.spec.js",
+      "title": "the archive search narrows games and the header search reaches every room",
+      "status": "failed",
+      "ms": 7170,
+      "attempts": 2,
+      "error": "Error: GET https://aigameria.com/media/story-bg.mp4 NS_ERROR_PARSED_DATA_CACHED\nGET https://aigameria.com/media/sport-bg.mp4 NS_ERROR_PARSED_DATA_CACHED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"GET https://aigameria.com/media/story-bg.mp4 NS_ERROR_PARSED_DATA_CACHED\",\u001b[39m\n\u001b[31m+   \"GET https://aigameria.com/media/sport-bg.mp4 NS_ERROR_PARSED_DATA_CACHED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "homepage.live.spec.js",
+      "title": "the archive search narrows games and the header search reaches every room",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
     },
     {
       "project": "desktop",
       "file": "homepage.live.spec.js",
       "title": "a guest meets the sign-in gate, the Game Sub panel and the profile door",
-      "status": "passed",
-      "ms": 6397,
-      "attempts": 1,
-      "error": ""
+      "status": "failed",
+      "ms": 21618,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('#ag-sub')\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#ag-sub')\u001b[22m\n"
     },
     {
       "project": "iphone-15-pro-max",
       "file": "homepage.live.spec.js",
       "title": "a guest meets the sign-in gate, the Game Sub panel and the profile door",
-      "status": "passed",
-      "ms": 7329,
-      "attempts": 1,
-      "error": ""
+      "status": "failed",
+      "ms": 21690,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('#ag-sub')\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#ag-sub')\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "homepage.live.spec.js",
+      "title": "a guest meets the sign-in gate, the Game Sub panel and the profile door",
+      "status": "failed",
+      "ms": 17294,
+      "attempts": 2,
+      "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded."
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "homepage.live.spec.js",
+      "title": "a guest meets the sign-in gate, the Game Sub panel and the profile door",
+      "status": "failed",
+      "ms": 11294,
+      "attempts": 2,
+      "error": "Error: [JavaScript Error: \"downloadable font: download failed (font-family: \"Press Start 2P\" style:normal weight:400 stretch:100 src index:0): status=2147746065 source: https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2\"]\n[JavaScript Error: \"Failed to load ‘’. A ServiceWorker intercepted the request and encountered an unexpected error.\" {file: \"https://aigameria.com/sw.js\" line: 43}]\n[JavaScript Error: \"None of the “sha512” hashes in the integrity attribute match the content of the subresource. The computed hash is “z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==”.\" {file: \"https://aigameria.com/level/index.html\" line: 0}]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"[JavaScript Error: \\\"downloadable font: download failed (font-family: \\\"Press Start 2P\\\" style:normal weight:400 stretch:100 src index:0): status=2147746065 source: https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2\\\"]\",\u001b[39m\n\u001b[31m+   \"[JavaScript Error: \\\"Failed to load ‘’. A ServiceWorker intercepted the request and encountered an unexpected error.\\\" {file: \\\"https://aigameria.com/sw.js\\\" line: 43}]\",\u001b[39m\n\u001b[31m+   \"[JavaScript Error: \\\"None of the “sha512” hashes in the integrity attribute match the content of the subresource. The computed hash is “z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==”.\\\" {file: \\\"https://aigameria.com/level/index.html\\\" line: 0}]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "homepage.live.spec.js",
+      "title": "a guest meets the sign-in gate, the Game Sub panel and the profile door",
+      "status": "failed",
+      "ms": 5,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
     },
     {
       "project": "desktop",
       "file": "homepage.live.spec.js",
       "title": "the layout re-packs by width and a phone never scrolls sideways",
       "status": "passed",
-      "ms": 2068,
+      "ms": 2395,
       "attempts": 1,
       "error": ""
     },
@@ -334,16 +1405,43 @@
       "file": "homepage.live.spec.js",
       "title": "the layout re-packs by width and a phone never scrolls sideways",
       "status": "passed",
-      "ms": 2999,
+      "ms": 2678,
       "attempts": 1,
       "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "homepage.live.spec.js",
+      "title": "the layout re-packs by width and a phone never scrolls sideways",
+      "status": "passed",
+      "ms": 3682,
+      "attempts": 2,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "homepage.live.spec.js",
+      "title": "the layout re-packs by width and a phone never scrolls sideways",
+      "status": "failed",
+      "ms": 3234,
+      "attempts": 2,
+      "error": "Error: GET https://aigameria.com/media/story-bg.mp4 NS_ERROR_PARSED_DATA_CACHED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"GET https://aigameria.com/media/story-bg.mp4 NS_ERROR_PARSED_DATA_CACHED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "homepage.live.spec.js",
+      "title": "the layout re-packs by width and a phone never scrolls sideways",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
     },
     {
       "project": "desktop",
       "file": "homepage.live.spec.js",
       "title": "the live page is pictured as it is served",
       "status": "passed",
-      "ms": 11517,
+      "ms": 9510,
       "attempts": 1,
       "error": ""
     },
@@ -352,9 +1450,531 @@
       "file": "homepage.live.spec.js",
       "title": "the live page is pictured as it is served",
       "status": "passed",
-      "ms": 11961,
+      "ms": 12403,
       "attempts": 1,
       "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "homepage.live.spec.js",
+      "title": "the live page is pictured as it is served",
+      "status": "passed",
+      "ms": 11875,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "homepage.live.spec.js",
+      "title": "the live page is pictured as it is served",
+      "status": "failed",
+      "ms": 12801,
+      "attempts": 2,
+      "error": "Error: GET https://aigameria.com/media/story-bg.mp4 NS_ERROR_PARSED_DATA_CACHED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"GET https://aigameria.com/media/story-bg.mp4 NS_ERROR_PARSED_DATA_CACHED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "homepage.live.spec.js",
+      "title": "the live page is pictured as it is served",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "every suggestion card in the header search is actually visible",
+      "status": "failed",
+      "ms": 18324,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('#agc-sheet').locator('.agc-type-petros .agc-card')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveCount with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#agc-sheet').locator('.agc-type-petros .agc-card')\u001b[22m\n\u001b[2m    19 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "every suggestion card in the header search is actually visible",
+      "status": "failed",
+      "ms": 19036,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('#agc-sheet').locator('.agc-type-petros .agc-card')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveCount with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#agc-sheet').locator('.agc-type-petros .agc-card')\u001b[22m\n\u001b[2m    19 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "every suggestion card in the header search is actually visible",
+      "status": "failed",
+      "ms": 18706,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('#agc-sheet').locator('.agc-type-petros .agc-card')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveCount with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#agc-sheet').locator('.agc-type-petros .agc-card')\u001b[22m\n\u001b[2m    19 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "every suggestion card in the header search is actually visible",
+      "status": "failed",
+      "ms": 18556,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('#agc-sheet').locator('.agc-type-petros .agc-card')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nCall log:\n\u001b[2m  - expect.toHaveCount with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#agc-sheet').locator('.agc-type-petros .agc-card')\u001b[22m\n\u001b[2m    19 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "every suggestion card in the header search is actually visible",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "the homepage boot line is gone once the page has loaded",
+      "status": "passed",
+      "ms": 4135,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "the homepage boot line is gone once the page has loaded",
+      "status": "passed",
+      "ms": 4285,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "the homepage boot line is gone once the page has loaded",
+      "status": "passed",
+      "ms": 3405,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "the homepage boot line is gone once the page has loaded",
+      "status": "passed",
+      "ms": 3100,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "the homepage boot line is gone once the page has loaded",
+      "status": "failed",
+      "ms": 5,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "the game archive holds no duplicate game titles",
+      "status": "failed",
+      "ms": 522,
+      "attempts": 2,
+      "error": "Error: no title appears twice\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"crusader-kings-3 / crusader-kings-iii\",\u001b[39m\n\u001b[31m+   \"dota-2 / dota2\",\u001b[39m\n\u001b[31m+   \"hearts-of-iron-4 / hearts-of-iron-iv\",\u001b[39m\n\u001b[31m+   \"kingdom-come-2 / kingdom-come-deliverance-2\",\u001b[39m\n\u001b[31m+   \"kingdom-come-2 / kingdom-come-deliverance-ii\",\u001b[39m\n\u001b[31m+   \"total-war-warhammer-3 / total-war-warhammer-iii\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "the game archive holds no duplicate game titles",
+      "status": "failed",
+      "ms": 532,
+      "attempts": 2,
+      "error": "Error: no title appears twice\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"crusader-kings-3 / crusader-kings-iii\",\u001b[39m\n\u001b[31m+   \"dota-2 / dota2\",\u001b[39m\n\u001b[31m+   \"hearts-of-iron-4 / hearts-of-iron-iv\",\u001b[39m\n\u001b[31m+   \"kingdom-come-2 / kingdom-come-deliverance-2\",\u001b[39m\n\u001b[31m+   \"kingdom-come-2 / kingdom-come-deliverance-ii\",\u001b[39m\n\u001b[31m+   \"total-war-warhammer-3 / total-war-warhammer-iii\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "the game archive holds no duplicate game titles",
+      "status": "failed",
+      "ms": 509,
+      "attempts": 2,
+      "error": "Error: no title appears twice\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"crusader-kings-3 / crusader-kings-iii\",\u001b[39m\n\u001b[31m+   \"dota-2 / dota2\",\u001b[39m\n\u001b[31m+   \"hearts-of-iron-4 / hearts-of-iron-iv\",\u001b[39m\n\u001b[31m+   \"kingdom-come-2 / kingdom-come-deliverance-2\",\u001b[39m\n\u001b[31m+   \"kingdom-come-2 / kingdom-come-deliverance-ii\",\u001b[39m\n\u001b[31m+   \"total-war-warhammer-3 / total-war-warhammer-iii\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "the game archive holds no duplicate game titles",
+      "status": "failed",
+      "ms": 556,
+      "attempts": 2,
+      "error": "Error: no title appears twice\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"crusader-kings-3 / crusader-kings-iii\",\u001b[39m\n\u001b[31m+   \"dota-2 / dota2\",\u001b[39m\n\u001b[31m+   \"hearts-of-iron-4 / hearts-of-iron-iv\",\u001b[39m\n\u001b[31m+   \"kingdom-come-2 / kingdom-come-deliverance-2\",\u001b[39m\n\u001b[31m+   \"kingdom-come-2 / kingdom-come-deliverance-ii\",\u001b[39m\n\u001b[31m+   \"total-war-warhammer-3 / total-war-warhammer-iii\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "the game archive holds no duplicate game titles",
+      "status": "failed",
+      "ms": 287,
+      "attempts": 2,
+      "error": "Error: no title appears twice\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"crusader-kings-3 / crusader-kings-iii\",\u001b[39m\n\u001b[31m+   \"dota-2 / dota2\",\u001b[39m\n\u001b[31m+   \"hearts-of-iron-4 / hearts-of-iron-iv\",\u001b[39m\n\u001b[31m+   \"kingdom-come-2 / kingdom-come-deliverance-2\",\u001b[39m\n\u001b[31m+   \"kingdom-come-2 / kingdom-come-deliverance-ii\",\u001b[39m\n\u001b[31m+   \"total-war-warhammer-3 / total-war-warhammer-iii\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "the header bell opens the alerts view, not the lounge list",
+      "status": "failed",
+      "ms": 2464,
+      "attempts": 2,
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/\u001b[7msocial/\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/\"\u001b[39m"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "the header bell opens the alerts view, not the lounge list",
+      "status": "failed",
+      "ms": 2531,
+      "attempts": 2,
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/\u001b[7msocial/\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/\"\u001b[39m"
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "the header bell opens the alerts view, not the lounge list",
+      "status": "failed",
+      "ms": 18023,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: getByRole('heading', { name: /^alerts$/i })\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /^alerts$/i })\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "the header bell opens the alerts view, not the lounge list",
+      "status": "failed",
+      "ms": 18837,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: getByRole('heading', { name: /^alerts$/i })\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /^alerts$/i })\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "the header bell opens the alerts view, not the lounge list",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "no console product mark is cut with an ellipsis",
+      "status": "failed",
+      "ms": 17608,
+      "attempts": 2,
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.maker-mark[data-maker=\"sega\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" role=\"option\" tabindex=\"-1\" data-maker=\"sega\" aria-label=\"SEGA\" class=\"maker-mark\" aria-selected=\"false\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "no console product mark is cut with an ellipsis",
+      "status": "failed",
+      "ms": 17980,
+      "attempts": 2,
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.maker-mark[data-maker=\"sega\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" role=\"option\" tabindex=\"-1\" data-maker=\"sega\" aria-label=\"SEGA\" class=\"maker-mark\" aria-selected=\"false\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "no console product mark is cut with an ellipsis",
+      "status": "failed",
+      "ms": 18195,
+      "attempts": 2,
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.maker-mark[data-maker=\"sega\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" role=\"option\" tabindex=\"-1\" data-maker=\"sega\" aria-label=\"SEGA\" class=\"maker-mark\" aria-selected=\"false\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "no console product mark is cut with an ellipsis",
+      "status": "failed",
+      "ms": 17603,
+      "attempts": 2,
+      "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded."
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "no console product mark is cut with an ellipsis",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "the arena modules section has the filter its label promises",
+      "status": "failed",
+      "ms": 19398,
+      "attempts": 2,
+      "error": "Error: a control exists to type into\n\n\u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('section').filter({ hasText: 'Command modules' }).locator('input, select, [contenteditable=\"true\"]')\nExpected: not \u001b[32m0\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nCall log:\n\u001b[2m  - a control exists to type into with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('section').filter({ hasText: 'Command modules' }).locator('input, select, [contenteditable=\"true\"]')\u001b[22m\n\u001b[2m    18 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "the arena modules section has the filter its label promises",
+      "status": "failed",
+      "ms": 19512,
+      "attempts": 2,
+      "error": "Error: a control exists to type into\n\n\u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('section').filter({ hasText: 'Command modules' }).locator('input, select, [contenteditable=\"true\"]')\nExpected: not \u001b[32m0\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nCall log:\n\u001b[2m  - a control exists to type into with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('section').filter({ hasText: 'Command modules' }).locator('input, select, [contenteditable=\"true\"]')\u001b[22m\n\u001b[2m    19 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "the arena modules section has the filter its label promises",
+      "status": "failed",
+      "ms": 19475,
+      "attempts": 2,
+      "error": "Error: a control exists to type into\n\n\u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('section').filter({ hasText: 'Command modules' }).locator('input, select, [contenteditable=\"true\"]')\nExpected: not \u001b[32m0\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nCall log:\n\u001b[2m  - a control exists to type into with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('section').filter({ hasText: 'Command modules' }).locator('input, select, [contenteditable=\"true\"]')\u001b[22m\n\u001b[2m    19 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "the arena modules section has the filter its label promises",
+      "status": "failed",
+      "ms": 20823,
+      "attempts": 2,
+      "error": "Error: a control exists to type into\n\n\u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('section').filter({ hasText: 'Command modules' }).locator('input, select, [contenteditable=\"true\"]')\nExpected: not \u001b[32m0\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nCall log:\n\u001b[2m  - a control exists to type into with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('section').filter({ hasText: 'Command modules' }).locator('input, select, [contenteditable=\"true\"]')\u001b[22m\n\u001b[2m    19 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "the arena modules section has the filter its label promises",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "the homepage comes out from behind the boot line when its own script fails",
+      "status": "failed",
+      "ms": 9219,
+      "attempts": 2,
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"none\"\u001b[39m\nReceived: \u001b[31m\"flex\"\u001b[39m\n\nCall Log:\n- Timeout 8000ms exceeded while waiting on the predicate"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "the homepage comes out from behind the boot line when its own script fails",
+      "status": "failed",
+      "ms": 10635,
+      "attempts": 2,
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"none\"\u001b[39m\nReceived: \u001b[31m\"flex\"\u001b[39m\n\nCall Log:\n- Timeout 8000ms exceeded while waiting on the predicate"
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "the homepage comes out from behind the boot line when its own script fails",
+      "status": "passed",
+      "ms": 4888,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "the homepage comes out from behind the boot line when its own script fails",
+      "status": "passed",
+      "ms": 4561,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "the homepage comes out from behind the boot line when its own script fails",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "one game is one game and a console store only holds its own platform",
+      "status": "failed",
+      "ms": 1902,
+      "attempts": 2,
+      "error": "Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: https://aigameria.com/ai/game-library/catalog-integrity.js"
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "one game is one game and a console store only holds its own platform",
+      "status": "failed",
+      "ms": 2729,
+      "attempts": 2,
+      "error": "Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: https://aigameria.com/ai/game-library/catalog-integrity.js"
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "one game is one game and a console store only holds its own platform",
+      "status": "failed",
+      "ms": 2416,
+      "attempts": 2,
+      "error": "Error: the merged catalog holds no problem\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"fortnite is on every platform there is\",\u001b[39m\n\u001b[31m+   \"mario-kart-8 is on Switch 2 without a Switch 2 release\",\u001b[39m\n\u001b[31m+   \"nba2k is on every platform there is\",\u001b[39m\n\u001b[31m+   \"stardew-valley is on every platform there is\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "one game is one game and a console store only holds its own platform",
+      "status": "failed",
+      "ms": 22591,
+      "attempts": 2,
+      "error": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "one game is one game and a console store only holds its own platform",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "the notification centre keeps one record per event and the bell counts it",
+      "status": "failed",
+      "ms": 23302,
+      "attempts": 2,
+      "error": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "the notification centre keeps one record per event and the bell counts it",
+      "status": "failed",
+      "ms": 23556,
+      "attempts": 2,
+      "error": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "the notification centre keeps one record per event and the bell counts it",
+      "status": "failed",
+      "ms": 4461,
+      "attempts": 2,
+      "error": "Error: the same event is recorded once\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "the notification centre keeps one record per event and the bell counts it",
+      "status": "failed",
+      "ms": 4054,
+      "attempts": 2,
+      "error": "Error: the same event is recorded once\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "the notification centre keeps one record per event and the bell counts it",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "one player never reads another player notifications",
+      "status": "failed",
+      "ms": 23113,
+      "attempts": 2,
+      "error": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "one player never reads another player notifications",
+      "status": "failed",
+      "ms": 23765,
+      "attempts": 2,
+      "error": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "one player never reads another player notifications",
+      "status": "passed",
+      "ms": 2965,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "one player never reads another player notifications",
+      "status": "passed",
+      "ms": 3520,
+      "attempts": 1,
+      "error": ""
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "one player never reads another player notifications",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "project": "desktop",
+      "file": "qa-regression.live.spec.js",
+      "title": "the account address opens the account sheet and a stamp is in local time",
+      "status": "failed",
+      "ms": 22960,
+      "attempts": 2,
+      "error": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+    },
+    {
+      "project": "iphone-15-pro-max",
+      "file": "qa-regression.live.spec.js",
+      "title": "the account address opens the account sheet and a stamp is in local time",
+      "status": "failed",
+      "ms": 23139,
+      "attempts": 2,
+      "error": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+    },
+    {
+      "project": "pixel-7",
+      "file": "qa-regression.live.spec.js",
+      "title": "the account address opens the account sheet and a stamp is in local time",
+      "status": "failed",
+      "ms": 21472,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('#world')\nExpected: visible\nReceived: hidden\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#world')\u001b[22m\n\u001b[2m    18 × locator resolved to <main id=\"world\" class=\"world\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n"
+    },
+    {
+      "project": "desktop-firefox",
+      "file": "qa-regression.live.spec.js",
+      "title": "the account address opens the account sheet and a stamp is in local time",
+      "status": "failed",
+      "ms": 19952,
+      "attempts": 2,
+      "error": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('#world')\nExpected: visible\nReceived: hidden\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#world')\u001b[22m\n\u001b[2m    19 × locator resolved to <main id=\"world\" class=\"world\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n"
+    },
+    {
+      "project": "iphone-15-pro-max-webkit",
+      "file": "qa-regression.live.spec.js",
+      "title": "the account address opens the account sheet and a stamp is in local time",
+      "status": "failed",
+      "ms": 4,
+      "attempts": 2,
+      "error": "Error: browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/webkit-2104/pw_run.sh\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
     }
   ]
 }
