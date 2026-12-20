@@ -1,0 +1,52 @@
+name: coach vision acceptance
+
+# The 14 real game screenshots against the live coach after it is deployed:
+# each answer must be a reading from the photo (vision: true with the game,
+# scene and steps, or an explicit image_error), never a web guide in place of
+# the reading and never a human check as the answer. It reads production only;
+# it deploys nothing.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/api/scripts/visual_ten_images.py'
+      - 'apps/api/scripts/visual_images.json'
+      - '.github/workflows/coach-vision-acceptance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  photos:
+    name: Fourteen real screenshots, live
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: The 14 screenshots against the live coach
+        working-directory: apps/api
+        run: |
+          set -uo pipefail
+          python scripts/visual_ten_images.py \
+            --base https://aigameria.com/aigameria-ai \
+            --limit 14 \
+            --timeout 120 \
+            --out visual-ten-images.json | tee visual-ten-images.txt
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coach-vision-acceptance
+          path: |
+            apps/api/visual-ten-images.txt
+            apps/api/visual-ten-images.json
+          if-no-files-found: warn
+          retention-days: 14
