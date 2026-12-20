@@ -242,7 +242,7 @@ test('the Commodore 64 home interacts cleanly at desktop and mobile sizes', asyn
       await expect(input).toBeVisible();
       await input.fill('wizard');
       await expect(input).toHaveValue('wizard');
-      await page.keyboard.press('Escape');
+      await page.locator('.ck-search .ck-search-box [data-ck="back"]').click();
       await expect(page.locator('.ck-search')).toBeHidden();
     });
 
