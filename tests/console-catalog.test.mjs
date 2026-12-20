@@ -30,6 +30,13 @@ import { MAKERS, makerOfConsole, makersFor } from '../apps/web/console-catalog/m
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const web = join(root, 'apps/web');
 const catalog = JSON.parse(readFileSync(join(web, 'console-catalog/catalog.json'), 'utf8'));
+// A console entry as the wall reads it: its family gives it its brand, side
+// and accent (console-catalog/catalog.js does the same join).
+const familyById = new Map(catalog.families.map((family) => [family.id, family]));
+catalog.consoles = catalog.consoles.map((entry) => {
+  const family = familyById.get(entry.family) || {};
+  return { ...entry, brand: family.brand || 'other', accent: family.accent || '#8fdcff', side: family.side || 'right' };
+});
 const live = JSON.parse(readFileSync(join(root, 'tests/fixtures/games-api.json'), 'utf8'));
 const serverGames = live.data.games;
 const merged = canonicalGames(serverGames).games;

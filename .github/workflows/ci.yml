@@ -95,4 +95,11 @@ jobs:
           done
           echo 'every catalog module parses'
       - name: The 53 consoles, the stores and the game catalog
-        run: node --test tests/console-catalog.test.mjs
+        run: |
+          set +e
+          node --test tests/console-catalog.test.mjs > /tmp/catalog.tap 2>&1
+          status=$?
+          cat /tmp/catalog.tap
+          echo '--- failing assertions ---'
+          grep -n -A 16 '^not ok' /tmp/catalog.tap || true
+          exit $status
