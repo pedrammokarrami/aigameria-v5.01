@@ -489,6 +489,8 @@
 
 .env-genesis .gn-row { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 10px 12px; border: 1px solid #8aa6ff; border-left: 4px solid var(--gn-gold); border-radius: 2px; background-color: rgba(8, 18, 54, 0.66); }
 
+.env-genesis .gn-list .gn-row { display: flex; flex-direction: column; }
+
 .env-genesis .gn-empty-title { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 16px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.03em; text-transform: uppercase; color: #ffffff; }
 
 .env-genesis .gn-empty-sub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10px; font-weight: 700; line-height: 1.35; letter-spacing: 0.1em; text-transform: uppercase; color: #c7d6ff; }
@@ -542,7 +544,7 @@
 }
 
 @media (max-width: 700px) {
-  .env-genesis .gn-room { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+  .env-genesis .gn-room { align-content: start; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
   .env-genesis .gn-menu { height: auto; gap: 8px; padding: 10px 10px; }
   .env-genesis .gn-menu-head { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 0 2px 8px; }
   .env-genesis .gn-wordmark { font-size: 16px; }
