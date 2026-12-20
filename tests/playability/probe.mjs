@@ -351,6 +351,7 @@ async function mountFrame(page, url) {
 async function waitFrame(page, timeoutMs) {
   const start = Date.now();
   let frame = null;
+  let silent = 0;
   while (Date.now() - start < timeoutMs) {
     const frames = page.frames().filter((one) => one !== page.mainFrame());
     if (frames.length) frame = frames[frames.length - 1];
@@ -366,6 +367,16 @@ async function waitFrame(page, timeoutMs) {
       );
       if (state && state.href && !/^about:blank/i.test(state.href) && state.ready === 'complete') {
         return { frame, href: state.href, loaded: true, errorPage: false, waitMs: Date.now() - start };
+      }
+      if (!state) {
+        silent += 1;
+        // The frame navigated (its own URL is the game's) but its main thread
+        // did not answer twice in a row: it is busy, not missing.
+        if (silent >= 2 && at && /^https?:/i.test(at)) {
+          return { frame, href: at, loaded: true, errorPage: false, busy: true, waitMs: Date.now() - start };
+        }
+      } else {
+        silent = 0;
       }
     }
     await sleep(300);
@@ -634,44 +645,60 @@ async function frameProbe(browser, game, url, viewport, mobile, { videoDir } = {
     if (waited.loaded && !waited.errorPage) await sleep(heavy ? 2600 : 1700);
 
     const dom = waited.loaded ? await readDom(page, frame) : null;
+    // A game whose main thread is busy (a WebAssembly engine loading, a long
+    // task) does not answer its own reads in time. The audit says so in its
+    // evidence and takes only the one picture it can, instead of spending
+    // minutes waiting on every read of a frame that is not answering.
+    const busy = Boolean(waited.busy || (dom && dom.error));
     const firstShot = await shot(page);
     const first = firstShot ? await pixelStats(page, firstShot) : null;
     if (firstShot && (game.priority || game.requiredReport)) result.shotBefore = await saveShot(firstShot, game.id, 'before');
 
-    // The idle picture: what the game does with no input at all.
-    const idleA = await shot(page);
-    await sleep(900);
-    const idleB = await shot(page);
-    const idleDiff = idleA && idleB ? await pixelDiff(page, idleA, idleB) : null;
-
-    // Real input, then the picture: the effect the player would see.
-    const point = await clickTarget(frame, viewport);
-    const beforeInput = await shot(page);
-    await sendInput(page, viewport, point, mobile);
-    const afterInput = await shot(page);
-    const inputDiff = beforeInput && afterInput ? await pixelDiff(page, beforeInput, afterInput) : null;
-    if (afterInput && (game.priority || game.requiredReport)) result.shotAfter = await saveShot(afterInput, game.id, `after-${viewport.width}`);
-
-    const domAfter = waited.loaded ? await readDom(page, frame) : null;
-    const rate = await frameRate(page, frame);
-    const audio = readAudio(domAfter || dom, environmentErrors);
-    const storageBefore = await readStorage(frame);
-
-    // Saving and continuing: the game is reopened and its own storage is read
-    // again; a save slot that did not survive its own reload is not a save.
+    let idleDiff = null;
+    let inputDiff = null;
+    let point = null;
+    let domAfter = null;
+    let rate = { rafHz: 0, sampleFrames: 0, changedFrames: 0, elapsedMs: 0, renderFps: 0 };
+    let storageBefore = { local: -1, keys: [], session: -1 };
     let storageAfter = null;
     let resumed = false;
     let reopenMs = 0;
-    if (waited.loaded && !waited.errorPage && storageBefore.local > 0) {
-      const reopenStart = Date.now();
-      await mountFrame(page, url);
-      const again = await waitFrame(page, heavy ? 90000 : 25000);
-      await sleep(1200);
-      storageAfter = await readStorage(again.frame);
-      reopenMs = Date.now() - reopenStart;
-      const kept = (storageAfter.keys || []).filter((key) => (storageBefore.keys || []).includes(key));
-      resumed = storageAfter.local >= storageBefore.local && kept.length > 0;
+
+    if (!busy) {
+      // The idle picture: what the game does with no input at all.
+      const idleA = await shot(page);
+      await sleep(900);
+      const idleB = await shot(page);
+      idleDiff = idleA && idleB ? await pixelDiff(page, idleA, idleB) : null;
+
+      // Real input, then the picture: the effect the player would see.
+      point = await clickTarget(frame, viewport);
+      const beforeInput = await shot(page);
+      await sendInput(page, viewport, point, mobile);
+      const afterInput = await shot(page);
+      inputDiff = beforeInput && afterInput ? await pixelDiff(page, beforeInput, afterInput) : null;
+      if (afterInput && (game.priority || game.requiredReport)) result.shotAfter = await saveShot(afterInput, game.id, `after-${viewport.width}`);
+
+      domAfter = waited.loaded ? await readDom(page, frame) : null;
+      rate = await frameRate(page, frame);
+      storageBefore = await readStorage(frame);
+
+      // Saving and continuing: the game is reopened and its own storage is read
+      // again; a save slot that did not survive its own reload is not a save.
+      if (waited.loaded && !waited.errorPage && storageBefore.local > 0) {
+        const reopenStart = Date.now();
+        await mountFrame(page, url);
+        const again = await waitFrame(page, heavy ? 90000 : 25000);
+        await sleep(1200);
+        storageAfter = await readStorage(again.frame);
+        reopenMs = Date.now() - reopenStart;
+        const kept = (storageAfter.keys || []).filter((key) => (storageBefore.keys || []).includes(key));
+        resumed = storageAfter.local >= storageBefore.local && kept.length > 0;
+      }
+    } else if (waited.loaded && !waited.errorPage) {
+      await sleep(600);
     }
+    const audio = readAudio(domAfter || dom, environmentErrors);
 
     const frameErrors = list(domAfter && domAfter.audit && domAfter.audit.errors);
     const fatalErrors = unique([...gameConsoleErrors, ...frameErrors]).slice(0, 6);
@@ -693,6 +720,7 @@ async function frameProbe(browser, game, url, viewport, mobile, { videoDir } = {
       errorPage: waited.errorPage || frameBlocked,
       frameBlocked,
       frameUrl: waited.href,
+      busy,
       rendered,
       running,
       first,
@@ -853,6 +881,9 @@ function verdictOf(game, evidence) {
   const worksOnOwnSite = Boolean(top && top.ok && top.rendered);
   if (framedOk) {
     const limitations = [];
+    if (desktop.busy) {
+      limitations.push('the game frame stayed busy in AIGAMERIA and did not answer its own reads in time');
+    }
     if (!desktop.inputEffect) {
       limitations.push(
         desktop.motion
@@ -869,7 +900,7 @@ function verdictOf(game, evidence) {
       limitations.push('the phone view rendered but its touch input did not change the picture');
     }
     if (!desktop.running) limitations.push('the game did not keep animating on its own');
-    if (desktop.rate && desktop.rate.rafHz < 12) {
+    if (!desktop.busy && desktop.rate && desktop.rate.rafHz < 12) {
       limitations.push(`measured frame rate ${desktop.rate.rafHz} fps is low`);
     }
     if (desktop.loadMs > 20000) limitations.push(`loading took ${desktop.loadMs} ms`);
@@ -877,10 +908,18 @@ function verdictOf(game, evidence) {
       limitations.push(`the game reported errors: ${desktop.fatalErrors[0]}`);
     }
     if (!(desktop.audio && desktop.audio.audible)) {
-      limitations.push('no audio context or playback was observed after the first real input');
+      limitations.push(
+        desktop.busy
+          ? 'no audio could be read while the game frame stayed busy'
+          : 'no audio context or playback was observed after the first real input'
+      );
     }
     if (!(desktop.save && desktop.save.keys > 0)) {
-      limitations.push('the game wrote no save data on its own origin, so continue could not be tested');
+      limitations.push(
+        desktop.busy
+          ? 'its own save storage could not be read while the frame stayed busy'
+          : 'the game wrote no save data on its own origin, so continue could not be tested'
+      );
     } else if (!desktop.save.persisted) {
       limitations.push('the save data did not survive reopening the game');
     }
