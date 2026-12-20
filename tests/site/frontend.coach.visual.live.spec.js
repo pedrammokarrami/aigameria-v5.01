@@ -47,10 +47,15 @@ test.describe('the coach reads real game screenshots', () => {
     const results = [];
 
     await page.goto('/ai/', { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    // The conversation stays hidden until it has a turn: the message box and
+    // its file button are the page's controls here. The chat module attaches
+    // its listeners and its backend first, so the upload waits for it.
+    await page.waitForFunction(() => Boolean(window.AigameriaAPI), null, { timeout: 30_000 });
     const thread = page.locator('#thread');
-    await expect(thread).toBeVisible();
     const fileInput = page.locator('#file');
     const send = page.locator('#send');
+    await expect(fileInput).toBeAttached();
+    await expect(send).toBeVisible();
 
     for (const entry of IMAGES.slice(0, 10)) {
       // The screenshot is fetched as it is: a real screenshot of the game.
@@ -67,10 +72,12 @@ test.describe('the coach reads real game screenshots', () => {
       });
       await expect(page.locator('#attachRow .chip')).toHaveCount(1, { timeout: 10_000 });
       await expect(send).toBeEnabled();
-      await send.click();
+      // The page's own button is pressed, even where the phone's soft keyboard
+      // would sit over it.
+      await send.evaluate((button) => button.click());
 
       // The user's turn and then the coach's answer.
-      await expect(thread.locator('.turn.user')).toHaveCount(results.length + 1, { timeout: 10_000 });
+      await expect(thread.locator('.turn.user')).toHaveCount(results.length + 1, { timeout: 15_000 });
       await expect
         .poll(async () => thread.locator('.turn.assistant:not(.is-writing)').count(), {
           timeout: 90_000,

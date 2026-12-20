@@ -252,3 +252,83 @@ request, but public temp inboxes were not reachable to read the code
    spec: no 10/10 image reading can be called PASS on the deployed build
    before that.
 
+## 9. Production proof attempt (2026-12-20, later)
+
+Branch `fix/coach-visual-understanding`, all pushed, nothing merged or
+deployed (`main` is `da51432`).
+
+### What was added after the first report
+
+- **Replay protection** on the service route: a signed body is remembered for
+  its five-minute window and the same signature again answers `401 "this
+  signed request was already used"` (`app/s2s.py`, and the reference
+  `aifreeforever_s2s_reference.mjs` does the same).
+- **Route tests** (`apps/api/tests/test_service_route.py`, `TestClient`):
+  a photo with the dedicated secret answers `200` with `game`, `vision: true`
+  and the default Persian photo question; missing/wrong secret `401`; a signed
+  body is accepted and its exact replay `401`; `429` + `Retry-After` after the
+  rate limit with another client name still allowed; no question or photo
+  `422`; no configured secret `503`.
+- **No-leak test** (`test_no_log_line_carries_the_image_the_cookie_or_the_secret`):
+  the image base64, the secret and the cookie are not in the captured log
+  lines or in the health summary.
+- **CI**: "the coach's tests" passed on `0a42e0e` (1m 22s), together with
+  "the console sounds" and "the console and games catalog".
+- **Playwright fixes**: the suite now waits for the chat module
+  (`window.AigameriaAPI`) before attaching, and presses the page's own button
+  (the phone's keyboard sat over it). Pre-deploy run `50678160943`, job
+  `156377426153` (3m 6s) showed: desktop reached the first photo answer and
+  failed the reading assertion because the deployed answer is the web guide;
+  iPhone timed out clicking `#send`; Pixel timed out waiting for the attach
+  chip before the module had loaded. The fixes are in `31f11e2`.
+
+### Where production stands now (real HTTP, 2026-12-20 ~20:16–20:55)
+
+- The site rebuilt at `2026-12-20T20:16:58Z`, but the service route is not
+  there yet: `POST https://aifreeforever.com/api/internal/aigameria/answer`
+  → **404** (the app's HTML 404 page, 1.69 MB). `GET` and the neighbouring
+  candidate paths are 404 too.
+- `/api/access?for=chat` → `connectRule: "always"`, `journey: true`,
+  `freeMessages: 5`, `minAge: 13`; `POST /api/email-gate` → **503**,
+  `x-error-reason: email requests: email for everything`; the chat route
+  still answers the email gate body (`verify: true, journeyMust: true`).
+- The public site's own frontend env is in the 404 HTML:
+  `PUBLIC_USE_TURNSTILE: true`, `PUBLIC_TURNSTILE_SITE_KEY:
+  0x4AAAAAADGj2nznqyRfB0Lj` (unchanged).
+- Pollinations' anonymous classic tier still serves one text-only model
+  (`openai-fast`, `vision: false`, `input: ["text"]`) and refuses an image
+  payload over 16,000 characters (`413 PAYLOAD_TOO_LARGE`), so it cannot stand
+  in for the vision model.
+- No repository for `aifreeforever.com` is reachable from this project
+  (`github_repo list` has no aifree/forever repository), and its HTML is
+  behind Cloudflare (`GET /aifreeforever.md` → 403 "Just a moment…"). The
+  reference endpoint has to be added on the owner's side.
+
+### PASS/FAIL of the 14 images on the deployed build (honest)
+
+On the deployed build every one of the 14 screenshots is answered by the web
+fallback (`vision` absent/false, no `image_error`, the guide is a generic web
+page — e.g. wikiHow "This Is the Only Level" for the Elden Ring photo):
+
+| # | Game | Vision read on deployed build | Result |
+|---|---|---|---|
+| 1 | Elden Ring | no (web guide) | FAIL |
+| 2 | Dark Souls III | no (web guide) | FAIL |
+| 3 | Sekiro | no (web guide) | FAIL |
+| 4 | Zelda: Breath of the Wild (paraglide) | no (web guide) | FAIL |
+| 5 | Zelda: Breath of the Wild (climbing) | no (web guide) | FAIL |
+| 6 | Hollow Knight | no (web guide) | FAIL |
+| 7 | Minecraft (The End) | no (web guide) | FAIL |
+| 8 | Minecraft (The Nether) | no (web guide) | FAIL |
+| 9 | The Witcher 3 | no (web guide) | FAIL |
+| 10 | Bloodborne | no (web guide) | FAIL |
+| 11 | Celeste | no (web guide) | FAIL |
+| 12 | Cyberpunk 2077 | no (web guide) | FAIL |
+| 13 | Genshin Impact | no (web guide) | FAIL |
+| 14 | Hades | no (web guide) | FAIL |
+
+**14/14 are FAIL on production until the site's service route exists and the
+Coach is deployed.** Mission completion is not claimed; the Coach code, the
+contract, the reference route, the security tests and the CI are ready.
+
+
