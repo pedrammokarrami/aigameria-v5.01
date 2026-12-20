@@ -173,7 +173,7 @@ export function buildIdentities(options = {}) {
         topics: [],
         combos: [],
         created_by: link ? link.reviewedBy : 'archive',
-        reviewed_at: link ? text(map.reviewed_by) || now() : null,
+        reviewed_at: link ? now() : null,
       };
     })
     .sort((a, b) => a.identity_id.localeCompare(b.identity_id));

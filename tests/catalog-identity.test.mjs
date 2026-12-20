@@ -134,7 +134,7 @@ test('nothing is mapped by title similarity: the eight candidates stay unmatched
     const one = identities.byLegacyId.get(candidate.legacy_id);
     assert.ok(one, `${candidate.legacy_id} is a legacy game`);
     assert.equal(one.archive_game_id, null);
-    assert.ok(identities.byLegacyId.get(candidate.archive_game_id), `${candidate.archive_game_id} is an archive game`);
+    assert.ok(identities.byArchiveId.get(candidate.archive_game_id), `${candidate.archive_game_id} is an archive game`);
   }
   for (const id of ['diablo-4', 'god-of-war', 'gta-v', 'gta-vi', 'minecraft', 'need-for-speed-unbound', 'tekken-8', 'the-binding-of-isaac-rebirth']) {
     assert.equal(identities.byLegacyId.get(id).archive_game_id, null);
