@@ -86,6 +86,8 @@ test('the Commodore 64 home interacts cleanly at desktop and mobile sizes', asyn
   }
 
   await fs.mkdir(RESULTS_DIR, { recursive: true });
+  let buttonSummary = [];
+  let layout = null;
   try {
     await check('homeMounted', async () => {
       await waitForHome(page);
@@ -123,7 +125,6 @@ test('the Commodore 64 home interacts cleanly at desktop and mobile sizes', asyn
       checks.sideMenu = true;
     }
 
-    let buttonSummary = [];
     await check('buttonsLabelled', async () => {
       buttonSummary = await page.evaluate(() => {
         const host = document.querySelector('.env-c64');
@@ -167,7 +168,6 @@ test('the Commodore 64 home interacts cleanly at desktop and mobile sizes', asyn
       expect(inside, JSON.stringify(buttonSummary)).toBe(true);
     });
 
-    let layout = null;
     await check('noOverflow', async () => {
       layout = await page.evaluate(() => {
         const host = document.querySelector('.env-c64');

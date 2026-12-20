@@ -359,7 +359,11 @@ async function main() {
     sourceText: moduleSource,
     dossier,
     authenticity,
-    similarity,
+    similarity: {
+      ...similarity,
+      maxSimilarity: similarity.max_similarity,
+      mostSimilarTo: similarity.most_similar_to,
+    },
     palette,
   });
 
