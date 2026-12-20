@@ -65,9 +65,10 @@ same day.
   the box below.", "softBlock": true, "clickCheck": true}` when it does not
   trust a request. The page's check is a Cloudflare Turnstile box
   (`GET /api/chat-pass` names its site key, `ck`). The coach raises it as
-  `HumanCheckRequired(kind="soft_block")`, records `vision.verify` with the
-  bridge, model and kind, and leaves the bridge alone for
-  `HUMAN_CHECK_PAUSE_SECONDS`.
+  `HumanCheckRequired(kind="soft_block")`, records `vision.verify` (a photo
+  question) or `bridge.verify` (a text question) with the bridge, model and
+  kind, shows `check` and `check_s` in `/health`, and leaves the bridge alone
+  for `HUMAN_CHECK_PAUSE_SECONDS`.
 - **The email gate holds the whole site when capacity is short.** Checked
   2026-12-20: `POST /api/email-gate` answered `503` with
   `x-error-reason: email requests: email for everything`, and every chat route

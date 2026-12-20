@@ -571,7 +571,7 @@ class BridgeRouter:
                     from .diagnostics import record
 
                     record(
-                        "vision.verify",
+                        "vision.verify" if with_image else "bridge.verify",
                         exc.detail,
                         data={
                             "bridge": bridge.name,
