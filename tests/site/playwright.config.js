@@ -41,17 +41,17 @@ module.exports = defineConfig({
     {
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
-      testMatch: /.*\.live\.spec\.js/,
+      testMatch: /(console-tv|.*)\.live\.spec\.js/,
     },
     {
       name: 'iphone-15-pro-max',
       use: { ...devices['iPhone 15 Pro Max'], browserName: 'chromium' },
-      testMatch: /(homepage|frontend|frontend\.coach|qa-regression)\.live\.spec\.js/,
+      testMatch: /(console-tv|homepage|frontend|frontend\.coach|qa-regression)\.live\.spec\.js/,
     },
     {
       name: 'pixel-7',
       use: { ...devices['Pixel 7'] },
-      testMatch: /(homepage|frontend|frontend\.coach|qa-regression)\.live\.spec\.js/,
+      testMatch: /(console-tv|homepage|frontend|frontend\.coach|qa-regression)\.live\.spec\.js/,
     },
     // Firefox and WebKit where the runner can install them: the phone profile
     // runs the homepage and the regressions in each engine, so a page that

@@ -401,6 +401,27 @@
   .tv-detail p { margin: 0 0 8px; color: #93a4b9; font-size: clamp(10px, 1.05vw, 13px); line-height: 1.5; }
   .tv-detail .tv-note { color: #827b5f; border-left: 2px solid rgba(255, 200, 110, .35); padding-left: 10px; }
 
+  /* The real runtime: the archive's own launch URL in the TV, or the archive's
+     own status when no browser build has been verified. */
+  .tv-runtime { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; background: #05070b; color: var(--ink); }
+  .rt-head { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #0b0e14; border-bottom: 1px solid rgba(160, 196, 255, .18); font-size: 12px; }
+  .rt-head strong { font-weight: 700; letter-spacing: .02em; }
+  .rt-meta { color: #8b99ad; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+  .rt-link { margin-left: auto; color: #9fc6f5; text-decoration: none; border-bottom: 1px solid rgba(120, 190, 255, .35); font-size: 11px; }
+  .rt-exit { border: 1px solid rgba(160, 196, 255, .3); background: rgba(20, 26, 36, .9); color: #e8eef8; border-radius: 10px; padding: 6px 12px; font: inherit; font-size: 11px; cursor: pointer; }
+  .rt-exit:focus-visible, .rt-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .rt-body { flex: 1; min-height: 0; display: grid; place-items: center; padding: 12px; overflow: auto; }
+  .rt-frame { width: 100%; height: 100%; border: 0; background: #000; border-radius: 10px; }
+  .rt-card { max-width: 620px; padding: 18px 18px 16px; border: 1px solid rgba(160, 196, 255, .2); border-radius: 14px; background: linear-gradient(180deg, #111620 0%, #0a0d13 100%); }
+  .rt-card h2 { margin: 0 0 8px; font-size: clamp(15px, 2vw, 24px); font-weight: 600; }
+  .rt-status { margin: 0 0 8px; color: #cdd9ea; font-size: 13px; }
+  .rt-note { margin: 0 0 6px; color: #8b99ad; font-size: 12px; line-height: 1.5; }
+  .rt-note a { color: #9fc6f5; }
+  body[data-view="runtime"] .tv-back { display: none; }
+  .tv-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tv-detail-actions button, .tv-detail-actions a { border: 1px solid rgba(160, 196, 255, .3); background: rgba(20, 26, 36, .9); color: #e8eef8; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 12px; cursor: pointer; text-decoration: none; }
+  .tv-detail-actions button[disabled] { opacity: .5; cursor: default; }
+
   @media (orientation: portrait) and (max-width: 720px) {
     .tv-games { padding: calc(68px + env(safe-area-inset-top)) 4% 6%; }
   }
@@ -423,7 +444,7 @@
 
 <form class="tv-search" id="tvSearchForm" role="search">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16 L20.5 20.5"/></svg>
-  <input id="tvSearchInput" type="search" placeholder="Search every game" aria-label="Search every game on the AIGAMERIA server" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <input id="tvSearchInput" type="search" placeholder="Search every game" aria-label="Search every game in the AIGAMERIA Game Archive" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
   <button class="tv-search-clear" id="tvSearchClear" type="button" aria-label="Clear search" hidden>×</button>
 </form>
 <section class="tv-results" id="tvResults" hidden aria-label="Game search results"></section>
@@ -449,6 +470,7 @@
       <div class="tv-games" id="tvGames" hidden></div>
       <div class="tv-detail" id="tvDetail" hidden></div>
       <div class="tv-player" id="tvPlayer" hidden></div>
+      <div class="tv-runtime" id="tvRuntime" hidden></div>
     </div>
   </div>
 </div>
@@ -458,10 +480,11 @@ import { loadCatalog } from './console-catalog/catalog.js';
 import { makersFor } from './console-catalog/makers.js';
 import { logoHtml } from './console-catalog/logos.js';
 import { loadConsoleCatalog, loadEveryConsole } from './game-library/catalog-source.js';
+import { loadArchive, archiveOnlyConsoles, ARCHIVE_MAKER } from './game-library/archive-source.js';
+import { openRuntime } from './game-player/runtime.js';
 import { coverFor } from './game-library/cover-art.js';
 import { rememberPlayed } from './game-library/library.js';
 import { ENVIRONMENTS } from './console-os/environments.js';
-import { Player } from './game-player/player.js';
 import { rememberConsole, rememberGame } from './console-themes/memory.js';
 import { loadConsoleSounds, playEvent as playSound, preload as preloadSounds, stopAll as stopConsoleSounds, toggleSoundMuted } from './console-boot/console-audio.js';
 
@@ -477,6 +500,7 @@ const osEl = document.getElementById('tvOs');
 const gamesEl = document.getElementById('tvGames');
 const detailEl = document.getElementById('tvDetail');
 const playerEl = document.getElementById('tvPlayer');
+const runtimeEl = document.getElementById('tvRuntime');
 const backBtn = document.getElementById('tvBack');
 const searchForm = document.getElementById('tvSearchForm');
 const searchInput = document.getElementById('tvSearchInput');
@@ -501,6 +525,8 @@ const state = {
   environment: null,
   player: null,
   search: { entries: null, loading: false, query: '', rows: [], index: -1, timer: 0 },
+  archiveMaker: null,
+  runtime: null,
 };
 
 let catalog = null;
@@ -631,10 +657,18 @@ function teardownPlayer() {
   playerEl.innerHTML = '';
 }
 
+function teardownRuntime() {
+  if (state.runtime && typeof state.runtime.destroy === 'function') state.runtime.destroy();
+  state.runtime = null;
+  runtimeEl.hidden = true;
+  runtimeEl.innerHTML = '';
+}
+
 function clearRoom() {
   state.stopBoot = null;
   state.film = null;
   stopVideo();
+  teardownRuntime();
   teardownPlayer();
   teardownEnvironment();
   crtStage.hidden = true;
@@ -741,7 +775,7 @@ function renderSearchResults() {
   }
   resultsEl.hidden = false;
   if (!state.search.entries) {
-    resultsEl.innerHTML = '<div class="tv-results-note">Reading every console\'s games from the AIGAMERIA server…</div>';
+    resultsEl.innerHTML = '<div class="tv-results-note">Reading every console\'s games from the Game Archive…</div>';
     return;
   }
   const tokens = query.split(/\s+/).filter(Boolean);
@@ -750,8 +784,8 @@ function renderSearchResults() {
   if (!rows.length) {
     state.search.index = -1;
     const why = state.search.failed >= catalog.consoles.length
-      ? 'The AIGAMERIA server could not be read.'
-      : 'No game on the AIGAMERIA server matches "' + esc(state.search.query.trim()) + '".';
+      ? 'The Game Archive could not be read.'
+      : 'No game in the Game Archive matches "' + esc(state.search.query.trim()) + '".';
     resultsEl.innerHTML = '<div class="tv-results-note">' + why + '</div>';
     return;
   }
@@ -793,6 +827,17 @@ async function boot() {
   }
   state.films = await loadFilms();
   loadConsoleSounds().catch(() => { /* the TV still works without sounds */ });
+  // Every platform the Game Archive holds is reachable: a platform the wall's
+  // own roster does not name gets its own group, read from the archive's
+  // platforms.json, so no archive game is left without its console.
+  const archive = await loadArchive();
+  if (!archive.error) {
+    const extras = archiveOnlyConsoles(archive, catalog.consoles);
+    if (extras.length) {
+      extras.forEach((entry) => catalog.consoles.push(entry));
+      state.archiveMaker = { ...ARCHIVE_MAKER, consoles: extras.map((entry) => entry.id) };
+    }
+  }
   for (const entry of catalog.consoles) consoleIndex.set(entry.id, entry);
   renderMakers();
 }
@@ -844,8 +889,14 @@ function renderMakers() {
   backBtn.setAttribute('aria-label', 'Back to the previous page');
   clearRoom();
   room.hidden = true;
+  showPick(gridHtml(makerCards(allMakers()), 'makers'));
+}
+
+// Every maker card: the wall's own makers, and the group of archive platforms
+// the wall's roster does not name (built from the archive's platforms.json).
+function allMakers() {
   const makers = makersFor(catalog).filter((m) => m.consoles.length);
-  showPick(gridHtml(makerCards(makers), 'makers'));
+  return state.archiveMaker ? [...makers, state.archiveMaker] : makers;
 }
 
 function renderConsoles(maker) {
@@ -944,30 +995,40 @@ soundBtn.addEventListener('click', () => {
 
 // ------------------------------------------------------- the console's own UI
 
+// Play opens the game's real browser build from the archive: a framed build
+// fills the TV, one that runs on its own site opens in a new tab, and a game
+// with no verified build shows the archive's own status instead of pretend
+// gameplay.
 function launchPlayer(entry, game) {
-  if (state.player) return;
+  if (state.runtime || state.player) return;
   rememberPlayed(entry.id, game.id);
   rememberGame(entry.id, game.id);
   if (state.environment && typeof state.environment.setActive === 'function') state.environment.setActive(false);
-  state.view = 'player';
-  document.body.dataset.view = 'player';
+  state.view = 'runtime';
+  document.body.dataset.view = 'runtime';
   osEl.hidden = true;
-  playerEl.hidden = false;
-  state.player = new Player({
-    root: playerEl,
+  gamesEl.hidden = true;
+  detailEl.hidden = true;
+  state.runtime = openRuntime({
+    root: runtimeEl,
     entry,
     game,
     onExit: () => {
-      state.player = null;
-      playerEl.hidden = true;
-      playerEl.innerHTML = '';
-      state.view = 'os';
-      document.body.dataset.view = 'os';
-      osEl.hidden = false;
-      if (state.environment && typeof state.environment.refocus === 'function') state.environment.refocus();
+      state.runtime = null;
+      runtimeEl.hidden = true;
+      runtimeEl.innerHTML = '';
+      const back = state.entry ? 'os' : 'collection';
+      state.view = back;
+      document.body.dataset.view = back;
+      if (state.entry && state.environment) {
+        osEl.hidden = false;
+        if (typeof state.environment.refocus === 'function') state.environment.refocus();
+      } else {
+        gamesEl.hidden = false;
+      }
+      if (state.detail) detailEl.hidden = false;
     },
   });
-  state.player.start();
 }
 
 const noop = (value) => value;
@@ -979,7 +1040,7 @@ async function openFromSearch(entry, game) {
   state.busy = true;
   const epoch = ++state.epoch;
   closeSearch({ blur: true });
-  const maker = makersFor(catalog).find((m) => m.consoles.includes(entry.id)) || state.maker || null;
+  const maker = allMakers().find((m) => m.consoles.includes(entry.id)) || state.maker || null;
   state.maker = maker;
   state.view = 'poweron';
   state.entry = entry;
@@ -1021,9 +1082,10 @@ async function enterEnvironment(entry, epoch, startGameId = null) {
   state.covers = data.covers || new Map();
   rememberConsole(entry.id, startGameId || null);
   const mount = ENVIRONMENTS[entry.id];
-  if (typeof mount !== 'function') {
-    // A console with no environment module of its own keeps the honest
-    // collection, never another console's interface.
+  if (!games.length || typeof mount !== 'function') {
+    // A console the server has no games for yet, or one with no environment
+    // module of its own, keeps the honest empty collection — never another
+    // console's interface and never a game that was not sent.
     renderCollection(entry, data);
     return;
   }
@@ -1055,7 +1117,7 @@ function renderCollection(entry, data) {
   state.items = games;
   state.covers = data.covers || new Map();
   if (!games.length) {
-    const why = data.error ? esc(data.error) : 'No ' + esc(entry.name) + ' games are on the AIGAMERIA server yet.';
+    const why = data.error ? esc(data.error) : 'No ' + esc(entry.name) + ' games are in the Game Archive yet.';
     gamesEl.innerHTML = '<div class="tv-empty"><strong>Empty collection</strong>' + why + '</div>';
     return;
   }
@@ -1067,17 +1129,47 @@ function renderCollection(entry, data) {
   }).join('') + '</div>';
 }
 
+// The details card reads only the fields the archive holds: a field it does
+// not carry is hidden, never filled with an invented value, and Play is offered
+// only when the archive probed a browser build with a launch URL.
 function openDetail(game) {
   state.detail = game;
   state.view = 'detail';
   const cover = state.covers.get(game.id) || (state.entry ? coverFor(game, state.entry) : '');
-  const meta = [game.genre || game.category, game.year || game.releaseDate, game.publisher].filter(Boolean).join(' · ');
+  const meta = [game.genre, game.year, game.publisher].filter(Boolean).join(' · ');
+  const rows = [];
+  if (meta) rows.push('<p>' + esc(meta) + '</p>');
+  if (game.developer) rows.push('<p><strong>Developer:</strong> ' + esc(game.developer) + '</p>');
+  if (game.originalPlatform) rows.push('<p><strong>Platform:</strong> ' + esc(game.originalPlatform) + '</p>');
+  if (game.technology && game.technology.length) {
+    rows.push('<p><strong>Technology:</strong> ' + esc(game.technology.join(', ')) + '</p>');
+  }
+  if (game.description) rows.push('<p>' + esc(game.description) + '</p>');
+  rows.push(
+    '<p class="tv-note">' +
+      esc(game.statusText || 'Not verified yet') +
+      (game.lastVerified ? ' · verified ' + esc(game.lastVerified) : '') +
+    '</p>'
+  );
+  if (game.license) rows.push('<p class="tv-note">License: ' + esc(game.license) + '</p>');
+  (game.knownIssues || []).forEach((issue) => rows.push('<p class="tv-note">' + esc(issue) + '</p>'));
+  if (game.assetRequirements && game.assetRequirements.length) {
+    rows.push('<p class="tv-note">Needs: ' + esc(game.assetRequirements.join(', ')) + '</p>');
+  }
+  const actions =
+    '<div class="tv-detail-actions">' +
+    (game.playable && game.launchUrl
+      ? '<button type="button" data-play="1">Play</button>'
+      : '<button type="button" disabled>No verified build</button>') +
+    (game.sourceUrl
+      ? '<a href="' + esc(game.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Source</a>'
+      : '') +
+    '</div>';
   detailEl.innerHTML =
     '<img src="' + esc(cover || '') + '" alt="">' +
     '<div><h2>' + esc(game.title || game.id) + '</h2>' +
-    '<p>' + esc(meta || '') + '</p>' +
-    (game.description ? '<p>' + esc(game.description) + '</p>' : '') +
-    '<p class="tv-note">Playing a game is not wired into this TV yet: the console wall opens games through its own detail page and mock player. This card is read-only.</p>' +
+    rows.join('') +
+    actions +
     '</div>';
   detailEl.hidden = false;
 }
@@ -1115,7 +1207,7 @@ async function back() {
     renderConsoles(state.maker);
     return;
   }
-  if (state.view === 'os' || state.view === 'player') {
+  if (state.view === 'os' || state.view === 'player' || state.view === 'runtime') {
     state.epoch++;
     state.busy = false;
     leaveTv();
@@ -1299,7 +1391,7 @@ pick.addEventListener('click', (e) => {
   const m = e.target.closest('[data-maker]');
   if (m) {
     playSound(null, 'select');
-    const maker = makersFor(catalog).find((x) => x.id === m.dataset.maker);
+    const maker = allMakers().find((x) => x.id === m.dataset.maker);
     if (maker) renderConsoles(maker);
     return;
   }
@@ -1333,6 +1425,13 @@ gamesEl.addEventListener('click', (e) => {
   if (game) openDetail(game);
 });
 
+detailEl.addEventListener('click', (e) => {
+  const play = e.target.closest ? e.target.closest('[data-play]') : null;
+  if (!play || !state.detail || !state.entry) return;
+  playSound(state.entry.id, 'confirm');
+  launchPlayer(state.entry, state.detail);
+});
+
 // Tilt on a hovering pointer: the card turns toward it by a few degrees.
 if (finePointer && !reduced) {
   pick.addEventListener('pointermove', (e) => {
@@ -1359,7 +1458,7 @@ document.addEventListener('keydown', (e) => {
   if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
   // Inside a console's own environment or the player, that console owns the
   // keys (its own Back handler calls us back out).
-  if (state.view === 'os' || state.view === 'player') return;
+  if (state.view === 'os' || state.view === 'player' || state.view === 'runtime') return;
   if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); back(); return; }
   if (state.view !== 'makers' && state.view !== 'consoles') return;
   if (!pick.querySelector('.tv-card')) return;
