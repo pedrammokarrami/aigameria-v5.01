@@ -1,0 +1,48 @@
+name: coach gateway inspect
+
+# Read-only: how the node's existing free model gateway (127.0.0.1:18900)
+# authenticates a caller and where its keys live. Names and prefixes only, no
+# secret value is printed.
+
+on:
+  push:
+    branches:
+      - 'vision-routers-probe*'
+    paths:
+      - '.github/workflows/coach-gateway-inspect.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    name: Gateway auth and routes, read only
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+      HOST: 193.239.84.138
+      PORT: '6579'
+      SSH_USER: root
+    steps:
+      - name: Inspect the gateway without changing it
+        run: |
+          set -uo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          echo '--- gateway env names'
+          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria/aigameria-free-ai-gateway/.env 2>/dev/null"
+          echo '--- gateway layout'
+          ssh_run "ls /opt/dsh-our-free-model; ls /opt/dsh-our-free-model/packages; ls /opt/dsh-our-free-model/data | head -20"
+          echo '--- gateway routes in source'
+          ssh_run "grep -rhoE \"['\\\"]/(v1|api)/[a-z0-9/_{}.:-]*['\\\"]\" /opt/dsh-our-free-model/packages 2>/dev/null | sort -u | head -60"
+          echo '--- auth words in source'
+          ssh_run "grep -rhoE \"(x-api-key|authorization|Bearer |apiKey|anonymous|api_key|accountChannels|eac|kilo)\" /opt/dsh-our-free-model/packages 2>/dev/null | sort | uniq -c | sort -rn | head -20"
+          echo '--- data files'
+          ssh_run "find /opt/dsh-our-free-model/data -maxdepth 2 -type f 2>/dev/null | head -20"
+          echo '--- database tables'
+          ssh_run "for f in /opt/dsh-our-free-model/data/*.db /opt/dsh-our-free-model/data/*.sqlite /opt/dsh-our-free-model/data/*.sqlite3; do [ -f \"\$f\" ] || continue; echo \"== \$f\"; sqlite3 \"\$f\" '.tables' 2>/dev/null || echo no-sqlite3; done"
+          echo '--- key counts and prefixes (not full values)'
+          ssh_run "for f in /opt/dsh-our-free-model/data/*.db /opt/dsh-our-free-model/data/*.sqlite /opt/dsh-our-free-model/data/*.sqlite3; do [ -f \"\$f\" ] || continue; for t in api_keys apikeys api_tokens keys accounts; do c=\$(sqlite3 \"\$f\" \"select count(*) from \$t\" 2>/dev/null || true); [ -n \"\$c\" ] && echo \"\$f \$t count=\$c\"; done; done"
