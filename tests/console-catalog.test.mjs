@@ -113,8 +113,15 @@ test('every live game has its own platforms, from the one table', () => {
     assert.ok(tokens.length > 0, `${game.game_id} is on a platform`);
     tokens.forEach((token) => assert.ok(knownPlatforms().includes(token), `${game.game_id}: unknown token ${token}`));
   }
-  // No game claims to be everywhere.
-  assert.ok(!merged.some((game) => platformsOfGame(game).length === 9 && platformsOfGame(game).includes('android')));
+  // No game claims to be everywhere, except the four that really shipped on
+  // every modern platform.
+  const everywhere = ['fortnite', 'minecraft', 'nba2k', 'stardew-valley'];
+  merged.forEach((game) => {
+    const on = platformsOfGame(game);
+    if (on.length === 9 && everywhere.includes(game.game_id) === false) {
+      assert.fail(`${game.game_id} claims to be on nine platforms it did not ship on`);
+    }
+  });
 });
 
 test('the catalog reports no integrity problem', () => {
@@ -126,8 +133,8 @@ test('a platform-exclusive game is in its own console and in no other', () => {
   assert.deepEqual(consolesForGame('bloodborne'), ['ps4']);
   assert.deepEqual(platformsForGame('gran-turismo-7'), ['ps4', 'ps5']);
   assert.ok(!consolesForGame('gran-turismo-7').some((id) => ['pcdesktop', 'steam', 'xbox', 'xboxone', 'xboxseries'].includes(id)));
-  assert.deepEqual(platformsForGame('mario-kart-8'), ['switch', 'switch2']);
-  assert.deepEqual(consolesForGame('mario-kart-8'), ['switch', 'switch2']);
+  assert.deepEqual(platformsForGame('mario-kart-8'), ['switch']);
+  assert.deepEqual(consolesForGame('mario-kart-8'), ['switch']);
   assert.deepEqual(platformsForGame('smash-bros-ultimate'), ['switch']);
   for (const id of ['halo-infinite', 'starfield', 'avowed']) {
     assert.ok(!platformsForGame(id).includes('ps5'), `${id} is not on PS5`);
@@ -210,7 +217,7 @@ test('each store carries its own brand, never another company', () => {
   assert.equal(brandTitleFor(entry('ps5')), 'PlayStation Store');
   assert.equal(brandTitleFor(entry('xbox360')), 'Xbox Store');
   assert.equal(brandTitleFor(entry('steam')), 'Steam Store');
-  assert.equal(brandTitleFor(entry('sega')), 'SEGA');
+  assert.equal(brandTitleFor(entry('sg1000')), 'SEGA');
   assert.equal(brandTitleFor(entry('pcengine')), 'NEC');
   for (const one of catalog.consoles) {
     if (one.family === 'atari' || one.family === 'other') {

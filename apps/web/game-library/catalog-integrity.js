@@ -124,8 +124,12 @@ const NOT_ON = [
 // gives none.
 export function catalogProblems(games) {
   const problems = [];
-  const tokens = new Set(knownPlatforms());
+  // The games that really are on every modern platform are not a defect of the
+  // data; any other game on all nine of them is the blanket list coming back.
+  const EVERYWHERE = ['fortnite', 'minecraft', 'nba2k', 'stardew-valley'];
+  const MODERN_NINE = ['pc', 'ps4', 'ps5', 'xboxone', 'xboxseries', 'switch', 'switch2', 'ios', 'android'];
   const list = Array.isArray(games) ? games : [];
+  const tokens = new Set(knownPlatforms());
   const seenIds = new Set();
   const seenKeys = new Map();
 
@@ -145,7 +149,11 @@ export function catalogProblems(games) {
     platforms.forEach((one) => {
       if (!tokens.has(one)) problems.push(`${id} names an unknown platform "${one}"`);
     });
-    if (platforms.length === 9 && platforms.every((one) => ['pc', 'ps4', 'ps5', 'xboxone', 'xboxseries', 'switch', 'switch2', 'ios', 'android'].includes(one))) {
+    if (
+      platforms.length === 9 &&
+      platforms.every((one) => MODERN_NINE.includes(one)) &&
+      !EVERYWHERE.includes(canonicalId(id))
+    ) {
       problems.push(`${id} is on every platform there is`);
     }
     if (platforms.includes('switch2') && !SWITCH2_NATIVE.includes(canonicalId(id))) {

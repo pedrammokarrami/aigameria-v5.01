@@ -245,7 +245,7 @@ export const GAME_PLATFORMS = {
   'madden-nfl-25': ['pc', 'ps4', 'ps5', 'xboxone', 'xboxseries'],
   'magic-arena': ['pc', 'ios', 'android'],
   maplestory: PC,
-  'mario-kart-8': ['switch', 'switch2'],
+  'mario-kart-8': ['switch'],
   'marvel-rivals': ['pc', 'ps5', 'xboxseries'],
   'metaphor-refantazio': ['pc', 'ps4', 'ps5', 'xboxseries'],
   minecraft: ['pc', 'ps3', 'ps4', 'ps5', 'xbox360', 'xboxone', 'xboxseries', 'switch', 'switch2', 'psvita', 'wiiu', '3ds', 'ios', 'android'],
