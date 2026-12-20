@@ -82,6 +82,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     recentRow: root.querySelector('.ps5-recent-row'),
     rail: root.querySelector('.ps5-rail'),
     tiles: root.querySelector('.ps5-tiles'),
+    infoText: root.querySelector('.ps5-info-text'),
     kicker: root.querySelector('.ps5-kicker'),
     title: root.querySelector('.ps5-title'),
     meta: root.querySelector('.ps5-meta'),
@@ -137,6 +138,19 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     });
   }
 
+  // The title is not swapped in: it rises into its place on the same curve the
+  // form changes on, so the eye reads one world turning rather than two pages.
+  function enterType() {
+    if (state.reduced || !el.infoText || typeof el.infoText.animate !== 'function') return;
+    el.infoText.animate(
+      [
+        { opacity: 0, transform: 'translate3d(0, 18px, 0)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+      ],
+      { duration: 780, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
+  }
+
   function select(index, { scroll = true } = {}) {
     if (!games.length) return;
     const next = Math.max(0, Math.min(games.length - 1, index));
@@ -159,6 +173,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     el.kicker.textContent = game.genre || game.category || entry.name;
     el.title.textContent = game.title;
     el.meta.textContent = metaOf(game);
+    enterType();
 
     el.detailsArt.style.backgroundImage = `url("${cover}")`;
     el.detailsTitle.textContent = game.title;
@@ -601,6 +616,15 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
   });
 
   el.rail.addEventListener('scroll', onRailScroll, { passive: true });
+
+  // A desktop mouse wheel travels the rail sideways, as the eye expects in a
+  // row of games; a trackpad's own sideways move is left to the browser.
+  el.rail.addEventListener('wheel', (event) => {
+    if (!state.active || state.overlay) return;
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    event.preventDefault();
+    el.rail.scrollLeft += event.deltaY;
+  }, { passive: false });
 
   const nav = createGamepadNav((event) => {
     if (!state.active || state.destroyed || event.type !== 'press') return;
