@@ -1,0 +1,45 @@
+name: coach gateway keys
+
+# Read-only: where the node's existing free AI gateway keeps its API keys and
+# how it issues one to a local caller. Values are never printed.
+
+on:
+  push:
+    branches:
+      - 'vision-routers-probe*'
+    paths:
+      - '.github/workflows/coach-gateway-keys.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keys:
+    name: Gateway keys and routes, read only
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+      HOST: 193.239.84.138
+      PORT: '6579'
+      SSH_USER: root
+    steps:
+      - name: Inspect the gateway key store
+        run: |
+          set -uo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          echo '--- coach env names (the rest)'
+          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria-v5.01/apps/api/.env 2>/dev/null | grep -iE 'AIGAMERIA|OPENAI|AIFREE|MODEL' | tail -30"
+          echo '--- gateway settings keys'
+          ssh_run "python3 -c 'import json; d=json.load(open(\"/opt/dsh-our-free-model/data/settings.json\")); print(sorted(d.keys())); [print(k, type(v).__name__, (len(v) if isinstance(v, str) else \"\")) for k, v in d.items()]' 2>&1 | head -30"
+          echo '--- where the 401 is raised'
+          ssh_run "grep -rln 'missing or invalid API key' /opt/dsh-our-free-model/packages /opt/dsh-our-free-model/src /opt/dsh-our-free-model/server 2>/dev/null | head -5"
+          echo '--- how a key is made'
+          ssh_run "grep -rn -iE 'createApiKey|api_key|apiKey|x-api-key|issueKey|generateKey|anonymous' /opt/dsh-our-free-model/packages/standalone 2>/dev/null | head -25"
+          echo '--- the README on the key'
+          ssh_run "grep -n -iE 'api key|apiKey|Authorization|Bearer|/api/v1|anonymous|eac|kilo' /opt/dsh-our-free-model/README_EN.md 2>/dev/null | head -30"
+          echo '--- docs list'
+          ssh_run "ls /opt/dsh-our-free-model/docs 2>/dev/null | head -20; ls /opt/dsh-our-free-model/src 2>/dev/null | head -20; ls /opt/dsh-our-free-model/server 2>/dev/null | head -20"
