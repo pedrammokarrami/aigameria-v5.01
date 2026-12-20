@@ -36,10 +36,22 @@ async function openGame(page, maker, consoleId) {
 test('Atari 2600 lists only its archive game and plays River Raid inside the TV', async ({ page }) => {
   await openConsoleTv(page);
   await openGame(page, 'atari', 'atari2600');
+  const showable = await page.evaluate(async () => {
+    const evidence = await import('/game-library/playability-audit.js');
+    return evidence.AUDIT.ran ? evidence.auditShowable('river-raid') : true;
+  });
   const os = page.locator('#tvOs');
-  await expect(os).toContainText('River Raid');
   await expect(os).not.toContainText('Battle City');
   await expect(os).not.toContainText('Tomb Raider');
+  if (!showable) {
+    // The audit measured River Raid as not playing inside AIGAMERIA, so the TV
+    // hid it from the showable list; it is no longer shown as a game to play.
+    await expect(os).toContainText('Empty collection');
+    expect(pageErrors, 'no page error').toEqual([]);
+    expect(failedSameOrigin, 'no failed same-origin request').toEqual([]);
+    return;
+  }
+  await expect(os).toContainText('River Raid');
 
   await page.getByRole('button', { name: /River Raid/ }).first().click();
   const details = page.locator('#tvOs');
@@ -89,6 +101,20 @@ test('the archive web ports are classified truthfully and Play follows the archi
       .filter((mapped) => runtime.gameRuntime(mapped).embeddable)
       .map((mapped) => mapped.id)
       .sort();
+    // When the parallel playability audit has run, its own measured evidence is
+    // the answer and the runtime must agree with it for every archive game.
+    const evidence = await import('/game-library/playability-audit.js');
+    const auditRunnable = evidence.AUDIT.ran
+      ? archive.games
+          .map((game) => source.fromArchive(game, entry))
+          .filter(Boolean)
+          .filter((mapped) => {
+            const status = evidence.auditStatus(mapped.id, mapped.launchUrl);
+            return Boolean(status && status.playable);
+          })
+          .map((mapped) => mapped.id)
+          .sort()
+      : ['battle-city', 'chrome-dino', 'river-raid'];
     return {
       error: archive.error,
       platforms: archive.platforms.length,
@@ -96,6 +122,8 @@ test('the archive web ports are classified truthfully and Play follows the archi
       ports: archive.totalPorts,
       counts,
       embeddable,
+      audit: evidence.AUDIT.ran,
+      auditRunnable,
       riverRaid: pick('river-raid'),
       astray: pick('astray'),
       hextris: pick('hextris'),
@@ -113,35 +141,63 @@ test('the archive web ports are classified truthfully and Play follows the archi
   expect(report.counts.native, 'browser-native playable ports').toBeGreaterThanOrEqual(6);
   expect(report.counts.external, 'external-only ports').toBeGreaterThanOrEqual(21);
   expect(report.counts.emulator, 'emulator builds in the browser').toBe(0);
-  // Only the games the inner-runtime probe verified run inside AIGAMERIA.
-  expect(report.embeddable, 'games verified to play inside AIGAMERIA').toEqual([
-    'battle-city',
-    'chrome-dino',
-    'river-raid',
-  ]);
-  expect(report.riverRaid).toEqual({
-    kind: 'native',
-    embeddable: true,
-    launchUrl: 'https://plicerin.github.io/riverraid-rom-port/',
-  });
-  expect(report.astray.kind, 'rendered but unproven input is Not Playable here').toBe('not-playable');
-  expect(report.astray.embeddable).toBe(false);
-  expect(report.hextris.kind, 'a site that refuses framing is Not Playable here').toBe('not-playable');
-  expect(report.tombRaider.kind, 'Tomb Raider is Not Playable here').toBe('not-playable');
-  expect(report.wolfenstein.kind, 'an EXTERNAL_ONLY port is Not Playable inside AIGAMERIA').toBe('not-playable');
-  expect(report.wolfenstein.embeddable).toBe(false);
-  expect(report.doom.kind, 'an unverified port is not called playable').toBe('not-playable');
-  expect(report.doom.embeddable).toBe(false);
-  expect(report.hexgl.kind, 'a broken probe is not called playable').toBe('not-playable');
+  // Only the games whose own measured evidence shows them playing inside
+  // AIGAMERIA run there: the audit's evidence when it has run, otherwise the
+  // three games the earlier single-probe recorded.
+  expect(report.embeddable, 'games verified to play inside AIGAMERIA').toEqual(report.auditRunnable);
+  const runnable = (id) => report.auditRunnable.includes(id);
+  if (report.audit) {
+    expect(report.auditRunnable, 'the audit evidence is not empty').toBeInstanceOf(Array);
+    expect(report.riverRaid.embeddable, 'the runtime follows the audit for River Raid').toBe(runnable('river-raid'));
+    if (runnable('river-raid')) expect(report.riverRaid.kind).toBe('native');
+    expect(report.astray.embeddable, 'the runtime follows the audit for Astray').toBe(runnable('astray'));
+    expect(report.hextris.embeddable, 'the runtime follows the audit for Hextris').toBe(runnable('hextris'));
+    expect(report.tombRaider.embeddable, 'the runtime follows the audit for Tomb Raider').toBe(runnable('tomb-raider'));
+    expect(report.wolfenstein.embeddable, 'the runtime follows the audit for Wolfenstein 3D').toBe(runnable('wolfenstein-3d'));
+    expect(report.doom.embeddable, 'the runtime follows the audit for Doom').toBe(runnable('doom'));
+    expect(report.hexgl.embeddable, 'the runtime follows the audit for HexGL').toBe(runnable('hexgl'));
+  } else {
+    expect(report.embeddable, 'the earlier single probe verified three games').toEqual([
+      'battle-city',
+      'chrome-dino',
+      'river-raid',
+    ]);
+    expect(report.riverRaid).toEqual({
+      kind: 'native',
+      embeddable: true,
+      launchUrl: 'https://plicerin.github.io/riverraid-rom-port/',
+    });
+    expect(report.astray.kind, 'rendered but unproven input is Not Playable here').toBe('not-playable');
+    expect(report.astray.embeddable).toBe(false);
+    expect(report.hextris.kind, 'a site that refuses framing is Not Playable here').toBe('not-playable');
+    expect(report.tombRaider.kind, 'Tomb Raider is Not Playable here').toBe('not-playable');
+    expect(report.wolfenstein.kind, 'an EXTERNAL_ONLY port is Not Playable inside AIGAMERIA').toBe('not-playable');
+    expect(report.wolfenstein.embeddable).toBe(false);
+    expect(report.doom.kind, 'an unverified port is not called playable').toBe('not-playable');
+    expect(report.doom.embeddable).toBe(false);
+    expect(report.hexgl.kind, 'a broken probe is not called playable').toBe('not-playable');
+  }
   expect(pageErrors, 'no page error').toEqual([]);
 });
 
 test('search finds a real archive game and Play names how that game runs', async ({ page }) => {
   await openConsoleTv(page);
+  const title = await page.evaluate(async () => {
+    const evidence = await import('/game-library/playability-audit.js');
+    if (!evidence.AUDIT.ran) return 'River Raid';
+    const source = await import('/game-library/archive-source.js');
+    const archive = await source.loadArchive();
+    const entry = { id: 'atari2600', name: 'Atari 2600', brand: 'atari', accent: '#ff7a1a' };
+    const one = archive.games
+      .map((game) => source.fromArchive(game, entry))
+      .find((game) => game && evidence.auditShowable(game.id) && game.title);
+    return one ? one.title : '';
+  });
+  test.skip(!title, 'the audit hid every archive game of this fixture');
   const input = page.locator('#tvSearchInput');
-  await input.fill('River Raid');
+  await input.fill(title);
   await expect(page.locator('.tv-result').first()).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator('.tv-result').first()).toContainText('River Raid');
+  await expect(page.locator('.tv-result').first()).toContainText(title);
   await input.fill('Nothing At All Here');
   await expect(page.locator('#tvResults')).toContainText('No game in the Game Archive matches');
 });

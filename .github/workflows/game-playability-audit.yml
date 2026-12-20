@@ -1,0 +1,306 @@
+name: game playability audit
+
+# The complete playability audit of the AIGAMERIA HTML5 Game Archive, run as
+# parallel code-studio agents: one matrix job per shard of the catalog, all at
+# the same time, on the AIGAMERIA Console TV page in a real Chromium.
+#
+#   1. catalog  reads the archive's own static API (152 games / 166 web ports
+#               on the mission branch) and computes every count again.
+#   2. probe    one job per shard (16 at once): every game of its shard is
+#               opened inside the Console TV page at its own launch URL, in a
+#               frame of AIGAMERIA, with real input, pixel evidence, frame
+#               rate, audio, storage and errors, on desktop 1280x800 and phone
+#               390x844 (and 844x390 when the portrait view fails).
+#   3. report   merges the shards into docs/game-playability/AUDIT-REPORT.md,
+#               audit.json, TIMING.md and the evidence module the TV reads,
+#               checks it in a real browser, and commits it to this branch.
+#
+# It never deploys, never merges and never touches production.
+
+on:
+  push:
+    branches:
+      - 'mission/game-playability-audit'
+    paths:
+      - 'scripts/playability/**'
+      - 'tests/playability/**'
+      - 'apps/web/game-library/playability-audit.js'
+      - 'apps/web/game-library/inner-verified.js'
+      - 'apps/web/game-library/store-adapter.js'
+      - 'apps/web/game-library/catalog-source.js'
+      - 'apps/web/game-player/runtime.js'
+      - 'apps/web/console-tv.html'
+      - '.github/workflows/game-playability-audit.yml'
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: 'Shards running at the same time (1-16)'
+        default: '16'
+      ref:
+        description: 'The archive branch to audit'
+        default: 'mission/aaa-graphics-discovery-2026-12-19'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: game-playability-audit
+  cancel-in-progress: false
+
+env:
+  ARCHIVE_REPO: pedrammokarrami/AIGAMERIA-HTML5-Game-Archive
+  ARCHIVE_REF: ${{ inputs.ref || 'mission/aaa-graphics-discovery-2026-12-19' }}
+  AUDIT_SHARDS: ${{ inputs.shards || '16' }}
+  AUDIT_BASE_URL: http://127.0.0.1:4173
+
+jobs:
+  catalog:
+    name: Catalog extract
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mission/game-playability-audit
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Job start
+        run: echo "$(date +%s%3N)" > .timing-start
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          node --check scripts/playability/archive-catalog.mjs
+          node --check scripts/playability/serve.mjs
+          node --check scripts/playability/report.mjs
+          node --check tests/playability/probe.mjs
+          node --check tests/playability/verify-runtime.mjs
+          echo 'the audit scripts parse'
+
+      - name: Read the archive's own catalog
+        run: node scripts/playability/archive-catalog.mjs --out tests/playability/catalog.json --doc docs/game-playability/CATALOG.md
+
+      - name: Write the job timing
+        if: always()
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const start = Number(fs.readFileSync(".timing-start", "utf8").trim() || 0);
+            const end = Date.now();
+            fs.writeFileSync("timing-catalog.json", JSON.stringify({ job: "catalog", shard: null, startedAt: start, endedAt: end, durationMs: end - start }, null, 2));
+          '
+
+      - name: Keep the catalog and its counts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playability-catalog
+          path: |
+            tests/playability/catalog.json
+            docs/game-playability/CATALOG.md
+            timing-catalog.json
+          if-no-files-found: error
+          retention-days: 14
+
+  probe:
+    name: Probe shard ${{ matrix.shard }}
+    needs: catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mission/game-playability-audit
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Job start
+        run: echo "$(date +%s%3N)" > .timing-start
+
+      - name: Take the catalog this run extracted
+        uses: actions/download-artifact@v4
+        with:
+          name: playability-catalog
+          path: catalog-artifact
+
+      - name: Place the catalog where the probe reads it
+        run: |
+          set -euo pipefail
+          cp catalog-artifact/tests/playability/catalog.json tests/playability/catalog.json
+          mkdir -p docs/game-playability
+          cp catalog-artifact/docs/game-playability/CATALOG.md docs/game-playability/CATALOG.md
+
+      - name: Install Playwright, Chromium and its codec
+        working-directory: tests/playability
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npx playwright install ffmpeg
+
+      - name: Probe this shard inside the AIGAMERIA Console TV page
+        working-directory: tests/playability
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ inputs.shards || '16' }}
+          AUDIT_BASE_URL: http://127.0.0.1:4173
+        run: |
+          set -euo pipefail
+          mkdir -p report shots videos
+          node ../../scripts/playability/serve.mjs 4173 catalog.json &
+          SERVER=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/console-tv.html > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node probe.mjs --shard "$SHARD" --shards "$SHARDS" --base "$AUDIT_BASE_URL" --catalog catalog.json --out report --shots report/shots --videos report/videos
+          kill "$SERVER" || true
+
+      - name: Write the job timing
+        if: always()
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const start = Number(fs.readFileSync(".timing-start", "utf8").trim() || 0);
+            const end = Date.now();
+            fs.writeFileSync("timing-probe-${{ matrix.shard }}.json", JSON.stringify({ job: "probe", shard: ${{ matrix.shard }}, startedAt: start, endedAt: end, durationMs: end - start }, null, 2));
+          '
+
+      - name: Keep this shard's evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playability-shard-${{ matrix.shard }}
+          path: |
+            tests/playability/report/shard-${{ matrix.shard }}.json
+            tests/playability/report/shots
+            tests/playability/report/videos
+            timing-probe-${{ matrix.shard }}.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  report:
+    name: Audit report and evidence
+    needs: probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mission/game-playability-audit
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Job start
+        run: echo "$(date +%s%3N)" > .timing-start
+
+      - name: Take every shard's evidence and the catalog
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Assemble the run's real results
+        run: |
+          set -euo pipefail
+          mkdir -p tests/playability/report timing docs/game-playability
+          cp artifacts/playability-catalog/tests/playability/catalog.json tests/playability/catalog.json
+          cp artifacts/playability-catalog/docs/game-playability/CATALOG.md docs/game-playability/CATALOG.md
+          cp artifacts/playability-catalog/timing-catalog.json timing/timing-catalog.json
+          find artifacts -name 'shard-*.json' -exec cp {} tests/playability/report/ \;
+          find artifacts -name 'timing-probe-*.json' -exec cp {} timing/ \;
+          find artifacts -name '*.png' -exec cp {} tests/playability/report/ 2>/dev/null || true
+          ls -la timing tests/playability/report | head -60
+
+      - name: Merge the shards into the report and the evidence
+        run: |
+          set -euo pipefail
+          JOB_STARTED_AT="$(cat .timing-start)" node scripts/playability/report.mjs --shards tests/playability/report --timing timing --out docs/game-playability --evidence apps/web/game-library/playability-audit.js --catalog tests/playability/catalog.json
+
+      - name: Every module parses
+        run: |
+          set -euo pipefail
+          for file in apps/web/game-library/playability-audit.js apps/web/game-library/inner-verified.js apps/web/game-library/store-adapter.js apps/web/game-library/catalog-source.js apps/web/game-player/runtime.js; do
+            base="$(basename "$file" .js)"
+            cp "$file" "/tmp/$base.mjs"
+            node --check "/tmp/$base.mjs"
+          done
+          echo 'the audit evidence and its readers parse'
+
+      - name: The report agrees with itself
+        run: node --test tests/playability/evidence.test.mjs
+
+      - name: Install Playwright for the browser check
+        working-directory: tests/playability
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: The runtime really reads the audit evidence
+        run: |
+          set -euo pipefail
+          node scripts/playability/serve.mjs 4173 tests/playability/catalog.json &
+          SERVER=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/console-tv.html > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          AUDIT_BASE_URL=http://127.0.0.1:4173 node tests/playability/verify-runtime.mjs
+          kill "$SERVER" || true
+
+      - name: Write the report job's own timing and the wall clock
+        if: always()
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const start = Number(fs.readFileSync(".timing-start", "utf8").trim() || 0);
+            const end = Date.now();
+            fs.writeFileSync("timing/timing-report.json", JSON.stringify({ job: "report", shard: null, startedAt: start, endedAt: end, durationMs: end - start }, null, 2));
+            const files = fs.readdirSync("timing").filter((one) => /^timing.*\.json$/.test(one));
+            const all = files.map((one) => JSON.parse(fs.readFileSync("timing/" + one, "utf8"))).filter((one) => typeof one.startedAt === "number" && typeof one.endedAt === "number");
+            const first = Math.min(...all.map((one) => one.startedAt));
+            const last = Math.max(...all.map((one) => one.endedAt));
+            const work = all.reduce((sum, one) => sum + (one.endedAt - one.startedAt), 0);
+            const timing = JSON.parse(fs.readFileSync("docs/game-playability/timing.json", "utf8"));
+            timing.totals = Object.assign({}, timing.totals, { totalWallMs: last - first, sumOfJobDurationsMs: work, observedConcurrency: last > first ? Math.round((work / (last - first)) * 100) / 100 : 0, jobs: all.length });
+            timing.jobs = all.slice().sort((a, b) => a.startedAt - b.startedAt);
+            fs.writeFileSync("docs/game-playability/timing.json", JSON.stringify(timing, null, 2));
+            console.log("WALL", last - first, "ms; WORK", work, "ms; OBSERVED", timing.totals.observedConcurrency + "x");
+          '
+
+      - name: Keep the audit report, its evidence and the timings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playability-report
+          path: |
+            docs/game-playability
+            apps/web/game-library/playability-audit.js
+            timing
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Commit the report and the evidence to this branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/game-playability apps/web/game-library/playability-audit.js tests/playability/catalog.json timing
+          if git diff --cached --quiet; then
+            echo 'the audit wrote no change this run'
+          else
+            git commit -m "docs: the measured playability audit, its report, its timing and the evidence the TV reads [skip ci]"
+            git push origin HEAD:mission/game-playability-audit
+            echo 'pushed the audit report to mission/game-playability-audit'
+          fi

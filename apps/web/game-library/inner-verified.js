@@ -6,6 +6,12 @@
 //
 // A link to the game's own site is not a Playable status: a game that cannot
 // be played inside AIGAMERIA is Not Playable here, with the reason recorded.
+//
+// The parallel playability audit (playability-audit.js, generated from the
+// real Playwright probe of every archive game) answers first when its run has
+// finished. The single-probe record below stays the answer only until then.
+
+import { auditStatus } from './playability-audit.js';
 
 export const INNER_PROBE = {
   at: '2026-12-20',
@@ -37,7 +43,28 @@ export const NOT_PLAYABLE_IN_TV = {
 };
 
 // Whether one game can be played inside AIGAMERIA, and why not when it cannot.
+// The audit's own measured evidence answers first: only a game the probe
+// measured playing inside the AIGAMERIA Console TV page is Playable, with its
+// measured evidence and the limitations the audit found. Until the audit has
+// run, the earlier single-probe record stays the answer.
 export function innerStatus(gameId, launchUrl) {
+  const audited = auditStatus(gameId, launchUrl);
+  if (audited) {
+    if (audited.playable) {
+      return {
+        playable: true,
+        url: audited.url,
+        evidence: audited.evidence,
+        status: audited.status,
+        limitations: audited.limitations || [],
+      };
+    }
+    return {
+      playable: false,
+      reason: audited.reason,
+      status: audited.status || 'NOT_PLAYABLE',
+    };
+  }
   const ok = VERIFIED_IN_TV[gameId];
   if (ok && (!launchUrl || ok.url === launchUrl)) {
     return { playable: true, url: ok.url, evidence: ok.evidence };

@@ -6,6 +6,7 @@
 // A failed read is reported and an empty console is an honest empty screen.
 
 import { archiveConsoleCatalog, loadArchive, retryArchive } from './archive-source.js';
+import { auditCatalogFilter } from './playability-audit.js';
 import { MOBILE_GROUP, platformsOf as consolePlatformsOf } from './platforms.js';
 import { makerOfConsole } from '../console-catalog/makers.js';
 
@@ -83,18 +84,35 @@ export function retryStore() {
 }
 
 function build(entry, catalog) {
-  const games = catalog.games || [];
+  // A game that the parallel audit measured as not playing inside AIGAMERIA is
+  // not shown in the showable TV catalog: the audit hides it here, and its
+  // audit row stays in docs/game-playability. Before the audit has run this
+  // keeps every archive game, so nothing is claimed ahead of evidence.
+  const filtered = auditCatalogFilter(catalog.games || []);
+  const games = filtered.games;
+  const categories = [];
+  games.forEach((game) => {
+    if (game.category && !categories.includes(game.category)) categories.push(game.category);
+  });
+  const featured = games
+    .slice()
+    .sort((a, b) => Number(Boolean(b.playable)) - Number(Boolean(a.playable)) || (Number(b.year) || 0) - (Number(a.year) || 0))
+    .slice(0, 6);
+  const hiddenNote = filtered.hidden
+    ? `${filtered.hidden} more archive game${filtered.hidden === 1 ? '' : 's'} ${filtered.hidden === 1 ? 'is' : 'are'} hidden from the Console TV until they play inside AIGAMERIA (see docs/game-playability/AUDIT-REPORT.md).`
+    : '';
   return {
     entry,
     kind: storeKindFor(entry),
     name: storeNameFor(entry),
     games,
     covers: catalog.covers || new Map(),
-    categories: catalog.categories || [],
-    featured: catalog.featured || [],
+    categories,
+    featured,
+    hidden: filtered.hidden,
     empty: games.length === 0,
     error: catalog.error || '',
-    note: catalog.note || '',
+    note: [catalog.note || '', hiddenNote].filter(Boolean).join(' '),
     source: 'archive',
     total: catalog.total || 0,
   };

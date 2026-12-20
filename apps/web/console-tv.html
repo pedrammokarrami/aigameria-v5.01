@@ -1128,7 +1128,10 @@ function renderCollection(entry, data) {
     return '<button class="tv-tile" type="button" data-game="' + esc(game.id) + '" data-i="' + i + '">' +
       '<img class="tv-tile-art" loading="lazy" alt="" src="' + esc(cover || '') + '">' +
       '<span class="tv-tile-name">' + esc(game.title || game.name || game.id) + '</span></button>';
-  }).join('') + '</div>';
+  }).join('') + '</div>' +
+    (data.hidden
+      ? '<p class="tv-note">' + esc(String(data.hidden) + ' more archive game' + (data.hidden === 1 ? '' : 's') + ' ' + (data.hidden === 1 ? 'is' : 'are') + ' hidden until ' + (data.hidden === 1 ? 'it plays' : 'they play') + ' inside AIGAMERIA (docs/game-playability/AUDIT-REPORT.md).') + '</p>'
+      : '');
 }
 
 // The details card reads only the fields the archive holds: a field it does

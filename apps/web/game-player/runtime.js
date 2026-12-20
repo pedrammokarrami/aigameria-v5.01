@@ -61,24 +61,29 @@ export function gameRuntime(game) {
   const launchUrl = String((game && game.launchUrl) || (port && (port.launchUrl || port.launch_url)) || '').trim();
   const inner = innerStatus(game && game.id, launchUrl);
   if (inner.playable) {
+    const limited = inner.status === 'PLAYABLE_WITH_LIMITATIONS';
     return {
       kind: 'native',
-      label: 'Playable in AIGAMERIA',
+      label: limited ? 'Playable in AIGAMERIA (with limitations)' : 'Playable in AIGAMERIA',
       status: info.status,
+      auditStatus: inner.status || '',
       launchUrl: inner.url,
       embeddable: true,
       reason: '',
-      evidence: inner.evidence,
+      evidence: inner.evidence || '',
+      limitations: inner.limitations || [],
     };
   }
   return {
     kind: 'not-playable',
     label: 'Not playable in AIGAMERIA',
     status: info.status,
+    auditStatus: inner.status || '',
     launchUrl,
     embeddable: false,
     reason: inner.reason,
     evidence: '',
+    limitations: [],
   };
 }
 
@@ -92,6 +97,10 @@ function statusCard(game, info) {
   const rows = [];
   rows.push(`<p class="rt-status">${esc(info.label)}</p>`);
   if (info.reason) rows.push(`<p class="rt-note"><strong>Why:</strong> ${esc(info.reason)}</p>`);
+  if (info.limitations && info.limitations.length) {
+    rows.push(`<p class="rt-note"><strong>Limitations:</strong> ${esc(info.limitations.join(' · '))}</p>`);
+  }
+  if (info.evidence) rows.push(`<p class="rt-note"><strong>Measured evidence:</strong> ${esc(info.evidence)}</p>`);
   if (info.launchUrl) {
     rows.push(
       `<p class="rt-note">It runs on its own site: <a href="${esc(info.launchUrl)}" target="_blank" rel="noopener noreferrer">${esc(info.launchUrl)}</a> (not inside AIGAMERIA, so it is not counted as playable here).</p>`

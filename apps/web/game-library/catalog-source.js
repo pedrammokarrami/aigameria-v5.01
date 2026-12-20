@@ -9,6 +9,7 @@
 
 import { loadStore, loadMobileGames, fixturesEnabled, emptyMessage, retryStore } from './store-adapter.js';
 import { archiveEveryConsole, loadArchive } from './archive-source.js';
+import { auditCatalogFilter } from './playability-audit.js';
 
 export { fixturesEnabled, retryStore };
 
@@ -49,9 +50,27 @@ export async function findGame(entry, gameId) {
 
 // Every console's games, for the wall-wide screens (search and the lists made
 // from what was played or favourited). The archive is fetched once for all of
-// them; a failed read is reported on every console and never filled in.
+// them; a failed read is reported on every console and never filled in. The
+// games the audit measured as not playing inside AIGAMERIA are hidden from the
+// showable catalog as well, with the same count the store shows.
 export async function loadEveryConsole(entries) {
-  return archiveEveryConsole(entries);
+  const stores = await archiveEveryConsole(entries);
+  return stores.map((store) => {
+    const filtered = auditCatalogFilter(store.games);
+    const shownIds = new Set(filtered.games.map((game) => game && game.id));
+    return {
+      ...store,
+      games: filtered.games,
+      featured: (store.featured || []).filter((game) => shownIds.has(game && game.id)),
+      hidden: filtered.hidden,
+      empty: filtered.games.length === 0,
+      note: filtered.hidden
+        ? [store.note || '', `${filtered.hidden} archive game${filtered.hidden === 1 ? '' : 's'} ${filtered.hidden === 1 ? 'is' : 'are'} hidden until they play inside AIGAMERIA (see docs/game-playability/AUDIT-REPORT.md).`]
+            .filter(Boolean)
+            .join(' ')
+        : store.note,
+    };
+  });
 }
 
 // The mobile-only games, as the wall's own screens read them: the archive
