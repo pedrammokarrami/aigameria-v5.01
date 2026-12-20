@@ -1,0 +1,79 @@
+name: console certification
+
+# The repeatable Playability Certification for AIGAMERIA: every candidate game is
+# run inside a frame (as Console TV runs it) on a desktop viewport, an Android
+# profile and an iPhone profile, and must render and answer real user input. It
+# writes one report per game and profile. It never deploys and never merges.
+
+on:
+  push:
+    branches:
+      - 'feat/console-certification'
+    paths:
+      - 'tests/certification/**'
+      - '.github/workflows/console-certification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: console-certification
+  cancel-in-progress: false
+
+jobs:
+  certify:
+    name: Playability certification, desktop, Android and iPhone
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        working-directory: tests/certification
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Certify every candidate game
+        working-directory: tests/certification
+        continue-on-error: true
+        id: certify
+        run: npx playwright test --retries=0
+      - name: Report the PASS / FAIL per game and profile
+        if: always()
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const file = "tests/certification/report/certification.json";
+            if (!fs.existsSync(file)) { console.log("no certification report was written"); process.exit(1); }
+            const report = JSON.parse(fs.readFileSync(file, "utf8"));
+            const byGame = new Map();
+            for (const row of report.results) {
+              if (!byGame.has(row.id)) byGame.set(row.id, []);
+              byGame.get(row.id).push(row);
+            }
+            console.log("game\tprofiles\tPASS/FAIL\tlicence\tpublishable\twhy");
+            for (const [id, rows] of byGame.entries()) {
+              const ok = rows.every((one) => one.pass);
+              const licence = rows[0].licenceClear ? "clear" : "unclear";
+              const publish = ok && rows[0].licenceClear;
+              const why = rows.filter((one) => !one.pass).map((one) => `${one.project}: ${one.detail}`).join(" | ");
+              console.log(`${id}\t${rows.map((one) => one.project + ":" + (one.pass ? "PASS" : "FAIL")).join(" ")}\t${ok ? "PASS" : "FAIL"}\t${licence}\t${publish ? "yes" : "no"}\t${why}`);
+            }
+            const publishable = [...byGame.entries()].filter(([, rows]) => rows.every((one) => one.pass) && rows[0].licenceClear).map(([id]) => id);
+            console.log("");
+            console.log(`PUBLISHABLE AS PLAYABLE: ${publishable.join(", ") || "none"}`);
+          '
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-certification
+          path: tests/certification/report
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Fail the run when a candidate did not pass
+        if: steps.certify.outcome == 'failure'
+        run: exit 1
