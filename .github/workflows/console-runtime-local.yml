@@ -1,0 +1,106 @@
+name: console tv runtime (local)
+
+# Console TV's own runtime, tested in a real browser on this repository's
+# files: scripts/serve-web.mjs serves apps/web, the page reads the AIGAMERIA
+# HTML5 Game Archive over the network, and Playwright runs the suite on a
+# desktop viewport and two phone profiles. It never deploys and never merges.
+
+on:
+  push:
+    branches:
+      - 'feat/console-tv-inner-runtime'
+    paths:
+      - 'apps/web/game-player/runtime.js'
+      - 'apps/web/game-library/archive-source.js'
+      - 'apps/web/console-tv.html'
+      - 'apps/web/console-themes/console-empty.css'
+      - 'tests/local/**'
+      - 'scripts/serve-web.mjs'
+      - 'scripts/console-archive-audit.mjs'
+      - '.github/workflows/console-runtime-local.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: console-tv-runtime-local
+  cancel-in-progress: false
+
+jobs:
+  runtime:
+    name: Console TV runtime, desktop and phones
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright and Chromium
+        working-directory: tests/local
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          node --check apps/web/game-player/runtime.js
+          node --check apps/web/game-library/archive-source.js
+          node --check scripts/serve-web.mjs
+          node --check scripts/console-archive-audit.mjs
+          node --check tests/local/playwright.config.js
+          node --check tests/local/console-runtime.local.spec.js
+          echo 'the runtime suite parses'
+
+      - name: The archive audit, from its own files
+        run: node scripts/console-archive-audit.mjs docs/console-tv/ARCHIVE-AUDIT.md
+
+      - name: Console TV runtime on this repo's files
+        working-directory: tests/local
+        run: npx playwright test --retries=0 --project=desktop --project=pixel-7 --project=iphone-13
+
+      - name: Keep the report, the screenshots and the audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-tv-runtime-local
+          path: |
+            tests/local/report
+            tests/local/test-results
+            docs/console-tv/ARCHIVE-AUDIT.md
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: The result
+        if: always()
+        run: |
+          if [ -f tests/local/report/results.json ]; then
+            node -e '
+              const report = require("./tests/local/report/results.json");
+              const rows = [];
+              const walk = (suite, project, file) => {
+                const suiteFile = suite.file || file || "";
+                for (const spec of suite.specs || []) {
+                  for (const test of spec.tests || []) {
+                    const results = test.results || [];
+                    const last = results[results.length - 1] || {};
+                    rows.push({ project: test.projectName || project || "", title: spec.title, status: last.status || "unknown", error: (last.error && last.error.message) || "" });
+                  }
+                }
+                for (const child of suite.suites || []) walk(child, project, suiteFile);
+              };
+              for (const suite of report.suites || []) walk(suite, "", "");
+              const failed = rows.filter((row) => row.status !== "passed");
+              for (const row of rows) console.log(`${row.status}\t${row.project}\t${row.title}${row.error ? "\n  " + row.error.split("\n")[0] : ""}`);
+              console.log("");
+              console.log(`${rows.length - failed.length} passed, ${failed.length} not passed`);
+              if (failed.length) process.exitCode = 1;
+            '
+          else
+            echo 'the runtime report was not written' >&2
+            exit 1
+          fi
