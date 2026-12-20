@@ -1,7 +1,7 @@
 {
   "schema": "aigameria.console-benchmark-priority/1",
-  "generated_at": "2026-12-20T18:58:27.372Z",
-  "commit": "80fe089",
+  "generated_at": "2026-12-20T19:14:21.534Z",
+  "commit": "e13068e",
   "selection": "ten lowest AAA quality averages (tie: lower authenticity, then id)",
   "count": 10,
   "plans": [
@@ -11,9 +11,9 @@
       "name": "Commodore 64",
       "maker": "Commodore",
       "lineage": "commodore",
-      "overall_score": 4.56,
-      "gap_to_aaa": 5.44,
-      "authenticity_score": 5.83,
+      "overall_score": 4.44,
+      "gap_to_aaa": 5.56,
+      "authenticity_score": 6.33,
       "regression_status": "match",
       "weakest_criteria": [
         {
@@ -31,6 +31,18 @@
           }
         },
         {
+          "criterion": "background",
+          "label": "Background & Environment",
+          "score": 2,
+          "evidence": {
+            "backgroundLayers": 0,
+            "radialGradients": 0,
+            "textures": 0,
+            "pseudoLayers": 0,
+            "hueFamilies": 2
+          }
+        },
+        {
           "criterion": "lighting",
           "label": "Lighting & Reflections",
           "score": 2,
@@ -43,32 +55,13 @@
             "gradients": 0,
             "textures": 0
           }
-        },
-        {
-          "criterion": "material",
-          "label": "Material Quality",
-          "score": 3,
-          "evidence": {
-            "gradients": 0,
-            "gradientRules": 0,
-            "shadows": 1,
-            "shadowRules": 0,
-            "borders": 2,
-            "radii": 2,
-            "backdropFilters": 0,
-            "filters": 0,
-            "blendModes": 0,
-            "textures": 0,
-            "pseudoLayers": 0
-          }
         }
       ],
       "authenticity_gaps": [
         "Palette misses white, grey (measured share 0, 0.0001)",
         "Typography misses pixel; measured categories: mono",
         "Menu/layout misses side-menu; dossier expects: BASIC/terminal screen with command line and disk directory list",
-        "Iconography misses pixel-icons (0 icon marks, 0 svg, 0 emoji)",
-        "Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes"
+        "Iconography misses pixel-icons (0 icon marks, 0 svg, 0 emoji)"
       ],
       "dossier": {
         "paletteNote": "C64 blue screen with light-blue border and white/light-blue text",
@@ -96,7 +89,7 @@
           "label": "Animation & Transitions",
           "current_score": 2,
           "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
-          "action": "Rework Animation & Transitions from its measured evidence Target the Animation & Transitions rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
+          "action": "Give Commodore 64 its own motion grammar in Keyboard command line plus D-pad focus, blinking cursor, no modern transitions: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: 0 transition rules, 0 animation rules, 0 used keyframes, 0 reduced-motion rules). No generic fade. Acceptance criteria: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
           "evidence": {
             "transitionRules": 0,
             "animationRules": 0,
@@ -110,11 +103,27 @@
         },
         {
           "step": 2,
+          "criterion": "background",
+          "label": "Background & Environment",
+          "current_score": 2,
+          "problem": "Background & Environment 2/10: 0 background layers, 0 radial light, 0 textures, 2 hue families",
+          "action": "Rebuild the background of Commodore 64 as Commodore blue field with light-blue border frame, with layered environment depth (C64 blue BASIC screen) rather than a flat single colour. Measured: 0 background layers, 0 radial light, 0 textures, 2 hue families. Acceptance criteria: 2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2).",
+          "evidence": {
+            "backgroundLayers": 0,
+            "radialGradients": 0,
+            "textures": 0,
+            "pseudoLayers": 0,
+            "hueFamilies": 2
+          },
+          "acceptance": "Background & Environment >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+        },
+        {
+          "step": 3,
           "criterion": "lighting",
           "label": "Lighting & Reflections",
           "current_score": 2,
           "problem": "Lighting & Reflections 2/10: 0 radial gradients, 1 coloured shadows, 0 glow/reflection markers",
-          "action": "Rework Lighting & Reflections from its measured evidence Target the Lighting & Reflections rubric: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
+          "action": "Light the Commodore 64 home as Commodore blue field with light-blue border frame using the Commodore palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: 0 radial gradients, 1 coloured shadows, 0 reflection/glow markers. Acceptance criteria: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
           "evidence": {
             "radialGradients": 0,
             "coloredShadows": 1,
@@ -127,34 +136,12 @@
           "acceptance": "Lighting & Reflections >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
         },
         {
-          "step": 3,
-          "criterion": "material",
-          "label": "Material Quality",
-          "current_score": 3,
-          "problem": "Material Quality 3/10: surfaces are thin (0 gradients, 1 shadows, 2 borders, 2 radii, 0 textures)",
-          "action": "Give the home a material system (layered surfaces, edge highlights, controlled shadows and a tactile focus plate) instead of flat panels: C64 blue screen with light-blue border and white/light-blue text Target the Material Quality rubric: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
-          "evidence": {
-            "gradients": 0,
-            "gradientRules": 0,
-            "shadows": 1,
-            "shadowRules": 0,
-            "borders": 2,
-            "radii": 2,
-            "backdropFilters": 0,
-            "filters": 0,
-            "blendModes": 0,
-            "textures": 0,
-            "pseudoLayers": 0
-          },
-          "acceptance": "Material Quality >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
-        },
-        {
           "step": 4,
           "criterion": "authenticity",
           "label": "Authenticity",
-          "current_score": 5.83,
-          "problem": "Palette misses white, grey (measured share 0, 0.0001); Typography misses pixel; measured categories: mono; Menu/layout misses side-menu; dossier expects: BASIC/terminal screen with command line and disk directory list; Iconography misses pixel-icons (0 icon marks, 0 svg, 0 emoji); Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes",
-          "action": "Align the page with the dossier: Bring the expected palette hues (white, grey) into the home's surfaces: C64 blue screen with light-blue border and white/light-blue text Set the console's authentic type voice (pixel): C64 character ROM uppercase pixel monospace Restructure the home so the menu carries side-menu: BASIC/terminal screen with command line and disk directory list Draw the console's own icon language (pixel-icons): Character glyphs and text labels, no drawn icons Remove the patterns this console never had (glassmorphism, neon-glow, modern-cards, generic-dashboard); keep the dossier's own vocabulary. Console-specific traits to express: C64 blue BASIC screen; READY prompt and cursor; light-blue border.",
+          "current_score": 6.33,
+          "problem": "Palette misses white, grey (measured share 0, 0.0001); Typography misses pixel; measured categories: mono; Menu/layout misses side-menu; dossier expects: BASIC/terminal screen with command line and disk directory list; Iconography misses pixel-icons (0 icon marks, 0 svg, 0 emoji)",
+          "action": "Align the page with the dossier: Bring the expected palette hues (white, grey) into the home's surfaces: C64 blue screen with light-blue border and white/light-blue text Set the console's authentic type voice (pixel): C64 character ROM uppercase pixel monospace Restructure the home so the menu carries side-menu: BASIC/terminal screen with command line and disk directory list Draw the console's own icon language (pixel-icons): Character glyphs and text labels, no drawn icons Console-specific traits to express: C64 blue BASIC screen; READY prompt and cursor; light-blue border.",
           "evidence": {
             "authenticity": {
               "palette": {
@@ -211,8 +198,8 @@
                   "hasNav": false,
                   "menuLike": false,
                   "sidebarLike": false,
-                  "horizontalBar": true,
-                  "gridLike": true,
+                  "horizontalBar": false,
+                  "gridLike": false,
                   "horizontalRow": false,
                   "listLike": true,
                   "channelGrid": false,
@@ -221,10 +208,10 @@
                   "cartridgeLike": false,
                   "discListLike": false,
                   "memoryCardLike": false,
-                  "dashboardLike": true,
+                  "dashboardLike": false,
                   "tabsLike": false,
                   "tileRowLike": false,
-                  "tileGridLike": true,
+                  "tileGridLike": false,
                   "logoText": false,
                   "clockText": true
                 }
@@ -253,9 +240,7 @@
                 "misses": []
               }
             },
-            "violations": [
-              "modern-cards: 2 large-radius surfaces or card classes"
-            ]
+            "violations": []
           },
           "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, modern-cards, generic-dashboard)."
         }
@@ -273,9 +258,9 @@
       "name": "Sega Genesis",
       "maker": "Sega",
       "lineage": "sega-console",
-      "overall_score": 4.67,
-      "gap_to_aaa": 5.33,
-      "authenticity_score": 4.67,
+      "overall_score": 4.56,
+      "gap_to_aaa": 5.44,
+      "authenticity_score": 4.17,
       "regression_status": "match",
       "weakest_criteria": [
         {
@@ -329,7 +314,7 @@
         "Palette misses blue, gold, white (measured share 0.0022, 0, 0.0004)",
         "Menu/layout misses list, side-menu; dossier expects: 16-bit grid of cartridges with bold diagonal/angular focus plate",
         "Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji)",
-        "Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes"
+        "Signature features missing from the rendered home: SEGA"
       ],
       "dossier": {
         "paletteNote": "Black/charcoal grid with gold \"16-bit\" accent and blue highlights",
@@ -356,7 +341,7 @@
           "label": "Lighting & Reflections",
           "current_score": 0,
           "problem": "Lighting & Reflections 0/10: 0 radial gradients, 0 coloured shadows, 0 glow/reflection markers",
-          "action": "Rework Lighting & Reflections from its measured evidence Target the Lighting & Reflections rubric: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
+          "action": "Light the Sega Genesis home as Dark grid with blue/gold light bands and angular shapes using the Sega palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: 0 radial gradients, 0 coloured shadows, 0 reflection/glow markers. Acceptance criteria: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
           "evidence": {
             "radialGradients": 0,
             "coloredShadows": 0,
@@ -374,7 +359,7 @@
           "label": "Animation & Transitions",
           "current_score": 2,
           "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
-          "action": "Rework Animation & Transitions from its measured evidence Target the Animation & Transitions rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
+          "action": "Give Sega Genesis its own motion grammar in D-pad tile focus, bold sliding highlight, arcade snappiness: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: 0 transition rules, 0 animation rules, 0 used keyframes, 0 reduced-motion rules). No generic fade. Acceptance criteria: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
           "evidence": {
             "transitionRules": 0,
             "animationRules": 0,
@@ -392,7 +377,7 @@
           "label": "Material Quality",
           "current_score": 2,
           "problem": "Material Quality 2/10: surfaces are thin (0 gradients, 0 shadows, 2 borders, 2 radii, 0 textures)",
-          "action": "Give the home a material system (layered surfaces, edge highlights, controlled shadows and a tactile focus plate) instead of flat panels: Black/charcoal grid with gold \"16-bit\" accent and blue highlights Target the Material Quality rubric: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
+          "action": "Build a layered material system for Sega Genesis: Black/charcoal grid with gold \"16-bit\" accent and blue highlights; surfaces must carry Dark grid with blue/gold light bands and angular shapes and the unique gold 16-bit accent. Replace flat panels with gradients, shadows, borders/pseudo-texture and a tactile focus plate. Measured: 0 gradients, 0 shadows, 2 borders, 2 radii, 0 textures. Acceptance criteria: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
           "evidence": {
             "gradients": 0,
             "gradientRules": 0,
@@ -412,9 +397,9 @@
           "step": 4,
           "criterion": "authenticity",
           "label": "Authenticity",
-          "current_score": 4.67,
-          "problem": "Palette misses blue, gold, white (measured share 0.0022, 0, 0.0004); Menu/layout misses list, side-menu; dossier expects: 16-bit grid of cartridges with bold diagonal/angular focus plate; Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji); Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes",
-          "action": "Align the page with the dossier: Bring the expected palette hues (blue, gold, white) into the home's surfaces: Black/charcoal grid with gold \"16-bit\" accent and blue highlights Restructure the home so the menu carries list, side-menu: 16-bit grid of cartridges with bold diagonal/angular focus plate Draw the console's own icon language (pictograms, minimal-glyphs): Pixel/arcade icons and cartridge art Remove the patterns this console never had (glassmorphism, neon-glow, modern-cards); keep the dossier's own vocabulary. Console-specific traits to express: gold 16-bit accent; angular high-contrast focus plate; dark grid backdrop.",
+          "current_score": 4.17,
+          "problem": "Palette misses blue, gold, white (measured share 0.0022, 0, 0.0004); Menu/layout misses list, side-menu; dossier expects: 16-bit grid of cartridges with bold diagonal/angular focus plate; Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: SEGA",
+          "action": "Align the page with the dossier: Bring the expected palette hues (blue, gold, white) into the home's surfaces: Black/charcoal grid with gold \"16-bit\" accent and blue highlights Restructure the home so the menu carries list, side-menu: 16-bit grid of cartridges with bold diagonal/angular focus plate Draw the console's own icon language (pictograms, minimal-glyphs): Pixel/arcade icons and cartridge art Add the console-specific elements SEGA; unique traits for this console: gold 16-bit accent; angular high-contrast focus plate; dark grid backdrop Console-specific traits to express: gold 16-bit accent; angular high-contrast focus plate; dark grid backdrop.",
           "evidence": {
             "authenticity": {
               "palette": {
@@ -471,7 +456,7 @@
                   "hasNav": false,
                   "menuLike": false,
                   "sidebarLike": false,
-                  "horizontalBar": true,
+                  "horizontalBar": false,
                   "gridLike": true,
                   "horizontalRow": false,
                   "listLike": false,
@@ -481,7 +466,7 @@
                   "cartridgeLike": false,
                   "discListLike": false,
                   "memoryCardLike": false,
-                  "dashboardLike": true,
+                  "dashboardLike": false,
                   "tabsLike": false,
                   "tileRowLike": false,
                   "tileGridLike": true,
@@ -501,18 +486,17 @@
                 "svgCount": 0
               },
               "signature": {
-                "score": 2,
+                "score": 1,
                 "max": 2,
                 "hits": [
-                  "Genesis",
-                  "SEGA"
+                  "Genesis"
                 ],
-                "misses": []
+                "misses": [
+                  "SEGA"
+                ]
               }
             },
-            "violations": [
-              "modern-cards: 2 large-radius surfaces or card classes"
-            ]
+            "violations": []
           },
           "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, modern-cards)."
         }
@@ -526,13 +510,265 @@
     },
     {
       "rank": 3,
+      "id": "amiga",
+      "name": "Commodore Amiga",
+      "maker": "Commodore",
+      "lineage": "commodore",
+      "overall_score": 4.67,
+      "gap_to_aaa": 5.33,
+      "authenticity_score": 5.03,
+      "regression_status": "match",
+      "weakest_criteria": [
+        {
+          "criterion": "animation",
+          "label": "Animation & Transitions",
+          "score": 2,
+          "evidence": {
+            "transitionRules": 0,
+            "animationRules": 0,
+            "keyframesUsed": 0,
+            "keyframesDeclared": 0,
+            "animationNames": [],
+            "reducedMotionRules": 0,
+            "interactionCode": true
+          }
+        },
+        {
+          "criterion": "lighting",
+          "label": "Lighting & Reflections",
+          "score": 2,
+          "evidence": {
+            "radialGradients": 0,
+            "coloredShadows": 1,
+            "glowMarks": 0,
+            "blendModes": 0,
+            "filters": 0,
+            "gradients": 0,
+            "textures": 0
+          }
+        },
+        {
+          "criterion": "background",
+          "label": "Background & Environment",
+          "score": 3,
+          "evidence": {
+            "backgroundLayers": 0,
+            "radialGradients": 0,
+            "textures": 0,
+            "pseudoLayers": 0,
+            "hueFamilies": 3
+          }
+        }
+      ],
+      "authenticity_gaps": [
+        "Palette misses orange, white (measured share 0, 0.0002)",
+        "Typography misses pixel; measured categories: retro-sans",
+        "Menu/layout misses dashboard, side-menu, tile-grid; dossier expects: Workbench desktop: menu bar on top, disk icons, window frames",
+        "Iconography misses pictograms (1 icon marks, 0 svg, 0 emoji)",
+        "Signature features missing from the rendered home: Disk"
+      ],
+      "dossier": {
+        "paletteNote": "Workbench grey/blue desktop with orange/white icon accents",
+        "menuNote": "Workbench desktop: menu bar on top, disk icons, window frames",
+        "typographyNote": "Topaz-style pixel sans for Workbench labels",
+        "iconsNote": "Pixel disk/drawer/tool icons on the desktop",
+        "backgroundNote": "Workbench grey/blue desktop with patterned dither or window panels",
+        "behavior": "Pointer-driven desktop with top menu bar, pixel icons, window layering",
+        "unique": [
+          "Workbench top menu bar",
+          "disk/drawer pixel icons",
+          "grey/blue/orange desktop palette"
+        ],
+        "avoid": [
+          "glassmorphism",
+          "neon-glow",
+          "modern-cards"
+        ]
+      },
+      "plan": [
+        {
+          "step": 1,
+          "criterion": "animation",
+          "label": "Animation & Transitions",
+          "current_score": 2,
+          "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
+          "action": "Give Commodore Amiga its own motion grammar in Pointer-driven desktop with top menu bar, pixel icons, window layering: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: 0 transition rules, 0 animation rules, 0 used keyframes, 0 reduced-motion rules). No generic fade. Acceptance criteria: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
+          "evidence": {
+            "transitionRules": 0,
+            "animationRules": 0,
+            "keyframesUsed": 0,
+            "keyframesDeclared": 0,
+            "animationNames": [],
+            "reducedMotionRules": 0,
+            "interactionCode": true
+          },
+          "acceptance": "Animation & Transitions >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+        },
+        {
+          "step": 2,
+          "criterion": "lighting",
+          "label": "Lighting & Reflections",
+          "current_score": 2,
+          "problem": "Lighting & Reflections 2/10: 0 radial gradients, 1 coloured shadows, 0 glow/reflection markers",
+          "action": "Light the Commodore Amiga home as Workbench grey/blue desktop with patterned dither or window panels using the Commodore palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: 0 radial gradients, 1 coloured shadows, 0 reflection/glow markers. Acceptance criteria: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
+          "evidence": {
+            "radialGradients": 0,
+            "coloredShadows": 1,
+            "glowMarks": 0,
+            "blendModes": 0,
+            "filters": 0,
+            "gradients": 0,
+            "textures": 0
+          },
+          "acceptance": "Lighting & Reflections >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+        },
+        {
+          "step": 3,
+          "criterion": "background",
+          "label": "Background & Environment",
+          "current_score": 3,
+          "problem": "Background & Environment 3/10: 0 background layers, 0 radial light, 0 textures, 3 hue families",
+          "action": "Rebuild the background of Commodore Amiga as Workbench grey/blue desktop with patterned dither or window panels, with layered environment depth (Workbench top menu bar) rather than a flat single colour. Measured: 0 background layers, 0 radial light, 0 textures, 3 hue families. Acceptance criteria: 2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2).",
+          "evidence": {
+            "backgroundLayers": 0,
+            "radialGradients": 0,
+            "textures": 0,
+            "pseudoLayers": 0,
+            "hueFamilies": 3
+          },
+          "acceptance": "Background & Environment >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+        },
+        {
+          "step": 4,
+          "criterion": "authenticity",
+          "label": "Authenticity",
+          "current_score": 5.03,
+          "problem": "Palette misses orange, white (measured share 0, 0.0002); Typography misses pixel; measured categories: retro-sans; Menu/layout misses dashboard, side-menu, tile-grid; dossier expects: Workbench desktop: menu bar on top, disk icons, window frames; Iconography misses pictograms (1 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: Disk",
+          "action": "Align the page with the dossier: Bring the expected palette hues (orange, white) into the home's surfaces: Workbench grey/blue desktop with orange/white icon accents Set the console's authentic type voice (pixel): Topaz-style pixel sans for Workbench labels Restructure the home so the menu carries dashboard, side-menu, tile-grid: Workbench desktop: menu bar on top, disk icons, window frames Draw the console's own icon language (pictograms): Pixel disk/drawer/tool icons on the desktop Add the console-specific elements Disk; unique traits for this console: Workbench top menu bar; disk/drawer pixel icons; grey/blue/orange desktop palette Console-specific traits to express: Workbench top menu bar; disk/drawer pixel icons; grey/blue/orange desktop palette.",
+          "evidence": {
+            "authenticity": {
+              "palette": {
+                "score": 1.2,
+                "max": 2,
+                "hits": [
+                  {
+                    "token": "grey",
+                    "share": 0.8318
+                  },
+                  {
+                    "token": "blue",
+                    "share": 0.0592
+                  },
+                  {
+                    "token": "black",
+                    "share": 0.1088
+                  }
+                ],
+                "misses": [
+                  {
+                    "token": "orange",
+                    "share": 0
+                  },
+                  {
+                    "token": "white",
+                    "share": 0.0002
+                  }
+                ]
+              },
+              "typography": {
+                "score": 1,
+                "max": 2,
+                "hits": [
+                  "retro-sans"
+                ],
+                "misses": [
+                  "pixel"
+                ],
+                "detected": [
+                  "retro-sans"
+                ],
+                "matchedFamilies": {
+                  "retro-sans": "\"Helvetica Neue\", Arial, sans-serif"
+                }
+              },
+              "layout": {
+                "score": 0.5,
+                "max": 2,
+                "hits": [
+                  "terminal"
+                ],
+                "misses": [
+                  "dashboard",
+                  "side-menu",
+                  "tile-grid"
+                ],
+                "signals": {
+                  "hasNav": false,
+                  "menuLike": false,
+                  "sidebarLike": false,
+                  "horizontalBar": true,
+                  "gridLike": false,
+                  "horizontalRow": false,
+                  "listLike": false,
+                  "channelGrid": false,
+                  "bubbleHome": true,
+                  "terminalLike": true,
+                  "cartridgeLike": false,
+                  "discListLike": false,
+                  "memoryCardLike": false,
+                  "dashboardLike": false,
+                  "tabsLike": false,
+                  "tileRowLike": false,
+                  "tileGridLike": false,
+                  "logoText": false,
+                  "clockText": true
+                }
+              },
+              "icons": {
+                "score": 1,
+                "max": 2,
+                "hits": [
+                  "minimal-glyphs"
+                ],
+                "misses": [
+                  "pictograms"
+                ],
+                "iconMarks": 1,
+                "svgCount": 0
+              },
+              "signature": {
+                "score": 1.33,
+                "max": 2,
+                "hits": [
+                  "Amiga",
+                  "Workbench"
+                ],
+                "misses": [
+                  "Disk"
+                ]
+              }
+            },
+            "violations": []
+          },
+          "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, modern-cards)."
+        }
+      ],
+      "guardrails": [
+        "Changing colours only is not an acceptable fix: the plan must change structure, typography, iconography or depth where they are the weakest criteria.",
+        "Keep the console's authentic vocabulary: Workbench desktop: menu bar on top, disk icons, window frames.",
+        "Do not change any of the 53 stored reference images without explicit approval; when a redesign is approved, update references in a separate reviewed change."
+      ],
+      "verification": "Re-run tests/console-benchmark/run.js on desktop 1280x800 and mobile 390x844; require the target criteria to reach 8/10 and the existing console-home regression to stay 0 layout drift until references are approved."
+    },
+    {
+      "rank": 4,
       "id": "sega32x",
       "name": "Sega 32X",
       "maker": "Sega",
       "lineage": "sega-console",
       "overall_score": 4.78,
       "gap_to_aaa": 5.22,
-      "authenticity_score": 5.17,
+      "authenticity_score": 5.67,
       "regression_status": "match",
       "weakest_criteria": [
         {
@@ -585,8 +821,7 @@
       "authenticity_gaps": [
         "Palette misses red, white (measured share 0.0008, 0.0001)",
         "Menu/layout misses list, cartridge; dossier expects: Angular cartridge grid with bold 32X badge plate",
-        "Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji)",
-        "Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes"
+        "Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji)"
       ],
       "dossier": {
         "paletteNote": "Dark hardware black with aggressive red and blue 32X accents",
@@ -613,7 +848,7 @@
           "label": "Lighting & Reflections",
           "current_score": 0,
           "problem": "Lighting & Reflections 0/10: 0 radial gradients, 0 coloured shadows, 0 glow/reflection markers",
-          "action": "Rework Lighting & Reflections from its measured evidence Target the Lighting & Reflections rubric: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
+          "action": "Light the Sega 32X home as Dark metallic gradient with red/blue light streaks using the Sega palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: 0 radial gradients, 0 coloured shadows, 0 reflection/glow markers. Acceptance criteria: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
           "evidence": {
             "radialGradients": 0,
             "coloredShadows": 0,
@@ -631,7 +866,7 @@
           "label": "Animation & Transitions",
           "current_score": 2,
           "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
-          "action": "Rework Animation & Transitions from its measured evidence Target the Animation & Transitions rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
+          "action": "Give Sega 32X its own motion grammar in Fast angular focus movement, bold selection plate, D-pad: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: 0 transition rules, 0 animation rules, 0 used keyframes, 0 reduced-motion rules). No generic fade. Acceptance criteria: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
           "evidence": {
             "transitionRules": 0,
             "animationRules": 0,
@@ -649,7 +884,7 @@
           "label": "Material Quality",
           "current_score": 2,
           "problem": "Material Quality 2/10: surfaces are thin (0 gradients, 0 shadows, 2 borders, 2 radii, 0 textures)",
-          "action": "Give the home a material system (layered surfaces, edge highlights, controlled shadows and a tactile focus plate) instead of flat panels: Dark hardware black with aggressive red and blue 32X accents Target the Material Quality rubric: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
+          "action": "Build a layered material system for Sega 32X: Dark hardware black with aggressive red and blue 32X accents; surfaces must carry Dark metallic gradient with red/blue light streaks and the unique angular 32X emblem. Replace flat panels with gradients, shadows, borders/pseudo-texture and a tactile focus plate. Measured: 0 gradients, 0 shadows, 2 borders, 2 radii, 0 textures. Acceptance criteria: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
           "evidence": {
             "gradients": 0,
             "gradientRules": 0,
@@ -669,9 +904,9 @@
           "step": 4,
           "criterion": "authenticity",
           "label": "Authenticity",
-          "current_score": 5.17,
-          "problem": "Palette misses red, white (measured share 0.0008, 0.0001); Menu/layout misses list, cartridge; dossier expects: Angular cartridge grid with bold 32X badge plate; Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji); Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes",
-          "action": "Align the page with the dossier: Bring the expected palette hues (red, white) into the home's surfaces: Dark hardware black with aggressive red and blue 32X accents Restructure the home so the menu carries list, cartridge: Angular cartridge grid with bold 32X badge plate Draw the console's own icon language (pictograms, minimal-glyphs): Angular techno glyphs and 32X emblem Remove the patterns this console never had (glassmorphism, neon-glow, modern-cards); keep the dossier's own vocabulary. Console-specific traits to express: angular 32X emblem; red/blue techno accents; dark metallic plates.",
+          "current_score": 5.67,
+          "problem": "Palette misses red, white (measured share 0.0008, 0.0001); Menu/layout misses list, cartridge; dossier expects: Angular cartridge grid with bold 32X badge plate; Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji)",
+          "action": "Align the page with the dossier: Bring the expected palette hues (red, white) into the home's surfaces: Dark hardware black with aggressive red and blue 32X accents Restructure the home so the menu carries list, cartridge: Angular cartridge grid with bold 32X badge plate Draw the console's own icon language (pictograms, minimal-glyphs): Angular techno glyphs and 32X emblem Console-specific traits to express: angular 32X emblem; red/blue techno accents; dark metallic plates.",
           "evidence": {
             "authenticity": {
               "palette": {
@@ -728,7 +963,7 @@
                   "hasNav": false,
                   "menuLike": false,
                   "sidebarLike": false,
-                  "horizontalBar": true,
+                  "horizontalBar": false,
                   "gridLike": true,
                   "horizontalRow": false,
                   "listLike": false,
@@ -738,7 +973,7 @@
                   "cartridgeLike": false,
                   "discListLike": false,
                   "memoryCardLike": false,
-                  "dashboardLike": true,
+                  "dashboardLike": false,
                   "tabsLike": false,
                   "tileRowLike": false,
                   "tileGridLike": true,
@@ -767,9 +1002,7 @@
                 "misses": []
               }
             },
-            "violations": [
-              "modern-cards: 2 large-radius surfaces or card classes"
-            ]
+            "violations": []
           },
           "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, modern-cards)."
         }
@@ -782,281 +1015,14 @@
       "verification": "Re-run tests/console-benchmark/run.js on desktop 1280x800 and mobile 390x844; require the target criteria to reach 8/10 and the existing console-home regression to stay 0 layout drift until references are approved."
     },
     {
-      "rank": 4,
-      "id": "amiga",
-      "name": "Commodore Amiga",
-      "maker": "Commodore",
-      "lineage": "commodore",
-      "overall_score": 4.89,
-      "gap_to_aaa": 5.11,
-      "authenticity_score": 5.53,
-      "regression_status": "match",
-      "weakest_criteria": [
-        {
-          "criterion": "animation",
-          "label": "Animation & Transitions",
-          "score": 2,
-          "evidence": {
-            "transitionRules": 0,
-            "animationRules": 0,
-            "keyframesUsed": 0,
-            "keyframesDeclared": 0,
-            "animationNames": [],
-            "reducedMotionRules": 0,
-            "interactionCode": true
-          }
-        },
-        {
-          "criterion": "lighting",
-          "label": "Lighting & Reflections",
-          "score": 2,
-          "evidence": {
-            "radialGradients": 0,
-            "coloredShadows": 1,
-            "glowMarks": 0,
-            "blendModes": 0,
-            "filters": 0,
-            "gradients": 0,
-            "textures": 0
-          }
-        },
-        {
-          "criterion": "material",
-          "label": "Material Quality",
-          "score": 3,
-          "evidence": {
-            "gradients": 0,
-            "gradientRules": 0,
-            "shadows": 1,
-            "shadowRules": 0,
-            "borders": 2,
-            "radii": 2,
-            "backdropFilters": 0,
-            "filters": 0,
-            "blendModes": 0,
-            "textures": 0,
-            "pseudoLayers": 0
-          }
-        }
-      ],
-      "authenticity_gaps": [
-        "Palette misses orange, white (measured share 0, 0.0002)",
-        "Typography misses pixel; measured categories: retro-sans",
-        "Menu/layout misses side-menu; dossier expects: Workbench desktop: menu bar on top, disk icons, window frames",
-        "Iconography misses pictograms (1 icon marks, 0 svg, 0 emoji)",
-        "Signature features missing from the rendered home: Disk",
-        "Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes"
-      ],
-      "dossier": {
-        "paletteNote": "Workbench grey/blue desktop with orange/white icon accents",
-        "menuNote": "Workbench desktop: menu bar on top, disk icons, window frames",
-        "typographyNote": "Topaz-style pixel sans for Workbench labels",
-        "iconsNote": "Pixel disk/drawer/tool icons on the desktop",
-        "backgroundNote": "Workbench grey/blue desktop with patterned dither or window panels",
-        "behavior": "Pointer-driven desktop with top menu bar, pixel icons, window layering",
-        "unique": [
-          "Workbench top menu bar",
-          "disk/drawer pixel icons",
-          "grey/blue/orange desktop palette"
-        ],
-        "avoid": [
-          "glassmorphism",
-          "neon-glow",
-          "modern-cards"
-        ]
-      },
-      "plan": [
-        {
-          "step": 1,
-          "criterion": "animation",
-          "label": "Animation & Transitions",
-          "current_score": 2,
-          "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
-          "action": "Rework Animation & Transitions from its measured evidence Target the Animation & Transitions rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
-          "evidence": {
-            "transitionRules": 0,
-            "animationRules": 0,
-            "keyframesUsed": 0,
-            "keyframesDeclared": 0,
-            "animationNames": [],
-            "reducedMotionRules": 0,
-            "interactionCode": true
-          },
-          "acceptance": "Animation & Transitions >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
-        },
-        {
-          "step": 2,
-          "criterion": "lighting",
-          "label": "Lighting & Reflections",
-          "current_score": 2,
-          "problem": "Lighting & Reflections 2/10: 0 radial gradients, 1 coloured shadows, 0 glow/reflection markers",
-          "action": "Rework Lighting & Reflections from its measured evidence Target the Lighting & Reflections rubric: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
-          "evidence": {
-            "radialGradients": 0,
-            "coloredShadows": 1,
-            "glowMarks": 0,
-            "blendModes": 0,
-            "filters": 0,
-            "gradients": 0,
-            "textures": 0
-          },
-          "acceptance": "Lighting & Reflections >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
-        },
-        {
-          "step": 3,
-          "criterion": "material",
-          "label": "Material Quality",
-          "current_score": 3,
-          "problem": "Material Quality 3/10: surfaces are thin (0 gradients, 1 shadows, 2 borders, 2 radii, 0 textures)",
-          "action": "Give the home a material system (layered surfaces, edge highlights, controlled shadows and a tactile focus plate) instead of flat panels: Workbench grey/blue desktop with orange/white icon accents Target the Material Quality rubric: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
-          "evidence": {
-            "gradients": 0,
-            "gradientRules": 0,
-            "shadows": 1,
-            "shadowRules": 0,
-            "borders": 2,
-            "radii": 2,
-            "backdropFilters": 0,
-            "filters": 0,
-            "blendModes": 0,
-            "textures": 0,
-            "pseudoLayers": 0
-          },
-          "acceptance": "Material Quality >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
-        },
-        {
-          "step": 4,
-          "criterion": "authenticity",
-          "label": "Authenticity",
-          "current_score": 5.53,
-          "problem": "Palette misses orange, white (measured share 0, 0.0002); Typography misses pixel; measured categories: retro-sans; Menu/layout misses side-menu; dossier expects: Workbench desktop: menu bar on top, disk icons, window frames; Iconography misses pictograms (1 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: Disk; Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes",
-          "action": "Align the page with the dossier: Bring the expected palette hues (orange, white) into the home's surfaces: Workbench grey/blue desktop with orange/white icon accents Set the console's authentic type voice (pixel): Topaz-style pixel sans for Workbench labels Restructure the home so the menu carries side-menu: Workbench desktop: menu bar on top, disk icons, window frames Draw the console's own icon language (pictograms): Pixel disk/drawer/tool icons on the desktop Add the console-specific elements Disk; unique traits for this console: Workbench top menu bar; disk/drawer pixel icons; grey/blue/orange desktop palette Remove the patterns this console never had (glassmorphism, neon-glow, modern-cards); keep the dossier's own vocabulary. Console-specific traits to express: Workbench top menu bar; disk/drawer pixel icons; grey/blue/orange desktop palette.",
-          "evidence": {
-            "authenticity": {
-              "palette": {
-                "score": 1.2,
-                "max": 2,
-                "hits": [
-                  {
-                    "token": "grey",
-                    "share": 0.8318
-                  },
-                  {
-                    "token": "blue",
-                    "share": 0.0592
-                  },
-                  {
-                    "token": "black",
-                    "share": 0.1088
-                  }
-                ],
-                "misses": [
-                  {
-                    "token": "orange",
-                    "share": 0
-                  },
-                  {
-                    "token": "white",
-                    "share": 0.0002
-                  }
-                ]
-              },
-              "typography": {
-                "score": 1,
-                "max": 2,
-                "hits": [
-                  "retro-sans"
-                ],
-                "misses": [
-                  "pixel"
-                ],
-                "detected": [
-                  "retro-sans"
-                ],
-                "matchedFamilies": {
-                  "retro-sans": "\"Helvetica Neue\", Arial, sans-serif"
-                }
-              },
-              "layout": {
-                "score": 1.5,
-                "max": 2,
-                "hits": [
-                  "terminal",
-                  "dashboard",
-                  "tile-grid"
-                ],
-                "misses": [
-                  "side-menu"
-                ],
-                "signals": {
-                  "hasNav": false,
-                  "menuLike": false,
-                  "sidebarLike": false,
-                  "horizontalBar": true,
-                  "gridLike": true,
-                  "horizontalRow": false,
-                  "listLike": false,
-                  "channelGrid": false,
-                  "bubbleHome": true,
-                  "terminalLike": true,
-                  "cartridgeLike": false,
-                  "discListLike": false,
-                  "memoryCardLike": false,
-                  "dashboardLike": true,
-                  "tabsLike": false,
-                  "tileRowLike": false,
-                  "tileGridLike": true,
-                  "logoText": false,
-                  "clockText": true
-                }
-              },
-              "icons": {
-                "score": 1,
-                "max": 2,
-                "hits": [
-                  "minimal-glyphs"
-                ],
-                "misses": [
-                  "pictograms"
-                ],
-                "iconMarks": 1,
-                "svgCount": 0
-              },
-              "signature": {
-                "score": 1.33,
-                "max": 2,
-                "hits": [
-                  "Amiga",
-                  "Workbench"
-                ],
-                "misses": [
-                  "Disk"
-                ]
-              }
-            },
-            "violations": [
-              "modern-cards: 2 large-radius surfaces or card classes"
-            ]
-          },
-          "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, modern-cards)."
-        }
-      ],
-      "guardrails": [
-        "Changing colours only is not an acceptable fix: the plan must change structure, typography, iconography or depth where they are the weakest criteria.",
-        "Keep the console's authentic vocabulary: Workbench desktop: menu bar on top, disk icons, window frames.",
-        "Do not change any of the 53 stored reference images without explicit approval; when a redesign is approved, update references in a separate reviewed change."
-      ],
-      "verification": "Re-run tests/console-benchmark/run.js on desktop 1280x800 and mobile 390x844; require the target criteria to reach 8/10 and the existing console-home regression to stay 0 layout drift until references are approved."
-    },
-    {
       "rank": 5,
       "id": "msx",
       "name": "MSX",
       "maker": "ASCII / Microsoft",
       "lineage": "ascii",
-      "overall_score": 5,
-      "gap_to_aaa": 5,
-      "authenticity_score": 5.66,
+      "overall_score": 4.89,
+      "gap_to_aaa": 5.11,
+      "authenticity_score": 6.16,
       "regression_status": "match",
       "weakest_criteria": [
         {
@@ -1111,8 +1077,7 @@
         "Typography misses pixel; measured categories: mono",
         "Menu/layout misses side-menu; dossier expects: MSX BASIC terminal with cartridge slots and command prompt",
         "Iconography misses pixel-icons (1 icon marks, 0 svg, 0 emoji)",
-        "Signature features missing from the rendered home: READY",
-        "Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes"
+        "Signature features missing from the rendered home: READY"
       ],
       "dossier": {
         "paletteNote": "MSX deep blue screen with white/cyan text",
@@ -1139,7 +1104,7 @@
           "label": "Lighting & Reflections",
           "current_score": 0,
           "problem": "Lighting & Reflections 0/10: 0 radial gradients, 0 coloured shadows, 0 glow/reflection markers",
-          "action": "Rework Lighting & Reflections from its measured evidence Target the Lighting & Reflections rubric: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
+          "action": "Light the MSX home as Deep blue MSX screen with a cyan border using the ASCII / Microsoft palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: 0 radial gradients, 0 coloured shadows, 0 reflection/glow markers. Acceptance criteria: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
           "evidence": {
             "radialGradients": 0,
             "coloredShadows": 0,
@@ -1157,7 +1122,7 @@
           "label": "Animation & Transitions",
           "current_score": 2,
           "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
-          "action": "Rework Animation & Transitions from its measured evidence Target the Animation & Transitions rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
+          "action": "Give MSX its own motion grammar in Keyboard terminal plus D-pad list focus, cursor, no modern motion: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: 0 transition rules, 0 animation rules, 0 used keyframes, 0 reduced-motion rules). No generic fade. Acceptance criteria: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
           "evidence": {
             "transitionRules": 0,
             "animationRules": 0,
@@ -1175,7 +1140,7 @@
           "label": "Material Quality",
           "current_score": 2,
           "problem": "Material Quality 2/10: surfaces are thin (0 gradients, 0 shadows, 5 borders, 2 radii, 0 textures)",
-          "action": "Give the home a material system (layered surfaces, edge highlights, controlled shadows and a tactile focus plate) instead of flat panels: MSX deep blue screen with white/cyan text Target the Material Quality rubric: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
+          "action": "Build a layered material system for MSX: MSX deep blue screen with white/cyan text; surfaces must carry Deep blue MSX screen with a cyan border and the unique MSX blue BASIC screen. Replace flat panels with gradients, shadows, borders/pseudo-texture and a tactile focus plate. Measured: 0 gradients, 0 shadows, 5 borders, 2 radii, 0 textures. Acceptance criteria: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
           "evidence": {
             "gradients": 0,
             "gradientRules": 0,
@@ -1195,9 +1160,9 @@
           "step": 4,
           "criterion": "authenticity",
           "label": "Authenticity",
-          "current_score": 5.66,
-          "problem": "Palette misses cyan (measured share 0); Typography misses pixel; measured categories: mono; Menu/layout misses side-menu; dossier expects: MSX BASIC terminal with cartridge slots and command prompt; Iconography misses pixel-icons (1 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: READY; Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes",
-          "action": "Align the page with the dossier: Bring the expected palette hues (cyan) into the home's surfaces: MSX deep blue screen with white/cyan text Set the console's authentic type voice (pixel): MSX character ROM pixel monospace Restructure the home so the menu carries side-menu: MSX BASIC terminal with cartridge slots and command prompt Draw the console's own icon language (pixel-icons): Character glyphs and text labels Add the console-specific elements READY; unique traits for this console: MSX blue BASIC screen; slot/cartridge command vocabulary; cyan border Remove the patterns this console never had (glassmorphism, neon-glow, modern-cards); keep the dossier's own vocabulary. Console-specific traits to express: MSX blue BASIC screen; slot/cartridge command vocabulary; cyan border.",
+          "current_score": 6.16,
+          "problem": "Palette misses cyan (measured share 0); Typography misses pixel; measured categories: mono; Menu/layout misses side-menu; dossier expects: MSX BASIC terminal with cartridge slots and command prompt; Iconography misses pixel-icons (1 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: READY",
+          "action": "Align the page with the dossier: Bring the expected palette hues (cyan) into the home's surfaces: MSX deep blue screen with white/cyan text Set the console's authentic type voice (pixel): MSX character ROM pixel monospace Restructure the home so the menu carries side-menu: MSX BASIC terminal with cartridge slots and command prompt Draw the console's own icon language (pixel-icons): Character glyphs and text labels Add the console-specific elements READY; unique traits for this console: MSX blue BASIC screen; slot/cartridge command vocabulary; cyan border Console-specific traits to express: MSX blue BASIC screen; slot/cartridge command vocabulary; cyan border.",
           "evidence": {
             "authenticity": {
               "palette": {
@@ -1255,7 +1220,7 @@
                   "menuLike": false,
                   "sidebarLike": false,
                   "horizontalBar": true,
-                  "gridLike": true,
+                  "gridLike": false,
                   "horizontalRow": false,
                   "listLike": true,
                   "channelGrid": false,
@@ -1264,10 +1229,10 @@
                   "cartridgeLike": false,
                   "discListLike": false,
                   "memoryCardLike": false,
-                  "dashboardLike": true,
+                  "dashboardLike": false,
                   "tabsLike": false,
                   "tileRowLike": false,
-                  "tileGridLike": true,
+                  "tileGridLike": false,
                   "logoText": true,
                   "clockText": true
                 }
@@ -1296,9 +1261,7 @@
                 ]
               }
             },
-            "violations": [
-              "modern-cards: 2 large-radius surfaces or card classes"
-            ]
+            "violations": []
           },
           "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, modern-cards)."
         }
@@ -1312,12 +1275,503 @@
     },
     {
       "rank": 6,
+      "id": "pcengine",
+      "name": "NEC PC Engine",
+      "maker": "NEC",
+      "lineage": "nec",
+      "overall_score": 5.11,
+      "gap_to_aaa": 4.89,
+      "authenticity_score": 3.34,
+      "regression_status": "match",
+      "weakest_criteria": [
+        {
+          "criterion": "animation",
+          "label": "Animation & Transitions",
+          "score": 2,
+          "evidence": {
+            "transitionRules": 0,
+            "animationRules": 0,
+            "keyframesUsed": 0,
+            "keyframesDeclared": 0,
+            "animationNames": [],
+            "reducedMotionRules": 0,
+            "interactionCode": true
+          }
+        },
+        {
+          "criterion": "lighting",
+          "label": "Lighting & Reflections",
+          "score": 2,
+          "evidence": {
+            "radialGradients": 0,
+            "coloredShadows": 0,
+            "glowMarks": 0,
+            "blendModes": 0,
+            "filters": 0,
+            "gradients": 1,
+            "textures": 0
+          }
+        },
+        {
+          "criterion": "background",
+          "label": "Background & Environment",
+          "score": 3,
+          "evidence": {
+            "backgroundLayers": 1,
+            "radialGradients": 0,
+            "textures": 0,
+            "pseudoLayers": 0,
+            "hueFamilies": 2
+          }
+        }
+      ],
+      "authenticity_gaps": [
+        "Palette misses white, grey (measured share 0.0012, 0.0017)",
+        "Typography misses display-italic; measured categories: retro-sans",
+        "Menu/layout misses tile-grid, cartridge; dossier expects: HuCard shelf grid with compact console label strip",
+        "Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji)",
+        "Signature features missing from the rendered home: NEC, HuCard"
+      ],
+      "dossier": {
+        "paletteNote": "White PC Engine shell, orange HuCard accent, dark screen",
+        "menuNote": "HuCard shelf grid with compact console label strip",
+        "typographyNote": "Clean 80s Japanese console sans with bold PC Engine mark",
+        "iconsNote": "HuCard cards and simple orange focus marks",
+        "backgroundNote": "Dark field with orange/white technical pattern",
+        "behavior": "D-pad tile focus, orange selection plate, simple snappy motion",
+        "unique": [
+          "HuCard card grid",
+          "white/orange PC Engine hardware palette",
+          "compact label strip"
+        ],
+        "avoid": [
+          "glassmorphism",
+          "neon-glow",
+          "modern-cards"
+        ]
+      },
+      "plan": [
+        {
+          "step": 1,
+          "criterion": "animation",
+          "label": "Animation & Transitions",
+          "current_score": 2,
+          "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
+          "action": "Give NEC PC Engine its own motion grammar in D-pad tile focus, orange selection plate, simple snappy motion: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: 0 transition rules, 0 animation rules, 0 used keyframes, 0 reduced-motion rules). No generic fade. Acceptance criteria: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
+          "evidence": {
+            "transitionRules": 0,
+            "animationRules": 0,
+            "keyframesUsed": 0,
+            "keyframesDeclared": 0,
+            "animationNames": [],
+            "reducedMotionRules": 0,
+            "interactionCode": true
+          },
+          "acceptance": "Animation & Transitions >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+        },
+        {
+          "step": 2,
+          "criterion": "lighting",
+          "label": "Lighting & Reflections",
+          "current_score": 2,
+          "problem": "Lighting & Reflections 2/10: 0 radial gradients, 0 coloured shadows, 0 glow/reflection markers",
+          "action": "Light the NEC PC Engine home as Dark field with orange/white technical pattern using the NEC palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: 0 radial gradients, 0 coloured shadows, 0 reflection/glow markers. Acceptance criteria: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
+          "evidence": {
+            "radialGradients": 0,
+            "coloredShadows": 0,
+            "glowMarks": 0,
+            "blendModes": 0,
+            "filters": 0,
+            "gradients": 1,
+            "textures": 0
+          },
+          "acceptance": "Lighting & Reflections >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+        },
+        {
+          "step": 3,
+          "criterion": "background",
+          "label": "Background & Environment",
+          "current_score": 3,
+          "problem": "Background & Environment 3/10: 1 background layers, 0 radial light, 0 textures, 2 hue families",
+          "action": "Rebuild the background of NEC PC Engine as Dark field with orange/white technical pattern, with layered environment depth (HuCard card grid) rather than a flat single colour. Measured: 1 background layers, 0 radial light, 0 textures, 2 hue families. Acceptance criteria: 2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2).",
+          "evidence": {
+            "backgroundLayers": 1,
+            "radialGradients": 0,
+            "textures": 0,
+            "pseudoLayers": 0,
+            "hueFamilies": 2
+          },
+          "acceptance": "Background & Environment >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+        },
+        {
+          "step": 4,
+          "criterion": "authenticity",
+          "label": "Authenticity",
+          "current_score": 3.34,
+          "problem": "Palette misses white, grey (measured share 0.0012, 0.0017); Typography misses display-italic; measured categories: retro-sans; Menu/layout misses tile-grid, cartridge; dossier expects: HuCard shelf grid with compact console label strip; Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: NEC, HuCard",
+          "action": "Align the page with the dossier: Bring the expected palette hues (white, grey) into the home's surfaces: White PC Engine shell, orange HuCard accent, dark screen Set the console's authentic type voice (display-italic): Clean 80s Japanese console sans with bold PC Engine mark Restructure the home so the menu carries tile-grid, cartridge: HuCard shelf grid with compact console label strip Draw the console's own icon language (pictograms, minimal-glyphs): HuCard cards and simple orange focus marks Add the console-specific elements NEC, HuCard; unique traits for this console: HuCard card grid; white/orange PC Engine hardware palette; compact label strip Console-specific traits to express: HuCard card grid; white/orange PC Engine hardware palette; compact label strip.",
+          "evidence": {
+            "authenticity": {
+              "palette": {
+                "score": 1,
+                "max": 2,
+                "hits": [
+                  {
+                    "token": "black",
+                    "share": 0.0988
+                  },
+                  {
+                    "token": "orange",
+                    "share": 0.0189
+                  }
+                ],
+                "misses": [
+                  {
+                    "token": "white",
+                    "share": 0.0012
+                  },
+                  {
+                    "token": "grey",
+                    "share": 0.0017
+                  }
+                ]
+              },
+              "typography": {
+                "score": 1,
+                "max": 2,
+                "hits": [
+                  "retro-sans"
+                ],
+                "misses": [
+                  "display-italic"
+                ],
+                "detected": [
+                  "retro-sans"
+                ],
+                "matchedFamilies": {
+                  "retro-sans": "\"Helvetica Neue\", Arial, sans-serif"
+                }
+              },
+              "layout": {
+                "score": 0.67,
+                "max": 2,
+                "hits": [
+                  "list"
+                ],
+                "misses": [
+                  "tile-grid",
+                  "cartridge"
+                ],
+                "signals": {
+                  "hasNav": false,
+                  "menuLike": false,
+                  "sidebarLike": false,
+                  "horizontalBar": false,
+                  "gridLike": false,
+                  "horizontalRow": false,
+                  "listLike": true,
+                  "channelGrid": false,
+                  "bubbleHome": true,
+                  "terminalLike": true,
+                  "cartridgeLike": false,
+                  "discListLike": false,
+                  "memoryCardLike": false,
+                  "dashboardLike": false,
+                  "tabsLike": false,
+                  "tileRowLike": false,
+                  "tileGridLike": false,
+                  "logoText": true,
+                  "clockText": true
+                }
+              },
+              "icons": {
+                "score": 0,
+                "max": 2,
+                "hits": [],
+                "misses": [
+                  "pictograms",
+                  "minimal-glyphs"
+                ],
+                "iconMarks": 0,
+                "svgCount": 0
+              },
+              "signature": {
+                "score": 0.67,
+                "max": 2,
+                "hits": [
+                  "PC Engine"
+                ],
+                "misses": [
+                  "NEC",
+                  "HuCard"
+                ]
+              }
+            },
+            "violations": []
+          },
+          "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, modern-cards)."
+        }
+      ],
+      "guardrails": [
+        "Changing colours only is not an acceptable fix: the plan must change structure, typography, iconography or depth where they are the weakest criteria.",
+        "Keep the console's authentic vocabulary: HuCard shelf grid with compact console label strip.",
+        "Do not change any of the 53 stored reference images without explicit approval; when a redesign is approved, update references in a separate reviewed change."
+      ],
+      "verification": "Re-run tests/console-benchmark/run.js on desktop 1280x800 and mobile 390x844; require the target criteria to reach 8/10 and the existing console-home regression to stay 0 layout drift until references are approved."
+    },
+    {
+      "rank": 7,
+      "id": "switch",
+      "name": "Nintendo Switch",
+      "maker": "Nintendo",
+      "lineage": "nintendo-home",
+      "overall_score": 5.11,
+      "gap_to_aaa": 4.89,
+      "authenticity_score": 3.34,
+      "regression_status": "match",
+      "weakest_criteria": [
+        {
+          "criterion": "animation",
+          "label": "Animation & Transitions",
+          "score": 2,
+          "evidence": {
+            "transitionRules": 0,
+            "animationRules": 0,
+            "keyframesUsed": 0,
+            "keyframesDeclared": 0,
+            "animationNames": [],
+            "reducedMotionRules": 0,
+            "interactionCode": true
+          }
+        },
+        {
+          "criterion": "lighting",
+          "label": "Lighting & Reflections",
+          "score": 2,
+          "evidence": {
+            "radialGradients": 0,
+            "coloredShadows": 0,
+            "glowMarks": 0,
+            "blendModes": 0,
+            "filters": 0,
+            "gradients": 1,
+            "textures": 0
+          }
+        },
+        {
+          "criterion": "background",
+          "label": "Background & Environment",
+          "score": 3,
+          "evidence": {
+            "backgroundLayers": 1,
+            "radialGradients": 0,
+            "textures": 0,
+            "pseudoLayers": 0,
+            "hueFamilies": 2
+          }
+        }
+      ],
+      "authenticity_gaps": [
+        "Palette misses red, blue (measured share 0.0006, 0.0023)",
+        "Typography misses modern-sans; measured categories: retro-sans",
+        "Menu/layout misses tile-row, tile-grid; dossier expects: Single horizontal row of square game tiles with a compact status bar",
+        "Iconography misses pictograms (1 icon marks, 0 svg, 0 emoji)",
+        "Signature features missing from the rendered home: Nintendo, HOME"
+      ],
+      "dossier": {
+        "paletteNote": "Black/white HOME menu, red icon accent, blue Joy-Con accent",
+        "menuNote": "Single horizontal row of square game tiles with a compact status bar",
+        "typographyNote": "Clean neutral sans, medium weights, small uppercase labels",
+        "iconsNote": "Simple line round icons in the bottom bar",
+        "backgroundNote": "Neutral dark-grey theme with soft vignette, no busy environment",
+        "behavior": "Single horizontal tile row, tile grows on focus, fast snappy easing",
+        "unique": [
+          "one-row square tiles",
+          "bottom system icon bar",
+          "red Joy-Con accent"
+        ],
+        "avoid": [
+          "glassmorphism",
+          "neon-glow",
+          "generic-dashboard"
+        ]
+      },
+      "plan": [
+        {
+          "step": 1,
+          "criterion": "animation",
+          "label": "Animation & Transitions",
+          "current_score": 2,
+          "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
+          "action": "Give Nintendo Switch its own motion grammar in Single horizontal tile row, tile grows on focus, fast snappy easing: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: 0 transition rules, 0 animation rules, 0 used keyframes, 0 reduced-motion rules). No generic fade. Acceptance criteria: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
+          "evidence": {
+            "transitionRules": 0,
+            "animationRules": 0,
+            "keyframesUsed": 0,
+            "keyframesDeclared": 0,
+            "animationNames": [],
+            "reducedMotionRules": 0,
+            "interactionCode": true
+          },
+          "acceptance": "Animation & Transitions >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+        },
+        {
+          "step": 2,
+          "criterion": "lighting",
+          "label": "Lighting & Reflections",
+          "current_score": 2,
+          "problem": "Lighting & Reflections 2/10: 0 radial gradients, 0 coloured shadows, 0 glow/reflection markers",
+          "action": "Light the Nintendo Switch home as Neutral dark-grey theme with soft vignette, no busy environment using the Nintendo palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: 0 radial gradients, 0 coloured shadows, 0 reflection/glow markers. Acceptance criteria: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
+          "evidence": {
+            "radialGradients": 0,
+            "coloredShadows": 0,
+            "glowMarks": 0,
+            "blendModes": 0,
+            "filters": 0,
+            "gradients": 1,
+            "textures": 0
+          },
+          "acceptance": "Lighting & Reflections >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+        },
+        {
+          "step": 3,
+          "criterion": "background",
+          "label": "Background & Environment",
+          "current_score": 3,
+          "problem": "Background & Environment 3/10: 1 background layers, 0 radial light, 0 textures, 2 hue families",
+          "action": "Rebuild the background of Nintendo Switch as Neutral dark-grey theme with soft vignette, no busy environment, with layered environment depth (one-row square tiles) rather than a flat single colour. Measured: 1 background layers, 0 radial light, 0 textures, 2 hue families. Acceptance criteria: 2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2).",
+          "evidence": {
+            "backgroundLayers": 1,
+            "radialGradients": 0,
+            "textures": 0,
+            "pseudoLayers": 0,
+            "hueFamilies": 2
+          },
+          "acceptance": "Background & Environment >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+        },
+        {
+          "step": 4,
+          "criterion": "authenticity",
+          "label": "Authenticity",
+          "current_score": 3.34,
+          "problem": "Palette misses red, blue (measured share 0.0006, 0.0023); Typography misses modern-sans; measured categories: retro-sans; Menu/layout misses tile-row, tile-grid; dossier expects: Single horizontal row of square game tiles with a compact status bar; Iconography misses pictograms (1 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: Nintendo, HOME",
+          "action": "Align the page with the dossier: Bring the expected palette hues (red, blue) into the home's surfaces: Black/white HOME menu, red icon accent, blue Joy-Con accent Set the console's authentic type voice (modern-sans): Clean neutral sans, medium weights, small uppercase labels Restructure the home so the menu carries tile-row, tile-grid: Single horizontal row of square game tiles with a compact status bar Draw the console's own icon language (pictograms): Simple line round icons in the bottom bar Add the console-specific elements Nintendo, HOME; unique traits for this console: one-row square tiles; bottom system icon bar; red Joy-Con accent Console-specific traits to express: one-row square tiles; bottom system icon bar; red Joy-Con accent.",
+          "evidence": {
+            "authenticity": {
+              "palette": {
+                "score": 1,
+                "max": 2,
+                "hits": [
+                  {
+                    "token": "black",
+                    "share": 0.0988
+                  },
+                  {
+                    "token": "white",
+                    "share": 0.8953
+                  }
+                ],
+                "misses": [
+                  {
+                    "token": "red",
+                    "share": 0.0006
+                  },
+                  {
+                    "token": "blue",
+                    "share": 0.0023
+                  }
+                ]
+              },
+              "typography": {
+                "score": 0,
+                "max": 2,
+                "hits": [],
+                "misses": [
+                  "modern-sans"
+                ],
+                "detected": [
+                  "retro-sans"
+                ],
+                "matchedFamilies": {
+                  "retro-sans": "\"Trebuchet MS\", Arial, sans-serif"
+                }
+              },
+              "layout": {
+                "score": 0.67,
+                "max": 2,
+                "hits": [
+                  "list"
+                ],
+                "misses": [
+                  "tile-row",
+                  "tile-grid"
+                ],
+                "signals": {
+                  "hasNav": false,
+                  "menuLike": false,
+                  "sidebarLike": false,
+                  "horizontalBar": false,
+                  "gridLike": false,
+                  "horizontalRow": false,
+                  "listLike": true,
+                  "channelGrid": false,
+                  "bubbleHome": true,
+                  "terminalLike": true,
+                  "cartridgeLike": false,
+                  "discListLike": false,
+                  "memoryCardLike": false,
+                  "dashboardLike": false,
+                  "tabsLike": false,
+                  "tileRowLike": false,
+                  "tileGridLike": false,
+                  "logoText": true,
+                  "clockText": true
+                }
+              },
+              "icons": {
+                "score": 1,
+                "max": 2,
+                "hits": [
+                  "minimal-glyphs"
+                ],
+                "misses": [
+                  "pictograms"
+                ],
+                "iconMarks": 1,
+                "svgCount": 0
+              },
+              "signature": {
+                "score": 0.67,
+                "max": 2,
+                "hits": [
+                  "Switch"
+                ],
+                "misses": [
+                  "Nintendo",
+                  "HOME"
+                ]
+              }
+            },
+            "violations": []
+          },
+          "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, generic-dashboard)."
+        }
+      ],
+      "guardrails": [
+        "Changing colours only is not an acceptable fix: the plan must change structure, typography, iconography or depth where they are the weakest criteria.",
+        "Keep the console's authentic vocabulary: Single horizontal row of square game tiles with a compact status bar.",
+        "Do not change any of the 53 stored reference images without explicit approval; when a redesign is approved, update references in a separate reviewed change."
+      ],
+      "verification": "Re-run tests/console-benchmark/run.js on desktop 1280x800 and mobile 390x844; require the target criteria to reach 8/10 and the existing console-home regression to stay 0 layout drift until references are approved."
+    },
+    {
+      "rank": 8,
       "id": "steam",
       "name": "Steam Desktop",
       "maker": "Valve",
       "lineage": "steam",
-      "overall_score": 5.44,
-      "gap_to_aaa": 4.56,
+      "overall_score": 5.22,
+      "gap_to_aaa": 4.78,
       "authenticity_score": 4.13,
       "regression_status": "match",
       "weakest_criteria": [
@@ -1350,16 +1804,15 @@
           }
         },
         {
-          "criterion": "depth",
-          "label": "Depth & Layering",
+          "criterion": "background",
+          "label": "Background & Environment",
           "score": 4,
           "evidence": {
-            "zIndex": 4,
-            "shadows": 0,
-            "transforms": 0,
-            "perspective": 0,
-            "distinctBackgrounds": 13,
-            "overlays": 0
+            "backgroundLayers": 6,
+            "radialGradients": 0,
+            "textures": 0,
+            "pseudoLayers": 0,
+            "hueFamilies": 2
           }
         }
       ],
@@ -1393,7 +1846,7 @@
           "label": "Animation & Transitions",
           "current_score": 2,
           "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
-          "action": "Rework Animation & Transitions from its measured evidence Target the Animation & Transitions rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
+          "action": "Give Steam Desktop its own motion grammar in Sidebar + library list focus, hover highlights, smooth row scrolling: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: 0 transition rules, 0 animation rules, 0 used keyframes, 0 reduced-motion rules). No generic fade. Acceptance criteria: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
           "evidence": {
             "transitionRules": 0,
             "animationRules": 0,
@@ -1411,7 +1864,7 @@
           "label": "Lighting & Reflections",
           "current_score": 3,
           "problem": "Lighting & Reflections 3/10: 0 radial gradients, 0 coloured shadows, 0 glow/reflection markers",
-          "action": "Rework Lighting & Reflections from its measured evidence Target the Lighting & Reflections rubric: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
+          "action": "Light the Steam Desktop home as Dark blue-grey client background with subtle gradient using the Valve palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: 0 radial gradients, 0 coloured shadows, 0 reflection/glow markers. Acceptance criteria: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
           "evidence": {
             "radialGradients": 0,
             "coloredShadows": 0,
@@ -1425,20 +1878,19 @@
         },
         {
           "step": 3,
-          "criterion": "depth",
-          "label": "Depth & Layering",
+          "criterion": "background",
+          "label": "Background & Environment",
           "current_score": 4,
-          "problem": "Depth & Layering 4/10: z-index 4, shadows 0, transforms 0, surface tones 13",
-          "action": "Introduce clear layer depth: an ambient back layer, a focus plane and a foreground detail plane with real shadow/elevation hierarchy, not a single flat grid. Target the Depth & Layering rubric: 2 z-index/stacking, 2 layered shadows, 2 transform/perspective depth, 2 three or more surface tones, 2 blur/filter/overlay separation (each 0-2).",
+          "problem": "Background & Environment 4/10: 6 background layers, 0 radial light, 0 textures, 2 hue families",
+          "action": "Rebuild the background of Steam Desktop as Dark blue-grey client background with subtle gradient, with layered environment depth (left library sidebar) rather than a flat single colour. Measured: 6 background layers, 0 radial light, 0 textures, 2 hue families. Acceptance criteria: 2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2).",
           "evidence": {
-            "zIndex": 4,
-            "shadows": 0,
-            "transforms": 0,
-            "perspective": 0,
-            "distinctBackgrounds": 13,
-            "overlays": 0
+            "backgroundLayers": 6,
+            "radialGradients": 0,
+            "textures": 0,
+            "pseudoLayers": 0,
+            "hueFamilies": 2
           },
-          "acceptance": "Depth & Layering >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+          "acceptance": "Background & Environment >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
         },
         {
           "step": 4,
@@ -1505,8 +1957,8 @@
                   "hasNav": true,
                   "menuLike": true,
                   "sidebarLike": false,
-                  "horizontalBar": true,
-                  "gridLike": true,
+                  "horizontalBar": false,
+                  "gridLike": false,
                   "horizontalRow": false,
                   "listLike": true,
                   "channelGrid": false,
@@ -1515,10 +1967,10 @@
                   "cartridgeLike": false,
                   "discListLike": false,
                   "memoryCardLike": false,
-                  "dashboardLike": true,
+                  "dashboardLike": false,
                   "tabsLike": false,
                   "tileRowLike": false,
-                  "tileGridLike": true,
+                  "tileGridLike": false,
                   "logoText": true,
                   "clockText": true
                 }
@@ -1558,14 +2010,14 @@
       "verification": "Re-run tests/console-benchmark/run.js on desktop 1280x800 and mobile 390x844; require the target criteria to reach 8/10 and the existing console-home regression to stay 0 layout drift until references are approved."
     },
     {
-      "rank": 7,
+      "rank": 9,
       "id": "gbc",
       "name": "Game Boy Color",
       "maker": "Nintendo",
       "lineage": "nintendo-handheld",
-      "overall_score": 5.44,
-      "gap_to_aaa": 4.56,
-      "authenticity_score": 5.96,
+      "overall_score": 5.22,
+      "gap_to_aaa": 4.78,
+      "authenticity_score": 5.8,
       "regression_status": "match",
       "weakest_criteria": [
         {
@@ -1597,30 +2049,23 @@
           }
         },
         {
-          "criterion": "material",
-          "label": "Material Quality",
+          "criterion": "background",
+          "label": "Background & Environment",
           "score": 3,
           "evidence": {
-            "gradients": 1,
-            "gradientRules": 0,
-            "shadows": 0,
-            "shadowRules": 0,
-            "borders": 6,
-            "radii": 9,
-            "backdropFilters": 0,
-            "filters": 0,
-            "blendModes": 0,
+            "backgroundLayers": 1,
+            "radialGradients": 0,
             "textures": 0,
-            "pseudoLayers": 0
+            "pseudoLayers": 0,
+            "hueFamilies": 2
           }
         }
       ],
       "authenticity_gaps": [
         "Palette misses red, yellow, grey (measured share 0, 0, 0.0009)",
         "Typography misses pixel; measured categories: mono, retro-sans",
-        "Menu/layout misses cartridge; dossier expects: Handheld cartridge list with coloured title tiles",
-        "Signature features missing from the rendered home: Nintendo",
-        "Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes"
+        "Menu/layout misses cartridge, tile-grid; dossier expects: Handheld cartridge list with coloured title tiles",
+        "Signature features missing from the rendered home: Nintendo"
       ],
       "dossier": {
         "paletteNote": "Handheld LCD with limited saturated colour accents and dark bezel",
@@ -1647,7 +2092,7 @@
           "label": "Animation & Transitions",
           "current_score": 2,
           "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
-          "action": "Rework Animation & Transitions from its measured evidence Target the Animation & Transitions rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
+          "action": "Give Game Boy Color its own motion grammar in D-pad navigation, crisp pixel highlights, no continuous animations: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: 0 transition rules, 0 animation rules, 0 used keyframes, 0 reduced-motion rules). No generic fade. Acceptance criteria: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
           "evidence": {
             "transitionRules": 0,
             "animationRules": 0,
@@ -1665,7 +2110,7 @@
           "label": "Lighting & Reflections",
           "current_score": 2,
           "problem": "Lighting & Reflections 2/10: 0 radial gradients, 0 coloured shadows, 0 glow/reflection markers",
-          "action": "Rework Lighting & Reflections from its measured evidence Target the Lighting & Reflections rubric: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
+          "action": "Light the Game Boy Color home as Dark handheld bezel around a compact LCD field using the Nintendo palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: 0 radial gradients, 0 coloured shadows, 0 reflection/glow markers. Acceptance criteria: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
           "evidence": {
             "radialGradients": 0,
             "coloredShadows": 0,
@@ -1679,33 +2124,27 @@
         },
         {
           "step": 3,
-          "criterion": "material",
-          "label": "Material Quality",
+          "criterion": "background",
+          "label": "Background & Environment",
           "current_score": 3,
-          "problem": "Material Quality 3/10: surfaces are thin (1 gradients, 0 shadows, 6 borders, 9 radii, 0 textures)",
-          "action": "Give the home a material system (layered surfaces, edge highlights, controlled shadows and a tactile focus plate) instead of flat panels: Handheld LCD with limited saturated colour accents and dark bezel Target the Material Quality rubric: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
+          "problem": "Background & Environment 3/10: 1 background layers, 0 radial light, 0 textures, 2 hue families",
+          "action": "Rebuild the background of Game Boy Color as Dark handheld bezel around a compact LCD field, with layered environment depth (handheld LCD bezel) rather than a flat single colour. Measured: 1 background layers, 0 radial light, 0 textures, 2 hue families. Acceptance criteria: 2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2).",
           "evidence": {
-            "gradients": 1,
-            "gradientRules": 0,
-            "shadows": 0,
-            "shadowRules": 0,
-            "borders": 6,
-            "radii": 9,
-            "backdropFilters": 0,
-            "filters": 0,
-            "blendModes": 0,
+            "backgroundLayers": 1,
+            "radialGradients": 0,
             "textures": 0,
-            "pseudoLayers": 0
+            "pseudoLayers": 0,
+            "hueFamilies": 2
           },
-          "acceptance": "Material Quality >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
+          "acceptance": "Background & Environment >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
         },
         {
           "step": 4,
           "criterion": "authenticity",
           "label": "Authenticity",
-          "current_score": 5.96,
-          "problem": "Palette misses red, yellow, grey (measured share 0, 0, 0.0009); Typography misses pixel; measured categories: mono, retro-sans; Menu/layout misses cartridge; dossier expects: Handheld cartridge list with coloured title tiles; Signature features missing from the rendered home: Nintendo; Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes",
-          "action": "Align the page with the dossier: Bring the expected palette hues (red, yellow, grey) into the home's surfaces: Handheld LCD with limited saturated colour accents and dark bezel Set the console's authentic type voice (pixel): Pixel bitmap font, bold small caps Restructure the home so the menu carries cartridge: Handheld cartridge list with coloured title tiles Add the console-specific elements Nintendo; unique traits for this console: handheld LCD bezel; limited colourful cartridge tiles; pixel cursor Remove the patterns this console never had (glassmorphism, neon-glow, modern-cards); keep the dossier's own vocabulary. Console-specific traits to express: handheld LCD bezel; limited colourful cartridge tiles; pixel cursor.",
+          "current_score": 5.8,
+          "problem": "Palette misses red, yellow, grey (measured share 0, 0, 0.0009); Typography misses pixel; measured categories: mono, retro-sans; Menu/layout misses cartridge, tile-grid; dossier expects: Handheld cartridge list with coloured title tiles; Signature features missing from the rendered home: Nintendo",
+          "action": "Align the page with the dossier: Bring the expected palette hues (red, yellow, grey) into the home's surfaces: Handheld LCD with limited saturated colour accents and dark bezel Set the console's authentic type voice (pixel): Pixel bitmap font, bold small caps Restructure the home so the menu carries cartridge, tile-grid: Handheld cartridge list with coloured title tiles Add the console-specific elements Nintendo; unique traits for this console: handheld LCD bezel; limited colourful cartridge tiles; pixel cursor Console-specific traits to express: handheld LCD bezel; limited colourful cartridge tiles; pixel cursor.",
           "evidence": {
             "authenticity": {
               "palette": {
@@ -1755,21 +2194,21 @@
                 }
               },
               "layout": {
-                "score": 1.33,
+                "score": 0.67,
                 "max": 2,
                 "hits": [
-                  "list",
-                  "tile-grid"
+                  "list"
                 ],
                 "misses": [
-                  "cartridge"
+                  "cartridge",
+                  "tile-grid"
                 ],
                 "signals": {
                   "hasNav": false,
                   "menuLike": false,
                   "sidebarLike": false,
                   "horizontalBar": true,
-                  "gridLike": true,
+                  "gridLike": false,
                   "horizontalRow": false,
                   "listLike": true,
                   "channelGrid": false,
@@ -1778,10 +2217,10 @@
                   "cartridgeLike": false,
                   "discListLike": false,
                   "memoryCardLike": false,
-                  "dashboardLike": true,
+                  "dashboardLike": false,
                   "tabsLike": false,
                   "tileRowLike": false,
-                  "tileGridLike": true,
+                  "tileGridLike": false,
                   "logoText": true,
                   "clockText": true
                 }
@@ -1809,9 +2248,7 @@
                 ]
               }
             },
-            "violations": [
-              "modern-cards: 2 large-radius surfaces or card classes"
-            ]
+            "violations": []
           },
           "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, modern-cards)."
         }
@@ -1824,532 +2261,14 @@
       "verification": "Re-run tests/console-benchmark/run.js on desktop 1280x800 and mobile 390x844; require the target criteria to reach 8/10 and the existing console-home regression to stay 0 layout drift until references are approved."
     },
     {
-      "rank": 8,
-      "id": "pcengine",
-      "name": "NEC PC Engine",
-      "maker": "NEC",
-      "lineage": "nec",
-      "overall_score": 5.56,
-      "gap_to_aaa": 4.44,
-      "authenticity_score": 4.16,
-      "regression_status": "match",
-      "weakest_criteria": [
-        {
-          "criterion": "animation",
-          "label": "Animation & Transitions",
-          "score": 2,
-          "evidence": {
-            "transitionRules": 0,
-            "animationRules": 0,
-            "keyframesUsed": 0,
-            "keyframesDeclared": 0,
-            "animationNames": [],
-            "reducedMotionRules": 0,
-            "interactionCode": true
-          }
-        },
-        {
-          "criterion": "lighting",
-          "label": "Lighting & Reflections",
-          "score": 2,
-          "evidence": {
-            "radialGradients": 0,
-            "coloredShadows": 0,
-            "glowMarks": 0,
-            "blendModes": 0,
-            "filters": 0,
-            "gradients": 1,
-            "textures": 0
-          }
-        },
-        {
-          "criterion": "material",
-          "label": "Material Quality",
-          "score": 3,
-          "evidence": {
-            "gradients": 1,
-            "gradientRules": 0,
-            "shadows": 0,
-            "shadowRules": 0,
-            "borders": 2,
-            "radii": 2,
-            "backdropFilters": 0,
-            "filters": 0,
-            "blendModes": 0,
-            "textures": 0,
-            "pseudoLayers": 0
-          }
-        }
-      ],
-      "authenticity_gaps": [
-        "Palette misses white, grey (measured share 0.0012, 0.0017)",
-        "Typography misses display-italic; measured categories: retro-sans",
-        "Menu/layout misses cartridge; dossier expects: HuCard shelf grid with compact console label strip",
-        "Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji)",
-        "Signature features missing from the rendered home: HuCard",
-        "Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes"
-      ],
-      "dossier": {
-        "paletteNote": "White PC Engine shell, orange HuCard accent, dark screen",
-        "menuNote": "HuCard shelf grid with compact console label strip",
-        "typographyNote": "Clean 80s Japanese console sans with bold PC Engine mark",
-        "iconsNote": "HuCard cards and simple orange focus marks",
-        "backgroundNote": "Dark field with orange/white technical pattern",
-        "behavior": "D-pad tile focus, orange selection plate, simple snappy motion",
-        "unique": [
-          "HuCard card grid",
-          "white/orange PC Engine hardware palette",
-          "compact label strip"
-        ],
-        "avoid": [
-          "glassmorphism",
-          "neon-glow",
-          "modern-cards"
-        ]
-      },
-      "plan": [
-        {
-          "step": 1,
-          "criterion": "animation",
-          "label": "Animation & Transitions",
-          "current_score": 2,
-          "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
-          "action": "Rework Animation & Transitions from its measured evidence Target the Animation & Transitions rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
-          "evidence": {
-            "transitionRules": 0,
-            "animationRules": 0,
-            "keyframesUsed": 0,
-            "keyframesDeclared": 0,
-            "animationNames": [],
-            "reducedMotionRules": 0,
-            "interactionCode": true
-          },
-          "acceptance": "Animation & Transitions >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
-        },
-        {
-          "step": 2,
-          "criterion": "lighting",
-          "label": "Lighting & Reflections",
-          "current_score": 2,
-          "problem": "Lighting & Reflections 2/10: 0 radial gradients, 0 coloured shadows, 0 glow/reflection markers",
-          "action": "Rework Lighting & Reflections from its measured evidence Target the Lighting & Reflections rubric: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
-          "evidence": {
-            "radialGradients": 0,
-            "coloredShadows": 0,
-            "glowMarks": 0,
-            "blendModes": 0,
-            "filters": 0,
-            "gradients": 1,
-            "textures": 0
-          },
-          "acceptance": "Lighting & Reflections >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
-        },
-        {
-          "step": 3,
-          "criterion": "material",
-          "label": "Material Quality",
-          "current_score": 3,
-          "problem": "Material Quality 3/10: surfaces are thin (1 gradients, 0 shadows, 2 borders, 2 radii, 0 textures)",
-          "action": "Give the home a material system (layered surfaces, edge highlights, controlled shadows and a tactile focus plate) instead of flat panels: White PC Engine shell, orange HuCard accent, dark screen Target the Material Quality rubric: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
-          "evidence": {
-            "gradients": 1,
-            "gradientRules": 0,
-            "shadows": 0,
-            "shadowRules": 0,
-            "borders": 2,
-            "radii": 2,
-            "backdropFilters": 0,
-            "filters": 0,
-            "blendModes": 0,
-            "textures": 0,
-            "pseudoLayers": 0
-          },
-          "acceptance": "Material Quality >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
-        },
-        {
-          "step": 4,
-          "criterion": "authenticity",
-          "label": "Authenticity",
-          "current_score": 4.16,
-          "problem": "Palette misses white, grey (measured share 0.0012, 0.0017); Typography misses display-italic; measured categories: retro-sans; Menu/layout misses cartridge; dossier expects: HuCard shelf grid with compact console label strip; Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: HuCard; Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes",
-          "action": "Align the page with the dossier: Bring the expected palette hues (white, grey) into the home's surfaces: White PC Engine shell, orange HuCard accent, dark screen Set the console's authentic type voice (display-italic): Clean 80s Japanese console sans with bold PC Engine mark Restructure the home so the menu carries cartridge: HuCard shelf grid with compact console label strip Draw the console's own icon language (pictograms, minimal-glyphs): HuCard cards and simple orange focus marks Add the console-specific elements HuCard; unique traits for this console: HuCard card grid; white/orange PC Engine hardware palette; compact label strip Remove the patterns this console never had (glassmorphism, neon-glow, modern-cards); keep the dossier's own vocabulary. Console-specific traits to express: HuCard card grid; white/orange PC Engine hardware palette; compact label strip.",
-          "evidence": {
-            "authenticity": {
-              "palette": {
-                "score": 1,
-                "max": 2,
-                "hits": [
-                  {
-                    "token": "black",
-                    "share": 0.0988
-                  },
-                  {
-                    "token": "orange",
-                    "share": 0.0189
-                  }
-                ],
-                "misses": [
-                  {
-                    "token": "white",
-                    "share": 0.0012
-                  },
-                  {
-                    "token": "grey",
-                    "share": 0.0017
-                  }
-                ]
-              },
-              "typography": {
-                "score": 1,
-                "max": 2,
-                "hits": [
-                  "retro-sans"
-                ],
-                "misses": [
-                  "display-italic"
-                ],
-                "detected": [
-                  "retro-sans"
-                ],
-                "matchedFamilies": {
-                  "retro-sans": "\"Helvetica Neue\", Arial, sans-serif"
-                }
-              },
-              "layout": {
-                "score": 1.33,
-                "max": 2,
-                "hits": [
-                  "tile-grid",
-                  "list"
-                ],
-                "misses": [
-                  "cartridge"
-                ],
-                "signals": {
-                  "hasNav": false,
-                  "menuLike": false,
-                  "sidebarLike": false,
-                  "horizontalBar": true,
-                  "gridLike": true,
-                  "horizontalRow": false,
-                  "listLike": true,
-                  "channelGrid": false,
-                  "bubbleHome": true,
-                  "terminalLike": true,
-                  "cartridgeLike": false,
-                  "discListLike": false,
-                  "memoryCardLike": false,
-                  "dashboardLike": true,
-                  "tabsLike": false,
-                  "tileRowLike": false,
-                  "tileGridLike": true,
-                  "logoText": true,
-                  "clockText": true
-                }
-              },
-              "icons": {
-                "score": 0,
-                "max": 2,
-                "hits": [],
-                "misses": [
-                  "pictograms",
-                  "minimal-glyphs"
-                ],
-                "iconMarks": 0,
-                "svgCount": 0
-              },
-              "signature": {
-                "score": 1.33,
-                "max": 2,
-                "hits": [
-                  "PC Engine",
-                  "NEC"
-                ],
-                "misses": [
-                  "HuCard"
-                ]
-              }
-            },
-            "violations": [
-              "modern-cards: 2 large-radius surfaces or card classes"
-            ]
-          },
-          "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, modern-cards)."
-        }
-      ],
-      "guardrails": [
-        "Changing colours only is not an acceptable fix: the plan must change structure, typography, iconography or depth where they are the weakest criteria.",
-        "Keep the console's authentic vocabulary: HuCard shelf grid with compact console label strip.",
-        "Do not change any of the 53 stored reference images without explicit approval; when a redesign is approved, update references in a separate reviewed change."
-      ],
-      "verification": "Re-run tests/console-benchmark/run.js on desktop 1280x800 and mobile 390x844; require the target criteria to reach 8/10 and the existing console-home regression to stay 0 layout drift until references are approved."
-    },
-    {
-      "rank": 9,
-      "id": "switch",
-      "name": "Nintendo Switch",
-      "maker": "Nintendo",
-      "lineage": "nintendo-home",
-      "overall_score": 5.56,
-      "gap_to_aaa": 4.44,
-      "authenticity_score": 4.66,
-      "regression_status": "match",
-      "weakest_criteria": [
-        {
-          "criterion": "animation",
-          "label": "Animation & Transitions",
-          "score": 2,
-          "evidence": {
-            "transitionRules": 0,
-            "animationRules": 0,
-            "keyframesUsed": 0,
-            "keyframesDeclared": 0,
-            "animationNames": [],
-            "reducedMotionRules": 0,
-            "interactionCode": true
-          }
-        },
-        {
-          "criterion": "lighting",
-          "label": "Lighting & Reflections",
-          "score": 2,
-          "evidence": {
-            "radialGradients": 0,
-            "coloredShadows": 0,
-            "glowMarks": 0,
-            "blendModes": 0,
-            "filters": 0,
-            "gradients": 1,
-            "textures": 0
-          }
-        },
-        {
-          "criterion": "material",
-          "label": "Material Quality",
-          "score": 3,
-          "evidence": {
-            "gradients": 1,
-            "gradientRules": 0,
-            "shadows": 0,
-            "shadowRules": 0,
-            "borders": 2,
-            "radii": 3,
-            "backdropFilters": 0,
-            "filters": 0,
-            "blendModes": 0,
-            "textures": 0,
-            "pseudoLayers": 0
-          }
-        }
-      ],
-      "authenticity_gaps": [
-        "Palette misses red, blue (measured share 0.0006, 0.0023)",
-        "Typography misses modern-sans; measured categories: retro-sans",
-        "Menu/layout misses tile-row; dossier expects: Single horizontal row of square game tiles with a compact status bar",
-        "Iconography misses pictograms (1 icon marks, 0 svg, 0 emoji)",
-        "Signature features missing from the rendered home: HOME"
-      ],
-      "dossier": {
-        "paletteNote": "Black/white HOME menu, red icon accent, blue Joy-Con accent",
-        "menuNote": "Single horizontal row of square game tiles with a compact status bar",
-        "typographyNote": "Clean neutral sans, medium weights, small uppercase labels",
-        "iconsNote": "Simple line round icons in the bottom bar",
-        "backgroundNote": "Neutral dark-grey theme with soft vignette, no busy environment",
-        "behavior": "Single horizontal tile row, tile grows on focus, fast snappy easing",
-        "unique": [
-          "one-row square tiles",
-          "bottom system icon bar",
-          "red Joy-Con accent"
-        ],
-        "avoid": [
-          "glassmorphism",
-          "neon-glow",
-          "generic-dashboard"
-        ]
-      },
-      "plan": [
-        {
-          "step": 1,
-          "criterion": "animation",
-          "label": "Animation & Transitions",
-          "current_score": 2,
-          "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
-          "action": "Rework Animation & Transitions from its measured evidence Target the Animation & Transitions rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
-          "evidence": {
-            "transitionRules": 0,
-            "animationRules": 0,
-            "keyframesUsed": 0,
-            "keyframesDeclared": 0,
-            "animationNames": [],
-            "reducedMotionRules": 0,
-            "interactionCode": true
-          },
-          "acceptance": "Animation & Transitions >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
-        },
-        {
-          "step": 2,
-          "criterion": "lighting",
-          "label": "Lighting & Reflections",
-          "current_score": 2,
-          "problem": "Lighting & Reflections 2/10: 0 radial gradients, 0 coloured shadows, 0 glow/reflection markers",
-          "action": "Rework Lighting & Reflections from its measured evidence Target the Lighting & Reflections rubric: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
-          "evidence": {
-            "radialGradients": 0,
-            "coloredShadows": 0,
-            "glowMarks": 0,
-            "blendModes": 0,
-            "filters": 0,
-            "gradients": 1,
-            "textures": 0
-          },
-          "acceptance": "Lighting & Reflections >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
-        },
-        {
-          "step": 3,
-          "criterion": "material",
-          "label": "Material Quality",
-          "current_score": 3,
-          "problem": "Material Quality 3/10: surfaces are thin (1 gradients, 0 shadows, 2 borders, 3 radii, 0 textures)",
-          "action": "Give the home a material system (layered surfaces, edge highlights, controlled shadows and a tactile focus plate) instead of flat panels: Black/white HOME menu, red icon accent, blue Joy-Con accent Target the Material Quality rubric: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
-          "evidence": {
-            "gradients": 1,
-            "gradientRules": 0,
-            "shadows": 0,
-            "shadowRules": 0,
-            "borders": 2,
-            "radii": 3,
-            "backdropFilters": 0,
-            "filters": 0,
-            "blendModes": 0,
-            "textures": 0,
-            "pseudoLayers": 0
-          },
-          "acceptance": "Material Quality >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift."
-        },
-        {
-          "step": 4,
-          "criterion": "authenticity",
-          "label": "Authenticity",
-          "current_score": 4.66,
-          "problem": "Palette misses red, blue (measured share 0.0006, 0.0023); Typography misses modern-sans; measured categories: retro-sans; Menu/layout misses tile-row; dossier expects: Single horizontal row of square game tiles with a compact status bar; Iconography misses pictograms (1 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: HOME",
-          "action": "Align the page with the dossier: Bring the expected palette hues (red, blue) into the home's surfaces: Black/white HOME menu, red icon accent, blue Joy-Con accent Set the console's authentic type voice (modern-sans): Clean neutral sans, medium weights, small uppercase labels Restructure the home so the menu carries tile-row: Single horizontal row of square game tiles with a compact status bar Draw the console's own icon language (pictograms): Simple line round icons in the bottom bar Add the console-specific elements HOME; unique traits for this console: one-row square tiles; bottom system icon bar; red Joy-Con accent Console-specific traits to express: one-row square tiles; bottom system icon bar; red Joy-Con accent.",
-          "evidence": {
-            "authenticity": {
-              "palette": {
-                "score": 1,
-                "max": 2,
-                "hits": [
-                  {
-                    "token": "black",
-                    "share": 0.0988
-                  },
-                  {
-                    "token": "white",
-                    "share": 0.8953
-                  }
-                ],
-                "misses": [
-                  {
-                    "token": "red",
-                    "share": 0.0006
-                  },
-                  {
-                    "token": "blue",
-                    "share": 0.0023
-                  }
-                ]
-              },
-              "typography": {
-                "score": 0,
-                "max": 2,
-                "hits": [],
-                "misses": [
-                  "modern-sans"
-                ],
-                "detected": [
-                  "retro-sans"
-                ],
-                "matchedFamilies": {
-                  "retro-sans": "\"Trebuchet MS\", Arial, sans-serif"
-                }
-              },
-              "layout": {
-                "score": 1.33,
-                "max": 2,
-                "hits": [
-                  "tile-grid",
-                  "list"
-                ],
-                "misses": [
-                  "tile-row"
-                ],
-                "signals": {
-                  "hasNav": false,
-                  "menuLike": false,
-                  "sidebarLike": false,
-                  "horizontalBar": true,
-                  "gridLike": true,
-                  "horizontalRow": false,
-                  "listLike": true,
-                  "channelGrid": false,
-                  "bubbleHome": true,
-                  "terminalLike": true,
-                  "cartridgeLike": false,
-                  "discListLike": false,
-                  "memoryCardLike": false,
-                  "dashboardLike": true,
-                  "tabsLike": false,
-                  "tileRowLike": false,
-                  "tileGridLike": true,
-                  "logoText": true,
-                  "clockText": true
-                }
-              },
-              "icons": {
-                "score": 1,
-                "max": 2,
-                "hits": [
-                  "minimal-glyphs"
-                ],
-                "misses": [
-                  "pictograms"
-                ],
-                "iconMarks": 1,
-                "svgCount": 0
-              },
-              "signature": {
-                "score": 1.33,
-                "max": 2,
-                "hits": [
-                  "Switch",
-                  "Nintendo"
-                ],
-                "misses": [
-                  "HOME"
-                ]
-              }
-            },
-            "violations": []
-          },
-          "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, generic-dashboard)."
-        }
-      ],
-      "guardrails": [
-        "Changing colours only is not an acceptable fix: the plan must change structure, typography, iconography or depth where they are the weakest criteria.",
-        "Keep the console's authentic vocabulary: Single horizontal row of square game tiles with a compact status bar.",
-        "Do not change any of the 53 stored reference images without explicit approval; when a redesign is approved, update references in a separate reviewed change."
-      ],
-      "verification": "Re-run tests/console-benchmark/run.js on desktop 1280x800 and mobile 390x844; require the target criteria to reach 8/10 and the existing console-home regression to stay 0 layout drift until references are approved."
-    },
-    {
       "rank": 10,
       "id": "megadrive",
       "name": "Mega Drive",
       "maker": "Sega",
       "lineage": "sega-console",
-      "overall_score": 5.56,
-      "gap_to_aaa": 4.44,
-      "authenticity_score": 4.83,
+      "overall_score": 5.33,
+      "gap_to_aaa": 4.67,
+      "authenticity_score": 4.67,
       "regression_status": "match",
       "weakest_criteria": [
         {
@@ -2401,10 +2320,9 @@
       ],
       "authenticity_gaps": [
         "Palette misses gold, white (measured share 0.0008, 0)",
-        "Menu/layout misses side-menu; dossier expects: 16-bit cartridge grid with angular focus and Mega Drive wordmark",
+        "Menu/layout misses tile-grid, side-menu; dossier expects: 16-bit cartridge grid with angular focus and Mega Drive wordmark",
         "Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji)",
-        "Signature features missing from the rendered home: SEGA",
-        "Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes"
+        "Signature features missing from the rendered home: SEGA"
       ],
       "dossier": {
         "paletteNote": "Same 16-bit black/blue/gold identity as Genesis, PAL naming",
@@ -2431,7 +2349,7 @@
           "label": "Animation & Transitions",
           "current_score": 2,
           "problem": "Animation & Transitions 2/10: 0 transition rules, 0 animation rules, 0 used keyframes, reduced-motion no",
-          "action": "Rework Animation & Transitions from its measured evidence Target the Animation & Transitions rubric: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
+          "action": "Give Mega Drive its own motion grammar in D-pad tile focus, bold highlight movement, arcade timing: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: 0 transition rules, 0 animation rules, 0 used keyframes, 0 reduced-motion rules). No generic fade. Acceptance criteria: 2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2).",
           "evidence": {
             "transitionRules": 0,
             "animationRules": 0,
@@ -2449,7 +2367,7 @@
           "label": "Lighting & Reflections",
           "current_score": 3,
           "problem": "Lighting & Reflections 3/10: 0 radial gradients, 0 coloured shadows, 0 glow/reflection markers",
-          "action": "Rework Lighting & Reflections from its measured evidence Target the Lighting & Reflections rubric: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
+          "action": "Light the Mega Drive home as Dark grid with blue/gold light bands using the Sega palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: 0 radial gradients, 0 coloured shadows, 0 reflection/glow markers. Acceptance criteria: 2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2).",
           "evidence": {
             "radialGradients": 0,
             "coloredShadows": 0,
@@ -2467,7 +2385,7 @@
           "label": "Material Quality",
           "current_score": 3,
           "problem": "Material Quality 3/10: surfaces are thin (2 gradients, 0 shadows, 2 borders, 2 radii, 0 textures)",
-          "action": "Give the home a material system (layered surfaces, edge highlights, controlled shadows and a tactile focus plate) instead of flat panels: Same 16-bit black/blue/gold identity as Genesis, PAL naming Target the Material Quality rubric: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
+          "action": "Build a layered material system for Mega Drive: Same 16-bit black/blue/gold identity as Genesis, PAL naming; surfaces must carry Dark grid with blue/gold light bands and the unique Mega Drive wordmark treatment. Replace flat panels with gradients, shadows, borders/pseudo-texture and a tactile focus plate. Measured: 2 gradients, 0 shadows, 2 borders, 2 radii, 0 textures. Acceptance criteria: 2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2).",
           "evidence": {
             "gradients": 2,
             "gradientRules": 0,
@@ -2487,9 +2405,9 @@
           "step": 4,
           "criterion": "authenticity",
           "label": "Authenticity",
-          "current_score": 4.83,
-          "problem": "Palette misses gold, white (measured share 0.0008, 0); Menu/layout misses side-menu; dossier expects: 16-bit cartridge grid with angular focus and Mega Drive wordmark; Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: SEGA; Anti-authenticity patterns: modern-cards: 2 large-radius surfaces or card classes",
-          "action": "Align the page with the dossier: Bring the expected palette hues (gold, white) into the home's surfaces: Same 16-bit black/blue/gold identity as Genesis, PAL naming Restructure the home so the menu carries side-menu: 16-bit cartridge grid with angular focus and Mega Drive wordmark Draw the console's own icon language (pictograms, minimal-glyphs): Arcade-style icons and cartridge thumbnails Add the console-specific elements SEGA; unique traits for this console: Mega Drive wordmark treatment; gold 16-bit accent; angular focus plate Remove the patterns this console never had (glassmorphism, neon-glow, modern-cards); keep the dossier's own vocabulary. Console-specific traits to express: Mega Drive wordmark treatment; gold 16-bit accent; angular focus plate.",
+          "current_score": 4.67,
+          "problem": "Palette misses gold, white (measured share 0.0008, 0); Menu/layout misses tile-grid, side-menu; dossier expects: 16-bit cartridge grid with angular focus and Mega Drive wordmark; Iconography misses pictograms, minimal-glyphs (0 icon marks, 0 svg, 0 emoji); Signature features missing from the rendered home: SEGA",
+          "action": "Align the page with the dossier: Bring the expected palette hues (gold, white) into the home's surfaces: Same 16-bit black/blue/gold identity as Genesis, PAL naming Restructure the home so the menu carries tile-grid, side-menu: 16-bit cartridge grid with angular focus and Mega Drive wordmark Draw the console's own icon language (pictograms, minimal-glyphs): Arcade-style icons and cartridge thumbnails Add the console-specific elements SEGA; unique traits for this console: Mega Drive wordmark treatment; gold 16-bit accent; angular focus plate Console-specific traits to express: Mega Drive wordmark treatment; gold 16-bit accent; angular focus plate.",
           "evidence": {
             "authenticity": {
               "palette": {
@@ -2533,21 +2451,21 @@
                 }
               },
               "layout": {
-                "score": 1.33,
+                "score": 0.67,
                 "max": 2,
                 "hits": [
-                  "tile-grid",
                   "list"
                 ],
                 "misses": [
+                  "tile-grid",
                   "side-menu"
                 ],
                 "signals": {
                   "hasNav": false,
                   "menuLike": false,
                   "sidebarLike": false,
-                  "horizontalBar": true,
-                  "gridLike": true,
+                  "horizontalBar": false,
+                  "gridLike": false,
                   "horizontalRow": false,
                   "listLike": true,
                   "channelGrid": false,
@@ -2556,10 +2474,10 @@
                   "cartridgeLike": false,
                   "discListLike": false,
                   "memoryCardLike": false,
-                  "dashboardLike": true,
+                  "dashboardLike": false,
                   "tabsLike": false,
                   "tileRowLike": false,
-                  "tileGridLike": true,
+                  "tileGridLike": false,
                   "logoText": true,
                   "clockText": true
                 }
@@ -2586,9 +2504,7 @@
                 ]
               }
             },
-            "violations": [
-              "modern-cards: 2 large-radius surfaces or card classes"
-            ]
+            "violations": []
           },
           "acceptance": "Authenticity >= 8/10 with no anti-pattern violations (glassmorphism, neon-glow, modern-cards)."
         }
