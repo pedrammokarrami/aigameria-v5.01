@@ -1,0 +1,48 @@
+name: coach gateway key rotate
+
+# Rotate the node's free model gateway local key (its settings.json forwardKey,
+# which once reached a CI log) and prove the gateway still lists its vision
+# models and answers a real screenshot with the new key. The key is never
+# printed; only its length is.
+
+on:
+  push:
+    branches:
+      - 'fix/coach-vision-routers'
+      - 'vision-rotate-run*'
+    paths:
+      - '.github/workflows/coach-gateway-rotate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rotate:
+    name: Rotate the gateway key and test vision
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+      HOST: 193.239.84.138
+      PORT: '6579'
+      SSH_USER: root
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: sshpass
+        run: command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass
+
+      - name: Rotate the gateway key (never printed)
+        run: |
+          set -uo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          ssh_run "python3 -c 'import json,pathlib,secrets; p=pathlib.Path(\"/opt/dsh-our-free-model/data/settings.json\"); d=json.loads(p.read_text()); old=str(d.get(\"forwardKey\") or \"\"); d[\"forwardKey\"]=\"ofm--\"+secrets.token_urlsafe(24); p.write_text(json.dumps(d, indent=2)); print(\"forwardKey rotated: old_len=%d new_len=%d\" % (len(old), len(d[\"forwardKey\"])))' && systemctl restart aigameria-free-llm && sleep 4 && curl -s -m 8 http://127.0.0.1:18900/health | head -c 220"
+          echo
+          ssh_run "ss -lntp | grep 18900 | head -2"
+
+      - name: The gateway's vision with the new key
+        run: |
+          sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" 'base64 -d > /tmp/p.py && KEY=$(python3 -c "import json;print(json.load(open(\"/opt/dsh-our-free-model/data/settings.json\")).get(\"forwardKey\",\"\"))") && python3 /tmp/p.py --token "$KEY"' < <(base64 apps/api/scripts/vision_gateway_probe.py)
