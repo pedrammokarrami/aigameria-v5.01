@@ -1,9 +1,7 @@
 name: coach vision probe
 
-# A read-only look at the node's existing routers for the coach's photo path:
-# the free model gateway on 18900, the coach's own pool, and what the gateway
-# really serves a screenshot. Nothing is restarted, changed or deployed; the
-# only files written are temporary probe files in /tmp.
+# Read-only: the node's existing free model gateway (18900) and the coach's
+# pool, and one real screenshot through the gateway. Nothing is changed.
 
 on:
   push:
@@ -11,6 +9,7 @@ on:
       - 'vision-routers-probe*'
     paths:
       - '.github/workflows/coach-vision-probe.yml'
+      - 'apps/api/scripts/vision_gateway_probe.py'
   workflow_dispatch:
 
 permissions:
@@ -36,101 +35,35 @@ jobs:
           sudo apt-get update -qq || true
           sudo apt-get install -y -qq sshpass
 
-      - name: What the node runs and where the gateway listens
+      - name: The node's routers and the coach's reach to the gateway
         run: |
           set -uo pipefail
           ssh_run() {
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
-          echo '--- listening ports'
-          ssh_run "ss -lntp 2>/dev/null | grep -E '18900|8095|8080|8090|8096' || true"
-          echo '--- the free model unit'
-          ssh_run "systemctl cat aigameria-free-llm.service 2>/dev/null | grep -E '^(Description|ExecStart|WorkingDirectory|EnvironmentFile|Environment)=' || true"
-          echo '--- the gateway folder'
-          ssh_run "ls -la /opt/aigameria/aigameria-free-ai-gateway 2>/dev/null | head -20; ls /opt/aigameria/aigameria-free-ai-gateway/src 2>/dev/null | head -20"
-          echo '--- the gateway env names only'
-          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria/aigameria-free-ai-gateway/.env 2>/dev/null | head -40"
-          echo '--- the coach env names only'
-          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria-v5.01/apps/api/.env 2>/dev/null | grep -iE 'AIGAMERIA|PORT' | head -60"
-          echo '--- the gateway routes'
-          ssh_run "grep -rhoE 'app[.](get|post|use)[(][^)]*' /opt/aigameria/aigameria-free-ai-gateway/src 2>/dev/null | sort -u | head -40"
-          echo '--- the coach as it runs now'
-          ssh_run "curl -s -m 8 http://127.0.0.1:8095/health | head -c 1400; echo"
-          echo '--- can the coach container reach the gateway'
-          ssh_run "docker exec aigameria-adk-backend sh -c 'curl -s -m 6 http://127.0.0.1:18900/health; echo; curl -s -m 6 http://host.docker.internal:18900/health; echo; getent hosts host.docker.internal' 2>&1 | head -c 1200; echo"
-          echo '--- the coach container hosts and network'
+          echo '--- ports'
+          ssh_run "ss -lntp 2>/dev/null | grep -E '18900|8095|8080' || true"
+          echo '--- free model unit'
+          ssh_run "systemctl cat aigameria-free-llm.service 2>/dev/null | grep -E '^(ExecStart|WorkingDirectory|EnvironmentFile|Environment)=' || true"
+          echo '--- gateway env names'
+          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria/aigameria-free-ai-gateway/.env 2>/dev/null | head -20"
+          echo '--- coach env names'
+          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria-v5.01/apps/api/.env 2>/dev/null | grep -iE 'AIGAMERIA|PORT' | head -30"
+          echo '--- coach bridge pool now'
+          ssh_run "curl -s -m 8 http://127.0.0.1:8095/health | python3 -c 'import json,sys; d=json.load(sys.stdin); print([(b[\"name\"], b.get(\"state\"), b.get(\"model\")) for b in d.get(\"bridges\", [])])' 2>&1 | head -c 900"
+          echo
+          echo '--- the coach container to the gateway'
+          ssh_run "docker exec aigameria-adk-backend sh -c 'echo 127.0.0.1:; curl -s -m 6 http://127.0.0.1:18900/health; echo; echo hostdocker:; curl -s -m 6 http://host.docker.internal:18900/health; echo; getent hosts host.docker.internal' 2>&1 | head -c 800"
+          echo
+          echo '--- container network'
           ssh_run "docker inspect aigameria-adk-backend --format 'extra={{json .HostConfig.ExtraHosts}} mode={{.HostConfig.NetworkMode}}' 2>&1 || true"
+          echo '--- gateway routes'
+          ssh_run "ls /opt/aigameria/aigameria-free-ai-gateway/src 2>/dev/null | head -10"
 
-      - name: What the gateway answers and which vision model it serves
+      - name: One real screenshot through the gateway's vision model
         run: |
           set -uo pipefail
           ssh_run() {
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
-          cat > /tmp/vision_gateway_probe.py <<'PY'
-          import base64, glob, json, urllib.error, urllib.request
-          BASE = "http://127.0.0.1:18900"
-          def call(path, payload=None, headers=None, timeout=30):
-              data, method = None, "GET"
-              if payload is not None:
-                  data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-                  method = "POST"
-              all_headers = {"Accept": "application/json", "Content-Type": "application/json"}
-              if headers:
-                  all_headers.update(headers)
-              req = urllib.request.Request(BASE + path, data=data, headers=all_headers, method=method)
-              try:
-                  with urllib.request.urlopen(req, timeout=timeout) as response:
-                      return response.status, response.read().decode("utf-8", "replace")
-              except urllib.error.HTTPError as exc:
-                  return exc.code, exc.read().decode("utf-8", "replace")
-              except Exception as exc:
-                  return 0, str(exc)
-          status, body = call("/health", timeout=8)
-          print("gateway /health: HTTP %s %s" % (status, body[:400]))
-          status, body = call("/v1/models", timeout=20)
-          print("gateway /v1/models: HTTP %s (%d chars)" % (status, len(body)))
-          models = []
-          try:
-              payload = json.loads(body)
-              models = payload.get("data") if isinstance(payload, dict) else payload
-              models = models if isinstance(models, list) else []
-          except Exception:
-              models = []
-          print("models: %d" % len(models))
-          vision = []
-          for entry in models:
-              if not isinstance(entry, dict):
-                  continue
-              model_id = str(entry.get("id") or entry.get("name") or "")
-              architecture = entry.get("architecture") if isinstance(entry.get("architecture"), dict) else {}
-              modalities = [str(item).lower() for item in (entry.get("input_modalities") or architecture.get("input_modalities") or [])]
-              modality = str(architecture.get("modality") or entry.get("modality") or "")
-              if "image" in modalities or "image" in modality.lower() or any(t in model_id.lower() for t in ("-vl", "vl-", "vision", "omni")):
-                  vision.append(model_id)
-              print("  %s | modalities=%s modality=%r keys=%s" % (model_id, modalities, modality, sorted(entry.keys())))
-          print("vision candidates: " + ", ".join(vision[:12]))
-          paths = sorted(glob.glob("/opt/aigameria-v5.01/tests/console-home/references/*.png"))
-          print("image: " + (paths[0] if paths else "none"))
-          if paths and vision:
-              with open(paths[0], "rb") as handle:
-                  raw = handle.read()
-              data_url = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
-              print("image bytes=%d data_url=%d" % (len(raw), len(data_url)))
-              for model in vision[:3]:
-                  payload = {"model": model, "messages": [{"role": "user", "content": [
-                      {"type": "text", "text": "Describe what this image shows in one short sentence."},
-                      {"type": "image_url", "image_url": {"url": data_url}},
-                  ]}], "max_tokens": 200}
-                  status, body = call("/v1/chat/completions", payload, headers={"Authorization": "Bearer aigameria"}, timeout=90)
-                  print("gateway vision %s: HTTP %s %s" % (model, status, body[:700]))
-              payload["model"] = vision[0]
-              status, body = call("/v1/chat/completions", payload, timeout=90)
-              print("gateway vision no-token %s: HTTP %s %s" % (vision[0], status, body[:500]))
-          PY
-          sed -i 's/^          //' /tmp/vision_gateway_probe.py
-          base64 -w0 /tmp/vision_gateway_probe.py | ssh_run "base64 -d > /tmp/vision_gateway_probe.py && python3 /tmp/vision_gateway_probe.py"
-          echo
-          echo '--- the gateway from a GitHub runner'
-          curl -sS -m 8 "http://193.239.84.138:18900/health" | head -c 400 || true
-          echo
+          base64 -w0 apps/api/scripts/vision_gateway_probe.py | ssh_run "base64 -d > /tmp/vision_gateway_probe.py && python3 /tmp/vision_gateway_probe.py --base http://127.0.0.1:18900 --token aigameria --timeout 90"
