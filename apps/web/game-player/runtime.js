@@ -120,6 +120,9 @@ export function openRuntime({ root, entry, game, onExit }) {
   function onKey(event) {
     if (event.key === 'Escape') {
       event.preventDefault();
+      // Esc closes the game, not the console behind it: the event stops here
+      // so the TV's own Esc handler does not also leave the console.
+      event.stopPropagation();
       leave();
     }
   }
