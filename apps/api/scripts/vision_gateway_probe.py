@@ -73,8 +73,7 @@ def main() -> int:
     for path in ("/api/v1/models", "/api/models/available", "/v1/models"):
         for label, headers in (
             ("none", None),
-            ("bearer-anonymous", {"Authorization": "Bearer anonymous"}),
-            ("bearer-aigameria", {"Authorization": "Bearer aigameria"}),
+            ("bearer-key", {"Authorization": f"Bearer {args.token}"}),
         ):
             status, body = call(args.base, path, headers=headers, timeout=20)
             found = model_ids(body)
@@ -94,26 +93,29 @@ def main() -> int:
 
     text_model = next((m for m in ids if m not in vision), ids[0] if ids else "auto")
     for path in ("/api/v1/chat/completions", "/api/proxy/v1/chat/completions", "/v1/chat/completions"):
-        for label, headers in (("none", None), ("bearer-aigameria", {"Authorization": "Bearer aigameria"})):
-            payload = {
-                "model": text_model,
-                "messages": [{"role": "user", "content": "Say hello in one word."}],
-                "max_tokens": 30,
-            }
-            status, body = call(args.base, path, payload, headers=headers, timeout=30)
-            print(f"text {path} [{label}] {text_model}: HTTP {status} {body[:260].replace(chr(10), ' ')}")
-            if status == 200:
-                break
+        payload = {
+            "model": text_model,
+            "messages": [{"role": "user", "content": "Say hello in one word."}],
+            "max_tokens": 30,
+        }
+        status, body = call(args.base, path, payload, headers={"Authorization": f"Bearer {args.token}"}, timeout=30)
+        print(f"text {path} {text_model}: HTTP {status} {body[:260].replace(chr(10), ' ')}")
+        if status == 200:
+            break
 
     paths = sorted(glob.glob(args.image))
     print(f"image: {paths[0] if paths else 'none'}")
-    if not paths or not vision:
+    if not paths:
         return 0
     with open(paths[0], "rb") as handle:
         raw = handle.read()
     data_url = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
     print(f"image bytes={len(raw)} data_url={len(data_url)}")
-    for model in vision[:3]:
+    candidates = vision[:3] or ids[:2]
+    if not candidates:
+        print("no model listed: the vision request is not sent")
+        return 0
+    for model in candidates:
         payload = {
             "model": model,
             "messages": [
@@ -127,11 +129,8 @@ def main() -> int:
             ],
             "max_tokens": 120,
         }
-        for path in ("/api/v1/chat/completions", "/api/proxy/v1/chat/completions"):
-            status, body = call(args.base, path, payload, headers={"Authorization": "Bearer aigameria"}, timeout=args.timeout)
-            print(f"vision {path} {model}: HTTP {status} {body[:600].replace(chr(10), ' ')}")
-            if status == 200:
-                break
+        status, body = call(args.base, "/v1/chat/completions", payload, headers={"Authorization": f"Bearer {args.token}"}, timeout=args.timeout)
+        print(f"vision {model}: HTTP {status} {body[:600].replace(chr(10), ' ')}")
     return 0
 
 

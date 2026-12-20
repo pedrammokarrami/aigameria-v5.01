@@ -33,7 +33,7 @@ jobs:
 
       - name: The gateway's answer to a real screenshot
         run: |
-          sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "base64 -d > /tmp/p.py && python3 /tmp/p.py" < <(base64 apps/api/scripts/vision_gateway_probe.py)
+          sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" 'base64 -d > /tmp/p.py && KEY=$(python3 -c "import json;print(json.load(open(\"/opt/dsh-our-free-model/data/settings.json\")).get(\"forwardKey\",\"\"))") && python3 /tmp/p.py --token "$KEY"' < <(base64 apps/api/scripts/vision_gateway_probe.py)
 
       - name: The coach and its reach to the gateway
         run: |
@@ -41,14 +41,10 @@ jobs:
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
           echo '--- ports'
-          ssh_run "ss -lntp | grep -E '18900|8095|8080' | head -6"
-          echo '--- free model unit'
-          ssh_run "systemctl cat aigameria-free-llm.service 2>/dev/null | grep -E '^(ExecStart|WorkingDirectory|EnvironmentFile|Environment)=' | head -8"
-          echo '--- gateway env'
-          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria/aigameria-free-ai-gateway/.env 2>/dev/null | head -12"
-          echo '--- coach env'
-          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria-v5.01/apps/api/.env 2>/dev/null | grep -iE 'AIGAMERIA|PORT' | head -20"
+          ssh_run "ss -lntp | grep -E '18900|8095' | head -4"
+          echo '--- coach env names'
+          ssh_run "sed -E 's/=.*/=<set>/' /opt/aigameria-v5.01/apps/api/.env 2>/dev/null | grep -iE 'LOCAL_OPENAI|AIFREE|POLLINATIONS' | head -12"
           echo '--- coach container to gateway'
-          ssh_run "docker exec aigameria-adk-backend sh -c 'echo localhost:; curl -s -m 6 http://127.0.0.1:18900/health; echo; echo hostdocker:; curl -s -m 6 http://host.docker.internal:18900/health; echo' 2>&1 | head -c 600"
+          ssh_run "docker exec aigameria-adk-backend sh -c 'curl -s -m 6 http://127.0.0.1:18900/health; echo' 2>&1 | head -c 300"
           echo
           ssh_run "docker inspect aigameria-adk-backend --format 'extra={{json .HostConfig.ExtraHosts}} mode={{.HostConfig.NetworkMode}}'"
