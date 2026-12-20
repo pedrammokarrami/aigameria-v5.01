@@ -42,14 +42,35 @@ async function openTv(page) {
   const archive = [];
   page.on('response', async (response) => {
     const url = response.url();
-    if (!/AIGAMERIA-HTML5-Game-Archive\/main\/api\/v1\/games\.json/.test(url)) return;
     let body = null;
+    if (/\/api\/catalog\/archive(?:$|\?)/.test(url)) {
+      // AIGAMERIA's own snapshot endpoint, on the same origin as the page.
+      try {
+        body = await response.json();
+      } catch (error) {
+        body = null;
+      }
+      const games =
+        body && body.datasets && body.datasets.games && Array.isArray(body.datasets.games.games)
+          ? body.datasets.games.games
+          : [];
+      archive.push({
+        kind: 'snapshot',
+        url,
+        status: response.status(),
+        count: body && body.counts && typeof body.counts.games === 'number' ? body.counts.games : games.length,
+        titles: games.map((game) => String(game.title || '')),
+      });
+      return;
+    }
+    if (!/AIGAMERIA-HTML5-Game-Archive\/main\/api\/v1\/games\.json/.test(url)) return;
     try {
       body = await response.json();
     } catch (error) {
       body = null;
     }
     archive.push({
+      kind: 'archive',
       url,
       status: response.status(),
       count: body && typeof body.count === 'number' ? body.count : -1,

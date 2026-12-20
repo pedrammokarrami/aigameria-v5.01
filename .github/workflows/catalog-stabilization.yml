@@ -1,0 +1,180 @@
+name: console catalog stabilization
+
+# The Console Catalog Stabilization acceptance run, on this branch only:
+# - the snapshot store, identity layer, migration dry-run on temporary SQLite,
+#   unified API and frontend fallback chain (node --test, no network);
+# - Console TV in a real browser on this repository's files: the page reads
+#   /api/catalog/archive from scripts/serve-web.mjs and Playwright captures the
+#   network requests, the console journeys and the stale-snapshot fallback.
+# It never deploys, never merges and never touches production.
+
+on:
+  push:
+    branches:
+      - 'feat/console-catalog-stabilization'
+  pull_request:
+    paths:
+      - 'server/catalog/**'
+      - 'apps/web/game-library/archive-source.js'
+      - 'tests/catalog-*'
+      - 'tests/fixtures/coaching/**'
+      - 'tests/local/catalog-campaign.local.spec.js'
+      - 'scripts/serve-web.mjs'
+      - '.github/workflows/catalog-stabilization.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: console-catalog-stabilization
+  cancel-in-progress: false
+
+jobs:
+  catalog-core:
+    name: The catalog core, identity, migration and API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          for file in \
+            server/catalog/snapshot-store.js \
+            server/catalog/identity.js \
+            server/catalog/migration.js \
+            server/catalog/api.js \
+            server/catalog/service.js \
+            apps/web/game-library/archive-source.js \
+            scripts/serve-web.mjs \
+            tests/catalog-fixtures.mjs \
+            tests/catalog-snapshot.test.mjs \
+            tests/catalog-identity.test.mjs \
+            tests/catalog-migration.test.mjs \
+            tests/catalog-api.test.mjs \
+            tests/catalog-frontend-fallback.test.mjs \
+            tests/local/catalog-campaign.local.spec.js \
+            tests/site/console-tv.live.spec.js; do
+            node --check "$file"
+          done
+          echo 'every catalog stabilization module parses'
+
+      - name: Snapshot store — validation, last-known-good, ETag, stale cache
+        run: |
+          set +e
+          node --test tests/catalog-snapshot.test.mjs > /tmp/snapshot.tap 2>&1
+          status=$?
+          cat /tmp/snapshot.tap
+          exit $status
+
+      - name: Identity layer — 48 archive identities, 194 legacy titles, 33 topics
+        run: |
+          set +e
+          node --test tests/catalog-identity.test.mjs > /tmp/identity.tap 2>&1
+          status=$?
+          cat /tmp/identity.tap
+          exit $status
+
+      - name: Migration dry-run on temporary SQLite — idempotent and rollback
+        run: |
+          set +e
+          node --test tests/catalog-migration.test.mjs > /tmp/migration.tap 2>&1
+          status=$?
+          cat /tmp/migration.tap
+          exit $status
+
+      - name: Unified API and HTTP service
+        run: |
+          set +e
+          node --test tests/catalog-api.test.mjs > /tmp/api.tap 2>&1
+          status=$?
+          cat /tmp/api.tap
+          exit $status
+
+      - name: Frontend snapshot fallback chain
+        run: |
+          set +e
+          node --test tests/catalog-frontend-fallback.test.mjs > /tmp/frontend.tap 2>&1
+          status=$?
+          cat /tmp/frontend.tap
+          exit $status
+
+      - name: The existing archive contract still passes
+        run: |
+          set +e
+          node --test tests/console-catalog.test.mjs > /tmp/catalog.tap 2>&1
+          status=$?
+          cat /tmp/catalog.tap
+          exit $status
+
+      - name: The catalog report of every console
+        run: node scripts/console-catalog-report.mjs
+
+  catalog-browser:
+    name: Console TV catalog in a real browser (network proof)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright and Chromium
+        working-directory: tests/local
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Console TV catalog and runtime on this repository's files
+        working-directory: tests/local
+        run: |
+          npx playwright test --retries=0 \
+            --project=desktop --project=pixel-7 --project=iphone-13
+
+      - name: Keep the report, traces and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-catalog-browser
+          path: |
+            tests/local/report
+            tests/local/test-results
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: The result
+        if: always()
+        run: |
+          if [ -f tests/local/report/results.json ]; then
+            node -e '
+              const report = require("./tests/local/report/results.json");
+              const rows = [];
+              const walk = (suite, project) => {
+                for (const spec of suite.specs || []) {
+                  for (const test of spec.tests || []) {
+                    const results = test.results || [];
+                    const last = results[results.length - 1] || {};
+                    rows.push({ project: test.projectName || project || "", title: spec.title, status: last.status || "unknown", error: (last.error && last.error.message) || "" });
+                  }
+                }
+                for (const child of suite.suites || []) walk(child, project);
+              };
+              for (const suite of report.suites || []) walk(suite, "");
+              const failed = rows.filter((row) => row.status !== "passed");
+              for (const row of rows) console.log(`${row.status}\t${row.project}\t${row.title}${row.error ? "\n  " + row.error.split("\n")[0] : ""}`);
+              console.log("");
+              console.log(`${rows.length - failed.length} passed, ${failed.length} not passed`);
+              if (failed.length) process.exitCode = 1;
+            '
+          else
+            echo 'the browser report was not written' >&2
+            exit 1
+          fi

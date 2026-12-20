@@ -1,0 +1,83 @@
+{
+  "schema": "aigameria.identity-map/1",
+  "note": "Explicit human-reviewed mapping rows only. Nothing is derived from title similarity: review_candidates are a queue for a person to decide and are NOT mapped. legacy_merges join duplicate legacy rows of one title (kept as one identity, topics preserved); archive_links attach a legacy identity to an archive_game_id and need a reviewed_by name.",
+  "reviewed_by": "console-catalog-stabilization",
+  "legacy_merges": [
+    {
+      "canonical_legacy_id": "dota2",
+      "aliases": ["dota-2"],
+      "reason": "Both rows are Dota 2; the coaching topics live on dota2."
+    },
+    {
+      "canonical_legacy_id": "crusader-kings-3",
+      "aliases": ["crusader-kings-iii"],
+      "reason": "Same 2021 title listed under two legacy ids."
+    },
+    {
+      "canonical_legacy_id": "hearts-of-iron-4",
+      "aliases": ["hearts-of-iron-iv"],
+      "reason": "Same title listed under a numeric and a roman id."
+    },
+    {
+      "canonical_legacy_id": "kingdom-come-deliverance-2",
+      "aliases": ["kingdom-come-2", "kingdom-come-deliverance-ii"],
+      "reason": "Same title listed under three legacy ids."
+    },
+    {
+      "canonical_legacy_id": "total-war-warhammer-3",
+      "aliases": ["total-war-warhammer-iii"],
+      "reason": "Same title listed under a numeric and a roman id."
+    }
+  ],
+  "archive_links": [],
+  "review_candidates": [
+    {
+      "legacy_id": "diablo-4",
+      "archive_game_id": "diablo",
+      "score": 1,
+      "note": "Diablo IV (2023) and Diablo (1996) are different games; not mapped."
+    },
+    {
+      "legacy_id": "god-of-war",
+      "archive_game_id": "god-of-war-chains-of-olympus",
+      "score": 0.5,
+      "note": "Different games; the legacy title keeps its coaching topic."
+    },
+    {
+      "legacy_id": "gta-v",
+      "archive_game_id": "grand-theft-auto-iii",
+      "score": 0.75,
+      "note": "Different games; the legacy title keeps its coaching topic."
+    },
+    {
+      "legacy_id": "gta-vi",
+      "archive_game_id": "grand-theft-auto-iii",
+      "score": 0.75,
+      "note": "Different games; human decision only."
+    },
+    {
+      "legacy_id": "minecraft",
+      "archive_game_id": "minecraft-1-8-8",
+      "score": 1,
+      "note": "Edition/version question; not mapped without a human decision."
+    },
+    {
+      "legacy_id": "need-for-speed-unbound",
+      "archive_game_id": "need-for-speed-most-wanted",
+      "score": 0.6,
+      "note": "Different games; not mapped."
+    },
+    {
+      "legacy_id": "tekken-8",
+      "archive_game_id": "tekken-5",
+      "score": 1,
+      "note": "Different games; not mapped."
+    },
+    {
+      "legacy_id": "the-binding-of-isaac-rebirth",
+      "archive_game_id": "the-binding-of-isaac-repentance-plus",
+      "score": 0.75,
+      "note": "Edition question; human decision only."
+    }
+  ]
+}

@@ -1,9 +1,12 @@
 // The one source of truth for Console TV: the AIGAMERIA HTML5 & WASM Game
 // Archive. Every console, game, genre, screenshot, description and
-// playability flag the TV shows is read from the archive's own static API on
-// GitHub, which is generated from the archive's catalog. Nothing is typed into
-// the frontend, no second catalog is kept here, and a failed read is an honest
-// empty screen rather than invented games.
+// playability flag the TV shows is read from AIGAMERIA's own validated
+// snapshot of the archive (GET /api/catalog/archive), which is generated from
+// the archive's catalog. When that endpoint is unavailable the last-known-good
+// snapshot kept on the device answers, and the archive's static API on GitHub
+// is only the last resort. Nothing is typed into the frontend, no second
+// catalog is kept here, and a failed read is an honest empty screen rather
+// than invented games.
 //
 // The archive is the only data source: a game that is not in it is not shown,
 // a console that the archive does not hold has an empty catalog, and a web
@@ -55,6 +58,9 @@ export function archiveEmptyNote(entry, archive) {
 let cache = null;
 let pending = null;
 
+const SNAPSHOT_URL = '/api/catalog/archive';
+const SNAPSHOT_KEY = 'aigameria.archive.snapshot.v1';
+
 // A Retry button forgets the cached answer so the next read asks the archive
 // again.
 export function retryArchive() {
@@ -64,6 +70,139 @@ export function retryArchive() {
 
 function warn(message) {
   if (typeof console !== 'undefined' && console.warn) console.warn('AIGAMERIA archive source:', message);
+}
+
+function snapshotDatasetsOk(datasets) {
+  if (!datasets || typeof datasets !== 'object') return false;
+  const platforms = list(datasets.platforms && datasets.platforms.platforms);
+  const games = list(datasets.games && datasets.games.games);
+  if (!platforms.length || !games.length) return false;
+  if (platforms.some((one) => !text(one && one.id))) return false;
+  return games.every((one) => text(one && one.id));
+}
+
+function snapshotStorage() {
+  try {
+    return typeof localStorage === 'undefined' ? null : localStorage;
+  } catch {
+    return null;
+  }
+}
+
+// The last snapshot this browser read successfully, kept on the device so an
+// unavailable snapshot endpoint never empties the TV.
+function readStoredSnapshot() {
+  const store = snapshotStorage();
+  if (!store) return null;
+  try {
+    const raw = store.getItem(SNAPSHOT_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object') return null;
+    if (!snapshotDatasetsOk(saved.datasets)) return null;
+    return saved;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredSnapshot(saved) {
+  const store = snapshotStorage();
+  if (!store) return;
+  try {
+    store.setItem(SNAPSHOT_KEY, JSON.stringify(saved));
+  } catch {
+    // Storage can be full or blocked; the catalog still works from memory.
+  }
+}
+
+function annotate(archive, source, stale, extra) {
+  return {
+    ...archive,
+    source,
+    stale: Boolean(stale),
+    ...(extra || {}),
+  };
+}
+
+async function attempt(read) {
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), TIMEOUT_MS) : 0;
+  try {
+    return await read(controller ? controller.signal : undefined);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function failureMessage(error) {
+  return error && error.name === 'AbortError'
+    ? 'the request timed out'
+    : text(error && error.message) || 'the request failed';
+}
+
+function emptyArchive(message) {
+  return {
+    at: Date.now(),
+    platforms: [],
+    platformsById: new Map(),
+    games: [],
+    gamesById: new Map(),
+    playableIds: new Set(),
+    genres: [],
+    totalGames: 0,
+    totalPorts: 0,
+    error: message,
+  };
+}
+
+// The first choice: AIGAMERIA's own validated snapshot of the Game Archive.
+// A good answer is kept on the device as the last-known-good snapshot.
+async function readSnapshot(signal) {
+  const response = await fetch(SNAPSHOT_URL, {
+    headers: { Accept: 'application/json' },
+    cache: 'no-store',
+    signal,
+  });
+  if (!response.ok) throw new Error(`snapshot HTTP ${response.status}`);
+  const body = await response.json();
+  const datasets = body && body.datasets ? body.datasets : body;
+  if (!snapshotDatasetsOk(datasets)) throw new Error('the snapshot holds no archive data');
+  writeStoredSnapshot({
+    sha256: text(body && body.sha256),
+    fetchedAt: text(body && body.fetchedAt),
+    savedAt: Date.now(),
+    datasets,
+  });
+  return {
+    archive: buildArchive(datasets),
+    extra: {
+      snapshotSha256: text(body && body.sha256),
+      snapshotFetchedAt: text(body && body.fetchedAt),
+      snapshotAgeMs: Number(body && body.ageMs) || 0,
+    },
+  };
+}
+
+// The last resort: the archive's four static files on GitHub, read by the
+// browser itself. A good read is kept as the snapshot for the next visit.
+async function readLiveArchive(signal) {
+  const [platforms, games, playable, genres] = await Promise.all([
+    readJson('platforms.json', signal),
+    readJson('games.json', signal),
+    readJson('playable-games.json', signal).catch(() => null),
+    readJson('genres.json', signal).catch(() => null),
+  ]);
+  const datasets = { platforms, games, playable, genres };
+  if (snapshotDatasetsOk(datasets)) {
+    writeStoredSnapshot({
+      sha256: '',
+      fetchedAt: new Date().toISOString(),
+      savedAt: Date.now(),
+      datasets,
+    });
+  }
+  return { archive: buildArchive(datasets), extra: {} };
 }
 
 async function readJson(file, signal) {
@@ -250,43 +389,45 @@ export function buildArchive(datasets) {
 // The archive, read once and kept for a few minutes: one network round for
 // every screen of the TV, and a failed read is remembered briefly so the next
 // screen does not storm the archive.
+//
+// Order of reads: AIGAMERIA's own snapshot endpoint, then the last-known-good
+// snapshot kept on this device when that endpoint fails, and only then the
+// archive's own static API on GitHub. A failed read is reported and never
+// filled with invented games.
 export async function loadArchive() {
   const now = Date.now();
   if (cache && now - cache.at < (cache.error ? RETRY_MS : CACHE_MS)) return cache;
   if (pending) return pending;
   pending = (async () => {
-    const controller = typeof AbortController === 'function' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), TIMEOUT_MS) : 0;
-    const signal = controller ? controller.signal : undefined;
     let next;
     try {
-      const [platforms, games, playable, genres] = await Promise.all([
-        readJson('platforms.json', signal),
-        readJson('games.json', signal),
-        readJson('playable-games.json', signal).catch(() => null),
-        readJson('genres.json', signal).catch(() => null),
-      ]);
-      next = buildArchive({ platforms, games, playable, genres });
-    } catch (error) {
-      const message =
-        error && error.name === 'AbortError'
-          ? 'the request timed out'
-          : text(error && error.message) || 'the request failed';
-      next = {
-        at: Date.now(),
-        platforms: [],
-        platformsById: new Map(),
-        games: [],
-        gamesById: new Map(),
-        playableIds: new Set(),
-        genres: [],
-        totalGames: 0,
-        totalPorts: 0,
-        error: message,
-      };
-      warn(message);
+      const live = await attempt(readSnapshot);
+      next = annotate(live.archive, 'snapshot', false, live.extra);
+    } catch (snapshotError) {
+      const snapshotMessage = failureMessage(snapshotError);
+      const saved = readStoredSnapshot();
+      if (saved) {
+        next = annotate(buildArchive(saved.datasets), 'local-snapshot', true, {
+          snapshotSha256: text(saved.sha256),
+          snapshotFetchedAt: text(saved.fetchedAt),
+          snapshotAgeMs: 0,
+          snapshotError: snapshotMessage,
+        });
+      } else {
+        try {
+          const live = await attempt(readLiveArchive);
+          next = annotate(live.archive, 'archive-live', false, {
+            snapshotError: snapshotMessage,
+          });
+        } catch (liveError) {
+          const message = failureMessage(liveError);
+          warn(message);
+          next = annotate(emptyArchive(message), 'empty', true, {
+            snapshotError: snapshotMessage,
+          });
+        }
+      }
     } finally {
-      if (timer) clearTimeout(timer);
       pending = null;
     }
     cache = next;

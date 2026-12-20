@@ -1,14 +1,22 @@
-// A static server for apps/web, for the local Console TV tests: the page and
-// its modules are served as the site serves them, while the archive's data is
-// read from GitHub by the page itself, exactly as in production.
+// A static server for apps/web with the catalog snapshot API on the same
+// origin, for the local Console TV tests: the page and its modules are served
+// as the site serves them, and the page reads the catalog snapshot from
+// /api/catalog/archive exactly as it will in production. The snapshot is
+// seeded from tests/fixtures/archive, so nothing is read from GitHub here.
 //
 // Run with: node scripts/serve-web.mjs [port]
 
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
-import { extname, join, normalize, resolve } from 'node:path';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createCatalogApi } from '../server/catalog/api.js';
+import { buildIdentities, loadIdentityMap } from '../server/catalog/identity.js';
+import { createSnapshotStore } from '../server/catalog/snapshot-store.js';
 
-const root = resolve(new URL('..', import.meta.url).pathname, 'apps/web');
+const project = fileURLToPath(new URL('..', import.meta.url));
+const webRoot = join(project, 'apps/web');
 const port = Number(process.argv[2] || 4173);
 
 const TYPES = {
@@ -27,12 +35,53 @@ const TYPES = {
   '.woff2': 'font/woff2',
 };
 
+const fixture = async (file) =>
+  JSON.parse(await readFile(join(project, 'tests/fixtures', file), 'utf8'));
+
+const cacheDir = await mkdtemp(join(tmpdir(), 'serve-web-catalog-'));
+const datasets = {
+  platforms: await fixture('archive/platforms.json'),
+  games: await fixture('archive/games.json'),
+  playable: await fixture('archive/playable-games.json'),
+  genres: await fixture('archive/genres.json'),
+};
+const store = createSnapshotStore({ dir: cacheDir, log: () => {} });
+await store.putSnapshot(datasets, {
+  source: 'tests/fixtures/archive',
+  fetchedAt: new Date().toISOString(),
+});
+const identities = buildIdentities({
+  archiveGames: datasets.games.games,
+  legacyGames: await fixture('games-api.json'),
+  coaching: await fixture('coaching/legacy-coaching.json'),
+  map: loadIdentityMap(join(project, 'server/catalog/identity-map.json')),
+});
+const api = createCatalogApi({ store, identities, archiveGames: datasets.games.games });
+
 const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url, 'http://127.0.0.1');
+    if (url.pathname.startsWith('/api/')) {
+      const result = await api.handle({
+        method: request.method,
+        url: request.url,
+        headers: request.headers,
+      });
+      response.writeHead(result.status, result.headers || {});
+      if (request.method === 'HEAD' || result.body === null || result.body === undefined) {
+        response.end();
+        return;
+      }
+      response.end(
+        typeof result.body === 'string' || Buffer.isBuffer(result.body)
+          ? result.body
+          : JSON.stringify(result.body)
+      );
+      return;
+    }
     const rel = normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, '');
-    const file = join(root, rel || 'index.html');
-    if (!file.startsWith(root)) {
+    const file = join(webRoot, rel || 'index.html');
+    if (!file.startsWith(webRoot)) {
       response.writeHead(403).end('Forbidden');
       return;
     }
@@ -49,5 +98,13 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`serving apps/web at http://127.0.0.1:${port}/console-tv.html`);
+  console.log(`serving apps/web and /api/catalog at http://127.0.0.1:${port}/console-tv.html`);
 });
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    server.close(() => {
+      rm(cacheDir, { recursive: true, force: true }).finally(() => process.exit(0));
+    });
+  });
+}
