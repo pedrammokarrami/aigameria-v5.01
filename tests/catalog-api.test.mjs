@@ -210,10 +210,11 @@ test('the HTTP service answers the same API over a real socket', async (t) => {
   const base = address.url;
 
   const archive = await fetch(`${base}/api/catalog/archive`);
-  assert.equal(archive.status, 200);
+  const archiveText = await archive.text();
+  assert.equal(archive.status, 200, archiveText.slice(0, 600));
   const etag = archive.headers.get('etag');
   assert.ok(etag && etag.startsWith('"'));
-  const body = await archive.json();
+  const body = JSON.parse(archiveText);
   assert.equal(body.datasets.games.games.length, 48);
   assert.equal(body.counts.games, 48);
 
