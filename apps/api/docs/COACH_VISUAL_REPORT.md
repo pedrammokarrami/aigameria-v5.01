@@ -331,4 +331,82 @@ page — e.g. wikiHow "This Is the Only Level" for the Elden Ring photo):
 Coach is deployed.** Mission completion is not claimed; the Coach code, the
 contract, the reference route, the security tests and the CI are ready.
 
+## 10. The node's own gateway, not aifreeforever.com (2026-12-20, later)
+
+The dependency on aifreeforever.com is removed. The branch is
+`fix/coach-vision-routers`; `main` is untouched and nothing is deployed.
+
+### The previous architecture, from history and source
+
+- Before `87a3f37` (the AIFreeForever commit) the pool's photo path was
+  `IMAGE_BRIDGES = {"openai_chat"}`: every OpenAI-compatible bridge took the
+  photo, `local-openai-1..n` (`AIGAMERIA_LOCAL_OPENAI_BASE`,
+  `AIGAMERIA_LOCAL_OPENAI_MODEL`, `AIGAMERIA_LOCAL_OPENAI_KEY`) first, then
+  Pollinations. No other provider or vision model was ever in this repo.
+- The node has an existing router the project itself names: the **free model
+  gateway** (`code-studio/.github/workflows/probe-server.yml`, "the free model
+  gateway at 18900"; `Aipetros-Game-Coaching-Room/backend-aigameria/app/llm_router.py`
+  calls the same gateway as `FREE_LLM_BASE_URL=http://127.0.0.1:18900/v1`).
+  Probed 2026-12-20:
+
+  - `systemctl cat aigameria-free-llm` → `/opt/dsh-our-free-model`,
+    `node packages/standalone/cli.mjs --port 18900 --data-dir ... --no-lan`
+    → it listens on **127.0.0.1:18900 only**.
+  - `GET /health` → `{"service":"our-free-model-standalone","version":"2.9.2",
+    "capabilities":{"anonymous":true,"kilo":true,"eac":true,...}}`.
+  - `/v1/models` and `/v1/chat/completions` need its own local key: without it
+    `401 missing or invalid API key`; with the key in its
+    `data/settings.json` (`forwardKey`) they answer 200. **32 models** are
+    listed, including the vision ones `nemotron-3.5-super-vl-free`,
+    `nvidia/nemotron-3.5-super-vl:free`,
+    `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`.
+  - The gateway's provider keys in its `.env` are blank by design; its free
+    lane (`OpenCode` keyless gateway and Kilo's public gateway) was rate-limited
+    at the probe time: `429 Free usage limit reached` for the lane until
+    22:22:58Z, and the two Nvidia vision models answered `503 content safety
+    screening is temporarily unavailable (Nvidia)`. `/api/*` routes on the
+    same gateway belong to its other API (`401`/`404`).
+  - The coach container (Compose bridge network) could not reach the gateway at
+    127.0.0.1 (both `127.0.0.1:18900` and `host.docker.internal` were empty
+    inside the container).
+
+### What changed on `fix/coach-vision-routers`
+
+- `app/config.py`: `aifree_enabled` is now **False by default** — AIFreeForever
+  is optional, never a prerequisite.
+- `app/router.py`: the `local-openai-N` bridge is the first bridge, is marked
+  `vision=True` and reads the node gateway's live `/v1/models` (`catalog`
+  `local`); `local_catalog()` marks a model as taking images from its own id
+  (`-vl`, `omni`, `vision`) because the gateway's list names no modality;
+  `rank_models(image=True)` then offers only those vision models. One model's
+  HTTP 5xx (or 400/404/422 on the local gateway) pauses that model and asks
+  the next one instead of cooling the whole bridge. `private`/`referrer` are
+  sent only to the Pollinations classic route.
+- `docker-compose.yml`: the backend runs on the host network (with
+  `AIGAMERIA_HOST=127.0.0.1`) so it reaches the loopback gateway; its Redis
+  and LibreTranslate are published to loopback ports (`16379`, `15000`) and
+  are reached there. `AIGAMERIA_LOCAL_OPENAI_BASE=http://127.0.0.1:18900/v1`
+  is set there; `AIGAMERIA_AIFREE_ENABLED=false`.
+- `scripts/sync_local_gateway_key.py` and a `publish.yml` step copy the
+  gateway's local `forwardKey` into the server's `.env` at deploy
+  (`AIGAMERIA_LOCAL_OPENAI_KEY`); the key is never printed and never in git.
+- Offline tests added: `local_catalog()` names the three vision models from
+  their ids and `rank_models(image=True)` keeps only them; the local gateway
+  is the first bridge, has `catalog="local"`, `vision=True`, and no
+  `aifreeforever` bridge is built by default.
+
+### The 14-image acceptance — not passed yet
+
+- Production still runs the old build: the last photo runs (run 50668240489
+  and 50678160943) were web guides (`vision` absent), and the raw bridge
+  answered the email gate. Nothing was deployed (merge and deploy wait for the
+  owner's approval).
+- The node gateway's vision lane was rate-limited at probe time; until the
+  Coach is deployed with the host network and the gateway lane is free, the 14
+  images cannot be called PASS. Re-run `scripts/visual_ten_images.py` from the
+  server (or against `https://aigameria.com/aigameria-ai`) after deploy; each
+  answer must name the game/scene from the photo with `vision: true` or state
+  an explicit `image_error` (no web guide, no human-check answer).
+
+
 

@@ -170,7 +170,7 @@ Copy `.env.example` → `.env` and edit. Key values:
 
 - `AIGAMERIA_REDIS_URL` — `redis://aigameria-adk-redis:6379/3` inside Compose.
 - `AIGAMERIA_REDIS_PREFIX` — `aigameria_adk:` (never collides with other services).
-- `AIGAMERIA_LOCAL_OPENAI_BASE` — optional free OpenAI-compatible endpoints, comma separated; tried **before** the keyless public bridges.
+- `AIGAMERIA_LOCAL_OPENAI_BASE` — optional free OpenAI-compatible endpoints, comma separated; tried **before** the keyless public bridges. On the server this is the node's own free model gateway (`http://127.0.0.1:18900/v1`), set by Compose; its live `/v1/models` list names the vision models it serves (`-vl`, `omni`) and its local key is written into the server's `.env` by publish (never in git).
 - `AIGAMERIA_AIFREE_BASE` — the first bridge: AIFreeForever
   (`https://aifreeforever.com`), **no key and no sign-up**. Its model list is
   read live (`GET /api/chat-models`, cached for `AIGAMERIA_MODEL_CATALOG_TTL`)

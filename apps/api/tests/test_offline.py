@@ -18,6 +18,7 @@ from app.router import (
     model_version,
     parse_aifree_answer,
     parse_catalog,
+    local_catalog,
     rank_models,
 )
 from app.translator import _chunk_text, detect_language, mask_terms, unmask_terms
@@ -738,3 +739,57 @@ def test_the_health_summary_names_the_service_route_with_no_secret_in_it() -> No
     assert "dedicated-service-secret" not in text
     assert "site-shared-secret" not in text
     assert "private-session" not in text
+
+
+NODE_GATEWAY_MODELS = {
+    "object": "list",
+    "data": [
+        {"id": "big-pickle", "object": "model", "created": 1797803577, "context_window": 262144},
+        {"id": "deepseek-v4.1-flash-free", "object": "model", "created": 1797803577},
+        {"id": "nemotron-3.5-super-vl-free", "object": "model", "created": 1797803577},
+        {"id": "nvidia/nemotron-3.5-super-vl:free", "object": "model"},
+        {"id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "object": "model"},
+    ],
+}
+
+
+def test_the_nodes_gateway_names_its_vision_models_from_their_ids() -> None:
+    entries = local_catalog(NODE_GATEWAY_MODELS)
+    assert len(entries) == 5
+    vision = {entry["id"] for entry in entries if "image" in entry["input_modalities"]}
+    assert vision == {
+        "nemotron-3.5-super-vl-free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    }
+    ranked = rank_models(entries, image=True)
+    assert set(ranked) == vision
+    assert "big-pickle" not in ranked
+    assert "deepseek-v4.1-flash-free" not in ranked
+    text = rank_models(entries, image=False)
+    assert "big-pickle" in text and "deepseek-v4.1-flash-free" in text
+
+
+def test_the_nodes_gateway_is_the_first_bridge_and_aifree_is_not_needed() -> None:
+    from app.config import Settings
+
+    router = object.__new__(BridgeRouter)
+    router.settings = Settings(
+        local_openai_base="http://127.0.0.1:18900/v1",
+        local_openai_key="local-key",
+    )
+    bridges = router._build_bridges()
+    first = bridges[0]
+    assert first.name == "local-openai-1"
+    assert first.kind == "openai_chat"
+    assert first.base == "http://127.0.0.1:18900/v1"
+    assert first.path == "/chat/completions"
+    assert first.catalog == "local"
+    assert first.vision is True
+    assert first.api_key == "local-key"
+    assert all(bridge.name != "aifreeforever" for bridge in bridges)
+    assert [bridge.name for bridge in bridges][:3] == [
+        "local-openai-1",
+        "pollinations-openai",
+        "pollinations-text-post",
+    ]
