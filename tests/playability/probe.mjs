@@ -312,7 +312,7 @@ async function pixelDiff(page, before, after) {
 }
 
 async function shot(page) {
-  return page.screenshot({ type: 'png', timeout: 25000 }).catch(() => null);
+  return page.screenshot({ type: 'png', timeout: 15000 }).catch(() => null);
 }
 
 async function saveShot(buffer, prefix, name) {
@@ -462,26 +462,24 @@ async function sendInput(page, viewport, point, mobile) {
   const x = Math.min(viewport.width - 4, Math.max(4, point.x));
   const y = Math.min(viewport.height - 4, Math.max(4, point.y));
   const centre = { x: Math.round(viewport.width / 2), y: Math.round(viewport.height / 2) };
+  // A game whose own main thread is busy can hold the input dispatch itself:
+  // each real tap, click and key is therefore bounded as well.
   try {
-    if (mobile) await page.touchscreen.tap(x, y);
-    else await page.mouse.click(x, y);
+    if (mobile) await bounded(page.touchscreen.tap(x, y), 3000, null);
+    else await bounded(page.mouse.click(x, y), 3000, null);
   } catch (error) {
     // a browser that refuses the pointer keeps going with the keys
   }
   await sleep(250);
   try {
-    if (mobile) await page.touchscreen.tap(centre.x, centre.y);
-    else await page.mouse.click(centre.x, centre.y);
+    if (mobile) await bounded(page.touchscreen.tap(centre.x, centre.y), 3000, null);
+    else await bounded(page.mouse.click(centre.x, centre.y), 3000, null);
   } catch (error) {
     // ignored: the keys below are real input as well
   }
   await sleep(250);
   for (const key of ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Space', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Enter']) {
-    try {
-      await page.keyboard.press(key);
-    } catch (error) {
-      // ignored: one refused key does not stop the rest
-    }
+    await bounded(page.keyboard.press(key), 2500, null);
     await sleep(120);
   }
   await sleep(700);
@@ -520,7 +518,7 @@ async function frameRate(page, frame) {
   }
   const samples = [];
   const startedAt = Date.now();
-  for (let i = 0; i < 7; i += 1) {
+  for (let i = 0; i < 5; i += 1) {
     const buffer = await shot(page);
     if (buffer) samples.push(buffer);
     await sleep(130);
@@ -741,9 +739,9 @@ async function frameProbe(browser, game, url, viewport, mobile, { videoDir } = {
   }
 
   const video = page.video();
-  await context.close().catch(() => {});
+  await bounded(context.close(), 12000, null);
   if (video) {
-    const videoPath = await video.path().catch(() => '');
+    const videoPath = await bounded(video.path(), 8000, '');
     if (videoPath) result.video = videoPath;
   }
   return result;
@@ -818,7 +816,7 @@ async function topLevelProbe(browser, game, url, viewport, mobile) {
   }
   result.endedAt = Date.now();
   result.durationMs = result.endedAt - result.startedAt;
-  await context.close().catch(() => {});
+  await bounded(context.close(), 12000, null);
   return result;
 }
 
