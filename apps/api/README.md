@@ -175,6 +175,16 @@ Copy `.env.example` → `.env` and edit. Key values:
   (`openai-fast`, GPT-6 Luna); what each source can and cannot serve, and why
   AIFreeForever is not one of them, is in
   [`docs/MODEL_SOURCES.md`](./docs/MODEL_SOURCES.md).
+- `AIGAMERIA_POLLINATIONS_TOKEN` — optional free key from
+  [enter.pollinations.ai/keys](https://enter.pollinations.ai/keys). It adds the
+  `pollinations-gateway` bridge, which reads the gateway's live model list
+  (`AIGAMERIA_POLLINATIONS_GATEWAY_BASE`, `GET /models`, cached for
+  `AIGAMERIA_MODEL_CATALOG_TTL`) and asks the best model first — GPT-6.3 Astra,
+  then GPT-6.2 Astra, then the next tier — falling through to the next model
+  when one refuses. The gateway models also read a photo, so a photo sent with a
+  question is answered from the photo itself. Empty
+  `AIGAMERIA_POLLINATIONS_GATEWAY_MODEL` lets the catalog choose the model; a
+  name pins one.
 - `AIGAMERIA_ADK_ENABLED` — `false` on the 512Mi platform (ADK+LiteLlm is heavy and its model call loops back through this container); set `true` on a larger VPS, optionally with `AIGAMERIA_ADK_MODEL_BASE` pointing at an external keyless OpenAI-compatible base.
 - `AIGAMERIA_CORS_ORIGINS` — `*` or a comma separated origin list.
 - `AIGAMERIA_LIBRETRANSLATE_URL` — keyless LibreTranslate base URL

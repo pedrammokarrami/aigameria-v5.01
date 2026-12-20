@@ -65,7 +65,14 @@ class Settings(BaseSettings):
     # alias of it; the canonical name is pinned so a renamed alias cannot move
     # the pool onto an older model without saying so. See docs/MODEL_SOURCES.md.
     pollinations_model: str = "openai-fast"
-    pollinations_token: str = ""  # optional free token, not required
+    pollinations_token: str = ""  # optional free key, not required
+    # The model gateway (gen.pollinations.ai/v1) serves every model the catalog
+    # names — GPT-6.3 Astra at the top — and needs the key above. Its model list
+    # is read live (no key needed to list it) and the best model is asked for;
+    # pollinations_gateway_model pins one when set.
+    pollinations_gateway_base: str = "https://gen.pollinations.ai/v1"
+    pollinations_gateway_model: str = ""
+    model_catalog_ttl: int = 300
     ddg_base: str = "https://duckduckgo.com"
     ddg_model: str = "gpt-4o-mini"
     # Optional local / already-free OpenAI-compatible endpoint, comma separated.

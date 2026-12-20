@@ -12,10 +12,36 @@ puts a failing one on a cooldown (`AIGAMERIA_BRIDGE_FAILURE_THRESHOLD`,
 | Bridge | Kind | Model asked for | What it actually serves |
 |---|---|---|---|
 | `local-openai-1..n` | `openai_chat` | `AIGAMERIA_LOCAL_OPENAI_MODEL` | whatever free OpenAI-compatible endpoint you point it at |
+| `pollinations-gateway` | `openai_chat` | the live catalog, best first (GPT-6.3 Astra) | every model of the gateway, with a key (`AIGAMERIA_POLLINATIONS_TOKEN`) |
 | `pollinations-openai` | `openai_chat` | `AIGAMERIA_POLLINATIONS_MODEL` | GPT-6 Luna, no reasoning (Azure), anonymous tier |
 | `pollinations-text-post` | `text_post` | same | same, JSON body instead of a long URL |
 | `duckduckgo-ai-chat` | `ddg_chat` | `AIGAMERIA_DDG_MODEL` | DuckDuckGo's own chat models |
 | `pollinations-text` | `text_get` | same | same, via the short path-based GET |
+
+### The model is checked, never assumed
+
+The pool does not trust one pinned name: each bridge that lists its models has
+its live catalog read (`GET {base}/models`, cached for
+`AIGAMERIA_MODEL_CATALOG_TTL`) and the model is ranked from it, best first:
+
+1. the tier — `astra`, then `sol`, then `terra`, then `luna`, then the other
+   families the catalog carries;
+2. the version number the id holds — `gpt-6.3-astra` before `gpt-6.2-astra`
+   before `gpt-6.1-terra`;
+3. whether the catalog has seen it answer (`health.status`, `success_rate`);
+4. how recently it was added (`created`).
+
+Only chat models (`/v1/chat/completions`) are kept, image models, embedding
+models and `community/` models are not part of this pool, and a model without
+the key's paid balance (`paid_only`) is left out when no key is set. A photo
+goes only to a bridge marked `vision`: the gateway models read images, the
+anonymous classic model reads text only.
+
+When a model refuses — `401`/`402` (key or balance), `404` (gone) or `429`
+(rate limit) — it is paused for a while (`MODEL_PAUSE_SECONDS`) and the next
+model of the ranked list is asked, so one down model (GPT-6.3 Astra answered
+47% of its catalog requests) never costs the answer. `/health` names the model
+each bridge last answered with.
 
 `GET https://text.pollinations.ai/models` answered on 2026-12-14 with one
 anonymous-tier entry:
@@ -25,11 +51,15 @@ anonymous-tier entry:
   "tier":"anonymous","aliases":["openai","gpt-oss","gpt-oss-20b","ovh-reasoning"]}]
 ```
 
-That is the newest model the pool can reach without a key, so it is now pinned by
+That is the newest model the pool can reach without a key, so it is pinned by
 name (`AIGAMERIA_POLLINATIONS_MODEL=openai-fast`) instead of through the
 `openai` alias, which could be re-pointed at an older model without the service
-noticing. Nothing else changed: the bridge names stay the same, so the health
-payload and the audits read exactly as before.
+noticing. The gateway (`https://gen.pollinations.ai/v1`, model catalog at
+`/models`) names 527 models on 2026-12-20, `openai/gpt-6.3-astra` and
+`openai/gpt-6.2-astra` among them, and answers `401` for every text call
+without a key: so the gateway bridge is added only when
+`AIGAMERIA_POLLINATIONS_TOKEN` is set, and until then the anonymous classic
+bridge answers.
 
 ## AIFreeForever (`https://aifreeforever.com`)
 
