@@ -235,8 +235,12 @@ test('a non-playable archive game is never shown as playable', async ({ page }) 
     'river-raid',
   ]);
   expect(report.battleCity.playable, 'Battle City is probed playable').toBe(true);
-  expect(report.zelda).toMatchObject({ playable: false, status: 'NEEDS_ASSETS' });
-  expect(report.zelda.launchUrl, 'a NEEDS_ASSETS game claims no launch URL').toBe('');
+  expect(report.zelda).toMatchObject({
+    playable: false,
+    status: 'NEEDS_ASSETS',
+    statusText: 'Needs the game files',
+  });
+  expect(report.zelda.launchUrl, 'a NEEDS_ASSETS game keeps its link but is not playable').not.toBe('');
   expect(report.halo.playable, 'Halo needs assets and is not playable').toBe(false);
   expect(report.riverRaid.playable, 'River Raid is probed playable').toBe(true);
   expect(errors, 'no page error').toEqual([]);

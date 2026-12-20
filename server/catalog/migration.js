@@ -394,21 +394,24 @@ export function runMigration(db, identities, options = {}) {
           reviewed_at: identity.reviewed_at ?? null,
         })
       );
-      if (identity.kind === 'archive') continue;
-      const coach = identity.coach || {};
-      account(
-        putRow(db, 'coach_game', 'identity_id', {
-          identity_id: identity.identity_id,
-          canonical_legacy_id: identity.legacy_ids[0] || '',
-          realm: coach.realm || '',
-          genre: coach.genre || '',
-          rating_label: coach.rating_label || '',
-          rating_value: typeof coach.rating_value === 'number' ? coach.rating_value : null,
-          accent_color: coach.accent_color || '',
-          topics_count: identity.topics.length,
-          combos_count: identity.combos.length,
-        })
-      );
+      if (identity.kind !== 'archive') {
+        const coach = identity.coach || {};
+        account(
+          putRow(db, 'coach_game', 'identity_id', {
+            identity_id: identity.identity_id,
+            canonical_legacy_id: identity.legacy_ids[0] || '',
+            realm: coach.realm || '',
+            genre: coach.genre || '',
+            rating_label: coach.rating_label || '',
+            rating_value: typeof coach.rating_value === 'number' ? coach.rating_value : null,
+            accent_color: coach.accent_color || '',
+            topics_count: identity.topics.length,
+            combos_count: identity.combos.length,
+          })
+        );
+      }
+      // An archive identity linked to a legacy game carries that game's
+      // topics and combos: they are migrated with every other coaching row.
       for (const topic of identity.topics) {
         account(
           putRow(db, 'coach_topic', 'topic_id', {
