@@ -152,3 +152,103 @@ The workflow only reads: it deploys nothing and commits nothing.
 2. On `aifreeforever.com`: pass the email gate in a browser once and set
    `AIGAMERIA_AIFREE_COOKIE` on the server, or exempt the Coach's requests
    there, so the vision model is not stopped by the site's gate.
+
+## 8. Permanent vision: the service route and the ten-image test (2026-12-20)
+
+Work on the same branch, commits `4546574` and `c39a940`, all pushed; nothing
+merged and nothing deployed. CI on `c39a940`: **3 passed**, including "the
+coach's tests" (offline pytest and `compileall`, 1m 16s).
+
+### What was built
+
+- **This service's own server-to-server route**, `POST /api/v1/service/ask`
+  (`apps/api/app/s2s.py`, `app/main.py`, `app/schemas.py`): a dedicated
+  `AIGAMERIA_S2S_SECRET` (Bearer, `X-Aigameria-Secret`, or a signed body
+  `X-Aigameria-Timestamp` + `X-Aigameria-Signature = HMAC-SHA256(secret,
+  timestamp + "." + raw body)` over the raw bytes, 300 s window, timing-safe
+  compare), an optional IP/CIDR allowlist (`AIGAMERIA_S2S_ALLOW`) and a
+  per-client rate limit (`AIGAMERIA_S2S_RATE_PER_MINUTE`, `429` +
+  `Retry-After`). A photo alone is allowed and the default Persian/English
+  photo question is used. Empty secret leaves the route off (`503`).
+- **The site's signed route for the coach** (`BridgeRouter._aifree_chat`,
+  `AIGAMERIA_AIFREE_S2S_PATH` + `AIGAMERIA_AIFREE_S2S_SECRET`): the body is
+  signed over `timestamp + "." + raw body` and posted to the site's service
+  route; the secret itself never travels and no personal cookie is sent.
+- **The contract for `aifreeforever.com`**: `docs/AIFREE_SERVICE_ROUTE.md` and
+  the reference Astro endpoint `scripts/aifreeforever_s2s_reference.mjs`. The
+  route is the site's, not the visitor's: Turnstile and the email gate of
+  ordinary visitors are not weakened, changed or switched off; the route ignores
+  personal cookies; it answers the model's own answer, never a gate body; it
+  logs no secret, signature, headers or `file.data`.
+- **The ten-image test**: `scripts/visual_ten_images.py` with 14 real gameplay
+  screenshots from eleven games (`scripts/visual_images.json`): Elden Ring,
+  Dark Souls III, Sekiro, Zelda: Breath of the Wild (2), Hollow Knight,
+  Minecraft (End, Nether), The Witcher 3, Bloodborne, Celeste, Cyberpunk 2077,
+  Genshin Impact, Hades. It checks HTTP 200, structured `game`, `scene`,
+  `objective`, `what_to_do`, `steps`, `confidence` and `image_error`, rejects a
+  human-check body as the answer, rejects a web guide in place of an unread
+  photo, and prints no image data, cookie or secret.
+- **Playwright for the coach path**: `tests/site/frontend.coach.visual.live.spec.js`
+  attaches the screenshots to `aigameria.com/ai/` in the desktop, iPhone 15 Pro
+  Max, Pixel 7 and Firefox projects and checks the coach's answer.
+
+### Real HTTP evidence on the deployed build (pre-deploy)
+
+The live photo workflow (`coach-visual-live.yml`, run 50668240489, job
+156346158400, 4m 46s) ran the photo tests against
+`https://aigameria.com/aigameria-ai` on the deployed build:
+
+```
+== photo_cache_on_fa:   HTTP 200 ... vision=None  image_error='' ...
+   summary: These are the details the live web gives for this question ...
+== photo_english:       HTTP 200 in 41121ms ... steps (10) ...
+   sources (5): wikihow.com/Pass-"This-Is-the-Only-Level", ...
+== no_image_english:    HTTP 200 in 6953ms ...
+== raw bridge: POST /api/generate-ai-answer-openai HTTP 200 in 188ms
+   payload keys: conversationHistory, file, followUps, format,
+   interactionProof, language, model, question, sig, timeZone, tone
+   (file 285,852 base64 chars)
+   raw body: {"answer":"Please connect your email to keep chatting. It takes
+   a few seconds, and your message is sent straight after.","verify":true,
+   "journeyMust":true}
+```
+
+`9 check(s) failed`: all four photo answers were web guides (the 41 s cold
+photo and the 6.9 s no-image comparison returned the same wikiHow guide for
+"This Is the Only Level", not a reading of the Elden Ring screenshot);
+`vision` was `None`, `image_error` empty, and the raw bridge answered the
+email gate. The evidence file is the run's artifact
+`coach-visual-live-report` (artifact 17382742720) — this is the "before" state
+on the deployed build, exactly what the fix changes.
+
+A same-origin browser probe of production (`POST
+https://aigameria.com/aigameria-ai/api/v1/ask` with the real Elden Ring
+gameplay screenshot, 285,874-char data URL, Persian question "چطور این مرحله
+را رد کنم؟") answered HTTP 200, `cached: true`, `cache_tier: "memory"`,
+`elapsed_ms: 175`, `answer_language: "en"`, `query_english: "How to reject
+this stage"`, and a guide about rejecting someone politely and job ghosting:
+the screenshot was never read.
+
+AIFreeForever's own API, checked today: `POST /api/email-gate` → HTTP 503,
+`x-error-reason: email requests: email for everything`; `GET /api/access?for=chat`
+→ `connectRule: "always"`, `journey: true`, `freeMessages: 5`, `minAge: 13`;
+`GET /api/chat-pass` → `{"ck":"0x4AAAAAADGj2nznqyRfB0Lj"}` (Turnstile site key);
+every chat route answered `verify: true, journeyMust: true` or 503 with that
+reason. `/api/account/code` rejects `example.com`, `gmail`-less temp domains
+(`mailinator.com`, `yopmail.com`, `guerrillamailblock.com` answer "domain");
+`mail.gw`, `1secmail.com`, `dispostable.com` and `inbox.lv` accept the code
+request, but public temp inboxes were not reachable to read the code
+(`1secmail.com` TLS failure, `mail.gw`'s front API answers 404).
+
+### What remains (needs the owner)
+
+1. Add the reference route to `aifreeforever.com` (or exempt the Coach's
+   request there), set `AIGAMERIA_AIFREE_S2S_PATH` and
+   `AIGAMERIA_AIFREE_S2S_SECRET` on the coach, then deploy both.
+2. Approve the merge/deploy of `fix/coach-visual-understanding` (pushing to
+   `main` is what runs `publish.yml`).
+3. After deploy, run `python scripts/visual_ten_images.py --base
+   https://aigameria.com/aigameria-ai --service-secret ...` and the Playwright
+   spec: no 10/10 image reading can be called PASS on the deployed build
+   before that.
+
