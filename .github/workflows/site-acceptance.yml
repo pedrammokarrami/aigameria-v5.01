@@ -15,6 +15,7 @@ on:
     branches:
       - 'feat/one-living-world-homepage'
       - 'fix/phase-2-stabilization'
+      - 'feat/coach-preview-acceptance'
     paths:
       - 'tests/site/**'
       - 'site/**'
@@ -66,11 +67,27 @@ jobs:
             tests/site/homepage.live.spec.js; do
             node --check "$file"
           done
-          node --check site/hub/stage.js
-          node --check site/hub/app.js
-          node --check site/hub/agc.js
-          node --check site/hub/sw.js
-          echo 'every test and site script parses'
+          # Every script the site serves, not only the hub: a script that does
+          # not parse is a blank page in a browser, and a check that reads one
+          # folder calls the rest a pass. A file with import or export is a
+          # module and is checked as one, in a copy named .mjs.
+          checked=0
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            if grep -qE '^(import|export)( |\{|\*)' "$file"; then
+              copy=$(mktemp --suffix=.mjs)
+              cp "$file" "$copy"
+              if ! node --check "$copy"; then
+                rm -f "$copy"
+                exit 1
+              fi
+              rm -f "$copy"
+            else
+              node --check "$file"
+            fi
+            checked=$((checked + 1))
+          done < <(git ls-files '*.js' | grep -E '^(site|apps/web)/' || true)
+          echo "every site script parses: $checked files"
 
       - name: Wait for the live files to be this branch's
         run: |
