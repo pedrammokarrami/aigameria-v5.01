@@ -1,0 +1,46 @@
+name: coach gateway start
+
+# The gateway did not answer right after its key rotation: look at its unit and
+# logs, start it if it is stopped, and only then ask it for its models and a
+# real screenshot. The key is never printed.
+
+on:
+  push:
+    branches: [ 'gateway-start-run*' ]
+    paths: [ '.github/workflows/coach-gateway-start.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  start:
+    name: The gateway up and its vision
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+      HOST: 193.239.84.138
+      PORT: '6579'
+      SSH_USER: root
+    steps:
+      - uses: actions/checkout@v4
+      - name: sshpass
+        run: command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass
+      - name: Its state and logs
+        run: |
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          echo '--- state'
+          ssh_run "systemctl is-active aigameria-free-llm; systemctl is-enabled aigameria-free-llm" || true
+          echo '--- last logs'
+          ssh_run "journalctl -u aigameria-free-llm -n 12 --no-pager | tail -12" || true
+          echo '--- start it'
+          ssh_run "systemctl restart aigameria-free-llm; sleep 10; systemctl is-active aigameria-free-llm; ss -lntp | grep 18900 | head -2; curl -s -m 8 http://127.0.0.1:18900/health | head -c 220" || true
+          echo
+          echo '--- after a longer wait'
+          ssh_run "sleep 8; curl -s -m 8 http://127.0.0.1:18900/health | head -c 220" || true
+      - name: Its models and a real screenshot
+        run: |
+          sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" 'base64 -d > /tmp/p.py && KEY=$(python3 -c "import json;print(json.load(open(\"/opt/dsh-our-free-model/data/settings.json\")).get(\"forwardKey\",\"\"))") && python3 /tmp/p.py --token "$KEY"' < <(base64 apps/api/scripts/vision_gateway_probe.py) || true
