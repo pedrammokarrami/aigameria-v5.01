@@ -1,0 +1,105 @@
+{
+  "console": "ps3",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "controller_name": "DUALSHOCK 3 / SIXAXIS (the project's earlier note lists D-pad and left stick, the four face buttons and shoulder buttons for search — INFERRED)",
+  "buttons": [
+    {
+      "button": "D-pad and left stick (Left/Right)",
+      "primary_action": "move the category row",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps3.xmb.home", "behaviour": "changes the active category; the row slides so the active column stays at the focus", "evidence": "INFERRED", "sources": ["S23"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S23", "S24"],
+      "note": "The analogue stick's role is INFERRED from S24; the summary (S23) names direction keys only."
+    },
+    {
+      "button": "D-pad and left stick (Up/Down)",
+      "primary_action": "walk the active column's items",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps3.xmb.home", "behaviour": "moves selection up/down the column", "evidence": "INFERRED", "sources": ["S23", "S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S23", "S24"]
+    },
+    {
+      "button": "Cross (✕)",
+      "primary_action": "confirm the selected item",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps3.xmb.home", "behaviour": "opens the selected item's screen or submenu", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S23"]
+    },
+    {
+      "button": "Circle (○)",
+      "primary_action": "cancel / stop (per the summary S23, LOW)",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps3.xmb.submenu", "behaviour": "closes the panel (project's inferred use)", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S23", "S24"]
+    },
+    {
+      "button": "Triangle (△)",
+      "primary_action": "open an options / control menu for the selected item",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps3.xmb.home", "behaviour": "opens an options or control menu", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S23"]
+    },
+    {
+      "button": "Square (□)",
+      "primary_action": "UNKNOWN",
+      "secondary_action": null,
+      "context_dependent": [],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "UNKNOWN",
+      "sources": []
+    },
+    {
+      "button": "PS button",
+      "primary_action": "show the XMB",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "any screen in a game or another app", "behaviour": "the XMB is shown over or in place of it", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S23"],
+      "note": "Whether a long press or a hold opens a quit menu is UNKNOWN."
+    },
+    {
+      "button": "Shoulder buttons (L1/R1/L2/R2 — per the project note, search)",
+      "primary_action": "UNKNOWN (the project's earlier note uses Y and X for search in its own module — S25, an APPROXIMATION)",
+      "secondary_action": null,
+      "context_dependent": [],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "UNKNOWN",
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "console": "ps4",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screens": [
+    {
+      "id": "ps4.gate",
+      "name": "Profile / boot gate",
+      "parent": null,
+      "children": ["ps4.home"],
+      "purpose": "A gate before the home asking the user to press the PS button (recreation text: 'Press PS button or space').",
+      "ui_elements": [
+        { "element": "gate message asking for the PS button", "placement": "screen", "evidence": "VERIFIED (recreation demo rendered, S03/S04)", "sources": ["S03", "S04", "S24"] },
+        { "element": "profile name/avatar on the gate", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] },
+        { "element": "whether the original console has this gate at boot", "placement": "n/a", "evidence": "INFERRED (recorded as reference behaviour in S24)", "sources": ["S24"] }
+      ],
+      "actions": [
+        { "action": "enter the home", "input": "PS button", "result": "ps4.home", "evidence": "INFERRED (recorded from the recreation; a keyboard key also works in the recreation)", "sources": ["S03", "S24"] },
+        { "action": "wait for the gate to open by itself", "input": "none", "result": "UNKNOWN (the recreation's timer is a recreation behaviour; the original's is UNKNOWN)", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "entry_conditions": "Power on / user selection.",
+      "exit_conditions": "PS button pressed.",
+      "transitions": [
+        { "to": "ps4.home", "trigger": "PS button", "evidence": "INFERRED", "sources": ["S03", "S24"] }
+      ],
+      "sources": ["S03", "S04", "S24"],
+      "confidence": "INFERRED",
+      "note": "The gate text is VERIFIED as the recreation's text, not as the console's wording."
+    },
+    {
+      "id": "ps4.home",
+      "name": "Home",
+      "parent": "ps4.gate",
+      "children": ["ps4.details", "ps4.quickmenu", "ps4.store", "ps4.library", "ps4.whatsnew", "ps4.notifications", "ps4.settings", "ps4.profile"],
+      "purpose": "The console's home: header, a horizontal row of same-size tiles centred on the selected one, and the selection's title/meta/Play/Details strip beneath.",
+      "ui_elements": [
+        { "element": "profile avatar and name", "placement": "top left", "evidence": "VERIFIED (recreation rendered, S03/S04); INFERRED for the original", "sources": ["S03", "S24"] },
+        { "element": "clock and power", "placement": "top right", "evidence": "VERIFIED (recreation rendered)", "sources": ["S03", "S24"] },
+        { "element": "trophies in the header", "placement": "header", "evidence": "VERIFIED (recreation rendered)", "sources": ["S03", "S24"] },
+        { "element": "one horizontal row of same-size tiles, selected tile centred and raised/ringed", "placement": "centre", "evidence": "VERIFIED (recreation rendered) / INFERRED (raise/ring)", "sources": ["S03", "S24"] },
+        { "element": "selected game's title, meta and Play/Details strip", "placement": "below the row", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "What's New / Library / Notifications / Settings / Store / Profile entries", "placement": "row", "evidence": "INFERRED (documented; not in the reference demo)", "sources": ["S24"] },
+        { "element": "tile proportions, cover art treatment, row count", "placement": "n/a", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "move along the tile row", "input": "left/right", "result": "the selected tile moves and is centred; the strip updates", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "enter the detail/action area", "input": "down", "result": "the detail/action area gains focus", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "open the selected item", "input": "Cross", "result": "the game/entry opens", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "open the Quick Menu", "input": "PS button", "result": "ps4.quickmenu", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "PS button on the gate, or returning from an app.",
+      "exit_conditions": "An item is opened or the Quick Menu opens.",
+      "transitions": [
+        { "to": "ps4.details", "trigger": "Cross / Details on a game", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps4.quickmenu", "trigger": "PS button", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps4.store", "trigger": "select Store", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps4.library", "trigger": "select Library", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps4.settings", "trigger": "select Settings", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S03", "S04", "S24"],
+      "confidence": "INFERRED",
+      "note": "Recreation rendering VERIFIED; the real home's motion and the other destinations are INFERRED/UNKNOWN."
+    },
+    {
+      "id": "ps4.details",
+      "name": "Game details",
+      "parent": "ps4.home",
+      "children": [],
+      "purpose": "The selected game's own page with its actions.",
+      "ui_elements": [
+        { "element": "game title, meta, Play and Details buttons in the strip", "placement": "below the tile row", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "game page fields (description, publisher, media, trophies)", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "start the game", "input": "Cross on Play", "result": "the game — out of scope; the project's mock player is used", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "open the details", "input": "Cross on Details", "result": "ps4.details", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "return to the home", "input": "Circle / Back", "result": "ps4.home", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "A game's Play or Details chosen on the home.",
+      "exit_conditions": "Back to the home, or the game starts.",
+      "transitions": [
+        { "to": "ps4.home", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps4.whatsnew",
+      "name": "What's New",
+      "parent": "ps4.home",
+      "children": [],
+      "purpose": "The console's activity feed (documented destination; not in the reference demo).",
+      "ui_elements": [{ "element": "activity feed", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Select What's New on the home.",
+      "exit_conditions": "Back to the home.",
+      "transitions": [{ "to": "ps4.home", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN",
+      "note": "Existence documented in S24; its screen is not evidenced and no online activity feed may be implied."
+    },
+    {
+      "id": "ps4.library",
+      "name": "Library",
+      "parent": "ps4.home",
+      "children": [],
+      "purpose": "Lists the console's games (documented destination).",
+      "ui_elements": [{ "element": "library list of all games", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "open a game", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Select Library on the home.",
+      "exit_conditions": "Back to the home.",
+      "transitions": [{ "to": "ps4.home", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN"
+    },
+    {
+      "id": "ps4.notifications",
+      "name": "Notifications",
+      "parent": "ps4.home",
+      "children": [],
+      "purpose": "The console's notifications list (documented destination).",
+      "ui_elements": [{ "element": "notifications list", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Select Notifications on the home.",
+      "exit_conditions": "Back to the home.",
+      "transitions": [{ "to": "ps4.home", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN"
+    },
+    {
+      "id": "ps4.settings",
+      "name": "Settings",
+      "parent": "ps4.home",
+      "children": ["ps4.storage"],
+      "purpose": "The console's settings (documented), opened over the home.",
+      "ui_elements": [{ "element": "settings list", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [
+        { "action": "open Storage", "input": "Cross on Storage", "result": "ps4.storage", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Select Settings on the home.",
+      "exit_conditions": "Back to the home.",
+      "transitions": [
+        { "to": "ps4.storage", "trigger": "select Storage", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps4.home", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN",
+      "note": "Documented as existing (S24); contents UNKNOWN."
+    },
+    {
+      "id": "ps4.storage",
+      "name": "Storage",
+      "parent": "ps4.settings",
+      "children": [],
+      "purpose": "Storage and save data per game (documented; not in the reference demo).",
+      "ui_elements": [{ "element": "save data and storage list per game", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN (whether saves can be deleted or copied from here)", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Settings → Storage.",
+      "exit_conditions": "Back to Settings.",
+      "transitions": [{ "to": "ps4.settings", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN"
+    },
+    {
+      "id": "ps4.store",
+      "name": "Store",
+      "parent": "ps4.home",
+      "children": [],
+      "purpose": "The platform's store destination in the home row.",
+      "ui_elements": [{ "element": "store panel/screen", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Select Store on the home (whether the original requires a PSN sign-in is UNKNOWN).",
+      "exit_conditions": "Back to the home.",
+      "transitions": [{ "to": "ps4.home", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN",
+      "note": "The project's own PS4 store (S25) is its own APPROXIMATION of a platform store, not evidenced as PS4."
+    },
+    {
+      "id": "ps4.profile",
+      "name": "Profile",
+      "parent": "ps4.home",
+      "children": [],
+      "purpose": "The user profile destination in the home row.",
+      "ui_elements": [{ "element": "profile page", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Select Profile on the home.",
+      "exit_conditions": "Back to the home.",
+      "transitions": [{ "to": "ps4.home", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN"
+    },
+    {
+      "id": "ps4.quickmenu",
+      "name": "Quick Menu",
+      "parent": "ps4.home",
+      "children": [],
+      "purpose": "The Quick Menu opened with the PS button over the home.",
+      "ui_elements": [{ "element": "quick menu panel (contents UNKNOWN)", "placement": "over the home", "evidence": "INFERRED (existence) / UNKNOWN (contents)", "sources": ["S24"] }],
+      "actions": [{ "action": "open an entry / close the menu", "input": "PS button / Circle", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "PS button on the home.",
+      "exit_conditions": "PS button or back.",
+      "transitions": [{ "to": "ps4.home", "trigger": "PS button or back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "INFERRED",
+      "note": "Documented as existing (S24); contents and behaviour UNKNOWN."
+    }
+  ]
+}

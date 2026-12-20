@@ -1,0 +1,113 @@
+{
+  "schema_id": "aigameria.console-intelligence.universal",
+  "version": 1,
+  "purpose": "The one shape every console folder's JSON files follow, so the AIGAMERIA frontend consumes the research directly and never reconstructs console behaviour at runtime.",
+  "audiences": ["future AIGAMERIA frontend", "separate implementation agent"],
+  "rules": [
+    "Every factual field carries a source id from source-registry.json and an evidence label.",
+    "Evidence labels are exactly: VERIFIED, INFERRED, APPROXIMATION, UNKNOWN.",
+    "A field with evidence UNKNOWN carries sources: [] and an explicit note.",
+    "An APPROXIMATION field is a proposed implementation choice, never described as original behaviour.",
+    "A field may be listed twice: once as recorded (evidence of the original) and once as a proposed implementation value, never merged into one.",
+    "Durations, easings and octave/frequency numbers are never filled in without a source; otherwise they stay null with evidence UNKNOWN.",
+    "Screen ids are stable: <console>.<screen>, e.g. ps3.xmb.home. Transition ids are <console>.t<N>."
+  ],
+  "evidence_labels": ["VERIFIED", "INFERRED", "APPROXIMATION", "UNKNOWN"],
+  "containers": {
+    "overview.md": "Prose summary of evidence status, screen hierarchy, and the sources used.",
+    "screen-inventory.json": {
+      "required_top_level": ["console", "updated", "evidence_legend", "screens"],
+      "screen": {
+        "required": ["id", "name", "parent", "children", "purpose", "ui_elements", "actions", "entry_conditions", "exit_conditions", "transitions", "sources", "confidence"],
+        "types": {
+          "id": "string (<console>.<screen>)",
+          "name": "string",
+          "parent": "string|null (screen id)",
+          "children": "string[] (screen ids)",
+          "purpose": "string",
+          "ui_elements": "array of { element: string, placement: string, evidence: ENUM, sources: string[] }",
+          "actions": "array of { action: string, input: string, result: string, evidence: ENUM, sources: string[] }",
+          "entry_conditions": "string",
+          "exit_conditions": "string",
+          "transitions": "array of { to: string, trigger: string, evidence: ENUM, sources: string[] }",
+          "sources": "string[] (source ids)",
+          "confidence": "ENUM",
+          "note": "string, optional, required when a field is UNKNOWN or a value is a project approximation"
+        }
+      }
+    },
+    "navigation-map.json": {
+      "required_top_level": ["console", "updated", "evidence_legend", "axes", "focus_rules", "edges", "back_behaviour", "home_return", "wrap_behaviour"],
+      "edge": { "required": ["from", "event", "to", "evidence", "sources"], "optional": ["condition", "note"] }
+    },
+    "controller-mapping.json": {
+      "required_top_level": ["console", "updated", "evidence_legend", "controller_name", "buttons"],
+      "button": {
+        "required": ["button", "primary_action", "secondary_action", "context_dependent", "long_press", "by_screen", "evidence", "sources"],
+        "types": {
+          "button": "string (consoles' own label, e.g. 'Cross (✕)' / 'A' / 'PS button')",
+          "primary_action": "string",
+          "secondary_action": "string|null",
+          "context_dependent": "array of { screen: string, behaviour: string, evidence: ENUM, sources: string[] }",
+          "long_press": "{ behaviour: string, evidence: ENUM, sources: string[] } | null — null means no evidence, not 'no long press'",
+          "by_screen": "array of { screen: string, behaviour: string, evidence: ENUM, sources: string[] }",
+          "evidence": "ENUM",
+          "sources": "string[]"
+        }
+      }
+    },
+    "interaction-state-machine.json": {
+      "required_top_level": ["console", "updated", "independent", "screen_states", "events", "transitions", "modal_states", "loading_states", "error_states", "back_navigation", "diagram_mermaid", "evidence_legend"],
+      "transition": {
+        "required": ["id", "from", "event", "to", "rule", "evidence", "sources"],
+        "optional": ["note"]
+      },
+      "independent": "true — each console's machine is written for that console alone; no shared machine renamed."
+    },
+    "animation-spec.json": {
+      "required_top_level": ["console", "updated", "evidence_legend", "animations"],
+      "animation": {
+        "required": ["id", "name", "trigger", "start_state", "end_state", "direction", "duration_ms", "easing", "continuous", "evidence", "sources"],
+        "types": {
+          "duration_ms": "number|null (null = UNKNOWN, never a guess)",
+          "easing": "string|null (null = UNKNOWN)",
+          "continuous": "boolean|null (null = UNKNOWN)"
+        }
+      }
+    },
+    "audio-spec.json": {
+      "required_top_level": ["console", "updated", "evidence_legend", "events", "autoplay_rule", "original_recordings_held"],
+      "event": {
+        "required": ["id", "event", "when", "kind", "sources", "evidence", "original_recording_available_here"],
+        "types": { "kind": "'original_recording' | 'synthesised_approximation' | 'unknown'" }
+      }
+    },
+    "user-journeys.md": "Only journeys evidence supports; each step carries its evidence label.",
+    "version-differences.md": "Separate sections per version/hardware generation; no cross-version assumption.",
+    "implementation-candidates.md": "Candidates with the evaluation fields the mission lists, split VERIFIED WORKING / SOURCE-INSPECTED UNTESTED / UNVERIFIED.",
+    "evidence-gaps.md": "What is UNKNOWN and what would close it; no invented targets."
+  },
+  "example_screen": {
+    "id": "ps2.browser",
+    "name": "Browser",
+    "parent": "ps2.boot",
+    "children": ["ps2.disc.detail", "ps2.memorycard"],
+    "purpose": "Shows the console's disc list and the Memory Card entry.",
+    "ui_elements": [
+      { "element": "Browser and System Configuration icon row at the top", "placement": "top", "evidence": "VERIFIED", "sources": ["S01", "S02"] },
+      { "element": "Disc list under the icons", "placement": "centre", "evidence": "VERIFIED", "sources": ["S01"] },
+      { "element": "Disc row layout (columns, sizes, highlight box)", "placement": "centre", "evidence": "UNKNOWN", "sources": [] }
+    ],
+    "actions": [
+      { "action": "open a disc's details", "input": "Cross / Enter on a disc row", "result": "disc detail panel", "evidence": "INFERRED", "sources": ["S01"] }
+    ],
+    "entry_conditions": "Power on and boot finished.",
+    "exit_conditions": "System Configuration chosen, or a disc opened.",
+    "transitions": [
+      { "to": "ps2.disc.detail", "trigger": "select a disc", "evidence": "INFERRED", "sources": ["S01"] }
+    ],
+    "sources": ["S01", "S02"],
+    "confidence": "INFERRED",
+    "note": "Screen existence VERIFIED from the ps2ui screen list; row geometry UNKNOWN."
+  }
+}

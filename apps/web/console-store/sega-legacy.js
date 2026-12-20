@@ -5,8 +5,11 @@
 import { esc } from '../console-themes/console-kit.js';
 import { isFavourite, toggleFavourite } from '../game-library/favourites.js';
 
-export function createSegaLegacy({ root, entry, catalog, onClose, onPlay }) {
+export function createSegaLegacy({ root, entry, catalog, brandTitle, onClose, onPlay }) {
   const state = { category: 'All', query: '', list: [], index: 0, detail: null };
+  // The catalogue is the console's own: SEGA keeps its name, and Atari and the
+  // other historical platforms carry their own manufacturer's title.
+  const title = String(brandTitle || (entry && entry.maker) || 'SEGA').trim() || 'SEGA';
 
   function tiles() {
     return Array.from(root.querySelectorAll('.slc-tile'));
@@ -58,7 +61,7 @@ export function createSegaLegacy({ root, entry, catalog, onClose, onPlay }) {
     if (catalog.empty) {
       return `<section class="slc-catalog slc-catalog--empty" aria-label="${esc(catalog.name)}">
         <header class="slc-head">
-          <p class="slc-brand">SEGA<span>LEGACY CATALOG</span></p>
+          <p class="slc-brand">${esc(title)}<span>LEGACY CATALOG</span></p>
           <button class="slc-close" type="button" data-slc-close aria-label="Close the catalog">&#10005;</button>
         </header>
         <div class="slc-none" role="status">

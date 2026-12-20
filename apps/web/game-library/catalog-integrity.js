@@ -10,8 +10,20 @@
 // a director's cut, a deluxe or a definite edition is another game and stands
 // on its own. A bracketed label ("Call of Duty (HQ)") is a label the data
 // carried, not an edition, so it is dropped before matching.
+//
+// The canonical id of a game is CANONICAL_IDS[id] when the server kept it
+// under a second id, and the record of that canonical id is the one whose data
+// the merged game carries: Dota 2 is the MOBA record, not the empty duplicate.
 
-import { GAME_PLATFORMS, platformsForGame, knownPlatforms } from './platforms.js';
+import {
+  CANONICAL_IDS,
+  GAME_PLATFORMS,
+  SWITCH2_NATIVE,
+  canonicalId,
+  isMobileOnly,
+  platformsForGame,
+  knownPlatforms,
+} from './platforms.js';
 
 const EDITION = /\b(remake|remastered?|director'?s cut|deluxe|definitive|complete|enhanced|edition|collection|legacy|goty|game of the year)\b/;
 
@@ -33,38 +45,79 @@ export function identityKey(name) {
   return text;
 }
 
-// The merged list: the first record of a game is the one kept (its id is the
-// one the server already gave first), and every duplicate's id is remembered
-// on it, so a link made with either id still finds the game.
+// The merged list: one record per game, holding the canonical id and every id
+// the server kept it under, so a link made with either id still finds it.
 export function canonicalGames(games) {
   const list = Array.isArray(games) ? games : [];
   const byKey = new Map();
   const byId = new Map();
   const out = [];
-  list.forEach((game) => {
-    if (!game) return;
-    const id = String(game.game_id || game.id || '').trim();
-    if (!id) return;
-    const key = identityKey(game.name || game.title || id) || id;
-    const already = byKey.get(key);
-    if (already) {
-      if (!already.aliases.includes(id)) already.aliases.push(id);
-      byId.set(id, already);
-      return;
-    }
-    const one = {
+
+  function makeOne(game, id) {
+    return {
       ...game,
       game_id: id,
       id,
       name: String(game.name || game.title || id),
       aliases: [id],
     };
+  }
+
+  list.forEach((game) => {
+    if (!game) return;
+    const id = String(game.game_id || game.id || '').trim();
+    if (!id) return;
+    const key = identityKey(game.name || game.title || id) || id;
+    const canonical = canonicalId(id);
+    const already = byKey.get(key);
+    if (already) {
+      if (!already.aliases.includes(id)) already.aliases.push(id);
+      if (!already.aliases.includes(canonical)) already.aliases.push(canonical);
+      // The canonical record carries the game's own data: when it arrives after
+      // a duplicate, its fields win and the duplicate's id stays an alias.
+      if (id === canonical && already.id !== canonical) {
+        const was = already.id;
+        Object.assign(already, makeOne(game, canonical));
+        if (!already.aliases.includes(was)) already.aliases.push(was);
+        byId.set(was, already);
+      }
+      byId.set(id, already);
+      return;
+    }
+    const one = makeOne(game, canonical);
+    if (canonical !== id) one.aliases.push(id);
     byKey.set(key, one);
     byId.set(id, one);
+    byId.set(canonical, one);
     out.push(one);
   });
   return { games: out, byId, byKey };
 }
+
+// The games that shipped on one console, from the merged list: a game on
+// another console never enters this console's list, and no game is listed twice.
+export function gamesOnConsole(mergedGames, consoleId, tokens) {
+  const wanted = Array.isArray(tokens) ? tokens : [];
+  if (!wanted.length) return [];
+  return mergedGames.filter((game) => {
+    const on = platformsForGame(game.game_id || game.id, game.platforms);
+    return on.some((name) => wanted.includes(name));
+  });
+}
+
+// Title-only exclusives that must never appear under another make. Each entry
+// names a game and the consoles it must not be shown on.
+const NOT_ON = [
+  ['bloodborne', ['xbox', 'xbox360', 'xboxone', 'xboxseries', 'pc', 'switch']],
+  ['demons-souls', ['xbox', 'xbox360', 'xboxone', 'xboxseries', 'pc', 'switch']],
+  ['gran-turismo-7', ['xbox', 'xbox360', 'xboxone', 'xboxseries', 'pc', 'switch']],
+  ['mario-kart-8', ['xbox', 'xbox360', 'xboxone', 'xboxseries', 'pc', 'ps4', 'ps5']],
+  ['smash-bros-ultimate', ['xbox', 'xbox360', 'xboxone', 'xboxseries', 'pc', 'ps4', 'ps5']],
+  ['halo-infinite', ['ps3', 'ps4', 'ps5', 'switch']],
+  ['starfield', ['ps3', 'ps4', 'ps5', 'switch']],
+  ['avowed', ['ps3', 'ps4', 'ps5', 'switch']],
+  ['vrchat', ['ps3', 'ps4', 'ps5', 'xbox', 'xbox360', 'xboxone', 'xboxseries']],
+];
 
 // What is wrong with a list, as sentences a test can fail on. A clean list
 // gives none.
@@ -94,15 +147,34 @@ export function catalogProblems(games) {
     if (platforms.length === 9 && platforms.every((one) => ['pc', 'ps4', 'ps5', 'xboxone', 'xboxseries', 'switch', 'switch2', 'ios', 'android'].includes(one))) {
       problems.push(`${id} is on every platform there is`);
     }
+    if (platforms.includes('switch2') && !SWITCH2_NATIVE.includes(canonicalId(id))) {
+      problems.push(`${id} is on Switch 2 without a Switch 2 release`);
+    }
+    if (!String((game && (game.genre || game.realm)) || '').trim()) {
+      problems.push(`${id} has no genre`);
+    }
   });
 
-  // The one that was reported by a real visitor: a PlayStation game in the
-  // Xbox 360 store.
-  const bloodborne = list.find((game) => String(game && (game.game_id || game.id)) === 'bloodborne');
-  if (bloodborne && platformsForGame('bloodborne', bloodborne.platforms).includes('xbox360')) {
-    problems.push('Bloodborne is in the Xbox 360 store');
-  }
+  // The merged catalog is what every screen shows: no duplicate title, no
+  // duplicate id and no record whose fields disagree with its twin.
+  const merged = canonicalGames(list);
+  merged.games.forEach((game) => {
+    const ids = Array.isArray(game.aliases) ? game.aliases : [game.id];
+    if (new Set(ids).size !== ids.length) problems.push(`${game.id} repeats one of its own ids`);
+  });
+
+  // A game that shipped only on PlayStation or only on Xbox is in its own
+  // store and in no other make's.
+  NOT_ON.forEach(([id, absent]) => {
+    const game = merged.games.find((one) => one.game_id === id || (one.aliases || []).includes(id));
+    if (!game) return;
+    const on = platformsForGame(game.game_id, game.platforms);
+    absent.forEach((token) => {
+      if (on.includes(token)) problems.push(`${id} is shown on ${token}, where it never shipped`);
+    });
+  });
+
   return problems;
 }
 
-export { GAME_PLATFORMS };
+export { GAME_PLATFORMS, CANONICAL_IDS, isMobileOnly };

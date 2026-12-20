@@ -1,0 +1,36 @@
+{
+  "console": "ps2",
+  "updated": "2026-12-16",
+  "independent": true,
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screen_states": ["boot", "browser", "browser.panel", "disc.detail", "sysconfig", "version", "memorycard", "memorycard.saves"],
+  "events": ["boot_end", "up", "down", "left", "right", "confirm", "back", "open_memory_card"],
+  "transitions": [
+    { "id": "ps2.t1", "from": "boot", "event": "boot_end", "to": "browser", "rule": "boot completes", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps2.t2", "from": "browser", "event": "left_right", "to": "browser", "rule": "selection moves across the icon row or the disc list", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps2.t3", "from": "browser", "event": "right (from an icon)", "to": "browser.panel", "rule": "UNKNOWN (focus moves between icons and the disc list)", "evidence": "UNKNOWN", "sources": [] },
+    { "id": "ps2.t4", "from": "browser", "event": "confirm_on_disc", "to": "disc.detail", "rule": "the selected disc opens its details", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps2.t5", "from": "browser", "event": "confirm_on_sysconfig", "to": "sysconfig", "rule": "System Configuration opens", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps2.t6", "from": "browser", "event": "open_memory_card", "to": "memorycard", "rule": "the memory card entry in the browser is chosen", "evidence": "INFERRED", "sources": ["S01"] },
+    { "id": "ps2.t7", "from": "sysconfig", "event": "confirm_on_version", "to": "version", "rule": "Version Information opens", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps2.t8", "from": "sysconfig", "event": "back", "to": "browser", "rule": "Circle leaves System Configuration", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps2.t9", "from": "version", "event": "back", "to": "sysconfig", "rule": "Circle leaves Version Information", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps2.t10", "from": "memorycard", "event": "confirm", "to": "memorycard.saves", "rule": "the card's save list opens", "evidence": "INFERRED", "sources": ["S01"] },
+    { "id": "ps2.t11", "from": "disc.detail", "event": "back", "to": "browser", "rule": "Circle leaves the disc details", "evidence": "INFERRED", "sources": ["S24"] }
+  ],
+  "modal_states": [
+    { "state": "boot", "note": "the startup blocks input until it ends; skipping is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "loading_states": [
+    { "state": "disc_read", "note": "whether a disc read shows a wait or progress indication is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "error_states": [
+    { "state": "no_disc", "note": "no disc reaches the browser; any explicit message is UNKNOWN", "evidence": "UNKNOWN", "sources": [] },
+    { "state": "no_memory_card", "note": "how the browser shows a card slot with no card is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "back_navigation": "Circle leaves a screen one level down towards the browser.",
+  "diagram_mermaid": "stateDiagram-v2\n  [*] --> boot\n  boot --> browser : boot ends\n  browser --> browser : left/right on icons or discs\n  browser --> disc.detail : confirm on a disc\n  browser --> sysconfig : confirm on System Configuration\n  browser --> memorycard : open the memory card entry\n  sysconfig --> version : confirm on Version Information\n  sysconfig --> browser : back\n  version --> sysconfig : back\n  disc.detail --> browser : back\n  memorycard --> memorycard.saves : confirm\n  memorycard.saves --> UNKNOWN : back\n  note right of browser : all lines INFERRED; icon and screen names VERIFIED"
+}

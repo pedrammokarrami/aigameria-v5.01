@@ -1,0 +1,52 @@
+{
+  "schema": "aigameria.ps5.focus-system.v1",
+  "generated": "2026-12-16",
+  "labels": ["VERIFIED_IN_REPOSITORY", "CLAIMED_BY_AUTHOR", "INFERRED", "APPROXIMATION", "UNKNOWN"],
+  "repo_a": {
+    "model": "DOM focus with an effect layer",
+    "evidence_label": "VERIFIED_IN_REPOSITORY",
+    "files": ["renderer/js/ui/focusfx.js", "renderer/css/base.css (::before ring, ::after area; not read)"],
+    "selector": "const ACTIVE = '.fx.focused, .focused > .fx, .fx.sel:not(.tile), .qm.customizing .qm-btn.fx.press'",
+    "ring": {
+      "what": "the focus ring ('line') and its area glow ('area'), drawn by base.css ::before / ::after and lit by focusfx.js",
+      "colour_table": [[204, 255, 255], [199, 227, 255], [229, 229, 255], [187, 196, 237], [235, 199, 223], [255, 223, 191], [255, 204, 204]],
+      "colour_origin": "comment: 'FocusRenderManager.DefaultColorTable: 7 colours from cyan to rose'",
+      "noise": "a 64×64 noise texture sampled at uv = 0.5 + 0.1 p + 0.5 (sin 0.25 t, cos 0.25 t); p runs -1..1 across the focus rectangle; comment: 'the PS5's own code (its firmware dump, read 2026-12-03 … disassembled)'",
+      "tone_curve": "a natural spline through (0, 0), (0.2, 0.25), (0.9, 0.9), (1, 1); x = noise^1.5; ring opacity 0.065 + 0.935 tone(x)",
+      "area": "opacity V^1.25; V is the shimmer: a raised-cosine pulse across the diagonal every 5 s; pressing gives a flat 0.15; area opacity multiplied by max(1 - 30 (w/1920)(h/1080), 0.5) of the half sizes",
+      "evidence_label": "VERIFIED_IN_REPOSITORY (code) for the formulas; CLAIMED_BY_AUTHOR for the firmware-dump origin",
+      "legal_note": "values claimed to come from a firmware dump are not licensed material and must not be treated as cleared for reuse"
+    },
+    "moving_focus": "when moving with the controller or the arrow keys, the ring left behind leaves at once and the new one comes in over the last quarter of the move (1 - 4 × Moving); the arrival flash (a soft comet) shoots towards the far edge in the direction of the move",
+    "press": "pressing ✕ shrinks the line by 0.6 rem in 0.3 s and back out in 0.6 s; the area lights a flat 0.15",
+    "press_that_leaves": "33 ms after a press that takes the focus away, the ring stretches to 1 + 80 px / its larger side (max 1.2×) in 0.3 s while its opacity fades; the press stays under it as a ghost",
+    "selection_marking": "UNKNOWN beyond the selector: 'focused' and 'selected' (.sel) are separate classes in focusfx.js"
+  },
+  "repo_b": {
+    "model": "components own their focus, with a gliding highlight",
+    "evidence_label": "VERIFIED_IN_REPOSITORY",
+    "files": ["docs/ARCHITECTURE.md", "docs/COMPONENT_INDEX.md", "src/ui/motion.hpp", "docs/components/navigation.md", "src/ui/components/focus_group.hpp, focus_frame.hpp, node_map.hpp (exist)"],
+    "component_contract": "every component: a public style (ui::Theme + knobs), set_bounds(rect), handle(input, feedback) → ui::Event, update(dt), const draw(canvas)",
+    "events": ["moved", "changed", "activated", "cancelled", "refused", "none"],
+    "refused_means": "an end without wrap, or confirm on a disabled entry (navigation.md)",
+    "focus_highlight": {
+      "what": "the highlight glides: SpringRect moves a rectangle's x, y, w, h with omega default 18.0 ('the moving highlight behind a list row, the ring around a card'); SpringColor eases colours with omega 5.0; Scroller keeps a focused span in view with margin, omega 14.0",
+      "evidence_label": "VERIFIED_IN_REPOSITORY (motion.hpp)"
+    },
+    "spatial_navigation": {
+      "what": "ui::FocusGroup — 'spatial navigation for anything a screen draws'; ui::NodeMap — 'free-direction focus over nodes placed anywhere'",
+      "evidence_label": "VERIFIED_IN_REPOSITORY (COMPONENT_INDEX)",
+      "detail": "their geometry rules were not read"
+    },
+    "stick_behaviour": "radial dead zone in core/input; the dead-zone value was not read (UNKNOWN)",
+    "disabled": "a disabled entry is focusable and refuses confirm (navigation.md)",
+    "reduced_motion": "with reduced_motion the Menu fades in without growing from the pointer (navigation.md)",
+    "wrap": "per component; defaults read: TabBar false, SideNav false, PageDots true, Menu true; the rest UNKNOWN"
+  },
+  "implications_for_a_web_port": {
+    "a_ring": "the ring is a slow noise-driven light, not a solid outline: two layered pseudo-elements plus a noise texture and a spline",
+    "b_springs": "B's highlight is a critically-damped spring (omega 18 ⇒ a web port needs a frame-rate-independent spring, not a CSS transition); reduced_motion must snap",
+    "shared": "both separate 'focused' from 'selected'/'current' and both refuse at an end without wrap",
+    "evidence_label": "INFERRED"
+  }
+}

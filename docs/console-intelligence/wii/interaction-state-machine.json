@@ -1,0 +1,38 @@
+{
+  "console": "wii",
+  "updated": "2026-12-16",
+  "independent": true,
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screen_states": ["health", "menu", "disc", "mii", "photo", "shop", "board", "options", "settings", "data", "game"],
+  "events": ["notice_dismissed", "pointer_aim", "move", "a_open", "b_back", "home_button"],
+  "transitions": [
+    { "id": "wii.t1", "from": "health", "event": "notice_dismissed", "to": "menu", "rule": "the health and safety notice is dismissed", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "wii.t2", "from": "menu", "event": "pointer_aim", "to": "menu", "rule": "the pointer selects the channel under it; the hand pointer rests on the focused tile", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "wii.t3", "from": "menu", "event": "move", "to": "menu", "rule": "the d-pad moves the focus tile by tile; the focused tile takes a bright frame", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "wii.t4", "from": "menu", "event": "a_open", "to": "the focused channel", "rule": "A or Enter opens the focused channel (pointer click too)", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "wii.t5", "from": "channel", "event": "b_back", "to": "menu", "rule": "B returns to the Channel menu", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "wii.t6", "from": "menu", "event": "b_back", "to": "UNKNOWN", "rule": "B on the Channel menu", "evidence": "UNKNOWN", "sources": [] },
+    { "id": "wii.t7", "from": "options", "event": "a_open", "to": "settings", "rule": "Wii Options → Wii Settings opens", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "wii.t8", "from": "settings", "event": "a_open", "to": "data", "rule": "Wii Settings → Data Management opens", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "wii.t9", "from": "data", "event": "b_back", "to": "settings", "rule": "Back to Wii Settings", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "wii.t10", "from": "settings", "event": "b_back", "to": "options", "rule": "Back to Wii Options", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "wii.t11", "from": "options", "event": "b_back", "to": "menu", "rule": "Back to the Channel menu", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "wii.t12", "from": "channel", "event": "home_button", "to": "UNKNOWN", "rule": "the Wii Remote's Home button exists; its screen is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "modal_states": [
+    { "state": "health", "note": "the health notice sits before the menu; whether it can be skipped is UNKNOWN", "evidence": "INFERRED", "sources": ["S24"] },
+    { "state": "home_menu", "note": "the Home button's menu is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "loading_states": [
+    { "state": "channel_zoom", "note": "the project note says channel tiles zoom on open; the loading behaviour during it is UNKNOWN", "evidence": "INFERRED", "sources": ["S24"] }
+  ],
+  "error_states": [
+    { "state": "no_disc", "note": "how an empty disc drive looks is UNKNOWN", "evidence": "UNKNOWN", "sources": [] },
+    { "state": "shop_closed", "note": "the Wii Shop Channel closed in 2019; its closed-state message is not evidenced, and no online service may be implied", "evidence": "UNKNOWN", "sources": ["S24"] }
+  ],
+  "back_navigation": "B returns to the Channel menu from a channel; on the Channel menu its result is UNKNOWN.",
+  "diagram_mermaid": "stateDiagram-v2\n  [*] --> health\n  health --> menu : notice dismissed\n  menu --> menu : pointer aim / d-pad move\n  menu --> channel : A / Enter / click\n  channel --> menu : B\n  options --> settings : Wii Settings\n  settings --> data : Data Management\n  data --> settings : back\n  settings --> options : back\n  options --> menu : back\n  channel --> UNKNOWN : Home button\n  note right of menu : recreation demo rendered the grid; all behaviour INFERRED/UNKNOWN"
+}

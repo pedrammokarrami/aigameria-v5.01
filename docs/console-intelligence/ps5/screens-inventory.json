@@ -1,0 +1,309 @@
+{
+  "schema": "aigameria.ps5.screens-inventory.v1",
+  "generated": "2026-12-16",
+  "labels": ["VERIFIED_IN_REPOSITORY", "CLAIMED_BY_AUTHOR", "INFERRED", "APPROXIMATION", "UNKNOWN"],
+  "label_meaning": {
+    "VERIFIED_IN_REPOSITORY": "a file in the repository was read today and the statement matches it; this is never a fact about the real PS5",
+    "CLAIMED_BY_AUTHOR": "the README or a code comment states it; the claim was not independently verified",
+    "INFERRED": "a conclusion drawn from several read files, not stated in one place",
+    "APPROXIMATION": "a proposed implementation choice, not a recorded behaviour",
+    "UNKNOWN": "no file read supports it"
+  },
+  "sources": {
+    "A": "https://github.com/arisqz/PS5-GameLauncher (AGPL-3.0), tree sha d8bf853e92988fbccaef5732ee94f2ad046ecc49",
+    "B": "https://github.com/ArkSama/ps5-homebrew-ui, fork of mihawk-99/PS5_VKHomebrewUI (GPL-3.0), tree sha 4bd942579dd981b3df9c740438489ca6a614ddc0"
+  },
+  "screens": [
+    {
+      "id": "ps5.welcome", "name": "Welcome Screen",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "files": ["docs/screenshots/welcome.png (exists)", "docs/media/screens/welcome.jpg (exists)", "renderer/js/views/setup.js 50 KB (exists)"],
+        "described_as": "README: 'a spotlight with drifting particles, \"Welcome Back\", and a row of users to pick from. Choosing a user clears the scene and the home screen builds itself: the tiles grow out of the middle, the game art fades in, and the top bar drops into place.'",
+        "unknown": "which file draws it (setup.js vs boot.js not read)"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["docs/DESIGNS.md#boot (Launch Sequence)", "docs/DESIGNS.md#keyboard (First Run)", "docs/media/designs/boot.jpg, boot-title.jpg, boot-profiles.jpg, boot-ready.jpg, boot-loading.jpg, boot-ingame.jpg"],
+        "described_as": "README: 'Before the menu: studio splash, title, profiles and an honest loading screen' (Launch Sequence), and 'a setup wizard: avatar, a name typed on a controller keyboard, a warm welcome' (First Run)",
+        "note": "a first-run wizard and a launch sequence, not a PS5 welcome screen"
+      }
+    },
+    {
+      "id": "ps5.users", "name": "User Selection",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "files": ["README.md Users section", "docs/screenshots/welcome.png"],
+        "described_as": "README: the welcome screen lists users; Add User creates another; Options on a user lets you rename it, choose a picture, change its colour or delete it; users have only a name and picture, games and settings are shared; the welcome screen can be turned off in Settings › System"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/profile_picker.hpp (ProfilePicker, docs/components/game.md)", "src/ui/components/badge.hpp (Avatar, AvatarStack)"],
+        "described_as": "COMPONENT_INDEX: ProfilePicker — '\"Who is playing?\"'",
+        "unknown": "the screen that hosts it"
+      }
+    },
+    {
+      "id": "ps5.home", "name": "Home Screen",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY (file existence) / CLAIMED_BY_AUTHOR (behaviour)",
+        "files": ["renderer/js/views/home.js (43,961 B)", "renderer/css/home.css (47,191 B)", "renderer/js/ui/herobg.js 19.6 KB", "renderer/js/ui/ps5light.js 21.3 KB", "renderer/js/ui/ps5particles.js 36 KB", "docs/screenshots/home.png"],
+        "described_as": "README: 'the selected game tile is enlarged, its art fills the screen, and the logo, description, Play Game, … (options) and activity cards sit below it'"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["docs/DESIGNS.md#aurora (Aurora Shelf)", "docs/media/designs/aurora.jpg, aurora-shelf.jpg, aurora-details.jpg, aurora-info.jpg, aurora-library.jpg"],
+        "described_as": "README: 'a console home screen: hero panel, cover shelves, frosted details'"
+      }
+    },
+    {
+      "id": "ps5.carousel", "name": "Game Carousel",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "files": ["renderer/js/views/home.js", "renderer/css/home.css", "README.md Controls (mouse wheel scrolls the carousel)"],
+        "described_as": "README: 'the home carousel' — selected tile enlarged, art fills the screen; the wheel scrolls the carousel"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/carousel.hpp (ui::Carousel, docs/components/collections.md)", "docs/DESIGNS.md#carousel (Cover Wheel)"],
+        "described_as": "COMPONENT_INDEX: 'a horizontal shelf of cards'; README: 'a carousel with weight: scrub it, let it coast, open a cover'"
+      }
+    },
+    {
+      "id": "ps5.game-selection", "name": "Game Selection",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "files": ["renderer/js/ui/gamehub.js 27 KB", "renderer/js/views/hub.js 4.2 KB", "renderer/js/ui/gameactions.js 36.7 KB"],
+        "described_as": "README: Play Game / Continue, … (options) and activity cards; Play becomes Continue when a game is running"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/card.hpp (ui::Card)", "src/ui/components/detail_list.hpp (ui::DetailList)", "src/ui/components/quick_action.hpp (ui::QuickAction)"],
+        "described_as": "not a dedicated PS5 selection screen; a card plus detail rows"
+      }
+    },
+    {
+      "id": "ps5.library", "name": "Game Library",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY (file existence) / CLAIMED_BY_AUTHOR (behaviour)",
+        "files": ["renderer/js/views/library.js (27,865 B)", "renderer/css/library.css (29,987 B)", "docs/screenshots/library.png", "docs/media/screens/library.jpg"],
+        "described_as": "README: 'the last tile on the carousel, with Your Collection, Favorites, Media and Hidden tabs, sorting and filtering'"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/grid.hpp (ui::GridView)", "docs/DESIGNS.md#paper (Paper Library)", "docs/DESIGNS.md#aurora", "docs/media/designs/paper.jpg"],
+        "described_as": "COMPONENT_INDEX: GridView — 'a grid of cards for libraries, stores, galleries and pickers'"
+      }
+    },
+    {
+      "id": "ps5.media", "name": "Media Section",
+      "repo_a": {
+        "present": "partial",
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "files": ["renderer/js/views/gallery.js 34 KB", "renderer/js/ps5media.js 1.1 KB", "README.md (Windows media controls; Media tab with L1/R1)"],
+        "described_as": "README: 'Switch Games / Media tab | LB / RB, L1 / R1'; media playing anywhere on the PC with cover art",
+        "note": "a media tab and PC media controls, not a PS5 media gallery; a dedicated PS5 media home is not evidenced"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["docs/DESIGNS.md#player (Now Playing)", "src/ui/components/media_controls.hpp", "src/ui/components/image_viewer.hpp", "src/ui/components/text_view.hpp"],
+        "described_as": "README: 'a music player: breathing artwork, a visualizer, a scrubber and a glass queue'"
+      }
+    },
+    {
+      "id": "ps5.quickmenu", "name": "Control Center / Quick Menu",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY (file existence) / CLAIMED_BY_AUTHOR (content)",
+        "files": ["renderer/js/views/quickmenu.js (109,233 B — 109 KB)", "renderer/css/quickmenu.css (51,177 B)", "docs/screenshots/quick-menu.png", "docs/media/screens/quick-menu.jpg"],
+        "described_as": "README: 'the current game, now playing, notifications, and panels for Sound, Screen, Bluetooth, Accessories, Party, Power and more. Customize chooses what it shows.'; opened with Guide / PS button or Home / F1",
+        "note": "the largest single file in the repository; not read line by line"
+      },
+      "repo_b": {
+        "present": "partial",
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/sheet.hpp (ui::Sheet — drawer from left, right or bottom over a scrim)", "src/ui/components/action_glyph.hpp", "docs/DESIGNS.md#hud (PauseMenu)", "src/ui/components/pause_menu.hpp"],
+        "described_as": "a sheet and a pause menu, not a PS5 Control Center; a bottom-bar control centre is not evidenced"
+      }
+    },
+    {
+      "id": "ps5.notifications", "name": "Notifications",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY (files) / CLAIMED_BY_AUTHOR (behaviour)",
+        "files": ["renderer/js/ui/toast.js 12.8 KB", "renderer/js/ui/notification*.js (not listed; see README)", "main/discord.js 29 KB"],
+        "described_as": "README: Settings › Notifications turns pop-ups on or off, sets how long they stay and whether they show a preview, and chooses per type (Discord, party, controllers, games, library, system) whether they always show, hide during games, or never show; while a game runs, pop-ups appear on top of it without taking focus"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/toast.hpp (ui::ToastStack)", "src/ui/components/notification.hpp (ui::NotificationStack)", "src/ui/components/notification_center.hpp (ui::NotificationCenter)", "src/ui/components/notification_bell.hpp (ui::NotificationBell)", "src/ui/components/badge.hpp (Badge for counts)", "docs/DESIGNS.md#trophies (unlock with ceremony)"],
+        "described_as": "COMPONENT_INDEX: timed notifications in a corner, a stack anchored to a corner or edge, the history, a status-bar indicator"
+      }
+    },
+    {
+      "id": "ps5.game-info", "name": "Game Information",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY (files) / CLAIMED_BY_AUTHOR (content)",
+        "files": ["renderer/js/ui/gamehub.js 27.3 KB", "renderer/js/views/store.js 54.8 KB (product page)", "renderer/js/ui/achievements.js 14.5 KB", "main/metadata.js 8.9 KB"],
+        "described_as": "README: logo, description, activity cards; the artwork fetcher lists description, developer, publisher, release date and screenshots"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/detail_list.hpp (DetailList — key/value pairs)", "src/ui/components/stat.hpp (StatTile)", "src/ui/components/table.hpp"],
+        "described_as": "detail rows, not a PS5 game hub"
+      }
+    },
+    {
+      "id": "ps5.game-launch", "name": "Game Launch Experience",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "files": ["renderer/js/views/boot.js 16.8 KB", "renderer/js/ui/coldboot.js 20.8 KB", "renderer/js/ui/bootstage.js 3.9 KB", "renderer/css/boot.css 11.6 KB", "scripts/ps5-boot.js"],
+        "described_as": "README: 'When a game starts' section; a boot/splash stage exists in code; the README's launch description was not read in full"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["docs/DESIGNS.md#boot (Launch Sequence: studio splash, title, profiles, honest loading screen)", "src/ui/components/loading_screen.hpp (ui::LoadingScreen — 'the screen between two screens')"],
+        "described_as": "a launch sequence design and a loading-screen component"
+      }
+    },
+    {
+      "id": "ps5.overlay", "name": "In-game Overlay",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY (files) / CLAIMED_BY_AUTHOR (behaviour)",
+        "files": ["renderer/overlay.html (1,348 B)", "renderer/js/overlay.js (10,919 B)", "renderer/js/ui/overlay.js (19,012 B)", "renderer/css/overlays.css (61,542 B)", "main/overlay.js (7,627 B)", "src-tauri/src/overlay.rs (27,252 B)"],
+        "described_as": "README: 'the same quick menu on top of a running game, with Close Game. While it's open, games without anti-cheat are paused.'; Ctrl+Alt+Home opens it"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/pause_menu.hpp (ui::PauseMenu — 'the standard pause overlay')", "src/ui/components/hud.hpp (HUD components)", "docs/DESIGNS.md#hud (Field HUD over a moving world)"],
+        "described_as": "a pause overlay and in-game HUD components, not a system overlay over another app"
+      }
+    },
+    {
+      "id": "ps5.settings", "name": "Settings",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY (files) / CLAIMED_BY_AUTHOR (layout)",
+        "files": ["renderer/js/views/settings.js (19,981 B)", "renderer/js/views/settingsSchema.js (72,364 B)", "renderer/css/settings.css (17,580 B)", "docs/screenshots/settings.png", "docs/media/screens/settings.jpg"],
+        "described_as": "README: 'a two-pane page per category, PS5 style, over the animated theme background. It starts with a User Guide that walks through connecting Discord, setting up SteamGridDB artwork, and what to do when a monitor doesn't show up in Brightness.'"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["docs/DESIGNS.md#settings (Control Room: 'a settings screen with real controls: sliders, switches, steppers, a dialog')", "src/ui/components/form.hpp (ui::Form)", "src/ui/components/sidenav.hpp (ui::SideNav)", "src/ui/components/tabs.hpp (ui::TabBar)"],
+        "described_as": "a working settings screen design plus the Form and SideNav components"
+      }
+    },
+    {
+      "id": "ps5.profile", "name": "Profile",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "files": ["renderer/js/profiles.js (3,565 B)", "renderer/js/ui/avatar.js (1,559 B)", "README.md Users section"],
+        "described_as": "README: users have a name, picture and colour; Options can rename, change picture or colour, delete"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/badge.hpp (ui::Avatar, ui::AvatarStack)", "src/ui/components/profile_picker.hpp", "docs/DESIGNS.md#trophies (Trophy Room)"],
+        "described_as": "an Avatar component and a 'who is playing?' picker; a PS5 profile page is not evidenced"
+      }
+    },
+    {
+      "id": "ps5.storage", "name": "Storage",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY (file existence) / CLAIMED_BY_AUTHOR (behaviour)",
+        "files": ["renderer/js/views/storage.js (23,217 B)", "main/storage.js (11,030 B)"],
+        "described_as": "README: 'Settings › Storage opens the folder' where settings, library and cached artwork are kept"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/status.hpp (ui::StorageBar — 'a drive's capacity split by what fills it')"],
+        "described_as": "a StorageBar component; a storage screen design is not listed among the 21"
+      }
+    },
+    {
+      "id": "ps5.controller-settings", "name": "Controller Settings",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "files": ["renderer/js/views/quickmenu.js (Accessories, Bluetooth panels)", "renderer/js/views/settingsSchema.js", "renderer/js/input.js (viewed today: pad kind detection, remap-able action names)", "src-tauri/src/controller.rs (22.9 KB)"],
+        "described_as": "README: quick menu panels for Bluetooth and Accessories; controller passthrough with HidHide and VIIPER gives games a virtual DualSense",
+        "note": "whether a controller remapping screen exists is UNKNOWN (settingsSchema.js not read)"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/key_binder.hpp (ui::KeyBinder — 'controller remapping')", "src/ui/components/input_prompt.hpp", "src/ui/components/glyphs.hpp (DualSense button glyphs drawn from shapes, per README)"],
+        "described_as": "a KeyBinder component; no controller settings screen in the 21 designs"
+      }
+    },
+    {
+      "id": "ps5.network-settings", "name": "Network Settings",
+      "repo_a": {
+        "present": false,
+        "evidence_label": "UNKNOWN",
+        "files": ["no network settings file found in the tree"],
+        "note": "the README lists Discord party and phone/Bluetooth controls, not a network settings page; UNKNOWN whether one exists in settingsSchema.js (not read)"
+      },
+      "repo_b": {
+        "present": false,
+        "evidence_label": "UNKNOWN",
+        "files": ["no network component in the 99-component index"],
+        "note": "the kit has forms and pickers, no network settings screen"
+      }
+    },
+    {
+      "id": "ps5.sound-settings", "name": "Sound Settings",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "files": ["renderer/js/views/quickmenu.js (Sound panel)", "renderer/js/views/soundstore.js (8,955 B)", "renderer/js/sound.js (37,080 B)", "renderer/js/views/settingsSchema.js (Sound › Sound Theme)"],
+        "described_as": "README: system volume and mute, the output device, sound themes from deckthemes.com, synthesized UI sounds"
+      },
+      "repo_b": {
+        "present": true,
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/components/range_slider.hpp (Slider, RangeSlider)", "src/ui/components/form.hpp", "docs/SOUND.md (exists, not read)", "src/audio/ (mixer, cues, sound bank, music)"],
+        "described_as": "a settings form with sliders plus a sound kit; a PS5 sound settings page is not listed among the 21 designs"
+      }
+    },
+    {
+      "id": "ps5.display-settings", "name": "Display Settings",
+      "repo_a": {
+        "present": true,
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "files": ["renderer/js/views/quickmenu.js (Screen panel)", "renderer/js/appearance.js (3,107 B)", "README.md (monitor brightness over DDC/CI, Night Light)"],
+        "described_as": "README: a Screen panel in the quick menu; monitor brightness over DDC/CI listed by monitor name; Night Light"
+      },
+      "repo_b": {
+        "present": "partial",
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "files": ["src/ui/theme.hpp (ui::Theme — colours, not a display settings page)", "docs/DESIGNS.md#themes (Theme Lab)"],
+        "described_as": "a theme test screen; a display/resolution settings page is not evidenced"
+      }
+    }
+  ]
+}

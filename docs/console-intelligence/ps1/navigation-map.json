@@ -1,0 +1,42 @@
+{
+  "console": "ps1",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "axes": {
+    "menu_column": { "axis": "vertical (up/down)", "evidence": "INFERRED", "sources": ["S24"] },
+    "column_to_panel": { "axis": "horizontal (left/right)", "evidence": "INFERRED", "sources": ["S24"] },
+    "panel_rows": { "axis": "vertical (up/down)", "evidence": "INFERRED", "sources": ["S24"] }
+  },
+  "focus_rules": [
+    { "rule": "One row is selected at a time and is drawn reversed out (pale bar, dark ink), no glow or fade.", "evidence": "INFERRED", "sources": ["S24"] },
+    { "rule": "The panel shows the selected menu row's content while focus is on the column; moving into the panel moves the focus inside the current panel.", "evidence": "INFERRED", "sources": ["S24"] },
+    { "rule": "What happens when the panel is empty or has no rows is UNKNOWN.", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "edges": [
+    { "from": "ps1.boot", "event": "startup_end_no_disc", "to": "ps1.mainmenu", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps1.mainmenu", "event": "down", "to": "ps1.mainmenu (next row: CD player -> Memory card -> CD player)", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps1.mainmenu", "event": "right", "to": "panel of the selected row", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps1.mainmenu", "event": "confirm_on_cdplayer", "to": "ps1.cdplayer", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps1.mainmenu", "event": "confirm_on_memorycard", "to": "ps1.memorycard", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps1.cdplayer", "event": "back", "to": "ps1.mainmenu", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps1.memorycard", "event": "back", "to": "ps1.mainmenu", "evidence": "INFERRED", "sources": ["S24"] }
+  ],
+  "back_behaviour": {
+    "behaviour": "Triangle/Back leaves the panel or the open screen and returns to the previous level; on ps1.mainmenu it has no destination (UNKNOWN whether anything happens).",
+    "evidence": "INFERRED",
+    "sources": ["S24"]
+  },
+  "home_return": {
+    "behaviour": "There is no Home button of this family on the PS1 pad as recorded; how the browser is re-entered is UNKNOWN.",
+    "evidence": "UNKNOWN",
+    "sources": []
+  },
+  "wrap_behaviour": {
+    "behaviour": "Whether the two-row menu wraps at its ends is UNKNOWN.",
+    "evidence": "UNKNOWN",
+    "sources": []
+  }
+}

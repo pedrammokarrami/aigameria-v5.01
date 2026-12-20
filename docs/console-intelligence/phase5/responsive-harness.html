@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phase 5 — PS2 responsive validation harness</title>
+<style>
+  body { margin: 0; background: #111; color: #ddd; font: 12px/1.4 Helvetica, Arial, sans-serif; }
+  h1 { font-size: 14px; padding: 10px 14px; margin: 0; }
+  .case { padding: 8px 14px 14px; }
+  .case h2 { font-size: 12px; margin: 0 0 6px; font-weight: 500; }
+  .case iframe { border: 1px solid #555; background: #000; display: block; }
+  .case.phone iframe { width: 390px; height: 844px; }
+  .case.tablet iframe { width: 820px; height: 1180px; }
+  .case.d1366 iframe { width: 1366px; height: 768px; }
+  .case.d1920 iframe { width: 1920px; height: 1080px; }
+  .holder { overflow: auto; }
+  pre { padding: 0 14px 20px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>PS2 responsive validation — the same /ps2ui/index.html at four viewport sizes</h1>
+<div id="cases"></div>
+<pre id="out">measuring…</pre>
+<script>
+const SIZES = [
+  ["phone", "iPhone-sized 390×844", 390, 844],
+  ["tablet", "Tablet-sized 820×1180", 820, 1180],
+  ["d1366", "Desktop 1366×768", 1366, 768],
+  ["d1920", "Desktop 1920×1080", 1920, 1080]
+];
+window.__measure = [];
+const cases = document.getElementById("cases");
+for (const [id, label, w, h] of SIZES) {
+  const d = document.createElement("div");
+  d.className = "case " + id;
+  d.innerHTML = "<h2>" + label + "</h2><div class='holder'><iframe title='" + label + "' src='/ps2ui/index.html'></iframe></div>";
+  cases.appendChild(d);
+  const f = d.querySelector("iframe");
+  f.addEventListener("load", () => setTimeout(() => measure(id, label, w, h, f), 5200));
+}
+function measure(id, label, w, h, f) {
+  try {
+    const doc = f.contentDocument;
+    const root = doc.documentElement;
+    const dash = doc.querySelector(".ps2-dash");
+    const screen = dash ? dash.querySelector(".ps2-screen") : null;
+    const sr = screen ? screen.getBoundingClientRect() : null;
+    const r = {
+      id, label, iframe: w + "x" + h,
+      docScrollWidth: root.scrollWidth,
+      docClientWidth: root.clientWidth,
+      horizontalOverflow: root.scrollWidth > root.clientWidth,
+      docScrollHeight: root.scrollHeight,
+      screen: sr ? { left: Math.round(sr.left), right: Math.round(sr.right), top: Math.round(sr.top + f.contentWindow.scrollY), w: Math.round(sr.width), h: Math.round(sr.height) } : null,
+      screenClipped: sr ? (sr.right > root.clientWidth + 0.5 || sr.left < -0.5) : null
+    };
+    window.__measure.push(r);
+    document.getElementById("out").textContent = JSON.stringify(window.__measure, null, 1);
+  } catch (e) {
+    window.__measure.push({ id, error: String(e) });
+  }
+}
+</script>
+</body>
+</html>

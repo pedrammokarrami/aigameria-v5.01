@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIGAMERIA — PlayStation 2</title>
+<style>
+  /* Aigameria shell for the integrated PS2 kit.
+     The kit is a compiled Next.js static export (its own document, RSC payload
+     and bundled hydration runtime). It cannot be imported into this document
+     without rebuilding it, which Phase 6 forbids, so it runs in a same-origin
+     frame that fills the viewport. The frame's own styles are isolated below —
+     nothing from the kit leaks into this page and nothing here is injected into
+     the copied files. */
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color-scheme: dark; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+  #ps2 {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    border: 0; display: block; background: #000;
+  }
+
+  .ps2x-back {
+    position: fixed; z-index: 5; top: 10px; left: 10px;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(160, 190, 230, .28);
+    background: rgba(8, 10, 16, .55); color: #cfe0f5;
+    font: 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: .02em; cursor: pointer;
+    opacity: .5; transition: opacity .18s ease, border-color .18s ease;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .ps2x-back:hover, .ps2x-back:focus-visible { opacity: 1; outline: none; border-color: rgba(120, 190, 255, .65); color: #eaf3ff; }
+</style>
+</head>
+<body>
+<button class="ps2x-back" id="ps2xBack" type="button" aria-label="Return to the console selector">‹ Selector</button>
+<iframe id="ps2" title="PlayStation 2 console" src="../../ps2ui/index.html" allow="fullscreen"></iframe>
+<script>
+(function () {
+  var frame = document.getElementById("ps2");
+  var back = document.getElementById("ps2xBack");
+  var boundDoc = null;
+  var observer = null;
+
+  function toSelector() {
+    window.location.href = "./console-selector.html";
+  }
+  back.addEventListener("click", toSelector);
+
+  // Keyboard bridge: when this page (not the frame) holds the focus, arrow
+  // keys, Enter, Space, Esc, T and D are handed to the kit's focused screen.
+  // When the frame itself holds the focus, the browser delivers keys there
+  // directly and this listener never runs, so nothing is sent twice.
+  window.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var doc;
+    try { doc = frame.contentDocument; } catch (err) { return; }
+    if (!doc) return;
+    var target = doc.querySelector(".ps2-dash .ps2-screen");
+    if (!target) return;
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown" && e.key !== "ArrowLeft" && e.key !== "ArrowRight" &&
+        e.key !== "Enter" && e.key !== " " && e.key !== "Escape" && e.key !== "Backspace" &&
+        e.key !== "t" && e.key !== "T" && e.key !== "d" && e.key !== "D") return;
+    target.focus({ preventScroll: true });
+    target.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, code: e.code, bubbles: true, cancelable: true }));
+    e.preventDefault();
+  }, true);
+
+  // Adapter CSS injected into the kit document: shows only the kit's live
+  // Dashboard (boot, main menu, Browser, System Configuration, Version) at
+  // 4:3, full viewport, black surround. The kit files stay as copied.
+  var ISOLATE = [
+    "html,body{margin:0!important;padding:0!important;height:100%!important;overflow:hidden!important;background:#000!important}",
+    "body>:not(script):not(.ps2-root){display:none!important}",
+    ".ps2-root{position:fixed!important;inset:0!important;min-height:0!important;height:auto!important;overflow:hidden!important;background:#000!important;background-image:none!important}",
+    ".ps2-root>*:not(.g-hero){display:none!important}",
+    ".g-hero{position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;max-width:none!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:#000!important}",
+    ".g-hero>*:not(.g-tv){display:none!important}",
+    ".g-tv{position:static!important;display:flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;max-width:none!important}",
+    ".g-tv>*:not(.g-tv__bezel){display:none!important}",
+    ".g-tv__bezel{position:static!important;display:flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#000!important;max-width:none!important}",
+    ".ps2-dash{width:min(100vw,calc(100vh * 4 / 3))!important;height:auto!important;aspect-ratio:4/3!important;border-radius:0!important;margin:0!important;box-shadow:none!important}",
+    ".ps2-dash__tube{width:100%!important;height:100%!important}",
+    ".ps2-dash .ps2-screen{width:100%!important;height:100%!important;border-radius:0!important;outline:none!important}"
+  ].join("\n");
+
+  function mount() {
+    var doc;
+    try { doc = frame.contentDocument; } catch (e) { return; }
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById("aigameria-ps2-shell")) {
+      var style = doc.createElement("style");
+      style.id = "aigameria-ps2-shell";
+      style.textContent = ISOLATE;
+      doc.head.appendChild(style);
+    }
+    if (boundDoc !== doc && doc.documentElement) {
+      boundDoc = doc;
+      observer = null;
+      // One capture listener: Esc returns to the Selector only from the kit's
+      // main menu (where the kit itself ignores Esc), never while a transition
+      // is running (the tube is inert / the menu carries a --leave- class).
+      doc.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        var tube = doc.querySelector(".ps2-dash__tube");
+        if (!tube) return;
+        if (tube.hasAttribute("inert")) return;
+        var first = tube.firstElementChild;
+        if (!first || !first.classList.contains("ps2-menu")) return;
+        if (/--leave-/.test(first.className)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        toSelector();
+      }, true);
+      // The first user gesture gives the kit's screen focus so keyboard works
+      // straight after the Selector page (which had focus on its card).
+      doc.addEventListener("pointerdown", function () {
+        var scr = doc.querySelector(".ps2-dash .ps2-screen");
+        if (scr && doc.activeElement !== scr) scr.focus({ preventScroll: true });
+      }, true);
+    }
+    var scr = doc.querySelector(".ps2-dash .ps2-screen");
+    if (scr) scr.focus({ preventScroll: true });
+    // When the whole console has just been opened from the Selector, the kit's
+    // screen (and its later screen changes, e.g. boot ending on its own) must
+    // take keyboard focus, so arrows/Enter work without clicking first.
+    var tube = doc.querySelector(".ps2-dash__tube");
+    if (!observer && tube) {
+      observer = new MutationObserver(function () {
+        var next = doc.querySelector(".ps2-dash__tube .ps2-screen");
+        if (next && doc.activeElement !== next) next.focus({ preventScroll: true });
+      });
+      observer.observe(tube, { childList: true });
+    }
+  }
+
+  frame.addEventListener("load", mount);
+  if (frame.contentDocument && frame.contentDocument.readyState === "complete") mount();
+})();
+</script>
+</body>
+</html>

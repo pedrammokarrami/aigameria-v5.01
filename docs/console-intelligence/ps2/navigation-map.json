@@ -1,0 +1,47 @@
+{
+  "console": "ps2",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "axes": {
+    "icon_row": { "axis": "horizontal (left/right between Browser and System Configuration)", "evidence": "INFERRED", "sources": ["S24"] },
+    "disc_list": { "axis": "UNKNOWN (vertical list per the project note; whether it is a grid in the original is UNKNOWN)", "evidence": "INFERRED", "sources": ["S24"] },
+    "icon_row_to_list": { "axis": "UNKNOWN (down into the list is the convention; not sourced for PS2)", "evidence": "INFERRED", "sources": ["S24"] }
+  },
+  "focus_rules": [
+    { "rule": "The selected icon lifts; the selected disc row takes the bright border and glow.", "evidence": "INFERRED", "sources": ["S24"] },
+    { "rule": "Moving the selection changes which disc's details are shown.", "evidence": "UNKNOWN", "sources": [] },
+    { "rule": "Whether the icon row and the list move together or separately is UNKNOWN.", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "edges": [
+    { "from": "ps2.boot", "event": "boot_end", "to": "ps2.browser", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps2.browser", "event": "left_right", "to": "between the Browser and System Configuration icons", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps2.browser", "event": "left_right_on_disc_list", "to": "across the disc list", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps2.browser", "event": "up_down", "to": "UNKNOWN (between icon row and list rows)", "evidence": "UNKNOWN", "sources": [] },
+    { "from": "ps2.browser", "event": "confirm_on_disc", "to": "ps2.disc.detail", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps2.browser", "event": "confirm_on_sysconfig", "to": "ps2.sysconfig", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps2.browser", "event": "open_memory_card", "to": "ps2.memorycard", "evidence": "INFERRED", "sources": ["S01"] },
+    { "from": "ps2.sysconfig", "event": "confirm_on_version", "to": "ps2.version", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps2.sysconfig", "event": "back", "to": "ps2.browser", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps2.version", "event": "back", "to": "ps2.sysconfig", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps2.memorycard", "event": "confirm", "to": "ps2.memorycard.saves", "evidence": "INFERRED", "sources": ["S01"] },
+    { "from": "ps2.memorycard.saves", "event": "back", "to": "UNKNOWN (likely ps2.memorycard or ps2.browser; not sourced)", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "back_behaviour": {
+    "behaviour": "Circle/Back returns one level: from System Configuration or the memory card to the browser, from Version Information to System Configuration.",
+    "evidence": "INFERRED",
+    "sources": ["S24"]
+  },
+  "home_return": {
+    "behaviour": "How the original returns to the browser from a sub screen without Back is UNKNOWN.",
+    "evidence": "UNKNOWN",
+    "sources": []
+  },
+  "wrap_behaviour": {
+    "behaviour": "Whether the disc list wraps at its ends is UNKNOWN.",
+    "evidence": "UNKNOWN",
+    "sources": []
+  }
+}

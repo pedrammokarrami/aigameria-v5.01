@@ -1,0 +1,44 @@
+{
+  "console": "xbox360",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "axes": {
+    "blades": { "axis": "horizontal (left/right turns blades)", "evidence": "INFERRED", "sources": ["S24"] },
+    "blade_rows": { "axis": "vertical (up/down walks the open blade's rows)", "evidence": "INFERRED", "sources": ["S24"] },
+    "nxe_metro": { "axis": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  },
+  "focus_rules": [
+    { "rule": "The active tab (blade) and the selected row take the Xbox green accent; the selected row has an arrow marker.", "evidence": "INFERRED", "sources": ["S24"] },
+    { "rule": "The active blade is wide in the centre; the others are narrow tabs either side.", "evidence": "INFERRED", "sources": ["S24"] },
+    { "rule": "What happens to the open blade's row selection when the blade is left and re-entered is UNKNOWN.", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "edges": [
+    { "from": "xb360.boot", "event": "boot_end", "to": "xb360.blades.home", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "xb360.blades.home", "event": "left_right", "to": "the neighbouring blade", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "xb360.blades.home", "event": "up_down", "to": "the open blade's rows", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "xb360.blades.home", "event": "confirm", "to": "the selected row's action or screen", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "xb360.blades.home", "event": "back", "to": "UNKNOWN (B on the dashboard)", "evidence": "UNKNOWN", "sources": [] },
+    { "from": "xb360.system.blade", "event": "confirm_settings", "to": "xb360.settings", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "xb360.settings", "event": "back", "to": "xb360.system.blade", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "xb360.blades.home", "event": "guide_button", "to": "xb360.guide", "evidence": "UNKNOWN", "sources": [] },
+    { "from": "xb360.blades.home", "event": "dashboard_switch", "to": "xb360.nxe.home | xb360.metro.home", "evidence": "APPROXIMATION", "sources": ["S24"] }
+  ],
+  "back_behaviour": {
+    "behaviour": "B is recorded as the pad's cancel/back button; whether B does anything on the Blades dashboard itself is UNKNOWN. Inside a settings page it is assumed to return (INFERRED).",
+    "evidence": "INFERRED",
+    "sources": ["S24"]
+  },
+  "home_return": {
+    "behaviour": "The Guide button opens the Guide (existence on the pad recorded); how it returns to the dashboard is UNKNOWN.",
+    "evidence": "UNKNOWN",
+    "sources": []
+  },
+  "wrap_behaviour": {
+    "behaviour": "Whether the blade row wraps or the row list wraps at its ends is UNKNOWN.",
+    "evidence": "UNKNOWN",
+    "sources": []
+  }
+}

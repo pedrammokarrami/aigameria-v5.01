@@ -1,0 +1,36 @@
+{
+  "console": "xbox360",
+  "updated": "2026-12-16",
+  "independent": true,
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screen_states": ["boot", "blades.home", "system.blade", "media.blade", "settings", "guide", "memory", "nxe.home", "metro.home"],
+  "events": ["boot_end", "left", "right", "up", "down", "a_open", "b_back", "guide_button", "dashboard_switch"],
+  "transitions": [
+    { "id": "xb360.t1", "from": "boot", "event": "boot_end", "to": "blades.home", "rule": "the green globe and wordmark finish at the dashboard (Blades is the target)", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "xb360.t2", "from": "blades.home", "event": "left", "to": "blades.home", "rule": "the neighbouring blade becomes the wide centre blade", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "xb360.t3", "from": "blades.home", "event": "right", "to": "blades.home", "rule": "the neighbouring blade becomes the wide centre blade", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "xb360.t4", "from": "blades.home", "event": "up", "to": "blades.home", "rule": "selection moves up the open blade's rows", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "xb360.t5", "from": "blades.home", "event": "down", "to": "blades.home", "rule": "selection moves down the open blade's rows", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "xb360.t6", "from": "blades.home", "event": "a_open", "to": "the selected row's action or screen", "rule": "A opens the selected row", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "xb360.t7", "from": "system.blade", "event": "a_open", "to": "settings", "rule": "Console Settings / Family Settings open", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "xb360.t8", "from": "settings", "event": "b_back", "to": "system.blade", "rule": "B returns to the System blade", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "xb360.t9", "from": "blades.home", "event": "guide_button", "to": "guide", "rule": "the Guide opens — UNKNOWN in the sources read", "evidence": "UNKNOWN", "sources": [] },
+    { "id": "xb360.t10", "from": "blades.home", "event": "dashboard_switch", "to": "nxe.home | metro.home", "rule": "the project's own dashboard switch (Tab or Y) — not an original behaviour", "evidence": "APPROXIMATION", "sources": ["S24"] },
+    { "id": "xb360.t11", "from": "blades.home", "event": "b_back", "to": "UNKNOWN", "rule": "B on the dashboard", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "modal_states": [
+    { "state": "guide", "note": "the Guide's overlays and their contents are UNKNOWN", "evidence": "UNKNOWN", "sources": [] },
+    { "state": "turn_off_confirm", "note": "whether Turn Off Console asks for confirmation is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "loading_states": [
+    { "state": "boot_globe", "note": "any loading state after the globe is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "error_states": [
+    { "state": "no_profile", "note": "how Blades shows a profile not signed in is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "back_navigation": "B is assumed to return one level; on the dashboard its result is UNKNOWN.",
+  "diagram_mermaid": "stateDiagram-v2\n  [*] --> boot\n  boot --> blades_home : boot ends\n  blades_home --> blades_home : left/right (blades), up/down (rows)\n  blades_home --> system_blade : turn to System\n  blades_home --> media_blade : turn to Media\n  blades_home --> row_action : A\n  system_blade --> settings : A on Settings row\n  settings --> system_blade : B\n  blades_home --> nxe_home : dashboard switch (APPROXIMATION)\n  blades_home --> metro_home : dashboard switch (APPROXIMATION)\n  blades_home --> guide : Guide button (UNKNOWN)\n  note right of blades_home : Blades has no licensed source; all lines INFERRED/UNKNOWN"
+}

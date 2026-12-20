@@ -1,0 +1,44 @@
+{
+  "console": "ps3",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "axes": {
+    "category_row": { "axis": "horizontal (left/right)", "evidence": "INFERRED", "sources": ["S23"] },
+    "item_column": { "axis": "vertical (up/down)", "evidence": "INFERRED", "sources": ["S23", "S24"] },
+    "category_row_slide": { "axis": "the row slides so the active column stays at the focus", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] }
+  },
+  "focus_rules": [
+    { "rule": "The active item is drawn larger and glowing (the XMB cursor); the active category's column falls beneath it.", "evidence": "INFERRED", "sources": ["S24"] },
+    { "rule": "Whether the category row and the item column share one focus or two is UNKNOWN (moving left/right changes the column, and the column's first item becomes the focus is the convention).", "evidence": "UNKNOWN", "sources": [] },
+    { "rule": "Whether the selected item's position within a column is remembered when the category is left and re-entered is UNKNOWN.", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "edges": [
+    { "from": "ps3.boot", "event": "boot_end", "to": "ps3.xmb.home", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps3.xmb.home", "event": "left_right", "to": "the neighbouring category's column", "evidence": "INFERRED", "sources": ["S23"] },
+    { "from": "ps3.xmb.home", "event": "up_down", "to": "the next/previous item in the active column", "evidence": "INFERRED", "sources": ["S23", "S24"] },
+    { "from": "ps3.xmb.home", "event": "confirm", "to": "the selected item's screen or submenu", "evidence": "INFERRED", "sources": ["S23"] },
+    { "from": "ps3.xmb.home", "event": "triangle", "to": "ps3.xmb.submenu (options/control menu)", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] },
+    { "from": "ps3.xmb.home", "event": "circle", "to": "UNKNOWN (cancel/stop per the summary; destination not stated)", "evidence": "UNKNOWN", "sources": [] },
+    { "from": "ps3.xmb.submenu", "event": "back", "to": "ps3.xmb.home", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps3.game.item", "event": "ps_button", "to": "ps3.xmb.home", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] },
+    { "from": "any screen", "event": "ps_button", "to": "ps3.xmb.home", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] }
+  ],
+  "back_behaviour": {
+    "behaviour": "Circle cancels/stops (S23, LOW); in the project's PS3 environment it is used as back. The manual's PS3 pages were not read, so what Circle does on the home is UNKNOWN.",
+    "evidence": "INFERRED",
+    "sources": ["S23", "S24"]
+  },
+  "home_return": {
+    "behaviour": "The PS button shows the XMB (S23, LOW). Whether it returns to the same category/item it was left on is UNKNOWN.",
+    "evidence": "INFERRED",
+    "sources": ["S23"]
+  },
+  "wrap_behaviour": {
+    "behaviour": "Whether the category row wraps (after Friends to Users) is UNKNOWN.",
+    "evidence": "UNKNOWN",
+    "sources": []
+  }
+}

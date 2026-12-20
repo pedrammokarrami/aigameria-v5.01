@@ -1,0 +1,86 @@
+{
+  "schema": "aigameria.ps5.navigation-map.v1",
+  "generated": "2026-12-16",
+  "labels": ["VERIFIED_IN_REPOSITORY", "CLAIMED_BY_AUTHOR", "INFERRED", "APPROXIMATION", "UNKNOWN"],
+  "note": "Neither repository is the PS5 system software. Every edge below is the repositories' own behaviour and never a claim about the real console.",
+  "repo_a": {
+    "source": "arisqz/PS5-GameLauncher — README Controls table, renderer/js/input.js (read), renderer/js/ui/focusfx.js (read)",
+    "input_model": {
+      "keyboard": {
+        "evidence_label": "VERIFIED_IN_REPOSITORY",
+        "file": "renderer/js/input.js",
+        "keys": {
+          "ArrowUp/ArrowDown/ArrowLeft/ArrowRight": "up / down / left / right",
+          "Enter, NumpadEnter": "confirm",
+          "Escape, Backspace": "back",
+          "letters": "shortcuts, only while no text field has focus",
+          "Home or F1": "quick menu (README)",
+          "Ctrl+Alt+Home": "in-game overlay (README)",
+          "Q / E": "Switch Games / Media tab (README)",
+          "S": "search (README)",
+          "F11": "full screen (README)",
+          "O": "options (README)"
+        },
+        "repeat": "only up, down, left and right repeat; one direction repeats at a time",
+        "unknown": "F8 tap's purpose (a handler exists, not explained in what was read)"
+      },
+      "gamepad": {
+        "evidence_label": "VERIFIED_IN_REPOSITORY (input.js) / CLAIMED_BY_AUTHOR (README table)",
+        "files": ["renderer/js/input.js", "README.md Controls"],
+        "mapping_readme": {
+          "D-pad or left stick": "move",
+          "A / Cross": "select",
+          "B / Circle": "back",
+          "Menu / Options": "options (…)",
+          "Guide / PS button": "quick menu (and the in-game overlay)",
+          "LB/RB, L1/R1": "Switch Games / Media tab"
+        },
+        "code": "gamepad standard mapping through a BUTTONS table; the Gamepad API is opened lazily by useGamepadApi(); the poll runs on requestAnimationFrame while the launcher has focus and on a slow beat without it; a button still held when focus returns is swallowed; document.hasFocus() gates it; the pad kind ('xbox' | 'ps') is detected for button prompts; a Guide press can arrive from both the browser gamepad and the native helper (deduplicated); externalAction() lets the native helper fire the same actions",
+        "unknown": "the exact button indices in BUTTONS (the table's body was not read), the repeat first-delay values (FIRST_DELAY referenced, value not read)"
+      },
+      "mouse": {
+        "evidence_label": "CLAIMED_BY_AUTHOR",
+        "behaviour": "hover moves focus after the mouse moved; click selects; the wheel scrolls the carousel (input.js also listens to wheel and mouseup button 3)"
+      }
+    },
+    "screens": {
+      "boot": { "enters_on": "app start", "exits_with": "the README's 'When a game starts' section (not read in full)", "evidence_label": "VERIFIED_IN_REPOSITORY (files views/boot.js, ui/coldboot.js)" },
+      "welcome": { "enters_on": "app start (if the welcome screen is on)", "exits_with": "choosing a user → home", "evidence_label": "CLAIMED_BY_AUTHOR" },
+      "home": { "enters_on": "after choosing a user", "exits_with": "Play Game / Continue → game; … or Options; the last tile → Library; L1/R1 tab → Media", "evidence_label": "CLAIMED_BY_AUTHOR" },
+      "library": { "enters_on": "the last tile on the carousel", "exits_with": "back (Escape / B / Circle)", "evidence_label": "CLAIMED_BY_AUTHOR" },
+      "quickmenu": { "enters_on": "Guide / PS button or Home / F1, from any screen or over a game", "exits_with": "the same button again; its panels: Sound, Screen, Bluetooth, Accessories, Party, Power, Customize", "evidence_label": "CLAIMED_BY_AUTHOR" },
+      "overlay": { "enters_on": "Guide / PS button over a running game, or Ctrl+Alt+Home", "exits_with": "closing the overlay; Close Game closes the game; games without anti-cheat are paused while it is open", "evidence_label": "CLAIMED_BY_AUTHOR" },
+      "settings": { "enters_on": "Settings (quick menu or the settings key)", "exits_with": "back", "evidence_label": "CLAIMED_BY_AUTHOR" },
+      "store": { "enters_on": "the Store view", "exits_with": "back", "evidence_label": "VERIFIED_IN_REPOSITORY (files views/store.js, css/store.css)" },
+      "storage": { "enters_on": "Settings › Storage", "exits_with": "back", "evidence_label": "CLAIMED_BY_AUTHOR" }
+    },
+    "back_behaviour": { "behaviour": "Back / Escape / Backspace / B / Circle → 'back' action", "evidence_label": "VERIFIED_IN_REPOSITORY (input.js)" },
+    "wrap_behaviour": { "behaviour": "UNKNOWN for lists (input.js emits actions; the lists' wrap is in views/*, not read)" }
+  },
+  "repo_b": {
+    "source": "ArkSama/ps5-homebrew-ui — docs/components/navigation.md, docs/ARCHITECTURE.md, COMPONENT_INDEX.md",
+    "input_model": {
+      "evidence_label": "VERIFIED_IN_REPOSITORY",
+      "file": "src/core/input.hpp / input.cpp (per ARCHITECTURE.md, not read line by line)",
+      "behaviour": "platform/ps5/pad reads every sample the controller buffered since the last frame; core/input folds them into one InputFrame: press edges are accumulated across samples (a tap shorter than a frame still registers), directions repeat while held, sticks get a radial dead zone, a disconnected controller or the system overlay releases everything",
+      "components_contract": "each component has handle(input, feedback) returning ui::Event: moved, changed, activated, cancelled (back), refused (an end without wrap, or confirm on a disabled entry), none"
+    },
+    "shell": {
+      "evidence_label": "VERIFIED_IN_REPOSITORY",
+      "behaviour": "the app shell switches designs with L1 / R1; the touchpad opens an info panel ('what the design demonstrates and where its code is'); everything else belongs to the active design"
+    },
+    "wrap_defaults_read": [
+      { "component": "ui::TabBar", "wrap": false, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "docs/components/navigation.md" },
+      { "component": "ui::SideNav", "wrap": false, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "docs/components/navigation.md" },
+      { "component": "ui::PageDots", "wrap": true, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "docs/components/navigation.md" },
+      { "component": "ui::Menu", "wrap": true, "close_on_activate": true, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "docs/components/navigation.md" }
+    ],
+    "back_behaviour": { "behaviour": "cancelled is the 'back' event; a Menu closes on back; a SideNav emits cancelled", "evidence_label": "VERIFIED_IN_REPOSITORY" },
+    "other_components": { "wrap": "UNKNOWN for the remaining components (their guides were not read)", "evidence_label": "UNKNOWN" }
+  },
+  "comparison": {
+    "button_names": "A names both pads (A/Cross, B/Circle); B draws DualSense glyphs (glyphs.cpp, per the README) and reads the real DualSense pad on a PS5",
+    "quick_overlay": "A has an overlay over other apps (renderer/overlay.html + Rust overlay.rs); B has in-design pause/HUD only",
+    "settings_shell": "A has a two-pane settings page; B has a Form component and a settings design"
+  }
+}

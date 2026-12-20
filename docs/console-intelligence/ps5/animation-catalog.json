@@ -1,0 +1,141 @@
+{
+  "schema": "aigameria.ps5.animation-catalog.v1",
+  "generated": "2026-12-16",
+  "labels": ["VERIFIED_IN_REPOSITORY", "CLAIMED_BY_AUTHOR", "INFERRED", "APPROXIMATION", "UNKNOWN"],
+  "rule": "a duration or easing is listed as a value only where a read file states it; provenance claims (e.g. 'from the PS5's firmware dump') stay CLAIMED_BY_AUTHOR",
+  "repo_a": [
+    {
+      "name": "Focus ring light (noise-driven)", "file": "renderer/js/ui/focusfx.js",
+      "trigger": "while an item has focus", "duration_ms": null, "easing": null,
+      "transform": "none", "opacity": "0.065 + 0.935 tone(noise^1.5)", "scale": null, "blur": null,
+      "layers": "base.css ::before (ring) / ::after (area)",
+      "timing": { "noise_hz": 0.25, "ring_fps": 20, "live_fps": 60 },
+      "interruptible": "continuous", "evidence_label": "VERIFIED_IN_REPOSITORY",
+      "provenance": "comment claims PS5 firmware dump (read 2026-12-03) — CLAIMED_BY_AUTHOR"
+    },
+    {
+      "name": "Focus shimmer across the area", "file": "renderer/js/ui/focusfx.js",
+      "trigger": "every 5 s while focused", "period_s": 5,
+      "duration_ms": null, "easing": "raised cosine", "opacity": "V^1.25 × size factor", "evidence_label": "VERIFIED_IN_REPOSITORY",
+      "provenance": "CLAIMED_BY_AUTHOR (firmware comment)"
+    },
+    {
+      "name": "Focus in (a screen or page coming in)", "file": "renderer/js/ui/focusfx.js",
+      "trigger": "screen/page shown", "delay_ms": 100, "duration_ms": 300,
+      "easing": "c10: 1 - (1 - x/2)^10 over the normalised time", "transform": "none (its size doesn't change)", "opacity": "0 → 1",
+      "evidence_label": "VERIFIED_IN_REPOSITORY", "provenance": "CLAIMED_BY_AUTHOR (measured from PS5 videos, per the comment)"
+    },
+    {
+      "name": "Focus move: incoming ring", "file": "renderer/js/ui/focusfx.js",
+      "trigger": "controller or arrow-key move", "duration_ms": 300,
+      "easing": "c5: 1 - (1 - x/2)^5 (p 5 for moving; p 10 for showing, hiding and pressing); the new ring comes in over the last quarter of the move (1 - 4 × Moving)",
+      "evidence_label": "VERIFIED_IN_REPOSITORY"
+    },
+    {
+      "name": "Arrival flash (comet across a row, tab or key)", "file": "renderer/js/ui/focusfx.js",
+      "trigger": "a list row or tab gains focus", "duration_ms": 300, "easing": "exponential decay per 0.012 s jump / per 0.06 s glide (across: jump [0.6, 0.012], glide [0.25, 0.06]; down: [0.4, 0.012], [0.5, 0.09])",
+      "opacity": "fades by e every 0.14 s", "blur": "gaussian 8–14 (SVG filter on the capsule)", "evidence_label": "VERIFIED_IN_REPOSITORY",
+      "provenance": "CLAIMED_BY_AUTHOR (videos)"
+    },
+    {
+      "name": "Return from behind a menu (showRing)", "file": "renderer/js/ui/focusfx.js",
+      "trigger": "coming back from a submenu", "delay_ms": 100, "duration_ms": 180,
+      "from_scale": 1.04, "easing": null, "evidence_label": "VERIFIED_IN_REPOSITORY", "provenance": "CLAIMED_BY_AUTHOR (videos)"
+    },
+    {
+      "name": "Press", "file": "renderer/js/ui/focusfx.js (base.css .fx-press)",
+      "trigger": "Cross / A pressed on the focused item", "duration_ms": 300, "second_duration_ms": 600,
+      "transform": "line goes in by 0.6 rem in 0.3 s and back out in 0.6 s", "opacity": "area lights a flat 0.15",
+      "evidence_label": "VERIFIED_IN_REPOSITORY"
+    },
+    {
+      "name": "Press that leaves (stretch)", "file": "renderer/js/ui/focusfx.js",
+      "trigger": "pressing Cross on something that takes the focus away", "delay_ms": 33, "duration_ms": 300,
+      "easing": "c10", "transform": "grows to 1 + 80 px / its larger side (at most 1.2×)", "opacity": "1 - c10",
+      "interruptible": "a press within 0.15 s takes its ring along", "evidence_label": "VERIFIED_IN_REPOSITORY", "provenance": "CLAIMED_BY_AUTHOR (video)"
+    },
+    {
+      "name": "Quick menu opening (appearance)", "file": "renderer/js/views/quickmenu.js, renderer/css/quickmenu.css (not read)",
+      "trigger": "Guide / PS button or Home / F1", "duration_ms": null, "easing": null,
+      "evidence_label": "UNKNOWN"
+    },
+    {
+      "name": "Background transition (home, theme)", "file": "renderer/js/background.js, renderer/js/ui/herobg.js, ps5light.js, ps5particles.js (not read)",
+      "trigger": "theme / selection change", "duration_ms": null, "easing": null,
+      "evidence_label": "UNKNOWN"
+    },
+    {
+      "name": "Game cover expansion (tile → screen) and page transition", "file": "renderer/js/views/*.js (not read)",
+      "duration_ms": null, "easing": null, "evidence_label": "UNKNOWN"
+    },
+    {
+      "name": "Toast / notification animation", "file": "renderer/js/ui/toast.js (not read)",
+      "duration_ms": null, "easing": null, "evidence_label": "UNKNOWN"
+    },
+    {
+      "name": "Boot / launch animation", "file": "renderer/js/views/boot.js, ui/coldboot.js, css/boot.css (not read)",
+      "duration_ms": null, "easing": null, "evidence_label": "UNKNOWN"
+    }
+  ],
+  "repo_b": [
+    {
+      "name": "Focus highlight glide (SpringRect)", "file": "src/ui/motion.hpp",
+      "trigger": "focus target set every frame", "type": "spring, frame-rate independent",
+      "omega_default": 18.0, "duration_ms": null, "easing": "damped spring (no fixed duration)",
+      "transform": "x, y, w, h", "interruptible": true,
+      "evidence_label": "VERIFIED_IN_REPOSITORY",
+      "note": "README: 'frame-rate independent, interruptible'; a web port must approximate a spring, not a duration"
+    },
+    {
+      "name": "Colour follow (SpringColor)", "file": "src/ui/motion.hpp",
+      "omega_default": 5.0, "transform": "r, g, b", "evidence_label": "VERIFIED_IN_REPOSITORY"
+    },
+    {
+      "name": "Scroll reveal (Scroller)", "file": "src/ui/motion.hpp",
+      "omega_default": 14.0,
+      "rule": "keeps [start, end) inside the view with a margin, moving the least distance needed; limited to the content size",
+      "evidence_label": "VERIFIED_IN_REPOSITORY"
+    },
+    {
+      "name": "Pulse (press feedback, error glint)", "file": "src/ui/motion.hpp",
+      "trigger": "trigger(strength)", "decay": "value *= exp(-rate dt); rate default 8, 6 slow, 12 quick; under 1e-3 goes to 0",
+      "evidence_label": "VERIFIED_IN_REPOSITORY"
+    },
+    {
+      "name": "Shake (refused input)", "file": "src/ui/motion.hpp (inline shake)",
+      "amplitude": 14.0, "hz": 9.0, "formula": "sin(t × hz × 2π) × amplitude × pulse", "evidence_label": "VERIFIED_IN_REPOSITORY"
+    },
+    {
+      "name": "Breathe (idle glow)", "file": "src/ui/motion.hpp (inline breathe)",
+      "period_s": 2.4, "formula": "0.5 - 0.5 cos(2π t / period)", "evidence_label": "VERIFIED_IN_REPOSITORY"
+    },
+    {
+      "name": "Sound pan by x", "file": "src/ui/motion.hpp (inline pan_for_x)",
+      "formula": "clamp((x - 960) / 960, -1, 1) × 0.55", "evidence_label": "VERIFIED_IN_REPOSITORY"
+    },
+    {
+      "name": "Menu entrance stagger", "file": "docs/components/navigation.md (ui::Menu)",
+      "entrance_step_s": 0.018, "rule": "seconds between rows arriving; 0 for none; with reduced_motion the menu fades in without growing from the pointer",
+      "evidence_label": "VERIFIED_IN_REPOSITORY"
+    },
+    {
+      "name": "TabBar indicator glide", "file": "docs/components/navigation.md",
+      "description": "one indicator that glides between tabs; the row scrolls when the tabs are wider than the bounds, with edge_fade default 0.6",
+      "duration_ms": null, "easing": null, "evidence_label": "VERIFIED_IN_REPOSITORY (description only)"
+    },
+    {
+      "name": "Accordion open/close", "file": "docs/COMPONENT_INDEX.md (accordion.hpp)",
+      "description": "content opens and closes with a height spring while the chevron turns",
+      "evidence_label": "VERIFIED_IN_REPOSITORY (description only)"
+    },
+    {
+      "name": "Glass blur pass", "file": "docs/ARCHITECTURE.md (gfx::Renderer)",
+      "description": "when a design wants frosted glass, the frame so far is replayed into a 480×270 target and blurred in four passes, then exposed as the glass texture",
+      "evidence_label": "VERIFIED_IN_REPOSITORY"
+    },
+    {
+      "name": "Page transition, modal, launch, loading", "file": "concepts/*.cpp and components (not read)",
+      "evidence_label": "UNKNOWN"
+    }
+  ]
+}

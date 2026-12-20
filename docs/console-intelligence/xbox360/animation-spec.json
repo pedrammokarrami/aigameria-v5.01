@@ -1,0 +1,47 @@
+{
+  "console": "xbox360",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "animations": [
+    {
+      "id": "xb360.a1", "name": "Boot globe assembly",
+      "trigger": "power on", "start_state": "black", "end_state": "the green globe assembled with the XBOX 360 wordmark",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"],
+      "note": "The project's note calls the boot module its own; no source measured the original."
+    },
+    {
+      "id": "xb360.a2", "name": "Boot hand-over to the dashboard",
+      "trigger": "boot completes", "start_state": "the wordmark", "end_state": "Blades",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "UNKNOWN", "sources": []
+    },
+    {
+      "id": "xb360.a3", "name": "Blade turn",
+      "trigger": "left/right", "start_state": "one blade wide in the centre",
+      "end_state": "the neighbouring blade wide in the centre",
+      "direction": "horizontal (the blades swing on a vertical axis in the project note)",
+      "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"],
+      "note": "The project's own note says its blade turn is a CSS transition and calls Blades animations CSS approximations — so no duration is sourced."
+    },
+    {
+      "id": "xb360.a4", "name": "Selected row accent change",
+      "trigger": "up/down", "start_state": "the previous row in the Xbox green accent",
+      "end_state": "the new row in the green accent with the arrow marker",
+      "direction": "vertical", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"]
+    },
+    {
+      "id": "xb360.a5", "name": "NXE and Metro transitions",
+      "trigger": "dashboard switch (the project's own, APPROXIMATION)",
+      "start_state": "Blades", "end_state": "NXE or Metro",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "UNKNOWN", "sources": [],
+      "note": "The project's switch is an APPROXIMATION; no source shows how the original boots into NXE/Metro or how they animate."
+    }
+  ]
+}

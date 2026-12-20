@@ -1,0 +1,240 @@
+{
+  "console": "ps2",
+  "updated": "2026-12-16",
+  "purpose": "test data for the PS2 prototype in ps2-prototype.json; derived from ps2ui's source read on 2026-12-16",
+  "evidence": "every expectation is VERIFIED as the kit's behaviour; console behaviour INFERRED",
+  "conventions": {
+    "state": "short ids: boot, menu, browser.cards, browser.saves, browser.save, browser.confirm, browser.busy, browser.done, config, config.edit, version",
+    "cursor": "index within the current list (menu: 0 Browser, 1 System Configuration; config: option index; saves: save index; save: 0 Copy, 1 Delete; confirm: 0 Yes, 1 No)",
+    "wait": "a step of {wait_ms} advances time; input during a transition is ignored",
+    "transitions_finish_after": { "scatter": 1100, "contract": 400, "swap": 230, "black": 750, "veil": 400 }
+  },
+  "cases": [
+    {
+      "id": "f01", "name": "boot skip with Enter",
+      "initial": { "state": "boot" },
+      "steps": [
+        { "input": "Enter", "expect": { "state": "menu", "cursor": 0, "leaving": null } }
+      ]
+    },
+    {
+      "id": "f02", "name": "boot skip with Space, or a click anywhere",
+      "initial": { "state": "boot" },
+      "steps": [
+        { "input": "Space", "expect": { "state": "menu", "cursor": 0 } }
+      ]
+    },
+    {
+      "id": "f03", "name": "boot ends by itself",
+      "initial": { "state": "boot" },
+      "steps": [
+        { "timer": "boot_complete", "expect": { "state": "menu", "cursor": 0 } }
+      ]
+    },
+    {
+      "id": "f04", "name": "main menu clamps at both ends",
+      "initial": { "state": "menu", "cursor": 0 },
+      "steps": [
+        { "input": "ArrowDown", "expect": { "state": "menu", "cursor": 1 } },
+        { "input": "ArrowDown", "expect": { "state": "menu", "cursor": 1 } },
+        { "input": "ArrowUp", "expect": { "state": "menu", "cursor": 0 } },
+        { "input": "ArrowUp", "expect": { "state": "menu", "cursor": 0 } }
+      ]
+    },
+    {
+      "id": "f05", "name": "main menu hover moves the cursor",
+      "initial": { "state": "menu", "cursor": 0 },
+      "steps": [
+        { "input": "hover(System Configuration)", "expect": { "state": "menu", "cursor": 1 } }
+      ]
+    },
+    {
+      "id": "f06", "name": "menu → Browser (scatter)",
+      "initial": { "state": "menu", "cursor": 0 },
+      "steps": [
+        { "input": "Enter", "expect": { "leaving": "scatter", "duration_ms": 1100 } },
+        { "input": "Enter", "expect": { "state": "menu", "note": "ignored while leaving" } },
+        { "wait_ms": 1100, "expect": { "state": "browser.cards", "slot": 0, "leaving": null } }
+      ]
+    },
+    {
+      "id": "f07", "name": "menu → Version Information with T, and back (swap)",
+      "initial": { "state": "menu", "cursor": 0 },
+      "steps": [
+        { "input": "T", "expect": { "leaving": "swap", "duration_ms": 230 } },
+        { "wait_ms": 230, "expect": { "state": "version" } },
+        { "input": "Escape", "expect": { "leaving": "swap", "duration_ms": 230 } },
+        { "wait_ms": 230, "expect": { "state": "menu", "cursor": 0 } }
+      ]
+    },
+    {
+      "id": "f08", "name": "menu → System Configuration (contract)",
+      "initial": { "state": "menu", "cursor": 1 },
+      "steps": [
+        { "input": "Enter", "expect": { "leaving": "contract", "duration_ms": 400 } },
+        { "wait_ms": 400, "expect": { "state": "config", "cursor": 0, "editing": null } }
+      ]
+    },
+    {
+      "id": "f09", "name": "System Configuration wraps with 5 options",
+      "initial": { "state": "config", "cursor": 0, "options": 5 },
+      "steps": [
+        { "input": "ArrowUp", "expect": { "cursor": 4 } },
+        { "input": "ArrowDown", "expect": { "cursor": 0 } },
+        { "input": "ArrowDown", "expect": { "cursor": 1 } },
+        { "input": "ArrowDown", "expect": { "cursor": 2 } },
+        { "input": "ArrowDown", "expect": { "cursor": 3 } },
+        { "input": "ArrowDown", "expect": { "cursor": 4 } },
+        { "input": "ArrowDown", "expect": { "cursor": 0 } }
+      ]
+    },
+    {
+      "id": "f10", "name": "Clock Adjustment has no values, so Enter does nothing",
+      "initial": { "state": "config", "cursor": 0, "option": { "id": "clock", "values": null } },
+      "steps": [
+        { "input": "Enter", "expect": { "state": "config", "editing": null } }
+      ]
+    },
+    {
+      "id": "f11", "name": "choose a value and keep it",
+      "initial": { "state": "config", "cursor": 1, "option": { "id": "screen", "values": ["4:3", "Full", "16:9"], "value": "4:3" } },
+      "steps": [
+        { "input": "Enter", "expect": { "editing": 0 } },
+        { "input": "ArrowRight", "expect": { "editing": 1 } },
+        { "input": "ArrowRight", "expect": { "editing": 2 } },
+        { "input": "ArrowRight", "expect": { "editing": 2, "note": "clamped" } },
+        { "input": "Enter", "expect": { "state": "config", "editing": null, "option.value": "16:9" } }
+      ]
+    },
+    {
+      "id": "f12", "name": "cancel editing keeps the old value",
+      "initial": { "state": "config", "cursor": 1, "option": { "id": "screen", "values": ["4:3", "Full", "16:9"], "value": "4:3" } },
+      "steps": [
+        { "input": "Enter", "expect": { "editing": 0 } },
+        { "input": "ArrowRight", "expect": { "editing": 1 } },
+        { "input": "Backspace", "expect": { "state": "config", "editing": null, "option.value": "4:3" } }
+      ]
+    },
+    {
+      "id": "f13", "name": "Back on the option list leaves to the menu (black 750 ms)",
+      "initial": { "state": "config", "cursor": 2, "editing": null },
+      "steps": [
+        { "input": "Escape", "expect": { "leaving": "black", "duration_ms": 750 } },
+        { "wait_ms": 750, "expect": { "state": "menu" } }
+      ]
+    },
+    {
+      "id": "f14", "name": "Browser card picker clamps and opens the saves",
+      "initial": { "state": "browser.cards", "slot": 0, "cards": 2 },
+      "steps": [
+        { "input": "ArrowLeft", "expect": { "slot": 0 } },
+        { "input": "ArrowRight", "expect": { "slot": 1 } },
+        { "input": "ArrowRight", "expect": { "slot": 1 } },
+        { "input": "Enter", "expect": { "veil": true, "duration_ms": 400 } },
+        { "wait_ms": 400, "expect": { "state": "browser.saves", "slot": 1, "cursor": 0 } }
+      ]
+    },
+    {
+      "id": "f15", "name": "Back on the card picker leaves the Browser (black 750 ms)",
+      "initial": { "state": "browser.cards", "slot": 0 },
+      "steps": [
+        { "input": "Escape", "expect": { "leaving": "black", "duration_ms": 750 } },
+        { "wait_ms": 750, "expect": { "state": "menu" } }
+      ]
+    },
+    {
+      "id": "f16", "name": "Save grid of 6 columns: down steps by 6, clamped, right by 1",
+      "initial": { "state": "browser.saves", "cursor": 0, "saves": 7, "columns": 6 },
+      "steps": [
+        { "input": "ArrowDown", "expect": { "cursor": 6 } },
+        { "input": "ArrowDown", "expect": { "cursor": 6, "note": "clamped: 6 + 6 is not < 7" } },
+        { "input": "ArrowUp", "expect": { "cursor": 0 } },
+        { "input": "ArrowUp", "expect": { "cursor": 0, "note": "clamped" } },
+        { "input": "ArrowRight", "expect": { "cursor": 1 } },
+        { "input": "Enter", "expect": { "veil": true, "duration_ms": 400 } },
+        { "wait_ms": 400, "expect": { "state": "browser.save", "cursor": 1 } }
+      ]
+    },
+    {
+      "id": "f17", "name": "Opened save: command focus, confirm copy, Yes, busy, done",
+      "initial": { "state": "browser.saves", "cursor": 0, "saves": 2, "copyable": [true, true] },
+      "steps": [
+        { "input": "Enter", "wait_ms": 400, "expect": { "state": "browser.save", "cmd": 0, "phase": "menu" } },
+        { "input": "ArrowDown", "expect": { "cmd": 1 } },
+        { "input": "ArrowUp", "expect": { "cmd": 0 } },
+        { "input": "Enter", "expect": { "state": "browser.confirm", "confirm_kind": "copy", "answer": 1 } },
+        { "input": "ArrowLeft", "expect": { "answer": 0 } },
+        { "input": "ArrowRight", "expect": { "answer": 1 } },
+        { "input": "ArrowLeft", "expect": { "answer": 0 } },
+        { "input": "Enter", "expect": { "state": "browser.busy" } },
+        { "input": "Enter", "expect": { "state": "browser.busy", "note": "ignored while busy" } },
+        { "wait_ms": 1300, "expect": { "state": "browser.done", "saves_in_target": 1 } },
+        { "wait_ms": 1300, "expect": { "state": "browser.save", "phase": "menu" } }
+      ]
+    },
+    {
+      "id": "f18", "name": "Delete: default answer is No, so Enter cancels",
+      "initial": { "state": "browser.save", "cmd": 1, "phase": "menu", "saves_in_slot": 3 },
+      "steps": [
+        { "input": "Enter", "expect": { "state": "browser.confirm", "confirm_kind": "delete", "answer": 1 } },
+        { "input": "Enter", "expect": { "state": "browser.save", "phase": "menu", "saves_in_slot": 3 } }
+      ]
+    },
+    {
+      "id": "f19", "name": "Delete with Yes: busy, done, veil back to the grid, cursor clamped",
+      "initial": { "state": "browser.save", "cmd": 1, "phase": "menu", "saves_in_slot": 3, "cursor": 2 },
+      "steps": [
+        { "input": "Enter", "expect": { "state": "browser.confirm", "confirm_kind": "delete", "answer": 1 } },
+        { "input": "ArrowLeft", "expect": { "answer": 0 } },
+        { "input": "Enter", "expect": { "state": "browser.busy" } },
+        { "wait_ms": 1300, "expect": { "state": "browser.done", "saves_in_slot": 2 } },
+        { "wait_ms": 1300, "expect": { "veil": true, "duration_ms": 400 } },
+        { "wait_ms": 400, "expect": { "state": "browser.saves", "cursor": 1, "note": "clamped to Math.min(2, 3-1-1)" } }
+      ]
+    },
+    {
+      "id": "f20", "name": "Copy not possible: focus starts on Delete",
+      "initial": { "state": "browser.saves", "cursor": 0, "saves": 1, "copyable": [false] },
+      "steps": [
+        { "input": "Enter", "wait_ms": 400, "expect": { "state": "browser.save", "cmd": 1 } }
+      ]
+    },
+    {
+      "id": "f21", "name": "Copy over a save of the same id asks overwrite",
+      "initial": { "state": "browser.save", "cmd": 0, "copyable": true, "target_has_same_id": true },
+      "steps": [
+        { "input": "Enter", "expect": { "state": "browser.confirm", "confirm_kind": "overwrite", "answer": 1 } },
+        { "input": "Escape", "expect": { "state": "browser.save", "phase": "menu" } }
+      ]
+    },
+    {
+      "id": "f22", "name": "Reduced motion removes every wait",
+      "initial": { "state": "menu", "cursor": 0, "reduced_motion": true },
+      "steps": [
+        { "input": "Enter", "expect": { "state": "browser.cards", "leaving": null } },
+        { "input": "Escape", "expect": { "state": "menu" } }
+      ]
+    },
+    {
+      "id": "f23", "name": "Enter on a focused control is not treated as confirm",
+      "initial": { "state": "browser.cards", "focus": "button" },
+      "steps": [
+        { "input": "Enter on the focused control", "expect": { "state": "browser.cards", "note": "osdKey returns null" } }
+      ]
+    },
+    {
+      "id": "f24", "name": "Modified keys are ignored",
+      "initial": { "state": "menu", "cursor": 0 },
+      "steps": [
+        { "input": "Control+ArrowDown", "expect": { "state": "menu", "cursor": 0 } },
+        { "input": "Meta+Enter", "expect": { "state": "menu", "cursor": 0 } }
+      ]
+    }
+  ],
+  "not_covered_by_this_data": [
+    "gamepad input (no gamepad code in ps2ui)",
+    "sound (ps2ui has no audio)",
+    "the console's own boot duration (~7 s per the author's notes)",
+    "what an opened save shows on entry (the author says not seen in footage)"
+  ]
+}

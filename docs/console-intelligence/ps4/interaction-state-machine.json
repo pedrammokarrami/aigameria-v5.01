@@ -1,0 +1,37 @@
+{
+  "console": "ps4",
+  "updated": "2026-12-16",
+  "independent": true,
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screen_states": ["gate", "home", "home.strip", "details", "whatsnew", "library", "notifications", "settings", "storage", "store", "profile", "quickmenu"],
+  "events": ["ps_button", "left", "right", "up", "down", "confirm", "back", "game_exit"],
+  "transitions": [
+    { "id": "ps4.t1", "from": "gate", "event": "ps_button", "to": "home", "rule": "the PS button passes the gate", "evidence": "INFERRED", "sources": ["S03", "S24"] },
+    { "id": "ps4.t2", "from": "home", "event": "left", "to": "home", "rule": "the selected tile moves left; the row centres it; the strip updates", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps4.t3", "from": "home", "event": "right", "to": "home", "rule": "the selected tile moves right; the row centres it; the strip updates", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps4.t4", "from": "home", "event": "down", "to": "home.strip", "rule": "focus enters the detail/action area", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps4.t5", "from": "home.strip", "event": "up", "to": "home", "rule": "focus returns to the tile row", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps4.t6", "from": "home", "event": "confirm", "to": "details | selected entry", "rule": "Cross opens the selected tile/action", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps4.t7", "from": "home", "event": "ps_button", "to": "quickmenu", "rule": "the PS button opens the Quick Menu over the home", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps4.t8", "from": "quickmenu", "event": "ps_button", "to": "home", "rule": "the Quick Menu closes", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps4.t9", "from": "settings", "event": "confirm_storage", "to": "storage", "rule": "Storage opens from Settings", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps4.t10", "from": "storage", "event": "back", "to": "settings", "rule": "Circle returns to Settings", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps4.t11", "from": "details", "event": "back", "to": "home", "rule": "Circle returns to the home", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps4.t12", "from": "any app or game", "event": "ps_button", "to": "home", "rule": "the PS button shows the home (whether over the app or replacing it is UNKNOWN)", "evidence": "INFERRED", "sources": ["S24"] }
+  ],
+  "modal_states": [
+    { "state": "gate", "note": "the gate covers the home until the PS button; the recreation's auto-open timer is a recreation behaviour", "evidence": "INFERRED", "sources": ["S03"] },
+    { "state": "quickmenu", "note": "the Quick Menu is shown over the home", "evidence": "INFERRED", "sources": ["S24"] }
+  ],
+  "loading_states": [
+    { "state": "tile_spinner", "note": "what a tile shows before its cover loads is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "error_states": [
+    { "state": "store_offline", "note": "how the home shows the store or PSN being unreachable is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "back_navigation": "Circle leaves a page to the previous level; on the home its result is UNKNOWN.",
+  "diagram_mermaid": "stateDiagram-v2\n  [*] --> gate\n  gate --> home : PS button\n  home --> home : left/right (row)\n  home --> home.strip : down\n  home.strip --> home : up\n  home --> details : confirm\n  home --> quickmenu : PS button\n  quickmenu --> home : PS button\n  settings --> storage : Storage\n  storage --> settings : back\n  details --> home : back\n  note right of home : recreation rendering VERIFIED; other screens UNKNOWN"
+}

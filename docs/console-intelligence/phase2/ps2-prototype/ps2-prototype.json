@@ -1,0 +1,114 @@
+{
+  "console": "ps2",
+  "updated": "2026-12-16",
+  "prototype_scope": "documentation and data only — not a running UI; no code in this project was changed",
+  "sources": ["S01", "S24", "S25"],
+  "evidence_legend": {
+    "VERIFIED": "read today in ps2ui's source — the kit's own behaviour, not Sony's",
+    "INFERRED": "the kit's author says console captures; not checked here",
+    "APPROXIMATION": "this project's own choice",
+    "UNKNOWN": "no source read"
+  },
+  "kit": {
+    "repo": "https://github.com/t1mdurden/ps2ui",
+    "licence": "MIT (resolved; see phase2/ps2ui-licence.md)",
+    "files_read": ["src/system/keys.ts", "src/system/region.ts", "src/system/motion.ts", "src/blocks/Dashboard.tsx", "src/blocks/MainMenu.tsx", "src/blocks/MemoryCardBrowser.tsx", "src/blocks/SystemConfiguration.tsx", "src/blocks/VersionInformation.tsx", "research/DESIGN.md", "research/notes/sys-software-findings.md", "README.md", "LICENSE"]
+  },
+  "screens": [
+    { "id": "ps2.boot", "name": "Boot", "evidence": "VERIFIED (kit)", "note": "towers of light, wordmark; click / Enter / Space skips; ends in black by itself" },
+    { "id": "ps2.menu", "name": "Main menu", "items": ["Browser", "System Configuration"], "evidence": "VERIFIED (kit)", "note": "two words; orbit beside the cursor; ↑↓ clamped" },
+    { "id": "ps2.browser.cards", "name": "Browser — card picker", "evidence": "VERIFIED (kit)" },
+    { "id": "ps2.browser.saves", "name": "Browser — save grid", "columns": 6, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2.browser.save", "name": "Browser — opened save", "commands": ["Copy", "Delete"], "evidence": "VERIFIED (kit)" },
+    { "id": "ps2.browser.confirm", "name": "Yes / No dialog", "default_answer": "No", "evidence": "VERIFIED (kit)" },
+    { "id": "ps2.browser.busy", "name": "Busy message", "text": "Copying...  Do not remove memory card devices.", "evidence": "VERIFIED (kit)" },
+    { "id": "ps2.browser.done", "name": "Done message", "text": "Copy completed.", "evidence": "VERIFIED (kit)" },
+    { "id": "ps2.config", "name": "System Configuration", "default_options": [
+      { "id": "clock", "label": "Clock Adjustment", "values": null },
+      { "id": "screen", "label": "Screen Size", "values": ["4:3", "Full", "16:9"], "value": "4:3" },
+      { "id": "optical", "label": "DIGITAL OUT (OPTICAL)", "values": ["On", "Off"], "value": "On" },
+      { "id": "component", "label": "Component Video Out", "values": ["Y Cb/Pb Cr/Pr", "RGB"], "value": "Y Cb/Pb Cr/Pr" },
+      { "id": "language", "label": "Language", "values": ["English", "Français", "Deutsch", "Español", "Italiano", "Nederlands", "Português"], "value": "English" }
+    ], "evidence": "VERIFIED (kit defaults); whether the console exposed the same five is UNKNOWN" },
+    { "id": "ps2.config.edit", "name": "System Configuration — choosing a value", "evidence": "VERIFIED (kit)" },
+    { "id": "ps2.version", "name": "Version Information", "evidence": "VERIFIED (kit)" }
+  ],
+  "keys": [
+    { "input": "ArrowUp", "event": "up", "evidence": "VERIFIED (kit)" },
+    { "input": "ArrowDown", "event": "down", "evidence": "VERIFIED (kit)" },
+    { "input": "ArrowLeft", "event": "left", "evidence": "VERIFIED (kit)" },
+    { "input": "ArrowRight", "event": "right", "evidence": "VERIFIED (kit)" },
+    { "input": "Enter", "event": "confirm", "evidence": "VERIFIED (kit)" },
+    { "input": "Space", "event": "confirm", "evidence": "VERIFIED (kit) — and click anywhere skips the boot" },
+    { "input": "Escape", "event": "back", "evidence": "VERIFIED (kit)" },
+    { "input": "Backspace", "event": "back", "evidence": "VERIFIED (kit)" },
+    { "input": "T", "event": "triangle", "evidence": "VERIFIED (kit) — menu opens Version Information" },
+    { "input": "D", "event": "square", "evidence": "VERIFIED (kit) — mapped, no handler in the read blocks; console use UNKNOWN" },
+    { "input": "Alt/Ctrl/Meta + any", "event": null, "evidence": "VERIFIED (kit) — ignored" },
+    { "input": "Enter/Space on a control", "event": null, "evidence": "VERIFIED (kit) — activates the control, not confirm" }
+  ],
+  "focus": {
+    "ps2.menu": { "items": 2, "wrap": false, "vertical": true },
+    "ps2.browser.cards": { "items": 2, "wrap": false, "horizontal": true },
+    "ps2.browser.saves": { "columns": 6, "wrap": false, "vertical_step": 6, "horizontal_step": 1 },
+    "ps2.browser.save": { "items": 2, "wrap": false, "vertical": true },
+    "ps2.browser.confirm": { "items": 2, "wrap": false, "horizontal": true, "default_index": 1 },
+    "ps2.config": { "items": 5, "wrap": true, "vertical": true },
+    "ps2.config.edit": { "wrap": false, "horizontal": true }
+  },
+  "regions": {
+    "default": { "confirm": "cross", "back": "circle", "date": "yyyy/mm/dd", "time": "HH:MM:SS (24 h)" },
+    "ntsc-j": { "confirm": "circle", "back": "cross", "date": "yyyy/mm/dd", "time": "HH:MM:SS (24 h)" },
+    "pal": { "confirm": "cross", "back": "circle", "date": "dd/mm/yyyy", "time": "HH:MM:SS (24 h)" },
+    "evidence": "VERIFIED (kit region.ts)"
+  },
+  "transitions": [
+    { "id": "ps2-v1", "from": "ps2.boot", "event": "click | confirm", "to": "ps2.menu", "duration_ms": null, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v1b", "from": "ps2.boot", "event": "boot_complete", "to": "ps2.menu", "duration_ms": null, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v2", "from": "ps2.menu", "event": "confirm on Browser", "to": "ps2.browser.cards", "kind": "scatter", "duration_ms": 1100, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v3", "from": "ps2.menu", "event": "confirm on System Configuration", "to": "ps2.config", "kind": "contract", "duration_ms": 400, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v4", "from": "ps2.menu", "event": "triangle", "to": "ps2.version", "kind": "swap", "duration_ms": 230, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v5", "from": "ps2.version", "event": "back", "to": "ps2.menu", "kind": "swap", "duration_ms": 230, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v6", "from": "ps2.config", "event": "back (list)", "to": "ps2.menu", "kind": "black", "duration_ms": 750, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v7", "from": "ps2.browser.cards", "event": "confirm", "to": "ps2.browser.saves", "kind": "veil", "duration_ms": 400, "veil_out_ms": 250, "veil_hold_ms": 150, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v8", "from": "ps2.browser.saves", "event": "confirm", "to": "ps2.browser.save", "kind": "veil", "duration_ms": 400, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v9", "from": "ps2.browser.save", "event": "back (command phase)", "to": "ps2.browser.saves", "kind": "veil", "duration_ms": 400, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v10", "from": "ps2.browser.saves", "event": "back", "to": "ps2.browser.cards", "kind": "veil", "duration_ms": 400, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v11", "from": "ps2.browser.cards", "event": "back", "to": "ps2.menu", "kind": "black", "duration_ms": 750, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v12", "from": "ps2.browser.save", "event": "confirm on Delete", "to": "ps2.browser.confirm", "confirm_kind": "delete", "duration_ms": null, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v13", "from": "ps2.browser.save", "event": "confirm on Copy (target has no same id)", "to": "ps2.browser.confirm", "confirm_kind": "copy", "duration_ms": null, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v14", "from": "ps2.browser.save", "event": "confirm on Copy (target has same id)", "to": "ps2.browser.confirm", "confirm_kind": "overwrite", "duration_ms": null, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v15", "from": "ps2.browser.confirm", "event": "back | confirm on No", "to": "ps2.browser.save", "duration_ms": null, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v16", "from": "ps2.browser.confirm", "event": "confirm on Yes", "to": "ps2.browser.busy", "duration_ms": null, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v17", "from": "ps2.browser.busy", "event": "timer", "to": "ps2.browser.done", "duration_ms": 1300, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v18", "from": "ps2.browser.done", "event": "timer (delete)", "to": "ps2.browser.saves", "duration_ms": 1300, "followed_by": "veil 400", "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v19", "from": "ps2.browser.done", "event": "timer (copy)", "to": "ps2.browser.save", "duration_ms": 1300, "evidence": "VERIFIED (kit)" },
+    { "id": "ps2-v20", "from": "ps2.config", "event": "confirm (option has values)", "to": "ps2.config.edit", "duration_ms": 267, "evidence": "VERIFIED (kit) — 267 ms is DESIGN.md's text flip" },
+    { "id": "ps2-v21", "from": "ps2.config.edit", "event": "confirm | back", "to": "ps2.config", "duration_ms": null, "evidence": "VERIFIED (kit)" }
+  ],
+  "input_lock": {
+    "rule": "input is ignored while a screen transition runs (leaving), while the Browser veil shows, and while busy or done",
+    "evidence": "VERIFIED (kit)"
+  },
+  "reduced_motion": {
+    "rule": "prefers-reduced-motion or PS2Provider reducedMotion skips every exit and veil",
+    "evidence": "VERIFIED (kit)"
+  },
+  "sounds": {
+    "kit_has_audio": false,
+    "original_content": "UNKNOWN",
+    "project_synthesised_cue": "APPROXIMATION (console-boot/sound.js)",
+    "evidence": "VERIFIED (no audio code in the files read)"
+  },
+  "gamepad": {
+    "in_kit": false,
+    "note": "no gamepad code read in ps2ui; the pad's buttons map to the OsdKey events",
+    "evidence": "VERIFIED (not found) / UNKNOWN (console mapping)"
+  },
+  "conflicts_with_phase1": [
+    { "topic": "main menu layout", "phase2": "two words (Browser, System Configuration) with an orbit of lights", "phase1": "icon row", "status": "UNRESOLVED" },
+    { "topic": "save list layout", "phase2": "6-column grid (COLS = 6)", "phase1": "vertical list", "status": "UNRESOLVED" }
+  ],
+  "fixtures": "phase2/ps2-prototype/ps2-fixtures.json",
+  "mermaid": "stateDiagram-v2\n  [*] --> boot\n  boot --> menu : click / Enter / Space, or boot ends\n  menu --> browser_cards : Browser (scatter 1100 ms)\n  menu --> config : System Configuration (contract 400 ms)\n  menu --> version : T (swap 230 ms)\n  version --> menu : back (swap 230 ms)\n  config --> config_edit : Enter on option with values\n  config_edit --> config : Enter keep / Back cancel\n  config --> menu : back (black 750 ms)\n  browser_cards --> browser_saves : Enter (veil 400 ms)\n  browser_saves --> browser_save : Enter (veil)\n  browser_save --> browser_saves : Back (veil)\n  browser_saves --> browser_cards : Back (veil)\n  browser_cards --> menu : Back (black 750 ms)\n  browser_save --> confirm : Enter on Delete / Copy\n  confirm --> browser_save : Back / No\n  confirm --> busy : Yes\n  busy --> done : 1300 ms\n  done --> browser_saves : delete (1300 ms + veil)\n  done --> browser_save : copy (1300 ms)"
+}

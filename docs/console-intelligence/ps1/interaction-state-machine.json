@@ -1,0 +1,29 @@
+{
+  "console": "ps1",
+  "updated": "2026-12-16",
+  "independent": true,
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screen_states": ["boot", "mainmenu", "cdplayer", "cdaudio", "memorycard"],
+  "events": ["startup_end", "up", "down", "left", "right", "confirm", "back"],
+  "transitions": [
+    { "id": "ps1.t1", "from": "boot", "event": "startup_end", "to": "mainmenu", "rule": "startup finishes with no disc in the drive", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps1.t2", "from": "mainmenu", "event": "down", "to": "mainmenu", "rule": "selection moves to the next row of MAIN MENU", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps1.t3", "from": "mainmenu", "event": "right", "to": "mainmenu.panel", "rule": "focus enters the panel of the selected row", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps1.t4", "from": "mainmenu", "event": "confirm", "to": "cdplayer|memorycard", "rule": "the selected row's screen opens", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps1.t5", "from": "cdplayer|memorycard", "event": "back", "to": "mainmenu", "rule": "Back leaves the open screen", "evidence": "INFERRED", "sources": ["S24"] }
+  ],
+  "modal_states": [
+    { "state": "boot", "note": "the startup is not modal in the input sense here; skipping it is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "loading_states": [
+    { "state": "disc_read", "note": "whether a disc read shows any progress or wait indication is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "error_states": [
+    { "state": "no_disc", "note": "no disc reaches the browser; any explicit message on that path is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "back_navigation": "Back exits a screen or panel to the previous level; on the main menu its result is UNKNOWN.",
+  "diagram_mermaid": "stateDiagram-v2\n  [*] --> boot\n  boot --> mainmenu : startup ends, no disc\n  boot --> UNKNOWN_disc_boot : disc present\n  mainmenu --> mainmenu : up/down (rows)\n  mainmenu --> mainmenu : right (panel focus)\n  mainmenu --> cdplayer : confirm on CD player\n  mainmenu --> memorycard : confirm on Memory card\n  cdplayer --> mainmenu : back\n  memorycard --> mainmenu : back\n  cdplayer --> cdaudio : audio disc (UNKNOWN trigger)\n  cdaudio --> cdplayer : UNKNOWN\n  note right of boot : all lines INFERRED unless UNKNOWN"
+}

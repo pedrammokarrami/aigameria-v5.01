@@ -1,0 +1,86 @@
+{
+  "schema": "aigameria.ps5.design-profile.v1",
+  "generated": "2026-12-16",
+  "status": "proposal only — no renderer in this project reads it yet",
+  "target_console": "ps5",
+  "labels": ["VERIFIED_IN_REPOSITORY", "CLAIMED_BY_AUTHOR", "INFERRED", "APPROXIMATION", "UNKNOWN"],
+  "sources": {
+    "visual": "A: arisqz/PS5-GameLauncher (AGPL-3.0), reference only",
+    "behaviour": "B: ArkSama/ps5-homebrew-ui / mihawk-99/PS5_VKHomebrewUI (GPL-3.0-or-later), reference only",
+    "rejected": "no code or asset from either repository may be copied"
+  },
+  "screens": [
+    { "id": "ps5.welcome", "name": "Welcome", "evidence_label": "CLAIMED_BY_AUTHOR", "from": "A (README)", "slots": ["scene", "user-row"] },
+    { "id": "ps5.users", "name": "User Selection", "evidence_label": "INFERRED", "from": "A (README user row) + B (ProfilePicker)", "slots": ["user-grid"] },
+    { "id": "ps5.home", "name": "Home", "evidence_label": "CLAIMED_BY_AUTHOR", "from": "A (README)", "slots": ["topbar", "carousel", "selected-strip", "activity-cards"] },
+    { "id": "ps5.library", "name": "Library", "evidence_label": "CLAIMED_BY_AUTHOR", "from": "A (README)", "slots": ["tabs", "grid"] },
+    { "id": "ps5.quickmenu", "name": "Quick Menu", "evidence_label": "CLAIMED_BY_AUTHOR", "from": "A (README)", "slots": ["card-row", "panels"] },
+    { "id": "ps5.settings", "name": "Settings", "evidence_label": "CLAIMED_BY_AUTHOR", "from": "A (README)", "slots": ["left-nav", "pane"] },
+    { "id": "ps5.overlay", "name": "In-game Overlay", "evidence_label": "CLAIMED_BY_AUTHOR", "from": "A (README)", "slots": ["quickmenu", "close-game"] },
+    { "id": "ps5.boot", "name": "Boot", "evidence_label": "VERIFIED_IN_REPOSITORY", "from": "A (views/boot.js, ui/coldboot.js) + B (Launch Sequence design)", "slots": ["splash"] },
+    { "id": "ps5.store", "name": "Store", "evidence_label": "VERIFIED_IN_REPOSITORY", "from": "A (views/store.js) — not a PS5 store claim", "slots": ["banner", "grid"] },
+    { "id": "ps5.storage", "name": "Storage", "evidence_label": "CLAIMED_BY_AUTHOR", "from": "A (README Settings › Storage)", "slots": ["drive-bar", "list"] }
+  ],
+  "navigation": {
+    "inputs": {
+      "keyboard": { "ArrowUp/Down/Left/Right": "up/down/left/right", "Enter/NumpadEnter": "confirm", "Escape/Backspace": "back", "Home/F1": "quickmenu", "Q/E": "tab", "S": "search", "F11": "fullscreen", "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "A renderer/js/input.js + README" },
+      "gamepad": { "dpad_or_left_stick": "up/down/left/right", "A_or_Cross": "confirm", "B_or_Circle": "back", "Options_or_Menu": "options", "Guide_or_PS": "quickmenu", "L1_or_R1_or_LB_or_RB": "tab", "evidence_label": "CLAIMED_BY_AUTHOR", "source": "A README Controls" },
+      "pad_kind_prompts": { "values": ["xbox", "ps"], "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "A input.js" },
+      "stick_deadzone": { "kind": "radial", "value": null, "evidence_label": "UNKNOWN", "source": "B ARCHITECTURE (value not read)" }
+    },
+    "wrap_defaults": {
+      "list": { "value": false, "evidence_label": "UNKNOWN", "note": "B: ListView wrap not read; the PS5's own wrap unknown" },
+      "tabs": { "value": false, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "B TabBar default" },
+      "sidenav": { "value": false, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "B SideNav default" },
+      "page_dots": { "value": true, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "B PageDots default" },
+      "context_menu": { "value": true, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "B Menu default" }
+    },
+    "back": { "behaviour": "back event: leaves the screen or cancels an edit; refused at an end without wrap", "evidence_label": "VERIFIED_IN_REPOSITORY" },
+    "quickmenu": { "reachable_from": ["home", "library", "a running game"], "trigger": "Guide/PS or Home/F1", "evidence_label": "CLAIMED_BY_AUTHOR" }
+  },
+  "focus": {
+    "structure": "focused vs selected are separate states (A: .focused and .sel; B: focus vs current)",
+    "evidence_label": "VERIFIED_IN_REPOSITORY",
+    "ring_animation": {
+      "from_a": {
+        "shape": "a ring (line) + an area glow", "colour_table": [[204, 255, 255], [199, 227, 255], [229, 229, 255], [187, 196, 237], [235, 199, 223], [255, 223, 191], [255, 204, 204]],
+        "noise_hz": 0.25, "shimmer_period_s": 5, "tone_spline": [[0, 0], [0.2, 0.25], [0.9, 0.9], [1, 1]],
+        "note": "claimed to come from PS5 firmware disassembly — do not reuse as cleared material",
+        "evidence_label": "CLAIMED_BY_AUTHOR"
+      },
+      "from_b": {
+        "type": "spring", "omega_rect": 18, "omega_color": 5, "omega_scroll": 14,
+        "pulse_decay_rate": 8, "shake": { "amplitude_px": 14, "hz": 9 }, "breathe_period_s": 2.4,
+        "evidence_label": "VERIFIED_IN_REPOSITORY"
+      }
+    },
+    "arrival_flash": { "duration_ms": 300, "fade_tau_s": 0.14, "evidence_label": "CLAIMED_BY_AUTHOR", "source": "A focusfx.js" },
+    "press": { "shrink_rem": 0.6, "in_ms": 300, "out_ms": 600, "area": 0.15, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "A focusfx.js" },
+    "press_stretch": { "delay_ms": 33, "grow_px": 80, "max_scale": 1.2, "duration_ms": 300, "evidence_label": "CLAIMED_BY_AUTHOR", "source": "A focusfx.js" },
+    "reduced_motion": { "rule": "springs snap; a Menu fades in without growing; the project's reduced motion setting also applies", "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "B navigation.md + this project's settings" }
+  },
+  "motion": {
+    "model": "springs (no invented durations)",
+    "spring_omega": { "rectangle": 18, "colour": 5, "scroll": 14, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "B motion.hpp" },
+    "stagger": { "menu_rows_s": 0.018, "evidence_label": "VERIFIED_IN_REPOSITORY", "source": "B navigation.md" },
+    "durations_from_a": {
+      "focus_in_ms": 300, "focus_in_delay_ms": 100, "back_from_menu_ms": 180, "from_scale": 1.04, "move_curve_p": 5, "show_curve_p": 10,
+      "evidence_label": "CLAIMED_BY_AUTHOR", "note": "provenance claimed as PS5 videos/firmware"
+    },
+    "unknown": ["page transition", "cover expansion", "modal", "quick menu opening", "toast", "boot timing"]
+  },
+  "audio": {
+    "evidence_label": "UNKNOWN",
+    "rule": "this project's synthesised cues only; no sound from either repository (B's sounds are of UNKNOWN licence)"
+  },
+  "components": {
+    "list": ["carousel", "tile", "focus-ring", "focus-group", "quick-menu", "sheet", "settings-form", "nav-rail", "tabs", "toast-stack", "dialog", "notification-center", "profile-picker", "storage-bar", "sidebar"],
+    "source_names": { "note": "names taken from B's component index; the implementations are this project's own", "evidence_label": "VERIFIED_IN_REPOSITORY" }
+  },
+  "asset_references": {
+    "usable": [],
+    "note": "all art and sound are generated by this project (cover-art.js, console-boot/sound.js); no asset from A or B is listed"
+  },
+  "confidence": "the whole profile is a proposal (APPROXIMATION) built from read sources; every entry keeps its own label",
+  "unknown_screens": ["ps5.network-settings", "ps5.display-settings (beyond a brightness panel)", "ps5.control-center (bottom bar)", "ps5.game-launch (as the console shows it)"]
+}

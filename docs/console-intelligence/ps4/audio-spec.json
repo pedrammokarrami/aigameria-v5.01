@@ -1,0 +1,38 @@
+{
+  "console": "ps4",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "autoplay_rule": "No original PS4 recording is held. The Ps4-UI recreation ships mp3 console recordings that its own licence does NOT cover, so they may not be used as evidence or copied. Everything a frontend plays is a synthesised approximation (the project's own chord per console, S25). Starting after the first interaction and never overlapping are the project's rules, not PS4 facts.",
+  "original_recordings_held": false,
+  "events": [
+    {
+      "id": "ps4.aud1", "event": "startup / home sound",
+      "when": "power on and the home appears", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false,
+      "note": "Existence inferred; contents (notes, length) UNKNOWN. The licenced recordings in S03 are not usable."
+    },
+    {
+      "id": "ps4.aud2", "event": "menu move",
+      "when": "selection moves along the row", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false
+    },
+    {
+      "id": "ps4.aud3", "event": "select / confirm",
+      "when": "a tile or action is confirmed", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false
+    },
+    {
+      "id": "ps4.aud4", "event": "back / cancel",
+      "when": "Circle leaves a page", "kind": "unknown",
+      "sources": [], "evidence": "UNKNOWN", "original_recording_available_here": false
+    },
+    {
+      "id": "ps4.aud5", "event": "Quick Menu open",
+      "when": "the PS button opens the Quick Menu", "kind": "unknown",
+      "sources": [], "evidence": "UNKNOWN", "original_recording_available_here": false
+    }
+  ]
+}

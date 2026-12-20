@@ -1,0 +1,41 @@
+{
+  "console": "ps1",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "autoplay_rule": "No original audio recording is held in this project. Any sound a frontend plays is a synthesised approximation built with the Web Audio API, clearly labelled as not original. Starting only after the first user interaction and never overlapping are the project's own rules (S25), not PS1 facts.",
+  "original_recordings_held": false,
+  "events": [
+    {
+      "id": "ps1.aud1", "event": "startup sound",
+      "when": "power on, during the boot sequence",
+      "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED",
+      "original_recording_available_here": false,
+      "note": "That the console plays a startup sound is inferred; its content (notes, length, timbre) is UNKNOWN."
+    },
+    {
+      "id": "ps1.aud2", "event": "menu move",
+      "when": "selection changes row",
+      "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED",
+      "original_recording_available_here": false
+    },
+    {
+      "id": "ps1.aud3", "event": "select / confirm",
+      "when": "a row is confirmed",
+      "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED",
+      "original_recording_available_here": false
+    },
+    {
+      "id": "ps1.aud4", "event": "back / cancel sound",
+      "when": "Back leaves a screen",
+      "kind": "unknown",
+      "sources": [], "evidence": "UNKNOWN",
+      "original_recording_available_here": false
+    }
+  ]
+}

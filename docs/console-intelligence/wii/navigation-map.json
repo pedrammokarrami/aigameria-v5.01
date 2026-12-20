@@ -1,0 +1,45 @@
+{
+  "console": "wii",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "axes": {
+    "channel_grid": { "axis": "two-dimensional grid; d-pad moves the focus tile by tile", "evidence": "INFERRED", "sources": ["S24"] },
+    "pointer": { "axis": "free aim at tiles", "evidence": "INFERRED", "sources": ["S24"] },
+    "screen_menus": { "axis": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  },
+  "focus_rules": [
+    { "rule": "The hand pointer rests on the focused tile and the focused tile takes a bright frame.", "evidence": "INFERRED", "sources": ["S24"] },
+    { "rule": "Whether the pointer's position or the focused tile is the selection model (one or both) is UNKNOWN.", "evidence": "UNKNOWN", "sources": [] },
+    { "rule": "Whether the focus wraps at the grid edges is UNKNOWN.", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "edges": [
+    { "from": "wii.health", "event": "notice_dismissed", "to": "wii.menu", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "wii.menu", "event": "dpad_or_pointer", "to": "the focused channel tile", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "wii.menu", "event": "a_or_enter_or_click", "to": "the focused channel", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "wii.menu", "event": "b_or_back", "to": "UNKNOWN (B on the Channel menu)", "evidence": "UNKNOWN", "sources": [] },
+    { "from": "channel", "event": "back", "to": "wii.menu", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "wii.options", "event": "confirm_view_settings", "to": "wii.settings", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "wii.settings", "event": "select_data_management", "to": "wii.data", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "wii.data", "event": "back", "to": "wii.settings", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "wii.settings", "event": "back", "to": "wii.options", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "wii.options", "event": "back", "to": "wii.menu", "evidence": "INFERRED", "sources": ["S24"] }
+  ],
+  "back_behaviour": {
+    "behaviour": "B backs out of a channel/screen to the Channel menu; what B does on the Channel menu itself is UNKNOWN.",
+    "evidence": "INFERRED",
+    "sources": ["S24"]
+  },
+  "home_return": {
+    "behaviour": "The Wii Remote's Home button exists (S24); what it shows in a game or channel, and whether it is the return path to the Channel menu, is UNKNOWN.",
+    "evidence": "UNKNOWN",
+    "sources": []
+  },
+  "wrap_behaviour": {
+    "behaviour": "Whether the grid focus wraps at its edges is UNKNOWN.",
+    "evidence": "UNKNOWN",
+    "sources": []
+  }
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIGAMERIA — Console UI selector</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #06070a; color: #e9ecf3; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; overflow: hidden; }
+
+  .cs-shell { position: fixed; inset: 0; display: flex; flex-direction: column; }
+
+  .cs-top {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 18px 22px 10px;
+  }
+  .cs-brand { font-size: 13px; letter-spacing: .32em; text-transform: uppercase; color: #9fb0c8; }
+  .cs-tv { margin-left: 10px; font-size: 11px; letter-spacing: .08em; color: #9fc6f5; text-decoration: none; border-bottom: 1px solid rgba(120,190,255,.35); }
+  .cs-tv:hover, .cs-tv:focus-visible { outline: none; color: #d7e9ff; }
+  .cs-note { font-size: 11px; color: #6f7d92; }
+
+  .cs-grid {
+    flex: 1; min-height: 0; overflow: auto; padding: 6px 22px 24px;
+    display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    align-content: start;
+  }
+
+  .cs-card {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 148px; padding: 16px 16px 14px;
+    border: 1px solid rgba(140, 170, 220, .22);
+    border-radius: 14px;
+    background:
+      radial-gradient(120% 120% at 0% 0%, rgba(70, 110, 190, .18), transparent 55%),
+      linear-gradient(180deg, #111620 0%, #0a0d13 100%);
+    color: inherit; text-align: left; cursor: pointer;
+    font: inherit;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .cs-card:hover, .cs-card:focus-visible { outline: none; border-color: rgba(120, 190, 255, .65); transform: translateY(-2px); }
+  .cs-card h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: .01em; }
+  .cs-card p { margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: #8b99ad; }
+  .cs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .cs-tag { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; border: 1px solid rgba(140, 170, 220, .28); color: #b9c6da; }
+  .cs-tag.is-ready { border-color: rgba(110, 220, 160, .55); color: #9be7bf; }
+  .cs-tag.is-own { border-color: rgba(230, 200, 120, .5); color: #eddcae; }
+  .cs-tag.is-gap { border-color: rgba(230, 120, 120, .45); color: #efb3b3; }
+
+  .cs-frame { position: fixed; inset: 0; background: #000; display: none; flex-direction: column; }
+  .cs-frame.is-open { display: flex; }
+  .cs-bar {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: #0b0e14; border-bottom: 1px solid rgba(140, 170, 220, .18);
+  }
+  .cs-bar strong { font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+  .cs-bar span { font-size: 11px; color: #8493a8; }
+  .cs-back {
+    background: rgba(120, 190, 255, .12); border: 1px solid rgba(120, 190, 255, .4); color: #dbe9fb;
+    border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 12px; cursor: pointer;
+  }
+  .cs-back:hover, .cs-back:focus-visible { outline: none; background: rgba(120, 190, 255, .22); }
+  .cs-open { margin-left: auto; font-size: 12px; color: #9fc6f5; text-decoration: none; border-bottom: 1px solid rgba(120,190,255,.35); padding-bottom: 1px; }
+  .cs-open:hover, .cs-open:focus-visible { outline: none; color: #d7e9ff; }
+  .cs-frame iframe { flex: 1; width: 100%; border: 0; background: #000; }
+
+  @media (max-width: 620px) {
+    .cs-top { padding: 14px 14px 8px; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .cs-grid { padding: 4px 14px 18px; grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="cs-shell">
+  <header class="cs-top">
+    <div class="cs-brand">Aigameria · console interfaces <a class="cs-tv" href="./console-tv.html">Console TV ↗</a></div>
+    <div class="cs-note">Ready repository demos, shown in their own frame · Esc returns here</div>
+  </header>
+  <main class="cs-grid" id="csGrid" aria-label="Console interfaces"></main>
+</div>
+
+<div class="cs-frame" id="csFrame" aria-hidden="true">
+  <div class="cs-bar">
+    <button class="cs-back" id="csBack" type="button">‹ Selector</button>
+    <strong id="csTitle">—</strong>
+    <span id="csSource">—</span>
+    <a class="cs-open" id="csOpen" href="about:blank" target="_blank" rel="noopener">Open ↗</a>
+  </div>
+  <iframe id="csView" title="Console interface" allow="gamepad; fullscreen" allowfullscreen></iframe>
+</div>
+
+<script>
+// Each entry opens a ready source. "ready" = that repository's published demo
+// (verified in Phase 1/2 audits). "own" = this project's existing console
+// environment, used where the repository has no usable demo or licence.
+const CONSOLES = [
+  {
+    id: "ps1", name: "PlayStation", title: "PlayStation · PS1",
+    src: "./console.html",
+    note: "No usable PS1 repository demo (JavascriptPS1 is an emulator; PS1_Startup_Remake is unlicensed). Opens this project's own PS1 environment.",
+    tags: [["own", "project environment"], ["gap", "no repo demo"]]
+  },
+  {
+    id: "ps2", name: "PlayStation 2",
+    href: "./ps2.html",
+    src: "./console-selector.html",
+    note: "t1mdurden/ps2ui — MIT clean-room kit (licence resolved in Phase 2). Opens the fullscreen PS2 console (ps2.html) around its own Next build at /ps2ui/.",
+    tags: [["ready", "fullscreen integration"], ["", "MIT"]]
+  },
+  {
+    id: "ps3", name: "PlayStation 3",
+    src: "https://thegammasqueeze.github.io/xmb-web/",
+    note: "TheGammaSqueeze/xmb-web — canvas XMB recreation, demo verified (no licence; shown via its own hosted page, not copied).",
+    tags: [["ready", "ready demo"], ["gap", "no licence"]]
+  },
+  {
+    id: "ps4", name: "PlayStation 4",
+    src: "https://d4v1-sudo.github.io/Ps4-UI/",
+    note: "d4v1-sudo/Ps4-UI — MIT code, demo verified. Its font, artwork and mp3s are not covered by MIT.",
+    tags: [["ready", "ready demo"], ["", "MIT code"]]
+  },
+  {
+    id: "ps5", name: "PlayStation 5",
+    src: "./console.html",
+    note: "arisqz/PS5-GameLauncher is AGPL-3.0 and a Windows/Tauri app. Opens this project's own PS5 environment.",
+    tags: [["own", "project environment"], ["gap", "no web repo"]]
+  },
+  {
+    id: "xbox360", name: "Xbox 360",
+    src: "./console.html",
+    note: "ZivvoZ/dashx360 is Windows C# with no licence; xenia-dashboard has no demo and excludes its NXE assets; 360css is chrome only. Opens this project's own Xbox 360 environment.",
+    tags: [["own", "project environment"], ["gap", "no repo demo"]]
+  },
+  {
+    id: "wii", name: "Nintendo Wii",
+    src: "https://zuvv.github.io/WiiMenu/",
+    note: "Preview only. zuvv/WiiMenu has no licence, so its code cannot be copied; danintosh/Wii-Menu-HTML is MIT code but ships Nintendo-like assets (main.ttf, bgm.wav, channel PNGs) whose origin its README never states, so they are not imported.",
+    tags: [["own", "preview · hosted"], ["gap", "no licence / asset gap"]]
+  }
+];
+
+const grid = document.getElementById("csGrid");
+const frame = document.getElementById("csFrame");
+const view = document.getElementById("csView");
+const title = document.getElementById("csTitle");
+const source = document.getElementById("csSource");
+const back = document.getElementById("csBack");
+
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+for (const c of CONSOLES) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "cs-card";
+  b.dataset.console = c.id;
+  b.innerHTML =
+    "<div><h2>" + esc(c.title || c.name) + "</h2><p>" + esc(c.note) + "</p></div>" +
+    '<div class="cs-tags">' + c.tags.map(([cls, text]) => '<span class="cs-tag ' + (cls ? "is-" + cls : "") + '">' + esc(text) + "</span>").join("") + "</div>";
+  b.addEventListener("click", () => open(c));
+  grid.appendChild(b);
+}
+
+function open(c) {
+  if (c.href) { location.href = c.href; return; }
+  title.textContent = c.title || c.name;
+  source.textContent = c.src;
+  document.getElementById("csOpen").href = c.src;
+  view.src = c.src;
+  frame.classList.add("is-open");
+  frame.setAttribute("aria-hidden", "false");
+  back.focus();
+}
+
+function close() {
+  frame.classList.remove("is-open");
+  frame.setAttribute("aria-hidden", "true");
+  view.src = "about:blank";
+  const card = grid.querySelector('[data-console="' + lastId + '"]');
+  if (card) card.focus();
+}
+
+let lastId = "";
+document.addEventListener("click", (e) => {
+  const t = e.target.closest && e.target.closest(".cs-card");
+  if (t) lastId = t.dataset.console;
+}, true);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && frame.classList.contains("is-open")) { e.preventDefault(); close(); }
+});
+back.addEventListener("click", close);
+</script>
+</body>
+</html>

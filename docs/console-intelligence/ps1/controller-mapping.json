@@ -1,0 +1,86 @@
+{
+  "console": "ps1",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "controller_name": "PlayStation controller (DualShock came later as hardware — see version-differences.md)",
+  "buttons": [
+    {
+      "button": "D-pad (Up/Down)",
+      "primary_action": "walk the rows of the current column or panel",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps1.mainmenu", "behaviour": "moves selection between CD player and Memory card", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [
+        { "screen": "ps1.cdplayer", "behaviour": "moves between disc rows", "evidence": "INFERRED", "sources": ["S24"] },
+        { "screen": "ps1.memorycard", "behaviour": "moves between save rows", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "D-pad (Left/Right)",
+      "primary_action": "cross between the menu column and the panel; inside a panel, across its columns (UNKNOWN)",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps1.mainmenu", "behaviour": "moves focus from the column into the panel of the selected row", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "Cross (confirm / start)",
+      "primary_action": "confirm the selected row, opening its screen or starting the disc",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps1.mainmenu", "behaviour": "opens the selected row's screen", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [
+        { "screen": "ps1.cdplayer", "behaviour": "starts the disc; whether it asks for confirmation is UNKNOWN", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "Circle (cancel)",
+      "primary_action": "UNKNOWN whether Circle cancels on this generation",
+      "secondary_action": null,
+      "context_dependent": [],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "UNKNOWN",
+      "sources": []
+    },
+    {
+      "button": "Triangle (back / options)",
+      "primary_action": "back out of the panel or an open screen",
+      "secondary_action": "UNKNOWN (the project's earlier note calls it 'crosses/Enter selects, triangle/Esc backs out'; an options menu on Triangle is not evidenced for PS1)",
+      "context_dependent": [
+        { "screen": "ps1.mainmenu", "behaviour": "returns focus from the panel to the column (UNKNOWN if it does anything on the column)", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [
+        { "screen": "ps1.cdplayer", "behaviour": "returns to ps1.mainmenu", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "Start / Select",
+      "primary_action": "UNKNOWN in the browser",
+      "secondary_action": null,
+      "context_dependent": [],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "UNKNOWN",
+      "sources": []
+    }
+  ]
+}

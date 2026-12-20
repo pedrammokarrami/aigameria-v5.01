@@ -1,0 +1,45 @@
+{
+  "console": "ps4",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "axes": {
+    "tile_row": { "axis": "horizontal (left/right), selected tile centred", "evidence": "INFERRED", "sources": ["S24"] },
+    "tile_row_to_strip": { "axis": "vertical (down enters the detail/action area)", "evidence": "INFERRED", "sources": ["S24"] },
+    "settings_list": { "axis": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  },
+  "focus_rules": [
+    { "rule": "The selected tile is raised and ringed; the selected game's title and meta show below the row.", "evidence": "INFERRED", "sources": ["S24"] },
+    { "rule": "The selected tile is centred as the row moves.", "evidence": "INFERRED", "sources": ["S24"] },
+    { "rule": "Whether focus can leave the row upward to the header is UNKNOWN.", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "edges": [
+    { "from": "ps4.gate", "event": "ps_button", "to": "ps4.home", "evidence": "INFERRED", "sources": ["S03", "S24"] },
+    { "from": "ps4.home", "event": "left_right", "to": "the tile row", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps4.home", "event": "down", "to": "the detail/action strip", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps4.home", "event": "confirm", "to": "ps4.details | the selected entry", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps4.home", "event": "ps_button", "to": "ps4.quickmenu", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps4.quickmenu", "event": "ps_button_or_back", "to": "ps4.home", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps4.settings", "event": "confirm_storage", "to": "ps4.storage", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps4.settings", "event": "back", "to": "ps4.home", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps4.storage", "event": "back", "to": "ps4.settings", "evidence": "INFERRED", "sources": ["S24"] },
+    { "from": "ps4.details", "event": "back", "to": "ps4.home", "evidence": "INFERRED", "sources": ["S24"] }
+  ],
+  "back_behaviour": {
+    "behaviour": "Circle leaves the detail page, Settings or Storage to the previous level; what Circle does on the home itself is UNKNOWN.",
+    "evidence": "INFERRED",
+    "sources": ["S24"]
+  },
+  "home_return": {
+    "behaviour": "The PS button opens the Quick Menu over the home and shows the home from a game or app; the exact behaviour from within Settings is UNKNOWN.",
+    "evidence": "INFERRED",
+    "sources": ["S24"]
+  },
+  "wrap_behaviour": {
+    "behaviour": "Whether the tile row wraps at its ends is UNKNOWN.",
+    "evidence": "UNKNOWN",
+    "sources": []
+  }
+}

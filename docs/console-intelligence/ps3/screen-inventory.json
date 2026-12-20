@@ -1,0 +1,242 @@
+{
+  "console": "ps3",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screens": [
+    {
+      "id": "ps3.boot",
+      "name": "Startup",
+      "parent": null,
+      "children": ["ps3.xmb.home"],
+      "purpose": "Power-on: the `PlayStation 3` wordmark, then the wave rises into the XMB.",
+      "ui_elements": [
+        { "element": "PlayStation 3 wordmark", "placement": "UNKNOWN", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "wave background rising", "placement": "full screen", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "boot duration, skip control, sound", "placement": "n/a", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "skip the startup", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "entry_conditions": "Power on.",
+      "exit_conditions": "XMB shown.",
+      "transitions": [
+        { "to": "ps3.xmb.home", "trigger": "boot completes", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps3.xmb.home",
+      "name": "XMB home",
+      "parent": "ps3.boot",
+      "children": ["ps3.xmb.submenu", "ps3.game.item", "ps3.settings", "ps3.users", "ps3.photo", "ps3.music", "ps3.video", "ps3.network", "ps3.game.search"],
+      "purpose": "The XrossMediaBar: categories in a horizontal row, the active category's items in a vertical column beneath it, and the info area top right.",
+      "ui_elements": [
+        { "element": "horizontal category row: Users, Settings, Photo, Music, Video, TV/Video services, Game, Network, PlayStation Network, Friends", "placement": "across the frame", "evidence": "VERIFIED (category list from the official manual listing, S22); layout INFERRED (S23)", "sources": ["S22", "S23"] },
+        { "element": "vertical item column for the active category", "placement": "beneath the active category", "evidence": "INFERRED", "sources": ["S23", "S24"] },
+        { "element": "wave background", "placement": "full screen behind", "evidence": "INFERRED", "sources": ["S12", "S13", "S24"] },
+        { "element": "info area: avatar, online friends, text chat, messages, date/time, activity indicator, What's New (when signed in to PSN)", "placement": "top right", "evidence": "INFERRED (AI-written summary, LOW)", "sources": ["S23"] },
+        { "element": "selected item enlarged/glowing (the XMB cursor)", "placement": "in the column", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "category icons themselves", "placement": "category row", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "move the category row", "input": "left/right", "result": "the active column changes; the row slides so the active column stays at the focus", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] },
+        { "action": "walk the active column", "input": "up/down", "result": "selection moves among the category's items", "evidence": "INFERRED", "sources": ["S23", "S24"] },
+        { "action": "open the selected item", "input": "Cross", "result": "the item's screen or submenu", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] },
+        { "action": "cancel / stop", "input": "Circle", "result": "UNKNOWN (the summary says cancel/stop, not what it reaches)", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] },
+        { "action": "open an options / control menu", "input": "Triangle", "result": "an options or control menu", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] },
+        { "action": "show the XMB", "input": "PS button", "result": "the XMB is shown (from a game or another screen)", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] }
+      ],
+      "entry_conditions": "Boot completes, or the PS button shows the XMB.",
+      "exit_conditions": "An item is opened; another category is selected.",
+      "transitions": [
+        { "to": "ps3.game.item", "trigger": "Cross on a game", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps3.settings", "trigger": "left/right to Settings, Cross on a settings item", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps3.users", "trigger": "left/right to Users", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps3.xmb.submenu", "trigger": "Triangle on an item (LOW summary) or opening a non-game item", "evidence": "INFERRED", "sources": ["S23", "S24"] },
+        { "to": "ps3.game.search", "trigger": "UNKNOWN (search exists; trigger not sourced)", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "sources": ["S12", "S13", "S22", "S23", "S24"],
+      "confidence": "INFERRED",
+      "note": "Category names VERIFIED (S22); structure INFERRED from a LOW-reliability summary."
+    },
+    {
+      "id": "ps3.xmb.submenu",
+      "name": "XMB options / submenu panel",
+      "parent": "ps3.xmb.home",
+      "children": [],
+      "purpose": "A submenu or options panel opened over the XMB for the selected item.",
+      "ui_elements": [
+        { "element": "panel with the item's options", "placement": "UNKNOWN", "evidence": "INFERRED", "sources": ["S23", "S24"] },
+        { "element": "option rows and their wording", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "choose an option", "input": "Cross / up / down", "result": "UNKNOWN (per option)", "evidence": "UNKNOWN", "sources": [] },
+        { "action": "close the panel", "input": "Circle / Back", "result": "ps3.xmb.home", "evidence": "INFERRED", "sources": ["S23", "S24"] }
+      ],
+      "entry_conditions": "Triangle on an item (LOW summary) or opening a non-game item (S24).",
+      "exit_conditions": "Back to the column.",
+      "transitions": [
+        { "to": "ps3.xmb.home", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S23", "S24"],
+      "confidence": "INFERRED",
+      "note": "Whether the Triangle options menu and the non-game submenu are the same panel is UNKNOWN."
+    },
+    {
+      "id": "ps3.game.item",
+      "name": "Game item (game column)",
+      "parent": "ps3.xmb.home",
+      "children": [],
+      "purpose": "The Game category's column holds the console's own library; choosing a game opens its screen.",
+      "ui_elements": [
+        { "element": "game rows in the Game column", "placement": "column", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "game details fields (which fields, layout)", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "open a game", "input": "Cross", "result": "the game starts (out of scope for the UI shell; mock player used by the project)", "evidence": "INFERRED", "sources": ["S23"] },
+        { "action": "return to the XMB", "input": "PS button", "result": "ps3.xmb.home", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] }
+      ],
+      "entry_conditions": "Game category selected with a game in the column.",
+      "exit_conditions": "Game opened or another category selected.",
+      "transitions": [
+        { "to": "ps3.xmb.home", "trigger": "PS button", "evidence": "INFERRED (LOW summary)", "sources": ["S23"] }
+      ],
+      "sources": ["S23", "S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps3.game.search",
+      "name": "Game search",
+      "parent": "ps3.xmb.home",
+      "children": [],
+      "purpose": "A search for games from the Game category.",
+      "ui_elements": [
+        { "element": "search field and results", "placement": "UNKNOWN", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "keyboard / on-screen keyboard behaviour", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "type and search", "input": "keyboard / on-screen keyboard", "result": "UNKNOWN (result list, focus behaviour)", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "entry_conditions": "UNKNOWN (the trigger for search is not sourced).",
+      "exit_conditions": "UNKNOWN",
+      "transitions": [],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN",
+      "note": "The project's earlier note names 'Game: Search + games' as inferred; no source read here shows it."
+    },
+    {
+      "id": "ps3.settings",
+      "name": "Settings",
+      "parent": "ps3.xmb.home",
+      "children": [],
+      "purpose": "The Settings category: display, sound and system settings submenus.",
+      "ui_elements": [
+        { "element": "settings items (display, sound, system settings)", "placement": "column", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "setting values and value controls", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "change a setting", "input": "UNKNOWN", "result": "UNKNOWN (a simulated panel in this project is labelled so)", "evidence": "UNKNOWN", "sources": [] },
+        { "action": "back", "input": "Circle", "result": "ps3.xmb.home", "evidence": "INFERRED", "sources": ["S23"] }
+      ],
+      "entry_conditions": "Settings category selected.",
+      "exit_conditions": "Another category selected.",
+      "transitions": [
+        { "to": "ps3.xmb.home", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S22", "S23", "S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps3.users",
+      "name": "Users",
+      "parent": "ps3.xmb.home",
+      "children": [],
+      "purpose": "The Users category: the console's user profiles.",
+      "ui_elements": [
+        { "element": "user profile item and avatar", "placement": "column", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "profile editing screens", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "choose or edit a profile", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "entry_conditions": "Users category selected.",
+      "exit_conditions": "Back to the XMB.",
+      "transitions": [],
+      "sources": ["S22", "S24"],
+      "confidence": "INFERRED",
+      "note": "The project's Users profile name field (S25) is this project's own APPROXIMATION, not evidenced as the console's flow."
+    },
+    {
+      "id": "ps3.photo",
+      "name": "Photo",
+      "parent": "ps3.xmb.home",
+      "children": [],
+      "purpose": "The Photo category (the console's photos and slideshows).",
+      "ui_elements": [
+        { "element": "photo column items", "placement": "column", "evidence": "INFERRED", "sources": ["S22"] },
+        { "element": "viewer / slideshow behaviour", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [{ "action": "open a photo item", "input": "Cross", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Photo category selected.",
+      "exit_conditions": "Another category selected.",
+      "transitions": [],
+      "sources": ["S22"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps3.music",
+      "name": "Music",
+      "parent": "ps3.xmb.home",
+      "children": [],
+      "purpose": "The Music category (the console's music playback).",
+      "ui_elements": [
+        { "element": "music column items", "placement": "column", "evidence": "INFERRED", "sources": ["S22"] },
+        { "element": "player controls", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [{ "action": "play music", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Music category selected.",
+      "exit_conditions": "Another category selected.",
+      "transitions": [],
+      "sources": ["S22"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps3.video",
+      "name": "Video",
+      "parent": "ps3.xmb.home",
+      "children": [],
+      "purpose": "The Video category (the console's videos).",
+      "ui_elements": [
+        { "element": "video column items", "placement": "column", "evidence": "INFERRED", "sources": ["S22"] },
+        { "element": "playback controls", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [{ "action": "play a video", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Video category selected.",
+      "exit_conditions": "Another category selected.",
+      "transitions": [],
+      "sources": ["S22"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps3.network",
+      "name": "Network, PlayStation Network and Friends",
+      "parent": "ps3.xmb.home",
+      "children": [],
+      "purpose": "The console's online categories (Network, PlayStation Network, Friends) and their items.",
+      "ui_elements": [
+        { "element": "category entries as three separate categories in the row", "placement": "category row", "evidence": "VERIFIED (names from the manual listing, S22); layout INFERRED", "sources": ["S22", "S23"] },
+        { "element": "network item lists", "placement": "column", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [{ "action": "open a network item", "input": "Cross", "result": "UNKNOWN (no online service is implemented or implied by this project)", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Network category selected.",
+      "exit_conditions": "Another category selected.",
+      "transitions": [],
+      "sources": ["S22"],
+      "confidence": "UNKNOWN"
+    }
+  ]
+}

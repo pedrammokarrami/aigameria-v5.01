@@ -1,0 +1,36 @@
+{
+  "console": "ps3",
+  "updated": "2026-12-16",
+  "independent": true,
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screen_states": ["boot", "xmb.home", "xmb.submenu", "game.item", "game.search", "settings", "users", "photo", "music", "video", "network"],
+  "events": ["boot_end", "left", "right", "up", "down", "confirm", "cancel", "triangle_options", "ps_button"],
+  "transitions": [
+    { "id": "ps3.t1", "from": "boot", "event": "boot_end", "to": "xmb.home", "rule": "the wave rises into the XMB", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps3.t2", "from": "xmb.home", "event": "left", "to": "xmb.home", "rule": "the category row moves one category left; the active column slides to the focus", "evidence": "INFERRED", "sources": ["S23"] },
+    { "id": "ps3.t3", "from": "xmb.home", "event": "right", "to": "xmb.home", "rule": "the category row moves one category right", "evidence": "INFERRED", "sources": ["S23"] },
+    { "id": "ps3.t4", "from": "xmb.home", "event": "up", "to": "xmb.home", "rule": "selection moves up the active column", "evidence": "INFERRED", "sources": ["S23", "S24"] },
+    { "id": "ps3.t5", "from": "xmb.home", "event": "down", "to": "xmb.home", "rule": "selection moves down the active column", "evidence": "INFERRED", "sources": ["S23", "S24"] },
+    { "id": "ps3.t6", "from": "xmb.home", "event": "confirm", "to": "the selected item's screen or submenu", "rule": "Cross opens the selected item", "evidence": "INFERRED", "sources": ["S23"] },
+    { "id": "ps3.t7", "from": "xmb.home", "event": "triangle_options", "to": "xmb.submenu", "rule": "Triangle opens an options or control menu", "evidence": "INFERRED", "sources": ["S23"] },
+    { "id": "ps3.t8", "from": "xmb.submenu", "event": "cancel", "to": "xmb.home", "rule": "the panel closes", "evidence": "INFERRED", "sources": ["S24"] },
+    { "id": "ps3.t9", "from": "xmb.home", "event": "cancel", "to": "UNKNOWN", "rule": "the summary says Circle cancels/stops but does not say what it reaches on the home", "evidence": "UNKNOWN", "sources": [] },
+    { "id": "ps3.t10", "from": "any screen", "event": "ps_button", "to": "xmb.home", "rule": "the PS button shows the XMB", "evidence": "INFERRED", "sources": ["S23"] }
+  ],
+  "modal_states": [
+    { "state": "xmb.submenu", "note": "the options/submenu panel renders over the XMB; whether it is modal is UNKNOWN", "evidence": "INFERRED", "sources": ["S24"] },
+    { "state": "boot", "note": "the startup blocks input until it ends; skipping is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "loading_states": [
+    { "state": "network_items", "note": "any loading state in the Network/PSN/Friends categories is UNKNOWN and no online service is implied", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "error_states": [
+    { "state": "no_network", "note": "how the XMB shows a disconnected network is UNKNOWN", "evidence": "UNKNOWN", "sources": [] },
+    { "state": "no_media", "note": "how Empty Photo/Music/Video categories look is UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+  ],
+  "back_navigation": "Circle cancels/stops (S23, LOW) and the project's PS3 module uses it to leave a submenu; on the home its result is UNKNOWN.",
+  "diagram_mermaid": "stateDiagram-v2\n  [*] --> boot\n  boot --> xmb_home : boot ends\n  xmb_home --> xmb_home : left/right (categories), up/down (items)\n  xmb_home --> xmb_submenu : triangle (options) / non-game item\n  xmb_home --> selected_item_screen : confirm\n  xmb_submenu --> xmb_home : cancel\n  selected_item_screen --> xmb_home : PS button\n  xmb_home --> UNKNOWN : circle\n  note right of xmb_home : category list VERIFIED; layout and keys INFERRED (summary LOW)"
+}

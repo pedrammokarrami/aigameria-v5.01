@@ -1,0 +1,57 @@
+{
+  "console": "ps2",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "animations": [
+    {
+      "id": "ps2.a1", "name": "Boot cube drift",
+      "trigger": "power on", "start_state": "translucent cubes drifting over a deep blue ground",
+      "end_state": "PlayStation 2 wordmark, then the browser",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": true,
+      "evidence": "INFERRED", "sources": ["S01", "S24"],
+      "note": "Continuous drift is recorded as inferred; speed, direction and duration are UNKNOWN."
+    },
+    {
+      "id": "ps2.a2", "name": "Boot hand-over to the browser",
+      "trigger": "boot completes", "start_state": "boot screen", "end_state": "browser",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "UNKNOWN", "sources": []
+    },
+    {
+      "id": "ps2.a3", "name": "Icon lift on selection",
+      "trigger": "selection lands on an icon", "start_state": "icon at rest", "end_state": "icon lifted",
+      "direction": "upwards", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"]
+    },
+    {
+      "id": "ps2.a4", "name": "Disc row focus (bright border and glow)",
+      "trigger": "selection lands on a disc row", "start_state": "row at rest", "end_state": "row with the bright border/glow",
+      "direction": "n/a", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"]
+    },
+    {
+      "id": "ps2.a5", "name": "Screen change fade",
+      "trigger": "opening or closing a screen (System Configuration, Version Information, memory card)",
+      "start_state": "one screen", "end_state": "the next screen",
+      "direction": "n/a", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"],
+      "note": "The project's earlier note calls it a fade with an inferred timing; no duration is sourced."
+    },
+    {
+      "id": "ps2.a6", "name": "Background motion behind the browser (if any)",
+      "trigger": "n/a", "start_state": "the blue ground", "end_state": "n/a",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": null,
+      "evidence": "INFERRED", "sources": ["S01"],
+      "note": "The ps2ui recreation models floating data cubes; whether the original browser kept a moving background is UNKNOWN."
+    },
+    {
+      "id": "ps2.a7", "name": "Memory card open",
+      "trigger": "opening the card's save list", "start_state": "browser with the card entry", "end_state": "save list",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "UNKNOWN", "sources": []
+    }
+  ]
+}

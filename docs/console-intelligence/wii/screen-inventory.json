@@ -1,0 +1,209 @@
+{
+  "console": "wii",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screens": [
+    {
+      "id": "wii.health",
+      "name": "Health and safety notice",
+      "parent": null,
+      "children": ["wii.menu"],
+      "purpose": "A health and safety notice shown at startup before the Channel menu.",
+      "ui_elements": [
+        { "element": "health and safety notice", "placement": "full screen", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "notice wording and buttons", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "continue to the Channel menu", "input": "UNKNOWN (A is the family convention)", "result": "wii.menu", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Power on.",
+      "exit_conditions": "The notice is dismissed.",
+      "transitions": [
+        { "to": "wii.menu", "trigger": "notice dismissed", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "wii.menu",
+      "name": "Channel menu (Wii Menu)",
+      "parent": "wii.health",
+      "children": ["wii.disc", "wii.mii", "wii.photo", "wii.shop", "wii.board", "wii.options", "wii.game"],
+      "purpose": "The home: a grid of rounded channel tiles on a pale, faintly checkered ground with a top bar and two round corner buttons.",
+      "ui_elements": [
+        { "element": "4x3 grid of rounded channel tiles (project note; the recreation's grid shape is VERIFIED as rendered)", "placement": "centre", "evidence": "INFERRED", "sources": ["S10", "S24"] },
+        { "element": "top bar: Wii left, clock and date, Mii right", "placement": "top bar", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "clock and date", "placement": "top bar", "evidence": "VERIFIED (a recreation demo showed a live clock) / INFERRED (the original)", "sources": ["S10", "S24"] },
+        { "element": "round corner buttons: Wii Options and Message Board", "placement": "corner", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "hand pointer resting on the focused tile; focused tile takes a bright frame", "placement": "n/a", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "channels: Disc Channel, Mii Channel, Photo Channel, Wii Shop Channel, game channels", "placement": "grid", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "channels Photo, Forecast, News and Wii Shop as it rendered in the recreation", "placement": "grid", "evidence": "VERIFIED (what rendered in a recreation demo)", "sources": ["S10"] },
+        { "element": "weather/forecast and news channels on the original", "placement": "grid", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "move the focus", "input": "d-pad tile by tile, or pointer", "result": "the focused tile's frame and hand pointer follow", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "open a channel", "input": "A or Enter (or pointer click)", "result": "the channel opens", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "open Wii Options", "input": "select the round Wii Options button", "result": "wii.options", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "open Message Board", "input": "select the round Message Board button", "result": "wii.board", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Health notice dismissed, or Back from a channel.",
+      "exit_conditions": "A channel, Wii Options or the Message Board opens.",
+      "transitions": [
+        { "to": "wii.disc", "trigger": "select Disc Channel", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "wii.mii", "trigger": "select Mii Channel", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "wii.photo", "trigger": "select Photo Channel", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "wii.shop", "trigger": "select Wii Shop Channel", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "wii.options", "trigger": "select the Wii Options button", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "wii.board", "trigger": "select the Message Board button", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S10", "S24"],
+      "confidence": "INFERRED",
+      "note": "A recreation demo rendered the grid (S10); the original's grid, top bar and channels are INFERRED from S24."
+    },
+    {
+      "id": "wii.disc",
+      "name": "Disc Channel",
+      "parent": "wii.menu",
+      "children": [],
+      "purpose": "The channel for the disc in the drive.",
+      "ui_elements": [
+        { "element": "disc channel tile and its open view", "placement": "UNKNOWN", "evidence": "INFERRED (existence) / UNKNOWN (layout)", "sources": ["S24"] }
+      ],
+      "actions": [
+        { "action": "start the disc", "input": "A or Enter", "result": "the disc's game starts (out of scope; the project's mock player used)", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "A disc is in the drive (how an empty drive is shown is UNKNOWN).",
+      "exit_conditions": "Back to the Channel menu.",
+      "transitions": [{ "to": "wii.menu", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "wii.mii",
+      "name": "Mii Channel",
+      "parent": "wii.menu",
+      "children": [],
+      "purpose": "The Mii editor / plaza channel (recorded as an existing channel name).",
+      "ui_elements": [{ "element": "Mii Plaza and editor", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Select Mii Channel on the Channel menu.",
+      "exit_conditions": "Back to the Channel menu.",
+      "transitions": [{ "to": "wii.menu", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN",
+      "note": "The channel is named in S24; its screen is not evidenced and is recorded as a gap."
+    },
+    {
+      "id": "wii.photo",
+      "name": "Photo Channel",
+      "parent": "wii.menu",
+      "children": [],
+      "purpose": "The photo viewing / editing channel.",
+      "ui_elements": [{ "element": "photo grid / viewer / editor", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Select Photo Channel on the Channel menu.",
+      "exit_conditions": "Back to the Channel menu.",
+      "transitions": [{ "to": "wii.menu", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN"
+    },
+    {
+      "id": "wii.shop",
+      "name": "Wii Shop Channel",
+      "parent": "wii.menu",
+      "children": [],
+      "purpose": "The (closed) Wii Shop Channel. It closed in 2019 and no online service may be implied.",
+      "ui_elements": [{ "element": "shop screen (closed status must be carried)", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN (must not imply any purchase or online service works)", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Select Wii Shop Channel on the Channel menu.",
+      "exit_conditions": "Back to the Channel menu.",
+      "transitions": [{ "to": "wii.menu", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S10", "S24"],
+      "confidence": "UNKNOWN",
+      "note": "The channel name is VERIFIED in a recreation demo and in S24; the closure is recorded in S24. A representation must state the closed status (S24)."
+    },
+    {
+      "id": "wii.board",
+      "name": "Message Board",
+      "parent": "wii.menu",
+      "children": [],
+      "purpose": "The console's message board, opened from the round corner button.",
+      "ui_elements": [{ "element": "message list", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Select the round Message Board button.",
+      "exit_conditions": "Back to the Channel menu.",
+      "transitions": [{ "to": "wii.menu", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN"
+    },
+    {
+      "id": "wii.options",
+      "name": "Wii Options",
+      "parent": "wii.menu",
+      "children": ["wii.settings"],
+      "purpose": "The options screen opened from the round Wii Options button, leading to Wii Settings.",
+      "ui_elements": [{ "element": "options entries (Wii Settings and others: UNKNOWN)", "placement": "screen", "evidence": "INFERRED (existence) / UNKNOWN (contents)", "sources": ["S24"] }],
+      "actions": [
+        { "action": "open Wii Settings", "input": "select Wii Settings", "result": "wii.settings", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Select the round Wii Options button.",
+      "exit_conditions": "Back to the Channel menu.",
+      "transitions": [
+        { "to": "wii.settings", "trigger": "select Wii Settings", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "wii.menu", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "wii.settings",
+      "name": "Wii Settings",
+      "parent": "wii.options",
+      "children": ["wii.data"],
+      "purpose": "The system settings (display, sound, storage) reached through Wii Options.",
+      "ui_elements": [{ "element": "settings pages (display, sound, storage)", "placement": "UNKNOWN", "evidence": "INFERRED (names) / UNKNOWN (pages)", "sources": ["S24"] }],
+      "actions": [
+        { "action": "open Data Management", "input": "UNKNOWN", "result": "wii.data", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Wii Options → Wii Settings.",
+      "exit_conditions": "Back to Wii Options.",
+      "transitions": [
+        { "to": "wii.data", "trigger": "select Data Management", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "wii.options", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "wii.data",
+      "name": "Data Management",
+      "parent": "wii.settings",
+      "children": [],
+      "purpose": "Channel and save data management under Wii Settings.",
+      "ui_elements": [{ "element": "channel and save data lists", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN (whether saves/channels can be deleted or moved from here)", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Wii Settings → Data Management.",
+      "exit_conditions": "Back to Wii Settings.",
+      "transitions": [{ "to": "wii.settings", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN"
+    },
+    {
+      "id": "wii.game",
+      "name": "Game channel (opened)",
+      "parent": "wii.menu",
+      "children": [],
+      "purpose": "A channel opened from its tile: each disc/game channel opens its game.",
+      "ui_elements": [{ "element": "the game's own screen", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "start / close the game", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "A channel opened from the Channel menu.",
+      "exit_conditions": "Return to the Channel menu (how: UNKNOWN — whether a Home button returns to the Channel menu).",
+      "transitions": [],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN"
+    }
+  ]
+}

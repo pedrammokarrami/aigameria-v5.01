@@ -1,0 +1,51 @@
+{
+  "console": "ps4",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "animations": [
+    {
+      "id": "ps4.a1", "name": "Gate → home reveal",
+      "trigger": "PS button on the gate", "start_state": "the gate", "end_state": "the home",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "UNKNOWN", "sources": [],
+      "note": "The recreation removes the gate after a key/timer; the original's transition is not evidenced."
+    },
+    {
+      "id": "ps4.a2", "name": "Tile row scroll (selected tile centred)",
+      "trigger": "left/right on the home", "start_state": "the previous selection centred",
+      "end_state": "the new selection centred", "direction": "horizontal",
+      "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"],
+      "note": "Recorded as a smooth scroll of the row; duration and easing UNKNOWN."
+    },
+    {
+      "id": "ps4.a3", "name": "Selected tile lift",
+      "trigger": "selection lands on a tile", "start_state": "tile in the row", "end_state": "tile raised and ringed",
+      "direction": "upwards", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"]
+    },
+    {
+      "id": "ps4.a4", "name": "Details strip update",
+      "trigger": "selection changes", "start_state": "the previous game's title/meta/actions",
+      "end_state": "the new game's title/meta/actions", "direction": "UNKNOWN",
+      "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"]
+    },
+    {
+      "id": "ps4.a5", "name": "Quick Menu opening",
+      "trigger": "PS button", "start_state": "the home", "end_state": "the Quick Menu over the home",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED (existence) / UNKNOWN (motion)", "sources": ["S24"]
+    },
+    {
+      "id": "ps4.a6", "name": "Background motion (if any)",
+      "trigger": "n/a", "start_state": "n/a", "end_state": "n/a",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": null,
+      "evidence": "UNKNOWN", "sources": [],
+      "note": "Whether the PS4 home has a moving background (and what it is) is not evidenced in the sources read."
+    }
+  ]
+}

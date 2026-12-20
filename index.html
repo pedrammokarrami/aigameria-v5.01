@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIGAMERIA — Console Wall</title>
+  <!--
+    This repository is a monorepo: the page itself is apps/web/index.html and
+    its console wall is apps/web/console.html (README.md, "Run each app on its
+    own"). The deployment workflow builds the public site from site/hub and
+    copies apps/web to /ai/; this file is not sent by it. It exists so the
+    static page can be opened from the repository root (for a preview) with one
+    click, and it forwards to the actual entrypoint.
+  -->
+  <meta http-equiv="refresh" content="0; url=./apps/web/console.html">
+  <style>
+    html, body { margin: 0; height: 100%; background: #050912; color: #dbe9fb; font-family: "Helvetica Neue", Arial, sans-serif; }
+    main { min-height: 100%; display: grid; place-items: center; padding: 24px; text-align: center; }
+    a { color: #6fd4ff; }
+    p { max-width: 34em; line-height: 1.5; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Opening the AIGAMERIA console wall… <a href="./apps/web/console.html">Open the console wall</a> if nothing happens.</p>
+  </main>
+</body>
+</html>

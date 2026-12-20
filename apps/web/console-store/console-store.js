@@ -4,7 +4,7 @@
 // catalog adapter, mounts that platform's store, and routes the Store item,
 // the keys and the pad to it.
 
-import { loadStore, storeKindFor } from '../game-library/store-adapter.js';
+import { loadStore, storeKindFor, brandTitleFor } from '../game-library/store-adapter.js';
 import {
   loadConsoleSounds,
   playEvent as playConsoleSound,
@@ -16,12 +16,16 @@ import { createNintendoEshop } from './nintendo-eshop.js';
 import { createSteamStore } from './steam-store.js';
 import { createSegaLegacy } from './sega-legacy.js';
 
+// SEGA, Atari and every historical platform keep the same catalogue layout,
+// each under its own manufacturer's name — never another company's.
 const STORES = {
   playstation: createPlayStationStore,
   xbox: createXboxStore,
   nintendo: createNintendoEshop,
   steam: createSteamStore,
   sega: createSegaLegacy,
+  atari: createSegaLegacy,
+  legacy: createSegaLegacy,
 };
 
 export function createConsoleStore({ host, entry, games, covers, onOpen, onClose, onDetails, onPlay }) {
@@ -83,6 +87,7 @@ export function createConsoleStore({ host, entry, games, covers, onOpen, onClose
       root: shell,
       entry,
       catalog,
+      brandTitle: brandTitleFor(entry),
       onClose: () => close(),
       onDetails: (game) => {
         close(false);

@@ -3,7 +3,8 @@
 // with a rail of consoles switched left and right. Enter jumps straight into
 // that console with the game pre-selected; Esc closes it.
 
-import { recentIds, playedAt, gameById } from '../game-library/library.js';
+import { recentIds, playedAt } from '../game-library/library.js';
+import { findGame } from '../game-library/catalog-source.js';
 import { coverFor } from '../game-library/cover-art.js';
 import { escapeHtml, glyphFor } from '../console-catalog/logos.js';
 
@@ -105,7 +106,7 @@ export function createWallHistory({ root, catalog, entries, canOpen, onPick }) {
       for (let index = 0; index < ids.length; index += 1) {
         let game = null;
         try {
-          game = await gameById(entry.id, ids[index]);
+          game = await findGame(entry, ids[index]);
         } catch (error) {
           game = null;
         }

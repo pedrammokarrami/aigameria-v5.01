@@ -1,0 +1,52 @@
+{
+  "console": "ps3",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "animations": [
+    {
+      "id": "ps3.a1", "name": "XMB wave",
+      "trigger": "XMB shown (after boot, and behind every category)", "start_state": "wave across the full screen",
+      "end_state": "wave, moving", "direction": "UNKNOWN",
+      "duration_ms": null, "easing": null, "continuous": true,
+      "evidence": "INFERRED", "sources": ["S12", "S13", "S24"],
+      "note": "The wave's existence and continuous motion are inferred; its speed, shape and colour changes are UNKNOWN. A canvas recreation (S12) draws it on stacked canvases but is unlicensed and not measured."
+    },
+    {
+      "id": "ps3.a2", "name": "Category row slide",
+      "trigger": "left/right changes the category", "start_state": "the previous category at the focus",
+      "end_state": "the new category at the focus, its column beneath",
+      "direction": "horizontal", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S23", "S24"],
+      "note": "The row slides so the active column stays at the focus (S23); duration and easing UNKNOWN."
+    },
+    {
+      "id": "ps3.a3", "name": "XMB cursor (active item)",
+      "trigger": "selection moves within the column", "start_state": "the previous item at rest",
+      "end_state": "the new item enlarged and glowing",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"]
+    },
+    {
+      "id": "ps3.a4", "name": "Submenu panel opening",
+      "trigger": "Triangle options menu or opening a non-game item", "start_state": "the column", "end_state": "the panel shown",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "UNKNOWN", "sources": [],
+      "note": "The project's own PS3 module uses a branch-in animation (S25, APPROXIMATION), not an evidenced original."
+    },
+    {
+      "id": "ps3.a5", "name": "Boot to XMB (wave rises)",
+      "trigger": "boot completes", "start_state": "PlayStation 3 wordmark", "end_state": "the wave and XMB",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"]
+    },
+    {
+      "id": "ps3.a6", "name": "Screen hand-over to a game or app",
+      "trigger": "Cross on a game", "start_state": "the Game column", "end_state": "the game screen",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "UNKNOWN", "sources": []
+    }
+  ]
+}

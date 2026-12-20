@@ -65,3 +65,34 @@ jobs:
           echo 'every console sound module parses'
       - name: The sound library manifest, files and fallbacks
         run: node --test tests/console-sound-library.test.mjs
+
+  console-catalog:
+    name: the console and games catalog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Every catalog module parses
+        run: |
+          set -euo pipefail
+          for file in \
+            apps/web/game-library/platforms.js \
+            apps/web/game-library/catalog-integrity.js \
+            apps/web/game-library/genres.js \
+            apps/web/game-library/store-adapter.js \
+            apps/web/game-library/catalog-source.js \
+            apps/web/console-catalog/makers.js \
+            apps/web/console-themes/app.js \
+            apps/web/console-themes/wall.js \
+            apps/web/console-themes/wall-search.js \
+            apps/web/console-themes/wall-history.js \
+            apps/web/console-themes/wall-favourites.js \
+            apps/web/console-store/console-store.js \
+            apps/web/console-store/sega-legacy.js; do
+            node --check "$file"
+          done
+          echo 'every catalog module parses'
+      - name: The 53 consoles, the stores and the game catalog
+        run: node --test tests/console-catalog.test.mjs

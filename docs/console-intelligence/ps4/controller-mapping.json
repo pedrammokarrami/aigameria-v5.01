@@ -1,0 +1,94 @@
+{
+  "console": "ps4",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "controller_name": "DualShock 4 (D-pad, Cross, Circle, PS button; the Share button and touchpad are UNKNOWN for the home in the sources read)",
+  "buttons": [
+    {
+      "button": "D-pad (Left/Right)",
+      "primary_action": "move along the tile row with the selected tile centred",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps4.home", "behaviour": "moves the row selection; the strip's title/meta updates", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S03", "S24"],
+      "note": "The recreation demo's row navigation was recorded in phase 1 (S03); the original's wrap and speed are UNKNOWN."
+    },
+    {
+      "button": "D-pad (Up/Down)",
+      "primary_action": "down enters the detail/action strip; up returns to the row",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps4.home", "behaviour": "down enters the detail/action area", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "Cross (✕)",
+      "primary_action": "open the selected tile or item",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps4.home", "behaviour": "opens the game or the selected entry", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "Circle (○)",
+      "primary_action": "back out to the previous level",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps4.details", "behaviour": "returns to the home", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "PS button",
+      "primary_action": "open the Quick Menu over the home; show the home from a game or app",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps4.gate", "behaviour": "enters the home (the recreation's gate reads 'Press PS button or space')", "evidence": "INFERRED", "sources": ["S03", "S24"] },
+        { "screen": "ps4.home", "behaviour": "opens the Quick Menu", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S03", "S24"],
+      "note": "A long-press or hold behaviour (e.g. power options) is UNKNOWN."
+    },
+    {
+      "button": "Touchpad",
+      "primary_action": "UNKNOWN in the home",
+      "secondary_action": null,
+      "context_dependent": [],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "UNKNOWN",
+      "sources": []
+    },
+    {
+      "button": "Share / Options",
+      "primary_action": "UNKNOWN in the home",
+      "secondary_action": null,
+      "context_dependent": [],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "UNKNOWN",
+      "sources": []
+    }
+  ]
+}

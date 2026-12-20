@@ -1,0 +1,179 @@
+{
+  "console": "xbox360",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screens": [
+    {
+      "id": "xb360.boot",
+      "name": "Startup",
+      "parent": null,
+      "children": ["xb360.blades.home", "xb360.nxe.home", "xb360.metro.home"],
+      "purpose": "Power on: the green globe assembles and the `XBOX 360` wordmark appears, then the dashboard.",
+      "ui_elements": [
+        { "element": "green globe assembling", "placement": "UNKNOWN", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "XBOX 360 wordmark", "placement": "UNKNOWN", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "boot duration, skip, sound", "placement": "n/a", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "skip the boot", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "entry_conditions": "Power on.",
+      "exit_conditions": "The dashboard appears.",
+      "transitions": [
+        { "to": "xb360.blades.home", "trigger": "boot completes (Blades is the target dashboard)", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "xb360.blades.home",
+      "name": "Blades dashboard",
+      "parent": "xb360.boot",
+      "children": ["xb360.system.blade", "xb360.media.blade"],
+      "purpose": "The 2005 dashboard: the active blade wide in the centre, the other blades as narrow vertical tabs either side, and the open blade's vertical list of large rows.",
+      "ui_elements": [
+        { "element": "active blade wide in the centre", "placement": "centre", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "other blades as narrow vertical tabs with vertical labels", "placement": "either side", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "open blade's vertical list of large rows", "placement": "centre", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "Xbox green active tab and selected row; arrow marker on the selected row", "placement": "n/a", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "blade set: Xbox Live, Games, Media, System (four documented blades)", "placement": "row", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "a fifth Marketplace blade (the project's own addition)", "placement": "row", "evidence": "INFERRED (recorded as an inferred addition in S24)", "sources": ["S24"] },
+        { "element": "per-blade row lists beyond those named", "placement": "n/a", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "turn blades", "input": "left/right", "result": "the next blade becomes the wide centre blade", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "walk the open blade's rows", "input": "up/down", "result": "selection moves among the rows", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "open the selected row", "input": "Cross (A)", "result": "the row's action or screen", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "switch dashboard", "input": "Tab or Y (per the project's note)", "result": "NXE or Metro", "evidence": "APPROXIMATION (the project's own switch, S24)", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Boot completes, or the dashboard is set to Blades.",
+      "exit_conditions": "A row opens, another blade turns, or the Guide opens (UNKNOWN).",
+      "transitions": [
+        { "to": "xb360.system.blade", "trigger": "turn to the System blade and select a row", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "xb360.media.blade", "trigger": "turn to the Media blade and select a row", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "xb360.nxe.home", "trigger": "dashboard switch (the project's own, APPROXIMATION)", "evidence": "APPROXIMATION", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED",
+      "note": "No licensed Blades source exists (S08), so no line here is VERIFIED from an original or licensed reference."
+    },
+    {
+      "id": "xb360.system.blade",
+      "name": "System blade",
+      "parent": "xb360.blades.home",
+      "children": ["xb360.settings"],
+      "purpose": "The System blade's rows: Console Settings, Family Settings, Turn Off Console.",
+      "ui_elements": [
+        { "element": "rows: Console Settings, Family Settings, Turn Off Console", "placement": "blade rows", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "any other rows", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "open Console Settings or Family Settings", "input": "Cross (A)", "result": "xb360.settings", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "turn off the console", "input": "Cross (A) on Turn Off Console", "result": "whether it asks for confirmation is UNKNOWN", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "System blade is the active blade.",
+      "exit_conditions": "A row opens, or another blade turns.",
+      "transitions": [
+        { "to": "xb360.settings", "trigger": "select Console Settings / Family Settings", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "xb360.media.blade",
+      "name": "Media blade",
+      "parent": "xb360.blades.home",
+      "children": [],
+      "purpose": "The Media blade's rows: Music, Photos, Video.",
+      "ui_elements": [
+        { "element": "rows: Music, Photos, Video", "placement": "blade rows", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "any other rows and their screens", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "open Music, Photos or Video", "input": "Cross (A)", "result": "UNKNOWN (the screens are not evidenced)", "evidence": "INFERRED / UNKNOWN", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Media blade is the active blade.",
+      "exit_conditions": "Another blade turns, or a row opens.",
+      "transitions": [],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "xb360.settings",
+      "name": "Console Settings / Family Settings",
+      "parent": "xb360.system.blade",
+      "children": [],
+      "purpose": "The settings screens opened from the System blade.",
+      "ui_elements": [{ "element": "settings rows", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "A Settings row selected in the System blade.",
+      "exit_conditions": "B back to the System blade (UNKNOWN).",
+      "transitions": [{ "to": "xb360.system.blade", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN"
+    },
+    {
+      "id": "xb360.guide",
+      "name": "Guide (Xbox Guide button screen)",
+      "parent": null,
+      "children": [],
+      "purpose": "The Guide button opens the Xbox Guide; its screens are UNKNOWN.",
+      "ui_elements": [{ "element": "Guide overlay/panels", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "Guide button", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Guide button (documented on the pad; behaviour UNKNOWN).",
+      "exit_conditions": "UNKNOWN",
+      "transitions": [],
+      "sources": [],
+      "confidence": "UNKNOWN",
+      "note": "The Guide button exists on the pad (S24, controller row); its screen is not evidenced anywhere in the sources read."
+    },
+    {
+      "id": "xb360.memory",
+      "name": "Memory (memory units per profile)",
+      "parent": "xb360.system.blade",
+      "children": [],
+      "purpose": "Memory units per profile, under the Xbox Live/System blade (recorded only as existing in S24).",
+      "ui_elements": [{ "element": "memory unit list", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "UNKNOWN",
+      "exit_conditions": "UNKNOWN",
+      "transitions": [],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN",
+      "note": "Not built before this record; its screen is a gap (S24)."
+    },
+    {
+      "id": "xb360.nxe.home",
+      "name": "NXE dashboard (2008)",
+      "parent": "xb360.boot",
+      "children": [],
+      "purpose": "The later New Xbox Experience dashboard with avatar and tiles.",
+      "ui_elements": [{ "element": "avatar and tiles layout", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Dashboard switch, or a console running NXE.",
+      "exit_conditions": "Dashboard switch or a tile opens.",
+      "transitions": [],
+      "sources": ["S07", "S08", "S24"],
+      "confidence": "UNKNOWN",
+      "note": "S07 models NXE (its code is MIT, its artwork/sounds are excluded) and S08 describes a Metro and Blades recreation; neither was inspected for this mission, so the NXE layout is UNKNOWN here."
+    },
+    {
+      "id": "xb360.metro.home",
+      "name": "Metro dashboard (2011)",
+      "parent": "xb360.boot",
+      "children": [],
+      "purpose": "The later Metro dashboard with a tile grid.",
+      "ui_elements": [{ "element": "tile grid", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "actions": [{ "action": "UNKNOWN", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }],
+      "entry_conditions": "Dashboard switch, or a console running Metro.",
+      "exit_conditions": "Dashboard switch or a tile opens.",
+      "transitions": [],
+      "sources": ["S08", "S24"],
+      "confidence": "UNKNOWN",
+      "note": "S08 describes itself as a Metro and Blades recreation, unlicensed and not inspected; no source shows its layout."
+    }
+  ]
+}

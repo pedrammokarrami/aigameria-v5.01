@@ -1,0 +1,174 @@
+{
+  "console": "ps2",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "screens": [
+    {
+      "id": "ps2.boot",
+      "name": "Startup",
+      "parent": null,
+      "children": ["ps2.browser"],
+      "purpose": "Power-on sequence: deep blue ground with drifting translucent cubes, the PlayStation 2 wordmark, then the browser.",
+      "ui_elements": [
+        { "element": "deep blue ground", "placement": "full screen", "evidence": "INFERRED", "sources": ["S01", "S24"] },
+        { "element": "drifting translucent cubes", "placement": "full screen", "evidence": "INFERRED", "sources": ["S01", "S24"] },
+        { "element": "PlayStation 2 wordmark", "placement": "centre", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "tower-screen behaviour for PS2 discs", "placement": "n/a", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "skip the boot", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "entry_conditions": "Power on.",
+      "exit_conditions": "Boot ends at the browser.",
+      "transitions": [
+        { "to": "ps2.browser", "trigger": "boot completes", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S01", "S02", "S24"],
+      "confidence": "INFERRED",
+      "note": "Screen existence VERIFIED (S01); boot content and timing INFERRED."
+    },
+    {
+      "id": "ps2.browser",
+      "name": "Browser",
+      "parent": "ps2.boot",
+      "children": ["ps2.disc.detail", "ps2.memorycard"],
+      "purpose": "The console's home: the icon row (Browser, System Configuration) above the browser panel listing discs and the memory card.",
+      "ui_elements": [
+        { "element": "icon row: Browser and System Configuration", "placement": "top", "evidence": "VERIFIED", "sources": ["S01", "S02", "S24"] },
+        { "element": "browser panel listing discs", "placement": "beneath the icon row", "evidence": "VERIFIED", "sources": ["S01", "S24"] },
+        { "element": "disc rows layout, sizes, cover art, highlight box", "placement": "centre", "evidence": "UNKNOWN", "sources": [] },
+        { "element": "selected icon lifts", "placement": "top row", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "actions": [
+        { "action": "open a disc's details", "input": "Cross / Enter on a disc row", "result": "ps2.disc.detail", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "open System Configuration", "input": "move to the System Configuration icon and confirm", "result": "ps2.sysconfig", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "browse the memory card", "input": "memory card entry in the browser (button or row: UNKNOWN)", "result": "ps2.memorycard", "evidence": "INFERRED", "sources": ["S01", "S24"] },
+        { "action": "choose between the icon row and the disc list", "input": "left/right", "result": "focus moves between icons and list", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Boot completed.",
+      "exit_conditions": "System Configuration opened, a disc opened, or the memory card opened.",
+      "transitions": [
+        { "to": "ps2.disc.detail", "trigger": "select a disc", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps2.sysconfig", "trigger": "select System Configuration", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps2.memorycard", "trigger": "select the memory card entry", "evidence": "INFERRED", "sources": ["S01"] }
+      ],
+      "sources": ["S01", "S02", "S24"],
+      "confidence": "INFERRED",
+      "note": "Icon names and the disc list are VERIFIED from the ps2ui screen list; row geometry UNKNOWN."
+    },
+    {
+      "id": "ps2.disc.detail",
+      "name": "Disc details",
+      "parent": "ps2.browser",
+      "children": [],
+      "purpose": "The disc's own panel or screen, opened from a disc row.",
+      "ui_elements": [
+        { "element": "disc information fields (which fields: UNKNOWN)", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "start the disc", "input": "UNKNOWN (Cross is the family convention, not a source read for PS2)", "result": "the game — out of scope for a UI shell; the project's mock player is used", "evidence": "UNKNOWN", "sources": [] },
+        { "action": "return to the browser", "input": "Circle / Back", "result": "ps2.browser", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "A disc row is selected in ps2.browser.",
+      "exit_conditions": "Back to ps2.browser.",
+      "transitions": [
+        { "to": "ps2.browser", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN",
+      "note": "Whether disc details are a separate screen or a panel inside the browser is not evidenced here."
+    },
+    {
+      "id": "ps2.sysconfig",
+      "name": "System Configuration",
+      "parent": "ps2.browser",
+      "children": ["ps2.version"],
+      "purpose": "The console's system configuration screen: the clock and version information.",
+      "ui_elements": [
+        { "element": "clock", "placement": "screen", "evidence": "VERIFIED", "sources": ["S01", "S24"] },
+        { "element": "version information entry", "placement": "screen", "evidence": "VERIFIED", "sources": ["S01", "S24"] },
+        { "element": "any other rows (language, screen, options)", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "open Version Information", "input": "Cross / Enter", "result": "ps2.version", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "set the clock", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] },
+        { "action": "return to the browser", "input": "Circle / Back", "result": "ps2.browser", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "System Configuration chosen from ps2.browser.",
+      "exit_conditions": "Back to ps2.browser.",
+      "transitions": [
+        { "to": "ps2.version", "trigger": "select Version Information", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps2.browser", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S01", "S02", "S24"],
+      "confidence": "INFERRED",
+      "note": "Screen existence VERIFIED; which settings the original exposed beyond clock and version is UNKNOWN."
+    },
+    {
+      "id": "ps2.version",
+      "name": "Version Information",
+      "parent": "ps2.sysconfig",
+      "children": [],
+      "purpose": "Shows the console's version information.",
+      "ui_elements": [
+        { "element": "version text fields", "placement": "screen", "evidence": "VERIFIED (screen exists; fields UNKNOWN)", "sources": ["S01"] }
+      ],
+      "actions": [
+        { "action": "return", "input": "Circle / Back", "result": "ps2.sysconfig", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Version Information chosen in ps2.sysconfig.",
+      "exit_conditions": "Back to ps2.sysconfig.",
+      "transitions": [
+        { "to": "ps2.sysconfig", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S01"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps2.memorycard",
+      "name": "Memory Card entry in the browser",
+      "parent": "ps2.browser",
+      "children": ["ps2.memorycard.saves"],
+      "purpose": "The memory card as it appears in the browser (one entry, or per port: UNKNOWN).",
+      "ui_elements": [
+        { "element": "memory card entry in the browser's list", "placement": "in the browser list", "evidence": "VERIFIED (entry exists) / UNKNOWN (placement)", "sources": ["S01"] }
+      ],
+      "actions": [
+        { "action": "open the card's save list", "input": "Cross / Enter", "result": "ps2.memorycard.saves", "evidence": "INFERRED", "sources": ["S01", "S24"] },
+        { "action": "return to the browser", "input": "Circle / Back", "result": "ps2.browser", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Memory card entry selected in ps2.browser.",
+      "exit_conditions": "Back to ps2.browser.",
+      "transitions": [
+        { "to": "ps2.memorycard.saves", "trigger": "confirm", "evidence": "INFERRED", "sources": ["S01"] },
+        { "to": "ps2.browser", "trigger": "back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S01"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps2.memorycard.saves",
+      "name": "Memory card browser (save list)",
+      "parent": "ps2.memorycard",
+      "children": [],
+      "purpose": "Lists the saves on the card, counted in blocks.",
+      "ui_elements": [
+        { "element": "save rows with blocks used", "placement": "screen", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "card capacity (8 MB, 16 MB cards)", "placement": "UNKNOWN", "evidence": "INFERRED (8 MB) / UNKNOWN (16 MB)", "sources": ["S24"] },
+        { "element": "save icons / per-save screen", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "delete, copy or format", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "entry_conditions": "A memory card is opened.",
+      "exit_conditions": "Back to the browser or the card entry.",
+      "transitions": [],
+      "sources": ["S01", "S24"],
+      "confidence": "INFERRED",
+      "note": "Which card operations the original browser offered is not evidenced in the sources read."
+    }
+  ]
+}

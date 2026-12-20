@@ -1,0 +1,38 @@
+{
+  "console": "ps2",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "autoplay_rule": "No original PS2 recording is held. Everything a frontend plays is a synthesised approximation (the project's own chord per console in console-boot/sound.js, S25). Starting only after the first interaction and never overlapping are the project's rules, not PS2 facts.",
+  "original_recordings_held": false,
+  "events": [
+    {
+      "id": "ps2.aud1", "event": "startup sound",
+      "when": "power on", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false,
+      "note": "Existence inferred; contents (notes, duration, timbre) UNKNOWN."
+    },
+    {
+      "id": "ps2.aud2", "event": "menu move",
+      "when": "selection changes between icons or disc rows", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false
+    },
+    {
+      "id": "ps2.aud3", "event": "select / confirm",
+      "when": "a disc, icon or row is confirmed", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false
+    },
+    {
+      "id": "ps2.aud4", "event": "back / cancel",
+      "when": "Circle leaves a screen", "kind": "unknown",
+      "sources": [], "evidence": "UNKNOWN", "original_recording_available_here": false
+    },
+    {
+      "id": "ps2.aud5", "event": "disc spin-up / read sound",
+      "when": "a disc is read", "kind": "unknown",
+      "sources": [], "evidence": "UNKNOWN", "original_recording_available_here": false
+    }
+  ]
+}

@@ -9,7 +9,9 @@
 import { gamesFor } from './library.js';
 import { coverFor } from './cover-art.js';
 import { canonicalGames } from './catalog-integrity.js';
-import { platformsOf as consolePlatformsOf, platformsForGame } from './platforms.js';
+import { genreLabel } from './genres.js';
+import { makerOfConsole } from '../console-catalog/makers.js';
+import { MOBILE_GROUP, isMobileOnly, platformsOf as consolePlatformsOf, platformsForGame } from './platforms.js';
 
 const API_ROOT = '/api/v1/games';
 const FIXTURE_FLAG = 'aigameria.console.fixtures';
@@ -31,8 +33,8 @@ const STORE_BY_BRAND = {
   steam: 'steam',
   pc: 'steam',
   sega: 'sega',
-  atari: 'sega',
-  other: 'sega',
+  atari: 'atari',
+  other: 'legacy',
 };
 
 const STORE_NAMES = {
@@ -41,16 +43,33 @@ const STORE_NAMES = {
   nintendo: 'Nintendo eShop',
   steam: 'Steam Store',
   sega: 'SEGA Legacy Catalog',
+  atari: 'Atari Catalog',
+  legacy: 'Platform Catalog',
 };
 
 const CARRIERS = ['ps4', 'ps5', 'switch', 'pc', 'xbox'];
 
+// The store is the console's own: a brand that is not one of the five shops
+// above keeps its own title from its manufacturer, never another company's.
 export function storeKindFor(entry) {
-  return STORE_BY_BRAND[entry && entry.brand] || 'sega';
+  return STORE_BY_BRAND[entry && entry.brand] || 'legacy';
+}
+
+export function brandTitleFor(entry) {
+  const kind = storeKindFor(entry);
+  if (STORE_NAMES[kind] && kind !== 'sega' && kind !== 'atari' && kind !== 'legacy') return STORE_NAMES[kind];
+  const maker = makerOfConsole(entry && entry.id);
+  if (maker && maker.storeTitle) return maker.storeTitle;
+  if (kind === 'sega') return 'SEGA';
+  if (kind === 'atari') return 'ATARI';
+  const name = String((entry && (entry.maker || entry.name)) || 'Aigameria').trim();
+  return name.toUpperCase();
 }
 
 export function storeNameFor(entry) {
-  return STORE_NAMES[storeKindFor(entry)];
+  const kind = storeKindFor(entry);
+  if (STORE_NAMES[kind] && kind !== 'sega' && kind !== 'atari' && kind !== 'legacy') return STORE_NAMES[kind];
+  return `${brandTitleFor(entry)} Legacy Catalog`;
 }
 
 // Development fixtures: the local mock games are used only when asked for
@@ -66,22 +85,6 @@ export function fixturesEnabled() {
     /* no window here: no fixtures are shown */
   }
   return false;
-}
-
-const ACRONYMS = ['fps', 'rpg', 'jrpg', 'mmorpg', 'moba', 'rts', 'crpg', '4x', '2d', '3d', 'fov', 'nba', 'nfl', 'wwe', 'mlb', 'nhl', 'pga', 'f1'];
-
-function prettyGenre(value) {
-  const raw = String(value || '').trim();
-  if (!raw) return '';
-  return raw
-    .split(/[_\-\s]+/)
-    .filter(Boolean)
-    .map((word) => {
-      const lower = word.toLowerCase();
-      if (ACRONYMS.includes(lower)) return lower.toUpperCase();
-      return lower.charAt(0).toUpperCase() + lower.slice(1);
-    })
-    .join(' ');
 }
 
 function motifFor(genre) {
@@ -111,8 +114,11 @@ function fromServer(game, entry) {
     // the same game under, so a link made with either id still finds it.
     platforms: platformsForGame(id, game.platforms),
     aliases: Array.isArray(game.aliases) ? game.aliases.map(String) : [id],
-    genre: prettyGenre(game.genre || ''),
-    category: game.realm ? prettyGenre(game.realm) : '',
+    genre: genreLabel(game.genre || ''),
+    // The store's shelf is the game's genre, never its coaching realm: a
+    // visitor browsing a shelf is looking at what kind of game it is.
+    category: genreLabel(game.genre || ''),
+    realm: game.realm ? genreLabel(game.realm) : '',
     developer: game.developer ? String(game.developer) : '',
     publisher: game.publisher ? String(game.publisher) : '',
     releaseDate: game.release_date ? String(game.release_date) : '',
@@ -253,6 +259,24 @@ export async function loadStore(entry, provider = {}) {
   const games = picked.map((game) => fromServer(game, entry)).filter(Boolean);
   const covers = new Map(games.map((game) => [game.id, coverFor(game, entry)]));
   return build(entry, games, covers, { source: 'server', total: result.games.length });
+}
+
+// The games that are on phones only. They belong to no console of the wall, so
+// no console store ever lists them; the wall search names them under their own
+// group with their real platforms. Nothing is invented for them.
+export async function loadMobileGames() {
+  const entry = MOBILE_GROUP;
+  if (fixturesEnabled()) return { entry, games: [], covers: new Map(), empty: true, error: '', source: 'fixtures' };
+  const result = await readServer();
+  if (result.error) {
+    return { entry, games: [], covers: new Map(), empty: true, source: 'server', error: result.error };
+  }
+  const picked = result.games.filter((game) =>
+    isMobileOnly(platformsForGame(game.game_id || game.id, game.platforms))
+  );
+  const games = picked.map((game) => fromServer(game, entry)).filter(Boolean);
+  const covers = new Map(games.map((game) => [game.id, coverFor(game, entry)]));
+  return { entry, games, covers, empty: games.length === 0, error: '', source: 'server' };
 }
 
 export function isCarrier(entry) {

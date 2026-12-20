@@ -1,0 +1,43 @@
+{
+  "console": "ps3",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "autoplay_rule": "No original PS3 recording is held. Everything a frontend plays is a synthesised approximation (the project's own chord per console, S25). Starting after the first interaction and never overlapping are the project's rules, not PS3 facts. No PSN or online sound is implied, and no online service is represented as working.",
+  "original_recordings_held": false,
+  "events": [
+    {
+      "id": "ps3.aud1", "event": "startup chord",
+      "when": "power on, during the boot", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false,
+      "note": "Existence inferred; contents (notes, length, timbre) UNKNOWN."
+    },
+    {
+      "id": "ps3.aud2", "event": "XMB category move",
+      "when": "left/right changes the category", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false
+    },
+    {
+      "id": "ps3.aud3", "event": "XMB item move",
+      "when": "up/down moves within the column", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false
+    },
+    {
+      "id": "ps3.aud4", "event": "select / confirm",
+      "when": "Cross opens an item", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false
+    },
+    {
+      "id": "ps3.aud5", "event": "cancel / back",
+      "when": "Circle leaves a submenu or screen", "kind": "unknown",
+      "sources": [], "evidence": "UNKNOWN", "original_recording_available_here": false
+    },
+    {
+      "id": "ps3.aud6", "event": "game start sound",
+      "when": "a game is started from its XMB item", "kind": "unknown",
+      "sources": [], "evidence": "UNKNOWN", "original_recording_available_here": false
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "console": "ps1",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "animations": [
+    {
+      "id": "ps1.a1", "name": "Startup transition",
+      "trigger": "power on", "start_state": "black field", "end_state": "maker notice then PS mark",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": null,
+      "evidence": "UNKNOWN", "sources": []
+    },
+    {
+      "id": "ps1.a2", "name": "Boot hand-over to menu",
+      "trigger": "startup ends with no disc", "start_state": "PS mark", "end_state": "ps1.mainmenu",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": null,
+      "evidence": "UNKNOWN", "sources": []
+    },
+    {
+      "id": "ps1.a3", "name": "Row selection change",
+      "trigger": "up/down on a row", "start_state": "one row reversed out", "end_state": "the next row reversed out",
+      "direction": "vertical", "duration_ms": null, "easing": null, "continuous": null,
+      "evidence": "INFERRED", "sources": ["S24"],
+      "note": "The project's earlier note records instant screen cuts, so no tween is recorded; a duration is UNKNOWN."
+    },
+    {
+      "id": "ps1.a4", "name": "Menu opening (panel/screen)",
+      "trigger": "confirm on a row", "start_state": "panel or menu", "end_state": "the opened screen",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": null,
+      "evidence": "UNKNOWN", "sources": []
+    },
+    {
+      "id": "ps1.a5", "name": "Background motion (if any)",
+      "trigger": "n/a", "start_state": "n/a", "end_state": "n/a",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": null,
+      "evidence": "UNKNOWN", "sources": [],
+      "note": "Whether the PS1 browser has any background animation is not evidenced in the sources read."
+    }
+  ]
+}

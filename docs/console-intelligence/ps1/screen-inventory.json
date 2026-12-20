@@ -1,0 +1,129 @@
+{
+  "console": "ps1",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "Directly supported by a source that was read.",
+    "INFERRED": "Strongly inferred; not a direct read of the original.",
+    "APPROXIMATION": "Proposed implementation behaviour, not original.",
+    "UNKNOWN": "Insufficient evidence."
+  },
+  "screens": [
+    {
+      "id": "ps1.boot",
+      "name": "Startup",
+      "parent": null,
+      "children": ["ps1.mainmenu"],
+      "purpose": "Power-on sequence: black, maker notice, coloured PS logo.",
+      "ui_elements": [
+        { "element": "black field", "placement": "full screen", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "maker notice text", "placement": "full screen", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "coloured PS mark", "placement": "centre", "evidence": "INFERRED", "sources": ["S24", "S17"] },
+        { "element": "notice text wording, logo proportions, timings", "placement": "n/a", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "reach the menu when no disc is present", "input": "automatic after startup", "result": "ps1.mainmenu", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "skip the startup", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "entry_conditions": "Power on.",
+      "exit_conditions": "Startup completes (to ps1.mainmenu without a disc).",
+      "transitions": [
+        { "to": "ps1.mainmenu", "trigger": "startup completes, no disc", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S17", "S24"],
+      "confidence": "INFERRED",
+      "note": "The startup remake project (S17) reproduces only the startup animation and is unlicensed, so it is recorded as a recreation, not as evidence of timing."
+    },
+    {
+      "id": "ps1.mainmenu",
+      "name": "Main menu (browser)",
+      "parent": "ps1.boot",
+      "children": ["ps1.cdplayer", "ps1.memorycard"],
+      "purpose": "The console's browser home: MAIN MENU column with CD player and Memory card, and a panel beside it.",
+      "ui_elements": [
+        { "element": "PlayStation wordmark", "placement": "top left", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "MAIN MENU label and two-row column (CD player, Memory card)", "placement": "left column", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "content panel for the selected row", "placement": "beside the column", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "ground colour, grid, typography, row height", "placement": "n/a", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "open the CD player", "input": "Cross / Enter on CD player", "result": "ps1.cdplayer", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "open the memory card list", "input": "Cross / Enter on Memory card", "result": "ps1.memorycard", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "walk rows", "input": "Up/Down", "result": "selection moves between the two rows", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "cross between column and panel", "input": "Left/Right", "result": "focus moves to the panel", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Startup completes with no disc.",
+      "exit_conditions": "A row opens its screen; Back returns to the column.",
+      "transitions": [
+        { "to": "ps1.cdplayer", "trigger": "select CD player", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps1.memorycard", "trigger": "select Memory card", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps1.cdplayer",
+      "name": "CD player (disc list)",
+      "parent": "ps1.mainmenu",
+      "children": ["ps1.cdaudio"],
+      "purpose": "Lists the discs the console can read, each row naming the disc.",
+      "ui_elements": [
+        { "element": "disc list rows (name, genre, year, disc size)", "placement": "centre", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "disc art / icon", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "start a disc", "input": "Cross / Enter on a disc row", "result": "UNKNOWN — the game itself is out of scope; the project's mock player is used instead", "evidence": "INFERRED", "sources": ["S24"] },
+        { "action": "return to the menu column", "input": "Triangle / Back", "result": "ps1.mainmenu", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "CD player row chosen in ps1.mainmenu.",
+      "exit_conditions": "Back to ps1.mainmenu.",
+      "transitions": [
+        { "to": "ps1.mainmenu", "trigger": "Back", "evidence": "INFERRED", "sources": ["S24"] },
+        { "to": "ps1.cdaudio", "trigger": "select an audio disc (UNKNOWN whether the console distinguishes it in this list)", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ps1.cdaudio",
+      "name": "Audio CD playback",
+      "parent": "ps1.cdplayer",
+      "children": [],
+      "purpose": "The console can play audio discs.",
+      "ui_elements": [
+        { "element": "track list / transport", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "play, skip tracks", "input": "UNKNOWN", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "entry_conditions": "An audio disc is in the drive (UNKNOWN how it is chosen).",
+      "exit_conditions": "UNKNOWN",
+      "transitions": [],
+      "sources": ["S24"],
+      "confidence": "UNKNOWN",
+      "note": "Existence of audio CD playback is recorded in the project's PS1 note as inferred; its screen is not evidenced."
+    },
+    {
+      "id": "ps1.memorycard",
+      "name": "Memory card",
+      "parent": "ps1.mainmenu",
+      "children": [],
+      "purpose": "Shows the memory card's blocks and the saves it holds.",
+      "ui_elements": [
+        { "element": "block / save rows with blocks used", "placement": "panel", "evidence": "INFERRED", "sources": ["S24"] },
+        { "element": "free blocks figure (15-block card)", "placement": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "actions": [
+        { "action": "open a save", "input": "Cross / Enter on a save", "result": "UNKNOWN", "evidence": "UNKNOWN", "sources": [] },
+        { "action": "return", "input": "Triangle / Back", "result": "ps1.mainmenu", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "entry_conditions": "Memory card row chosen in ps1.mainmenu.",
+      "exit_conditions": "Back to ps1.mainmenu.",
+      "transitions": [
+        { "to": "ps1.mainmenu", "trigger": "Back", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "sources": ["S24"],
+      "confidence": "INFERRED",
+      "note": "Whether the original browser could delete, copy or format from this screen is not evidenced here."
+    }
+  ]
+}

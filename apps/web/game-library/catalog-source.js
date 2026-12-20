@@ -12,7 +12,7 @@
 // For them the catalog is honestly empty and every screen says so; nothing
 // is filled in from the local fixtures to make a screen look full.
 
-import { loadStore, fixturesEnabled, emptyMessage, retryStore } from './store-adapter.js';
+import { loadStore, loadMobileGames, fixturesEnabled, emptyMessage, retryStore } from './store-adapter.js';
 
 export { fixturesEnabled, retryStore };
 
@@ -76,6 +76,21 @@ export async function loadEveryConsole(entries) {
     }
   }
   return out;
+}
+
+// The mobile-only games, as the wall's own screens read them: the same single
+// source the consoles read, so no screen holds a catalog of its own.
+export async function loadMobileCatalog() {
+  const mobile = await loadMobileGames();
+  return {
+    entry: mobile.entry,
+    games: mobile.games,
+    covers: mobile.covers,
+    empty: mobile.empty,
+    error: mobile.error || '',
+    source: mobile.source,
+    note: mobile.error ? `The AIGAMERIA server could not be read (${mobile.error}).` : '',
+  };
 }
 
 // The note an empty home shows for a console that was just loaded. Empty

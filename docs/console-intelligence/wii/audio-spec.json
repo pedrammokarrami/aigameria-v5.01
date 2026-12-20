@@ -1,0 +1,43 @@
+{
+  "console": "wii",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "autoplay_rule": "No original Wii recording is held. `MauroProto/wii-tv`'s optional pack uses original faces, icons and sounds that its licence does not cover (S19); `zuvv/WiiMenu` has no licence (S09); `Tomoeko/Wii_Menu_HTML` excludes Nintendo audio (S11). So every sound a frontend plays is a synthesised approximation (the project's own chord, S25), and nothing may be taken from those projects.",
+  "original_recordings_held": false,
+  "events": [
+    {
+      "id": "wii.aud1", "event": "startup chime",
+      "when": "power on", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false,
+      "note": "Existence inferred; contents UNKNOWN."
+    },
+    {
+      "id": "wii.aud2", "event": "pointer / menu move",
+      "when": "focus moves between tiles", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false
+    },
+    {
+      "id": "wii.aud3", "event": "selection / confirm",
+      "when": "a channel is opened", "kind": "synthesised_approximation",
+      "sources": ["S24"], "evidence": "INFERRED", "original_recording_available_here": false
+    },
+    {
+      "id": "wii.aud4", "event": "back / cancel",
+      "when": "B returns to the Channel menu", "kind": "unknown",
+      "sources": [], "evidence": "UNKNOWN", "original_recording_available_here": false
+    },
+    {
+      "id": "wii.aud5", "event": "channel open sound",
+      "when": "a channel's tile zooms open", "kind": "unknown",
+      "sources": [], "evidence": "UNKNOWN", "original_recording_available_here": false
+    },
+    {
+      "id": "wii.aud6", "event": "background music",
+      "when": "on the Channel menu", "kind": "unknown",
+      "sources": [], "evidence": "UNKNOWN", "original_recording_available_here": false
+    }
+  ]
+}

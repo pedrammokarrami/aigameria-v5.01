@@ -1,0 +1,51 @@
+{
+  "console": "wii",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "animations": [
+    {
+      "id": "wii.a1", "name": "Hand pointer motion",
+      "trigger": "pointer aims at the screen", "start_state": "the hand pointer at one tile",
+      "end_state": "the hand pointer on the aimed tile", "direction": "free",
+      "duration_ms": null, "easing": null, "continuous": true,
+      "evidence": "INFERRED", "sources": ["S24"],
+      "note": "Follows the aim; smoothing and speed UNKNOWN."
+    },
+    {
+      "id": "wii.a2", "name": "Focused tile frame",
+      "trigger": "focus lands on a tile", "start_state": "tile at rest", "end_state": "tile with the bright frame",
+      "direction": "n/a", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"]
+    },
+    {
+      "id": "wii.a3", "name": "Channel tile zoom on open",
+      "trigger": "a channel is opened", "start_state": "the tile in the grid",
+      "end_state": "the channel fills the screen", "direction": "inwards (zoom)",
+      "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "INFERRED", "sources": ["S24"]
+    },
+    {
+      "id": "wii.a4", "name": "Background motion (checkered ground)",
+      "trigger": "n/a", "start_state": "the pale ground", "end_state": "n/a",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": null,
+      "evidence": "UNKNOWN", "sources": [],
+      "note": "Whether the ground moves at all is not evidenced in the sources read."
+    },
+    {
+      "id": "wii.a5", "name": "Health notice → Channel menu",
+      "trigger": "notice dismissed", "start_state": "the notice", "end_state": "the grid",
+      "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": false,
+      "evidence": "UNKNOWN", "sources": []
+    },
+    {
+      "id": "wii.a6", "name": "Clock and ticker (recreation demo)",
+      "trigger": "n/a", "start_state": "a live clock; a scrolling news ticker in the recreation",
+      "end_state": "n/a", "direction": "UNKNOWN", "duration_ms": null, "easing": null, "continuous": true,
+      "evidence": "VERIFIED (what rendered in a recreation) / INFERRED (the original)", "sources": ["S10"],
+      "note": "The recreation's ticker and clock were seen; the original's top bar content is INFERRED from S24 and its motion is UNKNOWN."
+    }
+  ]
+}

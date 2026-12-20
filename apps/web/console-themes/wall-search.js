@@ -2,7 +2,7 @@
 // of every console at once, grouped by family. Picking a result opens that
 // console straight onto the chosen game.
 
-import { loadGames } from '../game-library/library.js';
+import { loadEveryConsole, loadMobileCatalog } from '../game-library/catalog-source.js';
 import { coverFor } from '../game-library/cover-art.js';
 import { isFavourite } from '../game-library/favourites.js';
 import { glyphFor, escapeHtml } from '../console-catalog/logos.js';
@@ -42,19 +42,17 @@ export function createWallSearch({ root, catalog, canStart, onPick, onNotice }) 
 
   async function build() {
     if (built) return;
-    const platforms = await loadGames();
     const next = [];
-    catalog.consoles.forEach((entry) => {
-      const games = platforms[entry.id];
-      if (!Array.isArray(games)) return;
-      games.forEach((game) => {
+    function push(entry, games, covers) {
+      (games || []).forEach((game) => {
         next.push({
           entry,
           game,
-          cover: '',
+          cover: (covers && covers.get(game.id)) || '',
           haystack: [
             game.title,
             game.genre,
+            game.category,
             game.developer,
             game.publisher,
             game.year,
@@ -66,7 +64,19 @@ export function createWallSearch({ root, catalog, canStart, onPick, onNotice }) 
             .toLowerCase(),
         });
       });
-    });
+    }
+    // Every console's games come from the one catalog source the console
+    // itself reads, so search can never find a game the store does not have.
+    const catalogs = await loadEveryConsole(catalog.consoles);
+    catalogs.forEach((item) => push(item.entry, item.games, item.covers));
+    // The mobile-only games belong to no console: their own group, named as
+    // what they are, never placed under a console they did not ship on.
+    try {
+      const mobile = await loadMobileCatalog();
+      push(mobile.entry, mobile.games, mobile.covers);
+    } catch (error) {
+      /* a mobile group that cannot be read leaves the console results */
+    }
     items = next;
     built = true;
   }
@@ -91,7 +101,11 @@ export function createWallSearch({ root, catalog, canStart, onPick, onNotice }) 
       if (!byFamily.has(id)) byFamily.set(id, []);
       byFamily.get(id).push({ item, position });
     });
-    return catalog.families
+    const families = catalog.families.slice();
+    if (byFamily.has('mobile')) {
+      families.push({ id: 'mobile', label: 'Mobile (iOS / Android)', accent: '#7ad0ff', brand: 'other' });
+    }
+    return families
       .filter((family) => byFamily.has(family.id))
       .map((family) => {
         const rows = byFamily.get(family.id);
@@ -144,6 +158,10 @@ export function createWallSearch({ root, catalog, canStart, onPick, onNotice }) 
   function activate(position = index) {
     const item = results[position];
     if (!item) return;
+    if (item.entry.id === 'mobile') {
+      onNotice(`${item.game.title} is on iOS and Android; the wall has no mobile console.`);
+      return;
+    }
     if (!canStart(item.entry)) {
       onNotice(`${item.entry.name} is in the catalog, but its interface is still in development.`);
       return;

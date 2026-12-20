@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phase 6 — PS2 fullscreen responsive harness</title>
+<style>
+  body { margin: 0; background: #111; color: #ddd; font: 12px/1.4 Helvetica, Arial, sans-serif; }
+  h1 { font-size: 14px; padding: 10px 14px; margin: 0; }
+  .case { padding: 8px 14px 14px; }
+  .case h2 { font-size: 12px; margin: 0 0 6px; font-weight: 500; }
+  .holder { overflow: auto; }
+  .case iframe { border: 1px solid #555; background: #000; display: block; }
+  .phone iframe { width: 390px; height: 844px; }
+  .tablet iframe { width: 820px; height: 1180px; }
+  .d1366 iframe { width: 1366px; height: 768px; }
+  .d1920 iframe { width: 1920px; height: 1080px; }
+  pre { padding: 0 14px 20px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>PS2 fullscreen validation — /apps/web/ps2.html at four viewport sizes</h1>
+<div id="cases"></div>
+<pre id="out">measuring…</pre>
+<script>
+const SIZES = [
+  ["phone", "iPhone-sized 390×844", 390, 844],
+  ["tablet", "Tablet-sized 820×1180", 820, 1180],
+  ["d1366", "Desktop 1366×768", 1366, 768],
+  ["d1920", "Desktop 1920×1080", 1920, 1080]
+];
+window.__measure = [];
+const cases = document.getElementById("cases");
+for (const [id, label, w, h] of SIZES) {
+  const d = document.createElement("div");
+  d.className = "case " + id;
+  d.innerHTML = "<h2>" + label + "</h2><div class='holder'><iframe title='" + label + "' src='/apps/web/ps2.html'></iframe></div>";
+  cases.appendChild(d);
+  const f = d.querySelector("iframe");
+  f.addEventListener("load", () => setTimeout(() => measure(id, label, w, h, f), 7200));
+}
+function measure(id, label, w, h, f) {
+  try {
+    const shell = f.contentDocument;
+    const inner = shell.getElementById("ps2").contentDocument;
+    const q = (s) => { const el = inner.querySelector(s); if (!el) return null; const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), l: Math.round(r.left), t: Math.round(r.top) }; };
+    const dash = q(".ps2-dash");
+    const shellDoc = shell.documentElement;
+    const innerDoc = inner.documentElement;
+    window.__measure.push({
+      id, label, viewport: w + "x" + h,
+      shellScroll: [shellDoc.scrollWidth, shellDoc.scrollHeight],
+      shellOverflow: [shellDoc.scrollWidth > shellDoc.clientWidth, shellDoc.scrollHeight > h],
+      innerScroll: [innerDoc.scrollWidth, innerDoc.scrollHeight],
+      innerOverflow: [innerDoc.scrollWidth > innerDoc.clientWidth, innerDoc.scrollHeight > h],
+      dash, dashRatio: dash ? (dash.w / dash.h).toFixed(3) : null,
+      centered: dash ? (Math.abs((dash.l + dash.w / 2) - w / 2) <= 1 && Math.abs((dash.t + dash.h / 2) - h / 2) <= 1) : null,
+      dashFits: dash ? (dash.l >= -1 && dash.t >= -1 && dash.l + dash.w <= w + 1 && dash.t + dash.h <= h + 1) : null,
+      state: (inner.querySelector(".ps2-dash__tube") && inner.querySelector(".ps2-dash__tube").firstElementChild) ? inner.querySelector(".ps2-dash__tube").firstElementChild.className : null
+    });
+    document.getElementById("out").textContent = JSON.stringify(window.__measure, null, 1);
+  } catch (e) {
+    window.__measure.push({ id, error: String(e) });
+  }
+}
+</script>
+</body>
+</html>

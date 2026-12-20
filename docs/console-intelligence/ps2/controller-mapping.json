@@ -1,0 +1,93 @@
+{
+  "console": "ps2",
+  "updated": "2026-12-16",
+  "evidence_legend": {
+    "VERIFIED": "directly read", "INFERRED": "strongly inferred",
+    "APPROXIMATION": "proposed, not original", "UNKNOWN": "insufficient evidence"
+  },
+  "controller_name": "DualShock 2 (DualShock 2's analogue sticks: the project's earlier note records them as coming later; which PS2 screens used them is UNKNOWN)",
+  "buttons": [
+    {
+      "button": "D-pad (Left/Right)",
+      "primary_action": "move between the Browser and System Configuration icons, and across the disc list",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps2.browser", "behaviour": "left/right moves across the icon row and across the disc list", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "D-pad (Up/Down)",
+      "primary_action": "UNKNOWN (walk the list rows is the convention, not a PS2 source read here)",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps2.browser", "behaviour": "moves between the icon row and the disc list rows (INFERRED, unverified)", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "Cross (✕)",
+      "primary_action": "confirm the selected disc, icon or row",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps2.browser", "behaviour": "opens the selected disc's details or System Configuration", "evidence": "INFERRED", "sources": ["S24"] },
+        { "screen": "ps2.sysconfig", "behaviour": "opens the selected entry (Version Information)", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [
+        { "screen": "ps2.memorycard.saves", "behaviour": "UNKNOWN (whether Cross opens, deletes or copies a save)", "evidence": "UNKNOWN", "sources": [] }
+      ],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "Circle (○)",
+      "primary_action": "back out of a screen or panel",
+      "secondary_action": null,
+      "context_dependent": [
+        { "screen": "ps2.sysconfig", "behaviour": "returns to the browser", "evidence": "INFERRED", "sources": ["S24"] },
+        { "screen": "ps2.version", "behaviour": "returns to System Configuration", "evidence": "INFERRED", "sources": ["S24"] }
+      ],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "INFERRED",
+      "sources": ["S24"]
+    },
+    {
+      "button": "Triangle (△)",
+      "primary_action": "UNKNOWN in the PS2 browser",
+      "secondary_action": null,
+      "context_dependent": [],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "UNKNOWN",
+      "sources": []
+    },
+    {
+      "button": "Square (□)",
+      "primary_action": "UNKNOWN in the PS2 browser",
+      "secondary_action": null,
+      "context_dependent": [],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "UNKNOWN",
+      "sources": []
+    },
+    {
+      "button": "Start / Select",
+      "primary_action": "UNKNOWN in the browser",
+      "secondary_action": null,
+      "context_dependent": [],
+      "long_press": null,
+      "by_screen": [],
+      "evidence": "UNKNOWN",
+      "sources": []
+    }
+  ]
+}
