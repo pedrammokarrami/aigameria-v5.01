@@ -1,0 +1,62 @@
+name: coach visual live check
+
+# The photo tests for the coach, run by hand against a running backend (the
+# live site or a local uvicorn). It only reads: nothing is deployed, merged
+# or committed. The report is kept as an artifact of the run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'Backend base URL (e.g. https://aigameria.com/aigameria-ai)'
+        required: true
+        default: 'https://aigameria.com/aigameria-ai'
+      image:
+        description: 'The photo to send: an https URL or a path in the repository'
+        required: false
+        default: 'https://upload.wikimedia.org/wikipedia/en/4/4b/Elden_Ring_gameplay.png'
+  push:
+    branches:
+      - 'fix/coach-visual-understanding'
+    paths:
+      - 'apps/api/scripts/visual_live_check.py'
+      - '.github/workflows/coach-visual-live.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  visual:
+    name: Coach photo tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: The photo tests against ${{ inputs.base || 'https://aigameria.com/aigameria-ai' }}
+        run: |
+          set -uo pipefail
+          base="${{ inputs.base || 'https://aigameria.com/aigameria-ai' }}"
+          image="${{ inputs.image || 'https://upload.wikimedia.org/wikipedia/en/4/4b/Elden_Ring_gameplay.png' }}"
+          cd apps/api
+          python -m py_compile scripts/visual_live_check.py
+          python scripts/visual_live_check.py \
+            --base "$base" \
+            --image "$image" \
+            --raw-bridge \
+            --out visual-live-report.json | tee visual-live-report.txt
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coach-visual-live-report
+          path: |
+            apps/api/visual-live-report.txt
+            apps/api/visual-live-report.json
+          if-no-files-found: warn
+          retention-days: 14

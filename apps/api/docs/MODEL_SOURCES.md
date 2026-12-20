@@ -47,25 +47,49 @@ model of the ranked list is asked, so one down model never costs the answer.
 ## AIFreeForever (`https://aifreeforever.com`)
 
 The user's own site, and the first bridge of the pool: **no key and no
-sign-up**. Audited 2026-12-20 in a real browser.
+sign-up**. Audited 2026-12-20 in a real browser, and its API re-checked the
+same day.
 
-- **The chat endpoint:** `POST /api/generate-ai-answer-openrouter`. It takes
-  `{model, question, tone, format, language, file?, timeZone}` and answers one
-  body: server-sent events of `data: {"token": "..."}` lines ending in
-  `data: [DONE]` (a plain JSON `{answer}` or `{error}` when it refuses).
-- **No email gate on this route.** `/api/generate-ai-answer` answers "Please
-  connect your email to keep chatting" (`verify: true`) for the chat pages,
-  while `/api/generate-ai-answer-openrouter` — the one the tool pages such as
-  `/tools/free-chatgpt-no-login` use — answers with no cookie and no email. The
-  call sends `x-email-gate: own` and an `x-chat-id`, as the page does.
+- **The chat routes:** the live catalog's `pages` list names the route each
+  model is served on: `/api/generate-ai-answer-openai` for `gpt-6-3-astra`,
+  `/api/generate-ai-answer-openrouter`, `-anthropic` and `-vertex` for the
+  rest. The bridge reads that map from `GET /api/chat-models` and posts to the
+  model's own route. A route takes `{model, question, tone, format, language,
+  file?, timeZone}` plus the fields the page sends (`interactionProof` with the
+  nonce from `GET /api/chat-nonce`, `sig`, `conversationHistory`, `followUps`)
+  and answers one body: server-sent events of `data: {"token": "..."}` lines
+  ending in `data: [DONE]` (a plain JSON `{answer}` or `{error}` when it
+  refuses).
+- **Its human check is never an answer.** The site answers
+  `{"answer": "Before I answer, I just need to check you're human. Please tick
+  the box below.", "softBlock": true, "clickCheck": true}` when it does not
+  trust a request. The page's check is a Cloudflare Turnstile box
+  (`GET /api/chat-pass` names its site key, `ck`). The coach raises it as
+  `HumanCheckRequired(kind="soft_block")`, records `vision.verify` (a photo
+  question) or `bridge.verify` (a text question) with the bridge, model and
+  kind, shows `check` and `check_s` in `/health`, and leaves the bridge alone
+  for `HUMAN_CHECK_PAUSE_SECONDS`.
+- **The email gate holds the whole site when capacity is short.** Checked
+  2026-12-20: `POST /api/email-gate` answered `503` with
+  `x-error-reason: email requests: email for everything`, and every chat route
+  answered `{"answer": "Please connect your email to keep chatting…",
+  "verify": true, "journeyMust": true}` (or HTTP 503 with the same reason).
+  The page connects an email through `POST /api/account/code {email, back}`
+  and `POST /api/account/verify {email, code}`, which sets its session cookie.
+  The coach raises that as `HumanCheckRequired(kind="email")`; when
+  `AIGAMERIA_AIFREE_COOKIE` is set, that cookie travels with the request so
+  the gate does not hold the coach.
+- **A photo is read from the screen, never from the web.** `file: {data:
+  <base64 without the data: prefix>, type, name}` goes in the same request.
+  Sent with an image of the text "ASTRA 9", GPT-6.3 Astra answered "ASTRA 9",
+  and DeepSeek V4.1 Flash 1214 answered the same way with a different picture.
+  When the site's check stops the vision model, the answer says so
+  (`image_error: "vision_check"`, `vision: false`) and gives no web guide in
+  its place; web sources are only added beside a reading that named the game.
 - **The model list:** `GET /api/chat-models` answers 204 entries with
   `{id, name, available}`; the ones marked `available: false` are skipped.
   `gpt-6-3-astra` (GPT-6.3 Astra) is listed and available, and answers in
-  about 4 seconds. So is `gpt-6-2-astra-openai`.
-- **The photo:** `file: {data: <base64 without the data: prefix>, type, name}`
-  goes in the same request. Sent with an image of the text "ASTRA 9", GPT-6.3
-  Astra answered "ASTRA 9", and DeepSeek V4.1 Flash 1214 answered the same way
-  with a different picture.
+  about 4 seconds.
 - **The HTML pages are behind Cloudflare** (`GET /` answers 403 to a plain HTTP
   client); the `/api/` routes answer JSON. Nothing is fetched from the HTML
   pages: only the API routes above.

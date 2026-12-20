@@ -93,8 +93,8 @@ KNOWN_GAMES = (
 )
 
 HEADINGS: Dict[str, Dict[str, str]] = {
-    "en": {"summary": "Summary", "steps": "Step-by-step", "loadout": "Build, loadout & settings", "tips": "Pro tips", "sources": "Sources"},
-    "fa": {"summary": "خلاصه", "steps": "راهنمای گام‌به‌گام", "loadout": "بیلد، لوداوت و تنظیمات", "tips": "نکات حرفه‌ای", "sources": "منابع"},
+    "en": {"summary": "Summary", "steps": "Step-by-step", "loadout": "Build, loadout & settings", "tips": "Pro tips", "sources": "Sources", "scene": "What the screen shows", "objective": "Objective", "what_to_do": "What to do now", "warnings": "Warnings", "confidence": "Confidence"},
+    "fa": {"summary": "خلاصه", "steps": "راهنمای گام‌به‌گام", "loadout": "بیلد، لوداوت و تنظیمات", "tips": "نکات حرفه‌ای", "sources": "منابع", "scene": "آنچه در تصویر دیده می‌شود", "objective": "هدف", "what_to_do": "حالا چه کاری انجام بده", "warnings": "هشدارها", "confidence": "میزان اطمینان"},
     "ar": {"summary": "الملخص", "steps": "الخطوات", "loadout": "البناء والإعدادات", "tips": "نصائح احترافية", "sources": "المصادر"},
     "es": {"summary": "Resumen", "steps": "Paso a paso", "loadout": "Build, loadout y ajustes", "tips": "Consejos pro", "sources": "Fuentes"},
     "fr": {"summary": "Résumé", "steps": "Étape par étape", "loadout": "Build, équipement et réglages", "tips": "Conseils pro", "sources": "Sources"},
@@ -147,7 +147,29 @@ def guess_topic(text: str) -> str:
 
 
 def _headings(lang: str) -> Dict[str, str]:
-    return HEADINGS.get(lang, HEADINGS["en"])
+    labels = dict(HEADINGS["en"])
+    labels.update(HEADINGS.get(lang, {}))
+    return labels
+
+
+# A photo the coach could not read: the answer says so plainly and gives no
+# general guide in its place.
+IMAGE_NOT_READ = (
+    "The screenshot could not be analysed by the vision model, so no steps are "
+    "given for it and no general guide is put in its place. Send a clearer or "
+    "closer photo of the screen, or name the game and the place you are stuck in."
+)
+
+# A photo stopped by the game site's own verification (its human check or its
+# email gate): the model never saw the screenshot, so the answer says that and
+# gives no guide in its place.
+VISION_CHECK = (
+    "The vision model did not get to read the screenshot: the site it asks "
+    "(aifreeforever.com) answered with its human check / email gate instead of "
+    "a reading. No steps are given for it and no general guide is put in its "
+    "place. Send the photo again in a few minutes, or name the game and the "
+    "place you are stuck in."
+)
 
 
 # The photo the page sends with a question: a base64 data URL of the screen.
@@ -165,12 +187,30 @@ def clean_image(raw: Optional[str]) -> str:
     return text
 
 
+def _confidence_of(raw: Any, detected: str, scene: str, steps: List[str]) -> float:
+    """How sure the vision model is, 0 to 1; a reading without a number gets a
+    plain default when it named the place and gave steps, and 0 otherwise."""
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        value = -1.0
+    if value < 0:
+        value = 0.8 if (detected and scene and steps) else 0.0
+    return round(max(0.0, min(1.0, value)), 2)
+
+
 def render_markdown(answer: Dict[str, Any]) -> str:
     """Render the structured answer as readable Markdown in its own language."""
     labels = _headings(str(answer.get("language") or "en"))
     lines: List[str] = []
     title_parts = [part for part in (answer.get("game"), answer.get("topic")) if part]
     lines.append("## " + (" — ".join(title_parts) if title_parts else "Aigameria guide"))
+    if answer.get("scene"):
+        lines += ["", f"### {labels['scene']}", "", str(answer["scene"])]
+    if answer.get("objective"):
+        lines += ["", f"### {labels['objective']}", "", str(answer["objective"])]
+    if answer.get("what_to_do"):
+        lines += ["", f"### {labels['what_to_do']}", "", str(answer["what_to_do"])]
     if answer.get("summary"):
         lines += ["", f"### {labels['summary']}", "", str(answer["summary"])]
     steps = answer.get("steps") or []
@@ -181,10 +221,16 @@ def render_markdown(answer: Dict[str, Any]) -> str:
     if loadout:
         lines += ["", f"### {labels['loadout']}", ""]
         lines += [f"- {item}" for item in loadout]
+    warnings = answer.get("warnings") or []
+    if warnings:
+        lines += ["", f"### {labels['warnings']}", ""]
+        lines += [f"- {warning}" for warning in warnings]
     tips = answer.get("pro_tips") or []
     if tips:
         lines += ["", f"### {labels['tips']}", ""]
         lines += [f"- {tip}" for tip in tips]
+    if answer.get("vision") and answer.get("confidence"):
+        lines += ["", f"_{labels['confidence']}: {float(answer['confidence']):.0%}_"]
     sources = answer.get("sources") or []
     if sources:
         lines += ["", f"### {labels['sources']}", ""]
@@ -241,9 +287,12 @@ class AigameriaPipeline:
                 structured=structured,
                 speech=speech_plan(structured.model_dump(), question=question, language=code),
             )
-        question_en = await normalize_question(question, lang, self.router)
-        game = collapse(req.game or "") or guess_game(question_en)
-        topic = collapse(req.topic or "") or guess_topic(question_en)
+        # A photo is read by the vision model as it is: the question is not run
+        # through the text normalizer and no game is guessed from the words or
+        # the file name — the screenshot names the game, not the text.
+        question_en = question if image else await normalize_question(question, lang, self.router)
+        game = collapse(req.game or "") or ("" if image else guess_game(question_en))
+        topic = collapse(req.topic or "") or ("" if image else guess_topic(question_en))
         if image:
             # The same words with another screen are another answer, so the
             # photo is part of the cache key.
@@ -320,12 +369,15 @@ class AigameriaPipeline:
                 log.warning("localization retry budget exhausted for %s", lang)
         # Always populate both tiers: a use_cache=false request bypasses reads,
         # but its result must still warm the cache for the following requests.
-        await self.cache.set_json(
-            prefix + "answer:" + lang_key,
-            answer,
-            ttl=self.settings.exact_cache_ttl,
-        )
-        self.cache.memory.set(lang_key, answer)
+        # A photo that could not be read is not kept: sending it again should
+        # ask the vision model again.
+        if not answer.get("image_error"):
+            await self.cache.set_json(
+                prefix + "answer:" + lang_key,
+                answer,
+                ttl=self.settings.exact_cache_ttl,
+            )
+            self.cache.memory.set(lang_key, answer)
         return self._respond(
             answer,
             cached=tier != "miss",
@@ -348,18 +400,30 @@ class AigameriaPipeline:
     ) -> Dict[str, Any]:
         deadline = deadline or (time.perf_counter() + 40.0)
         if image:
-            # The photo is what the player is looking at: the coach reads it
-            # first and answers how to get past the part it shows. When the
-            # photo pass fails, the web research below answers instead.
-            structured = await self._photo_pass(image, question_en, deadline)
-            if structured and structured.get("steps"):
-                bundle = self._normalize_structured(structured, game, topic, [])
-                await self.cache.set_json(
-                    self.settings.redis_prefix + "shared:" + key_id,
-                    bundle,
-                    ttl=self.settings.shared_cache_ttl,
-                )
-                return bundle
+            # A photo is the question: the coach reads it with the vision model
+            # and answers from what the screen shows. Web search never stands
+            # in for that reading — it may only add sources beside an answer
+            # that already named the game from the photo.
+            structured, failure = await self._photo_pass(image, question_en, deadline)
+            bundle = self._photo_bundle(structured, game, topic, failure=failure)
+            if bundle.get("vision") and bundle.get("game") and deadline - time.perf_counter() > 12.0:
+                try:
+                    found = await self.search.run(
+                        game=bundle["game"],
+                        topic=bundle.get("topic") or topic,
+                        question=question_en,
+                    )
+                    bundle["sources"] = self._merge_sources(bundle.get("sources") or [], found.sources)
+                except Exception as exc:  # noqa: BLE001 - sources are optional
+                    log.info("sources for %s not read: %s", bundle["game"], exc)
+            await self.cache.set_json(
+                self.settings.redis_prefix + "shared:" + key_id,
+                bundle,
+                # A reading from the photo is kept; a failed one is kept only a
+                # minute so sending the photo again tries the model again.
+                ttl=self.settings.shared_cache_ttl if bundle.get("vision") else 60,
+            )
+            return bundle
         search = await self.search.run(game=game, topic=topic, question=question_en)
         sources = list(search.sources)
 
@@ -445,17 +509,105 @@ class AigameriaPipeline:
         image: str,
         question: str,
         deadline: float,
-    ) -> Optional[Dict[str, Any]]:
-        """The coach looks at the photo itself and answers from what it shows."""
+    ) -> tuple:
+        """The coach looks at the photo itself and answers from what it shows.
+
+        Returns the model's reading and what stopped it when nothing came back:
+        "" when it answered, "check" when the site's own human check or email
+        gate answered instead, "timeout" when the budget ran out and "error"
+        for any other failure.
+        """
         remaining = max(5.0, deadline - time.perf_counter())
         try:
-            return await asyncio.wait_for(
+            data = await asyncio.wait_for(
                 self.agent.reason_photo(image=image, question=question),
                 timeout=min(remaining, self.settings.upstream_timeout),
             )
+            return data, ""
         except asyncio.TimeoutError:
             log.warning("the photo pass exceeded the step budget")
-            return None
+            from .diagnostics import record
+
+            record("vision.timeout", f"{int(self.settings.upstream_timeout)}s")
+            return None, "timeout"
+        except Exception as exc:  # noqa: BLE001 - reported, never a web guide
+            log.warning("the photo pass failed: %s", exc)
+            from .diagnostics import record
+
+            lines = [str(item) for item in getattr(exc, "errors", [])] or [str(exc)]
+            if any("human check required" in line.lower() for line in lines):
+                record("vision.check", lines[0])
+                return None, "check"
+            record("vision.pass", exc)
+            return None, "error"
+
+    def _photo_bundle(
+        self,
+        data: Optional[Dict[str, Any]],
+        game: str,
+        topic: str,
+        failure: str = "",
+    ) -> Dict[str, Any]:
+        """Shape the vision model's reading of the screenshot into an answer.
+
+        Only what the model read from the photo is kept: the game, what the
+        screen shows, the objective, the move to make, the steps, warnings and
+        the confidence. An empty reading stays empty: the answer then says the
+        screenshot could not be analysed instead of filling it from the web.
+        """
+        data = data if isinstance(data, dict) else {}
+        scene = collapse(str(data.get("scene") or ""))
+        detected = collapse(str(data.get("game") or game or ""))
+        objective = collapse(str(data.get("objective") or ""))
+        what_to_do = collapse(str(data.get("what_to_do") or ""))
+        steps = as_string_list(data.get("steps"), limit=14)
+        read = bool(scene or what_to_do) and bool(steps or what_to_do)
+        if read:
+            confidence = _confidence_of(data.get("confidence"), detected, scene, steps)
+            summary = collapse(str(data.get("summary") or "")) or what_to_do
+            return {
+                "game": detected,
+                "topic": collapse(str(data.get("topic") or topic or "")),
+                "scene": scene,
+                "objective": objective,
+                "what_to_do": what_to_do,
+                "summary": summary,
+                "steps": steps,
+                "loadout_or_settings": as_string_list(data.get("loadout_or_settings"), limit=14),
+                "warnings": as_string_list(data.get("warnings"), limit=10),
+                "pro_tips": as_string_list(data.get("pro_tips"), limit=10),
+                "sources": [],
+                "language": "en",
+                "vision": True,
+                "confidence": confidence,
+                "image_error": "",
+            }
+        detail = collapse(str(data.get("summary") or ""))
+        if failure == "check":
+            # The site's human check or email gate answered, not the model:
+            # say that plainly instead of putting words in the model's mouth.
+            summary = VISION_CHECK
+            image_error = "vision_check"
+        else:
+            summary = IMAGE_NOT_READ + (f" ({detail})" if detail and detail != IMAGE_NOT_READ else "")
+            image_error = "vision_unavailable" if not data else "vision_unread"
+        return {
+            "game": detected,
+            "topic": collapse(str(data.get("topic") or topic or "")),
+            "scene": scene,
+            "objective": objective,
+            "what_to_do": "",
+            "summary": summary,
+            "steps": [],
+            "loadout_or_settings": [],
+            "warnings": [],
+            "pro_tips": [],
+            "sources": [],
+            "language": "en",
+            "vision": False,
+            "confidence": 0.0,
+            "image_error": image_error,
+        }
 
     def _normalize_structured(
         self,
