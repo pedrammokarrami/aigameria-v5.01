@@ -1,0 +1,153 @@
+name: console authenticity and AAA visual quality benchmark
+
+# The Console Authenticity & AAA Visual Quality Benchmark for all 53 console
+# homes of Console TV: desktop 1280x800 and mobile 390x844 captures, DOM/CSS/
+# pixel evidence, authenticity scoring against the 53 dossiers, nine AAA visual
+# quality criteria, similarity between consoles, comparison images and the top
+# 10 improvement plans. The existing console-home regression benchmark runs in
+# the same job and its 53 stored reference images are only read, never written.
+# Generated evidence is committed back to the branch; this workflow never
+# deploys and never merges.
+
+on:
+  push:
+    branches:
+      - 'feat/console-authenticity-benchmark'
+    paths:
+      - 'apps/web/**'
+      - 'tests/console-benchmark/**'
+      - 'tests/console-benchmark.test.mjs'
+      - 'tests/console-home/**'
+      - 'scripts/serve-web.mjs'
+      - '.github/workflows/console-benchmark.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: console-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    name: Console authenticity and AAA visual quality, 53 consoles
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Everything parses and the rubric unit tests pass
+        run: |
+          set -euo pipefail
+          node --check tests/console-benchmark/rubric.js
+          node --check tests/console-benchmark/capture.js
+          node --check tests/console-benchmark/run.js
+          node --check tests/console-benchmark/authenticity/dossiers.js
+          node --check tests/console-benchmark.test.mjs
+          node --test tests/console-home-compare.test.mjs tests/console-benchmark.test.mjs
+
+      - name: Install Playwright, Chromium and pngjs for the benchmark and regression
+        run: |
+          set -euo pipefail
+          (cd tests/console-benchmark && npm install --no-audit --no-fund)
+          (cd tests/console-home && npm install --no-audit --no-fund)
+          (cd tests/console-benchmark && npx playwright install --with-deps chromium)
+
+      - name: Existing Console Home regression benchmark (references read only)
+        run: |
+          set -euo pipefail
+          node tests/console-home/run.js --check-references
+          node tests/console-home/run.js --compare
+
+      - name: The 53 stored desktop reference images are untouched
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain tests/console-home/references)"
+          echo 'the 53 stored desktop reference images are untouched'
+
+      - name: Run the authenticity and AAA visual quality benchmark
+        id: bench
+        continue-on-error: true
+        run: node tests/console-benchmark/run.js
+
+      - name: The 53 stored desktop reference images are still untouched
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain tests/console-home/references)"
+          echo 'the 53 stored desktop reference images are untouched after the benchmark'
+
+      - name: Commit the generated benchmark evidence to the branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/console-benchmark tests/console-benchmark/references-mobile
+          if git diff --cached --quiet; then
+            echo 'the benchmark evidence is already up to date'
+            exit 0
+          fi
+          git commit -m 'docs: the console authenticity and AAA visual quality benchmark [skip ci]'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+
+      - name: Keep the benchmark report, scores, images and regression report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-authenticity-benchmark
+          path: |
+            docs/console-benchmark
+            tests/console-home/report
+            tests/console-benchmark/references-mobile
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: The benchmark result in the run summary
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -f docs/console-benchmark/report.json ]; then
+            echo 'the benchmark report was not written' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          node -e '
+            const fs = require("node:fs");
+            const report = JSON.parse(fs.readFileSync("docs/console-benchmark/report.json", "utf8"));
+            const lines = [];
+            lines.push("### Console Authenticity & AAA Visual Quality Benchmark");
+            lines.push("");
+            lines.push(`commit ${report.commit} · status ${report.ok ? "PASS" : "FAIL"} · ${report.summary.consoles} consoles`);
+            lines.push("");
+            lines.push(`- AAA quality average: ${report.summary.quality_average}/10 · authenticity average: ${report.summary.authenticity_average}/10`);
+            lines.push(`- Desktop regression: ${report.summary.desktop_regression_match}/${report.summary.consoles} match · references untouched: ${report.meta.references.untouched ? "yes" : "NO"}`);
+            lines.push(`- Mobile: ${report.summary.captured_mobile}/${report.summary.consoles} captured, ${report.summary.mobile_issues} consoles with layout issues, ${report.summary.mobile_baseline_created} baseline(s) created`);
+            lines.push(`- Similarity: ${report.summary.similarity_pairs_flagged} flagged pair(s) (${report.summary.unrelated_overly_similar} across unrelated lineages)`);
+            lines.push(`- Problems: ${report.summary.total_problems}`);
+            lines.push("");
+            lines.push("| criterion | average across 53 |");
+            lines.push("| --- | ---: |");
+            for (const [criterion, value] of Object.entries(report.summary.criteria_averages)) {
+              lines.push(`| ${criterion} | ${value}/10 |`);
+            }
+            lines.push("");
+            lines.push("### Top 10 improvement priorities");
+            lines.push("");
+            for (const plan of report.priority.plans) {
+              lines.push(`${plan.rank}. **${plan.name}** (\`${plan.id}\`) — AAA ${plan.overall_score}/10, authenticity ${plan.authenticity_score}/10`);
+            }
+            console.log(lines.join("\n"));
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail the run when the benchmark or the regression did not pass
+        if: steps.bench.outcome == 'failure'
+        run: |
+          echo 'the benchmark reported a failed capture, desktop drift, changed reference or mobile drift' >&2
+          exit 1
