@@ -55,9 +55,9 @@ Rules:
   of guessing it.
 """
 
-PHOTO_PROMPT_TEMPLATE = """The player sent a screenshot of their game with this question: {question}
+PHOTO_PROMPT_TEMPLATE = """The player sent a photo of their screen (a screenshot of their game) with this question: {question}
 
-Read the screenshot itself. Name the game, the exact place or screen it shows,
+Read the photo itself. Name the game and the exact place or screen it shows,
 the HUD or button prompts, the enemies, the items and the player's character,
 and say what the player is looking at. Then answer how the player gets past
 this part of the game.
