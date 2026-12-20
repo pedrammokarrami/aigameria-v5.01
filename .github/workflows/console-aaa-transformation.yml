@@ -1,22 +1,28 @@
-name: console AAA transformation — Commodore 64 evidence
+name: console AAA transformation — Phase 6 console evidence
 
-# Phase 5, C64 only: real Playwright interaction checks at desktop 1280x800
-# and mobile 390x844, then capture/evidence/rubric scoring of the transformed
-# C64 home and comparison against the stored references (read only). Generated
-# evidence is committed back to this branch only; never merged or deployed.
+# Phase 6: C64 (already complete) and the next nine consoles in NEXT-9.md.
+# The commit message names the console as [console:<id>] (or workflow_dispatch
+# supplies it). Only that console is tested on desktop 1280x800 and mobile
+# 390x844, captured, scored for Authenticity, AAA Visual Quality and Functional
+# Fidelity, and its generated evidence is committed back to this branch only.
+# Never merges or deploys.
 
 on:
   push:
     branches:
       - 'feat/console-aaa-transformation'
     paths:
-      - 'apps/web/console-os/other/c64/**'
-      - 'apps/web/console-os/historic-homes-2.css'
+      - 'apps/web/console-os/**'
       - 'tests/console-benchmark/capture.js'
       - 'tests/console-transformation/**'
       - 'docs/console-aaa-transformation/**'
       - '.github/workflows/console-aaa-transformation.yml'
   workflow_dispatch:
+    inputs:
+      console:
+        description: 'Console id (genesis, amiga, sega32x, msx, pcengine, switch, steam, gbc, megadrive, c64)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -26,10 +32,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  c64:
-    name: Commodore 64 transformation, interaction, desktop and mobile evidence
+  console:
+    name: Phase 6 console transformation evidence
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,13 +45,41 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Detect the console named by this commit
+        id: target
+        run: |
+          set -euo pipefail
+          target="${{ github.event.inputs.console }}"
+          if [ -z "$target" ]; then
+            msg="$(git log -1 --pretty=%B)"
+            target="$(printf '%s' "$msg" | sed -n 's/.*\[console:\([a-z0-9]*\)\].*/\1/p' | head -n1)"
+          fi
+          if [ -z "$target" ]; then target="c64"; fi
+          case "$target" in
+            c64|genesis|amiga|sega32x|msx|pcengine|switch|steam|gbc|megadrive) ;;
+            *) echo "unknown console target: $target" >&2; exit 1 ;;
+          esac
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+          echo "running evidence for $target"
+
       - name: Everything parses and the benchmark rubric unit tests pass
         run: |
           set -euo pipefail
           node --check apps/web/console-os/other/c64/c64.js
+          node --check apps/web/console-os/sega/genesis/genesis.js
+          node --check apps/web/console-os/other/amiga/amiga.js
+          node --check apps/web/console-os/sega/sega32x/sega32x.js
+          node --check apps/web/console-os/other/msx/msx.js
+          node --check apps/web/console-os/other/pcengine/pcengine.js
+          node --check apps/web/console-os/nintendo/switch/switch.js
+          node --check apps/web/console-os/pc/steam/steam.js
+          node --check apps/web/console-os/nintendo/gbc/gbc.js
+          node --check apps/web/console-os/sega/megadrive/megadrive.js
           node --check tests/console-benchmark/capture.js
+          node --check tests/console-transformation/consoles.js
+          node --check tests/console-transformation/console.spec.js
+          node --check tests/console-transformation/run-console.js
           node --check tests/console-transformation/run-c64.js
-          node --check tests/console-transformation/c64.spec.js
           node --check tests/console-transformation/playwright.config.js
           node --test tests/console-home-compare.test.mjs tests/console-benchmark.test.mjs
 
@@ -56,27 +90,39 @@ jobs:
           test -z "$(git status --porcelain tests/console-benchmark/references-mobile)"
           echo 'the stored desktop and mobile reference images are untouched'
 
-      - name: Install Playwright, Chromium and pngjs for the C64 evidence
+      - name: Install Playwright, Chromium and pngjs
         run: |
           set -euo pipefail
           (cd tests/console-benchmark && npm install --no-audit --no-fund)
           (cd tests/console-transformation && npm install --no-audit --no-fund)
           (cd tests/console-transformation && npx playwright install --with-deps chromium)
 
-      - name: Run the C64 desktop and mobile interaction checks
+      - name: Run the target console's desktop and mobile interaction checks
         id: interactive
         continue-on-error: true
+        env:
+          CONSOLE_TARGET: ${{ steps.target.outputs.target }}
         run: |
           set -euo pipefail
           cd tests/console-transformation
-          npx playwright test
+          if [ "$CONSOLE_TARGET" = "c64" ]; then
+            npx playwright test c64.spec.js
+          else
+            npx playwright test console.spec.js
+          fi
 
-      - name: Capture, score, compare and write the C64 transformation report
+      - name: Capture, score and write the target console's report
         id: evidence
         continue-on-error: true
+        env:
+          CONSOLE_TARGET: ${{ steps.target.outputs.target }}
         run: |
           set -euo pipefail
-          node tests/console-transformation/run-c64.js
+          if [ "$CONSOLE_TARGET" = "c64" ]; then
+            node tests/console-transformation/run-c64.js
+          else
+            node tests/console-transformation/run-console.js "$CONSOLE_TARGET"
+          fi
 
       - name: The stored reference images are still untouched after the run
         run: |
@@ -85,78 +131,81 @@ jobs:
           test -z "$(git status --porcelain tests/console-benchmark/references-mobile)"
           echo 'the stored desktop and mobile reference images are untouched after the run'
 
-      - name: Commit the generated C64 evidence to the branch
+      - name: Commit the generated evidence for the target console to the branch
         if: always() && github.event_name != 'pull_request'
         run: |
           set -euo pipefail
+          target='${{ steps.target.outputs.target }}'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if [ -d docs/console-aaa-transformation/c64 ]; then git add docs/console-aaa-transformation/c64; fi
+          if [ -d "docs/console-aaa-transformation/$target" ]; then git add "docs/console-aaa-transformation/$target"; fi
           if git diff --cached --quiet; then
-            echo 'the C64 transformation evidence is already up to date'
+            echo "the $target evidence is already up to date"
             exit 0
           fi
-          git commit -m 'docs: the Commodore 64 AAA transformation evidence and benchmark [skip ci]'
+          git commit -m "docs: the $target AAA transformation evidence and benchmark [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
 
-      - name: Keep the C64 report, scores, images and interaction results
+      - name: Keep the target console's report, scores, images and interaction results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: console-aaa-transformation-c64
+          name: console-aaa-transformation-${{ steps.target.outputs.target }}
           path: |
-            docs/console-aaa-transformation/c64
+            docs/console-aaa-transformation/${{ steps.target.outputs.target }}
             docs/console-aaa-transformation/NEXT-9.md
           if-no-files-found: warn
           retention-days: 14
 
-      - name: The C64 result in the run summary
+      - name: The target console result in the run summary
         if: always()
         run: |
           set -euo pipefail
-          if [ ! -f docs/console-aaa-transformation/c64/scores.json ]; then
-            echo 'the C64 evidence report was not written' >> "$GITHUB_STEP_SUMMARY"
+          target='${{ steps.target.outputs.target }}'
+          file="docs/console-aaa-transformation/$target/scores.json"
+          if [ ! -f "$file" ]; then
+            echo "the $target evidence report was not written" >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          node -e '
+          SAMPLE="$file" node -e '
             const fs = require("node:fs");
-            const scores = JSON.parse(fs.readFileSync("docs/console-aaa-transformation/c64/scores.json", "utf8"));
+            const scores = JSON.parse(fs.readFileSync(process.env.SAMPLE, "utf8"));
             const lines = [];
-            lines.push("### Phase 5 — Commodore 64 AAA transformation");
+            lines.push("### " + scores.name + " — " + (scores.phase ? "Phase 6" : "Phase 5") + " AAA transformation");
             lines.push("");
-            lines.push(`commit ${scores.commit} · status ${scores.ok ? "PASS" : "FAIL"}`);
+            lines.push("commit " + scores.commit + " · status " + (scores.ok ? "PASS" : "FAIL"));
             lines.push("");
-            if (scores.before) {
-              lines.push(`- Before: AAA ${scores.before.quality_average}/10, authenticity ${scores.before.authenticity_score}/10`);
-            }
-            lines.push(`- After: AAA ${scores.after.quality.average}/10, authenticity ${scores.after.authenticity.score}/10, animation ${scores.after.quality.criteria.animation.score}/10, lighting ${scores.after.quality.criteria.lighting.score}/10, material ${scores.after.quality.criteria.material.score}/10`);
-            lines.push(`- Similarity: max ${scores.after.similarity.max_similarity} to ${scores.after.similarity.most_similar_to} · flagged pairs with C64: ${scores.after.similarity.flagged_pairs_with_c64.length}`);
-            lines.push(`- Reference drift: desktop ${scores.reference_drift.desktop ? scores.reference_drift.desktop.status : "n/a"} · mobile ${scores.reference_drift.mobile ? scores.reference_drift.mobile.status : "n/a"}`);
+            if (scores.before) lines.push("- Before: AAA " + scores.before.quality_average + "/10, authenticity " + scores.before.authenticity_score + "/10");
+            lines.push("- After: AAA " + scores.after.quality.average + "/10, authenticity " + scores.after.authenticity.score + "/10, animation " + scores.after.quality.criteria.animation.score + "/10, lighting " + scores.after.quality.criteria.lighting.score + "/10, material " + scores.after.quality.criteria.material.score + "/10");
+            if (scores.after.functional_fidelity) lines.push("- Functional Fidelity: " + scores.after.functional_fidelity.score + "/10 (desktop " + scores.after.functional_fidelity.desktop_passed + ", mobile " + scores.after.functional_fidelity.mobile_passed + ")");
+            lines.push("- Similarity: max " + scores.after.similarity.max_similarity + " to " + scores.after.similarity.most_similar_to);
+            lines.push("- Reference drift: desktop " + (scores.reference_drift.desktop ? scores.reference_drift.desktop.status : "n/a") + " · mobile " + (scores.reference_drift.mobile ? scores.reference_drift.mobile.status : "n/a"));
             lines.push("");
             lines.push("| target | pass |");
             lines.push("| --- | --- |");
-            for (const [key, value] of Object.entries(scores.targets)) lines.push(`| ${key} | ${value ? "PASS" : "FAIL"} |`);
+            for (const [key, value] of Object.entries(scores.targets)) lines.push("| " + key + " | " + (value ? "PASS" : "FAIL") + " |");
             console.log(lines.join("\n"));
           ' | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Fail the run when the C64 interaction or evidence step failed
+      - name: Fail the run when the interaction or evidence step failed
         if: steps.interactive.outcome == 'failure' || steps.evidence.outcome == 'failure'
         run: |
-          echo 'the C64 interaction checks or evidence run failed' >&2
+          echo 'the target console interaction checks or evidence run failed' >&2
           exit 1
 
-      - name: Fail the run when a C64 acceptance target is still open
+      - name: Fail the run when a target console acceptance target is still open
         if: always()
         run: |
           set -euo pipefail
-          node -e '
+          target='${{ steps.target.outputs.target }}'
+          SAMPLE="docs/console-aaa-transformation/$target/scores.json" node -e '
             const fs = require("node:fs");
-            const file = "docs/console-aaa-transformation/c64/scores.json";
+            const file = process.env.SAMPLE;
             if (!fs.existsSync(file)) process.exit(1);
             const scores = JSON.parse(fs.readFileSync(file, "utf8"));
             if (!scores.ok) {
-              console.error("the C64 acceptance targets are not all met yet: " + JSON.stringify(scores.targets));
+              console.error("acceptance targets are not all met yet: " + JSON.stringify(scores.targets));
               process.exit(1);
             }
           '

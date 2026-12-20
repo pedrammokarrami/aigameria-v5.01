@@ -10,7 +10,7 @@ const serverUrl = `http://127.0.0.1:${port}`;
 
 module.exports = defineConfig({
   testDir: __dirname,
-  testMatch: 'c64.spec.js',
+  testMatch: '*.spec.js',
   timeout: 120000,
   expect: { timeout: 10000 },
   fullyParallel: false,
