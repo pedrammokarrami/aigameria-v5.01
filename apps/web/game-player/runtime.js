@@ -1,27 +1,76 @@
-// The real game runtime of Console TV: the archive's own launch URL, opened in
-// the TV when the archive says the build may be framed, otherwise in its own
-// tab. A game the archive has not marked playable is never opened as if it
-// were: its card says the real status and why, and offers its source page.
+// The real game runtime of Console TV. The archive records, for every web port
+// of every game, how it runs and what a real probe found. This module turns
+// that record into the one thing the TV does when Play is pressed:
+//
+//   native      a browser-native build the archive probed as PLAYABLE: the TV
+//               opens it in its own frame (a frame the archive says refuses
+//               framing opens in its own tab instead), with a loading state, a
+//               slow note, a Fullscreen button, Back and Esc;
+//   external    the archive marks it as playable on its own site only: it opens
+//               in its own tab and the TV keeps the real address on screen;
+//   not-playable  the archive has no verified browser build (UNVERIFIED,
+//               NEEDS_ASSETS, BROKEN, UNAVAILABLE): a status card says so, it
+//               is never started as if it were playable.
+//
+// No emulator and no ROM is added here: the TV runs only the URL the archive
+// itself recorded for that web port.
 
-const FRAME_ALLOW =
-  'fullscreen; gamepad; autoplay; clipboard-read; clipboard-write';
+const PLAYABLE = ['PLAYABLE', 'PARTIALLY_PLAYABLE'];
+const EMULATOR_TECH = /WebAssembly|Emscripten/i;
+const EMULATOR_ENGINE = /emulator|js-dos|dosbox|mame|recomp/i;
+const FRAME_ALLOW = 'fullscreen; gamepad; autoplay; clipboard-read; clipboard-write';
+const SLOW_MS = 9000;
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
 
+function up(value) {
+  return String(value == null ? '' : value).trim().toUpperCase();
+}
+
+// How one web port of the archive really runs, from the archive's own record.
+export function classifyPort(port) {
+  const raw = port || {};
+  const status = up(raw.verification_status || raw.status);
+  const tech = (Array.isArray(raw.technology) ? raw.technology : []).join('+');
+  const engine = String(raw.engine || '');
+  const assets = (raw.asset_requirements || raw.assetRequirements || []).length;
+  const emulated = EMULATOR_TECH.test(tech) || EMULATOR_ENGINE.test(engine) || assets > 0;
+  if (PLAYABLE.includes(status)) {
+    if (emulated) return { kind: 'emulator', label: 'Emulator build in the browser', status };
+    return { kind: 'native', label: 'Browser-native build', status };
+  }
+  if (status === 'EXTERNAL_ONLY') return { kind: 'external', label: 'Playable on its own site', status };
+  if (status === 'NEEDS_ASSETS') return { kind: 'not-playable', label: 'Needs the game files', status };
+  if (status === 'BROKEN') return { kind: 'not-playable', label: 'The browser build failed its probe', status };
+  if (status === 'UNAVAILABLE') return { kind: 'not-playable', label: 'The source is unavailable', status };
+  return { kind: 'not-playable', label: 'Not verified yet', status };
+}
+
+// What pressing Play does for this game, from its own archive record.
+export function gameRuntime(game) {
+  const ports = Array.isArray(game && game.webPorts) ? game.webPorts : [];
+  const port = (game && game.port) || ports[0] || null;
+  const info = classifyPort(port);
+  const launchUrl = String((game && game.launchUrl) || (port && (port.launchUrl || port.launch_url)) || '').trim();
+  const iframeSupported = port && (port.iframeSupported !== undefined ? port.iframeSupported : port.iframe_supported);
+  // A browser-native build opens inside the TV unless the archive says its page
+  // refuses framing. An unprobed framing value (null) is not a refusal: the TV
+  // tries and keeps the way out to a new tab beside it.
+  const embeddable = info.kind === 'native' && Boolean(launchUrl) && iframeSupported !== false;
+  return { kind: info.kind, label: info.label, status: info.status, launchUrl, embeddable };
+}
+
 export function canFrame(game) {
-  const port = game && game.port;
-  if (!game || !game.playable || !game.launchUrl || !port) return false;
-  if (port.iframeSupported === false) return false;
-  return port.iframeSupported === true || port.launchMethod === 'iframe';
+  return gameRuntime(game).embeddable;
 }
 
 // What the runtime card shows when a game cannot be started in the browser:
 // the archive's own status sentence and the reasons it recorded.
-function statusCard(game) {
+function statusCard(game, info) {
   const rows = [];
-  if (game.status) rows.push(`<p class="rt-status">${esc(game.statusText || game.status)}</p>`);
+  rows.push(`<p class="rt-status">${esc(info.label)}</p>`);
   if (game.assetRequirements && game.assetRequirements.length) {
     rows.push(`<p class="rt-note"><strong>Needs:</strong> ${esc(game.assetRequirements.join(', '))}</p>`);
   }
@@ -33,22 +82,27 @@ function statusCard(game) {
     '<section class="rt-card" role="status">' +
     '<h2>' + esc(game.title || game.id) + '</h2>' +
     rows.join('') +
-    '<p class="rt-note">A playable browser build has not been verified for this game in the Game Archive, so it is not started here.</p>' +
+    '<p class="rt-note">The Game Archive has no verified browser build for this game yet, so it is not started here.</p>' +
     '</section>'
   );
 }
 
-// Opens one game in the TV: a framed build fills the TV, another build opens
-// in its own tab (a browser gesture opens it, so a popup blocker cannot stop
-// it), and a game with no verified build shows the archive's own status.
+// Opens one game in the TV. Every state is real: a native build gets a frame
+// and a loading line, a build that does not answer says so and offers the tab,
+// an external build opens its own tab, and a game without a verified build
+// shows the archive's own status.
 export function openRuntime({ root, entry, game, onExit }) {
-  const leave = () => {
-    destroy();
-    if (typeof onExit === 'function') onExit();
-  };
+  const info = gameRuntime(game);
   let frame = null;
+  let slowTimer = 0;
+
+  function clearTimers() {
+    if (slowTimer) clearTimeout(slowTimer);
+    slowTimer = 0;
+  }
 
   function destroy() {
+    clearTimers();
     if (frame) {
       frame.src = 'about:blank';
       frame = null;
@@ -58,6 +112,11 @@ export function openRuntime({ root, entry, game, onExit }) {
     document.removeEventListener('keydown', onKey, true);
   }
 
+  function leave() {
+    destroy();
+    if (typeof onExit === 'function') onExit();
+  }
+
   function onKey(event) {
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -65,25 +124,45 @@ export function openRuntime({ root, entry, game, onExit }) {
     }
   }
 
+  function fullscreen() {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (root.requestFullscreen) root.requestFullscreen();
+      else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+    } catch (error) {
+      /* a browser that refuses fullscreen keeps the TV as it is */
+    }
+  }
+
+  const open =
+    info.launchUrl || game.sourceUrl
+      ? '<a class="rt-link" href="' + esc(info.launchUrl || game.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Open in a new tab</a>'
+      : '';
   const head =
     '<header class="rt-head">' +
     '<strong>' + esc(game.title || game.id) + '</strong>' +
-    '<span class="rt-meta">' + esc([entry && (entry.label || entry.name), game.statusText || ''].filter(Boolean).join(' · ')) + '</span>' +
-    '<a class="rt-link" href="' + esc(game.launchUrl || game.sourceUrl || '#') + '" target="_blank" rel="noopener noreferrer">Open in a new tab</a>' +
+    '<span class="rt-meta">' + esc([entry && (entry.label || entry.name), info.label].filter(Boolean).join(' · ')) + '</span>' +
+    open +
+    (info.embeddable ? '<button class="rt-exit" type="button" data-rt-full>Fullscreen</button>' : '') +
     '<button class="rt-exit" type="button" data-rt-exit>Back</button>' +
     '</header>';
 
-  if (game.playable && game.launchUrl && canFrame(game)) {
+  let opened = false;
+  if (info.embeddable) {
     root.innerHTML =
       head +
-      '<div class="rt-body"><iframe class="rt-frame" title="' + esc(game.title || game.id) +
-      '" src="' + esc(game.launchUrl) + '" allow="' + FRAME_ALLOW + '" allowfullscreen referrerpolicy="no-referrer"></iframe></div>';
-  } else if (game.playable && game.launchUrl) {
+      '<div class="rt-body">' +
+      '<iframe class="rt-frame" title="' + esc(game.title || game.id) + '" src="' + esc(info.launchUrl) + '" allow="' + FRAME_ALLOW + '" allowfullscreen referrerpolicy="no-referrer"></iframe>' +
+      '<p class="rt-loading" data-rt-loading>Loading ' + esc(game.title || game.id) + '…</p>' +
+      '<p class="rt-slow" data-rt-slow hidden>Still loading — if nothing appears, open it in a new tab' +
+      (info.launchUrl ? ' (<a href="' + esc(info.launchUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(info.launchUrl) + '</a>)' : '') +
+      '.</p>' +
+      '</div>';
+  } else if (info.kind === 'external' && info.launchUrl) {
     // The archive marks this build for its own site: it opens in a new tab, and
     // the TV keeps a card with the real address so a blocked tab is visible.
-    let opened = false;
     try {
-      opened = Boolean(window.open(game.launchUrl, '_blank', 'noopener'));
+      opened = Boolean(window.open(info.launchUrl, '_blank', 'noopener'));
     } catch (error) {
       opened = false;
     }
@@ -91,20 +170,54 @@ export function openRuntime({ root, entry, game, onExit }) {
       head +
       '<div class="rt-body"><section class="rt-card" role="status">' +
       '<h2>' + esc(game.title || game.id) + '</h2>' +
-      '<p class="rt-status">' + esc(game.statusText || 'Playable in the browser') + '</p>' +
+      '<p class="rt-status">' + esc(info.label) + '</p>' +
       '<p class="rt-note">' + (opened ? 'Opened in a new tab at ' : 'Open this address in a new tab: ') +
-      '<a href="' + esc(game.launchUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(game.launchUrl) + '</a></p>' +
+      '<a href="' + esc(info.launchUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(info.launchUrl) + '</a></p>' +
       (game.license ? '<p class="rt-note"><strong>License:</strong> ' + esc(game.license) + '</p>' : '') +
       (game.requiresInternet ? '<p class="rt-note">This build needs an internet connection.</p>' : '') +
       '</section></div>';
+  } else if (info.kind === 'emulator' && info.launchUrl) {
+    // An emulator build runs in its own site too; it is named as what it is.
+    root.innerHTML =
+      head +
+      '<div class="rt-body"><section class="rt-card" role="status">' +
+      '<h2>' + esc(game.title || game.id) + '</h2>' +
+      '<p class="rt-status">' + esc(info.label) + '</p>' +
+      '<p class="rt-note">Open its browser build: <a href="' + esc(info.launchUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(info.launchUrl) + '</a></p>' +
+      (game.license ? '<p class="rt-note"><strong>License:</strong> ' + esc(game.license) + '</p>' : '') +
+      '</section></div>';
   } else {
-    root.innerHTML = head + '<div class="rt-body">' + statusCard(game) + '</div>';
+    root.innerHTML = head + '<div class="rt-body">' + statusCard(game, info) + '</div>';
   }
 
   root.hidden = false;
+  root.dataset.kind = info.kind;
+  root.dataset.framed = info.embeddable ? 'yes' : 'no';
   root.querySelectorAll('[data-rt-exit]').forEach((button) => button.addEventListener('click', leave));
+  root.querySelectorAll('[data-rt-full]').forEach((button) => button.addEventListener('click', fullscreen));
   frame = root.querySelector('.rt-frame');
+  if (frame) {
+    const loading = root.querySelector('[data-rt-loading]');
+    const slow = root.querySelector('[data-rt-slow]');
+    const answer = () => {
+      clearTimers();
+      if (loading) loading.hidden = true;
+      if (slow) slow.hidden = true;
+    };
+    frame.addEventListener('load', answer, { once: true });
+    slowTimer = setTimeout(() => {
+      if (slow) slow.hidden = false;
+    }, SLOW_MS);
+  }
   document.addEventListener('keydown', onKey, true);
 
-  return { destroy, leave, framed: Boolean(frame) };
+  return {
+    destroy,
+    leave,
+    fullscreen,
+    framed: Boolean(frame),
+    kind: info.kind,
+    label: info.label,
+    launchUrl: info.launchUrl,
+  };
 }
