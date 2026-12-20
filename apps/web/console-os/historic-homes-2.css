@@ -979,3 +979,181 @@
   .env-amiga .wbm-chassis-note { display: none; }
   .env-amiga .env-hint { display: none; }
 }
+
+
+/* ============================================================== Phase 6 MSX */
+
+.env-msx {
+  --mx-blue: #00008c; --mx-blue-deep: #000058; --mx-blue-black: #04040c; --mx-cyan: #2ee6ff; --mx-white: #ffffff; --mx-ink: #ffffff; --mx-muted: #a8b0ff;
+  background-color: #04040c;
+  background-image: radial-gradient(58% 50% at 80% 8%, rgba(46, 230, 255, 0.16) 0%, rgba(46, 230, 255, 0) 62%), radial-gradient(55% 55% at 12% 84%, rgba(0, 0, 140, 0.5) 0%, rgba(0, 0, 140, 0) 68%), linear-gradient(180deg, #00006a 0%, #00005a 48%, #04040c 100%);
+  color: var(--mx-ink);
+  font-family: "MSX Pixel", "Courier New", monospace;
+  --ck-bg: rgba(0, 0, 70, 0.96); --ck-panel: linear-gradient(170deg, #0000a8, #000048); --ck-line: var(--mx-cyan); --ck-accent: var(--mx-white); --ck-accent-ink: #00008c; --ck-ink: var(--mx-ink); --ck-muted: var(--mx-muted); --ck-radius: 0px; --ck-font: "Courier New", monospace; --ck-title-font: "MSX Pixel", "Courier New", monospace; --ck-shadow: 0 24px 46px rgba(0, 0, 0, 0.7);
+}
+
+.env-msx, .env-msx *, .env-msx *::before, .env-msx *::after { box-sizing: border-box; }
+
+.env-msx .mx-room { position: relative; isolation: isolate; display: grid; grid-template-columns: 214px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 20px; width: 100%; height: 100%; padding: 20px 22px 30px; overflow: hidden; background-color: #00006a; background-image: repeating-linear-gradient(0deg, rgba(46, 230, 255, 0.06) 0 1px, rgba(0, 0, 0, 0) 1px 4px); }
+
+.env-msx .mx-room::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(90% 75% at 52% 45%, rgba(0, 0, 10, 0) 44%, rgba(0, 0, 6, 0.62) 100%); }
+
+.env-msx .mx-scan { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; background-color: transparent; background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.36) 0 1px, rgba(0, 0, 0, 0) 1px 3px); animation: mx-scan-drift 7s steps(14, end) infinite; }
+
+.env-msx .mx-ambient-glow { position: absolute; top: -18%; right: 10%; z-index: 0; display: block; width: 54%; height: 46%; pointer-events: none; background-image: radial-gradient(52% 54% at 54% 48%, rgba(46, 230, 255, 0.2) 0%, rgba(46, 230, 255, 0.04) 44%, rgba(46, 230, 255, 0) 72%), radial-gradient(40% 44% at 26% 70%, rgba(120, 140, 255, 0.2) 0%, rgba(120, 140, 255, 0) 70%); filter: blur(2px); mix-blend-mode: screen; }
+
+.env-msx .mx-menu { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 12px; width: 100%; height: 100%; min-height: 0; padding: 13px 11px; overflow: hidden; border: 2px solid var(--mx-cyan); border-radius: 0; background-color: #000070; background-image: linear-gradient(160deg, rgba(46, 230, 255, 0.12) 0%, rgba(0, 0, 112, 0) 36%), linear-gradient(180deg, #00008c 0%, #000056 100%); box-shadow: 0 22px 38px rgba(0, 0, 0, 0.55); }
+
+.env-msx .mx-menu-head { display: flex; flex-direction: column; gap: 6px; padding: 2px 2px 10px; border-bottom: 2px solid var(--mx-cyan); }
+
+.env-msx .mx-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--mx-white); }
+
+.env-msx .mx-mark { flex: none; fill: currentColor; color: var(--mx-cyan); }
+
+.env-msx .mx-wordmark { display: block; font-family: "MSX Pixel", "Courier New", monospace; font-size: 24px; font-weight: 900; line-height: 1; letter-spacing: 0.24em; text-transform: uppercase; color: var(--mx-white); text-shadow: 0 0 8px rgba(46, 230, 255, 0.4); }
+
+.env-msx .mx-kicker { font-family: "Courier New", monospace; font-size: 9px; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mx-cyan); }
+
+.env-msx .mx-menu-nav { display: flex; flex-direction: column; gap: 7px; min-height: 0; }
+
+.env-msx .mx-menu-btn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding: 8px 8px; border: 2px solid var(--mx-cyan); border-radius: 0; background-color: #00008c; background-image: linear-gradient(180deg, rgba(46, 230, 255, 0.1), rgba(46, 230, 255, 0) 46%, rgba(0, 0, 0, 0.24)); color: var(--mx-white); font-family: "MSX Pixel", "Courier New", monospace; font-size: 11px; font-weight: 700; line-height: 1.25; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end), border-color 0.1s steps(2, end); }
+
+.env-msx .mx-menu-btn:hover { background-color: #0000b8; color: var(--mx-white); }
+
+.env-msx .mx-menu-btn.is-on { border-color: var(--mx-white); background-color: var(--mx-white); background-image: linear-gradient(180deg, #ffffff, #d4dcff); color: #00008c; box-shadow: 0 0 16px rgba(46, 230, 255, 0.35); }
+
+.env-msx .mx-menu-btn:focus-visible, .env-msx .mx-row:focus-visible { outline: 2px solid var(--mx-cyan); outline-offset: -3px; }
+
+.env-msx .mx-icon { flex: none; width: 18px; height: 18px; fill: currentColor; }
+
+.env-msx .mx-menu-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.env-msx .mx-menu-copy strong { font-family: "MSX Pixel", "Courier New", monospace; font-size: 11px; font-weight: 900; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: inherit; }
+
+.env-msx .mx-menu-copy em { font-family: "Courier New", monospace; font-size: 8.5px; font-weight: 700; font-style: normal; line-height: 1.25; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mx-muted); }
+
+.env-msx .mx-menu-btn.is-on .mx-menu-copy em { color: #000070; }
+
+.env-msx .mx-label { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 9px; margin-top: auto; border: 2px solid var(--mx-blue-deep); border-radius: 0; background-color: var(--mx-white); background-image: linear-gradient(180deg, #ffffff 0%, #e4e8ff 100%); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4); color: #000070; }
+
+.env-msx .mx-label-mark { flex: none; display: inline-flex; color: #00008c; }
+
+.env-msx .mx-label-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.env-msx .mx-label-copy strong { font-family: "MSX Pixel", "Courier New", monospace; font-size: 13px; font-weight: 900; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: #00008c; }
+
+.env-msx .mx-label-copy small { font-family: "Courier New", monospace; font-size: 8px; font-weight: 700; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; color: #000070; }
+
+.env-msx .mx-menu-foot { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 2px solid var(--mx-cyan); }
+
+.env-msx .mx-power { display: inline-flex; align-items: center; gap: 6px; font-family: "Courier New", monospace; font-size: 9px; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mx-ink); }
+
+.env-msx .mx-led { display: inline-block; flex: none; width: 7px; height: 7px; border: 1px solid #0a4a54; border-radius: 50%; background-color: var(--mx-cyan); background-image: radial-gradient(circle at 35% 30%, #e0fdff 0 18%, #2ee6ff 44%, #0a6a78 100%); box-shadow: 0 0 9px rgba(46, 230, 255, 0.8); }
+
+.env-msx .mx-status { font-family: "Courier New", monospace; font-size: 9px; font-weight: 700; line-height: 1.35; letter-spacing: 0.03em; text-transform: uppercase; color: var(--mx-white); overflow-wrap: anywhere; }
+
+.env-msx .mx-fine { font-family: "Courier New", monospace; font-size: 8px; font-weight: 400; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mx-muted); }
+
+.env-msx .mx-terminal { position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 2px solid var(--mx-cyan); border-radius: 0; background-color: var(--mx-blue); background-image: radial-gradient(80% 70% at 50% 30%, rgba(60, 70, 220, 0.36) 0%, rgba(0, 0, 140, 0) 66%), linear-gradient(180deg, #0000a0 0%, #00008c 52%, #000074 100%); box-shadow: 0 22px 42px rgba(0, 0, 0, 0.55), 0 0 36px rgba(46, 230, 255, 0.22); animation: mx-boot-in 420ms steps(4, end) both; }
+
+.env-msx .mx-terminal-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; padding: 4px 12px; border-bottom: 2px solid var(--mx-blue-deep); background-color: var(--mx-cyan); background-image: linear-gradient(180deg, #8ff4ff, #18c8e2); color: #000058; }
+
+.env-msx .mx-terminal-title { font-family: "MSX Pixel", "Courier New", monospace; font-size: 12px; font-weight: 900; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: #000058; }
+
+.env-msx .mx-status-side { display: inline-flex; align-items: center; gap: 8px; }
+
+.env-msx .mx-status-side .env-clock { color: #000058; font-family: "MSX Pixel", "Courier New", monospace; font-size: 12px; font-weight: 900; line-height: 1.2; letter-spacing: 0.06em; opacity: 1; }
+
+.env-msx .mx-screen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 14px; overflow: hidden; background-color: var(--mx-blue); background-image: repeating-linear-gradient(0deg, rgba(46, 230, 255, 0.05) 0 1px, rgba(0, 0, 0, 0) 1px 3px); color: var(--mx-white); font-family: "Courier New", monospace; }
+
+.env-msx .mx-screen > :not(.mx-scanline) { position: relative; z-index: 2; }
+
+.env-msx .mx-screen-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 2px dashed rgba(46, 230, 255, 0.6); }
+
+.env-msx .mx-screen-brand { font-family: "MSX Pixel", "Courier New", monospace; font-size: 24px; font-weight: 900; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mx-white); text-shadow: 0 0 10px rgba(46, 230, 255, 0.35); }
+
+.env-msx .mx-screen-note { font-family: "Courier New", monospace; font-size: 10px; font-weight: 700; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mx-cyan); }
+
+.env-msx .mx-boot { margin: 0; font-family: "MSX Pixel", "Courier New", monospace; font-size: 16px; font-weight: 900; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mx-white); }
+
+.env-msx .mx-line { margin: 0; font-family: "Courier New", monospace; font-size: 12px; font-weight: 700; line-height: 1.45; letter-spacing: 0.02em; text-transform: uppercase; color: #c8d0ff; }
+
+.env-msx .mx-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; scrollbar-width: none; }
+
+.env-msx .mx-list::-webkit-scrollbar { display: none; }
+
+.env-msx .mx-list li { display: block; }
+
+.env-msx .mx-row { display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 8px 10px; border: 1px solid var(--mx-cyan); border-left: 4px solid var(--mx-white); border-radius: 0; background-color: rgba(0, 0, 110, 0.72); }
+
+.env-msx .mx-list .mx-row { display: flex; flex-direction: column; }
+
+.env-msx .mx-list .mx-game { flex-direction: row; align-items: center; gap: 8px; min-height: 38px; padding: 7px 10px; border-left: 4px solid var(--mx-cyan); background-color: rgba(0, 0, 110, 0.6); color: #ffffff; font-family: "MSX Pixel", "Courier New", monospace; font-size: 12px; font-weight: 700; line-height: 1.25; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-msx .mx-list .mx-game:hover { background-color: #0000b8; color: #ffffff; }
+
+.env-msx .mx-list .mx-game.is-selected { background-color: var(--mx-white); background-image: linear-gradient(180deg, #ffffff, #d4dcff); color: #00008c; }
+
+.env-msx .mx-row-num { flex: none; width: 26px; font-family: "Courier New", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+
+.env-msx .mx-row-name { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+.env-msx .mx-row-ext { flex: none; font-family: "Courier New", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; }
+
+.env-msx .mx-empty-title { font-family: "MSX Pixel", "Courier New", monospace; font-size: 14px; font-weight: 900; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mx-white); }
+
+.env-msx .mx-empty-sub { font-family: "Courier New", monospace; font-size: 10.5px; font-weight: 700; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mx-cyan); }
+
+.env-msx .mx-prompt { display: inline-flex; align-items: center; gap: 3px; margin-top: 2px; font-family: "MSX Pixel", "Courier New", monospace; font-size: 12px; font-weight: 700; line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mx-white); }
+
+.env-msx .mx-prompt .mx-cursor { display: inline-block; width: 0.55em; height: 1.02em; background-color: var(--mx-cyan); }
+
+.env-msx .mx-ready { display: inline-flex; align-items: center; gap: 3px; margin: 4px 0 0; font-family: "MSX Pixel", "Courier New", monospace; font-size: 14px; font-weight: 700; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mx-white); }
+
+.env-msx .mx-cursor { display: inline-block; width: 0.55em; height: 1.02em; background-color: var(--mx-cyan); animation: mx-blink 1s steps(2, end) infinite; }
+
+.env-msx .mx-scanline { position: absolute; inset: 0; z-index: 3; display: block; pointer-events: none; background-image: repeating-linear-gradient(0deg, rgba(0, 0, 20, 0.26) 0 1px, rgba(0, 0, 20, 0) 1px 3px); mix-blend-mode: multiply; opacity: 0.55; }
+
+.env-msx .mx-hint-line { margin: auto 0 0; padding-top: 8px; border-top: 2px dashed rgba(46, 230, 255, 0.5); font-family: "Courier New", monospace; font-size: 10px; font-weight: 700; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mx-cyan); }
+
+.env-msx .env-hint { color: rgba(200, 208, 255, 0.66); font-family: "Courier New", monospace; font-size: 9.5px; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: none; }
+
+@keyframes mx-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes mx-scan-drift { 0% { background-position: 0 0; } 100% { background-position: 0 12px; } }
+
+@keyframes mx-boot-in { 0% { opacity: 0.25; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-msx .mx-scan, .env-msx .mx-cursor, .env-msx .mx-terminal { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .env-msx .mx-menu-btn, .env-msx .mx-row { transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 700px) {
+  .env-msx .mx-room { align-content: start; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+  .env-msx .mx-menu { height: auto; gap: 8px; padding: 8px 9px; }
+  .env-msx .mx-menu-head { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; padding: 0 2px 6px; }
+  .env-msx .mx-wordmark { font-size: 17px; }
+  .env-msx .mx-kicker { font-size: 8px; }
+  .env-msx .mx-menu-nav { flex-direction: row; gap: 5px; }
+  .env-msx .mx-menu-btn { flex: 1 1 0; min-width: 0; min-height: 56px; flex-direction: column; justify-content: center; gap: 3px; padding: 5px 3px; text-align: center; }
+  .env-msx .mx-menu-copy { align-items: center; gap: 0; }
+  .env-msx .mx-menu-copy strong { font-size: 9px; letter-spacing: 0.01em; }
+  .env-msx .mx-menu-copy em { display: none; }
+  .env-msx .mx-label { display: none; }
+  .env-msx .mx-menu-foot { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 6px; gap: 3px 6px; }
+  .env-msx .mx-fine { display: none; }
+  .env-msx .mx-status { font-size: 8px; }
+  .env-msx .mx-terminal-bar { min-height: 28px; padding: 4px 8px; gap: 6px; }
+  .env-msx .mx-terminal-title { font-size: 10px; }
+  .env-msx .mx-screen { padding: 10px 11px 10px; gap: 6px; }
+  .env-msx .mx-screen-brand { font-size: 18px; }
+  .env-msx .mx-boot { font-size: 13px; }
+  .env-msx .mx-line { font-size: 10px; }
+  .env-msx .mx-empty-title { font-size: 12px; }
+  .env-msx .mx-empty-sub { font-size: 9px; }
+  .env-msx .mx-ready { font-size: 12px; }
+  .env-msx .mx-hint-line { display: none; }
+  .env-msx .mx-list .mx-game { min-height: 44px; font-size: 11px; }
+  .env-msx .env-hint { display: none; }
+}
