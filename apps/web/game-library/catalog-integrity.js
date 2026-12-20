@@ -53,11 +53,12 @@ export function canonicalGames(games) {
   const byId = new Map();
   const out = [];
 
-  function makeOne(game, id) {
+  function makeOne(game, id, sourceId) {
     return {
       ...game,
       game_id: id,
       id,
+      source_id: sourceId || id,
       name: String(game.name || game.title || id),
       aliases: [id],
     };
@@ -75,16 +76,16 @@ export function canonicalGames(games) {
       if (!already.aliases.includes(canonical)) already.aliases.push(canonical);
       // The canonical record carries the game's own data: when it arrives after
       // a duplicate, its fields win and the duplicate's id stays an alias.
-      if (id === canonical && already.id !== canonical) {
-        const was = already.id;
-        Object.assign(already, makeOne(game, canonical));
+      if (id === canonical && already.source_id !== canonical) {
+        const was = already.source_id;
+        Object.assign(already, makeOne(game, canonical, id));
         if (!already.aliases.includes(was)) already.aliases.push(was);
         byId.set(was, already);
       }
       byId.set(id, already);
       return;
     }
-    const one = makeOne(game, canonical);
+    const one = makeOne(game, canonical, id);
     if (canonical !== id) one.aliases.push(id);
     byKey.set(key, one);
     byId.set(id, one);

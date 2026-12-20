@@ -45,6 +45,23 @@ const storeOf = new Map(
   catalog.consoles.map((entry) => [entry.id, gamesOnConsole(merged, entry.id, platformsOf(entry))])
 );
 
+test('every console store is reported, with its count and why it is empty', (t) => {
+  const service = [];
+  for (const entry of catalog.consoles) {
+    const games = storeOf.get(entry.id) || [];
+    const reason = games.length ? '' : `no ${entry.name} games are on the AIGAMERIA server yet`;
+    service.push({ id: entry.id, name: entry.name, store: storeNameFor(entry), games: games.length, reason });
+    t.diagnostic(`${entry.id.padEnd(14)} ${String(games.length).padStart(3)}  ${storeNameFor(entry)}${reason ? ` — ${reason}` : ''}`);
+  }
+  assert.equal(service.length, 53);
+  const empty = service.filter((one) => one.games === 0);
+  t.diagnostic(`consoles with games: ${53 - empty.length}, empty: ${empty.length}`);
+  for (const one of service) {
+    if (one.games > 0) assert.equal(one.reason, '');
+    else assert.ok(one.reason.includes('server'));
+  }
+});
+
 test('the wall holds 53 consoles and each one has its own platform tokens', () => {
   assert.equal(catalog.consoles.length, 53);
   const ids = catalog.consoles.map((entry) => entry.id).sort();
@@ -259,23 +276,4 @@ test('one source of truth: the wall screens read the catalog source, not a secon
   assert.ok(!files['console-themes/wall-history.js'].includes('gameById('), 'history reads the server catalog');
   assert.ok(!files['console-themes/wall-favourites.js'].includes('gameById('), 'favourites read the server catalog');
   assert.ok(!files['console-themes/wall.js'].includes('gameById('), 'continue reads the server catalog');
-});
-
-test('every console store is reported, with its count and why it is empty', (t) => {
-  const service = [];
-  for (const entry of catalog.consoles) {
-    const games = storeOf.get(entry.id) || [];
-    const reason = games.length ? '' : `no ${entry.name} games are on the AIGAMERIA server yet`;
-    service.push({ id: entry.id, name: entry.name, store: storeNameFor(entry), games: games.length, reason });
-    t.diagnostic(`${entry.id.padEnd(14)} ${String(games.length).padStart(3)}  ${storeNameFor(entry)}${reason ? ` — ${reason}` : ''}`);
-  }
-  assert.equal(service.length, 53);
-  const empty = service.filter((one) => one.games === 0);
-  t.diagnostic(`consoles with games: ${53 - empty.length}, empty: ${empty.length}`);
-  // Every console whose token no game holds is empty for that reason, and
-  // every console with games shows only its own.
-  for (const one of service) {
-    if (one.games > 0) assert.equal(one.reason, '');
-    else assert.ok(one.reason.includes('server'));
-  }
 });
