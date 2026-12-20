@@ -85,7 +85,7 @@ function richEvidence() {
     },
     css: {
       rulesMatched: 60, transitionRules: 6, animationRules: 4, animationNames: ['xboxSweep', 'xboxPulse'],
-      keyframesUsed: 2, keyframesDeclared: 3, gradientRules: 5, backdropRules: 1, shadowRules: 7,
+      keyframesUsed: 2, keyframesDeclared: 3, gradientRules: 5, backdropRules: 0, shadowRules: 7,
       radiusRules: 5, fontRules: 6, textShadowRules: 2, blendRules: 1, filterRules: 1, transformRules: 4,
       zIndexRules: 3, responsiveRules: 3, reducedMotionRules: 1, fontDeclaredFamilies: ['Segoe UI', 'Arial Black'],
     },

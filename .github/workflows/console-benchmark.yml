@@ -89,7 +89,9 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/console-benchmark tests/console-benchmark/references-mobile
+          for path in docs/console-benchmark tests/console-benchmark/references-mobile; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
           if git diff --cached --quiet; then
             echo 'the benchmark evidence is already up to date'
             exit 0
