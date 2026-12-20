@@ -65,6 +65,7 @@ def model_ids(body: str) -> list:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="http://127.0.0.1:18900")
+    parser.add_argument("--token", default="aigameria")
     parser.add_argument("--image", default="/opt/aigameria-v5.01/tests/console-home/references/ps5.png")
     parser.add_argument("--timeout", type=float, default=90.0)
     args = parser.parse_args()
