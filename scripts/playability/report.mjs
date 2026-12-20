@@ -494,6 +494,7 @@ async function main() {
   const at = new Date().toISOString();
   const audit = {
     schema: 'aigameria-playability-audit/1',
+    ran: true,
     at,
     run: RUN_URL,
     runId: RUN_ID,

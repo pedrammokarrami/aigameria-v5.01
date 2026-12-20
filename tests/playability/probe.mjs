@@ -82,6 +82,28 @@ const PRIORITY = [
 const REQUIRED_REPORTS = ['grand-theft-auto-san-andreas', 'max-payne', 'max-payne-2'];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// An evaluation inside a cross-origin game frame has no timeout of its own. A
+// game whose main thread is busy (a WebAssembly engine loading, a long loop)
+// would otherwise hold the whole shard until the job itself timed out. Every
+// read of the frame is therefore bounded: what did not answer in time is
+// recorded as no answer, never as a claim about the game.
+async function bounded(promise, ms, fallback = null) {
+  let timer = 0;
+  try {
+    return await Promise.race([
+      Promise.resolve(promise).catch(() => fallback),
+      new Promise((resolve) => {
+        timer = setTimeout(() => resolve(fallback), ms);
+      }),
+    ]);
+  } catch (error) {
+    return fallback;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 const text = (value) => (value === null || value === undefined ? '' : String(value).trim());
 const list = (value) => (Array.isArray(value) ? value : []);
 const up = (value) => text(value).toUpperCase();
@@ -335,9 +357,13 @@ async function waitFrame(page, timeoutMs) {
     if (frame) {
       const at = frame.url();
       if (/^chrome-error:/i.test(at)) return { frame, href: at, loaded: true, errorPage: true, waitMs: Date.now() - start };
-      const state = await frame
-        .evaluate(() => ({ href: location.href, ready: document.readyState }))
-        .catch(() => null);
+      const state = await bounded(
+        frame
+          .evaluate(() => ({ href: location.href, ready: document.readyState }))
+          .catch(() => null),
+        8000,
+        null
+      );
       if (state && state.href && !/^about:blank/i.test(state.href) && state.ready === 'complete') {
         return { frame, href: state.href, loaded: true, errorPage: false, waitMs: Date.now() - start };
       }
@@ -356,66 +382,78 @@ async function waitFrame(page, timeoutMs) {
 async function readDom(page, frame) {
   if (!frame) return null;
   if (/^chrome-error:/i.test(frame.url())) return { errorPage: true, href: frame.url() };
-  return frame
-    .evaluate(() => {
-      const body = document.body;
-      return {
-        url: location.href,
-        title: String(document.title || '').slice(0, 80),
-        readyState: document.readyState,
-        text: String(body && body.innerText ? body.innerText : '').replace(/\s+/g, ' ').trim().slice(0, 160),
-        textLength: body && body.innerText ? body.innerText.length : 0,
-        canvases: document.querySelectorAll('canvas').length,
-        images: document.querySelectorAll('img').length,
-        controls: document.querySelectorAll('button, a, [role="button"], input, select').length,
-        viewport: { width: innerWidth, height: innerHeight },
-        audit: window.__audit || null,
-        storage: (() => {
-          try {
-            return { local: localStorage.length, session: sessionStorage.length };
-          } catch (error) {
-            return { local: -1, session: -1 };
-          }
-        })(),
-      };
-    })
-    .catch((error) => ({ error: String((error && error.message) || error).slice(0, 140) }));
+  return bounded(
+    frame
+      .evaluate(() => {
+        const body = document.body;
+        return {
+          url: location.href,
+          title: String(document.title || '').slice(0, 80),
+          readyState: document.readyState,
+          text: String(body && body.innerText ? body.innerText : '').replace(/\s+/g, ' ').trim().slice(0, 160),
+          textLength: body && body.innerText ? body.innerText.length : 0,
+          canvases: document.querySelectorAll('canvas').length,
+          images: document.querySelectorAll('img').length,
+          controls: document.querySelectorAll('button, a, [role="button"], input, select').length,
+          viewport: { width: innerWidth, height: innerHeight },
+          audit: window.__audit || null,
+          storage: (() => {
+            try {
+              return { local: localStorage.length, session: sessionStorage.length };
+            } catch (error) {
+              return { local: -1, session: -1 };
+            }
+          })(),
+        };
+      })
+      .catch((error) => ({ error: String((error && error.message) || error).slice(0, 140) })),
+    9000,
+    { error: 'the frame did not answer in time (its main thread is busy)' }
+  );
 }
 
 async function readStorage(frame) {
   if (!frame) return { local: -1, keys: [], session: -1 };
-  return frame
-    .evaluate(() => {
-      const keys = [];
-      try {
-        for (let i = 0; i < localStorage.length && i < 20; i += 1) keys.push(String(localStorage.key(i)).slice(0, 60));
-        return { local: localStorage.length, keys, session: sessionStorage.length };
-      } catch (error) {
-        return { local: -1, keys: [], session: -1, error: String(error).slice(0, 80) };
-      }
-    })
-    .catch(() => ({ local: -1, keys: [], session: -1 }));
+  return bounded(
+    frame
+      .evaluate(() => {
+        const keys = [];
+        try {
+          for (let i = 0; i < localStorage.length && i < 20; i += 1) keys.push(String(localStorage.key(i)).slice(0, 60));
+          return { local: localStorage.length, keys, session: sessionStorage.length };
+        } catch (error) {
+          return { local: -1, keys: [], session: -1, error: String(error).slice(0, 80) };
+        }
+      })
+      .catch(() => ({ local: -1, keys: [], session: -1 })),
+    7000,
+    { local: -1, keys: [], session: -1, error: 'the storage read did not answer in time' }
+  );
 }
 
 async function clickTarget(frame, viewport) {
   let point = { x: Math.round(viewport.width / 2), y: Math.round(viewport.height / 2), target: 'centre' };
   if (!frame || /^chrome-error:/i.test(frame.url())) return point;
-  const box = await frame
-    .evaluate(() => {
-      const all = [...document.querySelectorAll('button, a, [role="button"], canvas, input, [tabindex]')];
-      const candidates = all
-        .map((el) => ({ el, rect: el.getBoundingClientRect() }))
-        .filter((one) => one.rect.width > 18 && one.rect.height > 18 && one.rect.bottom > 0 && one.rect.top < innerHeight && one.rect.right > 0 && one.rect.left < innerWidth);
-      const button = candidates.find((one) => /^(BUTTON|A|INPUT)$/.test(one.el.tagName) || one.el.getAttribute('role') === 'button');
-      const pick = button || candidates[0];
-      if (!pick) return null;
-      return {
-        x: Math.round(pick.rect.left + pick.rect.width / 2),
-        y: Math.round(pick.rect.top + pick.rect.height / 2),
-        target: `${pick.el.tagName} ${String(pick.el.textContent || pick.el.value || '').trim().slice(0, 24)}`,
-      };
-    })
-    .catch(() => null);
+  const box = await bounded(
+    frame
+      .evaluate(() => {
+        const all = [...document.querySelectorAll('button, a, [role="button"], canvas, input, [tabindex]')];
+        const candidates = all
+          .map((el) => ({ el, rect: el.getBoundingClientRect() }))
+          .filter((one) => one.rect.width > 18 && one.rect.height > 18 && one.rect.bottom > 0 && one.rect.top < innerHeight && one.rect.right > 0 && one.rect.left < innerWidth);
+        const button = candidates.find((one) => /^(BUTTON|A|INPUT)$/.test(one.el.tagName) || one.el.getAttribute('role') === 'button');
+        const pick = button || candidates[0];
+        if (!pick) return null;
+        return {
+          x: Math.round(pick.rect.left + pick.rect.width / 2),
+          y: Math.round(pick.rect.top + pick.rect.height / 2),
+          target: `${pick.el.tagName} ${String(pick.el.textContent || pick.el.value || '').trim().slice(0, 24)}`,
+        };
+      })
+      .catch(() => null),
+    7000,
+    null
+  );
   if (box && box.x > 0 && box.y > 0) point = box;
   return point;
 }
@@ -452,28 +490,32 @@ async function sendInput(page, viewport, point, mobile) {
 async function frameRate(page, frame) {
   let rafHz = 0;
   if (frame && !/^chrome-error:/i.test(frame.url())) {
-    const raf = await frame
-      .evaluate(
-        () =>
-          new Promise((resolve) => {
-            let frames = 0;
-            const start = performance.now();
-            let done = false;
-            const finish = () => {
-              if (done) return;
-              done = true;
-              resolve({ frames, ms: Math.round(performance.now() - start) });
-            };
-            const tick = () => {
-              frames += 1;
-              if (performance.now() - start < 1000) requestAnimationFrame(tick);
-              else finish();
-            };
-            requestAnimationFrame(tick);
-            setTimeout(finish, 1800);
-          })
-      )
-      .catch(() => null);
+    const raf = await bounded(
+      frame
+        .evaluate(
+          () =>
+            new Promise((resolve) => {
+              let frames = 0;
+              const start = performance.now();
+              let done = false;
+              const finish = () => {
+                if (done) return;
+                done = true;
+                resolve({ frames, ms: Math.round(performance.now() - start) });
+              };
+              const tick = () => {
+                frames += 1;
+                if (performance.now() - start < 1000) requestAnimationFrame(tick);
+                else finish();
+              };
+              requestAnimationFrame(tick);
+              setTimeout(finish, 1800);
+            })
+        )
+        .catch(() => null),
+      6000,
+      null
+    );
     if (raf && raf.ms > 0) rafHz = Math.round((raf.frames / raf.ms) * 1000);
   }
   const samples = [];
@@ -729,13 +771,19 @@ async function topLevelProbe(browser, game, url, viewport, mobile) {
     result.httpStatus = response ? response.status() : 0;
     result.finalUrl = page.url();
     await sleep(heavy ? 5000 : 3000);
-    const dom = await page.evaluate(() => ({
-      title: String(document.title || '').slice(0, 80),
-      text: String(document.body && document.body.innerText ? document.body.innerText : '').replace(/\s+/g, ' ').trim().slice(0, 120),
-      canvases: document.querySelectorAll('canvas').length,
-      controls: document.querySelectorAll('button, a, [role="button"], input, select').length,
-      audit: window.__audit || null,
-    })).catch(() => null);
+    const dom = await bounded(
+      page
+        .evaluate(() => ({
+          title: String(document.title || '').slice(0, 80),
+          text: String(document.body && document.body.innerText ? document.body.innerText : '').replace(/\s+/g, ' ').trim().slice(0, 120),
+          canvases: document.querySelectorAll('canvas').length,
+          controls: document.querySelectorAll('button, a, [role="button"], input, select').length,
+          audit: window.__audit || null,
+        }))
+        .catch(() => null),
+      9000,
+      null
+    );
     const firstShot = await shot(page);
     const first = firstShot ? await pixelStats(page, firstShot) : null;
     const idleA = await shot(page);
@@ -847,6 +895,16 @@ function verdictOf(game, evidence) {
       ? `it needs the original game files (${game.assetRequirements.slice(0, 2).join('; ')})`
       : `the archive marks it ${game.status} and the build needs its own game files`;
     return { status: 'LEGAL_ASSETS_REQUIRED', limitations: [], reason: why };
+  }
+  if (desktop.error) {
+    return { status: 'BROKEN', limitations: [], reason: `the probe could not measure it: ${desktop.error}` };
+  }
+  if (!desktop.loaded) {
+    return {
+      status: 'BROKEN',
+      limitations: [],
+      reason: `the page did not finish loading inside AIGAMERIA within ${desktop.loadMs} ms of the probe`,
+    };
   }
   if (evidence.headers && (evidence.headers.xFrameOptions || /frame-ancestors/i.test(evidence.headers.contentSecurityPolicy || ''))) {
     // A site that sends X-Frame-Options or frame-ancestors shows its own
