@@ -372,47 +372,57 @@ async function collectEvidence(page, label) {
     const keyframeNames = new Set();
     function walkRules(rules, inResponsive, inReduced) {
       if (!rules) return;
-      for (const rule of rules) {
+      // CSSRuleList is array-like rather than iterable in Chromium, so walk
+      // it by index. A CSSStyleRule can also expose an (often empty)
+      // cssRules list for CSS nesting, so read the rule itself before
+      // recursing into any nested rules.
+      for (let index = 0; index < rules.length; index += 1) {
+        const rule = rules[index];
+        if (rule.constructor && rule.constructor.name === 'CSSKeyframesRule') {
+          if (rule.name) keyframeNames.add(rule.name);
+          continue;
+        }
+        if (rule.selectorText && rule.style) {
+          if (selectorRegex && selectorRegex.test(rule.selectorText)) {
+            css.rulesMatched += 1;
+            if (inResponsive) css.responsiveRules += 1;
+            if (inReduced) css.reducedMotionRules += 1;
+            const style = rule.style;
+            const transition = style.transition || style.transitionDuration || '';
+            if (transition && !/^0s$/.test(String(transition).trim())) css.transitionRules += 1;
+            const animation = style.animationName && style.animationName !== 'none' ? style.animationName : style.animation || '';
+            if (animation && animation !== 'none') {
+              css.animationRules += 1;
+              for (const part of String(animation).split(',')) {
+                const name = part.trim().split(/\s+/)[0];
+                if (name && !/^[\d.]+m?s$/.test(name)) animationNames.add(name);
+              }
+            }
+            if ((style.backgroundImage || style.background || '').includes('gradient')) css.gradientRules += 1;
+            if (style.backdropFilter || style.webkitBackdropFilter) css.backdropRules += 1;
+            if (style.boxShadow) css.shadowRules += 1;
+            if (style.borderRadius) css.radiusRules += 1;
+            if (style.fontFamily) {
+              css.fontRules += 1;
+              for (const family of String(style.fontFamily).split(',')) fontDeclared.add(family.trim());
+            }
+            if (style.textShadow) css.textShadowRules += 1;
+            if (style.mixBlendMode && style.mixBlendMode !== 'normal') css.blendRules += 1;
+            if (style.filter && style.filter !== 'none') css.filterRules += 1;
+            if (style.transform && style.transform !== 'none') css.transformRules += 1;
+            if (style.zIndex && style.zIndex !== 'auto') css.zIndexRules += 1;
+          }
+          if (rule.cssRules && rule.cssRules.length) {
+            walkRules(rule.cssRules, inResponsive, inReduced);
+          }
+          continue;
+        }
         if (rule.cssRules) {
           const condition = String(rule.conditionText || (rule.media && rule.media.mediaText) || '');
           const responsive = inResponsive || /max-width|min-width/.test(condition) || (rule.media && rule.media.length > 0);
           const reduced = inReduced || /prefers-reduced-motion/.test(condition);
           walkRules(rule.cssRules, responsive, reduced);
-          continue;
         }
-        if (rule.constructor && rule.constructor.name === 'CSSKeyframesRule') {
-          if (rule.name) keyframeNames.add(rule.name);
-          continue;
-        }
-        if (!rule.selectorText || !rule.style) continue;
-        if (!selectorRegex || !selectorRegex.test(rule.selectorText)) continue;
-        css.rulesMatched += 1;
-        if (inResponsive) css.responsiveRules += 1;
-        if (inReduced) css.reducedMotionRules += 1;
-        const style = rule.style;
-        const transition = style.transition || style.transitionDuration || '';
-        if (transition && !/^0s$/.test(String(transition).trim())) css.transitionRules += 1;
-        const animation = style.animationName && style.animationName !== 'none' ? style.animationName : style.animation || '';
-        if (animation && animation !== 'none') {
-          css.animationRules += 1;
-          for (const part of String(animation).split(',')) {
-            const name = part.trim().split(/\s+/)[0];
-            if (name && !/^[\d.]+m?s$/.test(name)) animationNames.add(name);
-          }
-        }
-        if ((style.backgroundImage || style.background || '').includes('gradient')) css.gradientRules += 1;
-        if (style.backdropFilter || style.webkitBackdropFilter) css.backdropRules += 1;
-        if (style.boxShadow) css.shadowRules += 1;
-        if (style.borderRadius) css.radiusRules += 1;
-        if (style.fontFamily) {
-          css.fontRules += 1;
-          for (const family of String(style.fontFamily).split(',')) fontDeclared.add(family.trim());
-        }
-        if (style.textShadow) css.textShadowRules += 1;
-        if (style.mixBlendMode && style.mixBlendMode !== 'normal') css.blendRules += 1;
-        if (style.filter && style.filter !== 'none') css.filterRules += 1;
-        if (style.transform && style.transform !== 'none') css.transformRules += 1;
-        if (style.zIndex && style.zIndex !== 'auto') css.zIndexRules += 1;
       }
     }
     for (const sheet of Array.from(document.styleSheets)) {
@@ -534,6 +544,10 @@ async function captureAll(options = {}) {
   const config = options.config || {};
   const onProgress = options.onProgress || (() => {});
   const consoles = await loadConsoles();
+  const onlyList = Array.isArray(options.only) ? options.only : options.only ? String(options.only).split(',') : null;
+  const only = onlyList ? new Set(onlyList.map((id) => String(id).trim()).filter(Boolean)) : null;
+  const wanted = only ? consoles.filter((entry) => only.has(entry.id)) : consoles;
+  if (!wanted.length) throw new Error('captureAll matched no console to capture');
   const makers = await loadMakers();
   const makerOf = new Map();
   for (const maker of makers) for (const id of maker.consoles || []) makerOf.set(id, maker.id);
@@ -563,10 +577,10 @@ async function captureAll(options = {}) {
   try {
     const desktop = await makeContext(config.desktop.viewport, config.desktop.deviceScaleFactor || 1);
     const mobile = await makeContext(config.mobile.viewport, config.mobile.deviceScaleFactor || 1);
-    for (let index = 0; index < consoles.length; index += 1) {
-      const entry = consoles[index];
+    for (let index = 0; index < wanted.length; index += 1) {
+      const entry = wanted[index];
       const makerId = makerOf.get(entry.id) || '';
-      onProgress(`capture ${index + 1}/${consoles.length} ${entry.id}`);
+      onProgress(`capture ${index + 1}/${wanted.length} ${entry.id}`);
       if (!makerId) {
         const failed = { ok: false, view: 'missing', buffer: null, evidence: null, errors: [`no manufacturer lists ${entry.id}`] };
         results.push({ id: entry.id, name: entry.name, maker: '', makerId: '', desktop: failed, mobile: failed });

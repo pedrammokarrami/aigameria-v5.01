@@ -161,42 +161,237 @@
 
 /* -------------------------------------------------------------- Commodore 64 */
 
-.env-c64 {
-  background: #4038e0;
-  color: #a8b8ff;
-  font-family: "Courier New", monospace;
-  --ck-bg: rgba(64, 56, 224, 0.95);
-  --ck-panel: #5a52f0;
-  --ck-line: #a8b8ff;
-  --ck-accent: #a8b8ff;
-  --ck-accent-ink: #4038e0;
-  --ck-ink: #eef1ff;
-  --ck-muted: #b8c4ff;
-  --ck-radius: 0px;
-  --ck-font: "Courier New", monospace;
-  --ck-shadow: none;
-}
+/* The breadbin 64 on its 1702 monitor with the 1541 drive beside it: grey
+   plastic, a light-blue CRT frame and the blue BASIC screen. The sidebar
+   carries the disk commands and the screen stays the real BASIC screen. */
 
-.c64-screen { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; padding: calc(12px + env(safe-area-inset-top)) 18px calc(38px + env(safe-area-inset-bottom)); box-shadow: inset 0 0 0 18px #7b8cff; font: 700 13px/1.5 "Courier New", monospace; }
-.c64-boot { margin: 0; color: #eef1ff; }
-.c64-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; color: #c8d2ff; }
-.c64-head-side { display: flex; align-items: center; gap: 10px; }
-.c64-search { --env-line: #a8b8ff; --env-btn: #4038e0; color: #eef1ff; font-family: "Courier New", monospace; }
-.c64 .env-clock { color: #c8d2ff; }
-.c64-cmd { margin: 4px 0 2px; color: #eef1ff; }
-.c64-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; scrollbar-width: none; }
-.c64-list::-webkit-scrollbar { display: none; }
-.c64-list li { display: block; }
-.c64-game { display: flex; gap: 12px; width: 100%; padding: 4px 6px; border: 0; background: transparent; color: #a8b8ff; font: 700 13px/1.4 "Courier New", monospace; text-align: left; cursor: pointer; text-transform: uppercase; }
-.c64-size { width: 28px; text-align: right; }
-.c64-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.c64-ext { color: #8896ff; }
-.c64-game.is-selected { background: #a8b8ff; color: #4038e0; }
-.c64-game.is-selected .c64-ext { color: #4038e0; }
-.c64-ready { margin: 4px 0 0; color: #eef1ff; }
-.c64-cursor { display: inline-block; width: 0.6em; height: 1.05em; margin-left: 2px; background: #a8b8ff; vertical-align: text-bottom; animation: c64-cursor 0.9s steps(2) infinite; }
-@keyframes c64-cursor { 50% { opacity: 0; } }
-.env-c64 .env-hint { color: rgba(238, 241, 255, 0.6); box-shadow: none; }
+.env-c64 { --c64-blue: #4038e0; --c64-blue-deep: #241d88; --c64-frame: #7b8cff; --c64-ink: #c9d2ff; --c64-white: #f2f2f2; --c64-grey: #b8b5ac; --c64-grey-dark: #8c8980; --c64-grey-deep: #6b685f; --c64-charcoal: #181820; background-color: #12121a; background-image: radial-gradient(60% 55% at 78% 8%, rgba(232, 214, 176, 0.28) 0%, rgba(232, 214, 176, 0.08) 38%, rgba(18, 18, 26, 0) 70%), radial-gradient(45% 50% at 54% 56%, rgba(90, 110, 255, 0.26) 0%, rgba(48, 56, 224, 0.08) 42%, rgba(18, 18, 26, 0) 72%), linear-gradient(180deg, #1b1b25 0%, #14141d 46%, #25201b 78%, #19140f 100%); color: var(--c64-ink); font-family: "C64 Pixel", "Courier New", monospace; --ck-bg: rgba(12, 12, 20, 0.97); --ck-panel: linear-gradient(170deg, #22222e, #12121a); --ck-line: #7b8cff; --ck-accent: #7b8cff; --ck-accent-ink: #12121a; --ck-ink: #f2f2f2; --ck-muted: #b9c2f2; --ck-radius: 3px; --ck-font: "C64 Pixel", "Courier New", monospace; --ck-title-font: "C64 Pixel", "Courier New", monospace; --ck-shadow: 0 24px 46px rgba(0, 0, 0, 0.7); }
+
+.env-c64, .env-c64 *, .env-c64 *::before, .env-c64 *::after { box-sizing: border-box; }
+
+.env-c64 .c64-room { position: relative; isolation: isolate; display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 26px; width: 100%; height: 100%; padding: 22px 30px 34px; overflow: hidden; background-color: #17171f; background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 1px, rgba(0, 0, 0, 0) 1px 4px); perspective: 1500px; }
+
+.env-c64 .c64-room::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(85% 70% at 50% 48%, rgba(8, 8, 14, 0) 40%, rgba(5, 5, 10, 0.58) 100%); }
+
+.env-c64 .c64-room-glow { position: absolute; top: -12%; right: 4%; z-index: 0; display: block; width: 56%; height: 52%; pointer-events: none; background-image: radial-gradient(50% 50% at 62% 38%, rgba(255, 232, 186, 0.32) 0%, rgba(255, 232, 186, 0.08) 46%, rgba(255, 232, 186, 0) 72%), radial-gradient(38% 40% at 32% 68%, rgba(120, 140, 255, 0.24) 0%, rgba(120, 140, 255, 0) 72%); filter: blur(2px); mix-blend-mode: screen; }
+
+.env-c64 .c64-menu { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 14px; width: 100%; height: 100%; min-height: 0; padding: 16px 13px 14px; overflow: hidden; border: 1px solid #3b3b4c; border-top-color: #55556a; border-bottom-color: #20202c; border-radius: 3px; background-color: #15151e; background-image: linear-gradient(180deg, rgba(122, 138, 255, 0.12) 0%, rgba(21, 21, 30, 0) 34%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, rgba(0, 0, 0, 0) 1px 5px); box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55); }
+
+.env-c64 .c64-menu::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 2px; pointer-events: none; background-image: linear-gradient(180deg, rgba(123, 140, 255, 0), rgba(123, 140, 255, 0.45) 18%, rgba(123, 140, 255, 0.12) 82%, rgba(123, 140, 255, 0)); }
+
+.env-c64 .c64-menu-head { display: flex; flex-direction: column; gap: 4px; padding: 2px 4px 12px; border-bottom: 1px solid #3a3a4b; }
+
+.env-c64 .c64-menu-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--c64-white); }
+
+.env-c64 .c64-brandmark { flex: none; fill: currentColor; }
+
+.env-c64 .c64-wordmark { font-family: "C64 Pixel", "Courier New", monospace; font-size: 18px; font-weight: 900; line-height: 1.1; letter-spacing: 0.06em; color: var(--c64-white); text-transform: uppercase; text-shadow: 0 0 8px rgba(200, 210, 255, 0.35); }
+
+.env-c64 .c64-menu-kicker { font-family: "C64 Pixel", "Courier New", monospace; font-size: 10px; font-weight: 700; line-height: 1.3; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c64-frame); }
+
+.env-c64 .c64-menu-model { font-family: "Courier New", monospace; font-size: 9px; font-weight: 400; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: #9a978f; }
+
+.env-c64 .c64-menu-nav { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+
+.env-c64 .c64-menu-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 10px; border: 1px solid #3e3e50; border-top-color: #56566c; border-bottom-color: #24242f; border-radius: 2px; background-color: #20202a; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.18)); color: var(--c64-ink); font-family: "C64 Pixel", "Courier New", monospace; font-size: 12px; font-weight: 700; line-height: 1.25; letter-spacing: 0.04em; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.12s steps(2, end), color 0.12s steps(2, end), border-color 0.12s steps(2, end), transform 0.12s steps(2, end); }
+
+.env-c64 .c64-menu-btn:hover { border-color: var(--c64-frame); background-color: #282838; color: var(--c64-white); transform: translateX(2px); }
+
+.env-c64 .c64-menu-btn.is-on { border-color: var(--c64-frame); background-color: var(--c64-ink); background-image: linear-gradient(180deg, #dfe5ff, #b9c4ff); color: #1c1860; }
+
+.env-c64 .c64-menu-btn:focus-visible, .env-c64 .env-store:focus-visible, .env-c64 .c64-game:focus-visible { outline: 2px solid var(--c64-white); outline-offset: -3px; }
+
+.env-c64 .c64-icon { flex: none; width: 18px; height: 18px; fill: currentColor; }
+
+.env-c64 .c64-menu-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.env-c64 .c64-menu-copy strong { font-family: "C64 Pixel", "Courier New", monospace; font-size: 12px; font-weight: 900; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; color: inherit; }
+
+.env-c64 .c64-menu-copy em { font-family: "Courier New", monospace; font-size: 9px; font-weight: 400; font-style: normal; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: #b8c4ff; }
+
+.env-c64 .c64-menu-btn.is-on .c64-menu-copy em { color: #2a2680; }
+
+.env-c64 .c64-menu-foot { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 10px; border-top: 1px solid #343444; }
+
+.env-c64 .c64-power, .env-c64 .c64-monitor-power { display: inline-flex; align-items: center; gap: 6px; font-family: "Courier New", monospace; font-size: 9px; font-weight: 700; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c64-ink); }
+
+.env-c64 .c64-led { display: inline-block; flex: none; width: 7px; height: 7px; border: 1px solid #54120f; border-radius: 50%; background-color: #ff6257; background-image: radial-gradient(circle at 35% 30%, #ffd6cf 0 18%, #ff6257 42%, #8a1f19 100%); box-shadow: 0 0 8px rgba(255, 98, 87, 0.75); }
+
+.env-c64 .c64-menu-state { font-family: "Courier New", monospace; font-size: 10px; font-weight: 700; line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c64-ink); }
+
+.env-c64 .c64-menu-fine { font-family: "Courier New", monospace; font-size: 8.5px; font-weight: 400; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: #9a978f; }
+
+.env-c64 .c64-stage { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 0; }
+
+.env-c64 .c64-hardware { position: relative; display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 280px); gap: 30px; align-items: start; justify-content: center; width: 100%; perspective: 1500px; }
+
+.env-c64 .c64-computer { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.env-c64 .c64-monitor { position: relative; z-index: 2; width: 100%; padding: 16px 16px 12px; border: 1px solid #6f6c63; border-top-color: #d6d2c8; border-bottom-color: #5e5b53; border-radius: 10px; background-color: #b8b5ac; background-image: linear-gradient(180deg, #d0cdc3 0%, #bcb9af 34%, #a6a39a 72%, #928f86 100%); box-shadow: 0 28px 48px rgba(0, 0, 0, 0.6), 0 6px 0 rgba(0, 0, 0, 0.35); filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35)); transform: translateZ(0); }
+
+.env-c64 .c64-monitor-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 4px 10px; }
+
+.env-c64 .c64-monitor-brand { display: inline-flex; align-items: center; gap: 8px; color: #4a4740; }
+
+.env-c64 .c64-monitor-top .c64-brandmark { width: 24px; height: 16px; }
+
+.env-c64 .c64-brandname { font-family: "C64 Pixel", "Courier New", monospace; font-size: 13px; font-weight: 900; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: #3e3b34; }
+
+.env-c64 .c64-monitor-model { font-family: "Courier New", monospace; font-size: 9.5px; font-weight: 700; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #4a4740; }
+
+.env-c64 .c64-crt { position: relative; padding: 10px; border: 1px solid #4a4a58; border-top-color: #24242e; border-bottom-color: #6a6a7a; border-radius: 4px; background-color: #7b8cff; background-image: linear-gradient(145deg, #93a1ff 0%, #7b8cff 38%, #5c6ef0 100%); box-shadow: 0 0 46px rgba(98, 116, 255, 0.32), 0 18px 26px rgba(0, 0, 0, 0.45); filter: contrast(1.03) saturate(1.04); }
+
+.env-c64 .c64-screen { position: relative; display: flex; flex-direction: column; gap: 2px; width: 100%; aspect-ratio: 4 / 3; min-height: 0; padding: 16px 18px 14px; overflow: hidden; border: 1px solid #2b2580; border-radius: 3px; background-color: #4038e0; background-image: radial-gradient(90% 80% at 50% 34%, rgba(110, 124, 255, 0.34) 0%, rgba(64, 56, 224, 0) 62%), linear-gradient(180deg, #433be6 0%, #4038e0 52%, #352ec2 100%); color: var(--c64-ink); font-family: "C64 Pixel", "Courier New", monospace; font-size: 13px; font-weight: 700; line-height: 1.55; letter-spacing: 0.02em; text-transform: uppercase; text-shadow: 0 0 6px rgba(190, 202, 255, 0.45); animation: c64-boot-in 520ms steps(5, end) both; }
+
+.env-c64 .c64-screen::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: radial-gradient(120% 90% at 50% 50%, rgba(8, 6, 40, 0) 55%, rgba(6, 4, 34, 0.5) 100%), linear-gradient(116deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 18%, rgba(255, 255, 255, 0) 38%); }
+
+.env-c64 .c64-screen > :not(.c64-scanline) { position: relative; z-index: 2; }
+
+.env-c64 .c64-scanline { position: absolute; inset: -4px; z-index: 3; display: block; pointer-events: none; background-image: repeating-linear-gradient(0deg, rgba(8, 8, 40, 0.28) 0 1px, rgba(8, 8, 40, 0) 1px 3px); mix-blend-mode: multiply; opacity: 0.55; animation: c64-scan-drift 2.8s steps(14, end) infinite; }
+
+.env-c64 .c64-boot { display: flex; flex-direction: column; gap: 2px; margin: 0 0 4px; padding-bottom: 6px; border-bottom: 1px dashed rgba(160, 175, 255, 0.35); }
+
+.env-c64 .c64-boot-line { margin: 0; color: var(--c64-white); font-family: "C64 Pixel", "Courier New", monospace; font-size: 13px; font-weight: 900; line-height: 1.55; letter-spacing: 0.05em; }
+
+.env-c64 .c64-boot-line b { font-weight: 900; color: #ffffff; }
+
+.env-c64 .c64-cmd { margin: 0; color: var(--c64-ink); font-family: "C64 Pixel", "Courier New", monospace; font-size: 13px; font-weight: 700; line-height: 1.55; letter-spacing: 0.02em; }
+
+.env-c64 .c64-cmd-dim { color: #aebaff; }
+
+.env-c64 .c64-dirhead { margin: 0; color: var(--c64-white); font-family: "C64 Pixel", "Courier New", monospace; font-size: 12.5px; font-weight: 700; line-height: 1.5; letter-spacing: 0.04em; }
+
+.env-c64 .c64-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; scrollbar-width: none; }
+
+.env-c64 .c64-list::-webkit-scrollbar { display: none; }
+
+.env-c64 .c64-list li { display: block; }
+
+.env-c64 .c64-game { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 32px; padding: 3px 6px; border: 1px solid transparent; border-radius: 2px; background-color: transparent; background-image: none; color: var(--c64-ink); font-family: "C64 Pixel", "Courier New", monospace; font-size: 12.5px; font-weight: 700; line-height: 1.4; letter-spacing: 0.02em; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-c64 .c64-game:hover { background-color: rgba(200, 210, 255, 0.16); color: #ffffff; }
+
+.env-c64 .c64-game.is-selected { border-color: var(--c64-white); background-color: #c9d2ff; background-image: linear-gradient(180deg, #e4e9ff, #b9c4ff); color: #241d88; }
+
+.env-c64 .c64-size { flex: none; width: 34px; text-align: right; font-family: "Courier New", monospace; font-size: 12px; font-weight: 400; line-height: 1.4; opacity: 0.78; }
+
+.env-c64 .c64-name { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+.env-c64 .c64-ext { flex: none; color: #a9b6ff; font-family: "Courier New", monospace; font-size: 11px; font-weight: 400; line-height: 1.4; }
+
+.env-c64 .c64-game.is-selected .c64-size, .env-c64 .c64-game.is-selected .c64-ext { color: #2a2480; opacity: 0.85; }
+
+.env-c64 .c64-row-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 4px; border-left: 2px solid rgba(160, 175, 255, 0.35); }
+
+.env-c64 .c64-empty-message { font-family: "Courier New", monospace; font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: 0.04em; color: var(--c64-white); }
+
+.env-c64 .c64-empty-free { font-family: "Courier New", monospace; font-size: 11.5px; font-weight: 400; line-height: 1.5; letter-spacing: 0.04em; color: #b9c4ff; }
+
+.env-c64 .c64-ready { display: flex; align-items: center; gap: 4px; margin: 2px 0 0; color: var(--c64-white); font-family: "C64 Pixel", "Courier New", monospace; font-size: 13px; font-weight: 700; line-height: 1.55; letter-spacing: 0.04em; }
+
+.env-c64 .c64-cursor { display: inline-block; width: 0.62em; height: 1.02em; background-color: var(--c64-white); animation: c64-cursor-blink 1.05s steps(2, end) infinite; }
+
+.env-c64 .c64-monitor-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 10px 4px 0; font-family: "Courier New", monospace; font-size: 9.5px; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: #45423b; }
+
+.env-c64 .c64-monitor-name { font-family: "Courier New", monospace; font-size: 9.5px; font-weight: 900; line-height: 1.3; letter-spacing: 0.2em; color: #3e3b34; }
+
+.env-c64 .c64-status-side { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+
+.env-c64 .c64-status-side .env-clock { color: #3e3b34; font-family: "Courier New", monospace; font-size: 11px; font-weight: 700; line-height: 1.3; letter-spacing: 0.06em; opacity: 1; }
+
+.env-c64 .env-store { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 4px 12px; border: 1px solid #5c594f; border-top-color: #98948a; border-bottom-color: #3a3832; border-radius: 2px; background-color: #a9a69d; background-image: linear-gradient(180deg, #c9c6bc, #9e9b92); color: #26241f; font-family: "Courier New", monospace; font-size: 10px; font-weight: 700; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 0.12s steps(2, end), color 0.12s steps(2, end), border-color 0.12s steps(2, end); }
+
+.env-c64 .env-store:hover { border-color: #2a2480; background-color: #4038e0; background-image: linear-gradient(180deg, #5a52f0, #352ec2); color: var(--c64-white); }
+
+.env-c64 .c64-breadbin { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 10px 14px 12px; border: 1px solid #6f6c63; border-top-color: #dad6cc; border-bottom-color: #5d5a52; border-radius: 8px; background-color: #b0ada4; background-image: linear-gradient(180deg, #cfccc2 0%, #b9b6ac 42%, #a09d94 100%), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, rgba(0, 0, 0, 0) 2px 6px); box-shadow: 0 22px 32px rgba(0, 0, 0, 0.5); }
+
+.env-c64 .c64-case-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 4px; color: #3e3b34; }
+
+.env-c64 .c64-case-brand { display: inline-flex; align-items: center; gap: 7px; color: #3e3b34; }
+
+.env-c64 .c64-case-brand .c64-brandmark { width: 26px; height: 17px; }
+
+.env-c64 .c64-case-brand .c64-wordmark { font-size: 12px; letter-spacing: 0.08em; color: #3e3b34; text-shadow: none; }
+
+.env-c64 .c64-case-note { font-family: "Courier New", monospace; font-size: 8px; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: #55524a; }
+
+.env-c64 .c64-keyboard { display: flex; flex-direction: column; gap: 3px; padding: 6px 4px 2px; border: 1px solid #79766d; border-radius: 3px; background-color: #8f8c83; background-image: linear-gradient(180deg, #7d7a71, #9b988f); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45); }
+
+.env-c64 .c64-keyrow { display: flex; gap: 3px; }
+
+.env-c64 .c64-key { flex: 1 1 0; min-width: 0; height: 16px; display: grid; place-items: center; border: 1px solid #6c695f; border-top-color: #e0dcd2; border-bottom-width: 2px; border-radius: 2px; background-color: #c8c5bb; background-image: linear-gradient(180deg, #d8d5ca 0%, #b6b3a9 100%); color: #3a3730; font-family: "Courier New", monospace; font-size: 6.5px; font-weight: 700; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+
+.env-c64 .c64-key-wide { flex-grow: 1.8; }
+
+.env-c64 .c64-key-space { flex: 1 1 100%; height: 16px; letter-spacing: 0.2em; }
+
+.env-c64 .c64-drive { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; padding: 14px 14px 12px; border: 1px solid #6f6c63; border-top-color: #d6d2c8; border-bottom-color: #5c5951; border-radius: 8px; background-color: #a9a69d; background-image: linear-gradient(180deg, #c8c5bb 0%, #b2afa5 36%, #99968d 100%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, rgba(0, 0, 0, 0) 1px 4px); box-shadow: 0 24px 38px rgba(0, 0, 0, 0.52); }
+
+.env-c64 .c64-drive-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.env-c64 .c64-drive-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: #3e3b34; font-family: "C64 Pixel", "Courier New", monospace; font-size: 10px; font-weight: 900; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.env-c64 .c64-diskmark { flex: none; width: 16px; height: 16px; fill: currentColor; }
+
+.env-c64 .c64-diskmark rect { fill: currentColor; }
+
+.env-c64 .c64-diskmark rect:nth-child(2) { fill: #b8b5ac; }
+
+.env-c64 .c64-diskmark rect:nth-child(3) { fill: #f2f2f2; }
+
+.env-c64 .c64-drive-led { flex: none; display: block; width: 8px; height: 8px; border: 1px solid #1e4a22; border-radius: 50%; background-color: #58e067; background-image: radial-gradient(circle at 35% 30%, #d8ffd6 0 20%, #58e067 45%, #1b6b2a 100%); box-shadow: 0 0 9px rgba(86, 224, 106, 0.7); }
+
+.env-c64 .c64-drive-slot { position: relative; display: block; height: 46px; overflow: hidden; border: 1px solid #232329; border-top-color: #09090c; border-radius: 3px; background-color: #232329; background-image: linear-gradient(180deg, #0a0a0e 0%, #2a2a31 55%, #141418 100%); box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.65); }
+
+.env-c64 .c64-drive-mouth { position: absolute; left: 12px; right: 12px; bottom: 10px; height: 3px; background-color: #050508; }
+
+.env-c64 .c64-drive-latch { position: absolute; top: 9px; right: 14px; width: 46px; height: 15px; border: 1px solid #56534b; border-radius: 2px; background-color: #c9c6bc; background-image: linear-gradient(180deg, #c9c6bc, #8d8a81); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+
+.env-c64 .c64-label { display: flex; flex-direction: column; justify-content: space-between; gap: 5px; min-height: 168px; padding: 14px 13px; border: 1px solid #b6b3aa; border-radius: 2px; background-color: #f2f2f2; background-image: linear-gradient(180deg, #fafafa 0%, #ececec 100%); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35); color: #23212a; font-family: "Courier New", monospace; letter-spacing: 0.04em; }
+
+.env-c64 .c64-label::after { content: ""; display: block; height: 12px; background-image: repeating-linear-gradient(90deg, #2a2833 0 2px, rgba(0, 0, 0, 0) 2px 5px); }
+
+.env-c64 .c64-label-title { margin: 0; font-family: "C64 Pixel", "Courier New", monospace; font-size: 13px; font-weight: 900; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; color: #1e1c28; }
+
+.env-c64 .c64-label-line { margin: 0; font-family: "Courier New", monospace; font-size: 10.5px; font-weight: 700; line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; color: #2a2833; white-space: normal; overflow-wrap: anywhere; }
+
+.env-c64 .c64-label-fine { margin: 2px 0 0; font-family: "Courier New", monospace; font-size: 8.5px; font-weight: 400; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: #4a4852; }
+
+.env-c64 .c64-drive-vent { display: block; height: 30px; border: 1px solid #7a776e; border-radius: 2px; background-color: #6f6c63; background-image: repeating-linear-gradient(0deg, #6f6c63 0 2px, #8f8c83 2px 5px); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4); }
+
+.env-c64 .c64-drive-foot { margin: 0; font-family: "Courier New", monospace; font-size: 9px; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: #4a473f; white-space: normal; overflow-wrap: anywhere; }
+
+.env-c64 .env-hint { color: rgba(238, 241, 255, 0.62); font-family: "Courier New", monospace; font-size: 10px; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: none; }
+
+.env-c64 .c64-drive.is-busy .c64-drive-led { animation: c64-led-pulse 240ms steps(2, end) infinite; }
+
+@keyframes c64-boot-in { 0% { opacity: 0.2; } 45% { opacity: 0.7; } 68% { opacity: 0.45; } 100% { opacity: 1; } }
+
+@keyframes c64-cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes c64-scan-drift { 0% { transform: translateY(0); } 100% { transform: translateY(3px); } }
+
+@keyframes c64-led-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-c64 .c64-screen,
+  .env-c64 .c64-cursor,
+  .env-c64 .c64-scanline,
+  .env-c64 .c64-drive.is-busy .c64-drive-led {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .env-c64 .c64-menu-btn,
+  .env-c64 .env-store,
+  .env-c64 .c64-game {
+    transition-duration: 0.01ms !important;
+  }
+
+  .env-c64 .c64-menu-btn:hover {
+    transform: none;
+  }
+}
 
 /* --------------------------------------------------------------------- Amiga */
 
@@ -321,11 +516,235 @@
     height: min(72vh, 520px);
   }
 
-  .c64-screen {
-    padding-left: 12px;
-    padding-right: 12px;
-    box-shadow: inset 0 0 0 8px #7b8cff;
-    font-size: 11.5px;
+  .env-c64 .c64-room {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .env-c64 .c64-room-glow {
+    top: -6%;
+    right: -10%;
+    width: 80%;
+    height: 34%;
+  }
+
+  .env-c64 .c64-menu {
+    height: auto;
+    gap: 8px;
+    padding: 10px 10px;
+  }
+
+  .env-c64 .c64-menu-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 0 2px 8px;
+  }
+
+  .env-c64 .c64-menu-model {
+    display: none;
+  }
+
+  .env-c64 .c64-menu-brand .c64-wordmark {
+    font-size: 15px;
+  }
+
+  .env-c64 .c64-menu-kicker {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .env-c64 .c64-menu-nav {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .env-c64 .c64-menu-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 56px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+
+  .env-c64 .c64-menu-copy {
+    align-items: center;
+    gap: 0;
+  }
+
+  .env-c64 .c64-menu-copy strong {
+    font-size: 10px;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+
+  .env-c64 .c64-menu-copy em {
+    display: none;
+  }
+
+  .env-c64 .c64-menu-foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-top: 0;
+    padding-top: 8px;
+    gap: 4px 8px;
+  }
+
+  .env-c64 .c64-menu-foot .c64-power {
+    display: none;
+  }
+
+  .env-c64 .c64-menu-state {
+    font-size: 9px;
+  }
+
+  .env-c64 .c64-menu-fine {
+    display: none;
+  }
+
+  .env-c64 .c64-stage {
+    gap: 0;
+    justify-content: flex-start;
+  }
+
+  .env-c64 .c64-hardware {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .env-c64 .c64-monitor {
+    padding: 10px 10px 8px;
+  }
+
+  .env-c64 .c64-monitor-top {
+    padding: 0 2px 6px;
+  }
+
+  .env-c64 .c64-monitor-model {
+    display: none;
+  }
+
+  .env-c64 .c64-crt {
+    padding: 6px;
+  }
+
+  .env-c64 .c64-screen {
+    aspect-ratio: 4 / 3;
+    padding: 10px 10px 8px;
+    font-size: 10.5px;
+    line-height: 1.5;
+  }
+
+  .env-c64 .c64-boot {
+    margin-bottom: 2px;
+    padding-bottom: 4px;
+  }
+
+  .env-c64 .c64-boot-line,
+  .env-c64 .c64-cmd {
+    font-size: 10.5px;
+    line-height: 1.5;
+  }
+
+  .env-c64 .c64-dirhead {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .env-c64 .c64-game {
+    min-height: 44px;
+    font-size: 11px;
+  }
+
+  .env-c64 .c64-empty-message {
+    font-size: 10px;
+  }
+
+  .env-c64 .c64-empty-free {
+    font-size: 9.5px;
+  }
+
+  .env-c64 .c64-ready {
+    font-size: 10.5px;
+    line-height: 1.5;
+  }
+
+  .env-c64 .c64-monitor-foot {
+    padding: 8px 2px 0;
+    gap: 6px;
+  }
+
+  .env-c64 .c64-monitor-name {
+    display: none;
+  }
+
+  .env-c64 .c64-status-side .env-clock {
+    font-size: 10px;
+  }
+
+  .env-c64 .env-store {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .env-c64 .c64-breadbin {
+    display: none;
+  }
+
+  .env-c64 .c64-drive {
+    gap: 8px;
+    padding: 10px 10px;
+  }
+
+  .env-c64 .c64-label {
+    min-height: 0;
+    gap: 3px;
+    padding: 8px 9px;
+  }
+
+  .env-c64 .c64-label-title {
+    font-size: 11px;
+  }
+
+  .env-c64 .c64-label-line {
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  .env-c64 .c64-label-fine {
+    display: none;
+  }
+
+  .env-c64 .c64-drive-slot {
+    height: 24px;
+  }
+
+  .env-c64 .c64-drive-latch {
+    top: 5px;
+    height: 12px;
+  }
+
+  .env-c64 .c64-drive-mouth {
+    bottom: 5px;
+  }
+
+  .env-c64 .c64-drive-vent {
+    height: 12px;
+  }
+
+  .env-c64 .env-hint {
+    display: none;
   }
 
   .am-icons {
