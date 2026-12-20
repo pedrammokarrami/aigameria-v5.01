@@ -1,6 +1,6 @@
 # Commodore 64 — Phase 5 AAA console transformation
 
-Generated: 2026-12-20T21:23:33.870Z · Commit: `17fbe67` · Status: **PASS** · Evidence run 4214 ms
+Generated: 2026-12-20T21:27:53.090Z · Commit: `cb97b3c` · Status: **PASS** · Evidence run 4961 ms
 
 Scope: **C64 only**, captured at desktop **1280x800** and mobile **390x844**. The 53 stored desktop reference images in `tests/console-home/references` were only read and remain untouched; no other console home source changed.
 
