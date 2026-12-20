@@ -47,10 +47,13 @@ test.describe('the coach reads real game screenshots', () => {
     const results = [];
 
     await page.goto('/ai/', { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    // The conversation stays hidden until it has a turn: the message box and
+    // its file button are the page's controls here.
     const thread = page.locator('#thread');
-    await expect(thread).toBeVisible();
     const fileInput = page.locator('#file');
     const send = page.locator('#send');
+    await expect(fileInput).toBeAttached();
+    await expect(send).toBeVisible();
 
     for (const entry of IMAGES.slice(0, 10)) {
       // The screenshot is fetched as it is: a real screenshot of the game.
