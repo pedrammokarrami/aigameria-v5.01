@@ -1,0 +1,39 @@
+/* Console TV's honest empty states: a console the Game Archive has no games
+   for yet, a collection that is empty, and a console whose intro film or
+   environment is missing. They sit inside the TV's own frame, never over it. */
+
+.tv-empty {
+  padding: 12% 8%;
+  color: #9fb0c4;
+  font-size: clamp(11px, 1.2vw, 15px);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.tv-empty strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #eef4fc;
+  font-size: clamp(13px, 1.5vw, 19px);
+}
+
+.tv-missing {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 8%;
+  background: rgba(4, 6, 10, .82);
+  color: #9fb0c4;
+  font-size: clamp(9px, 1vw, 12px);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.tv-missing strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #f2f7ff;
+  font-size: clamp(12px, 1.4vw, 18px);
+}
