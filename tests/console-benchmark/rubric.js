@@ -758,6 +758,31 @@ function buildPriority(entries, config = {}) {
     )
     .slice(0, count);
 
+  function specificAction(entry, criterion, criterionResult) {
+    const dossier = entry.dossier;
+    const measured = criterionResult.evidence || {};
+    switch (criterion) {
+      case 'material':
+        return `Build a layered material system for ${entry.name}: ${dossier.paletteNote}; surfaces must carry ${dossier.backgroundNote} and the unique ${(dossier.unique || [])[0] || dossier.menuNote}. Replace flat panels with gradients, shadows, borders/pseudo-texture and a tactile focus plate. Measured: ${measured.gradients || 0} gradients, ${measured.shadows || 0} shadows, ${measured.borders || 0} borders, ${measured.radii || 0} radii, ${measured.textures || 0} textures.`;
+      case 'lighting':
+        return `Light the ${entry.name} home as ${dossier.backgroundNote} using the ${dossier.maker} palette: one ambient glow layer, a specular highlight on the focused item and coloured shadows; avoid flat or generic neon lighting. Measured: ${measured.radialGradients || 0} radial gradients, ${measured.coloredShadows || 0} coloured shadows, ${measured.glowMarks || 0} reflection/glow markers.`;
+      case 'typography':
+        return `Set ${entry.name}'s type system to ${dossier.typographyNote}: a distinct display/logo face, at least 3 weights and 4 sizes, tracked labels, readable at 390px. Measured: ${measured.familyCount || 0} families, ${measured.sizeCount || 0} sizes, ${measured.weightCount || 0} weights, ${measured.letterSpacingCount || 0} tracked text elements.`;
+      case 'background':
+        return `Rebuild the background of ${entry.name} as ${dossier.backgroundNote}, with layered environment depth (${(dossier.unique || [])[0] || dossier.menuNote}) rather than a flat single colour. Measured: ${measured.backgroundLayers || 0} background layers, ${measured.radialGradients || 0} radial light, ${measured.textures || 0} textures, ${measured.hueFamilies || 0} hue families.`;
+      case 'depth':
+        return `Structure ${entry.name} in three visible planes (ambient background, menu focus, details) using ${dossier.menuNote}; add elevation shadows, z-index order and perspective depth. Measured: ${measured.zIndex || 0} z-index, ${measured.shadows || 0} shadows, ${measured.transforms || 0} transforms, ${measured.distinctBackgrounds || 0} surface tones.`;
+      case 'animation':
+        return `Give ${entry.name} its own motion grammar in ${dossier.behavior}: tile focus travel, an opening transition and a subtle ambient loop, with a reduced-motion path (measured: ${measured.transitionRules || 0} transition rules, ${measured.animationRules || 0} animation rules, ${measured.keyframesUsed || 0} used keyframes, ${measured.reducedMotionRules || 0} reduced-motion rules). No generic fade.`;
+      case 'responsive':
+        return `Rebuild ${entry.name} for 390x844 as the mobile form of ${dossier.menuNote}: single-column hierarchy, 44px touch targets, no clipped labels and console-specific @media rules. Measured: ${entry.mobile && entry.mobile.responsive ? `overflow=${entry.mobile.responsive.horizontalOverflow}, offscreen=${entry.mobile.responsive.offscreenCount}, small=${entry.mobile.responsive.smallTargets}, clipped=${entry.mobile.responsive.clippedText}` : 'mobile evidence incomplete'}.`;
+      case 'identity':
+        return `Raise ${entry.name}'s visual identity by expressing ${(dossier.unique || []).join('; ')} inside the home (${dossier.menuNote}) and removing ${(dossier.avoid || []).join(', ') || 'generic patterns'}. Closest console: ${entry.similarity ? `${entry.similarity.mostSimilarTo} (${entry.similarity.max_similarity})` : 'n/a'}.`;
+      default:
+        return `Rework ${QUALITY_LABELS[criterion]} from its measured evidence.`;
+    }
+  }
+
   const plans = ranked.map((entry, index) => {
     const dossier = entry.dossier;
     const weakest = entry.quality.weakest.map((criterion) => ({
@@ -778,8 +803,8 @@ function buildPriority(entries, config = {}) {
         problem: entry.quality.problems.find((problem) => problem.startsWith(`${QUALITY_LABELS[weak]} `)) || `${QUALITY_LABELS[weak]} scored ${criterion.score}/10`,
         action:
           criterion.score < 7
-            ? `${entry.quality.suggestions.find((suggestion) => suggestion.toLowerCase().includes(weak.slice(0, 6))) || `Rework ${QUALITY_LABELS[weak]} from its measured evidence`} Target the ${QUALITY_LABELS[weak]} rubric: ${QUALITY_RUBRIC[weak]}.`
-            : `Protect the current strength while raising the others: keep ${QUALITY_LABELS[weak]} at ${criterion.score}/10.`,
+            ? `${specificAction(entry, weak, criterion)} Acceptance criteria: ${QUALITY_RUBRIC[weak]}.`
+            : `Protect the current strength while raising the others: keep ${QUALITY_LABELS[weak]} at ${criterion.score}/10 and express ${(dossier.unique || [])[0] || dossier.menuNote}.`,
         evidence: criterion.evidence,
         acceptance: `${QUALITY_LABELS[weak]} >= 8/10 with its evidence fields non-zero; no regression in desktop/mobile regression drift.`,
       });

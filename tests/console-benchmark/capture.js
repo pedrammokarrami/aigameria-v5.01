@@ -123,7 +123,7 @@ async function collectEvidence(page, label) {
     }
 
     const classTokens = new Set();
-    for (const element of all) {
+    for (const element of [host, ...visible.map((item) => item.element)]) {
       for (const token of element.classList || []) classTokens.add(token);
     }
 
@@ -292,9 +292,14 @@ async function collectEvidence(page, label) {
       }
     }
     const classText = [...classTokens].join(' ').toLowerCase();
-    const marksText = `${String(host.textContent || '')} ${classText} ${host.innerHTML ? '' : ''}`.toLowerCase();
-    const attributes = [...host.querySelectorAll('[aria-label],[title],[placeholder],[data-label]')]
-      .map((element) => `${element.getAttribute('aria-label') || ''} ${element.getAttribute('title') || ''} ${element.getAttribute('placeholder') || ''} ${element.getAttribute('data-label') || ''}`)
+    const marksText = `${String(host.innerText || host.textContent || '')} ${classText}`.toLowerCase();
+    const attributes = visible
+      .slice(0, 260)
+      .map(({ element }) =>
+        ['aria-label', 'title', 'placeholder', 'data-label']
+          .map((attribute) => element.getAttribute(attribute) || '')
+          .join(' ')
+      )
       .join(' ')
       .toLowerCase();
     const allMarks = `${marksText} ${attributes}`.slice(0, 40000);

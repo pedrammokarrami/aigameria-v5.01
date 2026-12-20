@@ -502,6 +502,7 @@ async function buildBenchmark() {
       dossier: entry.dossier,
       quality: entry.quality,
       authenticity: entry.authenticity,
+      similarity: entry.similarity,
       mobile: entry.mobile_evidence ? { responsive: entry.mobile_evidence.responsive } : null,
       regression: entry.regression,
     })),
