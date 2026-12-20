@@ -487,6 +487,7 @@ import { logoHtml } from './console-catalog/logos.js';
 import { loadConsoleCatalog, loadEveryConsole } from './game-library/catalog-source.js';
 import { loadArchive, archiveOnlyConsoles, ARCHIVE_MAKER, fromArchive } from './game-library/archive-source.js';
 import { openRuntime, gameRuntime } from './game-player/runtime.js';
+import { bootManifestFor } from './game-player/asset-boot.js';
 import { coverFor } from './game-library/cover-art.js';
 import { rememberPlayed } from './game-library/library.js';
 import { ENVIRONMENTS } from './console-os/environments.js';
@@ -1009,8 +1010,10 @@ soundBtn.addEventListener('click', () => {
 // gameplay.
 function launchPlayer(entry, game) {
   if (state.runtime || state.player) return;
-  rememberPlayed(entry.id, game.id);
-  rememberGame(entry.id, game.id);
+  if (entry) {
+    rememberPlayed(entry.id, game.id);
+    rememberGame(entry.id, game.id);
+  }
   if (state.environment && typeof state.environment.setActive === 'function') state.environment.setActive(false);
   state.view = 'runtime';
   document.body.dataset.view = 'runtime';
@@ -1476,8 +1479,15 @@ if (shelfBtn) {
         console: (mapped.platforms || []).join(', '),
         requirement: assetRequirementFor(mapped.id),
         need: (mapped.assetRequirements || []).slice(0, 1).join(' · ') || 'needs your own files',
+        playable: Boolean(bootManifestFor(mapped.id)),
       }));
-    openImportShelf({ games });
+    openImportShelf({
+      games,
+      onPlay: (chosen) => {
+        state.detail = chosen;
+        launchPlayer(state.entry, chosen);
+      },
+    });
   });
   watchImported(() => { if (state.detail) openDetail(state.detail); });
   syncImported();

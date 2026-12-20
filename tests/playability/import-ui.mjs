@@ -58,16 +58,16 @@ try {
 
   await findGame();
   const needs = await page.locator('.ai-dialog .ai-needs li').count();
-  assert.ok(needs >= 2, 'the dialog names the game files and the BIOS');
+  assert.ok(needs >= 1, 'the dialog names the game files the port reads');
   const claimed = await page.evaluate(async (id) => {
     const requirements = await import('/game-library/asset-requirements.js');
     return requirements.assetRequirementFor(id);
   }, GAME);
-  assert.ok(claimed && claimed.requires.some((item) => item.id === 'bios'), 'the PlayStation 2 game requires its own BIOS');
+  assert.ok(claimed && claimed.requires.some((item) => (item.formats || []).includes('.img') || (item.formats || []).includes('.exe')), 'the San Andreas port accepts the PC copy the visitor owns');
 
   await page.setInputFiles('.ai-dialog input[data-ai-input="files"]', [
-    { name: 'own-copy.iso', mimeType: 'application/octet-stream', buffer: Buffer.from('AIGAMERIA-IMPORT-TEST-DISC') },
-    { name: 'own-bios.bin', mimeType: 'application/octet-stream', buffer: Buffer.from('AIGAMERIA-IMPORT-TEST-BIOS') },
+    { name: 'gta_sa.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('MZ AIGAMERIA-IMPORT-TEST') },
+    { name: 'gta3.img', mimeType: 'application/octet-stream', buffer: Buffer.from('VER2 AIGAMERIA-IMPORT-TEST') },
   ]);
   await page.waitForSelector('.ai-dialog .ai-result.is-ok', { timeout: 15000 });
   const ready = await page.locator('.ai-dialog [data-ai-result]').innerText();

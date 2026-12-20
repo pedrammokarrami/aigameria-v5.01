@@ -70,7 +70,7 @@ test('every requirement names the files, the formats and the legal path', () => 
 test('every game that needs the original files has a BIOS where the console needs one', () => {
   const biosPlatforms = ['playstation', 'playstation-2', 'sega-saturn', 'dreamcast'];
   for (const [id, requirement] of Object.entries(plan.requirements)) {
-    if (biosPlatforms.includes(requirement.platform) && requirement.engine !== 'cloud') {
+    if (biosPlatforms.includes(requirement.platform) && ['emulatorjs', 'pcsx2'].includes(requirement.engine)) {
       assert.ok(requirement.requires.some((item) => item.id === 'bios'), `${id}: no BIOS item for ${requirement.platform}`);
     }
   }

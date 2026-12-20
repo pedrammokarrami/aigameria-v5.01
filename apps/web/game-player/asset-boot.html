@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIGAMERIA — Asset Vault runtime</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #05070b; color: #eaf1fb; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { padding: 22px 18px 32px; display: flex; flex-direction: column; gap: 14px; }
+  header { display: flex; flex-direction: column; gap: 4px; }
+  h1 { margin: 0; font-size: 18px; letter-spacing: .01em; }
+  .boot-status { margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #7fb7ff; }
+  body[data-status="ASSETS_INCOMPLETE"] .boot-status, body[data-status="NO_MANIFEST"] .boot-status { color: #fca5a5; }
+  body[data-status="RUNTIME_READY"] .boot-status { color: #fcd34d; }
+  body[data-status="BOOT_VERIFIED"] .boot-status { color: #86efac; }
+  .boot-note { margin: 0; color: #9fb2c9; font-size: 13px; }
+  .boot-card { border: 1px solid rgba(150, 190, 255, .22); border-radius: 16px; padding: 14px 16px; background: rgba(14, 22, 34, .72); display: flex; flex-direction: column; gap: 8px; }
+  ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+  li { font-size: 12.5px; color: #cfdcee; }
+  li.is-ok { color: #86efac; }
+  li.is-bad { color: #fca5a5; }
+  .boot-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  button { border-radius: 999px; border: 1px solid rgba(150, 190, 255, .3); padding: 9px 16px; background: rgba(22, 34, 52, .9); color: #e8f0fb; font-size: 13px; cursor: pointer; }
+  canvas { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #020408; border: 1px solid rgba(150, 190, 255, .2); border-radius: 12px; }
+</style>
+</head>
+<body data-status="LOADING">
+<main>
+  <header>
+    <h1 id="bootTitle">Asset Vault runtime</h1>
+    <p class="boot-status" id="bootStatus" role="status" aria-live="polite">Reading the imported files…</p>
+  </header>
+  <section class="boot-card" id="bootCard" hidden>
+    <p class="boot-note" id="bootNote"></p>
+    <ul id="bootList"></ul>
+  </section>
+  <canvas id="bootCanvas" hidden width="1280" height="720"></canvas>
+  <div class="boot-actions">
+    <button type="button" id="bootReload">Reload from this device</button>
+  </div>
+</main>
+<script type="module">
+import { inspectVaultForBoot, bootManifestFor } from './asset-boot.js';
+
+const params = new URLSearchParams(location.search);
+const gameId = params.get('game') || '';
+const statusEl = document.getElementById('bootStatus');
+const card = document.getElementById('bootCard');
+const noteEl = document.getElementById('bootNote');
+const listEl = document.getElementById('bootList');
+const titleEl = document.getElementById('bootTitle');
+const canvas = document.getElementById('bootCanvas');
+
+function setState(result) {
+  window.__ASSET_BOOT__ = result;
+  document.body.dataset.status = result.status;
+  document.body.dataset.game = gameId;
+  titleEl.textContent = (bootManifestFor(gameId) && bootManifestFor(gameId).label) || gameId || 'Asset Vault runtime';
+  const labels = { ASSETS_INCOMPLETE: 'Assets incomplete — the game was not booted', RUNTIME_READY: 'Assets verified — runtime awaits its engine bundle', NO_MANIFEST: 'No runtime manifest for this game', BOOT_VERIFIED: 'Boot verified from the imported files' };
+  statusEl.textContent = labels[result.status] || result.status;
+  card.hidden = false;
+  noteEl.textContent = result.status === 'RUNTIME_READY'
+    ? 'The imported files passed every path, size and signature check. This build has no engine adapter bundled for ' + result.engine + ', so no frame is claimed as a boot yet.'
+    : (result.reasons || []).join(' · ');
+  const items = [];
+  const manifest = bootManifestFor(gameId);
+  if (manifest) {
+    for (const need of manifest.requires) {
+      const ok = Boolean(result.found && result.found[need.id]);
+      const bad = (result.invalid || []).find((one) => one.id === need.id);
+      items.push('<li class="' + (ok ? 'is-ok' : 'is-bad') + '">' + (ok ? '✓ ' : '✗ ') + need.label + (ok ? ' — ' + result.found[need.id].size + ' bytes' : '') + (bad ? ' — ' + bad.reasons.join('; ') : '') + '</li>');
+    }
+  }
+  for (const reason of result.reasons || []) items.push('<li class="is-bad">✗ ' + reason + '</li>');
+  listEl.innerHTML = items.join('');
+}
+
+(async () => {
+  try {
+    const result = await inspectVaultForBoot(gameId);
+    setState(result);
+    const engine = window.AigameriaEngines && window.AigameriaEngines[gameId];
+    if (result.status === 'RUNTIME_READY' && typeof engine === 'function') {
+      try {
+        await engine({ gameId, canvas, files: result.found });
+        setState({ ...result, status: 'BOOT_VERIFIED', reasons: [] });
+      } catch (error) {
+        setState({ ...result, status: 'ENGINE_ERROR', reasons: ['the engine failed: ' + String((error && error.message) || error)] });
+      }
+    }
+  } catch (error) {
+    setState({ status: 'ASSETS_INCOMPLETE', gameId, reasons: ['the vault could not be read: ' + String((error && error.message) || error)] });
+  }
+})();
+
+document.getElementById('bootReload').addEventListener('click', () => location.reload());
+</script>
+</body>
+</html>

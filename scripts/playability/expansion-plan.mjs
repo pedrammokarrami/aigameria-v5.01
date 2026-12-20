@@ -99,7 +99,9 @@ function legalOf(row) {
 function requirementOf(row) {
   const platform = String(row.console || '').toLowerCase();
   const engine = engineOf(row);
-  const formats = DISC_BY_PLATFORM[platform] || DEFAULT_DISC;
+  const formats = row.id === 'grand-theft-auto-san-andreas'
+    ? ['.exe', '.img', '.dat', '.ide', '.dff', '.txd', '.dir', '.ipl', '.col', '.txt', '.ifp', '.zip', '.7z']
+    : DISC_BY_PLATFORM[platform] || DEFAULT_DISC;
   const fromArchive = list(row.archive && row.archive.assetRequirements).map(text).filter(Boolean);
   const says = fromArchive.length ? fromArchive.join('; ') : '';
   const licence = licenceOf(row);
@@ -137,7 +139,7 @@ function requirementOf(row) {
       formats,
     });
   }
-  if (BIOS_PLATFORMS.includes(platform)) {
+  if (BIOS_PLATFORMS.includes(platform) && ['emulatorjs', 'pcsx2'].includes(engine)) {
     requires.push({
       id: 'bios',
       kind: 'bios',

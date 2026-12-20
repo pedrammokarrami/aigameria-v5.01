@@ -34,7 +34,7 @@ try {
     for (const game of mapped) {
       const info = runtime.gameRuntime(game);
       const want = evidence.auditShowable(game.id);
-      if (Boolean(info.embeddable) !== Boolean(want)) {
+      if (info.kind !== 'vault' && Boolean(info.embeddable) !== Boolean(want)) {
         mismatches.push(`${game.id}: runtime embeddable ${info.embeddable}, audit ${want}`);
       }
       if (want) {

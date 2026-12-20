@@ -26,6 +26,15 @@ function extOf(name) {
 function isBiosName(name) {
   return /bios|scph|dc_boot|dc_flash|saturn/i.test(String(name || ''));
 }
+// The path inside the copy the visitor chose: a picked folder keeps its own
+// tree (models/gta3.img, data/carcols.dat, ...) without the chosen folder's
+// own name, so the runtime can match the game's real layout.
+function relativePath(file) {
+  const value = String((file && (file.webkitRelativePath || file.name)) || '');
+  const parts = value.split('/').filter(Boolean);
+  if (parts.length > 1 && file && file.webkitRelativePath) parts.shift();
+  return parts.join('/') || value;
+}
 function accepts(item, ext) {
   const formats = Array.isArray(item && item.formats) ? item.formats.map((one) => String(one).toLowerCase()) : [];
   return formats.length === 0 || formats.includes(ext);
@@ -122,7 +131,14 @@ function announce(gameId) {
 export async function saveImportedFiles(gameId, files, requirement) {
   const id = String(gameId === null || gameId === undefined ? '' : gameId);
   if (!id) throw new Error('a game id is needed to import files');
-  const chosen = (Array.isArray(files) ? files : []).filter((file) => file && String(file.name || '').trim());
+  const chosen = (Array.isArray(files) ? files : [])
+    .filter((file) => file && String(file.name || '').trim())
+    .map((file) => ({
+      name: relativePath(file),
+      size: Number(file.size) || 0,
+      type: String(file.type || ''),
+      source: file,
+    }));
   const validation = validateImport(requirement || { requires: [] }, chosen);
   if (!validation.ok) throw new Error('the chosen files do not satisfy the game requirement');
   const record = {
@@ -136,7 +152,8 @@ export async function saveImportedFiles(gameId, files, requirement) {
   for (const file of chosen) {
     let bytes = null;
     try {
-      bytes = typeof file.arrayBuffer === 'function' ? await file.arrayBuffer() : null;
+      const source = file.source;
+      bytes = typeof source.arrayBuffer === 'function' ? await source.arrayBuffer() : null;
     } catch (error) {
       bytes = null;
     }
@@ -186,6 +203,34 @@ export async function importedSummaries() {
     return { games: Array.from(memoryGames.values()), memory: true };
   }
 }
+
+// Every stored file of one game, with its bytes, for the game runtime.
+export async function importedFiles(gameId) {
+  const id = String(gameId === null || gameId === undefined ? '' : gameId);
+  try {
+    const db = await openDb();
+    const keys = await wait(db.transaction([STORE_FILES], 'readonly').objectStore(STORE_FILES).getAllKeys());
+    const prefix = id + '/';
+    const wanted = (keys || []).map(String).filter((key) => key.startsWith(prefix)).sort();
+    const out = [];
+    for (const key of wanted) {
+      const record = await wait(db.transaction([STORE_FILES], 'readonly').objectStore(STORE_FILES).get(key));
+      if (!record) continue;
+      out.push({
+        name: String(record.name || key.slice(prefix.length)),
+        size: Number(record.size) || 0,
+        type: String(record.type || ''),
+        bytes: record.bytes || null,
+      });
+    }
+    return out;
+  } catch (error) {
+    return Array.from(memoryFiles.entries())
+      .filter(([key]) => String(key).startsWith(id + '/'))
+      .map(([key, file]) => ({ name: String(file && file.name || String(key).slice(id.length + 1)), size: Number(file && file.size) || 0, type: '', bytes: null }));
+  }
+}
+
 
 // The bytes of one imported file, for a runtime that boots it.
 export async function importedFile(gameId, name) {

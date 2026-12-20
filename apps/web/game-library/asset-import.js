@@ -106,7 +106,7 @@ function readFiles(input) {
 }
 
 // One game's import dialog.
-export function openImportDialog({ game, onClose }) {
+export function openImportDialog({ game, onClose, onPlay }) {
   const id = String((game && game.id) || '');
   const requirement = (game && game.requirement) || assetRequirementFor(id);
   const root = overlay('ai-dialog');
@@ -142,6 +142,7 @@ export function openImportDialog({ game, onClose }) {
         '</div>' +
         '<p class="ai-result" data-ai-result role="status" aria-live="polite"></p>' +
         '<div class="ai-actions ai-foot">' +
+        (game && game.playable ? '<button type="button" class="ai-btn ai-play" data-ai-play>Play from this device</button>' : '') +
         '<button type="button" class="ai-btn ai-save" data-ai-save disabled>Save to this device</button>' +
         '<button type="button" class="ai-btn ai-remove" data-ai-remove' + (existing ? '' : ' hidden') + '>Remove imported files</button>' +
         '</div>'
@@ -195,6 +196,13 @@ export function openImportDialog({ game, onClose }) {
     if (pick) {
       const input = root.querySelector(`[data-ai-input="${pick.getAttribute('data-ai-pick')}"]`);
       if (input) input.click();
+      return;
+    }
+    if (target.closest('[data-ai-play]')) {
+      if (typeof onPlay !== 'function' || !game) return;
+      if (stopEscape) stopEscape();
+      if (root.parentNode) root.parentNode.removeChild(root);
+      onPlay(game);
       return;
     }
     if (target.closest('[data-ai-save]')) {
@@ -262,7 +270,7 @@ export function openImportDialog({ game, onClose }) {
 
 // The games the audit hid that a browser port boots the visitor's own files
 // for: each one's import dialog is one click away.
-export function openImportShelf({ games, onClose }) {
+export function openImportShelf({ games, onClose, onPlay }) {
   const root = overlay('ai-shelf');
   let query = '';
   const available = Array.isArray(games) ? games : [];
@@ -321,6 +329,10 @@ export function openImportShelf({ games, onClose }) {
       game,
       onClose: () => {
         paint();
+      },
+      onPlay: (chosenGame) => {
+        close();
+        if (typeof onPlay === 'function') onPlay(chosenGame);
       },
     });
   });

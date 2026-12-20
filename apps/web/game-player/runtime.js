@@ -17,6 +17,7 @@
 // verified that it really plays inside a frame of AIGAMERIA.
 
 import { innerStatus } from '../game-library/inner-verified.js';
+import { bootManifestFor } from './asset-boot.js';
 
 const PLAYABLE = ['PLAYABLE', 'PARTIALLY_PLAYABLE'];const EMULATOR_TECH = /WebAssembly|Emscripten/i;
 const EMULATOR_ENGINE = /emulator|js-dos|dosbox|mame|recomp/i;
@@ -59,6 +60,21 @@ export function gameRuntime(game) {
   const port = (game && game.port) || ports[0] || null;
   const info = classifyPort(port);
   const launchUrl = String((game && game.launchUrl) || (port && (port.launchUrl || port.launch_url)) || '').trim();
+  // A game with an asset-boot manifest runs inside AIGAMERIA from the files
+  // the visitor imported into the vault: Play opens the same-origin boot page,
+  // which reads the vault, validates the real files and names any error
+  // instead of claiming a boot. A synthetic or incomplete copy is rejected.
+  if (bootManifestFor(game && game.id)) {
+    return {
+      kind: 'vault',
+      label: 'Runs from the files you imported',
+      status: info.status,
+      launchUrl: './game-player/asset-boot.html?game=' + encodeURIComponent(game.id),
+      embeddable: true,
+      reason: '',
+      evidence: '',
+    };
+  }
   const inner = innerStatus(game && game.id, launchUrl);
   if (inner.playable) {
     const limited = inner.status === 'PLAYABLE_WITH_LIMITATIONS';

@@ -152,6 +152,18 @@ jobs:
           AUDIT_BASE_URL=http://127.0.0.1:4173 node tests/playability/import-ui.mjs
           kill "$SERVER" || true
 
+      - name: The Asset Vault runtime refuses a fake copy and reports the real boot
+        run: |
+          set -euo pipefail
+          node scripts/playability/serve.mjs 4173 tests/playability/catalog.json &
+          SERVER=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/console-tv.html > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          AUDIT_BASE_URL=http://127.0.0.1:4173 node tests/playability/asset-boot.mjs
+          kill "$SERVER" || true
+
       - name: Write the job timing
         if: always()
         run: |
@@ -171,6 +183,9 @@ jobs:
           path: |
             timing/timing-verify.json
             docs/game-playability/EXPANSION-PLAN.md
+            docs/game-playability/runtime-verification.json
+            docs/game-playability/runtime-fake-rejected.png
+            docs/game-playability/runtime-real-boot.png
           if-no-files-found: warn
           retention-days: 14
 
@@ -204,6 +219,9 @@ jobs:
           cp artifacts/expansion-plan/tests/playability/expansion-plan.json tests/playability/expansion-plan.json
           cp artifacts/expansion-plan/apps/web/game-library/asset-requirements.js apps/web/game-library/asset-requirements.js
           cp artifacts/expansion-plan/docs/game-playability/EXPANSION-PLAN.md docs/game-playability/EXPANSION-PLAN.md
+          if [ -f artifacts/expansion-verify/docs/game-playability/runtime-verification.json ]; then cp artifacts/expansion-verify/docs/game-playability/runtime-verification.json docs/game-playability/runtime-verification.json; fi
+          if [ -f artifacts/expansion-verify/docs/game-playability/runtime-fake-rejected.png ]; then cp artifacts/expansion-verify/docs/game-playability/runtime-fake-rejected.png docs/game-playability/runtime-fake-rejected.png; fi
+          if [ -f artifacts/expansion-verify/docs/game-playability/runtime-real-boot.png ]; then cp artifacts/expansion-verify/docs/game-playability/runtime-real-boot.png docs/game-playability/runtime-real-boot.png; fi
           ls -la timing | head -20
 
       - name: Re-judge every row and write the before/after report
