@@ -78,6 +78,7 @@ jobs:
         run: |
           set -euo pipefail
           for file in \
+            apps/web/game-library/archive-source.js \
             apps/web/game-library/platforms.js \
             apps/web/game-library/catalog-integrity.js \
             apps/web/game-library/genres.js \
@@ -90,7 +91,8 @@ jobs:
             apps/web/console-themes/wall-history.js \
             apps/web/console-themes/wall-favourites.js \
             apps/web/console-store/console-store.js \
-            apps/web/console-store/sega-legacy.js; do
+            apps/web/console-store/sega-legacy.js \
+            apps/web/game-player/runtime.js; do
             node --check "$file"
           done
           echo 'every catalog module parses'

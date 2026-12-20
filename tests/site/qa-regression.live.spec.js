@@ -142,56 +142,48 @@ test('the homepage comes out from behind the boot line when its own script fails
 });
 
 // QA-03 / QA-04 — the merged catalog, its platforms, and the stores that filter them.
-test('one game is one game and a console store only holds its own platform', async ({ page }) => {
+test('one game is one game and each console store reads the Game Archive', async ({ page }) => {
   await openPage(page, '/ai/console.html');
   await page.waitForFunction(() => !!document.querySelector('.maker-mark'), null, { timeout: 20_000 });
-  const merged = await page.evaluate(async () => {
-    const integrity = await import('./game-library/catalog-integrity.js');
+  const archive = await page.evaluate(async () => {
+    const source = await import('./game-library/archive-source.js');
     const platforms = await import('./game-library/platforms.js');
-    const answer = await fetch('/api/v1/games');
-    const body = await answer.json();
-    const list = body.data.games;
-    const one = integrity.canonicalGames(list);
-    const names = one.games.map((game) => game.name.toLowerCase());
-    const problems = integrity.catalogProblems(one.games);
-    const duplicates = names.filter((name, at) => names.indexOf(name) !== at);
-    const dota = one.games.filter((game) => game.name === 'Dota 2');
+    const data = await source.loadArchive();
     return {
-      before: list.length,
-      after: one.games.length,
-      duplicates,
-      problems,
-      dota: dota.length,
-      aliases: dota.length ? dota[0].aliases : [],
-      bloodborne: platforms.platformsForGame('bloodborne', null),
-      xbox360: platforms.platformsOf({ id: 'xbox360' }),
-      n64: platforms.platformsOf({ id: 'n64' }),
-      merged: platforms.platformsForGame('dota-2', ['pc', 'ps5', 'xbox']),
+      error: data.error,
+      platforms: data.platforms.length,
+      games: data.games.length,
+      atari: data.games.filter((game) => source.gamePlatforms(game).includes('atari-2600')).map((game) => game.id),
+      playable: data.games.filter((game) => source.fromArchive(game, null).playable).length,
+      sonyPlatforms: platforms.archivePlatformsOf({ id: 'ps1' }),
+      xbox360: platforms.archivePlatformsOf({ id: 'xbox360' }),
+      noPlatform: platforms.archivePlatformsOf({ id: 'ps5' }),
     };
   });
-  expect(merged.duplicates, 'no title is listed twice').toEqual([]);
-  expect(merged.problems, 'the merged catalog holds no problem').toEqual([]);
-  expect(merged.dota, 'Dota 2 is one game').toBe(1);
-  expect(merged.aliases, 'every id the server kept it under still finds it').toContain('dota2');
-  expect(merged.bloodborne, 'Bloodborne is a PlayStation game').not.toContain('xbox360');
-  expect(merged.merged, 'a game is on its own platforms, never all of them').toEqual(['pc']);
-  expect(merged.xbox360, 'the Xbox 360 is its own platform').toEqual(['xbox360']);
-  expect(merged.n64, 'a console with no games on the server says so').toEqual(['n64']);
+  expect(archive.error, 'the Game Archive answers the page').toBe('');
+  expect(archive.platforms, 'the archive lists its platforms').toBeGreaterThan(30);
+  expect(archive.games, 'the archive lists its games').toBeGreaterThan(40);
+  expect(archive.playable, 'the archive names a probed browser build').toBeGreaterThan(0);
+  expect(archive.atari, 'Atari 2600 holds its own archive games').toContain('river-raid');
+  expect(archive.sonyPlatforms, 'PlayStation is its own archive platform').toEqual(['playstation']);
+  expect(archive.xbox360, 'the Xbox 360 is its own archive platform').toEqual(['xbox-360']);
+  expect(archive.noPlatform, 'a console the archive has no games for names no platform').toEqual([]);
 
   const store = await page.evaluate(async () => {
     const adapter = await import('./game-library/store-adapter.js');
-    const catalog = await fetch('./console-catalog/catalog.json').then((answer) => answer.json());
-    const consoles = catalog.consoles || [];
-    const entry = consoles.find((one) => (one.id || one) === 'xbox360') || { id: 'xbox360', name: 'Xbox 360', brand: 'xbox' };
-    const kept = await adapter.loadStore(entry);
+    const atari = await adapter.loadStore({ id: 'atari2600', name: 'Atari 2600', brand: 'atari' });
+    const nes = await adapter.loadStore({ id: 'nes', name: 'NES', brand: 'nintendo' });
     return {
-      count: kept.games.length,
-      bloodborne: kept.games.some((game) => /bloodborne/i.test(game.title)),
-      empty: kept.empty,
+      atari: atari.games.map((game) => game.id),
+      nes: nes.games.map((game) => game.id),
+      launch: [...atari.games, ...nes.games].filter((game) => game.playable).every((game) => !!game.launchUrl),
     };
   });
-  expect(store.count, 'the Xbox 360 store has games of its own').toBeGreaterThan(0);
-  expect(store.bloodborne, 'Bloodborne is not in the Xbox 360 store').toBe(false);
+  expect(store.atari, 'the Atari 2600 store lists its own archive games').toContain('river-raid');
+  expect(store.nes, 'the NES store lists its own archive games').toContain('battle-city');
+  expect(store.nes, 'an Atari game is never in the NES store').not.toContain('river-raid');
+  expect(store.atari, 'an NES game is never in the Atari store').not.toContain('battle-city');
+  expect(store.launch, 'a playable game carries its real launch URL').toBe(true);
 });
 
 // QA-07 — the notification centre: one record per event, kept, counted, read, dismissed.
