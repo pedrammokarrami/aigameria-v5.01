@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { createCatalogApi } from './api.js';
 
 export function createCatalogService(options = {}) {
-  const handle = createCatalogApi(options);
+  const handle = createCatalogApi(options).handle;
   const server = createServer(async (request, response) => {
     try {
       const result = await handle({
