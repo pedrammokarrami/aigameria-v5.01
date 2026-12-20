@@ -1,0 +1,145 @@
+name: console home reference comparison
+
+# Every console home of Console TV at a fixed viewport, compared against its
+# stored reference image. The reference images are original captures of this
+# project's Console TV page in this repository, never screenshots of console
+# firmware. The run writes a report with the difference score for each console
+# and a diff image where anything differs, separating colour-only drift from
+# layout drift so a palette change never reads as a broken layout. When the
+# references are missing (or an update is asked for) it captures them, commits
+# them back to the branch and then compares the homes against them in the same
+# run. It never deploys and never merges.
+
+on:
+  push:
+    branches:
+      - 'feat/console-home-references'
+      - 'main'
+    paths:
+      - 'apps/web/**'
+      - 'tests/console-home/**'
+      - 'tests/console-home-compare.test.mjs'
+      - 'scripts/serve-web.mjs'
+      - '.github/workflows/console-home-references.yml'
+  pull_request:
+    paths:
+      - 'apps/web/**'
+      - 'tests/console-home/**'
+      - 'tests/console-home-compare.test.mjs'
+      - 'scripts/serve-web.mjs'
+      - '.github/workflows/console-home-references.yml'
+  workflow_dispatch:
+    inputs:
+      update_references:
+        description: 'Capture and commit fresh reference images for every console home'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: console-home-references-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    name: Every console home against its reference image
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The comparison logic and the runner parse
+        run: |
+          set -euo pipefail
+          node --check tests/console-home/compare.js
+          node --check tests/console-home/capture.js
+          node --check tests/console-home/run.js
+          node --check tests/console-home-compare.test.mjs
+          echo 'the console home reference modules parse'
+
+      - name: The comparison logic, colour-only against layout drift
+        run: node --test tests/console-home-compare.test.mjs
+
+      - name: Install Playwright, Chromium and pngjs
+        working-directory: tests/console-home
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Is there a stored reference for every console home?
+        id: refs
+        run: |
+          set +e
+          node tests/console-home/run.js --check-references
+          status=$?
+          set -e
+          if [ "${{ inputs.update_references }}" = "true" ] || [ $status -ne 0 ]; then
+            echo 'update=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'update=false' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Capture every console home as its reference
+        if: steps.refs.outputs.update == 'true'
+        run: node tests/console-home/run.js --update
+
+      - name: Commit the reference images back to the branch
+        if: steps.refs.outputs.update == 'true' && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tests/console-home/references
+          if git diff --cached --quiet; then
+            echo 'the reference images are already up to date'
+            exit 0
+          fi
+          git commit -m 'test: the console home reference images [skip ci]'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+
+      - name: Compare every console home against its reference image
+        run: node tests/console-home/run.js --compare
+
+      - name: Keep the report and the diff images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-home-references
+          path: tests/console-home/report
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: The result
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -f tests/console-home/report/report.json ]; then
+            echo 'the console home report was not written' >&2
+            exit 1
+          fi
+          node -e '
+            const fs = require("node:fs");
+            const report = JSON.parse(fs.readFileSync("tests/console-home/report/report.json", "utf8"));
+            console.log("### Console home reference comparison");
+            console.log("");
+            console.log(`commit ${report.commit} · viewport ${report.viewport.width}x${report.viewport.height}`);
+            console.log("");
+            console.log(`${report.summary.match} matched, ${report.summary.colour_drift} colour-only drift, ${report.summary.layout_drift} layout drift, ${report.summary.size_mismatch} size mismatch, ${report.summary.missing_reference} missing reference, ${report.summary.capture_failed} capture failed of ${report.summary.consoles}`);
+            console.log("");
+            console.log("| console | maker | status | difference | layout | colour | diff image |");
+            console.log("| --- | --- | --- | ---: | ---: | ---: | --- |");
+            for (const row of report.consoles) {
+              console.log(`| ${row.id} | ${row.maker} | ${row.status} | ${row.difference_score}% | ${row.layout_score}% | ${row.color_score}% | ${row.diff_image || ""} |`);
+            }
+            console.log("");
+            if (!report.ok) process.exitCode = 1;
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
