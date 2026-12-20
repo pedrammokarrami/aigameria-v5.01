@@ -14,7 +14,7 @@ test.describe('the live frontend pages', () => {
     await openPage(page, '/ai/');
     await expect(page).toHaveTitle('Aigameria');
     await expect(page.locator('#stage canvas')).toHaveCount(1);
-    await expect(page.locator('a.console-entry')).toHaveAttribute('href', './console.html');
+    await expect(page.locator('a.console-entry')).toHaveAttribute('href', './console-tv.html');
     await expect(page.locator('#text')).toBeVisible();
     await expect(page.locator('#send')).toBeDisabled();
 

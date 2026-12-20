@@ -202,6 +202,8 @@ jobs:
           curl -fsS -m 20 "https://aigameria.com/media/social-hub.gif" -o "$tmp/social.gif"
           [ -s "$tmp/social.gif" ] || { echo 'the Social room GIF is not served' >&2; exit 1; }
           live "https://aigameria.com/ai/console.html" 'console-themes/wall-chooser.css' 'the console wall is not served'
+          live "https://aigameria.com/js/rooms.js" '/ai/console-tv.html' 'the hub does not open the Console TV page'
+          live "https://aigameria.com/ai/console-tv.html" 'tv-pick' 'the new console page is not served'
           live "https://aigameria.com/ai/console-catalog/catalog.json" '"ps5"' 'the console catalog is not served'
           live "https://aigameria.com/js/account.js" 'walletRead' 'the account page is not served'
           live "https://aigameria.com/level/index.html" 'three.min.js' 'the level is not served'

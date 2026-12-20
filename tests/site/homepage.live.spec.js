@@ -48,7 +48,7 @@ test.describe('the live homepage', () => {
       await expect(mod.locator('.cta')).toBeVisible();
     }
     await expect(page.locator('.mod[data-app="petros"]')).toHaveAttribute('href', '/ai/');
-    await expect(page.locator('.mod[data-app="console"]')).toHaveAttribute('href', '/ai/console.html');
+    await expect(page.locator('.mod[data-app="console"]')).toHaveAttribute('href', '/ai/console-tv.html');
     await expect(page.locator('.mod[data-app="social"]')).toHaveAttribute('href', '/social/');
     await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('href', '/arena/');
     await expect(page.locator('.mod[data-app="coach"]')).toHaveAttribute('href', '/coach/');
