@@ -197,6 +197,19 @@ Copy `.env.example` → `.env` and edit. Key values:
 - `AIGAMERIA_LIBRETRANSLATE_URL` — keyless LibreTranslate base URL
   (`http://aigameria-adk-libretranslate:5000` in Compose); empty falls back to
   the public keyless chain.
+- `AIGAMERIA_AIFREE_COOKIE` — optional: the session cookie the site's email
+  gate set after it was passed once in a browser. Sent with each request and
+  never logged.
+- `AIGAMERIA_AIFREE_S2S_PATH` and `AIGAMERIA_AIFREE_S2S_SECRET` — the site's
+  own signed service route for AIGAMERIA on aifreeforever.com: the body is
+  signed with `timestamp.HMAC-SHA256` and no cookie or human check is used.
+  The contract is [`docs/AIFREE_SERVICE_ROUTE.md`](./docs/AIFREE_SERVICE_ROUTE.md);
+  the reference endpoint is `scripts/aifreeforever_s2s_reference.mjs`.
+- `AIGAMERIA_S2S_SECRET`, `AIGAMERIA_S2S_ALLOW`, `AIGAMERIA_S2S_RATE_PER_MINUTE`
+  — this service's own server-to-server route, `POST /api/v1/service/ask`:
+  a dedicated secret (Bearer or `X-Aigameria-Secret`, or a signed body),
+  an optional IP/CIDR allowlist and a per-client rate limit. Empty secret
+  leaves the route off (`503`). Logs carry no secret, cookie or image.
 
 No paid API keys, no credit cards, no user signups are required anywhere.
 
@@ -207,7 +220,17 @@ pip install -r requirements-dev.txt
 pytest -q tests/test_offline.py     # offline unit tests (no network)
 python -m app.main                   # run locally on :8095
 python scripts/smoke_test.py         # live end-to-end test (needs network)
+python scripts/visual_ten_images.py --base https://aigameria.com/aigameria-ai
+                                     # ten real game screenshots (needs network)
 ```
+
+The ten-image run sends the screenshots in `scripts/visual_images.json` (eleven
+games and more) to the coach and checks every answer: a reading from the photo
+with its game, objective, move, steps and confidence, or an explicit
+`image_error`; never a human check as the answer and never a web guide in place
+of the reading. With `--service-secret` (or `AIGAMERIA_S2S_SECRET`) it uses the
+signed `POST /api/v1/service/ask`. The browser path is the Playwright test
+`tests/site/frontend.coach.visual.live.spec.js` (desktop, iPhone and Pixel).
 
 ## Live curl evidence
 

@@ -72,8 +72,8 @@ class Settings(BaseSettings):
     # human check do not hold the coach. Never logged, never sent to the page.
     aifree_cookie: str = ""
     # The site's own service-to-server route for AIGAMERIA (see
-    # docs/AIFREEFORVER_S2S_CONTRACT.md): the coach signs each request with
-    # AIFREE_S2S_SECRET; no cookie and no human check is needed on that route.
+    # docs/AIFREE_SERVICE_ROUTE.md): the coach signs each request with
+    # AIFREE_SERVICE_SECRET; no cookie and no human check is needed there.
     aifree_s2s_path: str = ""
     aifree_s2s_secret: str = ""
     # The dedicated server-to-server route of this service, POST

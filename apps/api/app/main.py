@@ -234,7 +234,7 @@ SERVICE_QUESTIONS = {
 
 @app.post("/api/v1/service/ask", response_model=AskResponse)
 async def service_ask(req: ServiceAskRequest, request: Request) -> AskResponse:
-    """The server-to-server route of AIGAMERIA (docs/AIFREEFORVER_S2S_CONTRACT).
+    """The server-to-server route of AIGAMERIA (docs/AIFREE_SERVICE_ROUTE.md).
 
     A trusted service calls this route with its dedicated secret: Bearer or
     X-Aigameria-Secret, or X-Aigameria-Timestamp with X-Aigameria-Signature =
