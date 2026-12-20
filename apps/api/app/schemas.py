@@ -31,6 +31,16 @@ class GameAnswer(BaseModel):
     pro_tips: List[str] = Field(default_factory=list)
     sources: List[Source] = Field(default_factory=list)
     language: str = "en"
+    # Read from the screenshot the player sent, when there was one: what the
+    # screen shows, what the player is trying to do there, the move to make,
+    # what to watch out for and how sure the coach is (0 to 1).
+    scene: str = ""
+    objective: str = ""
+    what_to_do: str = ""
+    warnings: List[str] = Field(default_factory=list)
+    confidence: float = 0.0
+    vision: bool = False  # the answer was read from the photo, not from the web
+    image_error: str = ""  # why the photo could not be read, when it could not
 
 
 class VoiceProfile(BaseModel):

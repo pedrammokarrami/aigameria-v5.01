@@ -174,8 +174,16 @@ Copy `.env.example` → `.env` and edit. Key values:
 - `AIGAMERIA_AIFREE_BASE` — the first bridge: AIFreeForever
   (`https://aifreeforever.com`), **no key and no sign-up**. Its model list is
   read live (`GET /api/chat-models`, cached for `AIGAMERIA_MODEL_CATALOG_TTL`)
-  and the best model is asked first — GPT-6.3 Astra — and it reads a photo sent
-  with the question; `AIGAMERIA_AIFREE_MODEL` pins a model and
+  and each model is asked on the route that list gives it (`-openai` for
+  GPT-6.3 Astra, `-openrouter`, `-anthropic`, `-vertex`); the best model is
+  asked first, and it reads a photo sent with the question. The site's own
+  human check (`softBlock` / "tick the box") and its email gate (`verify` +
+  `journeyMust`, or HTTP 503 with `x-error-reason: email requests…`) are
+  reported as verification events (`/health` `check`, `/api/v1/diagnostics`
+  stage `vision.verify`) and never read as a model answer; a photo then says
+  the check stopped it and no web guide stands in. `AIGAMERIA_AIFREE_COOKIE`
+  passes the site's own session cookie when one exists (never logged), and
+  `AIGAMERIA_AIFREE_MODEL` pins a model and
   `AIGAMERIA_AIFREE_ENABLED=false` turns the bridge off.
 - `AIGAMERIA_POLLINATIONS_MODEL` — the newest model the classic keyless pool can
   ask for (`openai-fast`, GPT-6 Luna); what each source can and cannot serve is

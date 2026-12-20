@@ -3,11 +3,17 @@ from __future__ import annotations
 from app.cache import digest
 from app.adk_agent import PHOTO_PROMPT_TEMPLATE
 from app.deep_search import DeepSearch
-from app.pipeline import clean_image, guess_game, guess_topic, render_markdown
+from app.pipeline import IMAGE_NOT_READ, VISION_CHECK, AigameriaPipeline, clean_image, guess_game, guess_topic, render_markdown
 from app.router import (
+    AllBridgesFailed,
+    Bridge,
+    BridgeRouter,
+    HumanCheckRequired,
     aifree_catalog,
+    aifree_client_fields,
     aifree_payload,
     has_image,
+    is_human_block,
     model_tier,
     model_version,
     parse_aifree_answer,
@@ -226,6 +232,127 @@ def test_aifreeforever_answers_are_read_token_by_token() -> None:
         raise AssertionError("an error event must raise")
 
 
+def test_a_human_check_is_a_verification_event_not_an_answer() -> None:
+    check = {
+        "answer": "Before I answer, I just need to check you're human. Please tick the box below.",
+        "softBlock": True,
+        "clickCheck": True,
+    }
+    assert is_human_block(check) is True
+    assert is_human_block({"verify": True}) is True
+    assert is_human_block({"answer": "ok"}) is False
+    assert is_human_block(None) is False
+    # A check in a JSON body raises — it is never returned as the coach's answer.
+    try:
+        parse_aifree_answer(__import__("json").dumps(check))
+    except HumanCheckRequired as exc:
+        assert exc.payload["softBlock"] is True
+        assert "check you're human" in str(exc)
+    else:  # pragma: no cover - the check must raise
+        raise AssertionError("a human check must raise")
+    # A check inside a token stream is caught the same way.
+    try:
+        parse_aifree_answer('data: {"answer": "Please tick the box", "softBlock": true}\n\n')
+    except HumanCheckRequired:
+        pass
+    else:  # pragma: no cover
+        raise AssertionError("a human check in a stream must raise")
+
+
+def test_the_catalog_names_the_route_of_each_model() -> None:
+    catalog = aifree_catalog(
+        {
+            "models": [
+                {"id": "gpt-6-3-astra", "name": "GPT-6.3 Astra", "available": True},
+                {"id": "gpt-6-2-sol-openai", "name": "GPT-6.2 Sol", "available": True},
+                {"id": "glm-5-4", "name": "GLM 5.4", "available": True},
+            ],
+            "pages": [
+                {"id": "gpt-6-3-astra", "endpoint": "/api/generate-ai-answer-openai"},
+                {"id": "gpt-6-2-sol-openai", "endpoint": "/api/generate-ai-answer-openai"},
+                {"id": "glm-5-4", "endpoint": "/api/generate-ai-answer-openrouter"},
+            ],
+        }
+    )
+    routes = {entry["id"]: entry["endpoint"] for entry in catalog}
+    assert routes["gpt-6-3-astra"] == "/api/generate-ai-answer-openai"
+    assert routes["glm-5-4"] == "/api/generate-ai-answer-openrouter"
+
+
+def test_the_client_fields_carry_the_nonce_as_the_page_does() -> None:
+    fields = aifree_client_fields("abc.def.ghi", "چطور این مرحله را رد کنم؟")
+    proof = fields["interactionProof"]
+    assert proof["nonce"] == "abc.def.ghi"
+    assert proof["keystrokeCount"] > 0
+    assert proof["submitTime"] >= proof["startTime"]
+    assert fields["sig"]["len"] >= 8
+    assert fields["followUps"] is False
+
+
+def test_a_photo_answer_keeps_only_what_the_model_read() -> None:
+    pipeline = AigameriaPipeline.__new__(AigameriaPipeline)
+    bundle = pipeline._photo_bundle(
+        {
+            "game": "Elden Ring",
+            "scene": "A ruined stone arch on a cliff with a large stone urn in front of it.",
+            "objective": "Get past the ruin and the urn.",
+            "what_to_do": "Walk around the urn on the right side.",
+            "steps": ["Walk around the right of the urn.", "Climb the rubble and jump across."],
+            "warnings": ["The urn breaks and alerts nearby enemies."],
+            "confidence": 0.72,
+        },
+        "",
+        "",
+    )
+    assert bundle["vision"] is True
+    assert bundle["game"] == "Elden Ring"
+    assert bundle["scene"].startswith("A ruined stone arch")
+    assert bundle["objective"] == "Get past the ruin and the urn."
+    assert bundle["what_to_do"].startswith("Walk around")
+    assert bundle["steps"][0].startswith("Walk around")
+    assert bundle["warnings"] == ["The urn breaks and alerts nearby enemies."]
+    assert bundle["confidence"] == 0.72
+    assert bundle["image_error"] == ""
+
+
+def test_a_photo_the_model_could_not_read_gets_no_web_guide() -> None:
+    pipeline = AigameriaPipeline.__new__(AigameriaPipeline)
+    empty = pipeline._photo_bundle(None, "", "")
+    assert empty["vision"] is False
+    assert empty["steps"] == []
+    assert empty["image_error"] == "vision_unavailable"
+    assert empty["summary"].startswith(IMAGE_NOT_READ)
+    unread = pipeline._photo_bundle({"game": "", "summary": "The image is too dark to tell."}, "", "")
+    assert unread["vision"] is False
+    assert unread["steps"] == []
+    assert unread["confidence"] == 0.0
+    assert "too dark" in unread["summary"]
+
+
+def test_the_markdown_shows_scene_objective_and_steps() -> None:
+    markdown = render_markdown(
+        {
+            "game": "Elden Ring",
+            "scene": "A stone ruin with an urn.",
+            "objective": "Get past the ruin.",
+            "what_to_do": "Go around the right of the urn.",
+            "summary": "Go around the right of the urn.",
+            "steps": ["Walk past the urn.", "Climb the rubble."],
+            "warnings": ["The urn alerts enemies."],
+            "confidence": 0.7,
+            "vision": True,
+            "language": "en",
+        }
+    )
+    assert "### What the screen shows" in markdown
+    assert "A stone ruin with an urn." in markdown
+    assert "### Objective" in markdown
+    assert "### What to do now" in markdown
+    assert "1. Walk past the urn." in markdown
+    assert "### Warnings" in markdown
+    assert "Confidence: 70%" in markdown
+
+
 CATALOG = [
     {
         "id": "openai/gpt-6.3-astra", "category": "text", "paid_only": True, "created": 1796947200,
@@ -306,3 +433,154 @@ def test_a_catalog_answer_is_read_in_both_shapes() -> None:
     assert parse_catalog([{"name": "openai-fast"}])[0]["name"] == "openai-fast"
     assert parse_catalog({"error": "nope"}) == []
     assert parse_catalog(None) == []
+
+
+class _NoVision:
+    async def reason_photo(self, *, question: str, image: str):
+        return None
+
+    async def reason(self, **kwargs):  # pragma: no cover - must not be reached
+        raise AssertionError("the text model must not answer for a photo")
+
+
+class _Reading:
+    async def reason_photo(self, *, question: str, image: str):
+        return {
+            "game": "Elden Ring",
+            "scene": "A stone ruin with a large urn on a cliff.",
+            "objective": "Get past the ruin.",
+            "what_to_do": "Walk around the right side of the urn.",
+            "steps": ["Walk around the right of the urn.", "Climb the rubble."],
+            "warnings": ["The urn alerts nearby enemies."],
+            "confidence": 0.7,
+        }
+
+    async def reason(self, **kwargs):  # pragma: no cover
+        raise AssertionError("the text model must not answer for a photo")
+
+
+class _NeverSearch:
+    async def run(self, **kwargs):  # pragma: no cover - must not be reached first
+        raise AssertionError("web search must not stand in for the photo")
+
+
+def _pipeline_with(agent) -> AigameriaPipeline:
+    from app.cache import ResponseCache
+    from app.config import Settings
+    from app.singleflight import SingleFlight
+
+    settings = Settings()
+    return AigameriaPipeline(
+        settings=settings,
+        router=object(),  # type: ignore[arg-type]
+        search=_NeverSearch(),  # type: ignore[arg-type]
+        agent=agent,  # type: ignore[arg-type]
+        cache=ResponseCache(settings),
+        singleflight=SingleFlight(),
+    )
+
+
+def test_a_photo_that_cannot_be_read_never_falls_back_to_the_web() -> None:
+    import asyncio
+
+    pipeline = _pipeline_with(_NoVision())
+    bundle = asyncio.run(
+        pipeline._research(
+            "", "", "how do I pass this level?", "photo-key", None, image="data:image/jpeg;base64,AAAA"
+        )
+    )
+    assert bundle["vision"] is False
+    assert bundle["steps"] == []
+    assert bundle["sources"] == []
+    assert bundle["image_error"] == "vision_unavailable"
+    assert bundle["summary"].startswith(IMAGE_NOT_READ)
+
+
+def test_a_photo_that_is_read_answers_from_the_screen_not_the_web() -> None:
+    import asyncio
+
+    pipeline = _pipeline_with(_Reading())
+    bundle = asyncio.run(
+        pipeline._research(
+            "", "", "how do I pass this level?", "photo-key-2", None, image="data:image/jpeg;base64,AAAA"
+        )
+    )
+    assert bundle["vision"] is True
+    assert bundle["game"] == "Elden Ring"
+    assert bundle["scene"].startswith("A stone ruin")
+    assert bundle["what_to_do"].startswith("Walk around")
+    assert bundle["steps"][0].startswith("Walk around")
+    assert bundle["confidence"] == 0.7
+    assert bundle["sources"] == []  # the search stub never supplied a guide
+
+
+class _Checked:
+    async def reason_photo(self, *, question: str, image: str):
+        raise AllBridgesFailed(["aifreeforever/gpt-6-3-astra: human check required (email)"])
+
+    async def reason(self, **kwargs):  # pragma: no cover
+        raise AssertionError("the text model must not answer for a photo")
+
+
+def test_a_check_is_reported_as_the_site_gate_it_is() -> None:
+    email = HumanCheckRequired(
+        {
+            "answer": "Please connect your email to keep chatting. It takes a few seconds, and your message is sent straight after.",
+            "verify": True,
+            "journeyMust": True,
+        }
+    )
+    assert email.kind == "email"
+    assert "connect your email" in str(email)
+    soft = HumanCheckRequired(
+        {
+            "answer": "Before I answer, I just need to check you're human. Please tick the box below.",
+            "softBlock": True,
+            "clickCheck": True,
+        }
+    )
+    assert soft.kind == "soft_block"
+    reason = HumanCheckRequired({"reason": "email requests: email for everything", "status": 503})
+    assert reason.kind == "email"
+    assert reason.payload["status"] == 503
+    failed = AllBridgesFailed(["aifreeforever/gpt-6-3-astra: human check required (email)"])
+    assert failed.errors == ["aifreeforever/gpt-6-3-astra: human check required (email)"]
+
+
+def test_a_check_stopped_photo_says_the_check_stopped_it() -> None:
+    pipeline = AigameriaPipeline.__new__(AigameriaPipeline)
+    bundle = pipeline._photo_bundle(None, "", "", failure="check")
+    assert bundle["vision"] is False
+    assert bundle["steps"] == []
+    assert bundle["sources"] == []
+    assert bundle["image_error"] == "vision_check"
+    assert bundle["summary"] == VISION_CHECK
+
+
+def test_a_photo_stopped_by_the_human_check_never_falls_back_to_the_web() -> None:
+    import asyncio
+
+    pipeline = _pipeline_with(_Checked())
+    bundle = asyncio.run(
+        pipeline._research(
+            "", "", "how do I pass this level?", "photo-key-3", None, image="data:image/jpeg;base64,AAAA"
+        )
+    )
+    assert bundle["vision"] is False
+    assert bundle["steps"] == []
+    assert bundle["sources"] == []
+    assert bundle["image_error"] == "vision_check"
+    assert bundle["summary"] == VISION_CHECK
+
+
+def test_the_site_cookie_travels_with_the_request_only_when_it_is_set() -> None:
+    from app.config import Settings
+
+    router = object.__new__(BridgeRouter)
+    bridge = Bridge(name="aifreeforever", kind="aifree_chat", base="https://aifreeforever.com")
+    router.settings = Settings(aifree_cookie="aiff_visit=abc; aiff_pass=xyz")
+    headers = router._aifree_headers(bridge)
+    assert headers["Cookie"] == "aiff_visit=abc; aiff_pass=xyz"
+    assert headers["x-email-gate"] == "own"
+    router.settings = Settings(aifree_cookie="")
+    assert "Cookie" not in router._aifree_headers(bridge)

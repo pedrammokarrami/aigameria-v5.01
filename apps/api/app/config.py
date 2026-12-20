@@ -66,6 +66,11 @@ class Settings(BaseSettings):
     aifree_enabled: bool = True
     aifree_base: str = "https://aifreeforever.com"
     aifree_model: str = "gpt-6-3-astra"
+    # Optional: the site's own session cookie after its email gate was passed
+    # once in a browser (aiff_visit=… or the cookie the gate sets). When it is
+    # set it travels with each AIFreeForever request so the email gate and its
+    # human check do not hold the coach. Never logged, never sent to the page.
+    aifree_cookie: str = ""
     pollinations_base: str = "https://text.pollinations.ai"
     # Newest model on the anonymous tier: GET /models on 2026-12-14 answered
     # "openai-fast" — GPT-6 Luna, no reasoning (Azure). "openai" is still an

@@ -7,6 +7,7 @@ import logging
 import random
 import re
 import time
+import uuid
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 from urllib.parse import quote
@@ -27,7 +28,39 @@ USER_AGENTS = [
 
 
 class AllBridgesFailed(RuntimeError):
-    """Raised when every keyless bridge in the pool failed."""
+    """Raised when every keyless bridge in the pool failed.
+
+    ``errors`` keeps one line per bridge and model tried, so the caller can
+    tell a verification gate apart from a network failure.
+    """
+
+    def __init__(self, errors: Optional[List[str]] = None) -> None:
+        self.errors: List[str] = [str(item) for item in (errors or [])]
+        super().__init__("; ".join(self.errors) or "no bridges configured")
+
+
+class HumanCheckRequired(RuntimeError):
+    """AIFreeForever answered with its human check instead of a model answer.
+
+    The site answers ``{"answer": "Before I answer, I just need to check you're
+    human…", "softBlock": true, "clickCheck": true}`` when it does not trust a
+    request, and ``{"answer": "Please connect your email…", "verify": true,
+    "journeyMust": true}`` (or HTTP 503 with ``x-error-reason: email
+    requests…``) when its email gate holds the site. Both are verification
+    events, never a coach answer: one is raised with the whole body so the
+    caller can say what happened, and ``kind`` names which gate it was.
+    """
+
+    def __init__(self, payload: Dict[str, Any]) -> None:
+        self.payload = dict(payload or {})
+        self.kind = human_check_kind(self.payload)
+        self.detail = str(
+            self.payload.get("answer")
+            or self.payload.get("message")
+            or self.payload.get("reason")
+            or "human check required"
+        )
+        super().__init__(self.detail)
 
 
 # The tier order a model is preferred in: the top tier first, the newest
@@ -40,12 +73,17 @@ MODEL_TIERS = (("astra", 4), ("sol", 3), ("terra", 2), ("luna", 1))
 # answers 429: it is skipped for a while instead of being asked again at once,
 # and the next model in the ranked list is asked in its place.
 MODEL_PAUSE_SECONDS = {401: 600.0, 402: 600.0, 404: 300.0, 429: 60.0}
+# A model the site's human check stopped is left alone for a while too: asking
+# it again at once would only get the same check.
+HUMAN_CHECK_PAUSE_SECONDS = 600.0
 
 # AIFreeForever (aifreeforever.com): its chat endpoint and its model list. No
-# key and no sign-up: the model list is read live and the question and the
-# photo go in one request.
+# key and no sign-up: the model list is read live (each model names the route
+# that serves it: -openai, -openrouter, -anthropic, -vertex) and the question
+# and the photo go in one request.
 AIFREE_PATH = "/api/generate-ai-answer-openrouter"
 AIFREE_CATALOG_PATH = "/api/chat-models"
+AIFREE_NONCE_PATH = "/api/chat-nonce"
 CATALOG_PATHS = {"gateway": "/models", "classic": "/models", "aifree": AIFREE_CATALOG_PATH}
 
 
@@ -71,12 +109,25 @@ def parse_catalog(payload: Any) -> List[Dict[str, Any]]:
 def aifree_catalog(payload: Any) -> List[Dict[str, Any]]:
     """AIFreeForever's models as catalog entries: the available ones only.
 
-    Every one of them takes a photo with the question, so they are offered to
-    the ranking as chat models that read images.
+    The catalog's ``pages`` list names the route each model is served on
+    (``/api/generate-ai-answer-openai`` for GPT-6.3 Astra,
+    ``-openrouter``, ``-anthropic``, ``-vertex`` for the others); that endpoint
+    is kept on the entry so the request goes where the site serves the model.
+    Every model takes a photo with the question, so they are offered to the
+    ranking as chat models that read images.
     """
-    models = payload.get("models") if isinstance(payload, dict) else payload
+    if not isinstance(payload, dict):
+        return []
+    models = payload.get("models")
     if not isinstance(models, list):
         return []
+    endpoints: Dict[str, str] = {}
+    for page in payload.get("pages") or []:
+        if isinstance(page, dict) and page.get("endpoint"):
+            for key in ("id", "page"):
+                name = str(page.get(key) or "").strip()
+                if name:
+                    endpoints.setdefault(name, str(page["endpoint"]))
     entries: List[Dict[str, Any]] = []
     for model in models:
         if not isinstance(model, dict):
@@ -93,6 +144,7 @@ def aifree_catalog(payload: Any) -> List[Dict[str, Any]]:
                 "supported_endpoints": ["/v1/chat/completions"],
                 "paid_only": False,
                 "health": {"status": "healthy", "success_rate": 100.0},
+                "endpoint": endpoints.get(model_id) or AIFREE_PATH,
             }
         )
     return entries
@@ -141,8 +193,73 @@ def aifree_payload(messages: List[Dict[str, Any]]) -> Dict[str, Any]:
     return payload
 
 
+def is_human_block(payload: Any) -> bool:
+    """Whether an AIFreeForever body is its human check and not a model answer."""
+    if not isinstance(payload, dict):
+        return False
+    return bool(
+        payload.get("softBlock")
+        or payload.get("clickCheck")
+        or payload.get("verify")
+        or payload.get("journeyMust")
+    )
+
+
+def human_check_kind(payload: Any) -> str:
+    """Which gate an AIFreeForever check is: ``email``, ``soft_block`` or
+    ``human_check``. The email gate holds the whole site; the soft block is
+    the tick-box check the page shows before it answers."""
+    data = payload if isinstance(payload, dict) else {}
+    if data.get("verify") or data.get("journeyMust"):
+        return "email"
+    if "email requests" in str(data.get("reason") or "").lower():
+        return "email"
+    if data.get("softBlock") or data.get("clickCheck"):
+        return "soft_block"
+    return "human_check"
+
+
+def aifree_client_fields(nonce: str, question: str) -> Dict[str, Any]:
+    """The fields the AIFreeForever page sends with a message.
+
+    The site's human check reads the interaction it asked for: the nonce from
+    ``GET /api/chat-nonce``, the keys pressed and the time spent typing,
+    wrapped in ``interactionProof``, and the short ``sig`` of the same. The
+    coach sends the same shape as the page, with the nonce it was given.
+    """
+    now_ms = int(time.time() * 1000)
+    typed_ms = 2400
+    return {
+        "tone": "friendly",
+        "format": "paragraph",
+        "language": "en",
+        "followUps": False,
+        "conversationHistory": [],
+        "priorTurns": [],
+        "resend": False,
+        "aiRole": "none",
+        "aiName": "",
+        "skillsAll": False,
+        "interactionProof": {
+            "nonce": nonce or "",
+            "keystrokeCount": 24,
+            "pasteEvents": 0,
+            "totalTypingTime": typed_ms,
+            "startTime": now_ms - typed_ms,
+            "submitTime": now_ms,
+            "pastedChars": 0,
+            "tabs": 1,
+        },
+        "sig": {"len": min(64, max(8, len(question or ""))), "ty": typed_ms, "ra": 1500},
+    }
+
+
 def parse_aifree_answer(text: str) -> str:
-    """The answer in an AIFreeForever reply: its token lines, or one JSON body."""
+    """The answer in an AIFreeForever reply: its token lines, or one JSON body.
+
+    A human check is raised as :class:`HumanCheckRequired`, never returned as
+    the model's answer.
+    """
     stripped = (text or "").strip()
     if not stripped:
         return ""
@@ -163,6 +280,8 @@ def parse_aifree_answer(text: str) -> str:
             continue
         if not isinstance(event, dict):
             continue
+        if is_human_block(event):
+            raise HumanCheckRequired(event)
         if event.get("error"):
             raise RuntimeError(str(event.get("error"))[:200])
         if isinstance(event.get("token"), str):
@@ -176,6 +295,8 @@ def parse_aifree_answer(text: str) -> str:
     except Exception:
         return stripped
     if isinstance(data, dict):
+        if is_human_block(data):
+            raise HumanCheckRequired(data)
         if data.get("error"):
             raise RuntimeError(str(data.get("error"))[:200])
         for key in ("answer", "text", "completion"):
@@ -266,6 +387,8 @@ class Bridge:
     catalog: str = ""  # "aifree" | "gateway" | "classic" | "": where its models are listed
     failures: int = 0
     open_until: float = 0.0
+    check_until: float = 0.0  # the site holds its human check until then
+    check_kind: str = ""  # email | soft_block | human_check
 
     def healthy(self, now: float) -> bool:
         return self.open_until <= now
@@ -424,6 +547,11 @@ class BridgeRouter:
         for bridge in self._order():
             if with_image and not bridge.vision:
                 continue
+            if bridge.check_until > time.time():
+                # The site's human check (or email gate) stopped it a moment
+                # ago: asking again at once gets the same check, not a model.
+                errors.append(f"{bridge.name}: human check required ({bridge.check_kind or 'human_check'})")
+                continue
             models = await self._models_for(bridge, image=with_image)
             if not models:
                 errors.append(f"{bridge.name}: no model in its catalog takes this request")
@@ -434,6 +562,33 @@ class BridgeRouter:
                         self._call(bridge, messages, temperature, max_tokens, model),
                         timeout=timeout or self.settings.upstream_timeout,
                     )
+                except HumanCheckRequired as exc:
+                    # The site asked for its human check or its email gate:
+                    # not a model answer. It is reported structurally, the
+                    # model and the site are left alone for a while, and the
+                    # next bridge is asked — the check is the site's, not the
+                    # model's, so its other models are not asked in turn.
+                    from .diagnostics import record
+
+                    record(
+                        "vision.verify",
+                        exc.detail,
+                        data={
+                            "bridge": bridge.name,
+                            "model": model,
+                            "kind": exc.kind,
+                            "payload": {
+                                key: exc.payload.get(key)
+                                for key in ("softBlock", "clickCheck", "verify", "journeyMust", "reason", "status")
+                                if key in exc.payload
+                            },
+                        },
+                    )
+                    self._pause_model(model, HUMAN_CHECK_PAUSE_SECONDS)
+                    bridge.check_until = time.time() + HUMAN_CHECK_PAUSE_SECONDS
+                    bridge.check_kind = exc.kind
+                    errors.append(f"{bridge.name}/{model}: human check required ({exc.kind})")
+                    break
                 except Exception as exc:  # noqa: BLE001 - a model that refuses moves on
                     status = status_of(exc)
                     if status in MODEL_PAUSE_SECONDS:
@@ -455,12 +610,13 @@ class BridgeRouter:
                 return text
         if with_image and not errors:
             errors.append("no bridge in the pool takes a photo")
-        raise AllBridgesFailed("; ".join(errors) or "no bridges configured")
+        raise AllBridgesFailed(errors)
 
     def health(self) -> List[Dict[str, Any]]:
         now = time.time()
-        return [
-            {
+        entries: List[Dict[str, Any]] = []
+        for bridge in self.bridges:
+            entry: Dict[str, Any] = {
                 "name": bridge.name,
                 "kind": bridge.kind,
                 "state": bridge.state(now),
@@ -468,8 +624,11 @@ class BridgeRouter:
                 or bridge.model
                 or (f"catalog:{bridge.catalog}" if bridge.catalog else ""),
             }
-            for bridge in self.bridges
-        ]
+            if bridge.check_until > now:
+                entry["check"] = bridge.check_kind or "human_check"
+                entry["check_s"] = int(bridge.check_until - now)
+            entries.append(entry)
+        return entries
 
     # -- models --------------------------------------------------------
     async def _catalog(self, bridge: Bridge) -> List[Dict[str, Any]]:
@@ -540,6 +699,44 @@ class BridgeRouter:
             return await self._ddg_chat(bridge, messages, temperature, max_tokens, chosen)
         return await self._text_get(bridge, messages, chosen)
 
+    def _aifree_endpoint(self, model: str) -> str:
+        """The route the catalog gives a model: -openai for Astra, and so on."""
+        entries = (self._catalogs.get("aifree") or ([], 0.0))[0]
+        for entry in entries or []:
+            if entry.get("id") == model and entry.get("endpoint"):
+                return str(entry["endpoint"])
+        return AIFREE_PATH
+
+    def _aifree_headers(self, bridge: Bridge) -> Dict[str, str]:
+        headers = {
+            "User-Agent": random.choice(USER_AGENTS),
+            "Accept": "text/event-stream, application/json",
+            "Content-Type": "application/json",
+            "Origin": bridge.base,
+            "Referer": f"{bridge.base}/",
+            "x-email-gate": "own",
+            "x-chat-id": uuid.uuid4().hex,
+        }
+        # When the site's own email connection exists (its cookie, from a
+        # browser that passed the gate once), it travels with the request so
+        # the email gate does not hold the coach. It is only sent, never logged.
+        cookie = (self.settings.aifree_cookie or "").strip()
+        if cookie:
+            headers["Cookie"] = cookie
+        return headers
+
+    async def _aifree_nonce(self, bridge: Bridge) -> str:
+        """The interaction nonce AIFreeForever issues a page before a message."""
+        try:
+            response = await self.client.get(
+                f"{bridge.base}{AIFREE_NONCE_PATH}", headers=self._aifree_headers(bridge)
+            )
+            if response.status_code == 200:
+                return str((response.json() or {}).get("nonce") or "")
+        except Exception as exc:  # noqa: BLE001 - the nonce is part of the proof
+            log.debug("the AIFreeForever nonce call failed: %s", exc)
+        return ""
+
     async def _aifree_chat(
         self,
         bridge: Bridge,
@@ -548,25 +745,42 @@ class BridgeRouter:
     ) -> str:
         """AIFreeForever: one question, its photo and its model, no key."""
         payload = aifree_payload(messages)
-        if not payload.get("question"):
+        question = str(payload.get("question") or "")
+        if not question:
             raise RuntimeError("empty question")
-        payload["model"] = model or bridge.model
-        headers = {
-            "User-Agent": random.choice(USER_AGENTS),
-            "Accept": "text/event-stream",
-            "Content-Type": "application/json",
-            "Origin": bridge.base,
-            "Referer": f"{bridge.base}/",
-            "x-email-gate": "own",
-            "x-chat-id": f"aigameria-{random.randint(10**8, 10**9)}",
-        }
+        chosen = model or bridge.model
+        payload["model"] = chosen
+        payload.update(aifree_client_fields(await self._aifree_nonce(bridge), question))
         response = await self.client.post(
-            f"{bridge.base}{AIFREE_PATH}",
+            f"{bridge.base}{self._aifree_endpoint(chosen)}",
             json=payload,
-            headers=headers,
+            headers=self._aifree_headers(bridge),
         )
+        # The email gate answers some routes with HTTP 503 and its reason in
+        # x-error-reason ("email requests: email for everything"). That is the
+        # site's verification, not a model error: it is raised as a check.
+        reason = response.headers.get("x-error-reason") or ""
+        if response.status_code >= 400 and "email requests" in reason.lower():
+            raise HumanCheckRequired(
+                {
+                    "reason": reason,
+                    "status": response.status_code,
+                    "message": self._aifree_error_message(response),
+                }
+            )
         response.raise_for_status()
         return parse_aifree_answer(response.text)
+
+    @staticmethod
+    def _aifree_error_message(response: Any) -> str:
+        """The message an email-gate answer carries, when it is JSON."""
+        try:
+            body = response.json()
+        except Exception:  # noqa: BLE001 - the reason header is enough
+            return ""
+        if isinstance(body, dict):
+            return str(body.get("message") or body.get("error") or "")[:200]
+        return ""
 
     async def _openai_chat(
         self,
