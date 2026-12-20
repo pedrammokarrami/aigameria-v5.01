@@ -84,13 +84,22 @@ test('the archive web ports are classified truthfully and Play follows the archi
       const info = runtime.gameRuntime(mapped);
       return { kind: info.kind, embeddable: info.embeddable, launchUrl: info.launchUrl };
     };
+    const embeddable = archive.games
+      .map((game) => source.fromArchive(game, entry))
+      .filter((mapped) => runtime.gameRuntime(mapped).embeddable)
+      .map((mapped) => mapped.id)
+      .sort();
     return {
       error: archive.error,
       platforms: archive.platforms.length,
       games: archive.games.length,
       ports: archive.totalPorts,
       counts,
+      embeddable,
       riverRaid: pick('river-raid'),
+      astray: pick('astray'),
+      hextris: pick('hextris'),
+      tombRaider: pick('tomb-raider'),
       wolfenstein: pick('wolfenstein-3d'),
       doom: pick('doom'),
       hexgl: pick('hexgl'),
@@ -104,12 +113,22 @@ test('the archive web ports are classified truthfully and Play follows the archi
   expect(report.counts.native, 'browser-native playable ports').toBeGreaterThanOrEqual(6);
   expect(report.counts.external, 'external-only ports').toBeGreaterThanOrEqual(21);
   expect(report.counts.emulator, 'emulator builds in the browser').toBe(0);
+  // Only the games the inner-runtime probe verified run inside AIGAMERIA.
+  expect(report.embeddable, 'games verified to play inside AIGAMERIA').toEqual([
+    'battle-city',
+    'chrome-dino',
+    'river-raid',
+  ]);
   expect(report.riverRaid).toEqual({
     kind: 'native',
     embeddable: true,
     launchUrl: 'https://plicerin.github.io/riverraid-rom-port/',
   });
-  expect(report.wolfenstein.kind, 'an EXTERNAL_ONLY port opens on its own site').toBe('external');
+  expect(report.astray.kind, 'rendered but unproven input is Not Playable here').toBe('not-playable');
+  expect(report.astray.embeddable).toBe(false);
+  expect(report.hextris.kind, 'a site that refuses framing is Not Playable here').toBe('not-playable');
+  expect(report.tombRaider.kind, 'Tomb Raider is Not Playable here').toBe('not-playable');
+  expect(report.wolfenstein.kind, 'an EXTERNAL_ONLY port is Not Playable inside AIGAMERIA').toBe('not-playable');
   expect(report.wolfenstein.embeddable).toBe(false);
   expect(report.doom.kind, 'an unverified port is not called playable').toBe('not-playable');
   expect(report.doom.embeddable).toBe(false);

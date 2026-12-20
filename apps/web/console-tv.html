@@ -1159,15 +1159,10 @@ function openDetail(game) {
     rows.push('<p class="tv-note">Needs: ' + esc(game.assetRequirements.join(', ')) + '</p>');
   }
   const runtime = gameRuntime(game);
-  const playLabel =
-    runtime.kind === 'native' || runtime.kind === 'emulator'
-      ? 'Play'
-      : runtime.kind === 'external'
-        ? 'Play on its site'
-        : 'No verified build';
+  const playLabel = runtime.embeddable ? 'Play' : 'Not playable in AIGAMERIA';
   const actions =
     '<div class="tv-detail-actions">' +
-    (runtime.launchUrl
+    (runtime.embeddable
       ? '<button type="button" data-play="1">' + esc(playLabel) + '</button>'
       : '<button type="button" disabled>' + esc(playLabel) + '</button>') +
     (game.sourceUrl

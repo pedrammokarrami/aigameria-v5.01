@@ -13,10 +13,12 @@
 //               is never started as if it were playable.
 //
 // No emulator and no ROM is added here: the TV runs only the URL the archive
-// itself recorded for that web port.
+// itself recorded for that web port, and only when the inner-runtime probe
+// verified that it really plays inside a frame of AIGAMERIA.
 
-const PLAYABLE = ['PLAYABLE', 'PARTIALLY_PLAYABLE'];
-const EMULATOR_TECH = /WebAssembly|Emscripten/i;
+import { innerStatus } from '../game-library/inner-verified.js';
+
+const PLAYABLE = ['PLAYABLE', 'PARTIALLY_PLAYABLE'];const EMULATOR_TECH = /WebAssembly|Emscripten/i;
 const EMULATOR_ENGINE = /emulator|js-dos|dosbox|mame|recomp/i;
 const FRAME_ALLOW = 'fullscreen; gamepad; autoplay; clipboard-read; clipboard-write';
 const SLOW_MS = 9000;
@@ -48,18 +50,36 @@ export function classifyPort(port) {
   return { kind: 'not-playable', label: 'Not verified yet', status };
 }
 
-// What pressing Play does for this game, from its own archive record.
+// What pressing Play does for this game: only a game the inner-runtime probe
+// verified runs inside AIGAMERIA. Everything else is Not Playable here, with
+// the reason the probe or the archive recorded — a link to its own site is
+// not a Playable status.
 export function gameRuntime(game) {
   const ports = Array.isArray(game && game.webPorts) ? game.webPorts : [];
   const port = (game && game.port) || ports[0] || null;
   const info = classifyPort(port);
   const launchUrl = String((game && game.launchUrl) || (port && (port.launchUrl || port.launch_url)) || '').trim();
-  const iframeSupported = port && (port.iframeSupported !== undefined ? port.iframeSupported : port.iframe_supported);
-  // A browser-native build opens inside the TV unless the archive says its page
-  // refuses framing. An unprobed framing value (null) is not a refusal: the TV
-  // tries and keeps the way out to a new tab beside it.
-  const embeddable = info.kind === 'native' && Boolean(launchUrl) && iframeSupported !== false;
-  return { kind: info.kind, label: info.label, status: info.status, launchUrl, embeddable };
+  const inner = innerStatus(game && game.id, launchUrl);
+  if (inner.playable) {
+    return {
+      kind: 'native',
+      label: 'Playable in AIGAMERIA',
+      status: info.status,
+      launchUrl: inner.url,
+      embeddable: true,
+      reason: '',
+      evidence: inner.evidence,
+    };
+  }
+  return {
+    kind: 'not-playable',
+    label: 'Not playable in AIGAMERIA',
+    status: info.status,
+    launchUrl,
+    embeddable: false,
+    reason: inner.reason,
+    evidence: '',
+  };
 }
 
 export function canFrame(game) {
@@ -71,18 +91,23 @@ export function canFrame(game) {
 function statusCard(game, info) {
   const rows = [];
   rows.push(`<p class="rt-status">${esc(info.label)}</p>`);
+  if (info.reason) rows.push(`<p class="rt-note"><strong>Why:</strong> ${esc(info.reason)}</p>`);
+  if (info.launchUrl) {
+    rows.push(
+      `<p class="rt-note">It runs on its own site: <a href="${esc(info.launchUrl)}" target="_blank" rel="noopener noreferrer">${esc(info.launchUrl)}</a> (not inside AIGAMERIA, so it is not counted as playable here).</p>`
+    );
+  }
   if (game.assetRequirements && game.assetRequirements.length) {
     rows.push(`<p class="rt-note"><strong>Needs:</strong> ${esc(game.assetRequirements.join(', '))}</p>`);
   }
   if (game.knownIssues && game.knownIssues.length) {
-    rows.push(`<p class="rt-note"><strong>Known issues:</strong> ${esc(game.knownIssues.join(' · '))}</p>`);
+    rows.push(`<p class="rt-note"><strong>Archive notes:</strong> ${esc(game.knownIssues.join(' · '))}</p>`);
   }
   if (game.license) rows.push(`<p class="rt-note"><strong>License:</strong> ${esc(game.license)}</p>`);
   return (
     '<section class="rt-card" role="status">' +
     '<h2>' + esc(game.title || game.id) + '</h2>' +
     rows.join('') +
-    '<p class="rt-note">The Game Archive has no verified browser build for this game yet, so it is not started here.</p>' +
     '</section>'
   );
 }
