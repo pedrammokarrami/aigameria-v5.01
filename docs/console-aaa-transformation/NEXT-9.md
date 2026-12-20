@@ -1,5 +1,17 @@
 # Phase 5 — preparation for the next nine consoles
 
+## Phase 6 progress
+
+- [x] Sega Genesis (`genesis`) — completed: Authenticity 10/10, AAA 9.89/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/genesis/REPORT.md`.
+- [ ] Commodore Amiga (`amiga`) — in progress.
+- [ ] Sega 32X (`sega32x`) — pending.
+- [ ] MSX (`msx`) — pending.
+- [ ] NEC PC Engine (`pcengine`) — pending.
+- [ ] Nintendo Switch (`switch`) — pending.
+- [ ] Steam Desktop (`steam`) — pending.
+- [ ] Game Boy Color (`gbc`) — pending.
+- [ ] Mega Drive (`megadrive`) — pending.
+
 C64 is the only console implemented in this phase. This file records the
 remaining consoles in the requested order, their untouched baseline from
 `docs/console-benchmark/scores.json`, the dossier targets from
