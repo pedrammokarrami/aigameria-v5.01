@@ -83,8 +83,8 @@ Each of these ports boots the game files of the copy the visitor owns. AIGAMERIA
 | Grand Theft Auto III `grand-theft-auto-iii` | windows-classic | wasm | game: .iso .chd .bin .cue .zip .7z | Not stated by the curated listing; re3-based builds normally need original game files supplied legally.; Desktop browser with WebGL 2 and hardware acceleration; Streamed assets cached in the browser |
 | Grand Theft Auto IV `grand-theft-auto-iv` | playstation-3 | wasm | game: .iso .pkg | Desktop browser with WebGPU and WebAssembly; Large streamed/cached data |
 | Grand Theft Auto V `grand-theft-auto-v` | playstation-3 | wasm | game: .iso .pkg | Desktop Chrome/Edge with WebGPU; 4 GB RAM minimum (8 GB+ recommended); about 600 MB before menu and 1 GB early data |
-| Grand Theft Auto: San Andreas `grand-theft-auto-san-andreas` | playstation-2 | wasm | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Desktop Chrome/Edge with WebAssembly JSPI and cross-origin isolation; WebGL 2 and hardware acceleration; About 5 GB streamed data; 8 GB free recommended |
-| Grand Theft Auto: Vice City `grand-theft-auto-vice-city` | playstation-2 | wasm | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Chrome/Edge desktop with WebGL 2 and hardware acceleration; About 2 GB browser heap; iPhone/iPad Safari not supported |
+| Grand Theft Auto: San Andreas `grand-theft-auto-san-andreas` | playstation-2 | wasm | game: .exe .img .dat .ide .dff .txd .dir .ipl .col .txt .ifp .zip .7z | Desktop Chrome/Edge with WebAssembly JSPI and cross-origin isolation; WebGL 2 and hardware acceleration; About 5 GB streamed data; 8 GB free recommended |
+| Grand Theft Auto: Vice City `grand-theft-auto-vice-city` | playstation-2 | wasm | game: .iso .chd .bin .cue | Chrome/Edge desktop with WebGL 2 and hardware acceleration; About 2 GB browser heap; iPhone/iPad Safari not supported |
 | Halo 2 `halo-2` | xbox-classic | cloud | none (cloud streaming) | Xbox Cloud Gaming / Game Pass Ultimate or equivalent |
 | Halo 3 `halo-3` | xbox-360 | cloud | none (cloud streaming) | Xbox Cloud Gaming / Game Pass Ultimate or equivalent |
 | Mafia: The City of Lost Heaven `mafia` | windows-classic | wasm | game: .iso .chd .bin .cue .zip .7z | Desktop browser with hardware acceleration; Keyboard and mouse; stable connection and browser storage; No touch layout |
@@ -100,8 +100,8 @@ Each of these ports boots the game files of the copy the visitor owns. AIGAMERIA
 | NBA Jam: Tournament Edition `nba-jam-te` | arcade | emulatorjs | game: .zip .7z | Own NBA Jam TE ROM/arcade file |
 | NBA Live 2003 `nba-live-2003` | playstation-2 | pcsx2 | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Own PS2 BIOS; Own NBA Live 2003 disc image |
 | Need for Speed: Carbon `nfs-carbon` | windows-classic | pcsx2 | game: .iso .chd .bin .cue .zip .7z | Own PS2 BIOS; Own Need for Speed: Carbon PS2 disc image; WebGPU-capable browser |
-| Need for Speed: Underground `nfs-underground` | playstation-2 | wasm | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Own Need for Speed: Underground PC game files; WebGPU-capable desktop browser |
-| Need for Speed: Underground 2 `nfs-underground-2` | playstation-2 | wasm | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Own Need for Speed: Underground 2 PC game files; WebGPU and WebAssembly threads |
+| Need for Speed: Underground `nfs-underground` | playstation-2 | wasm | game: .iso .chd .bin .cue | Own Need for Speed: Underground PC game files; WebGPU-capable desktop browser |
+| Need for Speed: Underground 2 `nfs-underground-2` | playstation-2 | wasm | game: .iso .chd .bin .cue | Own Need for Speed: Underground 2 PC game files; WebGPU and WebAssembly threads |
 | Prince of Persia `prince-of-persia` | ms-dos | dosbox | game: .zip .7z .exe .com .bat | Own Prince of Persia DOS game files; js-dos/DOSBox-WASM browser runtime |
 | Prince of Persia: The Sands of Time `prince-of-persia-the-sands-of-time` | playstation-2 | pcsx2 | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Own PS2 BIOS; Own Sands of Time disc image |
 | Prince of Persia: The Two Thrones `prince-of-persia-the-two-thrones` | playstation-2 | pcsx2 | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Own PS2 BIOS; Own Two Thrones disc image |
@@ -139,12 +139,12 @@ Each of these ports boots the game files of the copy the visitor owns. AIGAMERIA
 | Tom Clancy's Splinter Cell: Conviction `splinter-cell-conviction` | xbox-360 | cloud | none (cloud streaming) | Cloud catalogue and connection |
 | Tom Clancy's Splinter Cell: Double Agent `splinter-cell-double-agent` | playstation-2 | pcsx2 | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Own PS2 BIOS; Own Double Agent PS2 disc image |
 | Tom Clancy's Splinter Cell: Pandora Tomorrow `splinter-cell-pandora-tomorrow` | playstation-2 | pcsx2 | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Own PS2 BIOS; Own Pandora Tomorrow PS2 disc image |
-| Tomb Raider II `tomb-raider-ii` | playstation | wasm | game: .chd .cue .bin .pbp .iso · BIOS: .bin .rom .img .zip | Own Tomb Raider II level/data files; OpenLara compatible data |
-| Tomb Raider III: Adventures of Lara Croft `tomb-raider-iii` | playstation | wasm | game: .chd .cue .bin .pbp .iso · BIOS: .bin .rom .img .zip | Own Tomb Raider III data files |
+| Tomb Raider II `tomb-raider-ii` | playstation | wasm | game: .chd .cue .bin .pbp .iso | Own Tomb Raider II level/data files; OpenLara compatible data |
+| Tomb Raider III: Adventures of Lara Croft `tomb-raider-iii` | playstation | wasm | game: .chd .cue .bin .pbp .iso | Own Tomb Raider III data files |
 | Tomb Raider: Anniversary `tomb-raider-anniversary` | playstation-2 | pcsx2 | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Own PS2 BIOS; Own Anniversary disc image |
-| Tomb Raider: Chronicles `tomb-raider-chronicles` | playstation | wasm | game: .chd .cue .bin .pbp .iso · BIOS: .bin .rom .img .zip | Own Tomb Raider V data files |
+| Tomb Raider: Chronicles `tomb-raider-chronicles` | playstation | wasm | game: .chd .cue .bin .pbp .iso | Own Tomb Raider V data files |
 | Tomb Raider: Legend `tomb-raider-legend` | playstation-2 | pcsx2 | game: .iso .chd .bin .cue · BIOS: .bin .rom .img .zip | Own PS2 BIOS; Own Legend PS2 disc image |
-| Tomb Raider: The Last Revelation `tomb-raider-the-last-revelation` | playstation | wasm | game: .chd .cue .bin .pbp .iso · BIOS: .bin .rom .img .zip | Own Tomb Raider IV data files |
+| Tomb Raider: The Last Revelation `tomb-raider-the-last-revelation` | playstation | wasm | game: .chd .cue .bin .pbp .iso | Own Tomb Raider IV data files |
 | TrackMania Nations Forever `trackmania-nations-forever` | windows-classic | browser | game: .iso .chd .bin .cue .zip .7z | Native/cloud route only; no verified browser build |
 | Ultimate Mortal Kombat 3 `ultimate-mortal-kombat-3` | arcade | emulatorjs | game: .zip .7z | Own UMK3 arcade ROM/console file |
 | Unreal Tournament `unreal-tournament` | windows-classic | wasm | game: .iso .chd .bin .cue .zip .7z | Desktop browser with WebAssembly and WebGL; User-supplied Unreal/UT game data where the build does not include it |
@@ -169,7 +169,7 @@ Each of these ports boots the game files of the copy the visitor owns. AIGAMERIA
 
 - **windows-classic**: 31 game(s); accepts .iso .chd .bin .cue .zip .7z
 - **nintendo-64**: 5 game(s); accepts .z64 .n64 .v64 .zip
-- **playstation-2**: 25 game(s); accepts .iso .chd .bin .cue .rom .img .zip
+- **playstation-2**: 25 game(s); accepts .iso .chd .bin .cue .rom .img .zip .exe .dat .ide .dff .txd .dir .ipl .col .txt .ifp .7z
 - **ms-dos**: 7 game(s); accepts .zip .7z .exe .com .bat
 - **playstation**: 13 game(s); accepts .chd .cue .bin .pbp .iso .rom .img .zip
 - **playstation-3**: 4 game(s); accepts .iso .pkg

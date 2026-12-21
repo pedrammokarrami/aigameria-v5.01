@@ -1150,32 +1150,36 @@ export const ASSET_REQUIREMENTS = {
         "kind": "game",
         "label": "Desktop Chrome/Edge with WebAssembly JSPI and cross-origin isolation; WebGL 2 and hardware acceleration; About 5 GB streamed data; 8 GB free recommended",
         "formats": [
-          ".iso",
-          ".chd",
-          ".bin",
-          ".cue"
-        ]
-      },
-      {
-        "id": "bios",
-        "kind": "bios",
-        "label": "a PlayStation 2 BIOS dump from your own console (for example SCPH-39001)",
-        "formats": [
-          ".bin",
-          ".rom",
+          ".exe",
           ".img",
-          ".zip"
+          ".dat",
+          ".ide",
+          ".dff",
+          ".txd",
+          ".dir",
+          ".ipl",
+          ".col",
+          ".txt",
+          ".ifp",
+          ".zip",
+          ".7z"
         ]
       }
     ],
     "accepts": [
-      ".iso",
-      ".chd",
-      ".bin",
-      ".cue",
-      ".rom",
+      ".exe",
       ".img",
-      ".zip"
+      ".dat",
+      ".ide",
+      ".dff",
+      ".txd",
+      ".dir",
+      ".ipl",
+      ".col",
+      ".txt",
+      ".ifp",
+      ".zip",
+      ".7z"
     ],
     "fromArchive": [
       "Desktop Chrome/Edge with WebAssembly JSPI and cross-origin isolation",
@@ -1201,27 +1205,13 @@ export const ASSET_REQUIREMENTS = {
           ".bin",
           ".cue"
         ]
-      },
-      {
-        "id": "bios",
-        "kind": "bios",
-        "label": "a PlayStation 2 BIOS dump from your own console (for example SCPH-39001)",
-        "formats": [
-          ".bin",
-          ".rom",
-          ".img",
-          ".zip"
-        ]
       }
     ],
     "accepts": [
       ".iso",
       ".chd",
       ".bin",
-      ".cue",
-      ".rom",
-      ".img",
-      ".zip"
+      ".cue"
     ],
     "fromArchive": [
       "Chrome/Edge desktop with WebGL 2 and hardware acceleration",
@@ -1690,27 +1680,13 @@ export const ASSET_REQUIREMENTS = {
           ".bin",
           ".cue"
         ]
-      },
-      {
-        "id": "bios",
-        "kind": "bios",
-        "label": "a PlayStation 2 BIOS dump from your own console (for example SCPH-39001)",
-        "formats": [
-          ".bin",
-          ".rom",
-          ".img",
-          ".zip"
-        ]
       }
     ],
     "accepts": [
       ".iso",
       ".chd",
       ".bin",
-      ".cue",
-      ".rom",
-      ".img",
-      ".zip"
+      ".cue"
     ],
     "fromArchive": [
       "Own Need for Speed: Underground PC game files",
@@ -1735,27 +1711,13 @@ export const ASSET_REQUIREMENTS = {
           ".bin",
           ".cue"
         ]
-      },
-      {
-        "id": "bios",
-        "kind": "bios",
-        "label": "a PlayStation 2 BIOS dump from your own console (for example SCPH-39001)",
-        "formats": [
-          ".bin",
-          ".rom",
-          ".img",
-          ".zip"
-        ]
       }
     ],
     "accepts": [
       ".iso",
       ".chd",
       ".bin",
-      ".cue",
-      ".rom",
-      ".img",
-      ".zip"
+      ".cue"
     ],
     "fromArchive": [
       "Own Need for Speed: Underground 2 PC game files",
@@ -3033,17 +2995,6 @@ export const ASSET_REQUIREMENTS = {
           ".pbp",
           ".iso"
         ]
-      },
-      {
-        "id": "bios",
-        "kind": "bios",
-        "label": "a PlayStation BIOS image from your own console (for example scph1001.bin)",
-        "formats": [
-          ".bin",
-          ".rom",
-          ".img",
-          ".zip"
-        ]
       }
     ],
     "accepts": [
@@ -3051,10 +3002,7 @@ export const ASSET_REQUIREMENTS = {
       ".cue",
       ".bin",
       ".pbp",
-      ".iso",
-      ".rom",
-      ".img",
-      ".zip"
+      ".iso"
     ],
     "fromArchive": [
       "Own Tomb Raider II level/data files",
@@ -3080,17 +3028,6 @@ export const ASSET_REQUIREMENTS = {
           ".pbp",
           ".iso"
         ]
-      },
-      {
-        "id": "bios",
-        "kind": "bios",
-        "label": "a PlayStation BIOS image from your own console (for example scph1001.bin)",
-        "formats": [
-          ".bin",
-          ".rom",
-          ".img",
-          ".zip"
-        ]
       }
     ],
     "accepts": [
@@ -3098,10 +3035,7 @@ export const ASSET_REQUIREMENTS = {
       ".cue",
       ".bin",
       ".pbp",
-      ".iso",
-      ".rom",
-      ".img",
-      ".zip"
+      ".iso"
     ],
     "fromArchive": [
       "Own Tomb Raider III data files"
@@ -3171,17 +3105,6 @@ export const ASSET_REQUIREMENTS = {
           ".pbp",
           ".iso"
         ]
-      },
-      {
-        "id": "bios",
-        "kind": "bios",
-        "label": "a PlayStation BIOS image from your own console (for example scph1001.bin)",
-        "formats": [
-          ".bin",
-          ".rom",
-          ".img",
-          ".zip"
-        ]
       }
     ],
     "accepts": [
@@ -3189,10 +3112,7 @@ export const ASSET_REQUIREMENTS = {
       ".cue",
       ".bin",
       ".pbp",
-      ".iso",
-      ".rom",
-      ".img",
-      ".zip"
+      ".iso"
     ],
     "fromArchive": [
       "Own Tomb Raider V data files"
@@ -3262,17 +3182,6 @@ export const ASSET_REQUIREMENTS = {
           ".pbp",
           ".iso"
         ]
-      },
-      {
-        "id": "bios",
-        "kind": "bios",
-        "label": "a PlayStation BIOS image from your own console (for example scph1001.bin)",
-        "formats": [
-          ".bin",
-          ".rom",
-          ".img",
-          ".zip"
-        ]
       }
     ],
     "accepts": [
@@ -3280,10 +3189,7 @@ export const ASSET_REQUIREMENTS = {
       ".cue",
       ".bin",
       ".pbp",
-      ".iso",
-      ".rom",
-      ".img",
-      ".zip"
+      ".iso"
     ],
     "fromArchive": [
       "Own Tomb Raider IV data files"
