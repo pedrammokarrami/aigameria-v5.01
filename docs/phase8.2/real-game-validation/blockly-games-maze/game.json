@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.2.game-validation/1",
-  "generated_at": "2026-12-21T18:12:27.918Z",
-  "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-  "run_id": "50865712325",
+  "generated_at": "2026-12-21T18:36:06.736Z",
+  "commit": "967143a42e08107c43da94396087818e752448d8",
+  "run_id": "50870237762",
   "browser": "Chromium 161.0.8219.4",
   "id": "blockly-games-maze",
   "title": "Blockly Games: Maze",
@@ -43,7 +43,7 @@
         ]
       },
       "status": "PARTIAL",
-      "reason": "real input changed the game, but: the resize test failed; 1 failed request(s) and 0 error response(s) were seen",
+      "reason": "real input changed the game, but: 1 failed request(s) and 0 error response(s) were seen",
       "checks": {
         "load": true,
         "scene_visible": true,
@@ -53,7 +53,7 @@
         "progress_observed": true,
         "touch_control": "NOT_APPLICABLE",
         "keyboard_control": "NOT_APPLICABLE",
-        "resize": false,
+        "resize": true,
         "exit_to_console_tv": true,
         "js_errors": true,
         "failed_requests": false,
@@ -96,9 +96,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50865712325",
-              "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-              "generated_at": "2026-12-21T18:11:17.915Z"
+              "run_id": "50870237762",
+              "commit": "967143a42e08107c43da94396087818e752448d8",
+              "generated_at": "2026-12-21T18:34:14.307Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -114,8 +114,8 @@
           "gameTitle": "Blockly Games: Maze",
           "runtimeId": "blockly-games",
           "launchUrl": "https://blockly.games/maze?lang=en",
-          "launchedAt": "2026-12-21T18:11:32.647Z",
-          "loadedAt": "2026-12-21T18:11:34.178Z",
+          "launchedAt": "2026-12-21T18:34:42.183Z",
+          "loadedAt": "2026-12-21T18:34:43.569Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -164,7 +164,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T18:11:32.646Z",
+            "unlockedAt": "2026-12-21T18:34:42.181Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -177,7 +177,7 @@
         "picture": {
           "width": 1440,
           "height": 835,
-          "bytes": 38175,
+          "bytes": 38556,
           "nonBlankRatio": 0.9999,
           "colors": 179,
           "mean": 246.1,
@@ -191,7 +191,7 @@
           "overflowX": 0,
           "overflowY": 0,
           "textLength": 680,
-          "svgLength": 11270,
+          "svgLength": 11276,
           "canvases": [
             {
               "w": 300,
@@ -318,7 +318,7 @@
           ],
           "storageKeys": [],
           "state": null,
-          "frameInstance": "mxxld2ui-i7ms9ait",
+          "frameInstance": "mxxm6v00-epphhkjd",
           "auditPresent": true
         },
         "motion": {
@@ -357,6 +357,7 @@
             "changed": 379
           },
           "domChanged": true,
+          "textChanged": true,
           "svgChanged": false,
           "pictureChanged": true
         },
@@ -368,6 +369,7 @@
             "changed": 2820
           },
           "domChanged": true,
+          "textChanged": true,
           "svgChanged": false,
           "pictureChanged": true
         },
@@ -379,38 +381,37 @@
           "before": {
             "innerWidth": 1440,
             "innerHeight": 835,
-            "canvas": {
-              "w": 300,
-              "h": 150,
-              "cssW": 0,
-              "cssH": 0,
+            "surface": {
+              "kind": "svg",
               "x": 8,
-              "y": 518
+              "y": 60,
+              "cssW": 400,
+              "cssH": 400
             },
             "overflowX": 0
           },
           "after": {
             "innerWidth": 1024,
             "innerHeight": 635,
-            "canvas": {
-              "w": 300,
-              "h": 150,
-              "cssW": 0,
-              "cssH": 0,
+            "surface": {
+              "kind": "svg",
               "x": 8,
-              "y": 518
+              "y": 60,
+              "cssW": 400,
+              "cssH": 400
             },
             "overflowX": 0,
             "overflowY": 0
           },
-          "canvasChanged": false,
-          "canvasFits": true,
+          "viewportChanged": true,
+          "surfaceChanged": false,
+          "surfaceFits": true,
           "noOverflow": true,
           "stillRendered": true,
           "picture": {
             "width": 1024,
             "height": 635,
-            "bytes": 46264,
+            "bytes": 46999,
             "nonBlankRatio": 0.9997,
             "colors": 438,
             "mean": 241.4,
@@ -570,7 +571,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T18:11:32.654Z"
+          "at": "2026-12-21T18:34:42.191Z"
         },
         {
           "step": "input-round-1",
@@ -631,7 +632,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T18:11:32.646Z",
+        "unlockedAt": "2026-12-21T18:34:42.181Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -654,11 +655,15 @@
         "failed": [
           {
             "url": "https://blockly.games/maze?lang=en",
-            "error": "net::ERR_ABORTED"
+            "type": "document",
+            "error": "net::ERR_ABORTED",
+            "phase": "setup",
+            "atMs": 377
           }
         ],
         "badResponses": [],
-        "gameOrigin": "https://blockly.games"
+        "gameOrigin": "https://blockly.games",
+        "abortedOnExit": []
       },
       "errors": [],
       "consoleLog": [
@@ -675,7 +680,7 @@
         "docs/phase8.2/real-game-validation/blockly-games-maze/desktop-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/blockly-games-maze-desktop.zip",
-      "duration_ms": 8657,
+      "duration_ms": 9049,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -692,9 +697,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50865712325",
-            "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-            "generated_at": "2026-12-21T18:11:17.915Z"
+            "run_id": "50870237762",
+            "commit": "967143a42e08107c43da94396087818e752448d8",
+            "generated_at": "2026-12-21T18:34:14.307Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -716,7 +721,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T18:11:32.423Z",
+          "at": "2026-12-21T18:34:41.895Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -850,9 +855,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50865712325",
-              "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-              "generated_at": "2026-12-21T18:11:17.915Z"
+              "run_id": "50870237762",
+              "commit": "967143a42e08107c43da94396087818e752448d8",
+              "generated_at": "2026-12-21T18:34:14.307Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -868,8 +873,8 @@
           "gameTitle": "Blockly Games: Maze",
           "runtimeId": "blockly-games",
           "launchUrl": "https://blockly.games/maze?lang=en",
-          "launchedAt": "2026-12-21T18:11:56.496Z",
-          "loadedAt": "2026-12-21T18:11:57.939Z",
+          "launchedAt": "2026-12-21T18:35:21.314Z",
+          "loadedAt": "2026-12-21T18:35:22.635Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -918,7 +923,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T18:11:56.495Z",
+            "unlockedAt": "2026-12-21T18:35:21.312Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -931,10 +936,10 @@
         "picture": {
           "width": 1290,
           "height": 2292,
-          "bytes": 91286,
+          "bytes": 87418,
           "nonBlankRatio": 0.9989,
           "colors": 221,
-          "mean": 241.3,
+          "mean": 241.4,
           "stdDev": 27.3
         },
         "base": {
@@ -945,7 +950,7 @@
           "overflowX": 0,
           "overflowY": 0,
           "textLength": 680,
-          "svgLength": 11254,
+          "svgLength": 11277,
           "canvases": [
             {
               "w": 300,
@@ -1072,11 +1077,11 @@
           ],
           "storageKeys": [],
           "state": null,
-          "frameInstance": "mxxldl7x-twh0qvu4",
+          "frameInstance": "mxxm7p5d-vr6ii2ht",
           "auditPresent": true
         },
         "motion": {
-          "frames": 49
+          "frames": 50
         },
         "idle": {
           "samples": [
@@ -1111,17 +1116,19 @@
             "changed": 425
           },
           "domChanged": true,
+          "textChanged": true,
           "svgChanged": false,
           "pictureChanged": true
         },
         "round2": {
           "diff": {
             "diffRatio": 0.0823,
-            "meanDiff": 4.2,
+            "meanDiff": 4.1,
             "sampled": 60341,
-            "changed": 4969
+            "changed": 4968
           },
           "domChanged": true,
+          "textChanged": true,
           "svgChanged": false,
           "pictureChanged": true
         },
@@ -1133,42 +1140,41 @@
           "before": {
             "innerWidth": 430,
             "innerHeight": 764,
-            "canvas": {
-              "w": 300,
-              "h": 150,
-              "cssW": 0,
-              "cssH": 0,
+            "surface": {
+              "kind": "svg",
               "x": 8,
-              "y": 570
+              "y": 111,
+              "cssW": 400,
+              "cssH": 400
             },
             "overflowX": 179
           },
           "after": {
             "innerWidth": 932,
             "innerHeight": 365,
-            "canvas": {
-              "w": 300,
-              "h": 150,
-              "cssW": 0,
-              "cssH": 0,
+            "surface": {
+              "kind": "svg",
               "x": 8,
-              "y": 519
+              "y": 60,
+              "cssW": 400,
+              "cssH": 400
             },
             "overflowX": 0,
             "overflowY": 162
           },
-          "canvasChanged": false,
-          "canvasFits": false,
+          "viewportChanged": true,
+          "surfaceChanged": true,
+          "surfaceFits": false,
           "noOverflow": true,
           "stillRendered": true,
           "picture": {
             "width": 2796,
             "height": 1095,
-            "bytes": 178186,
+            "bytes": 175926,
             "nonBlankRatio": 0.9951,
             "colors": 295,
-            "mean": 237.8,
-            "stdDev": 36.3
+            "mean": 237.9,
+            "stdDev": 36.2
           }
         },
         "audio": {
@@ -1324,7 +1330,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T18:11:56.503Z"
+          "at": "2026-12-21T18:35:21.322Z"
         },
         {
           "step": "input-round-1",
@@ -1385,7 +1391,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T18:11:56.495Z",
+        "unlockedAt": "2026-12-21T18:35:21.312Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1408,11 +1414,15 @@
         "failed": [
           {
             "url": "https://blockly.games/maze?lang=en",
-            "error": "net::ERR_ABORTED"
+            "type": "document",
+            "error": "net::ERR_ABORTED",
+            "phase": "setup",
+            "atMs": 683
           }
         ],
         "badResponses": [],
-        "gameOrigin": "https://blockly.games"
+        "gameOrigin": "https://blockly.games",
+        "abortedOnExit": []
       },
       "errors": [],
       "consoleLog": [
@@ -1429,7 +1439,7 @@
         "docs/phase8.2/real-game-validation/blockly-games-maze/iphone15promax-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/blockly-games-maze-iphone15promax.zip",
-      "duration_ms": 9895,
+      "duration_ms": 10751,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1446,9 +1456,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50865712325",
-            "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-            "generated_at": "2026-12-21T18:11:17.915Z"
+            "run_id": "50870237762",
+            "commit": "967143a42e08107c43da94396087818e752448d8",
+            "generated_at": "2026-12-21T18:34:14.307Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -1470,7 +1480,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T18:11:56.005Z",
+          "at": "2026-12-21T18:35:20.739Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -1604,9 +1614,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50865712325",
-              "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-              "generated_at": "2026-12-21T18:11:17.915Z"
+              "run_id": "50870237762",
+              "commit": "967143a42e08107c43da94396087818e752448d8",
+              "generated_at": "2026-12-21T18:34:14.307Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -1622,8 +1632,8 @@
           "gameTitle": "Blockly Games: Maze",
           "runtimeId": "blockly-games",
           "launchUrl": "https://blockly.games/maze?lang=en",
-          "launchedAt": "2026-12-21T18:12:19.562Z",
-          "loadedAt": "2026-12-21T18:12:20.996Z",
+          "launchedAt": "2026-12-21T18:35:58.114Z",
+          "loadedAt": "2026-12-21T18:35:59.423Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -1672,7 +1682,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T18:12:19.561Z",
+            "unlockedAt": "2026-12-21T18:35:58.112Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1685,7 +1695,7 @@
         "picture": {
           "width": 750,
           "height": 998,
-          "bytes": 45506,
+          "bytes": 45950,
           "nonBlankRatio": 0.9988,
           "colors": 316,
           "mean": 238.8,
@@ -1699,7 +1709,7 @@
           "overflowX": 33,
           "overflowY": 112,
           "textLength": 680,
-          "svgLength": 11269,
+          "svgLength": 11266,
           "canvases": [
             {
               "w": 300,
@@ -1826,7 +1836,7 @@
           ],
           "storageKeys": [],
           "state": null,
-          "frameInstance": "mxxle30e-a40n0h76",
+          "frameInstance": "mxxm8hjg-r2qg6fs5",
           "auditPresent": true
         },
         "motion": {
@@ -1859,23 +1869,25 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.4584,
-            "meanDiff": 16.4,
+            "diffRatio": 0.4574,
+            "meanDiff": 16.5,
             "sampled": 62375,
-            "changed": 28590
+            "changed": 28532
           },
           "domChanged": true,
+          "textChanged": true,
           "svgChanged": false,
           "pictureChanged": true
         },
         "round2": {
           "diff": {
-            "diffRatio": 0.2787,
+            "diffRatio": 0.2729,
             "meanDiff": 13.9,
             "sampled": 62375,
-            "changed": 17383
+            "changed": 17020
           },
           "domChanged": true,
+          "textChanged": true,
           "svgChanged": false,
           "pictureChanged": true
         },
@@ -1887,38 +1899,37 @@
           "before": {
             "innerWidth": 375,
             "innerHeight": 499,
-            "canvas": {
-              "w": 300,
-              "h": 150,
-              "cssW": 0,
-              "cssH": 0,
+            "surface": {
+              "kind": "svg",
               "x": -20,
-              "y": 491
+              "y": 32,
+              "cssW": 400,
+              "cssH": 400
             },
             "overflowX": 234
           },
           "after": {
             "innerWidth": 667,
             "innerHeight": 263,
-            "canvas": {
-              "w": 300,
-              "h": 150,
-              "cssW": 0,
-              "cssH": 0,
+            "surface": {
+              "kind": "svg",
               "x": 8,
-              "y": 443
+              "y": -16,
+              "cssW": 400,
+              "cssH": 400
             },
             "overflowX": 0,
             "overflowY": 315
           },
-          "canvasChanged": false,
-          "canvasFits": false,
+          "viewportChanged": true,
+          "surfaceChanged": true,
+          "surfaceFits": false,
           "noOverflow": true,
           "stillRendered": true,
           "picture": {
             "width": 1334,
             "height": 526,
-            "bytes": 72256,
+            "bytes": 72802,
             "nonBlankRatio": 0.9933,
             "colors": 366,
             "mean": 231.3,
@@ -2078,7 +2089,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T18:12:19.568Z"
+          "at": "2026-12-21T18:35:58.121Z"
         },
         {
           "step": "input-round-1",
@@ -2139,7 +2150,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T18:12:19.561Z",
+        "unlockedAt": "2026-12-21T18:35:58.112Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2162,11 +2173,15 @@
         "failed": [
           {
             "url": "https://blockly.games/maze?lang=en",
-            "error": "net::ERR_ABORTED"
+            "type": "document",
+            "error": "net::ERR_ABORTED",
+            "phase": "setup",
+            "atMs": 414
           }
         ],
         "badResponses": [],
-        "gameOrigin": "https://blockly.games"
+        "gameOrigin": "https://blockly.games",
+        "abortedOnExit": []
       },
       "errors": [],
       "consoleLog": [
@@ -2183,7 +2198,7 @@
         "docs/phase8.2/real-game-validation/blockly-games-maze/iphonese-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/blockly-games-maze-iphonese.zip",
-      "duration_ms": 8653,
+      "duration_ms": 9015,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -2200,9 +2215,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50865712325",
-            "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-            "generated_at": "2026-12-21T18:11:17.915Z"
+            "run_id": "50870237762",
+            "commit": "967143a42e08107c43da94396087818e752448d8",
+            "generated_at": "2026-12-21T18:34:14.307Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -2224,7 +2239,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T18:12:19.310Z",
+          "at": "2026-12-21T18:35:57.783Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",

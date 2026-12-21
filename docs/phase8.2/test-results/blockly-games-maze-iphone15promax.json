@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.2.test-result/1",
-  "generated_at": "2026-12-21T18:12:05.844Z",
-  "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-  "run_id": "50865712325",
+  "generated_at": "2026-12-21T18:35:31.401Z",
+  "commit": "967143a42e08107c43da94396087818e752448d8",
+  "run_id": "50870237762",
   "game": "blockly-games-maze",
   "runtime": "blockly-games",
   "profile": "iphone15promax",
@@ -173,9 +173,9 @@
           "canonical": "JSON.stringify(JSON.parse(text))",
           "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
           "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-          "run_id": "50865712325",
-          "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-          "generated_at": "2026-12-21T18:11:17.915Z"
+          "run_id": "50870237762",
+          "commit": "967143a42e08107c43da94396087818e752448d8",
+          "generated_at": "2026-12-21T18:34:14.307Z"
         },
         "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
       },
@@ -191,8 +191,8 @@
       "gameTitle": "Blockly Games: Maze",
       "runtimeId": "blockly-games",
       "launchUrl": "https://blockly.games/maze?lang=en",
-      "launchedAt": "2026-12-21T18:11:56.496Z",
-      "loadedAt": "2026-12-21T18:11:57.939Z",
+      "launchedAt": "2026-12-21T18:35:21.314Z",
+      "loadedAt": "2026-12-21T18:35:22.635Z",
       "closedAt": "",
       "restarts": 0,
       "launches": 1,
@@ -241,7 +241,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T18:11:56.495Z",
+        "unlockedAt": "2026-12-21T18:35:21.312Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -254,10 +254,10 @@
     "picture": {
       "width": 1290,
       "height": 2292,
-      "bytes": 91286,
+      "bytes": 87418,
       "nonBlankRatio": 0.9989,
       "colors": 221,
-      "mean": 241.3,
+      "mean": 241.4,
       "stdDev": 27.3
     },
     "base": {
@@ -268,7 +268,7 @@
       "overflowX": 0,
       "overflowY": 0,
       "textLength": 680,
-      "svgLength": 11254,
+      "svgLength": 11277,
       "canvases": [
         {
           "w": 300,
@@ -395,11 +395,11 @@
       ],
       "storageKeys": [],
       "state": null,
-      "frameInstance": "mxxldl7x-twh0qvu4",
+      "frameInstance": "mxxm7p5d-vr6ii2ht",
       "auditPresent": true
     },
     "motion": {
-      "frames": 49
+      "frames": 50
     },
     "idle": {
       "samples": [
@@ -434,17 +434,19 @@
         "changed": 425
       },
       "domChanged": true,
+      "textChanged": true,
       "svgChanged": false,
       "pictureChanged": true
     },
     "round2": {
       "diff": {
         "diffRatio": 0.0823,
-        "meanDiff": 4.2,
+        "meanDiff": 4.1,
         "sampled": 60341,
-        "changed": 4969
+        "changed": 4968
       },
       "domChanged": true,
+      "textChanged": true,
       "svgChanged": false,
       "pictureChanged": true
     },
@@ -456,42 +458,41 @@
       "before": {
         "innerWidth": 430,
         "innerHeight": 764,
-        "canvas": {
-          "w": 300,
-          "h": 150,
-          "cssW": 0,
-          "cssH": 0,
+        "surface": {
+          "kind": "svg",
           "x": 8,
-          "y": 570
+          "y": 111,
+          "cssW": 400,
+          "cssH": 400
         },
         "overflowX": 179
       },
       "after": {
         "innerWidth": 932,
         "innerHeight": 365,
-        "canvas": {
-          "w": 300,
-          "h": 150,
-          "cssW": 0,
-          "cssH": 0,
+        "surface": {
+          "kind": "svg",
           "x": 8,
-          "y": 519
+          "y": 60,
+          "cssW": 400,
+          "cssH": 400
         },
         "overflowX": 0,
         "overflowY": 162
       },
-      "canvasChanged": false,
-      "canvasFits": false,
+      "viewportChanged": true,
+      "surfaceChanged": true,
+      "surfaceFits": false,
       "noOverflow": true,
       "stillRendered": true,
       "picture": {
         "width": 2796,
         "height": 1095,
-        "bytes": 178186,
+        "bytes": 175926,
         "nonBlankRatio": 0.9951,
         "colors": 295,
-        "mean": 237.8,
-        "stdDev": 36.3
+        "mean": 237.9,
+        "stdDev": 36.2
       }
     },
     "audio": {
@@ -524,7 +525,10 @@
   "failed_requests": [
     {
       "url": "https://blockly.games/maze?lang=en",
-      "error": "net::ERR_ABORTED"
+      "type": "document",
+      "error": "net::ERR_ABORTED",
+      "phase": "setup",
+      "atMs": 683
     }
   ],
   "bad_responses": [],
@@ -542,5 +546,5 @@
   ],
   "console_log": "docs/phase8.2/real-game-validation/blockly-games-maze/iphone15promax-console.log",
   "trace": "docs/phase8.2/traces/blockly-games-maze-iphone15promax.zip",
-  "duration_ms": 9895
+  "duration_ms": 10751
 }

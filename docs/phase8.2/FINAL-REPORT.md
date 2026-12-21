@@ -1,6 +1,6 @@
 # Phase 8.2 final report — third runtime family: melonJS and Clumsy Bird
 
-Run: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325, commit `39872b142fa705bc0eeb7ea75c9007b4cb4e0444`, browser Chromium 161.0.8219.4, generated 2026-12-21T18:15:10.502Z.
+Run: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762, commit `967143a42e08107c43da94396087818e752448d8`, browser Chromium 161.0.8219.4, generated 2026-12-21T18:38:52.811Z.
 
 ## Mission result
 
@@ -16,11 +16,11 @@ MISSION PARTIAL: the third family did not pass on every profile; the Phase 7 reg
 | 6. Did the game really build | Nothing was built here: the repository is archived and its own prebuilt hosted files (`index.html`, `js/melonJS-min.js`, `build/clumsy-min.js`, data assets) were served by `ellisonleao.github.io` and loaded in the frame. The Vault lists the repository as archived with a live GitHub Pages build on 2026-12-21. |
 | 7. Did it run on Desktop (1440x900) | PARTIAL — real input changed the game, but: the keyboard control test failed; 1 failed request(s) and 0 error response(s) were seen |
 | 8. Did it run on Mobile (iPhone 15 Pro Max 430x932 and iPhone SE 375x667) | iPhone 15 Pro Max: PARTIAL — real input changed the game, but: 1 failed request(s) and 0 error response(s) were seen. iPhone SE: PARTIAL — real input changed the game, but: 1 failed request(s) and 0 error response(s) were seen. |
-| 9. First input effect | first input: menu -> play; picture changed; second input: max rise 64.5px per frame (pre-input 0px), audio new source yes |
-| 10. Second input independent progress | first input: menu -> play; picture changed; second input: max rise 64.5px per frame (pre-input 0px), audio new source yes |
-| 11. PASS / FAIL counts | Browser rows: PASS 0, PARTIAL 6, NOT_PLAYABLE 3, BLOCKED 0 (game-level: PASS 0, PARTIAL 2, NOT_PLAYABLE 14). |
+| 9. First input effect | first input: menu -> play; picture changed; second input: max rise 64.8px per frame (pre-input 0px), audio new source yes |
+| 10. Second input independent progress | first input: menu -> play; picture changed; second input: max rise 64.8px per frame (pre-input 0px), audio new source yes |
+| 11. PASS / FAIL counts | Browser rows: PASS 0, PARTIAL 9, NOT_PLAYABLE 0, BLOCKED 0 (game-level: PASS 0, PARTIAL 3, NOT_PLAYABLE 13). |
 | 12. Was the third family VERIFIED | no — No melonJS game passed on all three profiles in this run; the melonJS family is not VERIFIED. |
-| 13. Regression in the two previous runtimes | no — a-dark-room: NOT_PLAYABLE, blockly-games-maze: PARTIAL |
+| 13. Regression in the two previous runtimes | no — a-dark-room: PARTIAL, blockly-games-maze: PARTIAL |
 | 14. Was there real physical-device testing | No — the two mobile profiles are Chromium device emulations with touch; no physical phone or controller was attached. Audible output is not observable in headless Chromium. |
 | 15. What limitations remain | See `docs/phase8.2/known-limitations.md`: cross-origin frame (no pause, no direct save-slot read), emulated phone profiles, headless audio instrumentation instead of audible output, archived game repository on GitHub Pages as an external availability risk, and the synthetic Gamepad API only. |
 
@@ -29,13 +29,13 @@ MISSION PARTIAL: the third family did not pass on every profile; the Phase 7 reg
 | Game | Runtime | Profile | Status | Checks passed | Reason |
 | --- | --- | --- | --- | --- | --- |
 | clumsy-bird | `melonjs` | desktop | PARTIAL | 11/12 | real input changed the game, but: the keyboard control test failed; 1 failed request(s) and 0 error response(s) were seen |
-| a-dark-room | `html5-native` | desktop | NOT_PLAYABLE | 2/12 | real input was delivered but neither the game DOM nor the rendered picture changed |
-| blockly-games-maze | `blockly-games` | desktop | PARTIAL | 10/12 | real input changed the game, but: the resize test failed; 1 failed request(s) and 0 error response(s) were seen |
+| a-dark-room | `html5-native` | desktop | PARTIAL | 9/12 | real input changed the game, but: the second input showed no effect of its own; 4 failed request(s) and 0 error response(s) were seen |
+| blockly-games-maze | `blockly-games` | desktop | PARTIAL | 11/12 | real input changed the game, but: 1 failed request(s) and 0 error response(s) were seen |
 | clumsy-bird | `melonjs` | iphone15promax | PARTIAL | 11/12 | real input changed the game, but: 1 failed request(s) and 0 error response(s) were seen |
-| a-dark-room | `html5-native` | iphone15promax | NOT_PLAYABLE | 2/12 | real input was delivered but neither the game DOM nor the rendered picture changed |
+| a-dark-room | `html5-native` | iphone15promax | PARTIAL | 9/12 | real input changed the game, but: the second input showed no effect of its own; the touch control test failed; 4 failed request(s) and 0 error response(s) were seen |
 | blockly-games-maze | `blockly-games` | iphone15promax | PARTIAL | 10/12 | real input changed the game, but: the resize test failed; 1 failed request(s) and 0 error response(s) were seen |
 | clumsy-bird | `melonjs` | iphonese | PARTIAL | 11/12 | real input changed the game, but: 1 failed request(s) and 0 error response(s) were seen |
-| a-dark-room | `html5-native` | iphonese | NOT_PLAYABLE | 2/12 | real input was delivered but neither the game DOM nor the rendered picture changed |
+| a-dark-room | `html5-native` | iphonese | PARTIAL | 7/12 | real input changed the game, but: the second input showed no effect of its own; the touch control test failed; the resize test failed; 4 failed request(s) and 0 error response(s) were seen; the frame or the launcher overflowed on this viewport |
 | blockly-games-maze | `blockly-games` | iphonese | PARTIAL | 10/12 | real input changed the game, but: the resize test failed; 1 failed request(s) and 0 error response(s) were seen |
 
 ## Evidence
@@ -59,16 +59,16 @@ All ten Phase 6 regression consoles passed in this run, and the Phase 7 real run
 
 | Console | Job | Conclusion | URL |
 | --- | --- | --- | --- |
-| genesis | 156999085890 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999085890 |
-| amiga | 156999086383 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999086383 |
-| sega32x | 156999086049 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999086049 |
-| msx | 156999085831 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999085831 |
-| pcengine | 156999085985 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999085985 |
-| switch | 156999086156 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999086156 |
-| steam | 156999086015 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999086015 |
-| gbc | 156999086196 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999086196 |
-| megadrive | 156999086022 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999086022 |
-| c64 | 156999085919 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999085919 |
+| genesis | 157014869156 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014869156 |
+| amiga | 157014868958 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014868958 |
+| sega32x | 157014869510 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014869510 |
+| msx | 157014869163 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014869163 |
+| pcengine | 157014869228 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014869228 |
+| switch | 157014869328 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014869328 |
+| steam | 157014868867 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014868867 |
+| gbc | 157014869209 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014869209 |
+| megadrive | 157014869469 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014869469 |
+| c64 | 157014869269 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014869269 |
 
 Phase 7 runtime audit: exit code 0, job conclusion success.
 
@@ -76,10 +76,10 @@ Phase 7 runtime audit: exit code 0, job conclusion success.
 
 | Phase | Job | Conclusion | URL |
 | --- | --- | --- | --- |
-| Phase 8.2 unit and manifest checks | 156999085814 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999085814 |
-| Phase 8.2 real game validation | 156999770333 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999770333 |
-| Phase 8.2 evidence and reports | 157003076569 | in_progress | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/157003076569 |
-| Phase 7 runtime audit regression | 156999085313 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325/job/156999085313 |
+| Phase 8.2 unit and manifest checks | 157014868493 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014868493 |
+| Phase 8.2 real game validation | 157015168046 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157015168046 |
+| Phase 8.2 evidence and reports | 157018846532 | in_progress | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157018846532 |
+| Phase 7 runtime audit regression | 157014868940 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762/job/157014868940 |
 
 Nothing was merged and nothing was deployed by this run. The branch is `feat/phase8.2-third-runtime`.
 
