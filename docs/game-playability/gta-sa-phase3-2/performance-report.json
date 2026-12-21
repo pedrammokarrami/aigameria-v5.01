@@ -1,0 +1,43 @@
+{
+  "phase": "3.2",
+  "note": "Only real measured values are listed; anything not measured is null/not measured, never invented. Measurements are from the SYNTHETIC RenderWare fixture and earlier Phase 3 runs, not from real GTA SA assets.",
+  "unityWebglBuild": {
+    "status": "BUILD_BLOCKED",
+    "wasmDownloadBytes": null,
+    "jsBytes": null,
+    "dataBytes": null,
+    "buildMs": null,
+    "reason": "no UNITY_LICENSE; no Unity build ran"
+  },
+  "realGame": {
+    "initialLoadMs": null,
+    "archiveMountMs": null,
+    "assetLoadMs": null,
+    "frameRate": null,
+    "jsHeapBytes": null,
+    "wasmMemoryBytes": null,
+    "gpuRenderer": null,
+    "mobileMemoryPressure": null,
+    "reason": "MOUNT_BLOCKED: no real GTA SA files"
+  },
+  "syntheticRuntime": {
+    "browserLoadMs": 1176,
+    "source": "Phase 3 runtime evidence / HUD load, desktop Chrome",
+    "pixelsDesktopChrome": 61338,
+    "pixelsPixel7Profile": 57519,
+    "pixelsIphone13Profile": 50462,
+    "pixelsEdge": 1024000,
+    "edgeVisual": "white canvas at 1 fps; all-pixel count",
+    "fpsDesktopChromeHud": 37,
+    "fpsEdgeHud": 1,
+    "drawCalls": 1,
+    "triangles": 1,
+    "modelsLoaded": 1,
+    "jsHeapBytes": null,
+    "note": "No performance.memory or GPU memory API was recorded; frame rate for phones was not recorded."
+  },
+  "budgets": {
+    "desktop": { "browserMemory": "4 GiB target", "wasmHeap": "512 MiB or more", "status": "budget, not measured" },
+    "mobile": { "browserMemory": "2 GiB target", "wasmHeap": "256–512 MiB", "chunks": "4 MiB chunks; free far models; do not load a 1 GB+ IMG whole", "status": "budget, not measured" }
+  }
+}
