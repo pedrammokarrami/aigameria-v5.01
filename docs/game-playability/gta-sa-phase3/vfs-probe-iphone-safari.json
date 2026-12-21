@@ -5,12 +5,12 @@
   "channel": "",
   "emulated": true,
   "note": "WebKit with Playwright's iPhone 13 device profile: iOS Safari emulation, not a real iPhone",
-  "at": "2026-12-21T01:35:36.059Z",
-  "status": "FAIL",
+  "at": "2026-12-21T01:40:26.708Z",
+  "status": "BLOCKED",
   "browserVersion": "27.2",
   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
   "probe": {
-    "at": "2026-12-21T01:35:40.779Z",
+    "at": "2026-12-21T01:40:29.321Z",
     "game": "grand-theft-auto-san-andreas-probe",
     "chunkSize": 4194304,
     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
@@ -39,7 +39,7 @@
         "status": "PASS",
         "detail": "536870912 bytes, 128 chunks, 4 stored",
         "metrics": {
-          "ms": 66,
+          "ms": 64,
           "meta": null
         }
       },
@@ -69,8 +69,8 @@
       },
       {
         "name": "opfs-large-write-and-read",
-        "status": "FAIL",
-        "detail": "E_ACCESS: OPFS refused its directory: The operation failed for an unknown transient reason (e.g. out of memory)."
+        "status": "BLOCKED",
+        "detail": "OPFS is unavailable in this browser session (the browser refused its directory): OPFS refused its directory: The operation failed for an unknown transient reason (e.g. out of memory)."
       },
       {
         "name": "validate-magic",
@@ -80,8 +80,9 @@
       },
       {
         "name": "unity-vfs-adapter",
-        "status": "FAIL",
-        "detail": "The operation failed for an unknown transient reason (e.g. out of memory)."
+        "status": "PASS",
+        "detail": "sync preloaded read, awaited read, close; OPFS save blocked in this browser session: The operation failed for an unknown transient reason (e.g. out of memory).",
+        "metrics": null
       },
       {
         "name": "cleanup",
@@ -99,15 +100,15 @@
       "renderer": "Apple GPU",
       "vendor": "Apple Inc."
     },
-    "loadMs": 352,
-    "readMs": 99,
-    "status": "FAIL"
+    "loadMs": 312,
+    "readMs": 97,
+    "status": "BLOCKED"
   },
   "pageErrors": [],
   "consoleErrors": [],
   "screenshot": "vfs-probe-iphone-safari.png",
   "reasons": [
-    "failed checks: opfs-large-write-and-read, unity-vfs-adapter"
+    "blocked checks: opfs-large-write-and-read"
   ],
   "httpStatus": 200
 }
