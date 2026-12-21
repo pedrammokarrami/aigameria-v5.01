@@ -166,15 +166,22 @@ jobs:
         run: |
           node -e '
             const fs = require("node:fs");
+            const path = require("node:path");
             const main = "docs/game-playability/gta-sa-phase3/runtime-evidence.json";
-            const edge = "edge-runtime/docs/game-playability/gta-sa-phase3/runtime-evidence-edge.json";
-            if (!fs.existsSync(edge)) { console.log("no Edge runtime evidence was written"); process.exit(0); }
+            const candidates = [
+              "edge-runtime/docs/game-playability/gta-sa-phase3/runtime-evidence-edge.json",
+              "edge-runtime/runtime-evidence-edge.json",
+            ];
+            const edge = candidates.find((file) => fs.existsSync(file));
+            if (!edge) { console.log("no Edge runtime evidence was written"); process.exit(0); }
             const data = JSON.parse(fs.readFileSync(main, "utf8"));
             const extra = JSON.parse(fs.readFileSync(edge, "utf8"));
             const known = new Set((data.profiles || []).map((one) => one.profile));
             for (const one of extra.profiles || []) if (!known.has(one.profile)) data.profiles.push(one);
             if ((!data.real || data.real.status === "BLOCKED") && extra.real && extra.real.status !== "BLOCKED") data.real = extra.real;
             fs.writeFileSync(main, JSON.stringify(data, null, 2));
+            const shot = path.join(path.dirname(edge), "runtime-synthetic-desktop-edge.png");
+            if (fs.existsSync(shot)) fs.copyFileSync(shot, "docs/game-playability/gta-sa-phase3/runtime-synthetic-desktop-edge.png");
           '
           rm -f docs/game-playability/gta-sa-phase3/runtime-evidence-edge.json
 
