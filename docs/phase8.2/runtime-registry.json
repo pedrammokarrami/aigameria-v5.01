@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.phase8.2.runtime-registry/1",
-  "generated_at": "2026-12-21T18:38:52.807Z",
-  "commit": "967143a42e08107c43da94396087818e752448d8",
-  "run_id": "50870237762",
-  "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762",
+  "generated_at": "2026-12-21T19:13:16.020Z",
+  "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+  "run_id": "50876676216",
+  "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50876676216",
   "browser": "Chromium 161.0.8219.4",
   "source": "apps/web/runtime-bridge/runtimes.json (unchanged from Phase 8.1)",
   "digests": {
@@ -19,15 +19,16 @@
   },
   "summary": {
     "runtimeFamilies": 4,
-    "familiesVerified": [],
+    "familiesVerified": [
+      "melonjs"
+    ],
     "familiesPartial": [
       "html5-native",
-      "melonjs",
       "blockly-games"
     ],
     "familiesNotPlayable": [],
     "thirdRuntime": "melonjs",
-    "thirdRuntimeVerified": false,
+    "thirdRuntimeVerified": true,
     "registryGames": 16,
     "registryRuntimes": 4,
     "regressionOk": true
@@ -83,7 +84,9 @@
           {
             "id": "a-dark-room",
             "status": "PARTIAL",
-            "passedProfiles": []
+            "passedProfiles": [
+              "desktop"
+            ]
           }
         ],
         "passed_games": [],
@@ -190,21 +193,25 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "PARTIAL",
+        "status": "VERIFIED",
         "tested_games": [
           {
             "id": "clumsy-bird",
-            "status": "PARTIAL",
-            "passedProfiles": []
+            "status": "PASS",
+            "passedProfiles": [
+              "desktop",
+              "iphone15promax",
+              "iphonese"
+            ]
           }
         ],
-        "passed_games": [],
-        "partial_games": [
+        "passed_games": [
           "clumsy-bird"
         ],
+        "partial_games": [],
         "previous_phase8_1_status": "PARTIAL",
         "source": "docs/phase8.2/real-game-validation/audit.json",
-        "note": "A game in this family was measured playable on some profile but did not pass on all three profiles; the family is reported PARTIAL."
+        "note": "clumsy-bird passed on Desktop 1440x900, iPhone 15 Pro Max 430x932 and iPhone SE 375x667 in this run."
       }
     },
     {
@@ -254,7 +261,10 @@
           {
             "id": "blockly-games-maze",
             "status": "PARTIAL",
-            "passedProfiles": []
+            "passedProfiles": [
+              "desktop",
+              "iphone15promax"
+            ]
           }
         ],
         "passed_games": [],

@@ -27,7 +27,7 @@
     ]
   },
   "status": "PARTIAL",
-  "reason": "real input changed the game, but: the resize test failed; 1 failed request(s) and 0 error response(s) were seen",
+  "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport",
   "checks": {
     "load": true,
     "scene_visible": true,
@@ -37,12 +37,12 @@
     "progress_observed": true,
     "touch_control": "PASS",
     "keyboard_control": "NOT_APPLICABLE",
-    "resize": false,
+    "resize": true,
     "exit_to_console_tv": true,
     "js_errors": true,
-    "failed_requests": false,
+    "failed_requests": true,
     "assets": true,
-    "overflow": true,
+    "overflow": false,
     "audio_expected": false,
     "audio_observed": false,
     "save_expected": false,
@@ -80,9 +80,9 @@
           "canonical": "JSON.stringify(JSON.parse(text))",
           "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
           "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-          "run_id": "50870237762",
-          "commit": "967143a42e08107c43da94396087818e752448d8",
-          "generated_at": "2026-12-21T18:34:14.307Z"
+          "run_id": "50876676216",
+          "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+          "generated_at": "2026-12-21T19:09:17.757Z"
         },
         "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
       },
@@ -98,8 +98,8 @@
       "gameTitle": "Blockly Games: Maze",
       "runtimeId": "blockly-games",
       "launchUrl": "https://blockly.games/maze?lang=en",
-      "launchedAt": "2026-12-21T18:35:58.114Z",
-      "loadedAt": "2026-12-21T18:35:59.423Z",
+      "launchedAt": "2026-12-21T19:11:07.362Z",
+      "loadedAt": "2026-12-21T19:11:08.793Z",
       "closedAt": "",
       "restarts": 0,
       "launches": 1,
@@ -148,7 +148,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T18:35:58.112Z",
+        "unlockedAt": "2026-12-21T19:11:07.360Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -161,9 +161,9 @@
     "picture": {
       "width": 750,
       "height": 998,
-      "bytes": 45950,
+      "bytes": 45425,
       "nonBlankRatio": 0.9988,
-      "colors": 316,
+      "colors": 315,
       "mean": 238.8,
       "stdDev": 22.4
     },
@@ -175,7 +175,7 @@
       "overflowX": 33,
       "overflowY": 112,
       "textLength": 680,
-      "svgLength": 11266,
+      "svgLength": 11262,
       "canvases": [
         {
           "w": 300,
@@ -302,7 +302,7 @@
       ],
       "storageKeys": [],
       "state": null,
-      "frameInstance": "mxxm8hjg-r2qg6fs5",
+      "frameInstance": "mxxnhp2x-hnxqq85y",
       "auditPresent": true
     },
     "motion": {
@@ -335,10 +335,10 @@
     },
     "round1": {
       "diff": {
-        "diffRatio": 0.4574,
+        "diffRatio": 0.4592,
         "meanDiff": 16.5,
         "sampled": 62375,
-        "changed": 28532
+        "changed": 28640
       },
       "domChanged": true,
       "textChanged": true,
@@ -347,10 +347,10 @@
     },
     "round2": {
       "diff": {
-        "diffRatio": 0.2729,
+        "diffRatio": 0.2765,
         "meanDiff": 13.9,
         "sampled": 62375,
-        "changed": 17020
+        "changed": 17248
       },
       "domChanged": true,
       "textChanged": true,
@@ -365,6 +365,12 @@
       "before": {
         "innerWidth": 375,
         "innerHeight": 499,
+        "frameBox": {
+          "x": 0,
+          "y": 168.1875,
+          "width": 375,
+          "height": 498.8125
+        },
         "surface": {
           "kind": "svg",
           "x": -20,
@@ -372,11 +378,19 @@
           "cssW": 400,
           "cssH": 400
         },
-        "overflowX": 234
+        "overflowX": 234,
+        "frameContentOverflowX": 234,
+        "frameContentOverflowY": 98
       },
       "after": {
         "innerWidth": 667,
         "innerHeight": 263,
+        "frameBox": {
+          "x": 0,
+          "y": 112.1875,
+          "width": 667,
+          "height": 262.8125
+        },
         "surface": {
           "kind": "svg",
           "x": 8,
@@ -385,19 +399,27 @@
           "cssH": 400
         },
         "overflowX": 0,
-        "overflowY": 315
+        "frameContentOverflowX": 0,
+        "frameContentOverflowY": 315
       },
+      "launcher": {
+        "innerWidth": 667,
+        "innerHeight": 375,
+        "overflowX": 0,
+        "exitVisible": true
+      },
+      "frameBoxChanged": true,
+      "frameBoxFits": true,
       "viewportChanged": true,
       "surfaceChanged": true,
       "surfaceFits": false,
-      "noOverflow": true,
       "stillRendered": true,
       "picture": {
         "width": 1334,
         "height": 526,
-        "bytes": 72802,
+        "bytes": 74074,
         "nonBlankRatio": 0.9933,
-        "colors": 366,
+        "colors": 365,
         "mean": 231.3,
         "stdDev": 39.1
       }
@@ -416,13 +438,30 @@
     "overflow": {
       "launcher": {
         "innerWidth": 667,
+        "innerHeight": 375,
         "scrollWidth": 667,
         "overflowX": 0,
         "exitVisible": true
       },
-      "frame": {
+      "frameBox": {
+        "x": 0,
+        "y": 112.1875,
+        "width": 667,
+        "height": 262.8125
+      },
+      "frameBoxFits": true,
+      "surface": {
+        "kind": "svg",
+        "x": 8,
+        "y": -16,
+        "cssW": 400,
+        "cssH": 400
+      },
+      "frameContent": {
         "innerWidth": 667,
+        "innerHeight": 263,
         "scrollWidth": 667,
+        "scrollHeight": 578,
         "overflowX": 0,
         "overflowY": 315
       }
@@ -555,7 +594,7 @@
   "steps": [
     {
       "step": "play-clicked",
-      "at": "2026-12-21T18:35:58.121Z"
+      "at": "2026-12-21T19:11:07.366Z"
     },
     {
       "step": "input-round-1",
@@ -616,7 +655,7 @@
     "state": "running",
     "running": true,
     "contexts": 1,
-    "unlockedAt": "2026-12-21T18:35:58.112Z",
+    "unlockedAt": "2026-12-21T19:11:07.360Z",
     "gesture": "pointerdown",
     "audibleOutputObservable": false,
     "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -635,19 +674,11 @@
     "errorPage": false
   },
   "resources": {
-    "requests": 177,
-    "failed": [
-      {
-        "url": "https://blockly.games/maze?lang=en",
-        "type": "document",
-        "error": "net::ERR_ABORTED",
-        "phase": "setup",
-        "atMs": 414
-      }
-    ],
+    "requests": 176,
+    "failed": [],
     "badResponses": [],
     "gameOrigin": "https://blockly.games",
-    "abortedOnExit": []
+    "aborted": []
   },
   "errors": [],
   "consoleLog": [
@@ -664,7 +695,7 @@
     "docs/phase8.2/real-game-validation/blockly-games-maze/iphonese-exit-console-tv.png"
   ],
   "trace": "docs/phase8.2/traces/blockly-games-maze-iphonese.zip",
-  "duration_ms": 9015,
+  "duration_ms": 8651,
   "launcher": {
     "ready": true,
     "errors": [],
@@ -681,9 +712,9 @@
         "canonical": "JSON.stringify(JSON.parse(text))",
         "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
         "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-        "run_id": "50870237762",
-        "commit": "967143a42e08107c43da94396087818e752448d8",
-        "generated_at": "2026-12-21T18:34:14.307Z"
+        "run_id": "50876676216",
+        "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+        "generated_at": "2026-12-21T19:09:17.757Z"
       },
       "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
     },
@@ -705,7 +736,7 @@
       "errors": []
     },
     "capabilities": {
-      "at": "2026-12-21T18:35:57.783Z",
+      "at": "2026-12-21T19:11:07.100Z",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
       "platform": "Linux x86_64",
       "language": "en-US",

@@ -1,6 +1,6 @@
 {
   "schema": "aigameria.phase8.2.game-catalog/1",
-  "generated_at": "2026-12-21T18:38:52.810Z",
+  "generated_at": "2026-12-21T19:13:16.023Z",
   "target_runtime": "melonjs",
   "note": "Existing melonJS games found on GitHub on 2026-12-21 (GitHub search API: topic:melonjs, 36 repositories). Repository data (licence, pages, size, latest commit, default branch) was read from the GitHub API per entry on 2026-12-21; where the API rate limit stopped the call, the entry says so. Only Clumsy Bird is connected to the Universal Runtime Bridge; it is already in the pinned Universal Gaming Source Vault record. No other game here is bundled, copied or distributed by AIGAMERIA, and a game whose licence is unclear is kept out of public distribution. `connected` never means playable: `measured` is filled by scripts/phase8.2-report.mjs only from docs/phase8.2/real-game-validation/audit.json.",
   "runtime": {
@@ -56,8 +56,12 @@
       "connected": true,
       "connected_note": "In apps/web/runtime-bridge/games.json and the pinned Vault record; the only connected game in this catalog.",
       "measured": {
-        "status": "PARTIAL",
-        "passedProfiles": [],
+        "status": "PASS",
+        "passedProfiles": [
+          "desktop",
+          "iphone15promax",
+          "iphonese"
+        ],
         "tested": true,
         "source": "docs/phase8.2/real-game-validation/audit.json"
       }
@@ -535,5 +539,5 @@
       "measured": null
     }
   ],
-  "commit": "967143a42e08107c43da94396087818e752448d8"
+  "commit": "a3be00153dda597138ba929049a9efcbe5dc5833"
 }

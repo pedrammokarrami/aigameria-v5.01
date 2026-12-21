@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.2.test-result/1",
-  "generated_at": "2026-12-21T18:34:41.807Z",
-  "commit": "967143a42e08107c43da94396087818e752448d8",
-  "run_id": "50870237762",
+  "generated_at": "2026-12-21T19:09:48.474Z",
+  "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+  "run_id": "50876676216",
   "game": "a-dark-room",
   "runtime": "html5-native",
   "profile": "desktop",
@@ -14,15 +14,11 @@
     "isMobile": false,
     "hasTouch": false
   },
-  "status": "PARTIAL",
-  "reason": "real input changed the game, but: the second input showed no effect of its own; 4 failed request(s) and 0 error response(s) were seen",
-  "required_checks_passed": 9,
+  "status": "PASS",
+  "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
+  "required_checks_passed": 12,
   "required_checks_total": 12,
-  "failed_checks": [
-    "second_input_effect",
-    "progress_observed",
-    "failed_requests"
-  ],
+  "failed_checks": [],
   "touch_control": "NOT_APPLICABLE",
   "keyboard_control": "NOT_APPLICABLE",
   "inputs": {
@@ -115,7 +111,7 @@
       "after": {
         "trustedKeydowns": 0,
         "trustedKeyups": 0,
-        "trustedPointers": 3,
+        "trustedPointers": 4,
         "trustedTouches": 0,
         "syntheticKeydowns": 0,
         "syntheticPointers": 0,
@@ -129,13 +125,13 @@
           "pointerType": "mouse",
           "isTrusted": true
         },
-        "audioSourcesStarted": 3,
+        "audioSourcesStarted": 5,
         "mediaPlayCalls": 0
       },
       "delta": {
         "trustedKeydowns": 0,
         "trustedKeyups": 0,
-        "trustedPointers": 0,
+        "trustedPointers": 1,
         "trustedTouches": 0,
         "syntheticKeydowns": 0,
         "syntheticPointers": 0,
@@ -174,9 +170,9 @@
           "canonical": "JSON.stringify(JSON.parse(text))",
           "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
           "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-          "run_id": "50870237762",
-          "commit": "967143a42e08107c43da94396087818e752448d8",
-          "generated_at": "2026-12-21T18:34:14.307Z"
+          "run_id": "50876676216",
+          "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+          "generated_at": "2026-12-21T19:09:17.757Z"
         },
         "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
       },
@@ -192,8 +188,8 @@
       "gameTitle": "A Dark Room",
       "runtimeId": "html5-native",
       "launchUrl": "https://adarkroom.doublespeakgames.com/",
-      "launchedAt": "2026-12-21T18:34:24.483Z",
-      "loadedAt": "2026-12-21T18:34:24.899Z",
+      "launchedAt": "2026-12-21T19:09:28.016Z",
+      "loadedAt": "2026-12-21T19:09:28.613Z",
       "closedAt": "",
       "restarts": 0,
       "launches": 1,
@@ -241,7 +237,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T18:34:24.482Z",
+        "unlockedAt": "2026-12-21T19:09:28.014Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -275,11 +271,11 @@
         "gameState"
       ],
       "state": null,
-      "frameInstance": "mxxm6h2q-89vs8mzn",
+      "frameInstance": "mxxnfk92-5v8ro74z",
       "auditPresent": true
     },
     "motion": {
-      "frames": 50
+      "frames": 48
     },
     "idle": {
       "samples": [
@@ -326,13 +322,13 @@
     },
     "round2": {
       "diff": {
-        "diffRatio": 0.0018,
-        "meanDiff": 0.1,
+        "diffRatio": 0.0052,
+        "meanDiff": 0.5,
         "sampled": 60120,
-        "changed": 110
+        "changed": 310
       },
-      "domChanged": false,
-      "textChanged": false,
+      "domChanged": true,
+      "textChanged": true,
       "svgChanged": false,
       "pictureChanged": false
     },
@@ -344,41 +340,63 @@
       "before": {
         "innerWidth": 1440,
         "innerHeight": 835,
-        "surface": {
-          "kind": "svg",
-          "x": 10,
-          "y": 791,
-          "cssW": 51,
-          "cssH": 40
+        "frameBox": {
+          "x": 0,
+          "y": 65,
+          "width": 1440,
+          "height": 835
         },
-        "overflowX": 0
+        "surface": {
+          "kind": "viewport",
+          "x": 0,
+          "y": 0,
+          "cssW": 1440,
+          "cssH": 835
+        },
+        "overflowX": 0,
+        "frameContentOverflowX": 0,
+        "frameContentOverflowY": 0
       },
       "after": {
         "innerWidth": 1024,
         "innerHeight": 635,
+        "frameBox": {
+          "x": 0,
+          "y": 65,
+          "width": 1024,
+          "height": 635
+        },
         "surface": {
-          "kind": "svg",
-          "x": 10,
-          "y": 591,
-          "cssW": 51,
-          "cssH": 40
+          "kind": "viewport",
+          "x": 0,
+          "y": 0,
+          "cssW": 1024,
+          "cssH": 635
         },
         "overflowX": 0,
-        "overflowY": 85
+        "frameContentOverflowX": 0,
+        "frameContentOverflowY": 85
       },
+      "launcher": {
+        "innerWidth": 1024,
+        "innerHeight": 700,
+        "overflowX": 0,
+        "exitVisible": true
+      },
+      "frameBoxChanged": true,
+      "frameBoxFits": true,
       "viewportChanged": true,
       "surfaceChanged": true,
       "surfaceFits": true,
-      "noOverflow": true,
       "stillRendered": true,
       "picture": {
         "width": 1024,
         "height": 635,
-        "bytes": 25336,
+        "bytes": 27538,
         "nonBlankRatio": 0.9995,
-        "colors": 218,
-        "mean": 253.5,
-        "stdDev": 15.2
+        "colors": 236,
+        "mean": 253.3,
+        "stdDev": 15.5
       }
     },
     "audio": {
@@ -388,7 +406,7 @@
         "running",
         "running"
       ],
-      "sourcesStarted": 3,
+      "sourcesStarted": 5,
       "mediaPlayCalls": 0,
       "mediaPlayResolved": 0,
       "mediaPlayRejected": 0,
@@ -398,13 +416,30 @@
     "overflow": {
       "launcher": {
         "innerWidth": 1024,
+        "innerHeight": 700,
         "scrollWidth": 1024,
         "overflowX": 0,
         "exitVisible": true
       },
-      "frame": {
+      "frameBox": {
+        "x": 0,
+        "y": 65,
+        "width": 1024,
+        "height": 635
+      },
+      "frameBoxFits": true,
+      "surface": {
+        "kind": "viewport",
+        "x": 0,
+        "y": 0,
+        "cssW": 1024,
+        "cssH": 635
+      },
+      "frameContent": {
         "innerWidth": 1024,
+        "innerHeight": 635,
         "scrollWidth": 1024,
+        "scrollHeight": 720,
         "overflowX": 0,
         "overflowY": 85
       }
@@ -413,32 +448,18 @@
   "js_errors": [],
   "failed_requests": [
     {
-      "url": "https://adarkroom.doublespeakgames.com/",
-      "type": "document",
-      "error": "net::ERR_ABORTED",
-      "phase": "setup",
-      "atMs": 333
-    },
-    {
       "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
       "type": "ping",
       "error": "net::ERR_ABORTED",
       "phase": "resize",
-      "atMs": 14782
-    },
-    {
-      "url": "https://adarkroom.doublespeakgames.com/",
-      "type": "document",
-      "error": "net::ERR_ABORTED",
-      "phase": "resize",
-      "atMs": 14784
+      "atMs": 17962
     },
     {
       "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
       "type": "ping",
       "error": "net::ERR_ABORTED",
       "phase": "exit",
-      "atMs": 17314
+      "atMs": 20477
     }
   ],
   "bad_responses": [],
@@ -454,7 +475,7 @@
     "docs/phase8.2/real-game-validation/a-dark-room/desktop-after-resize.png",
     "docs/phase8.2/real-game-validation/a-dark-room/desktop-exit-console-tv.png"
   ],
-  "console_log": "docs/phase8.2/real-game-validation/a-dark-room/desktop-console.log",
+  "console_log": "docs/phase8.2/real-game-validation/a-dark-room/desktop-console.txt",
   "trace": "docs/phase8.2/traces/a-dark-room-desktop.zip",
-  "duration_ms": 17639
+  "duration_ms": 20742
 }

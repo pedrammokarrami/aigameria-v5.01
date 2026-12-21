@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.2.game-validation/1",
-  "generated_at": "2026-12-21T18:35:57.700Z",
-  "commit": "967143a42e08107c43da94396087818e752448d8",
-  "run_id": "50870237762",
+  "generated_at": "2026-12-21T19:11:07.035Z",
+  "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+  "run_id": "50876676216",
   "browser": "Chromium 161.0.8219.4",
   "id": "a-dark-room",
   "title": "A Dark Room",
@@ -43,21 +43,21 @@
           "chrome-dino"
         ]
       },
-      "status": "PARTIAL",
-      "reason": "real input changed the game, but: the second input showed no effect of its own; 4 failed request(s) and 0 error response(s) were seen",
+      "status": "PASS",
+      "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
       "checks": {
         "load": true,
         "scene_visible": true,
         "game_start": true,
         "input_effect": true,
-        "second_input_effect": false,
-        "progress_observed": false,
+        "second_input_effect": true,
+        "progress_observed": true,
         "touch_control": "NOT_APPLICABLE",
         "keyboard_control": "NOT_APPLICABLE",
         "resize": true,
         "exit_to_console_tv": true,
         "js_errors": true,
-        "failed_requests": false,
+        "failed_requests": true,
         "assets": true,
         "overflow": true,
         "audio_expected": true,
@@ -98,9 +98,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50870237762",
-              "commit": "967143a42e08107c43da94396087818e752448d8",
-              "generated_at": "2026-12-21T18:34:14.307Z"
+              "run_id": "50876676216",
+              "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+              "generated_at": "2026-12-21T19:09:17.757Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -116,8 +116,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-21T18:34:24.483Z",
-          "loadedAt": "2026-12-21T18:34:24.899Z",
+          "launchedAt": "2026-12-21T19:09:28.016Z",
+          "loadedAt": "2026-12-21T19:09:28.613Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -165,7 +165,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T18:34:24.482Z",
+            "unlockedAt": "2026-12-21T19:09:28.014Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -199,11 +199,11 @@
             "gameState"
           ],
           "state": null,
-          "frameInstance": "mxxm6h2q-89vs8mzn",
+          "frameInstance": "mxxnfk92-5v8ro74z",
           "auditPresent": true
         },
         "motion": {
-          "frames": 50
+          "frames": 48
         },
         "idle": {
           "samples": [
@@ -250,13 +250,13 @@
         },
         "round2": {
           "diff": {
-            "diffRatio": 0.0018,
-            "meanDiff": 0.1,
+            "diffRatio": 0.0052,
+            "meanDiff": 0.5,
             "sampled": 60120,
-            "changed": 110
+            "changed": 310
           },
-          "domChanged": false,
-          "textChanged": false,
+          "domChanged": true,
+          "textChanged": true,
           "svgChanged": false,
           "pictureChanged": false
         },
@@ -268,41 +268,63 @@
           "before": {
             "innerWidth": 1440,
             "innerHeight": 835,
-            "surface": {
-              "kind": "svg",
-              "x": 10,
-              "y": 791,
-              "cssW": 51,
-              "cssH": 40
+            "frameBox": {
+              "x": 0,
+              "y": 65,
+              "width": 1440,
+              "height": 835
             },
-            "overflowX": 0
+            "surface": {
+              "kind": "viewport",
+              "x": 0,
+              "y": 0,
+              "cssW": 1440,
+              "cssH": 835
+            },
+            "overflowX": 0,
+            "frameContentOverflowX": 0,
+            "frameContentOverflowY": 0
           },
           "after": {
             "innerWidth": 1024,
             "innerHeight": 635,
+            "frameBox": {
+              "x": 0,
+              "y": 65,
+              "width": 1024,
+              "height": 635
+            },
             "surface": {
-              "kind": "svg",
-              "x": 10,
-              "y": 591,
-              "cssW": 51,
-              "cssH": 40
+              "kind": "viewport",
+              "x": 0,
+              "y": 0,
+              "cssW": 1024,
+              "cssH": 635
             },
             "overflowX": 0,
-            "overflowY": 85
+            "frameContentOverflowX": 0,
+            "frameContentOverflowY": 85
           },
+          "launcher": {
+            "innerWidth": 1024,
+            "innerHeight": 700,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frameBoxChanged": true,
+          "frameBoxFits": true,
           "viewportChanged": true,
           "surfaceChanged": true,
           "surfaceFits": true,
-          "noOverflow": true,
           "stillRendered": true,
           "picture": {
             "width": 1024,
             "height": 635,
-            "bytes": 25336,
+            "bytes": 27538,
             "nonBlankRatio": 0.9995,
-            "colors": 218,
-            "mean": 253.5,
-            "stdDev": 15.2
+            "colors": 236,
+            "mean": 253.3,
+            "stdDev": 15.5
           }
         },
         "audio": {
@@ -312,7 +334,7 @@
             "running",
             "running"
           ],
-          "sourcesStarted": 3,
+          "sourcesStarted": 5,
           "mediaPlayCalls": 0,
           "mediaPlayResolved": 0,
           "mediaPlayRejected": 0,
@@ -322,13 +344,30 @@
         "overflow": {
           "launcher": {
             "innerWidth": 1024,
+            "innerHeight": 700,
             "scrollWidth": 1024,
             "overflowX": 0,
             "exitVisible": true
           },
-          "frame": {
+          "frameBox": {
+            "x": 0,
+            "y": 65,
+            "width": 1024,
+            "height": 635
+          },
+          "frameBoxFits": true,
+          "surface": {
+            "kind": "viewport",
+            "x": 0,
+            "y": 0,
+            "cssW": 1024,
+            "cssH": 635
+          },
+          "frameContent": {
             "innerWidth": 1024,
+            "innerHeight": 635,
             "scrollWidth": 1024,
+            "scrollHeight": 720,
             "overflowX": 0,
             "overflowY": 85
           }
@@ -424,7 +463,7 @@
           "after": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 3,
+            "trustedPointers": 4,
             "trustedTouches": 0,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
@@ -438,13 +477,13 @@
               "pointerType": "mouse",
               "isTrusted": true
             },
-            "audioSourcesStarted": 3,
+            "audioSourcesStarted": 5,
             "mediaPlayCalls": 0
           },
           "delta": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 0,
+            "trustedPointers": 1,
             "trustedTouches": 0,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
@@ -461,7 +500,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T18:34:24.492Z"
+          "at": "2026-12-21T19:09:28.021Z"
         },
         {
           "step": "input-round-1",
@@ -490,13 +529,18 @@
         },
         {
           "step": "input-round-2",
-          "channel": "",
+          "channel": "click",
           "detail": {
-            "second": null,
+            "second": {
+              "id": "stokeButton",
+              "text": "stoke fire",
+              "className": "button free",
+              "channel": "click"
+            },
             "input": {
               "trustedKeydowns": 0,
               "trustedKeyups": 0,
-              "trustedPointers": 0,
+              "trustedPointers": 1,
               "trustedTouches": 0,
               "syntheticKeydowns": 0,
               "syntheticPointers": 0,
@@ -518,7 +562,7 @@
           "running",
           "running"
         ],
-        "sourcesStarted": 3,
+        "sourcesStarted": 5,
         "mediaPlayCalls": 0,
         "mediaPlayResolved": 0,
         "mediaPlayRejected": 0,
@@ -531,7 +575,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T18:34:24.482Z",
+        "unlockedAt": "2026-12-21T19:09:28.014Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -558,40 +602,41 @@
         "errorPage": false
       },
       "resources": {
-        "requests": 310,
+        "requests": 309,
         "failed": [
-          {
-            "url": "https://adarkroom.doublespeakgames.com/",
-            "type": "document",
-            "error": "net::ERR_ABORTED",
-            "phase": "setup",
-            "atMs": 333
-          },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "resize",
-            "atMs": 14782
-          },
-          {
-            "url": "https://adarkroom.doublespeakgames.com/",
-            "type": "document",
-            "error": "net::ERR_ABORTED",
-            "phase": "resize",
-            "atMs": 14784
+            "atMs": 17962
           },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "exit",
-            "atMs": 17314
+            "atMs": 20477
           }
         ],
         "badResponses": [],
         "gameOrigin": "https://adarkroom.doublespeakgames.com",
-        "abortedOnExit": []
+        "aborted": [
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "resize",
+            "atMs": 17962
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "exit",
+            "atMs": 20477
+          }
+        ]
       },
       "errors": [],
       "consoleLog": [
@@ -607,7 +652,7 @@
         "docs/phase8.2/real-game-validation/a-dark-room/desktop-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/a-dark-room-desktop.zip",
-      "duration_ms": 17639,
+      "duration_ms": 20742,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -624,9 +669,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50870237762",
-            "commit": "967143a42e08107c43da94396087818e752448d8",
-            "generated_at": "2026-12-21T18:34:14.307Z"
+            "run_id": "50876676216",
+            "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+            "generated_at": "2026-12-21T19:09:17.757Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -648,7 +693,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T18:34:24.231Z",
+          "at": "2026-12-21T19:09:27.787Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -730,22 +775,22 @@
         ]
       },
       "status": "PARTIAL",
-      "reason": "real input changed the game, but: the second input showed no effect of its own; the touch control test failed; 4 failed request(s) and 0 error response(s) were seen",
+      "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport",
       "checks": {
         "load": true,
         "scene_visible": true,
         "game_start": true,
         "input_effect": true,
-        "second_input_effect": false,
-        "progress_observed": false,
-        "touch_control": "FAIL",
+        "second_input_effect": true,
+        "progress_observed": true,
+        "touch_control": "PASS",
         "keyboard_control": "NOT_APPLICABLE",
         "resize": true,
         "exit_to_console_tv": true,
         "js_errors": true,
-        "failed_requests": false,
+        "failed_requests": true,
         "assets": true,
-        "overflow": true,
+        "overflow": false,
         "audio_expected": true,
         "audio_observed": true,
         "save_expected": true,
@@ -784,9 +829,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50870237762",
-              "commit": "967143a42e08107c43da94396087818e752448d8",
-              "generated_at": "2026-12-21T18:34:14.307Z"
+              "run_id": "50876676216",
+              "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+              "generated_at": "2026-12-21T19:09:17.757Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -802,8 +847,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-21T18:35:01.899Z",
-          "loadedAt": "2026-12-21T18:35:02.224Z",
+          "launchedAt": "2026-12-21T19:10:07.581Z",
+          "loadedAt": "2026-12-21T19:10:07.940Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -851,7 +896,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T18:35:01.897Z",
+            "unlockedAt": "2026-12-21T19:10:07.579Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -885,7 +930,7 @@
             "gameState"
           ],
           "state": null,
-          "frameInstance": "mxxm79vu-j4yekhcl",
+          "frameInstance": "mxxngeov-xadcdhg0",
           "auditPresent": true
         },
         "motion": {
@@ -900,21 +945,21 @@
               "changed": 0
             },
             {
-              "diffRatio": 0.0212,
-              "meanDiff": 2.6,
+              "diffRatio": 0,
+              "meanDiff": 0,
               "sampled": 60341,
-              "changed": 1277
+              "changed": 0
             },
             {
-              "diffRatio": 0.0191,
-              "meanDiff": 0.8,
+              "diffRatio": 0.0214,
+              "meanDiff": 3.4,
               "sampled": 60341,
-              "changed": 1154
+              "changed": 1294
             }
           ],
-          "max": 0.0212,
-          "mean": 0.0134,
-          "threshold": 0.02544
+          "max": 0.0214,
+          "mean": 0.0071,
+          "threshold": 0.025679999999999998
         },
         "round1": {
           "diff": {
@@ -936,13 +981,13 @@
         },
         "round2": {
           "diff": {
-            "diffRatio": 0.0058,
-            "meanDiff": 0.2,
+            "diffRatio": 0.0125,
+            "meanDiff": 2.2,
             "sampled": 60341,
-            "changed": 347
+            "changed": 752
           },
-          "domChanged": false,
-          "textChanged": false,
+          "domChanged": true,
+          "textChanged": true,
           "svgChanged": false,
           "pictureChanged": false
         },
@@ -954,41 +999,63 @@
           "before": {
             "innerWidth": 430,
             "innerHeight": 764,
-            "surface": {
-              "kind": "svg",
-              "x": 10,
-              "y": 719,
-              "cssW": 51,
-              "cssH": 40
+            "frameBox": {
+              "x": 0,
+              "y": 168.1875,
+              "width": 430,
+              "height": 763.8125
             },
-            "overflowX": 490
+            "surface": {
+              "kind": "viewport",
+              "x": 0,
+              "y": 0,
+              "cssW": 430,
+              "cssH": 764
+            },
+            "overflowX": 490,
+            "frameContentOverflowX": 490,
+            "frameContentOverflowY": 0
           },
           "after": {
             "innerWidth": 932,
             "innerHeight": 365,
+            "frameBox": {
+              "x": 0,
+              "y": 65,
+              "width": 932,
+              "height": 365
+            },
             "surface": {
-              "kind": "svg",
-              "x": 10,
-              "y": 320,
-              "cssW": 51,
-              "cssH": 40
+              "kind": "viewport",
+              "x": 0,
+              "y": 0,
+              "cssW": 932,
+              "cssH": 365
             },
             "overflowX": 0,
-            "overflowY": 355
+            "frameContentOverflowX": 0,
+            "frameContentOverflowY": 355
           },
+          "launcher": {
+            "innerWidth": 932,
+            "innerHeight": 430,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frameBoxChanged": true,
+          "frameBoxFits": true,
           "viewportChanged": true,
           "surfaceChanged": true,
           "surfaceFits": true,
-          "noOverflow": true,
           "stillRendered": true,
           "picture": {
             "width": 2796,
             "height": 1095,
-            "bytes": 87889,
-            "nonBlankRatio": 0.9969,
+            "bytes": 94283,
+            "nonBlankRatio": 0.9979,
             "colors": 16,
-            "mean": 252.5,
-            "stdDev": 21.4
+            "mean": 252.2,
+            "stdDev": 22.3
           }
         },
         "audio": {
@@ -998,7 +1065,7 @@
             "running",
             "running"
           ],
-          "sourcesStarted": 3,
+          "sourcesStarted": 5,
           "mediaPlayCalls": 0,
           "mediaPlayResolved": 0,
           "mediaPlayRejected": 0,
@@ -1008,13 +1075,30 @@
         "overflow": {
           "launcher": {
             "innerWidth": 932,
+            "innerHeight": 430,
             "scrollWidth": 932,
             "overflowX": 0,
             "exitVisible": true
           },
-          "frame": {
+          "frameBox": {
+            "x": 0,
+            "y": 65,
+            "width": 932,
+            "height": 365
+          },
+          "frameBoxFits": true,
+          "surface": {
+            "kind": "viewport",
+            "x": 0,
+            "y": 0,
+            "cssW": 932,
+            "cssH": 365
+          },
+          "frameContent": {
             "innerWidth": 932,
+            "innerHeight": 365,
             "scrollWidth": 932,
+            "scrollHeight": 720,
             "overflowX": 0,
             "overflowY": 355
           }
@@ -1110,11 +1194,11 @@
           "after": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 3,
-            "trustedTouches": 3,
+            "trustedPointers": 4,
+            "trustedTouches": 4,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
-            "touchPointers": 3,
+            "touchPointers": 4,
             "pointerTypes": [
               "touch"
             ],
@@ -1124,17 +1208,17 @@
               "pointerType": "touch",
               "isTrusted": true
             },
-            "audioSourcesStarted": 3,
+            "audioSourcesStarted": 5,
             "mediaPlayCalls": 0
           },
           "delta": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 0,
-            "trustedTouches": 0,
+            "trustedPointers": 1,
+            "trustedTouches": 1,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
-            "touchPointers": 0,
+            "touchPointers": 1,
             "lastKeydown": null,
             "lastPointer": {
               "type": "pointerup",
@@ -1147,7 +1231,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T18:35:01.907Z"
+          "at": "2026-12-21T19:10:07.586Z"
         },
         {
           "step": "input-round-1",
@@ -1176,17 +1260,22 @@
         },
         {
           "step": "input-round-2",
-          "channel": "",
+          "channel": "tap",
           "detail": {
-            "second": null,
+            "second": {
+              "id": "stokeButton",
+              "text": "stoke fire",
+              "className": "button free",
+              "channel": "tap"
+            },
             "input": {
               "trustedKeydowns": 0,
               "trustedKeyups": 0,
-              "trustedPointers": 0,
-              "trustedTouches": 0,
+              "trustedPointers": 1,
+              "trustedTouches": 1,
               "syntheticKeydowns": 0,
               "syntheticPointers": 0,
-              "touchPointers": 0,
+              "touchPointers": 1,
               "lastKeydown": null,
               "lastPointer": {
                 "type": "pointerup",
@@ -1204,7 +1293,7 @@
           "running",
           "running"
         ],
-        "sourcesStarted": 3,
+        "sourcesStarted": 5,
         "mediaPlayCalls": 0,
         "mediaPlayResolved": 0,
         "mediaPlayRejected": 0,
@@ -1217,7 +1306,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T18:35:01.897Z",
+        "unlockedAt": "2026-12-21T19:10:07.579Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1244,40 +1333,41 @@
         "errorPage": false
       },
       "resources": {
-        "requests": 310,
+        "requests": 309,
         "failed": [
-          {
-            "url": "https://adarkroom.doublespeakgames.com/",
-            "type": "document",
-            "error": "net::ERR_ABORTED",
-            "phase": "setup",
-            "atMs": 683
-          },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "resize",
-            "atMs": 16133
-          },
-          {
-            "url": "https://adarkroom.doublespeakgames.com/",
-            "type": "document",
-            "error": "net::ERR_ABORTED",
-            "phase": "resize",
-            "atMs": 16135
+            "atMs": 18469
           },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "exit",
-            "atMs": 18663
+            "atMs": 20985
           }
         ],
         "badResponses": [],
         "gameOrigin": "https://adarkroom.doublespeakgames.com",
-        "abortedOnExit": []
+        "aborted": [
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "resize",
+            "atMs": 18469
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "exit",
+            "atMs": 20985
+          }
+        ]
       },
       "errors": [],
       "consoleLog": [
@@ -1293,7 +1383,7 @@
         "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/a-dark-room-iphone15promax.zip",
-      "duration_ms": 19396,
+      "duration_ms": 21538,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1310,9 +1400,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50870237762",
-            "commit": "967143a42e08107c43da94396087818e752448d8",
-            "generated_at": "2026-12-21T18:34:14.307Z"
+            "run_id": "50876676216",
+            "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+            "generated_at": "2026-12-21T19:09:17.757Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -1334,7 +1424,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T18:35:01.308Z",
+          "at": "2026-12-21T19:10:07.088Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -1416,20 +1506,20 @@
         ]
       },
       "status": "PARTIAL",
-      "reason": "real input changed the game, but: the second input showed no effect of its own; the touch control test failed; the resize test failed; 4 failed request(s) and 0 error response(s) were seen; the frame or the launcher overflowed on this viewport",
+      "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport",
       "checks": {
         "load": true,
         "scene_visible": true,
         "game_start": true,
         "input_effect": true,
-        "second_input_effect": false,
-        "progress_observed": false,
-        "touch_control": "FAIL",
+        "second_input_effect": true,
+        "progress_observed": true,
+        "touch_control": "PASS",
         "keyboard_control": "NOT_APPLICABLE",
-        "resize": false,
+        "resize": true,
         "exit_to_console_tv": true,
         "js_errors": true,
-        "failed_requests": false,
+        "failed_requests": true,
         "assets": true,
         "overflow": false,
         "audio_expected": true,
@@ -1470,9 +1560,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50870237762",
-              "commit": "967143a42e08107c43da94396087818e752448d8",
-              "generated_at": "2026-12-21T18:34:14.307Z"
+              "run_id": "50876676216",
+              "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+              "generated_at": "2026-12-21T19:09:17.757Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -1488,8 +1578,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-21T18:35:40.447Z",
-          "loadedAt": "2026-12-21T18:35:40.746Z",
+          "launchedAt": "2026-12-21T19:10:47.112Z",
+          "loadedAt": "2026-12-21T19:10:47.394Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -1537,7 +1627,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T18:35:40.445Z",
+            "unlockedAt": "2026-12-21T19:10:47.111Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1571,11 +1661,11 @@
             "gameState"
           ],
           "state": null,
-          "frameInstance": "mxxm83n0-al0352jc",
+          "frameInstance": "mxxnh957-eqx74zs4",
           "auditPresent": true
         },
         "motion": {
-          "frames": 49
+          "frames": 50
         },
         "idle": {
           "samples": [
@@ -1592,22 +1682,22 @@
               "changed": 0
             },
             {
-              "diffRatio": 0.0375,
-              "meanDiff": 4.8,
+              "diffRatio": 0.0353,
+              "meanDiff": 2.1,
               "sampled": 62375,
-              "changed": 2336
+              "changed": 2203
             }
           ],
-          "max": 0.0375,
-          "mean": 0.0125,
-          "threshold": 0.045
+          "max": 0.0353,
+          "mean": 0.0118,
+          "threshold": 0.042359999999999995
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0649,
-            "meanDiff": 7.5,
+            "diffRatio": 0.0642,
+            "meanDiff": 6,
             "sampled": 62375,
-            "changed": 4051
+            "changed": 4005
           },
           "domChanged": true,
           "textChanged": true,
@@ -1622,13 +1712,13 @@
         },
         "round2": {
           "diff": {
-            "diffRatio": 0.0101,
-            "meanDiff": 0.3,
+            "diffRatio": 0.0229,
+            "meanDiff": 3.7,
             "sampled": 62375,
-            "changed": 632
+            "changed": 1428
           },
-          "domChanged": false,
-          "textChanged": false,
+          "domChanged": true,
+          "textChanged": true,
           "svgChanged": false,
           "pictureChanged": false
         },
@@ -1640,41 +1730,63 @@
           "before": {
             "innerWidth": 375,
             "innerHeight": 499,
-            "surface": {
-              "kind": "svg",
-              "x": 10,
-              "y": 454,
-              "cssW": 51,
-              "cssH": 40
+            "frameBox": {
+              "x": 0,
+              "y": 168.1875,
+              "width": 375,
+              "height": 498.8125
             },
-            "overflowX": 545
+            "surface": {
+              "kind": "viewport",
+              "x": 0,
+              "y": 0,
+              "cssW": 375,
+              "cssH": 499
+            },
+            "overflowX": 545,
+            "frameContentOverflowX": 545,
+            "frameContentOverflowY": 221
           },
           "after": {
             "innerWidth": 667,
             "innerHeight": 263,
+            "frameBox": {
+              "x": 0,
+              "y": 112.1875,
+              "width": 667,
+              "height": 262.8125
+            },
             "surface": {
-              "kind": "svg",
-              "x": 10,
-              "y": 218,
-              "cssW": 51,
-              "cssH": 40
+              "kind": "viewport",
+              "x": 0,
+              "y": 0,
+              "cssW": 667,
+              "cssH": 263
             },
             "overflowX": 253,
-            "overflowY": 457
+            "frameContentOverflowX": 253,
+            "frameContentOverflowY": 457
           },
+          "launcher": {
+            "innerWidth": 667,
+            "innerHeight": 375,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frameBoxChanged": true,
+          "frameBoxFits": true,
           "viewportChanged": true,
           "surfaceChanged": true,
           "surfaceFits": true,
-          "noOverflow": false,
           "stillRendered": true,
           "picture": {
             "width": 1334,
             "height": 526,
-            "bytes": 47115,
-            "nonBlankRatio": 0.995,
+            "bytes": 50088,
+            "nonBlankRatio": 0.9966,
             "colors": 16,
-            "mean": 250.5,
-            "stdDev": 28.2
+            "mean": 249.8,
+            "stdDev": 29
           }
         },
         "audio": {
@@ -1684,7 +1796,7 @@
             "running",
             "running"
           ],
-          "sourcesStarted": 3,
+          "sourcesStarted": 5,
           "mediaPlayCalls": 0,
           "mediaPlayResolved": 0,
           "mediaPlayRejected": 0,
@@ -1694,13 +1806,30 @@
         "overflow": {
           "launcher": {
             "innerWidth": 667,
+            "innerHeight": 375,
             "scrollWidth": 667,
             "overflowX": 0,
             "exitVisible": true
           },
-          "frame": {
+          "frameBox": {
+            "x": 0,
+            "y": 112.1875,
+            "width": 667,
+            "height": 262.8125
+          },
+          "frameBoxFits": true,
+          "surface": {
+            "kind": "viewport",
+            "x": 0,
+            "y": 0,
+            "cssW": 667,
+            "cssH": 263
+          },
+          "frameContent": {
             "innerWidth": 667,
+            "innerHeight": 263,
             "scrollWidth": 920,
+            "scrollHeight": 720,
             "overflowX": 253,
             "overflowY": 457
           }
@@ -1796,11 +1925,11 @@
           "after": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 3,
-            "trustedTouches": 3,
+            "trustedPointers": 4,
+            "trustedTouches": 4,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
-            "touchPointers": 3,
+            "touchPointers": 4,
             "pointerTypes": [
               "touch"
             ],
@@ -1810,17 +1939,17 @@
               "pointerType": "touch",
               "isTrusted": true
             },
-            "audioSourcesStarted": 3,
+            "audioSourcesStarted": 5,
             "mediaPlayCalls": 0
           },
           "delta": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 0,
-            "trustedTouches": 0,
+            "trustedPointers": 1,
+            "trustedTouches": 1,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
-            "touchPointers": 0,
+            "touchPointers": 1,
             "lastKeydown": null,
             "lastPointer": {
               "type": "pointerup",
@@ -1833,7 +1962,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T18:35:40.454Z"
+          "at": "2026-12-21T19:10:47.117Z"
         },
         {
           "step": "input-round-1",
@@ -1862,17 +1991,22 @@
         },
         {
           "step": "input-round-2",
-          "channel": "",
+          "channel": "tap",
           "detail": {
-            "second": null,
+            "second": {
+              "id": "stokeButton",
+              "text": "stoke fire",
+              "className": "button free",
+              "channel": "tap"
+            },
             "input": {
               "trustedKeydowns": 0,
               "trustedKeyups": 0,
-              "trustedPointers": 0,
-              "trustedTouches": 0,
+              "trustedPointers": 1,
+              "trustedTouches": 1,
               "syntheticKeydowns": 0,
               "syntheticPointers": 0,
-              "touchPointers": 0,
+              "touchPointers": 1,
               "lastKeydown": null,
               "lastPointer": {
                 "type": "pointerup",
@@ -1890,7 +2024,7 @@
           "running",
           "running"
         ],
-        "sourcesStarted": 3,
+        "sourcesStarted": 5,
         "mediaPlayCalls": 0,
         "mediaPlayResolved": 0,
         "mediaPlayRejected": 0,
@@ -1903,7 +2037,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T18:35:40.445Z",
+        "unlockedAt": "2026-12-21T19:10:47.111Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1930,40 +2064,41 @@
         "errorPage": false
       },
       "resources": {
-        "requests": 310,
+        "requests": 309,
         "failed": [
-          {
-            "url": "https://adarkroom.doublespeakgames.com/",
-            "type": "document",
-            "error": "net::ERR_ABORTED",
-            "phase": "setup",
-            "atMs": 397
-          },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "resize",
-            "atMs": 14728
-          },
-          {
-            "url": "https://adarkroom.doublespeakgames.com/",
-            "type": "document",
-            "error": "net::ERR_ABORTED",
-            "phase": "resize",
-            "atMs": 14731
+            "atMs": 17442
           },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "exit",
-            "atMs": 17260
+            "atMs": 19940
           }
         ],
         "badResponses": [],
         "gameOrigin": "https://adarkroom.doublespeakgames.com",
-        "abortedOnExit": []
+        "aborted": [
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "resize",
+            "atMs": 17442
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "exit",
+            "atMs": 19940
+          }
+        ]
       },
       "errors": [],
       "consoleLog": [
@@ -1979,7 +2114,7 @@
         "docs/phase8.2/real-game-validation/a-dark-room/iphonese-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/a-dark-room-iphonese.zip",
-      "duration_ms": 17632,
+      "duration_ms": 20220,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1996,9 +2131,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50870237762",
-            "commit": "967143a42e08107c43da94396087818e752448d8",
-            "generated_at": "2026-12-21T18:34:14.307Z"
+            "run_id": "50876676216",
+            "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
+            "generated_at": "2026-12-21T19:09:17.757Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -2020,7 +2155,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T18:35:40.131Z",
+          "at": "2026-12-21T19:10:46.863Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
