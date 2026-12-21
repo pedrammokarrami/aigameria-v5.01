@@ -10,13 +10,15 @@
 - [x] Nintendo Switch (`switch`) — completed: Authenticity 10/10, AAA 9.78/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/switch/REPORT.md`.
 - [x] Steam Desktop (`steam`) — completed: Authenticity 10/10, AAA 9.67/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/steam/REPORT.md`.
 - [x] Game Boy Color (`gbc`) — completed: Authenticity 10/10, AAA 9.89/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/gbc/REPORT.md`.
-- [ ] Mega Drive (`megadrive`) — in progress.
+- [x] Mega Drive (`megadrive`) — completed: Authenticity 10/10, AAA 9.89/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/megadrive/REPORT.md`.
 
-C64 is the only console implemented in this phase. This file records the
-remaining consoles in the requested order, their untouched baseline from
-`docs/console-benchmark/scores.json`, the dossier targets from
-`tests/console-benchmark/authenticity/dossiers.js`, and the readiness
-constraints for the next passes. No source of these consoles has been changed.
+All nine consoles of this phase are now implemented and measured on the shared
+Phase 6 harness. This file records them in the requested order, their untouched
+baseline from `docs/console-benchmark/scores.json`, the dossier targets from
+`tests/console-benchmark/authenticity/dossiers.js`, and the readiness constraints
+for the passes. Each console keeps its own module, stylesheet, hardware identity
+and evidence under `docs/console-aaa-transformation/<id>/`; C64's Phase 5 report is
+`docs/console-aaa-transformation/c64/REPORT.md`.
 
 ## Required order
 
