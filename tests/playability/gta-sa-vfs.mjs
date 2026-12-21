@@ -110,7 +110,10 @@ async function runProfile(name) {
     record.userAgent = await page.evaluate(() => navigator.userAgent);
     page.on('pageerror', (error) => record.pageErrors.push(String((error && error.message) || error).slice(0, 200)));
     page.on('console', (message) => {
-      if (message.type() === 'error') record.consoleErrors.push(message.text().slice(0, 200));
+      if (message.type() !== 'error') return;
+      const at = typeof message.location === 'function' ? message.location() : null;
+      const where = at && at.url ? ' @ ' + String(at.url).slice(0, 160) : '';
+      record.consoleErrors.push((message.text().slice(0, 200) + where).slice(0, 360));
     });
     const navigation = await page.goto(`${BASE}${PAGE}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
     record.httpStatus = navigation ? navigation.status() : 0;

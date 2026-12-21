@@ -72,7 +72,11 @@ jobs:
         working-directory: tests/playability
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium webkit
+          # Ubuntu 26.04 has no libicu74/libvpx9/libx264-164 for the --with-deps
+          # list, so footprint the browsers themselves: the runner already has
+          # the desktop libraries Chrome needs, and a WebKit that cannot start
+          # is recorded BLOCKED by the test, never PASS.
+          npx playwright install --with-deps chromium webkit || npx playwright install chromium webkit || npx playwright install chromium
 
       - name: The Asset Vault Bridge in real browsers
         run: |
