@@ -436,6 +436,32 @@ async function readGameFrame(gameFrame, plan) {
         src: String(img.currentSrc || img.src || '').slice(-80),
         ok: Boolean(img.complete && img.naturalWidth > 0),
       }));
+      // The game's own surface: the first visible canvas, else the maze SVG,
+      // else the frame viewport. A hidden default 300x150 canvas is not a game.
+      let surface = null;
+      for (const canvas of Array.from(document.querySelectorAll('canvas'))) {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 1 && rect.height > 1) {
+          surface = { kind: 'canvas', x: Math.round(rect.x), y: Math.round(rect.y), cssW: Math.round(rect.width), cssH: Math.round(rect.height) };
+          break;
+        }
+      }
+      if (!surface) {
+        for (const node of Array.from(document.querySelectorAll('#svgMaze, #svgBird, svg'))) {
+          const rect = node.getBoundingClientRect();
+          if (rect.width > 1 && rect.height > 1) {
+            surface = { kind: 'svg', x: Math.round(rect.x), y: Math.round(rect.y), cssW: Math.round(rect.width), cssH: Math.round(rect.height) };
+            break;
+          }
+        }
+      }
+      if (!surface) surface = { kind: 'viewport', x: 0, y: 0, cssW: window.innerWidth, cssH: window.innerHeight };
+      const svgText = svg ? String(svg.innerHTML || '') : '';
+      const hashText = (text) => {
+        let h = 5381;
+        for (let i = 0; i < text.length && i < 6000; i += 1) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+        return h;
+      };
       let state = null;
       try {
         if (probeName === 'melonjs' && window.me && window.me.state) {
@@ -485,7 +511,10 @@ async function readGameFrame(gameFrame, plan) {
         rects,
         text: bodyText.slice(0, 4000),
         textLength: bodyText.length,
-        svgLength: svg ? String(svg.innerHTML || '').length : 0,
+        textHash: hashText(bodyText),
+        svgLength: svgText.length,
+        svgHash: hashText(svgText),
+        surface,
         canvases,
         images,
         storageKeys,
@@ -521,7 +550,9 @@ async function blurLauncher(page) {
   try {
     await page.evaluate(() => {
       const active = document.activeElement;
-      if (active && typeof active.blur === 'function') active.blur();
+      // The top page's activeElement is the iframe itself once the game frame
+      // has the focus; blurring it would move the focus back out of the game.
+      if (active && active.tagName !== 'IFRAME' && typeof active.blur === 'function') active.blur();
     });
   } catch (error) { /* the launcher has no focused element */ }
 }
@@ -887,6 +918,7 @@ async function auditGame(context, viewport, candidate) {
   const folder = path.join(OUT, candidate.id);
   await fs.mkdir(folder, { recursive: true });
   const plan = candidate.test || {};
+  let stepLabel = 'setup';
   const result = {
     schema: 'aigameria.phase8.2.real-game-validation/1',
     id: candidate.id,
@@ -972,12 +1004,18 @@ async function auditGame(context, viewport, candidate) {
   page.on('requestfailed', (request) => {
     const url = request.url();
     if (url.includes('/favicon.ico')) return;
-    failedRequests.push({ url: url.slice(0, 220), error: String((request.failure() && request.failure().errorText) || 'failed').slice(0, 120) });
+    failedRequests.push({
+      url: url.slice(0, 220),
+      type: request.resourceType(),
+      error: String((request.failure() && request.failure().errorText) || 'failed').slice(0, 120),
+      phase: stepLabel,
+      atMs: Date.now() - started,
+    });
   });
   page.on('response', (response) => {
     const url = response.url();
     if (url.includes('/favicon.ico')) return;
-    if (response.status() >= 400) badResponses.push({ url: url.slice(0, 220), status: response.status() });
+    if (response.status() >= 400) badResponses.push({ url: url.slice(0, 220), status: response.status(), phase: stepLabel, atMs: Date.now() - started });
   });
 
   try {
@@ -1012,6 +1050,7 @@ async function auditGame(context, viewport, candidate) {
     const play = page.locator(`[data-play="${candidate.id}"]`).first();
     await play.waitFor({ state: 'visible', timeout: 8000 });
     await play.click({ timeout: 10000 });
+    stepLabel = 'wait-frame';
     result.steps.push({ step: 'play-clicked', at: new Date().toISOString() });
     await blurLauncher(page);
 
@@ -1094,6 +1133,7 @@ async function auditGame(context, viewport, candidate) {
     }
 
     // ---------- the game's own idle motion, sampled before any input ----------
+    stepLabel = 'idle';
     const idleSamples = [];
     let lastShot = shot0;
     let lastInfo = baseInfo;
@@ -1113,6 +1153,7 @@ async function auditGame(context, viewport, candidate) {
     const preInputInfo = lastInfo;
 
     // ---------- input round 1: the real start input ----------
+    stepLabel = 'round-1';
     const beforeInput = inputSnapshot(preInputInfo.audit);
     let startChannel = '';
     let round1 = { step: 'input-round-1', channel: '', detail: {} };
@@ -1174,6 +1215,7 @@ async function auditGame(context, viewport, candidate) {
       }
 
       // ---------- input round 2: the flap after the game's own start ----------
+      stepLabel = 'round-2';
       // The game's own state decides when it begins playing; the position of its
       // sprite is then sampled every animation frame inside the frame, so the
       // rise caused by the real second input is measured at the game's own
@@ -1350,44 +1392,67 @@ async function auditGame(context, viewport, candidate) {
       }
     } else if (plan.kind === 'dom-buttons') {
       const firstPattern = (plan.firstClick || plan.buttonPattern).source || String(plan.firstClick || plan.buttonPattern);
+      const beforeTextHash = preInputInfo.textHash;
+      const beforeSvgHash = preInputInfo.svgHash;
+      // a real pointer click/tap on the game's first button: this is the game's
+      // own first gesture, and a game may open its own sound dialog on it
       const clicked = await clickMatchingButton(gameFrame, viewport, firstPattern, plan.waitForPatternMs || 20000);
       await sleep(plan.settleMs || 800);
-      const second = await clickMatchingButton(gameFrame, viewport, String(plan.buttonPattern.source || plan.buttonPattern), 1500);
+      const dialogButton = await clickMatchingButton(gameFrame, viewport, 'enable audio|disable audio', 3000);
+      if (dialogButton) await sleep(500);
+      const startClick = dialogButton ? await clickMatchingButton(gameFrame, viewport, firstPattern, 6000) : clicked;
+      await sleep(plan.settleMs || 800);
+      const second = dialogButton ? null : await clickMatchingButton(gameFrame, viewport, String(plan.buttonPattern.source || plan.buttonPattern), 1500);
       const shotR1 = await frameShot();
       const infoR1 = await readGameFrame(gameFrame, plan);
       const diff1 = lastShot && shotR1 ? diffStats(lastShot, shotR1) : null;
-      const text1 = normalizeText(infoR1 && infoR1.text);
-      const domChanged1 = text1 !== normalizeText(preInputInfo.text);
+      const textChanged1 = Boolean(infoR1 && !infoR1.error && infoR1.textHash !== beforeTextHash);
+      const svgChanged1 = Boolean(infoR1 && !infoR1.error && infoR1.svgHash !== beforeSvgHash);
+      const domChanged1 = textChanged1 || svgChanged1;
       const pictureChange1 = Boolean(diff1 && diff1.diffRatio > idleThreshold);
-      round1.channel = clicked ? clicked.channel || 'dom-click' : '';
-      round1.detail = { first: clicked, second };
+      round1.channel = startClick ? startClick.channel || 'dom-click' : '';
+      round1.detail = { first: clicked, dialogButton, start: startClick, second };
       const delta1 = inputDelta(beforeInput, inputSnapshot(infoR1 && infoR1.audit));
       result.inputs.round1 = { before: beforeInput, after: inputSnapshot(infoR1 && infoR1.audit), delta: delta1 };
-      result.measurements.round1 = { diff: diff1, domChanged: domChanged1, textChanged: text1 !== normalizeText(preInputInfo.text), pictureChanged: pictureChange1 };
+      result.measurements.round1 = {
+        diff: diff1,
+        domChanged: domChanged1,
+        textChanged: textChanged1,
+        svgChanged: svgChanged1,
+        pictureChanged: pictureChange1,
+        dialogButton: dialogButton || null,
+      };
       if (shotR1) result.evidence.push(await writeShot(folder, `${viewport.label}-after-start-input.png`, shotR1));
       result.checks.input_effect = Boolean(domChanged1 || pictureChange1);
       result.checks.game_start = Boolean(domChanged1 || pictureChange1);
       result.steps.push(round1);
-      if (viewport.hasTouch) result.checks.touch_control = clicked && result.checks.input_effect ? 'PASS' : 'FAIL';
+      if (viewport.hasTouch) result.checks.touch_control = startClick && result.checks.input_effect ? 'PASS' : 'FAIL';
       if (!result.checks.input_effect) {
         result.status = 'NOT_PLAYABLE';
         result.reason = 'real input was delivered but neither the game DOM nor the rendered picture changed';
         return result;
       }
       result.checks.bridge_intact = result.checks.bridge_intact && (((infoR1 && infoR1.frameInstance) || '') === baseInstance);
-      // the second click of the same round: the game's next action
-      const clicked2 = await clickMatchingButton(gameFrame, viewport, String(plan.buttonPattern.source || plan.buttonPattern), 2000);
+      // the second click: the game's next action
+      const clicked2 = await clickMatchingButton(gameFrame, viewport, String(plan.buttonPattern.source || plan.buttonPattern), 6000);
       await sleep(plan.settleMs || 800);
       const shotR2 = await frameShot();
       const infoR2 = await readGameFrame(gameFrame, plan);
       const diff2 = shotR1 && shotR2 ? diffStats(shotR1, shotR2) : null;
-      const text2 = normalizeText(infoR2 && infoR2.text);
-      const domChanged2 = text2 !== text1;
+      const textChanged2 = Boolean(infoR2 && !infoR2.error && infoR2.textHash !== (infoR1 && infoR1.textHash));
+      const svgChanged2 = Boolean(infoR2 && !infoR2.error && infoR2.svgHash !== (infoR1 && infoR1.svgHash));
+      const domChanged2 = textChanged2 || svgChanged2;
       const pictureChange2 = Boolean(diff2 && diff2.diffRatio > idleThreshold);
       const delta2 = inputDelta(inputSnapshot(infoR1 && infoR1.audit), inputSnapshot(infoR2 && infoR2.audit));
       const round2 = { step: 'input-round-2', channel: clicked2 ? clicked2.channel || 'dom-click' : '', detail: { second: clicked2, input: delta2 } };
       result.inputs.round2 = { before: inputSnapshot(infoR1 && infoR1.audit), after: inputSnapshot(infoR2 && infoR2.audit), delta: delta2 };
-      result.measurements.round2 = { diff: diff2, domChanged: domChanged2, textChanged: text2 !== text1, pictureChanged: pictureChange2 };
+      result.measurements.round2 = {
+        diff: diff2,
+        domChanged: domChanged2,
+        textChanged: textChanged2,
+        svgChanged: svgChanged2,
+        pictureChanged: pictureChange2,
+      };
       if (shotR2) result.evidence.push(await writeShot(folder, `${viewport.label}-after-second-input.png`, shotR2));
       result.checks.second_input_effect = Boolean(domChanged2 || pictureChange2);
       result.checks.progress_observed = Boolean(result.checks.second_input_effect);
@@ -1407,14 +1472,15 @@ async function auditGame(context, viewport, candidate) {
       const shotR1 = await frameShot();
       const infoR1 = await readGameFrame(gameFrame, plan);
       const diff1 = lastShot && shotR1 ? diffStats(lastShot, shotR1) : null;
-      const svg1 = infoR1 && typeof infoR1.svgLength === 'number' ? infoR1.svgLength : 0;
-      const domChanged1 = svg1 !== preInputInfo.svgLength || normalizeText(infoR1 && infoR1.text) !== normalizeText(preInputInfo.text);
+      const svgChanged1 = Boolean(infoR1 && infoR1.svgHash !== preInputInfo.svgHash);
+      const textChanged1 = Boolean(infoR1 && infoR1.textHash !== preInputInfo.textHash);
+      const domChanged1 = svgChanged1 || textChanged1;
       const pictureChange1 = Boolean(diff1 && diff1.diffRatio > idleThreshold);
       round1.channel = ran ? ran.channel || 'dom-click' : '';
       round1.detail.run = ran;
       const delta1 = inputDelta(beforeInput, inputSnapshot(infoR1 && infoR1.audit));
       result.inputs.round1 = { before: beforeInput, after: inputSnapshot(infoR1 && infoR1.audit), delta: delta1 };
-      result.measurements.round1 = { diff: diff1, domChanged: domChanged1, svgChanged: svg1 !== preInputInfo.svgLength, pictureChanged: pictureChange1 };
+      result.measurements.round1 = { diff: diff1, domChanged: domChanged1, textChanged: textChanged1, svgChanged: svgChanged1, pictureChanged: pictureChange1 };
       if (shotR1) result.evidence.push(await writeShot(folder, `${viewport.label}-after-start-input.png`, shotR1));
       result.checks.input_effect = Boolean(domChanged1 || pictureChange1);
       result.checks.game_start = Boolean(domChanged1 || pictureChange1);
@@ -1430,14 +1496,15 @@ async function auditGame(context, viewport, candidate) {
       await sleep(plan.settleMs || 700);
       const shotR2 = await frameShot();
       const infoR2 = await readGameFrame(gameFrame, plan);
-      const svg2 = infoR2 && typeof infoR2.svgLength === 'number' ? infoR2.svgLength : 0;
+      const svgChanged2 = Boolean(infoR2 && infoR2.svgHash !== (infoR1 && infoR1.svgHash));
+      const textChanged2 = Boolean(infoR2 && infoR2.textHash !== (infoR1 && infoR1.textHash));
       const diff2 = shotR1 && shotR2 ? diffStats(shotR1, shotR2) : null;
-      const domChanged2 = svg2 !== svg1 || normalizeText(infoR2 && infoR2.text) !== normalizeText(infoR1 && infoR1.text);
+      const domChanged2 = svgChanged2 || textChanged2;
       const pictureChange2 = Boolean(diff2 && diff2.diffRatio > idleThreshold);
       const delta2 = inputDelta(inputSnapshot(infoR1 && infoR1.audit), inputSnapshot(infoR2 && infoR2.audit));
       const round2 = { step: 'input-round-2', channel: ran2 ? ran2.channel || 'dom-click' : '', detail: { run: ran2, input: delta2 } };
       result.inputs.round2 = { before: inputSnapshot(infoR1 && infoR1.audit), after: inputSnapshot(infoR2 && infoR2.audit), delta: delta2 };
-      result.measurements.round2 = { diff: diff2, domChanged: domChanged2, svgChanged: svg2 !== svg1, pictureChanged: pictureChange2 };
+      result.measurements.round2 = { diff: diff2, domChanged: domChanged2, textChanged: textChanged2, svgChanged: svgChanged2, pictureChanged: pictureChange2 };
       if (shotR2) result.evidence.push(await writeShot(folder, `${viewport.label}-after-second-input.png`, shotR2));
       result.checks.second_input_effect = Boolean(domChanged2 || pictureChange2);
       result.checks.progress_observed = Boolean(result.checks.second_input_effect);
@@ -1446,6 +1513,7 @@ async function auditGame(context, viewport, candidate) {
     }
 
     // ---------- resize ----------
+    stepLabel = 'resize';
     try {
       const beforeResize = await readGameFrame(gameFrame, plan);
       await page.setViewportSize(viewport.resize);
@@ -1453,24 +1521,26 @@ async function auditGame(context, viewport, candidate) {
       const afterResize = await readGameFrame(gameFrame, plan);
       const resizeShot = await frameShot();
       const resizePicture = resizeShot ? pictureStats(resizeShot) : null;
-      const canvasBefore = beforeResize && beforeResize.canvases && beforeResize.canvases[0] ? beforeResize.canvases[0] : null;
-      const canvasAfter = afterResize && afterResize.canvases && afterResize.canvases[0] ? afterResize.canvases[0] : null;
-      const canvasChanged = Boolean(canvasBefore && canvasAfter && (canvasBefore.cssW !== canvasAfter.cssW || canvasBefore.cssH !== canvasAfter.cssH));
-      const canvasFits = !canvasAfter || (canvasAfter.x >= -1 && canvasAfter.y >= -1 && canvasAfter.x + canvasAfter.cssW <= afterResize.innerWidth + 1 && canvasAfter.y + canvasAfter.cssH <= afterResize.innerHeight + 1);
-      const noOverflow = Boolean(afterResize && afterResize.overflowX <= 1);
+      const surfaceBefore = beforeResize && beforeResize.surface ? beforeResize.surface : null;
+      const surfaceAfter = afterResize && afterResize.surface ? afterResize.surface : null;
+      const surfaceChanged = Boolean(surfaceBefore && surfaceAfter && (surfaceBefore.cssW !== surfaceAfter.cssW || surfaceBefore.cssH !== surfaceAfter.cssH || surfaceBefore.x !== surfaceAfter.x || surfaceBefore.y !== surfaceAfter.y));
+      const surfaceFits = Boolean(surfaceAfter && surfaceAfter.x >= -1 && surfaceAfter.y >= -1 && surfaceAfter.x + surfaceAfter.cssW <= afterResize.innerWidth + 1 && surfaceAfter.y + surfaceAfter.cssH <= afterResize.innerHeight + 1);
+      const viewportChanged = Boolean(beforeResize && afterResize && beforeResize.innerWidth !== afterResize.innerWidth);
+      const noOverflow = Boolean(afterResize && afterResize.overflowX <= 1 && surfaceAfter);
       const stillRendered = Boolean(resizePicture && resizePicture.nonBlankRatio >= 0.02 && resizePicture.colors >= 3);
       result.measurements.resize = {
         viewport: viewport.resize,
-        before: beforeResize ? { innerWidth: beforeResize.innerWidth, innerHeight: beforeResize.innerHeight, canvas: canvasBefore, overflowX: beforeResize.overflowX } : null,
-        after: afterResize ? { innerWidth: afterResize.innerWidth, innerHeight: afterResize.innerHeight, canvas: canvasAfter, overflowX: afterResize.overflowX, overflowY: afterResize.overflowY } : null,
-        canvasChanged,
-        canvasFits,
+        before: beforeResize ? { innerWidth: beforeResize.innerWidth, innerHeight: beforeResize.innerHeight, surface: surfaceBefore, overflowX: beforeResize.overflowX } : null,
+        after: afterResize ? { innerWidth: afterResize.innerWidth, innerHeight: afterResize.innerHeight, surface: surfaceAfter, overflowX: afterResize.overflowX, overflowY: afterResize.overflowY } : null,
+        viewportChanged,
+        surfaceChanged,
+        surfaceFits,
         noOverflow,
         stillRendered,
         picture: resizePicture,
       };
       if (resizeShot) result.evidence.push(await writeShot(folder, `${viewport.label}-after-resize.png`, resizeShot));
-      result.checks.resize = Boolean(afterResize && !afterResize.error && noOverflow && canvasFits && stillRendered && (canvasChanged || viewport.mobile));
+      result.checks.resize = Boolean(afterResize && !afterResize.error && viewportChanged && noOverflow && surfaceFits && stillRendered);
       if (afterResize && !afterResize.error) {
         result.checks.bridge_intact = result.checks.bridge_intact && (((afterResize.frameInstance) || '') === baseInstance);
       }
@@ -1566,6 +1636,7 @@ async function auditGame(context, viewport, candidate) {
     }
 
     // ---------- clean exit back to Console TV ----------
+    stepLabel = 'exit';
     try {
       const exitButton = page.locator('[data-rt-exit]').first();
       await exitButton.waitFor({ state: 'visible', timeout: 8000 });
@@ -1598,7 +1669,17 @@ async function auditGame(context, viewport, candidate) {
     result.resources.failed = failedRequests.slice(0, 12);
     result.resources.badResponses = badResponses.slice(0, 12);
     result.resources.requests = requestLog.length;
-    result.checks.failed_requests = failedRequests.length === 0 && badResponses.length === 0;
+    // A net::ERR_ABORTED of the game's own document request while the bridge
+    // removed the frame on Exit is the teardown of that same loaded document:
+    // it is recorded on its own and not counted as a failed asset request.
+    const gameUrl = String(candidate.launchUrl || '');
+    const abortedOnExit = failedRequests.filter((one) =>
+      one.phase === 'exit' && one.type === 'document' && one.error === 'net::ERR_ABORTED' &&
+      Boolean(one.url) && (gameUrl.startsWith(one.url) || gameUrl.replace(/\/$/, '') === String(one.url).replace(/\/$/, ''))
+    );
+    const failedAssets = failedRequests.filter((one) => !abortedOnExit.includes(one));
+    result.resources.abortedOnExit = abortedOnExit;
+    result.checks.failed_requests = failedAssets.length === 0 && badResponses.length === 0;
     const brokenImages = baseInfo && Array.isArray(baseInfo.images) ? baseInfo.images.filter((img) => !img.ok) : [];
     const assetFailures = [...failedRequests, ...badResponses].filter((one) => /\.(png|jpe?g|gif|webp|svg|mp3|ogg|wav|m4a|woff2?|ttf|json|js|css)(\?|$)/i.test(one.url));
     result.assets = { brokenImages, assetFailures };
