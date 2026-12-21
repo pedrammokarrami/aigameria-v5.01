@@ -81,13 +81,24 @@ jobs:
       - name: The Asset Vault Bridge in real browsers
         run: |
           set -euo pipefail
+          # Start from a clean evidence folder: the committed files of an earlier
+          # run must not ride along in this run's artifact and overwrite a fresh
+          # profile result in the report.
+          rm -f docs/game-playability/gta-sa-phase3/vfs-probe-*.json docs/game-playability/gta-sa-phase3/vfs-probe-*.png docs/game-playability/gta-sa-phase3/vfs-evidence.json docs/game-playability/gta-sa-phase3/phase3-status.json
           python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web &
           SERVER=$!
           for i in $(seq 1 40); do
             if curl -fsS http://127.0.0.1:4173/game-player/gta-sa-vfs-probe.html > /dev/null 2>&1; then break; fi
             sleep 1
           done
-          AUDIT_BASE_URL=http://127.0.0.1:4173 SPIKE_PROFILES=desktop-chrome,android-chrome,iphone-safari node tests/playability/gta-sa-vfs.mjs
+          # WebKit opens a window for its GL context even headless, so the
+          # virtual display runs it; without xvfb the Safari profile records
+          # itself BLOCKED, never PASS.
+          if command -v xvfb-run > /dev/null 2>&1; then
+            AUDIT_BASE_URL=http://127.0.0.1:4173 SPIKE_PROFILES=desktop-chrome,android-chrome,iphone-safari xvfb-run -a node tests/playability/gta-sa-vfs.mjs
+          else
+            AUDIT_BASE_URL=http://127.0.0.1:4173 SPIKE_PROFILES=desktop-chrome,android-chrome,iphone-safari node tests/playability/gta-sa-vfs.mjs
+          fi
           kill "$SERVER" || true
 
       - name: Keep the bridge evidence
@@ -121,6 +132,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          rm -f docs/game-playability/gta-sa-phase3/vfs-probe-*.json docs/game-playability/gta-sa-phase3/vfs-probe-*.png docs/game-playability/gta-sa-phase3/vfs-evidence.json docs/game-playability/gta-sa-phase3/phase3-status.json
           python -m http.server 4173 --bind 127.0.0.1 --directory apps/web &
           SERVER=$!
           for i in $(seq 1 40); do
@@ -161,6 +173,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p docs/game-playability/gta-sa-phase3
+          # Only this job's own record rides in this job's artifact: the
+          # committed probe files of an earlier run stay out of it.
+          rm -f docs/game-playability/gta-sa-phase3/vfs-probe-*.json docs/game-playability/gta-sa-phase3/vfs-probe-*.png docs/game-playability/gta-sa-phase3/vfs-evidence.json docs/game-playability/gta-sa-phase3/phase3-status.json
           if [ -n "${UNITY_LICENSE:-}" ]; then
             echo "available=true" >> "$GITHUB_OUTPUT"
             echo 'a Unity licence is supplied: the WebGL build will run'
@@ -218,6 +233,7 @@ jobs:
               PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.WebGL, false);
               PlayerSettings.SetGraphicsAPIs(BuildTarget.WebGL, new[] { GraphicsDeviceType.OpenGLES3 });
               PlayerSettings.WebGL.threadsSupport = false;
+              PlayerSettings.WebGL.linkerTarget = WebGLLinkerTarget.Wasm;
               PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
               PlayerSettings.WebGL.dataCaching = false;
               var options = new BuildPlayerOptions {
