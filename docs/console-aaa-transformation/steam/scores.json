@@ -1,12 +1,12 @@
 {
   "schema": "aigameria.console-aaa-transformation/1",
   "phase": 6,
-  "generated_at": "2026-12-21T00:32:45.775Z",
-  "commit": "5c88a1b",
+  "generated_at": "2026-12-21T00:43:37.967Z",
+  "commit": "494d8f2",
   "console": "steam",
   "name": "Steam Desktop",
   "maker": "Valve",
-  "duration_ms": 3894,
+  "duration_ms": 3461,
   "scope": "Steam Desktop only; desktop 1280x800 and mobile 390x844; stored references read only",
   "measurement_note": "Uses the corrected CSS-rule reader from the C64 Phase 5 pass (CSSRuleList index walk and CSSStyleRule before nested cssRules). docs/console-benchmark and the stored references were not regenerated or edited.",
   "before": {
@@ -125,7 +125,7 @@
           "score": 10,
           "rubric": "2 at least two custom icon marks, 2 two or more drawn svg/art marks, 2 zero emoji, 2 labelled controls, 2 logo/wordmark mark (each 0-2)",
           "evidence": {
-            "iconMarks": 56,
+            "iconMarks": 57,
             "svgCount": 29,
             "imgCount": 5,
             "emojis": 0,
@@ -142,7 +142,7 @@
             "radialGradients": 3,
             "textures": 2,
             "pseudoLayers": 1,
-            "hueFamilies": 4
+            "hueFamilies": 5
           },
           "label": "Background & Environment"
         },
@@ -189,7 +189,7 @@
             "smallTargets": 0,
             "clippedText": 0,
             "interactiveCount": 29,
-            "responsiveRules": 50
+            "responsiveRules": 51
           },
           "label": "Responsive Quality"
         },
@@ -197,10 +197,10 @@
           "score": 10,
           "rubric": "3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)",
           "evidence": {
-            "authenticityScore": 9.6,
-            "maxSimilarity": 0.617,
-            "mostSimilarTo": "genesis",
-            "hueFamilies": 4,
+            "authenticityScore": 10,
+            "maxSimilarity": 0.6247,
+            "mostSimilarTo": "steamdeck",
+            "hueFamilies": 5,
             "logoMarks": 2,
             "brandPresent": true
           },
@@ -211,35 +211,34 @@
       "suggestions": []
     },
     "authenticity": {
-      "score": 9.6,
+      "score": 10,
       "criteria": {
         "palette": {
-          "score": 1.6,
+          "score": 2,
           "max": 2,
           "hits": [
             {
               "token": "dark",
-              "share": 0.1799
+              "share": 0.1809
             },
             {
               "token": "blue",
-              "share": 0.7649
+              "share": 0.7356
             },
             {
               "token": "cyan",
-              "share": 0.0333
+              "share": 0.0298
+            },
+            {
+              "token": "white",
+              "share": 0.0325
             },
             {
               "token": "grey",
               "share": 0.0212
             }
           ],
-          "misses": [
-            {
-              "token": "white",
-              "share": 0.0006
-            }
-          ]
+          "misses": []
         },
         "typography": {
           "score": 2,
@@ -302,7 +301,7 @@
             "minimal-glyphs"
           ],
           "misses": [],
-          "iconMarks": 56,
+          "iconMarks": 57,
           "svgCount": 29
         },
         "signature": {
@@ -318,12 +317,8 @@
       },
       "violations": [],
       "penalty": 0,
-      "gaps": [
-        "Palette misses white (measured share 0.0006)"
-      ],
-      "suggestions": [
-        "Bring the expected palette hues (white) into the home's surfaces: Charcoal-blue Steam client with cyan accents and white type"
-      ],
+      "gaps": [],
+      "suggestions": [],
       "rubric": {
         "palette": "0-2: matched expected hue families in the rendered screenshot (each expected family counted once)",
         "typography": "0-2: matched expected typography categories in computed/declared fonts and italic style",
@@ -338,30 +333,30 @@
           "orange": 0,
           "yellow": 0,
           "green": 0,
-          "cyan": 0.0333,
-          "blue": 0.7649,
+          "cyan": 0.0298,
+          "blue": 0.7356,
           "indigo": 0,
           "violet": 0,
           "pink": 0,
           "brown": 0,
-          "black": 0.1799,
+          "black": 0.1809,
           "grey": 0.0212,
-          "white": 0.0006
+          "white": 0.0325
         },
-        "luminanceMean": 51.2,
+        "luminanceMean": 51,
         "sampled": 128000
       }
     },
     "similarity": {
-      "max_similarity": 0.617,
-      "most_similar_to": "genesis",
-      "same_lineage": false,
+      "max_similarity": 0.6247,
+      "most_similar_to": "steamdeck",
+      "same_lineage": true,
       "flagged_pairs_with_this": [],
       "threshold": 0.85,
       "comparison_set": "the current console set: transformed captures where completed, stored references for untouched consoles"
     },
     "functional_fidelity": {
-      "score": 0,
+      "score": 10,
       "max": 10,
       "rubric": {
         "mount_and_honest_state": "2 mounts with zero page errors and renders the authentic honest system state",
@@ -372,14 +367,14 @@
       },
       "groups": {
         "mount_and_honest_state": {
-          "score": 0,
+          "score": 2,
           "checks": [
             "homeMounted",
             "honestState"
           ]
         },
         "controls_labelled_and_sized": {
-          "score": 0,
+          "score": 2,
           "checks": [
             "buttonsLabelled",
             "minTarget44",
@@ -387,14 +382,14 @@
           ]
         },
         "layout_clean": {
-          "score": 0,
+          "score": 2,
           "checks": [
             "noOverflow",
             "noClippedText"
           ]
         },
         "interaction_and_navigation": {
-          "score": 0,
+          "score": 2,
           "checks": [
             "pointerCommands",
             "keyboardNavigation",
@@ -402,7 +397,7 @@
           ]
         },
         "search_reduced_motion_and_errors": {
-          "score": 0,
+          "score": 2,
           "checks": [
             "searchOverlay",
             "searchShowsEmpty",
@@ -411,10 +406,10 @@
           ]
         }
       },
-      "desktop_passed": "8/14",
-      "mobile_passed": "7/14",
-      "desktop_ok": false,
-      "mobile_ok": false
+      "desktop_passed": "14/14",
+      "mobile_passed": "14/14",
+      "desktop_ok": true,
+      "mobile_ok": true
     },
     "palette": {
       "hues": {
@@ -422,17 +417,17 @@
         "orange": 0,
         "yellow": 0,
         "green": 0,
-        "cyan": 0.0333,
-        "blue": 0.7649,
+        "cyan": 0.0298,
+        "blue": 0.7356,
         "indigo": 0,
         "violet": 0,
         "pink": 0,
         "brown": 0,
-        "black": 0.1799,
+        "black": 0.1809,
         "grey": 0.0212,
-        "white": 0.0006
+        "white": 0.0325
       },
-      "luminanceMean": 51.2,
+      "luminanceMean": 51,
       "sampled": 128000
     },
     "desktop_evidence": {
@@ -442,9 +437,9 @@
         "height": 800
       },
       "view": "os|24",
-      "elementCount": 328,
-      "visibleCount": 244,
-      "marksText": "steam\nvalve · desktop client · 2003\n24 games in the archive\nstore\n12:00\nlibrary\n0 games\nall games\n0\nready to play\n0\nsoundtracks\n0\ncyan accent\n0 games · 0 ready · 0 favourites\ncharcoal-blue client · 2003\nstore\nvalve\nlibrary\ngames\ncommunity\nhub\nsearch\nlibrary\nlibrary\nall games · 0\nfreeciv\nready\nwolfenstein 3d\nready\ndoom\nready\nprince of persia\nready\ndune ii: the building\nready\nthe secret of monkey i\nready\nday of the tentacle\nready\nduke nukem 3d\nready\nwarcraft ii: tides of\nready\nhalf-life\nready\ncounter-strike 1.6\nready\nquake\nready\nquake ii\nready\nquake iii arena\nready\nreturn to castle wolfe\nready\ncommand & conquer: red\nready\ngrand theft auto iii\nready\nthe simpsons: hit & ru\nready\nneed for speed: most w\nready\nlego island\nready\ndiablo\nready\nminecraft 1.8.8\nready\nmarble blast gold\nready\nthe binding of isaac:\nready\nstore · library · community\n0 games\n\nf1 store · f2 library · f3 community · f4 search · arrows select · enter open · esc back tv-os console-env env-steam stm-room stm-grid stm-ambient-glow stm-frame stm-top stm-brand stm-mark stm-wordmark stm-top-side stm-status stm-clock-side env-store env-clock stm-body stm-menu stm-menu-head stm-menu-title stm-menu-count stm-side-list stm-side-row stm-cyan-panel stm-cyan-title stm-cyan-note stm-menu-foot stm-fine stm-main stm-tile-row stm-menu-btn stm-top-btn is-on stm-icon stm-menu-copy env-search stm-library stm-library-head stm-library-title stm-library-sort stm-list stm-row stm-game is-selected stm-row-icon stm-row-name stm-row-ext stm-library-foot stm-library-note stm-library-count env-hint ck                                                                         open the store            steam library sidebar                steam library filters                                                    steam desktop navigation                                                                                                                steam library                steam game list        freeciv                            wolfenstein 3d                            doom                            prince of persia                            dune ii: the building of a dynasty                            the secret of monkey island                            day of the tentacle                            duke nukem 3d                            warcraft ii: tides of darkness                            half-life                            counter-strike 1.6                            quake                            quake ii                            quake iii arena                            return to castle wolfenstein                            command & conquer: red alert 2                            grand theft auto iii                            the simpsons: hit & run                            need for speed: most wanted                            lego island                            diablo                            minecraft 1.8.8                            marble blast gold                            the binding of isaac: repentance+                                           ",
+      "elementCount": 329,
+      "visibleCount": 245,
+      "marksText": "steam\nvalve · desktop client · 2003\n24 games in the archive\nstore\n12:00\nlibrary\n24 games\nall games\n24\nready to play\n0\nsoundtracks\n0\ncyan accent\n24 games in the archive\ncharcoal-blue client · 2003\nstore\nvalve\nlibrary\ngames\ncommunity\nhub\nsearch\nlibrary\nlibrary\nall games · 24\nfreeciv\npc\nwolfenstein 3d\npc\ndoom\npc\nprince of persia\npc\ndune ii: the building\npc\nthe secret of monkey i\npc\nday of the tentacle\npc\nduke nukem 3d\npc\nwarcraft ii: tides of\npc\nhalf-life\npc\ncounter-strike 1.6\npc\nquake\npc\nquake ii\npc\nquake iii arena\npc\nreturn to castle wolfe\npc\ncommand & conquer: red\npc\ngrand theft auto iii\npc\nthe simpsons: hit & ru\npc\nneed for speed: most w\npc\nlego island\npc\ndiablo\npc\nminecraft 1.8.8\npc\nmarble blast gold\npc\nthe binding of isaac:\npc\nstore · library · community\n24 games\n\nf1 store · f2 library · f3 community · f4 search · arrows select · enter open · esc back tv-os console-env env-steam stm-room stm-grid stm-ambient-glow stm-frame stm-top stm-brand stm-mark stm-wordmark stm-top-side stm-status stm-clock-side env-store env-clock stm-body stm-menu stm-menu-head stm-menu-title stm-menu-count stm-side-list stm-side-row stm-cyan-panel stm-cyan-title stm-cyan-note stm-menu-foot stm-fine stm-main stm-tile-row stm-menu-btn stm-top-btn is-on stm-icon stm-menu-copy env-search stm-library stm-library-head stm-library-title stm-library-sort stm-list stm-row stm-game is-selected stm-row-icon stm-row-name stm-row-ext stm-library-foot stm-library-note stm-library-count stm-cursor env-hint ck                                                                         open the store            steam library sidebar                steam library filters                                                    steam desktop navigation                                                                                                                steam library                steam game list        freeciv                            wolfenstein 3d                            doom                            prince of persia                            dune ii: the building of a dynasty                            the secret of monkey island                            day of the tentacle                            duke nukem 3d                            warcraft ii: tides of darkness                            half-life                            counter-strike 1.6                            quake                            quake ii                            quake iii arena                            return to castle wolfenstein                            command & conquer: red alert 2                            grand theft auto iii                            the simpsons: hit & run                            need for speed: most wanted                            lego island                            diablo                            minecraft 1.8.8                            marble blast gold                            the binding of isaac: repentance+                                               ",
       "classes": [
         "tv-os",
         "console-env",
@@ -496,6 +491,7 @@
         "stm-library-foot",
         "stm-library-note",
         "stm-library-count",
+        "stm-cursor",
         "env-hint",
         "ck"
       ],
@@ -554,7 +550,7 @@
         "palette": [
           {
             "hex": "#f2f5f8",
-            "count": 248
+            "count": 247
           },
           {
             "hex": "#c7d5e0",
@@ -562,7 +558,7 @@
           },
           {
             "hex": "#3ad8e8",
-            "count": 65
+            "count": 68
           },
           {
             "hex": "#2a475e",
@@ -586,7 +582,7 @@
           },
           {
             "hex": "#ffffff",
-            "count": 8
+            "count": 9
           },
           {
             "hex": "#9ff4fb",
@@ -654,7 +650,7 @@
         "svgCount": 29,
         "imgCount": 5,
         "canvasCount": 0,
-        "iconMarks": 56,
+        "iconMarks": 57,
         "logoMarks": 2,
         "emojis": 0,
         "glowMarks": 1
@@ -686,7 +682,7 @@
         "clockText": true
       },
       "css": {
-        "rulesMatched": 207,
+        "rulesMatched": 208,
         "transitionRules": 17,
         "animationRules": 3,
         "animationNames": [
@@ -706,7 +702,7 @@
         "filterRules": 1,
         "transformRules": 0,
         "zIndexRules": 9,
-        "responsiveRules": 61,
+        "responsiveRules": 62,
         "reducedMotionRules": 6,
         "fontDeclaredFamilies": [
           "inherit",
@@ -748,9 +744,9 @@
         "height": 844
       },
       "view": "os|24",
-      "elementCount": 328,
-      "visibleCount": 234,
-      "marksText": "steam\nvalve · desktop client · 2003\n24 games in the archive\nstore\n12:00\nlibrary\n0 games\nall games\n0\nready to play\n0\nsoundtracks\n0\nstore\nlibrary\ncommunity\nsearch\nlibrary\nall games · 0\nfreeciv\nready\nwolfenstein 3d\nready\ndoom\nready\nprince of persia\nready\ndune ii: the building\nready\nthe secret of monkey i\nready\nday of the tentacle\nready\nduke nukem 3d\nready\nwarcraft ii: tides of\nready\nhalf-life\nready\ncounter-strike 1.6\nready\nquake\nready\nquake ii\nready\nquake iii arena\nready\nreturn to castle wolfe\nready\ncommand & conquer: red\nready\ngrand theft auto iii\nready\nthe simpsons: hit & ru\nready\nneed for speed: most w\nready\nlego island\nready\ndiablo\nready\nminecraft 1.8.8\nready\nmarble blast gold\nready\nthe binding of isaac:\nready\nstore · library · community\n0 games tv-os console-env env-steam stm-room stm-grid stm-ambient-glow stm-frame stm-top stm-brand stm-mark stm-wordmark stm-top-side stm-status stm-clock-side env-store env-clock stm-body stm-menu stm-menu-head stm-menu-title stm-menu-count stm-side-list stm-side-row stm-main stm-tile-row stm-menu-btn stm-top-btn is-on stm-icon stm-menu-copy env-search stm-library stm-library-head stm-library-title stm-library-sort stm-list stm-row stm-game is-selected stm-row-icon stm-row-name stm-row-ext stm-library-foot stm-library-note stm-library-count ck                                                                         open the store            steam library sidebar                steam library filters                                steam desktop navigation                                                                                                steam library                steam game list        freeciv                            wolfenstein 3d                            doom                            prince of persia                            dune ii: the building of a dynasty                            the secret of monkey island                            day of the tentacle                            duke nukem 3d                            warcraft ii: tides of darkness                            half-life                            counter-strike 1.6                            quake                            quake ii                            quake iii arena                            return to castle wolfenstein                            command & conquer: red alert 2                            grand theft auto iii                            the simpsons: hit & run                            need for speed: most wanted                            lego island                            diablo                            minecraft 1.8.8                            marble blast gold                            the binding of isaac: repentance+                                       ",
+      "elementCount": 329,
+      "visibleCount": 235,
+      "marksText": "steam\nvalve · desktop client · 2003\n24 games in the archive\nstore\n12:00\nlibrary\n24 games\nall games\n24\nready to play\n0\nsoundtracks\n0\nstore\nlibrary\ncommunity\nsearch\nlibrary\nall games · 24\nfreeciv\npc\nwolfenstein 3d\npc\ndoom\npc\nprince of persia\npc\ndune ii: the building\npc\nthe secret of monkey i\npc\nday of the tentacle\npc\nduke nukem 3d\npc\nwarcraft ii: tides of\npc\nhalf-life\npc\ncounter-strike 1.6\npc\nquake\npc\nquake ii\npc\nquake iii arena\npc\nreturn to castle wolfe\npc\ncommand & conquer: red\npc\ngrand theft auto iii\npc\nthe simpsons: hit & ru\npc\nneed for speed: most w\npc\nlego island\npc\ndiablo\npc\nminecraft 1.8.8\npc\nmarble blast gold\npc\nthe binding of isaac:\npc\nstore · library · community\n24 games tv-os console-env env-steam stm-room stm-grid stm-ambient-glow stm-frame stm-top stm-brand stm-mark stm-wordmark stm-top-side stm-status stm-clock-side env-store env-clock stm-body stm-menu stm-menu-head stm-menu-title stm-menu-count stm-side-list stm-side-row stm-main stm-tile-row stm-menu-btn stm-top-btn is-on stm-icon stm-menu-copy env-search stm-library stm-library-head stm-library-title stm-library-sort stm-list stm-row stm-game is-selected stm-row-icon stm-row-name stm-row-ext stm-library-foot stm-library-note stm-library-count stm-cursor ck                                                                         open the store            steam library sidebar                steam library filters                                steam desktop navigation                                                                                                steam library                steam game list        freeciv                            wolfenstein 3d                            doom                            prince of persia                            dune ii: the building of a dynasty                            the secret of monkey island                            day of the tentacle                            duke nukem 3d                            warcraft ii: tides of darkness                            half-life                            counter-strike 1.6                            quake                            quake ii                            quake iii arena                            return to castle wolfenstein                            command & conquer: red alert 2                            grand theft auto iii                            the simpsons: hit & run                            need for speed: most wanted                            lego island                            diablo                            minecraft 1.8.8                            marble blast gold                            the binding of isaac: repentance+                                           ",
       "classes": [
         "tv-os",
         "console-env",
@@ -797,6 +793,7 @@
         "stm-library-foot",
         "stm-library-note",
         "stm-library-count",
+        "stm-cursor",
         "ck"
       ],
       "fonts": {
@@ -854,7 +851,7 @@
         "palette": [
           {
             "hex": "#f2f5f8",
-            "count": 248
+            "count": 247
           },
           {
             "hex": "#c7d5e0",
@@ -862,7 +859,7 @@
           },
           {
             "hex": "#3ad8e8",
-            "count": 64
+            "count": 67
           },
           {
             "hex": "#2a475e",
@@ -877,12 +874,12 @@
             "count": 11
           },
           {
-            "hex": "#06222a",
+            "hex": "#ffffff",
             "count": 9
           },
           {
-            "hex": "#ffffff",
-            "count": 8
+            "hex": "#06222a",
+            "count": 9
           },
           {
             "hex": "#9ff4fb",
@@ -954,7 +951,7 @@
         "svgCount": 29,
         "imgCount": 5,
         "canvasCount": 0,
-        "iconMarks": 56,
+        "iconMarks": 57,
         "logoMarks": 2,
         "emojis": 0,
         "glowMarks": 1
@@ -986,7 +983,7 @@
         "clockText": true
       },
       "css": {
-        "rulesMatched": 169,
+        "rulesMatched": 170,
         "transitionRules": 17,
         "animationRules": 3,
         "animationNames": [
@@ -1006,7 +1003,7 @@
         "filterRules": 1,
         "transformRules": 0,
         "zIndexRules": 7,
-        "responsiveRules": 50,
+        "responsiveRules": 51,
         "reducedMotionRules": 6,
         "fontDeclaredFamilies": [
           "inherit",
@@ -1047,21 +1044,21 @@
   "reference_drift": {
     "desktop": {
       "status": "layout_drift",
-      "difference_score": 69.0715,
-      "layout_score": 9.7725,
-      "color_score": 59.299,
-      "layout_pixels": 100070,
-      "color_pixels": 607222
+      "difference_score": 68.6243,
+      "layout_score": 9.3297,
+      "color_score": 59.2946,
+      "layout_pixels": 95536,
+      "color_pixels": 607177
     },
     "mobile": {
       "status": "layout_drift",
-      "difference_score": 80.1601,
-      "layout_score": 21.6779,
-      "color_score": 58.4822,
-      "layout_pixels": 71355,
-      "color_pixels": 192500
+      "difference_score": 79.7524,
+      "layout_score": 20.6763,
+      "color_score": 59.0761,
+      "layout_pixels": 68058,
+      "color_pixels": 194455
     },
-    "before_after_similarity": 0.6135
+    "before_after_similarity": 0.6051
   },
   "interactions": {
     "desktop": {
@@ -1070,21 +1067,21 @@
       "viewport": "desktop",
       "width": 1280,
       "height": 800,
-      "ok": false,
+      "ok": true,
       "checks": {
         "homeMounted": true,
-        "honestState": false,
+        "honestState": true,
         "buttonsLabelled": true,
         "minTarget44": true,
         "noOverflow": true,
         "noOffscreen": true,
         "noClippedText": true,
         "pointerCommands": true,
-        "keyboardNavigation": false,
-        "confirmAction": false,
-        "searchOverlay": false,
-        "searchShowsEmpty": false,
-        "reducedMotion": false,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
         "noErrors": true
       },
       "buttons": [
@@ -1299,33 +1296,26 @@
         "clipped": []
       },
       "statuses": [
-        "24 GAMES IN THE ARCHIVE",
+        "STEAM · STORE",
         "STEAM · LIBRARY",
         "STEAM · COMMUNITY"
       ],
       "activeSequence": [
         0,
-        0,
+        1,
         0
       ],
       "errors": [],
-      "failures": [
-        "honestState: expected NO GAMES IN YOUR LIBRARY YET in the rendered home\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"no games in your library yet\"\u001b[39m\nReceived string:    \u001b[31m\"steam\u001b[39m\n\u001b[31mvalve · desktop client · 2003\u001b[39m\n\u001b[31m24 games in the archive\u001b[39m\n\u001b[31mstore\u001b[39m\n\u001b[31m00:28\u001b[39m\n\u001b[31mlibrary\u001b[39m\n\u001b[31m0 games\u001b[39m\n\u001b[31mall games\u001b[39m\n\u001b[31m0\u001b[39m\n\u001b[31mready to play\u001b[39m\n\u001b[31m0\u001b[39m\n\u001b[31msoundtracks\u001b[39m\n\u001b[31m0\u001b[39m\n\u001b[31mcyan accent\u001b[39m\n\u001b[31m0 games · 0 ready · 0 favourites\u001b[39m\n\u001b[31mcharcoal-blue client · 2003\u001b[39m\n\u001b[31mstore\u001b[39m\n\u001b[31mvalve\u001b[39m\n\u001b[31mlibrary\u001b[39m\n\u001b[31mgames\u001b[39m\n\u001b[31mcommunity\u001b[39m\n\u001b[31mhub\u001b[39m\n\u001b[31msearch\u001b[39m\n\u001b[31mlibrary\u001b[39m\n\u001b[31mlibrary\u001b[39m\n\u001b[31mall games · 0\u001b[39m\n\u001b[31mfreeciv\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mwolfenstein 3d\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mdoom\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mprince of persia\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mdune ii: the building\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mthe secret of monkey i\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mday of the tentacle\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mduke nukem 3d\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mwarcraft ii: tides of\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mhalf-life\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mcounter-strike 1.6\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mquake\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mquake ii\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mquake iii arena\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mreturn to castle wolfe\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mcommand & conquer: red\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mgrand theft auto iii\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mthe simpsons: hit & ru\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mneed for speed: most w\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mlego island\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mdiablo\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mminecraft 1.8.8\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mmarble blast gold\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mthe binding of isaac:\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mstore · library · community\u001b[39m\n\u001b[31m0 games·\u001b[39m\n\u001b[31mf1 store · f2 library · f3 community · f4 search · arrows select · enter open · esc back\"\u001b[39m",
-        "keyboardNavigation: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
-        "confirmAction: \u001b[31mTimed out 10000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.ck-toast')\nExpected: visible\nReceived: hidden\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ck-toast')\u001b[22m\n\u001b[2m    14 × locator resolved to <div hidden=\"\" role=\"status\" class=\"ck-toast\"></div>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
-        "searchOverlay: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.env-steam .stm-menu-btn[data-kit=\"search\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-menu=\"3\" data-kit=\"search\" aria-pressed=\"false\" class=\"stm-menu-btn stm-top-btn env-search\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <section class=\"ck-details\" aria-label=\"Game details\">…</section> from <div class=\"ck\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <section class=\"ck-details\" aria-label=\"Game details\">…</section> from <div class=\"ck\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    196 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m        - element is visible, enabled and stable\u001b[22m\n\u001b[2m        - scrolling into view if needed\u001b[22m\n\u001b[2m        - done scrolling\u001b[22m\n\u001b[2m        - <section class=\"ck-details\" aria-label=\"Game details\">…</section> from <div class=\"ck\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m      - retrying click action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n",
-        "searchShowsEmpty: expect.toBeVisible: Target page, context or browser has been closed",
-        "reducedMotion: locator.click: Target page, context or browser has been closed"
-      ],
+      "failures": [],
       "interactions": {
         "commands": true,
-        "keyboardNavigation": false,
-        "confirmAction": false,
-        "searchOverlay": false,
-        "searchShowsEmpty": false,
-        "reducedMotion": false
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
       },
-      "checked_at": "2026-12-21T00:30:40.080Z"
+      "checked_at": "2026-12-21T00:43:27.459Z"
     },
     "mobile": {
       "console": "steam",
@@ -1333,21 +1323,21 @@
       "viewport": "mobile",
       "width": 390,
       "height": 844,
-      "ok": false,
+      "ok": true,
       "checks": {
         "homeMounted": true,
-        "honestState": false,
+        "honestState": true,
         "buttonsLabelled": true,
-        "minTarget44": false,
+        "minTarget44": true,
         "noOverflow": true,
         "noOffscreen": true,
         "noClippedText": true,
         "pointerCommands": true,
-        "keyboardNavigation": false,
-        "confirmAction": false,
-        "searchOverlay": false,
-        "searchShowsEmpty": false,
-        "reducedMotion": false,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
         "noErrors": true
       },
       "buttons": [
@@ -1389,168 +1379,168 @@
         {
           "label": "Freeciv",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Wolfenstein 3D",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Doom",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Prince of Persia",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Dune II: The Building of a Dynasty",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "The Secret of Monkey Island",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Day of the Tentacle",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Duke Nukem 3D",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Warcraft II: Tides of Darkness",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Half-Life",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Counter-Strike 1.6",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Quake",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Quake II",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Quake III Arena",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Return to Castle Wolfenstein",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Command & Conquer: Red Alert 2",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Grand Theft Auto III",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "The Simpsons: Hit & Run",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Need for Speed: Most Wanted",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "LEGO Island",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Diablo",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Minecraft 1.8.8",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "Marble Blast Gold",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         },
         {
           "label": "The Binding of Isaac: Repentance+",
           "width": 334,
-          "height": 40,
+          "height": 44,
           "left": 28,
           "right": 362
         }
@@ -1562,49 +1552,41 @@
         "clipped": []
       },
       "statuses": [
-        "24 GAMES IN THE ARCHIVE",
+        "STEAM · STORE",
         "STEAM · LIBRARY",
         "STEAM · COMMUNITY"
       ],
       "activeSequence": [
         0,
-        0,
+        1,
         0
       ],
       "errors": [],
-      "failures": [
-        "honestState: expected NO GAMES IN YOUR LIBRARY YET in the rendered home\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"no games in your library yet\"\u001b[39m\nReceived string:    \u001b[31m\"steam\u001b[39m\n\u001b[31mvalve · desktop client · 2003\u001b[39m\n\u001b[31m24 games in the archive\u001b[39m\n\u001b[31mstore\u001b[39m\n\u001b[31m00:30\u001b[39m\n\u001b[31mlibrary\u001b[39m\n\u001b[31m0 games\u001b[39m\n\u001b[31mall games\u001b[39m\n\u001b[31m0\u001b[39m\n\u001b[31mready to play\u001b[39m\n\u001b[31m0\u001b[39m\n\u001b[31msoundtracks\u001b[39m\n\u001b[31m0\u001b[39m\n\u001b[31mstore\u001b[39m\n\u001b[31mlibrary\u001b[39m\n\u001b[31mcommunity\u001b[39m\n\u001b[31msearch\u001b[39m\n\u001b[31mlibrary\u001b[39m\n\u001b[31mall games · 0\u001b[39m\n\u001b[31mfreeciv\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mwolfenstein 3d\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mdoom\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mprince of persia\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mdune ii: the building\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mthe secret of monkey i\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mday of the tentacle\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mduke nukem 3d\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mwarcraft ii: tides of\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mhalf-life\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mcounter-strike 1.6\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mquake\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mquake ii\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mquake iii arena\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mreturn to castle wolfe\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mcommand & conquer: red\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mgrand theft auto iii\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mthe simpsons: hit & ru\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mneed for speed: most w\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mlego island\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mdiablo\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mminecraft 1.8.8\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mmarble blast gold\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mthe binding of isaac:\u001b[39m\n\u001b[31mready\u001b[39m\n\u001b[31mstore · library · community\u001b[39m\n\u001b[31m0 games\"\u001b[39m",
-        "minTarget44: Open the store:52.1x44, STORE:85.5x48, LIBRARY:85.5x48, COMMUNITY:85.5x48, SEARCH:85.5x48, Freeciv:334x40, Wolfenstein 3D:334x40, Doom:334x40, Prince of Persia:334x40, Dune II: The Building of a Dynasty:334x40, The Secret of Monkey Island:334x40, Day of the Tentacle:334x40, Duke Nukem 3D:334x40, Warcraft II: Tides of Darkness:334x40, Half-Life:334x40, Counter-Strike 1.6:334x40, Quake:334x40, Quake II:334x40, Quake III Arena:334x40, Return to Castle Wolfenstein:334x40, Command & Conquer: Red Alert 2:334x40, Grand Theft Auto III:334x40, The Simpsons: Hit & Run:334x40, Need for Speed: Most Wanted:334x40, LEGO Island:334x40, Diablo:334x40, Minecraft 1.8.8:334x40, Marble Blast Gold:334x40, The Binding of Isaac: Repentance+:334x40\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
-        "keyboardNavigation: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
-        "confirmAction: \u001b[31mTimed out 10000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.ck-toast')\nExpected: visible\nReceived: hidden\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ck-toast')\u001b[22m\n\u001b[2m    14 × locator resolved to <div hidden=\"\" role=\"status\" class=\"ck-toast\"></div>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
-        "searchOverlay: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.env-steam .stm-menu-btn[data-kit=\"search\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-menu=\"3\" data-kit=\"search\" aria-pressed=\"false\" class=\"stm-menu-btn stm-top-btn env-search\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <section class=\"ck-details\" aria-label=\"Game details\">…</section> from <div class=\"ck\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <section class=\"ck-details\" aria-label=\"Game details\">…</section> from <div class=\"ck\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    196 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m        - element is visible, enabled and stable\u001b[22m\n\u001b[2m        - scrolling into view if needed\u001b[22m\n\u001b[2m        - done scrolling\u001b[22m\n\u001b[2m        - <section class=\"ck-details\" aria-label=\"Game details\">…</section> from <div class=\"ck\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m      - retrying click action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n",
-        "searchShowsEmpty: expect.toBeVisible: Target page, context or browser has been closed",
-        "reducedMotion: locator.click: Target page, context or browser has been closed"
-      ],
+      "failures": [],
       "interactions": {
         "commands": true,
-        "keyboardNavigation": false,
-        "confirmAction": false,
-        "searchOverlay": false,
-        "searchShowsEmpty": false,
-        "reducedMotion": false
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
       },
-      "checked_at": "2026-12-21T00:32:41.099Z"
+      "checked_at": "2026-12-21T00:43:33.820Z"
     }
   },
   "targets": {
     "aaa_at_least_8_5": true,
     "authenticity_at_least_8_5": true,
-    "functional_fidelity_at_least_8_5": false,
+    "functional_fidelity_at_least_8_5": true,
     "animation_at_least_8": true,
     "lighting_at_least_8": true,
     "material_at_least_8": true,
-    "zero_layout_overflow": false,
-    "zero_unusable_mobile_controls": false,
-    "zero_console_network_errors": false,
-    "interactions_ok": false
+    "zero_layout_overflow": true,
+    "zero_unusable_mobile_controls": true,
+    "zero_console_network_errors": true,
+    "interactions_ok": true
   },
-  "ok": false,
+  "ok": true,
   "images": {
     "before_desktop": "docs/console-aaa-transformation/steam/before-desktop.png",
     "after_desktop": "docs/console-aaa-transformation/steam/after-desktop.png",
