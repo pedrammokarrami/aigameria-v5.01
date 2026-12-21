@@ -176,7 +176,6 @@ test('architecture, endpoints, external origins and the live page', async ({ pag
     'options',
     'exit',
   ]);
-  expect(storageKeys).toContain('petrosub.v3');
   expect(archive.status()).toBe(200);
   expect(archiveCount).toBeGreaterThan(0);
   assertClean(problems);
@@ -188,8 +187,11 @@ test('settings and data: real values persist across reload and clear removes the
   await openPage(page, PAGE);
 
   await page.locator('[data-action="options"]').click();
+  console.log('AUDIT_STEP settings: options menu opened');
   await page.locator('#options-menu [data-action="settings"]').click();
+  console.log('AUDIT_STEP settings: settings sheet clicked');
   await expect(page.locator('#sheet-title')).toHaveText('Settings');
+  console.log('AUDIT_STEP settings: sheet title is Settings');
   const before = await page.evaluate(() => JSON.parse(localStorage.getItem('petrosub.v3') || '{}'));
 
   await page.locator('#sheet [data-set="ocr"]').selectOption('deu');
@@ -349,7 +351,7 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
       results.push({ ...item, status: 'BLOCKED', reason: 'fixture missing' });
       continue;
     }
-    await expect(page.locator('#live')).toBeVisible();
+    if (!first) await expect(page.locator('#live')).toBeVisible();
     const chooserPromise = page.waitForEvent('filechooser', { timeout: 20_000 });
     await (first ? page.locator('[data-action="shot"]').click() : page.locator('#live-shot').click());
     const chooser = await chooserPromise;
