@@ -1,13 +1,10 @@
 {
   "checked_at": "2026-12-21",
-  "checked_at_iso": "2026-12-21T10:27:05.763Z",
+  "checked_at_iso": "2026-12-21T11:09:09.849Z",
   "archive_source": "https://raw.githubusercontent.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/main/api/v1/",
   "archive_live": true,
-  "status": "FAIL",
-  "errors": [
-    "game seedbed: invalid original_release_year",
-    "the same URL https://www.lemon-web.net/applications/lemon-web-games is attached to minecraft-1-8-8 and resident-evil-1996 and resident-evil-2 and resident-evil-3-nemesis"
-  ],
+  "status": "PASS",
+  "errors": [],
   "warnings": [
     "game cyberpunk-2077 web_ports[0]: UNAVAILABLE has no last_verified date",
     "game mario-kart-8 web_ports[0]: UNAVAILABLE has no last_verified date",
@@ -181,7 +178,42 @@
     }
   ],
   "duplicate_game_candidates": [],
-  "duplicate_url_candidates": [
+  "duplicate_url_candidates": [],
+  "shared_launcher_exceptions": [
+    {
+      "url": "https://x8bitrain.github.io/webxash",
+      "games": [
+        "counter-strike-1-6",
+        "half-life"
+      ],
+      "entries": [
+        {
+          "game": "half-life",
+          "field": "launch_url",
+          "index": 0,
+          "name": "WebXash (Xash3D-FWGS browser build)"
+        },
+        {
+          "game": "half-life",
+          "field": "source_url",
+          "index": 0,
+          "name": "WebXash (Xash3D-FWGS browser build)"
+        },
+        {
+          "game": "counter-strike-1-6",
+          "field": "launch_url",
+          "index": 1,
+          "name": "WebXash (browser GoldSrc build)"
+        },
+        {
+          "game": "counter-strike-1-6",
+          "field": "source_url",
+          "index": 1,
+          "name": "WebXash (browser GoldSrc build)"
+        }
+      ],
+      "exception": "WebXash is a shared GoldSrc browser launcher used by Half-Life and Counter-Strike 1.6."
+    },
     {
       "url": "https://www.lemon-web.net/applications/lemon-web-games",
       "games": [
@@ -239,43 +271,8 @@
           "index": 0,
           "name": "lemon-web.net"
         }
-      ]
-    }
-  ],
-  "shared_launcher_exceptions": [
-    {
-      "url": "https://x8bitrain.github.io/webxash",
-      "games": [
-        "counter-strike-1-6",
-        "half-life"
       ],
-      "entries": [
-        {
-          "game": "half-life",
-          "field": "launch_url",
-          "index": 0,
-          "name": "WebXash (Xash3D-FWGS browser build)"
-        },
-        {
-          "game": "half-life",
-          "field": "source_url",
-          "index": 0,
-          "name": "WebXash (Xash3D-FWGS browser build)"
-        },
-        {
-          "game": "counter-strike-1-6",
-          "field": "launch_url",
-          "index": 1,
-          "name": "WebXash (browser GoldSrc build)"
-        },
-        {
-          "game": "counter-strike-1-6",
-          "field": "source_url",
-          "index": 1,
-          "name": "WebXash (browser GoldSrc build)"
-        }
-      ],
-      "exception": "WebXash is a shared GoldSrc browser launcher used by Half-Life and Counter-Strike 1.6."
+      "exception": "Lemon Web is a shared browser launcher: each game opens the same page with its own #hash."
     }
   ],
   "near_duplicate_candidates": [

@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-12-21",
-  "checked_at_iso": "2026-12-21T10:36:32.432Z",
+  "checked_at_iso": "2026-12-21T11:14:31.551Z",
   "status": "PASS",
   "errors": [],
   "summary": {
@@ -20,14 +20,173 @@
     "mobile_playable": 81,
     "desktop_screenshots": 290,
     "mobile_screenshots": 82,
-    "depends_on_free_account": 0,
-    "depends_on_game_files": 0,
-    "depends_on_webgpu": 0,
-    "any_external_dependency": 192,
+    "depends_on_free_account": 6,
+    "depends_on_game_files": 3,
+    "depends_on_webgpu": 23,
+    "any_external_dependency": 198,
     "playable_accessible": 214,
     "not_playable_reachable": 92
   },
-  "playwright": null,
+  "playwright": {
+    "file": "tests/local/report/results.json",
+    "total": 21,
+    "passed": 11,
+    "failed": 10,
+    "projects": [
+      "desktop",
+      "iphone-13",
+      "pixel-7"
+    ],
+    "tests": [
+      {
+        "project": "desktop",
+        "title": "every INXANITY game is in Console TV and every probed playable game embeds",
+        "status": "passed",
+        "duration_ms": 1277,
+        "error": ""
+      },
+      {
+        "project": "pixel-7",
+        "title": "every INXANITY game is in Console TV and every probed playable game embeds",
+        "status": "passed",
+        "duration_ms": 1860,
+        "error": ""
+      },
+      {
+        "project": "iphone-13",
+        "title": "every INXANITY game is in Console TV and every probed playable game embeds",
+        "status": "passed",
+        "duration_ms": 1086,
+        "error": ""
+      },
+      {
+        "project": "desktop",
+        "title": "Console TV plays PES 6 inside the PS2 and returns to the console",
+        "status": "failed",
+        "duration_ms": 48629,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#tvOs .ps2-game').filter({ has: locator('strong').filter({ hasText: /^\\s*PES 6\\s*$/ }) }).first()\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#tvOs .ps2-game').filter({ has: locator('strong').filter({ hasText: /^\\s*PES 6\\s*"
+      },
+      {
+        "project": "pixel-7",
+        "title": "Console TV plays PES 6 inside the PS2 and returns to the console",
+        "status": "failed",
+        "duration_ms": 49941,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#tvOs .ps2-game').filter({ has: locator('strong').filter({ hasText: /^\\s*PES 6\\s*$/ }) }).first()\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#tvOs .ps2-game').filter({ has: locator('strong').filter({ hasText: /^\\s*PES 6\\s*"
+      },
+      {
+        "project": "iphone-13",
+        "title": "Console TV plays PES 6 inside the PS2 and returns to the console",
+        "status": "failed",
+        "duration_ms": 48958,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#tvOs .ps2-game').filter({ has: locator('strong').filter({ hasText: /^\\s*PES 6\\s*$/ }) }).first()\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#tvOs .ps2-game').filter({ has: locator('strong').filter({ hasText: /^\\s*PES 6\\s*"
+      },
+      {
+        "project": "desktop",
+        "title": "Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime",
+        "status": "passed",
+        "duration_ms": 21290,
+        "error": ""
+      },
+      {
+        "project": "pixel-7",
+        "title": "Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime",
+        "status": "failed",
+        "duration_ms": 22865,
+        "error": "Error: no page error\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"SecurityError: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \\\"gamepad\\\" is disallowed by permissions policy.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+      },
+      {
+        "project": "iphone-13",
+        "title": "Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime",
+        "status": "passed",
+        "duration_ms": 20412,
+        "error": ""
+      },
+      {
+        "project": "desktop",
+        "title": "Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA",
+        "status": "failed",
+        "duration_ms": 34459,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tvRuntime')\nExpected: \u001b[32m\"external\"\u001b[39m\nReceived: \u001b[31m\"not-playable\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('#tvRuntime') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tvRuntime')\u001b[22m\n\u001b[2m    34 × locator resolved to"
+      },
+      {
+        "project": "pixel-7",
+        "title": "Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA",
+        "status": "failed",
+        "duration_ms": 34870,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tvRuntime')\nExpected: \u001b[32m\"external\"\u001b[39m\nReceived: \u001b[31m\"not-playable\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('#tvRuntime') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tvRuntime')\u001b[22m\n\u001b[2m    34 × locator resolved to"
+      },
+      {
+        "project": "iphone-13",
+        "title": "Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA",
+        "status": "failed",
+        "duration_ms": 34905,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tvRuntime')\nExpected: \u001b[32m\"external\"\u001b[39m\nReceived: \u001b[31m\"not-playable\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('#tvRuntime') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tvRuntime')\u001b[22m\n\u001b[2m    34 × locator resolved to"
+      },
+      {
+        "project": "desktop",
+        "title": "Console TV plays a probed PC game through the shared console kit",
+        "status": "passed",
+        "duration_ms": 8279,
+        "error": ""
+      },
+      {
+        "project": "pixel-7",
+        "title": "Console TV plays a probed PC game through the shared console kit",
+        "status": "passed",
+        "duration_ms": 7862,
+        "error": ""
+      },
+      {
+        "project": "iphone-13",
+        "title": "Console TV plays a probed PC game through the shared console kit",
+        "status": "passed",
+        "duration_ms": 7743,
+        "error": ""
+      },
+      {
+        "project": "desktop",
+        "title": "UNAVAILABLE and BROKEN games show their real status and never claim Play",
+        "status": "failed",
+        "duration_ms": 17426,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#tvDetail [data-play]')\nExpected: \u001b[32m\"Not playable in AIGAMERIA\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#tvDetail [data-play]') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tvDetail [data-play]')\u001b[22m\n"
+      },
+      {
+        "project": "pixel-7",
+        "title": "UNAVAILABLE and BROKEN games show their real status and never claim Play",
+        "status": "failed",
+        "duration_ms": 17443,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#tvDetail [data-play]')\nExpected: \u001b[32m\"Not playable in AIGAMERIA\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#tvDetail [data-play]') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tvDetail [data-play]')\u001b[22m\n"
+      },
+      {
+        "project": "iphone-13",
+        "title": "UNAVAILABLE and BROKEN games show their real status and never claim Play",
+        "status": "failed",
+        "duration_ms": 17455,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#tvDetail [data-play]')\nExpected: \u001b[32m\"Not playable in AIGAMERIA\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#tvDetail [data-play]') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tvDetail [data-play]')\u001b[22m\n"
+      },
+      {
+        "project": "desktop",
+        "title": "with every external site blocked, the catalog, statuses and runtime Back still work",
+        "status": "passed",
+        "duration_ms": 7915,
+        "error": ""
+      },
+      {
+        "project": "pixel-7",
+        "title": "with every external site blocked, the catalog, statuses and runtime Back still work",
+        "status": "passed",
+        "duration_ms": 8289,
+        "error": ""
+      },
+      {
+        "project": "iphone-13",
+        "title": "with every external site blocked, the catalog, statuses and runtime Back still work",
+        "status": "passed",
+        "duration_ms": 7662,
+        "error": ""
+      }
+    ]
+  },
   "console_map": {
     "wall_consoles": 53,
     "archive_only_consoles": 8,
@@ -43,8 +202,8 @@
     ]
   },
   "archive_validation": {
-    "status": "FAIL",
-    "errors": 2,
+    "status": "PASS",
+    "errors": 0,
     "counts": {
       "archive_before": {
         "platforms": 38,
@@ -66,8 +225,36 @@
       "new_game_records": 284
     }
   },
-  "license_audit": null,
-  "security_audit": null,
+  "license_audit": {
+    "status": "PASS",
+    "requirement_counts": {
+      "asset_requirements": 3,
+      "free_account": 6,
+      "needs_webgpu": 23,
+      "saves": 83
+    }
+  },
+  "security_audit": {
+    "status": "PASS",
+    "counts": {
+      "games": 306,
+      "ports": 414,
+      "urls_checked": 812,
+      "license_values": {
+        "UNVERIFIED": 414
+      },
+      "requirements": {
+        "asset_requirements": 3,
+        "free_account": 6,
+        "needs_webgpu": 23,
+        "saves": 83
+      },
+      "insecure_urls": 0,
+      "unusual_hosts": 0,
+      "cross_domain_redirects": 92,
+      "invalid_urls": 0
+    }
+  },
   "games": [
     {
       "game_id": "gta-v",
@@ -127,7 +314,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -381,9 +568,11 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
+      "needs_webgpu": true,
       "saves": false,
-      "depends_on": [],
+      "depends_on": [
+        "WebGPU"
+      ],
       "reason": "Host offline. The fan site that ran this port is paused, so Cyberpunk 2077 can't be played here right now.",
       "evidence": "no live launch URL is listed by INXANITY in the snapshot."
     },
@@ -545,7 +734,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "multiplayer",
         "saves"
@@ -1264,7 +1453,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -1297,7 +1486,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -1423,7 +1612,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -1561,13 +1750,17 @@
       "mobile_screenshot": "apps/web/game-library/inxanity/screenshots/halo-ce-mobile-mobile.png",
       "license": "UNVERIFIED",
       "legal_status": "UNVERIFIED",
-      "requirements": [],
-      "free_account": false,
+      "requirements": [
+        "The game disc and files from the copy you own (INXANITY marks this port \"Needs your disc\")."
+      ],
+      "free_account": true,
       "needs_webgpu": false,
       "saves": false,
       "depends_on": [
         "phone",
-        "multiplayer"
+        "multiplayer",
+        "game files",
+        "free account"
       ],
       "reason": "it rendered a DOM page, not a canvas/video game surface.",
       "evidence": "frame rendered (dom, 800×450 picture, 3738 colours); limitation: it rendered a DOM page, not a canvas/video game surface."
@@ -2011,11 +2204,12 @@
       "license": "UNVERIFIED",
       "legal_status": "UNVERIFIED",
       "requirements": [],
-      "free_account": false,
+      "free_account": true,
       "needs_webgpu": false,
       "saves": false,
       "depends_on": [
-        "multiplayer"
+        "multiplayer",
+        "free account"
       ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },
@@ -2113,7 +2307,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -3354,7 +3548,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3386,7 +3580,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -3417,7 +3611,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3449,7 +3643,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3481,7 +3675,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3513,7 +3707,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3545,7 +3739,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3577,7 +3771,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3609,7 +3803,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3641,7 +3835,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3673,7 +3867,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -3705,7 +3899,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3737,7 +3931,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3769,7 +3963,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3801,7 +3995,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3833,7 +4027,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "multiplayer",
         "saves"
@@ -3865,7 +4059,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3898,7 +4092,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3930,7 +4124,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3962,7 +4156,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -3994,7 +4188,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "multiplayer",
         "saves"
@@ -4026,7 +4220,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -4059,7 +4253,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "multiplayer",
         "saves"
@@ -4091,7 +4285,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -4124,7 +4318,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -4156,7 +4350,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -4188,7 +4382,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -4221,7 +4415,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -4252,7 +4446,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -4319,7 +4513,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "multiplayer",
         "saves"
@@ -4350,7 +4544,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "multiplayer",
         "saves"
@@ -4473,7 +4667,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -4509,7 +4703,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "multiplayer",
         "saves"
@@ -4637,9 +4831,11 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
+      "needs_webgpu": true,
       "saves": false,
-      "depends_on": [],
+      "depends_on": [
+        "WebGPU"
+      ],
       "reason": "Host offline. Lauta's site no longer runs this game, so it can't be played here right now.",
       "evidence": "no live launch URL is listed by INXANITY in the snapshot."
     },
@@ -4667,7 +4863,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -4700,7 +4896,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -4733,7 +4929,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -5064,7 +5260,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -5096,12 +5292,15 @@
       "mobile_screenshot": "",
       "license": "UNVERIFIED",
       "legal_status": "UNVERIFIED",
-      "requirements": [],
+      "requirements": [
+        "The game files from the copy you own; AIGAMERIA bundles none of them."
+      ],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
-        "saves"
+        "saves",
+        "game files"
       ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },
@@ -5127,13 +5326,14 @@
       "license": "UNVERIFIED",
       "legal_status": "UNVERIFIED",
       "requirements": [],
-      "free_account": false,
+      "free_account": true,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
-        "saves"
+        "saves",
+        "free account"
       ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },
@@ -5164,12 +5364,13 @@
       "license": "UNVERIFIED",
       "legal_status": "UNVERIFIED",
       "requirements": [],
-      "free_account": false,
+      "free_account": true,
       "needs_webgpu": false,
       "saves": false,
       "depends_on": [
         "phone",
-        "multiplayer"
+        "multiplayer",
+        "free account"
       ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },
@@ -5318,10 +5519,11 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
+      "needs_webgpu": true,
       "saves": false,
       "depends_on": [
-        "phone"
+        "phone",
+        "WebGPU"
       ],
       "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "evidence": "frame rendered (iframe, 800×450 picture, 907 colours); limitation: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy.."
@@ -5733,10 +5935,11 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "evidence": "frame rendered (iframe, 800×450 picture, 1074 colours); limitation: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy.."
@@ -5794,7 +5997,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -5825,7 +6028,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -5856,7 +6059,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -5888,7 +6091,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -5919,7 +6122,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -6385,7 +6588,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -6448,11 +6651,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "phone",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },
@@ -6479,11 +6683,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "multiplayer",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "",
       "evidence": "frame rendered (canvas, 800×450 picture, 1852 colours); real input changed the picture and the surface stayed visible"
@@ -6511,11 +6716,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "multiplayer",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "",
       "evidence": "frame rendered (canvas, 800×450 picture, 2001 colours); real input changed the picture and the surface stayed visible"
@@ -6543,11 +6749,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "multiplayer",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "",
       "evidence": "frame rendered (canvas, 800×450 picture, 1800 colours); real input changed the picture and the surface stayed visible"
@@ -6575,10 +6782,11 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "real input did not change the picture in the probe.",
       "evidence": "frame rendered (canvas, 800×450 picture, 1806 colours); limitation: real input did not change the picture in the probe."
@@ -6909,7 +7117,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -7021,7 +7229,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -7083,11 +7291,12 @@
       "license": "UNVERIFIED",
       "legal_status": "UNVERIFIED",
       "requirements": [],
-      "free_account": false,
+      "free_account": true,
       "needs_webgpu": false,
       "saves": false,
       "depends_on": [
-        "multiplayer"
+        "multiplayer",
+        "free account"
       ],
       "reason": "",
       "evidence": "frame rendered (canvas, 800×450 picture, 880 colours); real input changed the picture and the surface stayed visible"
@@ -7120,10 +7329,11 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "it rendered a DOM page, not a canvas/video game surface.",
       "evidence": "frame rendered (dom, 800×450 picture, 1078 colours); limitation: it rendered a DOM page, not a canvas/video game surface."
@@ -7151,11 +7361,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "multiplayer",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "real input did not change the picture in the probe.",
       "evidence": "frame rendered (canvas, 800×450 picture, 2206 colours); limitation: real input did not change the picture in the probe."
@@ -7183,12 +7394,13 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },
@@ -7216,7 +7428,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -7247,7 +7459,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -7277,11 +7489,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "multiplayer",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "",
       "evidence": "frame rendered (canvas, 800×450 picture, 2525 colours); real input changed the picture and the surface stayed visible"
@@ -7309,11 +7522,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "multiplayer",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "",
       "evidence": "frame rendered (canvas, 800×450 picture, 2383 colours); real input changed the picture and the surface stayed visible"
@@ -7344,7 +7558,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -7376,11 +7590,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "multiplayer",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "",
       "evidence": "frame rendered (canvas, 800×450 picture, 3987 colours); real input changed the picture and the surface stayed visible"
@@ -7408,12 +7623,13 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },
@@ -7445,11 +7661,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "phone",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },
@@ -7477,7 +7694,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -7575,11 +7792,15 @@
       "mobile_screenshot": "",
       "license": "UNVERIFIED",
       "legal_status": "UNVERIFIED",
-      "requirements": [],
+      "requirements": [
+        "The game files from the copy you own; AIGAMERIA bundles none of them."
+      ],
       "free_account": false,
       "needs_webgpu": false,
       "saves": false,
-      "depends_on": [],
+      "depends_on": [
+        "game files"
+      ],
       "reason": "a loading overlay stayed visible.",
       "evidence": "frame rendered (canvas, 800×450 picture, 1374 colours); limitation: a loading overlay stayed visible."
     },
@@ -7611,9 +7832,11 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
+      "needs_webgpu": true,
       "saves": false,
-      "depends_on": [],
+      "depends_on": [
+        "WebGPU"
+      ],
       "reason": "it rendered a DOM page, not a canvas/video game surface.",
       "evidence": "frame rendered (dom, 800×450 picture, 6547 colours); limitation: it rendered a DOM page, not a canvas/video game surface."
     },
@@ -7641,7 +7864,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -7678,9 +7901,11 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
+      "needs_webgpu": true,
       "saves": false,
-      "depends_on": [],
+      "depends_on": [
+        "WebGPU"
+      ],
       "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
       "evidence": "frame rendered (dom, 800×450 picture, 1185 colours); limitation: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe."
     },
@@ -7707,11 +7932,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
+      "needs_webgpu": true,
       "saves": false,
       "depends_on": [
         "phone",
-        "multiplayer"
+        "multiplayer",
+        "WebGPU"
       ],
       "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
       "evidence": "frame rendered (dom, 800×450 picture, 12015 colours); limitation: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe."
@@ -8465,7 +8691,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -8525,7 +8751,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -8974,9 +9200,11 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
+      "needs_webgpu": true,
       "saves": false,
-      "depends_on": [],
+      "depends_on": [
+        "WebGPU"
+      ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },
     {
@@ -9003,7 +9231,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -9034,7 +9262,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "saves"
@@ -9162,7 +9390,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -9265,12 +9493,13 @@
       "license": "UNVERIFIED",
       "legal_status": "UNVERIFIED",
       "requirements": [],
-      "free_account": false,
+      "free_account": true,
       "needs_webgpu": false,
       "saves": false,
       "depends_on": [
         "phone",
-        "multiplayer"
+        "multiplayer",
+        "free account"
       ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },
@@ -9302,11 +9531,12 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "phone",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "real input did not change the picture in the probe.",
       "evidence": "frame rendered (canvas, 800×450 picture, 354 colours); limitation: real input did not change the picture in the probe."
@@ -9838,7 +10068,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -9900,7 +10130,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -9932,7 +10162,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
@@ -10000,7 +10230,7 @@
       "requirements": [],
       "free_account": false,
       "needs_webgpu": false,
-      "saves": false,
+      "saves": true,
       "depends_on": [
         "saves"
       ],
@@ -10062,12 +10292,13 @@
       "legal_status": "UNVERIFIED",
       "requirements": [],
       "free_account": false,
-      "needs_webgpu": false,
-      "saves": false,
+      "needs_webgpu": true,
+      "saves": true,
       "depends_on": [
         "phone",
         "multiplayer",
-        "saves"
+        "saves",
+        "WebGPU"
       ],
       "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
     },

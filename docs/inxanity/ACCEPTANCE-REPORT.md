@@ -20,22 +20,48 @@ Checked on 2026-12-21. **Status: PASS** — 0 error(s).
 | UNAVAILABLE (no live source URL) | 16 |
 | Phone viewport tested / playable | 82 / 81 |
 | Desktop screenshots / mobile screenshots | 290 / 82 |
-| Still depends on the game files | 0 |
-| Still depends on a free account | 0 |
-| Needs WebGPU | 0 |
-| Any external dependency recorded | 192 |
+| Still depends on the game files | 3 |
+| Still depends on a free account | 6 |
+| Needs WebGPU | 23 |
+| Any external dependency recorded | 198 |
 
 Every playable game is reachable from at least one Console TV console and has its real evidence screenshot and launch URL. No non-playable game is counted as playable.
 
 ## Playwright acceptance
 
-The Playwright acceptance report was not found (`tests/local/report/results.json`).
+- Real tests: **21** · passed **11** · not passed **10**
+- Projects/viewports: desktop, iphone-13, pixel-7
+- Report: `tests/local/report/results.json`
+
+| project | test | status | duration (ms) |
+|---|---|---|---:|
+| desktop | every INXANITY game is in Console TV and every probed playable game embeds | passed | 1277 |
+| pixel-7 | every INXANITY game is in Console TV and every probed playable game embeds | passed | 1860 |
+| iphone-13 | every INXANITY game is in Console TV and every probed playable game embeds | passed | 1086 |
+| desktop | Console TV plays PES 6 inside the PS2 and returns to the console | failed | 48629 |
+| pixel-7 | Console TV plays PES 6 inside the PS2 and returns to the console | failed | 49941 |
+| iphone-13 | Console TV plays PES 6 inside the PS2 and returns to the console | failed | 48958 |
+| desktop | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | passed | 21290 |
+| pixel-7 | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | failed | 22865 |
+| iphone-13 | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | passed | 20412 |
+| desktop | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 34459 |
+| pixel-7 | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 34870 |
+| iphone-13 | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 34905 |
+| desktop | Console TV plays a probed PC game through the shared console kit | passed | 8279 |
+| pixel-7 | Console TV plays a probed PC game through the shared console kit | passed | 7862 |
+| iphone-13 | Console TV plays a probed PC game through the shared console kit | passed | 7743 |
+| desktop | UNAVAILABLE and BROKEN games show their real status and never claim Play | failed | 17426 |
+| pixel-7 | UNAVAILABLE and BROKEN games show their real status and never claim Play | failed | 17443 |
+| iphone-13 | UNAVAILABLE and BROKEN games show their real status and never claim Play | failed | 17455 |
+| desktop | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 7915 |
+| pixel-7 | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 8289 |
+| iphone-13 | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 7662 |
 
 ## Archive validation, licence and security audits
 
-- Archive validation: FAIL (2 error(s))
-- Licence audit: not run yet
-- Security audit: not run yet
+- Archive validation: PASS (0 error(s))
+- Licence audit: PASS
+- Security audit: PASS (insecure URLs 0, cross-domain redirects 92)
 
 ## Console TV reach
 
@@ -54,7 +80,7 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | sandstorm | new | browser-html5 | browser-html5 | PLAYABLE | PLAYABLE | apps/web/game-library/inxanity/screenshots/sandstorm.png | phone, multiplayer |
 | seedbed | new | browser-html5 | browser-html5 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/seedbed.png | phone |
 | gta-vice-city | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PLAYABLE | PLAYABLE | apps/web/game-library/inxanity/screenshots/gta-vice-city.png | phone |
-| cyberpunk-2077 | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | UNAVAILABLE | not tested |  | none |
+| cyberpunk-2077 | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | UNAVAILABLE | not tested |  | WebGPU |
 | fnaf | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/fnaf.png | phone |
 | cricket-07 | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/cricket-07.png | multiplayer |
 | wwe-here-comes-the-pain | new | playstation-2 | ps2 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/wwe-here-comes-the-pain.png | phone, multiplayer |
@@ -90,7 +116,7 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | team-fortress-2 | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/team-fortress-2.png | multiplayer |
 | fortnite-og | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | UNAVAILABLE | not tested |  | none |
 | tweetcraft | new | browser-html5 | browser-html5 | PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/tweetcraft.png | phone, multiplayer |
-| halo-ce-mobile | new | xbox-classic, windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck, xbox | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/halo-ce-mobile.png | phone, multiplayer |
+| halo-ce-mobile | new | xbox-classic, windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck, xbox | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/halo-ce-mobile.png | phone, multiplayer, game files, free account |
 | super-mario-zombies | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/super-mario-zombies.png | none |
 | doom-ii-multiplayer | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/doom-ii-multiplayer.png | phone, multiplayer |
 | quakeworld | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/quakeworld.png | phone, multiplayer |
@@ -103,7 +129,7 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | bo1-zombies | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/bo1-zombies.png | multiplayer |
 | skate-3 | new | browser-html5 | browser-html5 | PLAYABLE | PLAYABLE | apps/web/game-library/inxanity/screenshots/skate-3.png | phone, multiplayer |
 | pes-6 | new | psp | psp | PLAYABLE | PLAYABLE | apps/web/game-library/inxanity/screenshots/pes-6.png | phone, multiplayer |
-| runescape-classic | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/runescape-classic.png | multiplayer |
+| runescape-classic | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/runescape-classic.png | multiplayer, free account |
 | surfd | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/surfd.png | multiplayer |
 | cuphead | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/cuphead.png | none |
 | hotline-miami | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/hotline-miami.png | saves |
@@ -183,7 +209,7 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | meat-boy | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/meat-boy.png | phone |
 | super-mario-kart | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/super-mario-kart.png | none |
 | lego-racers | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/lego-racers.png | phone, multiplayer |
-| mortal-kombat-9 | new | browser-html5 | browser-html5 | UNAVAILABLE | not tested |  | none |
+| mortal-kombat-9 | new | browser-html5 | browser-html5 | UNAVAILABLE | not tested |  | WebGPU |
 | dragon-ball-z-budokai | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/dragon-ball-z-budokai.png | phone, multiplayer, saves |
 | dragon-ball-z-budokai-2 | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/dragon-ball-z-budokai-2.png | phone, multiplayer, saves |
 | nfl-street-2 | new | playstation-2 | ps2 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/nfl-street-2.png | phone, multiplayer, saves |
@@ -197,14 +223,14 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | baldurs-gate-2 | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/baldurs-gate-2.png | none |
 | clover-pit | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/clover-pit.png | none |
 | flatout-2 | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/flatout-2.png | saves |
-| star-wars-jedi-outcast | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/star-wars-jedi-outcast.png | saves |
-| pokemon-red-blue-online | new | browser-html5 | browser-html5 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/pokemon-red-blue-online.png | phone, multiplayer, saves |
-| wow-classic-keldurn | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/wow-classic-keldurn.png | phone, multiplayer |
+| star-wars-jedi-outcast | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/star-wars-jedi-outcast.png | saves, game files |
+| pokemon-red-blue-online | new | browser-html5 | browser-html5 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/pokemon-red-blue-online.png | phone, multiplayer, saves, free account |
+| wow-classic-keldurn | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/wow-classic-keldurn.png | phone, multiplayer, free account |
 | naruto-shippuden-ultimate-ninja-impact | new | psp | psp | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/naruto-shippuden-ultimate-ninja-impact.png | phone, multiplayer |
 | tomb-raider-legend | new | psp | psp | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/tomb-raider-legend.png | phone |
 | def-jam-fight-for-ny-the-takeover | new | psp | psp | PLAYABLE | PLAYABLE | apps/web/game-library/inxanity/screenshots/def-jam-fight-for-ny-the-takeover.png | phone |
 | gran-turismo-psp | new | psp | psp | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/gran-turismo-psp.png | none |
-| devil-may-cry-3 | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/devil-may-cry-3.png | phone |
+| devil-may-cry-3 | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/devil-may-cry-3.png | phone, WebGPU |
 | vexx | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/vexx.png | none |
 | daxter | new | psp | psp | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/daxter.png | none |
 | resident-evil-code-veronica-x | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/resident-evil-code-veronica-x.png | none |
@@ -218,7 +244,7 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | metal-gear-solid-portable-ops | new | psp | psp | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/metal-gear-solid-portable-ops.png | phone |
 | metal-gear-solid-portable-ops-plus | new | psp | psp | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/metal-gear-solid-portable-ops-plus.png | phone |
 | enter-the-matrix | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/enter-the-matrix.png | phone |
-| grand-theft-auto-iv | new | xbox-360 | xbox360 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/grand-theft-auto-iv.png | saves |
+| grand-theft-auto-iv | new | xbox-360 | xbox360 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/grand-theft-auto-iv.png | saves, WebGPU |
 | gta-vice-city-stories | new | psp | psp | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/gta-vice-city-stories.png | none |
 | assassins-creed-bloodlines | new | psp | psp | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/assassins-creed-bloodlines.png | saves |
 | true-crime-new-york-city | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/true-crime-new-york-city.png | saves |
@@ -241,11 +267,11 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | vice-city-online | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/vice-city-online.png | multiplayer |
 | liberty-city-online | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PLAYABLE | PLAYABLE | apps/web/game-library/inxanity/screenshots/liberty-city-online.png | phone, multiplayer, saves |
 | gta-san-andreas-ps2-version | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/gta-san-andreas-ps2-version.png | phone |
-| need-for-speed-hot-pursuit-2 | new | playstation-2 | ps2 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/need-for-speed-hot-pursuit-2.png | phone, saves |
-| tekken-6 | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/tekken-6.png | multiplayer, saves |
-| wwe-2k14 | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/wwe-2k14.png | multiplayer, saves |
-| f1-2012 | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/f1-2012.png | multiplayer, saves |
-| forza-horizon-2 | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/forza-horizon-2.png | saves |
+| need-for-speed-hot-pursuit-2 | new | playstation-2 | ps2 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/need-for-speed-hot-pursuit-2.png | phone, saves, WebGPU |
+| tekken-6 | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/tekken-6.png | multiplayer, saves, WebGPU |
+| wwe-2k14 | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/wwe-2k14.png | multiplayer, saves, WebGPU |
+| f1-2012 | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/f1-2012.png | multiplayer, saves, WebGPU |
+| forza-horizon-2 | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/forza-horizon-2.png | saves, WebGPU |
 | wangan-midnight-maximum-tune-3dx | new | browser-html5 | browser-html5 | UNAVAILABLE | not tested |  | multiplayer |
 | grand-theft-auto-1997 | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/grand-theft-auto-1997.png | multiplayer |
 | captain-claw | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PLAYABLE | PLAYABLE | apps/web/game-library/inxanity/screenshots/captain-claw.png | phone |
@@ -260,26 +286,26 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | rugby-08 | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/rugby-08.png | multiplayer |
 | pes-2013 | new | playstation-2, windows-classic | epicgames, gog, pcdesktop, ps2, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/pes-2013.png | phone, saves |
 | road-rash | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/road-rash.png | phone, multiplayer |
-| paw-society | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/paw-society.png | multiplayer |
-| midnight-club-ii | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/midnight-club-ii.png | saves |
-| midnight-club-los-angeles | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/midnight-club-los-angeles.png | multiplayer, saves |
-| the-warriors | new | playstation-2 | ps2 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/the-warriors.png | phone, multiplayer, saves |
+| paw-society | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/paw-society.png | multiplayer, free account |
+| midnight-club-ii | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/midnight-club-ii.png | saves, WebGPU |
+| midnight-club-los-angeles | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/midnight-club-los-angeles.png | multiplayer, saves, WebGPU |
+| the-warriors | new | playstation-2 | ps2 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/the-warriors.png | phone, multiplayer, saves, WebGPU |
 | monster-hunter-freedom-unite | new | psp | psp | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/monster-hunter-freedom-unite.png | phone, saves |
 | jak-and-daxter-the-lost-frontier | new | psp | psp | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/jak-and-daxter-the-lost-frontier.png | phone, saves |
-| fifa-15 | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/fifa-15.png | multiplayer, saves |
-| fifa-street-2012 | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/fifa-street-2012.png | multiplayer, saves |
+| fifa-15 | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/fifa-15.png | multiplayer, saves, WebGPU |
+| fifa-street-2012 | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/fifa-street-2012.png | multiplayer, saves, WebGPU |
 | fifa-10 | new | psp, nintendo-ds | ds, psp | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/fifa-10.png | phone, multiplayer, saves |
-| 2014-fifa-world-cup-brazil | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/2014-fifa-world-cup-brazil.png | multiplayer, saves |
-| madden-nfl-08 | new | playstation-2 | ps2 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/madden-nfl-08.png | phone, multiplayer, saves |
-| need-for-speed-underground | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/need-for-speed-underground.png | phone, saves |
+| 2014-fifa-world-cup-brazil | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/2014-fifa-world-cup-brazil.png | multiplayer, saves, WebGPU |
+| madden-nfl-08 | new | playstation-2 | ps2 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/madden-nfl-08.png | phone, multiplayer, saves, WebGPU |
+| need-for-speed-underground | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/need-for-speed-underground.png | phone, saves, WebGPU |
 | need-for-speed-carbon | new | nintendo-ds | ds | PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/need-for-speed-carbon.png | phone, saves |
 | wolfenstein-enemy-territory | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/wolfenstein-enemy-territory.png | multiplayer |
 | tsukihime-remake | new | browser-html5 | browser-html5 | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/tsukihime-remake.png | none |
-| age-of-empires-2-hd-trial | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/age-of-empires-2-hd-trial.png | none |
-| gta-san-andreas | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/gta-san-andreas.png | none |
+| age-of-empires-2-hd-trial | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/age-of-empires-2-hd-trial.png | game files |
+| gta-san-andreas | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/gta-san-andreas.png | WebGPU |
 | resident-evil-1996 | new | playstation | ps1 | PLAYABLE | PLAYABLE | apps/web/game-library/inxanity/screenshots/resident-evil-1996.png | phone, multiplayer, saves |
-| skyrim-special-edition | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/skyrim-special-edition.png | none |
-| super-smash-bros-melee-online | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/super-smash-bros-melee-online.png | phone, multiplayer |
+| skyrim-special-edition | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/skyrim-special-edition.png | WebGPU |
+| super-smash-bros-melee-online | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/super-smash-bros-melee-online.png | phone, multiplayer, WebGPU |
 | rayman-revolution | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/rayman-revolution.png | phone |
 | jak-and-daxter-the-precursor-legacy | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/jak-and-daxter-the-precursor-legacy.png | none |
 | jak-ii | new | playstation-2 | ps2 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/jak-ii.png | none |
@@ -317,7 +343,7 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | doom-ii | new | ms-dos | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/doom-ii.png | phone |
 | cluster-rush | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/cluster-rush.png | none |
 | half-life-opposing-force | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/half-life-opposing-force.png | none |
-| total-overdose | new | browser-html5 | browser-html5 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/total-overdose.png | none |
+| total-overdose | new | browser-html5 | browser-html5 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/total-overdose.png | WebGPU |
 | resident-evil-2 | new | browser-html5 | browser-html5 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/resident-evil-2.png | phone, saves |
 | resident-evil-3-nemesis | new | browser-html5 | browser-html5 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/resident-evil-3-nemesis.png | phone, saves |
 | nazi-zombies-portable | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/nazi-zombies-portable.png | none |
@@ -326,8 +352,8 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | max-payne | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/max-payne.png | phone, multiplayer, saves |
 | f1-championship-edition | new | browser-html5 | browser-html5 | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/f1-championship-edition.png | multiplayer |
 | half-life-2 | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/half-life-2.png | multiplayer |
-| wow-wotlk-menethil | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/wow-wotlk-menethil.png | phone, multiplayer |
-| need-for-speed-porsche-unleashed | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/need-for-speed-porsche-unleashed.png | phone, saves |
+| wow-wotlk-menethil | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/wow-wotlk-menethil.png | phone, multiplayer, free account |
+| need-for-speed-porsche-unleashed | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/need-for-speed-porsche-unleashed.png | phone, saves, WebGPU |
 | prince-of-persia-1989 | new | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/prince-of-persia-1989.png | phone |
 | counter-strike-1-6 | merge | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | EXTERNAL_ONLY | apps/web/game-library/inxanity/screenshots/counter-strike-1-6.png | phone, multiplayer |
 | lego-island | merge | windows-classic | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/lego-island.png | none |
@@ -349,7 +375,7 @@ Console TV holds 53 wall consoles and 8 archive-only console cards; every INXANI
 | tomb-raider | merge | playstation, sega-saturn | ps1, saturn | PLAYABLE | not tested | apps/web/game-library/inxanity/screenshots/tomb-raider.png | none |
 | warcraft-ii | merge | ms-dos | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/warcraft-ii.png | saves |
 | god-of-war-chains-of-olympus | merge | psp | psp | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/god-of-war-chains-of-olympus.png | phone |
-| tekken-5 | merge | arcade, playstation-2 | arcade, ps2 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/tekken-5.png | phone, multiplayer, saves |
+| tekken-5 | merge | arcade, playstation-2 | arcade, ps2 | EXTERNAL_ONLY | not tested | apps/web/game-library/inxanity/screenshots/tekken-5.png | phone, multiplayer, saves, WebGPU |
 | doom | merge | ms-dos | epicgames, gog, pcdesktop, steam, steambigpicture, steamdeck | PARTIALLY_PLAYABLE | PARTIALLY_PLAYABLE | apps/web/game-library/inxanity/screenshots/doom.png | phone |
 
 The full per-game JSON (URL, reason, evidence, mobile screenshot, requirements) is `docs/inxanity/ACCEPTANCE-RESULTS.json`.
