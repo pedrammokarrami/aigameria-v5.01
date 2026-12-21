@@ -148,65 +148,94 @@ export function readFrame(input, options = {}) {
  * failed frame can be inspected instead of guessed at.
  */
 export function readStructuredFrame(result, options = {}) {
-  const minLineConfidence = Number.isFinite(Number(options.minLineConfidence)) ? Number(options.minLineConfidence) : 50;
-  const minWordConfidence = Number.isFinite(Number(options.minWordConfidence)) ? Number(options.minWordConfidence) : 10;
+  const baseLine = Number.isFinite(Number(options.minLineConfidence)) ? Number(options.minLineConfidence) : 50;
+  const baseWord = Number.isFinite(Number(options.minWordConfidence)) ? Number(options.minWordConfidence) : 10;
   const uncertainConfidence = Number.isFinite(Number(options.uncertainConfidence))
     ? Number(options.uncertainConfidence)
     : 65;
   const sourceLines = Array.isArray(result.lines) ? result.lines : [];
-  const keptLines = [];
-  const diagnostics = {
-    totalLines: sourceLines.length,
-    kept: 0,
-    lowConfidence: 0,
-    noise: 0,
-    empty: 0,
-    minLineConfidence,
-    minWordConfidence,
-    lines: []
-  };
-  for (const line of sourceLines) {
-    const words = Array.isArray(line.words) ? line.words : [];
-    const goodWords = words.filter((word) => (Number(word.confidence) || 0) >= minWordConfidence);
-    const confidence = Number(line.confidence) || 0;
-    const text = normalizeLine(
-      words.length ? goodWords.map((word) => word.text).join(' ') : String(line.text ?? '')
-    );
-    let kept = false;
-    let reason = 'kept';
-    if (confidence < minLineConfidence) {
-      reason = 'low-confidence';
-      diagnostics.lowConfidence += 1;
-    } else if (!text || isNoise(text) || (words.length > 0 && goodWords.length === 0)) {
-      reason = 'noise';
-      diagnostics.noise += 1;
-    } else {
-      kept = true;
-      diagnostics.kept += 1;
-      keptLines.push({ text, confidence, bbox: line.bbox || null });
+
+  const collect = (minLineConfidence, minWordConfidence) => {
+    const kept = [];
+    const diagnostics = {
+      totalLines: sourceLines.length,
+      kept: 0,
+      lowConfidence: 0,
+      noise: 0,
+      empty: 0,
+      minLineConfidence,
+      minWordConfidence,
+      lines: []
+    };
+    for (const line of sourceLines) {
+      const words = Array.isArray(line.words) ? line.words : [];
+      const goodWords = words.filter((word) => (Number(word.confidence) || 0) >= minWordConfidence);
+      const confidence = Number(line.confidence) || 0;
+      const text = normalizeLine(
+        words.length ? goodWords.map((word) => word.text).join(' ') : String(line.text ?? '')
+      );
+      const compact = text.replace(/\s+/g, '');
+      const alnum = compact.replace(/[^\p{L}\p{N}]/gu, '');
+      const letterRatio = compact.length ? alnum.length / compact.length : 0;
+      const shortSingle = words.length > 0 && words.length < 2 && text.length <= 3;
+      let keptLine = false;
+      let reason = 'kept';
+      if (confidence < minLineConfidence) {
+        reason = 'low-confidence';
+        diagnostics.lowConfidence += 1;
+      } else if (
+        !text ||
+        isNoise(text) ||
+        shortSingle ||
+        letterRatio < 0.5 ||
+        (words.length > 0 && goodWords.length === 0)
+      ) {
+        reason = 'noise';
+        diagnostics.noise += 1;
+      } else {
+        keptLine = true;
+        diagnostics.kept += 1;
+        kept.push({ text, confidence, bbox: line.bbox || null });
+      }
+      diagnostics.lines.push({
+        text: normalizeLine(line.text),
+        confidence: Math.round(confidence * 10) / 10,
+        words: words.length,
+        goodWords: goodWords.length,
+        letterRatio: Math.round(letterRatio * 100) / 100,
+        bbox: line.bbox || null,
+        kept: keptLine,
+        reason
+      });
     }
-    diagnostics.lines.push({
-      text: normalizeLine(line.text),
-      confidence: Math.round(confidence * 10) / 10,
-      words: words.length,
-      goodWords: goodWords.length,
-      bbox: line.bbox || null,
-      kept,
-      reason
-    });
+    const values = kept.map((line) => line.confidence);
+    diagnostics.averageConfidence = values.length
+      ? Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 10) / 10
+      : 0;
+    return { kept, diagnostics };
+  };
+
+  let pass = collect(baseLine, baseWord);
+  let relaxed = false;
+  const initialKept = pass.kept.length;
+  const onlyShort = pass.kept.length > 0 && pass.kept.every((line) => line.text.length <= 3);
+  if (pass.kept.length === 0 || onlyShort) {
+    const lower = collect(8, 5);
+    if (lower.kept.length > pass.kept.length) {
+      pass = { kept: lower.kept, diagnostics: lower.diagnostics };
+      relaxed = true;
+    }
   }
+  const keptLines = pass.kept;
   const lines = dedupe(mergeWrapped(keptLines.map((line) => line.text)), options);
   const cues = toCues(lines, options);
   const confidenceByText = new Map(keptLines.map((line) => [normalizeLine(line.text), line.confidence]));
   for (const cue of cues) {
     const values = cue.lines.map((line) => confidenceByText.get(normalizeLine(line)) ?? 0);
     cue.confidence = values.length ? Math.round(Math.min(...values) * 10) / 10 : 0;
-    cue.uncertain = cue.confidence < uncertainConfidence;
+    cue.uncertain = relaxed || cue.confidence < uncertainConfidence;
   }
-  const keptValues = keptLines.map((line) => line.confidence);
-  diagnostics.averageConfidence = keptValues.length
-    ? Math.round((keptValues.reduce((sum, value) => sum + value, 0) / keptValues.length) * 10) / 10
-    : 0;
+  const diagnostics = { ...pass.diagnostics, relaxed, initialKept };
   return {
     lines,
     cues,

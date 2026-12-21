@@ -512,6 +512,11 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
     expect(row.translationEngine).toBe('aigameria');
     expect(row.translationPersian, `${row.file} translation is Persian`).toBe(true);
   }
+  const real = results.find((row) => row.kind === 'real');
+  expect(real, 'the real game screenshot must be present in the evidence').toBeTruthy();
+  expect(real.status, 'the real game screenshot was not blocked').not.toBe('BLOCKED');
+  expect(real.ocrWordRecall, 'real screenshot word recall improves over the 14% baseline').toBeGreaterThanOrEqual(35);
+  expect(real.ocrCharAccuracy, 'real screenshot char accuracy improves over the 23% baseline').toBeGreaterThanOrEqual(30);
   expect(duplicate.prevented, 'the same still image was not translated twice').toBe(true);
   assertClean(problems);
 });

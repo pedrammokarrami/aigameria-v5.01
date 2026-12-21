@@ -76,6 +76,8 @@ test('repeat screenshot: the shot button stays visible and every image is proces
 
   let history = 0;
   if (rows.some((row) => row.status === 'PASS')) {
+    await page.mouse.move(40, 40);
+    await page.waitForTimeout(250);
     await page.locator('#live-history').click();
     await expect(page.locator('#hist')).toBeVisible();
     history = await page.locator('#hist .hist').count();
