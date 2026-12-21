@@ -129,6 +129,23 @@ export const NEW_IDS = {
   'tekken-5-dark-resurrection': 'tekken-5-dark-resurrection',
 };
 
+// Two INXANITY entries share an alias whose normalized form is another new
+// game's alias on the same platform: 'Portable Ops +' and 'MGSPO+' normalize
+// to 'portable ops' and 'mgspo' (the archived deduplicator strips punctuation),
+// which belong to Metal Gear Solid: Portable Ops. They are dropped from Plus so
+// both games stay distinct records and the archive deduplicator passes.
+export const DROP_ALIASES = {
+  'metal-gear-solid-portable-ops-plus': ['Portable Ops +', 'MGSPO+'],
+};
+
+// exenu hosts both Halo: Combat Evolved and Halo CE Mobile; the archive's
+// deduplicator allows only one game per launch URL (except its approved
+// WebXash shared launcher). The Halo: Combat Evolved merge owns exenu; the
+// mobile game keeps its own hcemobile.com port, so exenu is not duplicated.
+export const PORT_CONFLICT_DROP = {
+  'halo-ce-mobile': ['https://halo.exenu.co.uk/'],
+};
+
 const PLATFORM_ORDER = [
   'windows-classic', 'ms-dos', 'playstation', 'playstation-2', 'playstation-3',
   'playstation-4', 'psp', 'playstation-vita', 'nes', 'snes', 'nintendo-64',
@@ -663,12 +680,15 @@ function targetIdOf(slug, baseGameIds) {
 
 function aliasSetOf(game, slug, title) {
   const aliases = [];
+  const drop = array(DROP_ALIASES[slug]).map((one) => one.toLowerCase());
   const add = (value) => {
     const one = text(value);
     if (!one) return;
-    if (one.toLowerCase() === text(title).toLowerCase()) return;
-    if (one.toLowerCase() === slug.toLowerCase()) return;
-    if (!aliases.some((seen) => seen.toLowerCase() === one.toLowerCase())) aliases.push(one);
+    const lower = one.toLowerCase();
+    if (drop.includes(lower)) return;
+    if (lower === text(title).toLowerCase()) return;
+    if (lower === slug.toLowerCase()) return;
+    if (!aliases.some((seen) => seen.toLowerCase() === lower)) aliases.push(one);
   };
   array(game.aka).forEach(add);
   return aliases;
@@ -856,7 +876,7 @@ export function buildInxanityCatalog(options = {}) {
     const primaryRuntime = candidateRuntime[0];
     const fallbackRuntime = runtimeOf(game, null, sets);
     const runtime = primaryRuntime ? primaryRuntime.runtime : fallbackRuntime;
-    const madePorts = candidateRuntime.length
+    let madePorts = candidateRuntime.length
       ? candidateRuntime.map(({ candidate, runtime: one }) =>
           applyEvidenceToPort(
             portOf(game, candidate, one, sets, pageUrl),
@@ -873,6 +893,13 @@ export function buildInxanityCatalog(options = {}) {
             fetchedAt
           ),
         ];
+    const dropUrls = PORT_CONFLICT_DROP[targetId] || [];
+    if (dropUrls.length) {
+      const kept = madePorts.filter(
+        (port) => !dropUrls.includes(text(port.launch_url)) && !dropUrls.includes(text(port.source_url))
+      );
+      if (kept.length) madePorts = kept;
+    }
     for (const port of madePorts) {
       if (port.verification_status === 'UNAVAILABLE') unavailablePortCount += 1;
       else {
@@ -1021,7 +1048,7 @@ export function buildInxanityCatalog(options = {}) {
       const record = {
         id: targetId,
         title,
-        aliases: unique([...(targetId !== slug ? [slug] : []), ...aliasList]),
+        aliases: unique([...(targetId !== slug && !baseGameIds.has(slug) ? [slug] : []), ...aliasList]),
         developer: null,
         publisher: null,
         original_release_year: year,

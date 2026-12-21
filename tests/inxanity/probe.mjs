@@ -191,6 +191,21 @@ function downscaledPng(buffer, maxWidth = 320) {
   }
 }
 
+// Saves one real screenshot into the evidence folder; a phone pass keeps its
+// own file so it never overwrites the desktop picture of the same game.
+async function saveEvidenceScreenshot(target, shot, mobile) {
+  if (!shot) return { path: '', sha256: '' };
+  const file = `${safeName(target.game_id)}${mobile ? '-mobile' : ''}.png`;
+  const targetFile = join(screenshotsDir, file);
+  await mkdir(screenshotsDir, { recursive: true });
+  const small = downscaledPng(shot);
+  await writeFile(targetFile, small);
+  return {
+    path: `apps/web/game-library/inxanity/screenshots/${file}`,
+    sha256: sha256(small),
+  };
+}
+
 async function describeFrame(frame) {
   return frame
     .evaluate(() => {
@@ -403,6 +418,7 @@ async function probeCandidate(target, url, options) {
     duration_ms: 0,
     screenshot_sha256: '',
     screenshot: null,
+    shotBuffer: null,
     verdict: 'BROKEN',
     reason: '',
   };
@@ -448,6 +464,8 @@ async function probeCandidate(target, url, options) {
         result.verdict = 'EXTERNAL_ONLY';
         result.reason = 'the frame loaded but rendered no game surface (canvas, video or nested game frame).';
       }
+      const failedShot = await captureScreenshot(page, mobile);
+      if (failedShot) result.shotBuffer = failedShot;
       result.page_errors = pageErrors.slice(0, 4);
       result.duration_ms = Date.now() - startedAt;
       return result;
@@ -599,19 +617,9 @@ async function probeCandidate(target, url, options) {
       result.reason = 'the page loaded but no usable game surface was found in the frame.';
     }
 
-    if (result.verdict === 'PLAYABLE' || result.verdict === 'PARTIALLY_PLAYABLE') {
-      let shotToSave = afterShot || beforeShot;
-      if (!shotToSave) shotToSave = await captureScreenshot(page, mobile);
-      if (shotToSave) {
-        const file = `${safeName(target.game_id)}.png`;
-        const targetFile = join(screenshotsDir, file);
-        await mkdir(screenshotsDir, { recursive: true });
-        const small = downscaledPng(shotToSave);
-        await writeFile(targetFile, small);
-        result.screenshot = `apps/web/game-library/inxanity/screenshots/${file}`;
-        result.screenshot_sha256 = sha256(small);
-      }
-    }
+    let shotToSave = afterShot || beforeShot;
+    if (!shotToSave) shotToSave = await captureScreenshot(page, mobile);
+    if (shotToSave) result.shotBuffer = shotToSave;
 
     if (result.verdict === 'PLAYABLE') {
       result.evidence =
@@ -629,6 +637,8 @@ async function probeCandidate(target, url, options) {
     result.fatal_error = result.fatal_error || short(error && error.message ? error.message : error, 300);
     result.verdict = 'BROKEN';
     result.reason = `the probe could not complete: ${result.fatal_error}`;
+    const failedShot = await captureScreenshot(page, mobile);
+    if (failedShot) result.shotBuffer = failedShot;
     result.page_errors = pageErrors.slice(0, 4);
     result.duration_ms = Date.now() - startedAt;
     return result;
@@ -732,8 +742,9 @@ async function probeTarget(target) {
     pixel_stats: chosen.pixel_stats || null,
     page_errors: chosen.page_errors || [],
   };
-  base.screenshot = chosen.screenshot || null;
-  base.screenshot_sha256 = chosen.screenshot_sha256 || '';
+  const saved = await saveEvidenceScreenshot(target, chosen.shotBuffer || null, false);
+  base.screenshot = saved.path || null;
+  base.screenshot_sha256 = saved.sha256 || '';
 
   // The phone pass: the same URL in a real phone viewport (390x844, touch), for
   // the games INXANITY lists for a phone. Only the game's own evidence decides
@@ -745,6 +756,7 @@ async function probeTarget(target) {
     base.url
   ) {
     const phone = await probeCandidate(target, base.url, { mobile: true });
+    const phoneSaved = await saveEvidenceScreenshot(target, phone.shotBuffer || null, true);
     base.mobile = {
       tested: true,
       url: base.url,
@@ -756,8 +768,8 @@ async function probeTarget(target) {
       surface_after_input: Boolean(phone.surface_after_input),
       pixel_stats: phone.pixel_stats || null,
       duration_ms: phone.duration_ms || 0,
-      screenshot: phone.screenshot || null,
-      screenshot_sha256: phone.screenshot_sha256 || '',
+      screenshot: phoneSaved.path || null,
+      screenshot_sha256: phoneSaved.sha256 || '',
     };
   }
   return base;

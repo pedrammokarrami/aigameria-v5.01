@@ -1,0 +1,89 @@
+{
+  "phase": "3.1",
+  "at": "2026-12-21",
+  "branch": "feat/gta-sa-webgl-spike",
+  "mainUntouched": true,
+  "merged": false,
+  "deployed": false,
+  "productionChanged": false,
+  "stages": {
+    "unityLicenseCheck": {
+      "status": "BLOCKED",
+      "reason": "no UNITY_LICENSE secret is configured; the unity-build job records BUILD_BLOCKED and no licensed Unity Editor can build the WebGL player",
+      "evidence": "../gta-sa-phase3/unity-webgl-build.json"
+    },
+    "unityWebGLBuild": {
+      "status": "BUILD_BLOCKED",
+      "output": "none: no .wasm/.js/.data/index.html from Unity; size not measured; build time not measured",
+      "sourceChanges": "SanAndreasUnity clone branch validation/phase3-1-runtime-enablement, commit 5106d48 (WebGL main-thread job queue, WebGLSocketTransport, AigameriaVfs C#/.jslib, non-streaming WebGL AudioStream); not compiled or pushed because in0finite/SanAndreasUnity has no writable remote"
+    },
+    "webglCompatibilityLayer": {
+      "status": "IMPLEMENTED_NOT_COMPILED",
+      "notes": "source written as real code, not proven by a Unity build; no PASS is claimed",
+      "items": [
+        "WebGLJobQueue.cs: main-thread BackgroundJobRunner jobs for UNITY_WEBGL; LoadingThread and PathfindingManager use it; no C# Thread/Thread.Join on WebGL",
+        "WebGLSocketTransport.cs + AigameriaWebSocket.jslib: browser WebSocket Mirror client transport; NetManager accepts it and sets dontListen on WebGL; NetworkDiscoveryManager skips UDP in WebGL",
+        "AigameriaVfs.cs + AigameriaVfs.jslib: stat/open/preload/preadPreloaded/close over window.AigameriaGtaVfs; not yet wired into Loader or ArchiveManager",
+        "AudioStream.cs: WebGL builds a non-streaming AudioClip (AudioClip.Create stream=false + SetData) instead of a streaming Vorbis callback"
+      ]
+    },
+    "assetVaultBridge": {
+      "status": "PASS",
+      "evidence": "../gta-sa-phase3/vfs-probe-*.json",
+      "notes": "real desktop Chrome and desktop Edge, and the Pixel 7 profile; iPhone 13 WebKit profile BLOCKED for the OPFS file check; synthetic test files only"
+    },
+    "cleanRoomRuntimeSynthetic": {
+      "status": "PASS",
+      "evidence": "../gta-sa-phase3/runtime-evidence.json",
+      "profiles": {
+        "desktop-chrome": "PASS (real installed Chrome channel, pixels 61338, keyboard/pointer/save/load OK)",
+        "desktop-chromium": "PASS (Chromium, pixels 61338)",
+        "desktop-edge": "PASS (real installed Edge channel, job 156658214860, 41 s)",
+        "android-chrome-profile": "PASS (Pixel 7 profile, emulated, pixels 57519)",
+        "iphone-safari-profile": "PASS (iPhone 13 profile, WebKit emulated, pixels 50462)"
+      },
+      "fixture": "SYNTHETIC RenderWare fixture written by the test from the GTMods documentation: 6144-byte IMG, 388-byte DFF, 208-byte TXD; not GTA SA game data",
+      "note": "the runtime reads IMG/DFF/TXD/IDE/IPL, renders a triangle, moves a free camera with keyboard/pointer, and saves/loads the camera; this proves the runtime, not GTA SA"
+    },
+    "realAssetMount": {
+      "status": "MOUNT_BLOCKED",
+      "reason": "no legally owned GTA_SA_FILES_DIR / GTA_SA_RUNTIME_FILES_DIR was supplied in CI and no gta_sa.exe/models/gta3.img/data/gta.dat was mounted",
+      "evidence": "no real IMG/DFF/TXD/IDE/IPL was read; no synthetic file is used as mount evidence"
+    },
+    "realRuntimeBoot": {
+      "status": "BOOT_BLOCKED",
+      "reason": "no real files mounted; the real boot is BLOCKED"
+    },
+    "realGameplay": {
+      "status": "GAMEPLAY_BLOCKED",
+      "reason": "no real map rendered, no character spawned, no screenshot or video of real gameplay"
+    },
+    "deviceValidation": {
+      "desktopChrome": "PASS (real installed Chrome 159.0.8154.58; runtime synthetic PASS; VFS bridge PASS)",
+      "desktopEdge": "PASS (real installed Edge 159.0.4402.55; runtime synthetic PASS job 156658214860; VFS bridge PASS)",
+      "androidChrome": "EMULATED_PROFILE_PASS (Pixel 7 profile, Chromium 161.0.8219.4); physical Android BLOCKED",
+      "iphoneSafari": "EMULATED_PROFILE_PASS (iPhone 13 profile, WebKit 27.2); physical iPhone BLOCKED"
+    },
+    "legalAudit": {
+      "status": "AUDITED",
+      "evidence": "../../../GTA-SA-LEGAL-AUDIT.md",
+      "notes": "MirrorLite is MIT in Mirror/LICENSE; UnityStandardAssets, NavMeshes and UGameCoreUtilities have no licence file at their pinned commits; Assets/Resources/*.txt are game-derived; clean-room runtime ships no game data; no legal or publication decision made"
+    }
+  },
+  "passed": [
+    "VFS bridge probe (desktop Chrome, desktop Edge, Pixel 7 profile; synthetic IndexedDB/OPFS files)",
+    "clean-room WebGL2 runtime synthetic (desktop Chrome, desktop Chromium, desktop Edge, Pixel 7 profile, iPhone 13 profile)",
+    "keyboard, pointer, save and load checks in the synthetic runtime",
+    "legal licence audit performed",
+    "WebGL compatibility source written"
+  ],
+  "blocked": [
+    "Unity WebGL build: no UNITY_LICENSE secret",
+    "real asset mount: no legal GTA SA files supplied",
+    "real runtime boot and real gameplay: depend on the mount",
+    "physical Android and physical iPhone tests: not available; Pixel 7 and iPhone 13 are Playwright profiles only",
+    "WebGL compatibility code compiled/tested in Unity: no licensed editor",
+    "C# VFS bridge inside Loader/ArchiveManager: source written, not wired and not compiled"
+  ],
+  "playableReal": false
+}

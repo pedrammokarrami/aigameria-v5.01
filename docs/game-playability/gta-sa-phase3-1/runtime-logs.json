@@ -1,0 +1,40 @@
+{
+  "phase": "3.1",
+  "workflow": ".github/workflows/gta-sa-runtime.yml",
+  "run": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50766439744",
+  "commit": "5ebfe37e83413ec37e15f8e48196c0b4381b6baa",
+  "jobs": {
+    "runtime": {
+      "id": 156658215227,
+      "status": "passed",
+      "duration": "1m 20s",
+      "profiles": {
+        "desktop-chrome": "PASS",
+        "desktop-chromium": "PASS",
+        "android-chrome-profile": "PASS (emulated Pixel 7 profile)",
+        "iphone-safari-profile": "PASS (emulated iPhone 13 profile)"
+      }
+    },
+    "edge": {
+      "id": 156658214860,
+      "status": "passed",
+      "duration": "41s",
+      "profiles": { "desktop-edge": "PASS" }
+    },
+    "report": {
+      "id": 156659023178,
+      "status": "passed",
+      "duration": "17s"
+    }
+  },
+  "logExcerpt": [
+    "PASS desktop-chrome",
+    "PASS desktop-chromium",
+    "PASS android-chrome-profile",
+    "PASS iphone-safari-profile",
+    "RUNTIME {\"profiles\":[\"desktop-chrome:PASS\",\"desktop-chromium:PASS\",\"android-chrome-profile:PASS\",\"iphone-safari-profile:PASS\"],\"real\":\"BLOCKED\"}",
+    "PASS desktop-edge (edge job log)",
+    "RUNTIME {\"profiles\":[\"desktop-edge:PASS\"],\"real\":\"BLOCKED\"}"
+  ],
+  "note": "Commit e9df72f fixes the report job's evidence path so the Edge runtime record and screenshot are merged into docs/game-playability/gta-sa-phase3/runtime-evidence.json as well; the next run of the workflow records the merged evidence."
+}

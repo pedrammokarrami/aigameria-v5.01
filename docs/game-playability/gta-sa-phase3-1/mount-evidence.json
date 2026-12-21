@@ -1,0 +1,27 @@
+{
+  "phase": "3.1",
+  "status": "MOUNT_BLOCKED",
+  "suppliedInCI": false,
+  "environmentVariables": [
+    "GTA_SA_FILES_DIR (Phase 3.1)",
+    "GTA_SA_RUNTIME_FILES_DIR (runtime workflow)"
+  ],
+  "expectedFiles": [
+    "models/gta3.img",
+    "models/gta_int.img (optional interiors)",
+    "data/gta.dat",
+    "data/*.ide",
+    "data/*.ipl",
+    "data/*.dat"
+  ],
+  "realFilesRead": [],
+  "imgEntriesRead": 0,
+  "dffModelsLoaded": 0,
+  "txdTexturesLoaded": 0,
+  "reason": "no legally owned GTA San Andreas folder was supplied on the CI runner or on this device; nothing was mounted",
+  "syntheticFixture": {
+    "path": "tests/playability/gta-sa-runtime.mjs",
+    "bytes": { "img": 6144, "dff": 388, "txd": 208 },
+    "note": "synthetic RenderWare fixture written by the test from the GTMods documentation; it is not mount evidence and not game data"
+  }
+}

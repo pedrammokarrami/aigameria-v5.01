@@ -1,0 +1,38 @@
+{
+  "phase": "3.1",
+  "realGameplay": {
+    "status": "GAMEPLAY_BLOCKED",
+    "reason": "no real GTA SA files were mounted and no real scene was booted",
+    "screenshots": [],
+    "video": null,
+    "characterSpawned": false,
+    "keyboardMovement": null,
+    "touchMovement": null,
+    "collision": null,
+    "audio": null,
+    "claimedPlayable": false
+  },
+  "syntheticRuntime": {
+    "status": "PASS",
+    "label": "SYNTHETIC RenderWare fixture — not GTA SA game data",
+    "screenshots": [
+      "../gta-sa-phase3/runtime-synthetic-desktop-chrome.png",
+      "../gta-sa-phase3/runtime-synthetic-desktop-edge.png",
+      "../gta-sa-phase3/runtime-synthetic-desktop-chromium.png",
+      "../gta-sa-phase3/runtime-synthetic-android-chrome-profile.png",
+      "../gta-sa-phase3/runtime-synthetic-iphone-safari-profile.png"
+    ],
+    "checks": {
+      "boot": "BOOTED: defs 1, placements 1, IMG entries 2, missing none",
+      "render": "1 model loaded, 1 mesh drawn, 1 draw call / 1 triangle; pixels counted from the real framebuffer (61338 desktop Chrome, 57519 Pixel 7 profile, 50462 iPhone 13 profile)",
+      "keyboard": "W key moved the camera 6.3 units (PASS in each profile)",
+      "pointer": "a pointer drag turned the camera (PASS in each profile)",
+      "saveLoad": "camera saved to IndexedDB, page reloaded, loaded position within 0.01 (PASS in each profile)"
+    },
+    "limitations": [
+      "one synthetic triangle and one 4x4 synthetic texture, not real game geometry",
+      "free camera only: no collision, no gravity, no character spawn, no audio, no NPC, no vehicles, no missions",
+      "this validates the clean-room runtime readers and WebGL renderer, not GTA SA gameplay"
+    ]
+  }
+}
