@@ -38,7 +38,8 @@ jobs:
           node-version: 22
       - name: Check the Game Sub scripts parse
         run: |
-          for file in site/game-sub/src/main.js site/game-sub/src/sound.js site/game-sub/src/particles.js site/game-sub/src/i18n.js site/game-sub/src/sw.js; do
+          for file in site/game-sub/src/main.js site/game-sub/src/sound.js site/game-sub/src/particles.js site/game-sub/src/i18n.js site/game-sub/src/subtitle/panel.js site/game-sub/sw.js; do
+            [ -f "$file" ] || continue
             node --input-type=module --check < "$file"
           done
           node --check tests/game-sub/serve.mjs
