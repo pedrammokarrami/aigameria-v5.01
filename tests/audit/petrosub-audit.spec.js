@@ -571,7 +571,7 @@ test('display window mirrors a real translated line over BroadcastChannel', asyn
     count: await popup.locator('#display-lines .display__item').count(),
     url: popup.url(),
   };
-  await popup.screenshot({ path: path.join(__dirname, 'evidence', `${test.info().project.name}-display-window.png`) }).catch(() => {});
+  await popup.screenshot({ path: path.join(__dirname, 'evidence', `${process.env.AUDIT_PROJECT || test.info().project.name}-display-window.png`) }).catch(() => {});
   await popup.close();
   await page.keyboard.press('Escape');
 

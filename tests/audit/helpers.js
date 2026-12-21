@@ -164,9 +164,13 @@ function persian(value) {
   return /[\u0600-\u06FF]/.test(String(value || ''));
 }
 
+function projectName(testInfo) {
+  return process.env.AUDIT_PROJECT || testInfo?.project?.name || 'unknown';
+}
+
 function evidence(testInfo, name, data) {
   fs.mkdirSync(EVIDENCE, { recursive: true });
-  const project = testInfo.project.name;
+  const project = projectName(testInfo);
   const record = { at: new Date().toISOString(), project, name, ...data };
   fs.writeFileSync(path.join(EVIDENCE, `${project}-${name}.json`), `${JSON.stringify(record, null, 2)}\n`, 'utf8');
   console.log(`AUDIT_RESULT ${JSON.stringify(record)}`);
@@ -175,7 +179,7 @@ function evidence(testInfo, name, data) {
 
 async function screenshot(page, testInfo, name) {
   fs.mkdirSync(EVIDENCE, { recursive: true });
-  const file = path.join(EVIDENCE, `${testInfo.project.name}-${name}.png`);
+  const file = path.join(EVIDENCE, `${projectName(testInfo)}-${name}.png`);
   await page.screenshot({ path: file }).catch(() => {});
   return file;
 }
