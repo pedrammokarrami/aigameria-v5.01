@@ -599,10 +599,7 @@ async function probeCandidate(target, url, options) {
       result.reason = 'the page loaded but no usable game surface was found in the frame.';
     }
 
-    if (
-      (result.verdict === 'PLAYABLE' || result.verdict === 'PARTIALLY_PLAYABLE') &&
-      result.non_blank
-    ) {
+    if (result.verdict === 'PLAYABLE' || result.verdict === 'PARTIALLY_PLAYABLE') {
       let shotToSave = afterShot || beforeShot;
       if (!shotToSave) shotToSave = await captureScreenshot(page, mobile);
       if (shotToSave) {
