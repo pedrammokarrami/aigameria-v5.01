@@ -259,6 +259,17 @@ test.describe('the Game Sub page, live', () => {
   }) => {
     const problems = watch(page);
     await page.addInitScript(() => {
+      window.__tracks = [];
+      const OriginalAudio = window.Audio;
+      if (typeof OriginalAudio === 'function') {
+        const WrappedAudio = function (...args) {
+          const track = new OriginalAudio(...args);
+          window.__tracks.push(track);
+          return track;
+        };
+        WrappedAudio.prototype = OriginalAudio.prototype;
+        window.Audio = WrappedAudio;
+      }
       const Original = window.AudioContext || window.webkitAudioContext;
       if (!Original) return;
       window.__audio = { contexts: 0, closed: 0 };
@@ -279,10 +290,15 @@ test.describe('the Game Sub page, live', () => {
     await openPage(page, PAGE);
     // No sound is started before a person has touched the page.
     expect(await page.evaluate(() => window.__audio.contexts), 'no score before a gesture').toBe(0);
+    expect(await page.evaluate(() => window.__tracks.length), 'no track before a gesture').toBe(0);
     await page.locator('.menu-item').nth(5).hover();
     expect(
       await page.evaluate(() => window.__audio.contexts),
       'hovering alone does not start the browser\'s audio'
+    ).toBe(0);
+    expect(
+      await page.evaluate(() => window.__tracks.length),
+      'hovering alone does not load the track'
     ).toBe(0);
     await page.locator('.menu-item').nth(5).click();
 
@@ -293,6 +309,26 @@ test.describe('the Game Sub page, live', () => {
     const sound = page.locator('#sound');
     await expect(sound).toHaveAttribute('aria-pressed', 'true');
     await expect(sound.locator('.music-name')).toHaveText('Music on');
+
+    // The score is the Max Payne theme, looped from its soundtrack page.
+    await expect
+      .poll(() => page.evaluate(() => window.__tracks.length), { timeout: 10_000 })
+      .toBe(1);
+    const theme = await page.evaluate(() => {
+      const audio = window.__tracks[0];
+      const url = new URL(audio.src);
+      return {
+        host: url.hostname,
+        path: decodeURIComponent(url.pathname),
+        loop: audio.loop
+      };
+    });
+    expect(theme.host, 'the theme comes from its soundtrack page').toBe('nu.vgmtreasurechest.com');
+    expect(theme.path, 'the score is Max Payne\'s Max Theme Short').toContain('Max Theme Short.mp3');
+    expect(theme.loop, 'the theme loops').toBe(true);
+    await expect
+      .poll(() => page.evaluate(() => !window.__tracks[0].paused), { timeout: 10_000 })
+      .toBe(true);
 
     // The switch turns it off, and the choice is kept in the page's storage.
     await sound.click();
@@ -315,7 +351,9 @@ test.describe('the Game Sub page, live', () => {
     await page.locator('#sound').click();
     await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true');
     const beforeLive = await page.evaluate(() => window.__audio.closed);
-    await page.locator('[data-action="start"]').click();
+    // The keyboard opens the same door while the theme is playing.
+    await page.locator('[data-action="start"]').focus();
+    await page.keyboard.press('Enter');
     await expect(page.locator('#live')).toBeVisible();
     await page.locator('#live-exit').click();
     await expect(page.locator('.menu-item')).toHaveCount(7);
