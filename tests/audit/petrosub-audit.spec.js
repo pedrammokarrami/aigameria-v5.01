@@ -340,6 +340,7 @@ test('type a line: real translations, order, names, latency and session history'
 test('OCR of real and controlled images, translation and duplicate prevention', async ({ page }, testInfo) => {
   test.setTimeout(360_000);
   const problems = watch(page);
+  const log = record(page);
   await stored(page, { target: 'fa' }, { ocr: 'eng', sound: false, voice: 'off' });
   await openPage(page);
 
@@ -362,47 +363,59 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
       chooser = await chooserPromise;
     }
     const shotVisible = await page.locator('#live-shot').isVisible();
-    const requestPromise = page.waitForRequest(TRANSLATE_REQUEST, { timeout: 150_000 }).catch(() => null);
-    const responsePromise = page.waitForResponse(TRANSLATE_PREDICATE, { timeout: 150_000 }).catch(() => null);
+    const beforeNotice = (await page.locator('#live-meter').innerText()).trim();
+    const requestStart = log.translateRequests.length;
+    const responseStart = log.translateResponses.length;
     const started = Date.now();
     if (chooser) await chooser.setFiles(file);
     else await page.locator('#live-file').setInputFiles(file);
-    const request = await requestPromise;
-    const response = await responsePromise;
-    const elapsed = Date.now() - started;
+    await expect
+      .poll(async () => (await page.locator('#live-meter').innerText()).trim(), {
+        timeout: 150_000,
+        intervals: [250, 500, 1000],
+      })
+      .not.toBe(beforeNotice);
+    await expect
+      .poll(() => log.translateResponses.length, { timeout: 10_000, intervals: [100, 250] })
+      .toBe(log.translateRequests.length)
+      .catch(() => {});
+    const frameMs = Date.now() - started;
+    const notice = (await page.locator('#live-meter').innerText()).trim();
     first = false;
-    let sent = null;
-    let body = null;
-    try {
-      sent = request ? request.postDataJSON() : null;
-    } catch (error) {
-      sent = null;
-    }
-    if (response) {
-      try {
-        body = await response.json();
-      } catch (error) {
-        body = null;
-      }
-    }
-    const ocrText = String(sent?.text || '');
-    const target = String(body?.text || '');
+    const frameRequests = log.translateRequests.slice(requestStart);
+    const frameResponses = log.translateResponses.slice(responseStart);
+    const sentTexts = frameRequests.map((row) => String(row.sent?.text ?? '')).filter(Boolean);
+    const targets = frameResponses.map((row) => String(row.body?.text ?? '')).filter(Boolean);
+    const ocrText = sentTexts.join(' ');
+    const target = targets.join(' ');
     const recall = wordRecall(item.reference, ocrText);
+    const status = frameResponses.length
+      ? frameResponses.every((row) => row.status === 200)
+        ? 200
+        : frameResponses.find((row) => row.status !== 200)?.status ?? null
+      : null;
+    const engines = Array.from(new Set(frameResponses.map((row) => row.body?.engine).filter(Boolean))).join(',');
+    const cueLatenciesMs = frameRequests.map((row, index) =>
+      frameResponses[index] ? frameResponses[index].at - row.at : null
+    );
     results.push({
       ...item,
       shotVisible,
       picker: chooser ? 'filechooser' : 'hidden-input',
       ocrText,
+      ocrCues: sentTexts.length,
       ocrCharAccuracy: Math.round(similarity(item.reference, ocrText) * 100),
       ocrWordRecall: Math.round(recall.ratio * 100),
       ocrWordsFound: recall.found,
       ocrWordsTotal: recall.total,
       ocrWordsMissing: recall.missing,
       target,
-      translationStatus: response ? response.status() : null,
-      translationEngine: body?.engine || '',
-      translationPersian: persian(target),
-      ms: elapsed,
+      translationStatus: status,
+      translationEngine: engines,
+      translationPersian: targets.length > 0 && targets.every((text) => persian(text)),
+      notice,
+      ms: frameMs,
+      cueLatenciesMs,
     });
   }
 
@@ -410,19 +423,37 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
   let duplicate = { prevented: null, notice: '' };
   const clean = path.join(FIXTURES, 'clean-large.png');
   if (fs.existsSync(clean)) {
+    const beforeNotice = (await page.locator('#live-meter').innerText()).trim();
+    const requestStart = log.translateRequests.length;
+    const responseStart = log.translateResponses.length;
     const shotVisibleAtRepeat = await page.locator('#live-shot').isVisible();
-    let translatedAgain = false;
-    const requestPromise = page
-      .waitForRequest(TRANSLATE_REQUEST, { timeout: 8_000 })
-      .then(() => {
-        translatedAgain = true;
-      })
-      .catch(() => {});
+    const started = Date.now();
     await page.locator('#live-file').setInputFiles(clean);
-    await requestPromise;
-    await page.waitForTimeout(500);
+    await expect
+      .poll(
+        async () => {
+          if (log.translateRequests.length > requestStart) return 'request';
+          const text = (await page.locator('#live-meter').innerText()).trim();
+          return text && text !== beforeNotice ? 'notice' : 'waiting';
+        },
+        { timeout: 60_000, intervals: [250, 500, 1000] }
+      )
+      .not.toBe('waiting')
+      .catch(() => {});
+    await page.waitForTimeout(1000);
+    const againRequests = log.translateRequests.slice(requestStart);
+    const againResponses = log.translateResponses.slice(responseStart);
     const notice = (await page.locator('#live-meter').innerText()).trim();
-    duplicate = { prevented: !translatedAgain, notice, shotVisibleAtRepeat, picker: 'hidden-input' };
+    duplicate = {
+      prevented: againRequests.length === 0,
+      requests: againRequests.length,
+      sent: againRequests.map((row) => String(row.sent?.text ?? '')),
+      responses: againResponses.map((row) => ({ status: row.status, text: String(row.body?.text ?? '') })),
+      notice,
+      shotVisibleAtRepeat,
+      picker: 'hidden-input',
+      ms: Date.now() - started,
+    };
   }
 
   await screenshot(page, test, 'ocr-last-frame');

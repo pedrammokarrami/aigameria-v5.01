@@ -92,3 +92,7 @@ jobs:
             tests/audit/evidence
             tests/audit/report
           if-no-files-found: warn
+      - name: Print compact audit evidence
+        if: always()
+        working-directory: tests/audit
+        run: node summarize.mjs
