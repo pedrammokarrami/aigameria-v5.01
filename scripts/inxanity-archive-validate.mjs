@@ -41,6 +41,10 @@ const SHARED_LAUNCHERS = new Map([
     'https://x8bitrain.github.io/webxash',
     'WebXash is a shared GoldSrc browser launcher used by Half-Life and Counter-Strike 1.6.',
   ],
+  [
+    'https://www.lemon-web.net/applications/lemon-web-games',
+    'Lemon Web is a shared browser launcher: each game opens the same page with its own #hash.',
+  ],
 ]);
 
 function isKebabId(value) {
@@ -517,7 +521,7 @@ lines.push('## Duplicate checks');
 lines.push('');
 lines.push(`- Duplicate game candidates: **${duplicateGames.length}**`);
 lines.push(`- Duplicate launch/source URL candidates: **${duplicateUrls.length}**`);
-lines.push(`- Approved shared launcher exceptions: **${sharedLaunchers.length}** (WebXash: Half-Life + Counter-Strike 1.6)`);
+lines.push(`- Shared launcher exceptions: **${sharedLaunchers.length}** (${sharedLaunchers.map((one) => `${one.url}: ${one.games.join(' + ')}`).join('; ') || 'none'})`);
 lines.push(`- Near-duplicate title candidates reported (not failing): **${nearDuplicates.length}**`);
 lines.push('');
 if (duplicateGames.length) {
@@ -592,4 +596,7 @@ console.log(
     2
   )
 );
-if (errors.length) process.exitCode = 1;
+if (errors.length) {
+  for (const error of errors.slice(0, 40)) console.error(`ERROR: ${error}`);
+  process.exitCode = 1;
+}

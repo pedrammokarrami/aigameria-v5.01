@@ -740,6 +740,7 @@ export function applyEvidenceToPort(port, gameId, evidence, at) {
       ...port,
       verification_status: 'EXTERNAL_ONLY',
       launch_url: tested,
+      launch_method: 'external',
       iframe_supported: record.iframe_supported === false ? false : port.iframe_supported,
       last_verified: verifiedAt || port.last_verified || null,
       test_report: report,
