@@ -118,3 +118,6 @@ console.log(
       : null
   )}`
 );
+
+const tuning = evidence['ocr-tuning'];
+if (tuning) console.log(`AUDIT_SUMMARY_TUNING ${JSON.stringify(tuning)}`);

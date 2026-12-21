@@ -10,7 +10,7 @@ const CAPTURE_ARGS = [
 
 module.exports = defineConfig({
   testDir: '.',
-  testMatch: /petrosub-audit\.spec\.js/,
+  testMatch: /petrosub-(audit|tuning)\.spec\.js/,
   timeout: 90_000,
   expect: { timeout: 20_000 },
   fullyParallel: false,
