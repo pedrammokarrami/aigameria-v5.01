@@ -105,6 +105,9 @@ jobs:
               for (const suite of report.suites || []) walk(suite, "");
               for (const row of rows) {
                 console.log(`${row.status}\t${row.project}\t${row.title}${row.error ? "\n  " + row.error.split("\n").slice(0, 4).join("\n  ") : ""}`);
+                if (row.status !== "passed") {
+                  console.log(`::error title=${row.project}: ${String(row.title).replace(/:/g, " -")}::${row.error.split("\n").slice(0, 3).join(" ").replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A")}`);
+                }
               }
               console.log(`${rows.length} rows`);
             '

@@ -62,9 +62,19 @@ const server = http.createServer(async (req, res) => {
       try {
         const info = await stat(file);
         if (!info.isFile()) throw new Error('not a file');
-        const body = await readFile(file);
+        const ext = path.extname(file).toLowerCase();
+        let body = await readFile(file);
+        if (ext === '.html') {
+          // This local page talks to the same local server, which passes the
+          // backend requests on, so the browser's CORS policy never stands
+          // between the branch page and its real backend.
+          body = String(body).replace(
+            '</head>',
+            `<script>window.AIGAMERIA_BACKEND = '/';</script></head>`
+          );
+        }
         res.writeHead(200, {
-          'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream',
+          'content-type': TYPES[ext] || 'application/octet-stream',
           'cache-control': 'no-store',
         });
         res.end(body);

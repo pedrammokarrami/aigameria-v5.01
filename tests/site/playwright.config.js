@@ -76,7 +76,6 @@ module.exports = defineConfig({
       use: {
         ...devices['iPhone 15 Pro Max'],
         browserName: 'webkit',
-        permissions: ['microphone'],
       },
       testMatch: /game-sub\.live\.spec\.js/,
     },
