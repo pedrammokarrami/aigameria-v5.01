@@ -71,6 +71,18 @@ export function gameRuntime(game) {
       evidence: inner.evidence,
     };
   }
+  if (info.kind === 'external' && !inner.playable) {
+    return {
+      kind: 'external',
+      label: 'Playable on its own site',
+      status: info.status,
+      launchUrl,
+      embeddable: false,
+      reason: inner.reason,
+      evidence: '',
+      limitations: [],
+    };
+  }
   return {
     kind: 'not-playable',
     label: 'Not playable in AIGAMERIA',
