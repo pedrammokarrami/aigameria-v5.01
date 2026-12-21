@@ -337,6 +337,51 @@ test('the runtime evidence file, when written by the probe, is honest and usable
     assert.ok(entry.attempts.length > 0 || entry.verdict === 'UNAVAILABLE', 'a tested row lists its attempts');
   }
   assert.equal(evidence.summary.tested, entries.filter((entry) => entry.url || entry.attempts.length > 0).length);
+  const testedRows = entries.filter((entry) => entry.url || entry.attempts.length > 0);
+  const mobileRows = entries.filter((entry) => entry.mobile && entry.mobile.tested);
+  const mobileScreenshotCount = evidence.summary.with_mobile_screenshot;
+  const measuredMobileScreenshots = typeof mobileScreenshotCount === 'number';
+  if (measuredMobileScreenshots) {
+    assert.equal(
+      mobileScreenshotCount,
+      mobileRows.length,
+      'every phone-tested game has its own mobile evidence screenshot'
+    );
+    assert.equal(
+      evidence.summary.with_screenshot,
+      testedRows.length,
+      'every tested game has a real evidence screenshot'
+    );
+    for (const entry of mobileRows) {
+      assert.ok(entry.mobile.screenshot, `${entry.game_id} phone pass has a screenshot`);
+      assert.ok(
+        entry.mobile.screenshot.endsWith('-mobile.png'),
+        `${entry.game_id} phone screenshot keeps its own -mobile.png file`
+      );
+      assert.notEqual(
+        entry.mobile.screenshot,
+        entry.screenshot,
+        `${entry.game_id} phone screenshot never overwrites the desktop screenshot`
+      );
+      assert.ok(entry.mobile.screenshot_sha256, `${entry.game_id} phone screenshot is hashed`);
+      assert.ok(
+        existsSync(join(root, entry.mobile.screenshot)),
+        `${entry.game_id} phone screenshot file exists: ${entry.mobile.screenshot}`
+      );
+    }
+    for (const entry of testedRows) {
+      assert.ok(entry.screenshot, `${entry.game_id} keeps the real screenshot its probe took`);
+      assert.ok(
+        !entry.screenshot.endsWith('-mobile.png'),
+        `${entry.game_id} desktop screenshot is its own desktop picture`
+      );
+      assert.ok(entry.screenshot_sha256, `${entry.game_id} desktop screenshot is hashed`);
+      assert.ok(
+        existsSync(join(root, entry.screenshot)),
+        `${entry.game_id} desktop screenshot file exists: ${entry.screenshot}`
+      );
+    }
+  }
   t.diagnostic(`probe evidence: ${evidence.summary.tested} tested, ${evidence.summary.playable} playable, ${evidence.summary.partially_playable} partial, ${evidence.summary.broken} failed`);
 });
 

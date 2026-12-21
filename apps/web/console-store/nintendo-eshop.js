@@ -2,7 +2,7 @@
 // search field in the header, a carousel of rounded featured cards, rounded
 // category chips across and a white card grid with a red selection ring.
 
-import { esc } from '../console-themes/console-kit.js';
+import { esc, playLabelFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
 import { isFavourite, toggleFavourite } from '../game-library/favourites.js';
 
 export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
@@ -120,7 +120,7 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
 
   function detailMarkup(game) {
     const cover = catalog.covers.get(game.id) || '';
-    const rows = detailRows(game);
+    const rows = [['Status', statusTextFor(game)], ['Needs', requirementTextFor(game)], ...detailRows(game)];
     const shots = Array.isArray(game.screenshots) ? game.screenshots.filter((shot) => typeof shot === 'string' && shot) : [];
     const fav = isFavourite(entry.id, game.id);
     const platform = [entry.name, game.year].filter(Boolean).join(' \u00b7 ');
@@ -136,7 +136,7 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
         </div>
       </div>
       <div class="esh-detail-actions">
-        <button class="esh-detail-play" type="button" data-esh-play>Play</button>
+        <button class="esh-detail-play" type="button" data-esh-play>${esc(playLabelFor(game))}</button>
         <button class="esh-detail-fav${fav ? ' is-fav' : ''}" type="button" data-esh-fav aria-pressed="${fav}">Favourite</button>
         <button class="esh-detail-back" type="button" data-esh-back>Back</button>
       </div>`;

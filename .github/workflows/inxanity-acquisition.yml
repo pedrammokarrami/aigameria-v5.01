@@ -20,7 +20,11 @@ on:
       - 'apps/web/game-library/archive-source.js'
       - 'apps/web/game-library/inner-verified.js'
       - 'apps/web/game-library/platforms.js'
-      - 'scripts/inxanity-import.mjs'
+      - 'apps/web/game-library/play-status.js'
+      - 'apps/web/console-store/**'
+      - 'apps/web/console-themes/console-kit.js'
+      - 'apps/web/console-tv.html'
+      - 'scripts/inxanity-*.mjs'
       - 'tests/inxanity/**'
       - 'tests/inxanity.test.mjs'
       - 'tests/local/**'
@@ -55,6 +59,14 @@ jobs:
           node --check scripts/inxanity-import.mjs
           node --check tests/inxanity.test.mjs
           node --check tests/inxanity/probe.mjs
+          node --check scripts/inxanity-archive-validate.mjs
+          node --check scripts/inxanity-audit.mjs
+          node --check scripts/inxanity-acceptance-report.mjs
+          node --check tests/local/inxanity-acceptance.local.spec.js
+          cp apps/web/game-library/play-status.js /tmp/play-status.mjs
+          node --check /tmp/play-status.mjs
+          cp apps/web/console-themes/console-kit.js /tmp/console-kit.mjs
+          node --check /tmp/console-kit.mjs
           cp apps/web/game-library/inxanity/catalog-core.js /tmp/inxanity-catalog-core.mjs
           node --check /tmp/inxanity-catalog-core.mjs
           cp apps/web/game-library/inxanity-source.js /tmp/inxanity-source.mjs
@@ -90,6 +102,12 @@ jobs:
       - name: Rebuild the catalog with the real probe evidence and the report
         run: node scripts/inxanity-import.mjs
 
+      - name: Validate the payload against the live Archive
+        run: node scripts/inxanity-archive-validate.mjs
+
+      - name: Audit every licence, URL and iframe policy
+        run: node scripts/inxanity-audit.mjs
+
       - name: The catalog rules, after the probe
         run: |
           set +e
@@ -109,6 +127,19 @@ jobs:
       - name: Console TV integration in a real browser (desktop)
         working-directory: tests/local
         run: npx playwright test console-runtime.local.spec.js --project=desktop --retries=0
+
+      - name: INXANITY acceptance in a real browser (desktop, Pixel 7, iPhone 13)
+        working-directory: tests/local
+        run: npx playwright test inxanity-acceptance.local.spec.js --project=desktop --project=pixel-7 --project=iphone-13 --retries=0
+
+      - name: Write the acceptance report from the real test results
+        if: always()
+        working-directory: tests/local
+        run: |
+          set +e
+          node ../../scripts/inxanity-acceptance-report.mjs
+          status=$?
+          exit $status
 
       - name: Keep the evidence, screenshots, report and Playwright output
         if: always()

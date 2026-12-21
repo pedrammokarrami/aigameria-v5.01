@@ -830,6 +830,7 @@ const summary = {
     (one) => one.mobile && ['PLAYABLE', 'PARTIALLY_PLAYABLE'].includes(one.mobile.verdict)
   ).length,
   with_screenshot: results.filter((one) => one.screenshot).length,
+  with_mobile_screenshot: results.filter((one) => one.mobile && one.mobile.screenshot).length,
   with_fatal_error: results.filter((one) => one.checks.fatal_error).length,
   framing_refused: results.filter((one) => one.checks.framing_refused).length,
   duration_ms: Date.now() - startedAll,
