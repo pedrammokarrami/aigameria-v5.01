@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<title>AIGAMERIA — Universal Runtime</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #05070b;
+    --panel: rgba(16, 21, 30, .8);
+    --panel-edge: rgba(255, 255, 255, .08);
+    --ink: #eef3fb;
+    --muted: #9aa7b8;
+    --dim: #6f7c8d;
+    --focus: #8ec5ff;
+    --gold: #d8b46a;
+    --ok: #7fe0a0;
+    --warn: #f0c264;
+    --bad: #ff8a8a;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    background:
+      radial-gradient(110% 60% at 50% -10%, rgba(142, 197, 255, .12), transparent 60%),
+      radial-gradient(90% 60% at 100% 110%, rgba(216, 180, 106, .08), transparent 55%),
+      var(--bg);
+  }
+  [hidden] { display: none !important; }
+  a { color: var(--focus); }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+  .app {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: max(14px, env(safe-area-inset-top)) clamp(14px, 3vw, 34px) max(40px, env(safe-area-inset-bottom));
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 14px; border-bottom: 1px solid var(--panel-edge);
+  }
+  .console-link {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--panel-edge); border-radius: 12px;
+    background: linear-gradient(180deg, #222833, #141a22);
+    color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .console-link:hover { border-color: rgba(142, 197, 255, .5); color: #fff; }
+  .brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .brand .eyebrow { font-size: 11px; letter-spacing: .28em; color: var(--focus); text-transform: uppercase; }
+  .brand h1 { margin: 0; font-size: clamp(22px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.01em; }
+  .lead { margin: 14px 0 0; color: var(--muted); line-height: 1.6; max-width: 78ch; font-size: 14px; }
+
+  #runtimeCapabilities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip {
+    padding: 6px 10px; border: 1px solid var(--panel-edge); border-radius: 8px;
+    background: rgba(255, 255, 255, .03); color: var(--muted);
+    font: 12px/1.2 var(--mono);
+  }
+
+  #runtimeIntegrity, #runtimeError {
+    margin-top: 16px; padding: 14px 16px; border-radius: 14px;
+    border: 1px solid var(--panel-edge); background: var(--panel);
+    font-size: 13px; line-height: 1.55;
+  }
+  #runtimeIntegrity[data-integrity="PASS"] { border-color: rgba(127, 224, 160, .4); }
+  #runtimeIntegrity[data-integrity="FAIL"] { border-color: rgba(255, 138, 138, .5); }
+  #runtimeIntegrity[data-integrity="UNPINNED"] { border-color: rgba(240, 194, 100, .45); }
+  .integrity-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .integrity-chip { color: var(--muted); font: 12px/1.2 var(--mono); }
+  .integrity-note { margin: 6px 0 0; color: var(--muted); }
+  .integrity-list { margin: 8px 0 0; padding-left: 18px; color: var(--bad); }
+  #runtimeError { border-color: rgba(255, 138, 138, .5); color: var(--bad); }
+
+  #runtimeFamilies { margin-top: 22px; display: flex; flex-direction: column; gap: 22px; }
+  .family {
+    border: 1px solid var(--panel-edge); border-radius: 18px; padding: clamp(14px, 2.4vw, 24px);
+    background: var(--panel);
+  }
+  .family-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .family-name { margin: 0; font-size: clamp(18px, 2.2vw, 24px); font-weight: 800; }
+  .runtime-badge, .status {
+    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--panel-edge);
+    font: 700 11px/1 var(--mono); letter-spacing: .08em; color: var(--muted);
+  }
+  [data-runtime-status="VERIFIED"], [data-status="PASS"] { color: var(--ok); border-color: rgba(127, 224, 160, .45); }
+  [data-runtime-status="PARTIAL"], [data-status="PARTIAL"] { color: var(--warn); border-color: rgba(240, 194, 100, .45); }
+  [data-runtime-status="BLOCKED"], [data-status="BLOCKED"] { color: var(--bad); border-color: rgba(255, 138, 138, .45); }
+  [data-status="NOT_PLAYABLE"] { color: var(--dim); }
+  .family-engine { margin: 8px 0 0; color: var(--muted); line-height: 1.55; font-size: 13.5px; }
+  .family-meta {
+    display: grid; grid-template-columns: minmax(110px, 160px) minmax(0, 1fr);
+    gap: 6px 14px; margin: 14px 0 0; font-size: 13px;
+  }
+  .family-meta dt { color: var(--dim); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; padding-top: 2px; }
+  .family-meta dd { margin: 0; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+  .family-limits { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+  .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-top: 16px; }
+  .game-card {
+    display: flex; flex-direction: column; gap: 8px;
+    border: 1px solid var(--panel-edge); border-radius: 14px; padding: 14px;
+    background: rgba(8, 12, 18, .72);
+  }
+  .game-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .game-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; }
+  .game-facts { display: grid; grid-template-columns: minmax(64px, 84px) minmax(0, 1fr); gap: 4px 10px; margin: 2px 0 0; font-size: 12.5px; }
+  .game-facts dt { color: var(--dim); text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; padding-top: 2px; }
+  .game-facts dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; line-height: 1.45; }
+  .game-reason { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .viewport-line { margin: 0; font: 12px/1.45 var(--mono); color: var(--dim); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 14px; border-radius: 10px;
+    border: 1px solid var(--panel-edge); background: rgba(255, 255, 255, .04);
+    color: var(--ink); text-decoration: none; cursor: pointer;
+    font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  }
+  .btn:hover { border-color: rgba(142, 197, 255, .5); }
+  .btn.primary { background: linear-gradient(180deg, #cfe6ff, #8ec5ff); border-color: transparent; color: #06121c; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .game-details { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+  .game-details summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; }
+  .evidence-list { margin: 6px 0 0; padding-left: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+  .evidence-list .limit { color: var(--dim); }
+
+  .live-status {
+    margin-top: 18px; padding: 10px 14px; border-radius: 12px;
+    border: 1px solid var(--panel-edge); background: var(--panel);
+    color: var(--muted); font-size: 13px;
+  }
+
+  /* ---------- the runtime overlay ---------- */
+  #universalRuntime { position: fixed; inset: 0; z-index: 60; background: #04070c; }
+  .rt-shell { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .rt-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+    border-bottom: 1px solid var(--panel-edge); background: rgba(8, 12, 18, .96);
+  }
+  .rt-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rt-title strong { font-size: 15px; overflow-wrap: anywhere; }
+  .rt-meta { color: var(--dim); font: 11px/1.2 var(--mono); letter-spacing: .06em; }
+  .rt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rt-btn {
+    min-height: 44px; padding: 0 14px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--panel-edge); background: rgba(255, 255, 255, .05); color: var(--ink);
+    font-size: 13px; font-weight: 700;
+  }
+  .rt-btn:hover { border-color: rgba(142, 197, 255, .5); }
+  .rt-btn.primary { background: linear-gradient(180deg, #cfe6ff, #8ec5ff); border-color: transparent; color: #06121c; }
+  .rt-stage { position: relative; flex: 1; min-height: 0; background: #000; }
+  .rt-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+  .rt-loading {
+    position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center;
+    background: rgba(4, 7, 12, .92); color: var(--muted);
+  }
+  .rt-spinner {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, .14); border-top-color: var(--focus);
+    animation: spin 900ms linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .rt-note { margin: 0; max-width: 46ch; font-size: 13.5px; line-height: 1.55; }
+  .rt-error {
+    position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 3;
+    padding: 10px 14px; border-radius: 12px;
+    border: 1px solid rgba(255, 138, 138, .5); background: rgba(40, 10, 14, .92);
+    color: var(--bad); font-size: 13px;
+  }
+
+  /* ---------- a phone held in the hand ---------- */
+  @media (max-width: 760px) {
+    .app { padding-left: 14px; padding-right: 14px; }
+    .brand h1 { font-size: 22px; }
+    .family-meta { grid-template-columns: 1fr; gap: 2px; }
+    .family-meta dd { margin-bottom: 8px; }
+    .rt-bar { padding-left: 10px; padding-right: 10px; }
+    .rt-title strong { font-size: 14px; }
+    .rt-actions { width: 100%; }
+    .rt-btn { flex: 1 1 auto; padding: 0 10px; }
+    .btn, .rt-btn { min-height: 48px; }
+  }
+  @media (max-width: 380px) {
+    .game-card { padding: 12px; }
+    .chip { font-size: 11px; padding: 5px 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rt-spinner { animation: none; }
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="console-link" href="./console-tv.html">Console TV</a>
+    <div class="brand">
+      <span class="eyebrow">AIGAMERIA · Phase 8</span>
+      <h1>Universal Runtime</h1>
+    </div>
+  </header>
+  <p class="lead">
+    A browser-side bridge to the games registered in the Universal Runtime Registry. Each game opens at its own
+    hosted page in a frame; nothing is copied from it. A game is shown as playable only when the Phase 8 browser
+    run measured it on desktop and mobile.
+  </p>
+  <section id="runtimeCapabilities" class="capabilities" aria-label="Capabilities of this browser"></section>
+  <section id="runtimeIntegrity" data-integrity="pending" aria-live="polite"></section>
+  <p id="runtimeError" hidden></p>
+  <main id="runtimeFamilies" aria-label="Runtime families and games"></main>
+  <p id="runtimeStatus" class="live-status" hidden>
+    <span class="live-status-note"></span>
+  </p>
+  <noscript>
+    <p>This page needs JavaScript to read the runtime registry and open a game.</p>
+  </noscript>
+</div>
+<div id="universalRuntime" class="runtime-overlay" hidden></div>
+<script>
+  // If the module never starts (a blocked or broken script), the page says so
+  // instead of showing an empty launcher as if nothing were wrong.
+  window.setTimeout(function () {
+    var bridge = window.__runtimeBridge;
+    if (bridge && bridge.ready) return;
+    var box = document.getElementById('runtimeError');
+    if (!box) return;
+    box.hidden = false;
+    box.textContent = 'The runtime launcher could not start. Check that ./runtime-bridge/app.js is served next to this page.';
+  }, 8000);
+</script>
+<script type="module" src="./runtime-bridge/app.js"></script>
+</body>
+</html>
