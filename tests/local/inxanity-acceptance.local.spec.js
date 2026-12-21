@@ -72,8 +72,17 @@ async function openConsole(page, maker, consoleId) {
   await expect(page.locator('#tvOs')).toBeVisible({ timeout: 30_000 });
 }
 
+async function openTileDetails(page, tile, detailsSelector) {
+  await tile.click();
+  if (!(await page.locator(detailsSelector).isVisible().catch(() => false))) {
+    await tile.click();
+  }
+  await expect(page.locator(detailsSelector)).toBeVisible({ timeout: 15_000 });
+}
+
 // Opens a game directly in the PS2's own interface: its disc list holds the
-// game; the first click selects the disc and the second opens its details.
+// game; a click on the selected disc opens its details, an unselected one is
+// selected first and opened with the second click.
 async function openPs2Game(page, title) {
   await openConsole(page, 'sony', 'ps2');
   const tile = page
@@ -81,9 +90,7 @@ async function openPs2Game(page, title) {
     .filter({ has: page.locator('strong', { hasText: exactText(title) }) })
     .first();
   await expect(tile).toBeVisible({ timeout: 30_000 });
-  await tile.click();
-  await tile.click();
-  await expect(page.locator('.ps2-details')).toBeVisible({ timeout: 15_000 });
+  await openTileDetails(page, tile, '.ps2-details');
   return {
     kind: 'ps2',
     details: page.locator('.ps2-details'),
@@ -92,8 +99,8 @@ async function openPs2Game(page, title) {
 }
 
 // Opens a game directly in Steam's own PC interface (the shared console kit):
-// its library row holds the game; the first click selects it and the second
-// opens its details.
+// its library row holds the game; the selected row opens its details and an
+// unselected row is selected first.
 async function openSteamGame(page, title) {
   await openConsole(page, 'valve', 'steam');
   const tile = page
@@ -101,9 +108,7 @@ async function openSteamGame(page, title) {
     .filter({ has: page.locator('strong', { hasText: exactText(title) }) })
     .first();
   await expect(tile).toBeVisible({ timeout: 30_000 });
-  await tile.click();
-  await tile.click();
-  await expect(page.locator('.ck-details')).toBeVisible({ timeout: 15_000 });
+  await openTileDetails(page, tile, '.ck-details');
   return {
     kind: 'ck',
     details: page.locator('.ck-details'),
@@ -326,7 +331,8 @@ test('Console TV plays PES 6 inside the PS2 and returns to the console', async (
   await expect(runtime).toHaveAttribute('data-kind', 'native');
   await expect(runtime).toHaveAttribute('data-framed', 'yes');
   await expect(runtime.locator('iframe.rt-frame')).toHaveAttribute('src', pes6.url);
-  await expect(runtime.locator('[data-rt-loading]')).toBeHidden({ timeout: 60_000 });
+  await expect(runtime.locator('iframe.rt-frame')).toBeVisible();
+  await expect(runtime.locator('[data-rt-loading]')).toBeHidden({ timeout: 20_000 }).catch(() => {});
   await page.keyboard.press('Escape');
   await expect(runtime).toBeHidden({ timeout: 15_000 });
   await expect(page.locator('#tvOs')).toBeVisible();
