@@ -1,0 +1,127 @@
+{
+  "profile": "desktop-chrome",
+  "label": "Google Chrome, desktop",
+  "engine": "chromium",
+  "channel": "chrome",
+  "emulated": false,
+  "note": "the installed Google Chrome channel on the desktop viewport",
+  "at": "2026-12-21T01:23:39.586Z",
+  "status": "PASS",
+  "browserVersion": "159.0.8154.58",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "probe": {
+    "at": "2026-12-21T01:23:45.985Z",
+    "game": "grand-theft-auto-san-andreas-probe",
+    "chunkSize": 4194304,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "sources": {
+      "indexedDb": true,
+      "opfs": true
+    },
+    "rows": [
+      {
+        "name": "webgl-context",
+        "status": "PASS",
+        "detail": "webgl2 — WebGL 2.0 (OpenGL ES 3.0 Chromium) — ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "metrics": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)"
+        }
+      },
+      {
+        "name": "bridge-contract",
+        "status": "PASS",
+        "detail": "sources: idb, opfs; chunk 4194304 bytes",
+        "metrics": null
+      },
+      {
+        "name": "idb-sparse-put-512mb",
+        "status": "PASS",
+        "detail": "536870912 bytes, 128 chunks, 4 stored",
+        "metrics": {
+          "ms": 130,
+          "meta": {
+            "heapBytes": 19411141,
+            "limitBytes": 4395630592
+          }
+        }
+      },
+      {
+        "name": "idb-random-read-seeks",
+        "status": "PASS",
+        "detail": "magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes",
+        "metrics": {
+          "firstReadsAndRangeMs": 93,
+          "seekBytes": 2621440,
+          "chunksFetched": 51,
+          "largestFetch": 4194304,
+          "meta": {
+            "heapBytes": 65471913,
+            "limitBytes": 4395630592
+          }
+        }
+      },
+      {
+        "name": "idb-incomplete-file",
+        "status": "PASS",
+        "detail": "chunk 1 of a 16 MiB file is missing: E_INCOMPLETE",
+        "metrics": null
+      },
+      {
+        "name": "idb-errors-and-closed",
+        "status": "PASS",
+        "detail": "E_RANGE, E_CLOSED, E_NOT_FOUND and E_ACCESS are reported by code",
+        "metrics": null
+      },
+      {
+        "name": "opfs-large-write-and-read",
+        "status": "PASS",
+        "detail": "64 MiB written chunk by chunk in 127 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND",
+        "metrics": {
+          "writeMs": 127,
+          "readMs": 168,
+          "largestFetch": 4194304,
+          "meta": {
+            "heapBytes": 23092900,
+            "limitBytes": 4395630592
+          }
+        }
+      },
+      {
+        "name": "validate-magic",
+        "status": "PASS",
+        "detail": "VER2 at 0 accepted, MZ at 0 rejected (it saw \"VE\" at 0)",
+        "metrics": null
+      },
+      {
+        "name": "unity-vfs-adapter",
+        "status": "PASS",
+        "detail": "sync preloaded read, awaited read, close; save staged and committed in OPFS (8 bytes)",
+        "metrics": null
+      },
+      {
+        "name": "cleanup",
+        "status": "PASS",
+        "detail": "the synthetic IndexedDB files were removed",
+        "metrics": null
+      }
+    ],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "webgl": {
+      "ok": true,
+      "kind": "webgl2",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)"
+    },
+    "loadMs": 1176,
+    "readMs": 391,
+    "status": "PASS"
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screenshot": "vfs-probe-desktop-chrome.png",
+  "reasons": [],
+  "httpStatus": 200
+}

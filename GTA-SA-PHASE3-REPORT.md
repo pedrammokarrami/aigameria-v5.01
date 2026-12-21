@@ -1,6 +1,6 @@
 # AIGAMERIA — GTA San Andreas Phase 3: the WebGL feasibility spike
 
-Written 2026-12-21T01:07:07.615Z on branch `feat/gta-sa-webgl-spike`. Not merged into `main`, never deployed.
+Written 2026-12-21T01:24:07.154Z on branch `feat/gta-sa-webgl-spike`. Not merged into `main`, never deployed.
 
 ## Outcomes
 
@@ -69,7 +69,7 @@ They stay in the repository and in the spike build, and are recorded in the buil
 | item | value |
 |---|---|
 | status | **BLOCKED** |
-| recorded at | 2026-12-21T01:06:25.075Z |
+| recorded at | 2026-12-21T01:23:04.753Z |
 | project commit | `f685c437f48721afc0787f27d22c85d96e8684c7` |
 | Unity version | `2020.3.26f1` |
 | scripting backend | IL2CPP |
@@ -100,7 +100,54 @@ An independent JavaScript module, `apps/web/game-player/gta-sa-vfs-bridge.js`, o
 
 | profile | browser | emulated | status | browser version | probe load | page / console errors | evidence |
 |---|---|---|---|---|---|---|---|
+| Android Chrome (Pixel 7 profile) | chromium | yes — device profile, not a physical device | **PASS** | 161.0.8219.4 | 661 ms | 0 page / 0 console | vfs-probe-android-chrome.png |
+| Google Chrome, desktop | chromium | no | **PASS** | 159.0.8154.58 | 1176 ms | 0 page / 0 console | vfs-probe-desktop-chrome.png |
 | Microsoft Edge, desktop | chromium | no | **FAIL** | 159.0.4402.55 | 1462 ms | 0 page / 1 console | vfs-probe-desktop-edge.png |
+| iPhone Safari (iPhone 13 profile) | webkit | yes — device profile, not a physical device | **BLOCKED** |  | 0 ms | 0 page / 0 console |  |
+
+### Android Chrome (Pixel 7 profile)
+
+- note: Chromium with Playwright's Pixel 7 device profile: Android Chrome emulation, not a real Android device
+- browser: 161.0.8219.4 (chromium)
+- user agent: `Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36`
+- WebGL context: webgl2 — WebGL 2.0 (OpenGL ES 3.0 Chromium) — ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+- sources available: IndexedDB yes, OPFS yes
+- checks:
+
+| check | status | detail | metrics |
+|---|---|---|---|
+| webgl-context | PASS | webgl2 — WebGL 2.0 (OpenGL ES 3.0 Chromium) — ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) | {"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","vendor":"Google Inc. (Google)"} |
+| bridge-contract | PASS | sources: idb, opfs; chunk 4194304 bytes |  |
+| idb-sparse-put-512mb | PASS | 536870912 bytes, 128 chunks, 4 stored | {"ms":64,"meta":{"heapBytes":19300000,"limitBytes":3760000000}} |
+| idb-random-read-seeks | PASS | magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes | {"firstReadsAndRangeMs":46,"seekBytes":2621440,"chunksFetched":51,"largestFetch":4194304,"meta":{"heapBytes":19300000,"limitBytes":3760000000}} |
+| idb-incomplete-file | PASS | chunk 1 of a 16 MiB file is missing: E_INCOMPLETE |  |
+| idb-errors-and-closed | PASS | E_RANGE, E_CLOSED, E_NOT_FOUND and E_ACCESS are reported by code |  |
+| opfs-large-write-and-read | PASS | 64 MiB written chunk by chunk in 99 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND | {"writeMs":99,"readMs":170,"largestFetch":4194304,"meta":{"heapBytes":19300000,"limitBytes":3760000000}} |
+| validate-magic | PASS | VER2 at 0 accepted, MZ at 0 rejected (it saw "VE" at 0) |  |
+| unity-vfs-adapter | PASS | sync preloaded read, awaited read, close; save staged and committed in OPFS (8 bytes) |  |
+| cleanup | PASS | the synthetic IndexedDB files were removed |  |
+
+### Google Chrome, desktop
+
+- note: the installed Google Chrome channel on the desktop viewport
+- browser: 159.0.8154.58 (chromium, channel chrome)
+- user agent: `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36`
+- WebGL context: webgl2 — WebGL 2.0 (OpenGL ES 3.0 Chromium) — ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+- sources available: IndexedDB yes, OPFS yes
+- checks:
+
+| check | status | detail | metrics |
+|---|---|---|---|
+| webgl-context | PASS | webgl2 — WebGL 2.0 (OpenGL ES 3.0 Chromium) — ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) | {"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","vendor":"Google Inc. (Google)"} |
+| bridge-contract | PASS | sources: idb, opfs; chunk 4194304 bytes |  |
+| idb-sparse-put-512mb | PASS | 536870912 bytes, 128 chunks, 4 stored | {"ms":130,"meta":{"heapBytes":19411141,"limitBytes":4395630592}} |
+| idb-random-read-seeks | PASS | magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes | {"firstReadsAndRangeMs":93,"seekBytes":2621440,"chunksFetched":51,"largestFetch":4194304,"meta":{"heapBytes":65471913,"limitBytes":4395630592}} |
+| idb-incomplete-file | PASS | chunk 1 of a 16 MiB file is missing: E_INCOMPLETE |  |
+| idb-errors-and-closed | PASS | E_RANGE, E_CLOSED, E_NOT_FOUND and E_ACCESS are reported by code |  |
+| opfs-large-write-and-read | PASS | 64 MiB written chunk by chunk in 127 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND | {"writeMs":127,"readMs":168,"largestFetch":4194304,"meta":{"heapBytes":23092900,"limitBytes":4395630592}} |
+| validate-magic | PASS | VER2 at 0 accepted, MZ at 0 rejected (it saw "VE" at 0) |  |
+| unity-vfs-adapter | PASS | sync preloaded read, awaited read, close; save staged and committed in OPFS (8 bytes) |  |
+| cleanup | PASS | the synthetic IndexedDB files were removed |  |
 
 ### Microsoft Edge, desktop
 
@@ -125,6 +172,13 @@ An independent JavaScript module, `apps/web/game-player/gta-sa-vfs-bridge.js`, o
 | validate-magic | FAIL | the wrong magic was accepted |  |
 | unity-vfs-adapter | PASS | sync preloaded read, awaited read, close; save staged and committed in OPFS (8 bytes) |  |
 | cleanup | PASS | the synthetic IndexedDB files were removed |  |
+
+### iPhone Safari (iPhone 13 profile)
+
+- note: WebKit with Playwright's iPhone 13 device profile: iOS Safari emulation, not a real iPhone
+- browser:  (webkit)
+- user agent: ``
+- reasons: the browser could not run the probe: browserType.launch: Target page, context or browser has been closed
 
 _Physical devices_: the Pixel 7 and iPhone 13 profiles are Playwright device profiles in Chromium and WebKit; they are not a physical Android phone or a physical iPhone. A run on a physical device must be recorded separately before claiming those devices.
 
