@@ -5,12 +5,12 @@
   "channel": "",
   "emulated": true,
   "note": "Chromium with Playwright's Pixel 7 device profile: Android Chrome emulation, not a real Android device",
-  "at": "2026-12-21T01:29:12.361Z",
+  "at": "2026-12-21T01:32:32.065Z",
   "status": "PASS",
   "browserVersion": "161.0.8219.4",
   "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
   "probe": {
-    "at": "2026-12-21T01:29:12.499Z",
+    "at": "2026-12-21T01:32:32.198Z",
     "game": "grand-theft-auto-san-andreas-probe",
     "chunkSize": 4194304,
     "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
@@ -39,7 +39,7 @@
         "status": "PASS",
         "detail": "536870912 bytes, 128 chunks, 4 stored",
         "metrics": {
-          "ms": 57,
+          "ms": 62,
           "meta": {
             "heapBytes": 19300000,
             "limitBytes": 3760000000
@@ -51,7 +51,7 @@
         "status": "PASS",
         "detail": "magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes",
         "metrics": {
-          "firstReadsAndRangeMs": 40,
+          "firstReadsAndRangeMs": 46,
           "seekBytes": 2621440,
           "chunksFetched": 51,
           "largestFetch": 4194304,
@@ -76,10 +76,10 @@
       {
         "name": "opfs-large-write-and-read",
         "status": "PASS",
-        "detail": "64 MiB written chunk by chunk in 102 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND",
+        "detail": "64 MiB written chunk by chunk in 98 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND",
         "metrics": {
-          "writeMs": 102,
-          "readMs": 170,
+          "writeMs": 98,
+          "readMs": 169,
           "largestFetch": 4194304,
           "meta": {
             "heapBytes": 19300000,
@@ -115,8 +115,8 @@
       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "vendor": "Google Inc. (Google)"
     },
-    "loadMs": 624,
-    "readMs": 267,
+    "loadMs": 638,
+    "readMs": 277,
     "status": "PASS"
   },
   "pageErrors": [],
