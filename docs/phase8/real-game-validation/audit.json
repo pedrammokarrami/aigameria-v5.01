@@ -1,10 +1,10 @@
 {
   "schema": "aigameria.phase8.real-game-audit/1",
   "phase": 8,
-  "generated_at": "2026-12-21T10:56:47.240Z",
-  "started_at": "2026-12-21T10:56:47.239Z",
-  "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-  "run_id": "50784991106",
+  "generated_at": "2026-12-21T11:10:34.260Z",
+  "started_at": "2026-12-21T11:10:34.260Z",
+  "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+  "run_id": "50787305914",
   "job": "phase8-runtime",
   "node": "v22.24.0",
   "platform": "linux x64",
@@ -56,24 +56,24 @@
           "chrome-dino"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
-        "input_effect": false,
-        "progression_observed": false,
-        "motion": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": true,
         "audio_expected": true,
-        "audio_observed": false,
+        "audio_observed": true,
         "save_expected": true,
-        "save_measured": false,
-        "save_persisted": null,
-        "exit_returned_to_console_tv": false
+        "save_measured": true,
+        "save_persisted": true,
+        "exit_returned_to_console_tv": true
       },
       "pause": {
         "supported": false,
@@ -88,7 +88,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -97,17 +97,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -116,25 +116,206 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "a-dark-room",
+          "gameTitle": "A Dark Room",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://adarkroom.doublespeakgames.com/",
+          "launchedAt": "2026-12-21T11:10:35.321Z",
+          "loadedAt": "2026-12-21T11:10:35.631Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:10:35.318Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 31986,
+          "nonBlankRatio": 0.9999,
+          "colors": 193,
+          "mean": 253.2,
+          "stdDev": 15.8
+        },
+        "idle": {
+          "diffRatio": 0.017,
+          "meanDiff": 1.6,
+          "sampled": 62720,
+          "changed": 1066
+        },
+        "base": {
+          "title": "A Dark Room",
+          "readyState": "complete",
+          "textLength": 480,
+          "svgLength": 563,
+          "canvases": [],
+          "storageKeys": [
+            "gameState"
+          ]
+        },
+        "motion": {
+          "frames": 50,
+          "changedSamples": 1
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0206,
+            "meanDiff": 0.8,
+            "sampled": 62720,
+            "changed": 1289
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0076,
+            "meanDiff": 0.3,
+            "sampled": 62720,
+            "changed": 476
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": false
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:56:48.359Z"
+          "at": "2026-12-21T11:10:35.346Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": {
+            "id": "lightButton",
+            "text": "light fire",
+            "className": "button free disabled"
+          },
+          "keys": [],
+          "clickedRun": null
+        },
+        {
+          "step": "input-round-2",
+          "clicked": {
+            "id": "stokeButton",
+            "text": "stoke fire",
+            "className": "button free disabled"
+          },
+          "keys": [],
+          "clickedRun": null
         }
       ],
-      "audio": null,
-      "bridgeAudio": null,
-      "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 5,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:10:35.318Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": true,
+        "keysBefore": [
+          "gameState"
+        ],
+        "keysAfter": [
+          "gameState"
+        ],
+        "measured": true,
+        "persisted": true,
+        "restarted": true,
+        "bridgePhaseAfterRestart": "loaded",
+        "overlap": [
+          "gameState"
+        ]
+      },
+      "frame": {
+        "url": "https://adarkroom.doublespeakgames.com/",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/a-dark-room/desktop-launcher.png"
+        "docs/phase8/real-game-validation/a-dark-room/desktop-launcher.png",
+        "docs/phase8/real-game-validation/a-dark-room/desktop-before-input.png",
+        "docs/phase8/real-game-validation/a-dark-room/desktop-after-input.png",
+        "docs/phase8/real-game-validation/a-dark-room/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/a-dark-room/desktop-exit-console-tv.png"
       ],
-      "duration_ms": 15703,
+      "duration_ms": 20307,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -143,17 +324,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -170,12 +351,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:56:47.865Z",
+          "at": "2026-12-21T11:10:34.855Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -215,6 +396,11 @@
       "launcherCard": {
         "manifestStatus": "BLOCKED",
         "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
       }
     },
     {
@@ -240,24 +426,24 @@
           "chrome-dino"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PARTIAL",
+      "reason": "real input changed the game, but: a second input showed no continued progression",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
-        "input_effect": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
         "progression_observed": false,
         "motion": false,
         "audio_expected": false,
-        "audio_observed": false,
+        "audio_observed": true,
         "save_expected": false,
-        "save_measured": false,
-        "save_persisted": null,
-        "exit_returned_to_console_tv": false
+        "save_measured": true,
+        "save_persisted": true,
+        "exit_returned_to_console_tv": true
       },
       "pause": {
         "supported": false,
@@ -272,7 +458,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -281,17 +467,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -300,25 +486,212 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "chrome-dino",
+          "gameTitle": "Chrome Dino (T-Rex Runner)",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://chromedino.com/",
+          "launchedAt": "2026-12-21T11:10:55.464Z",
+          "loadedAt": "2026-12-21T11:10:56.480Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:10:55.462Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 31986,
+          "nonBlankRatio": 1,
+          "colors": 254,
+          "mean": 245,
+          "stdDev": 16.6
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62720,
+          "changed": 0
+        },
+        "base": {
+          "title": "Dinosaur Game — Chrome Dino T-Rex Run Online",
+          "readyState": "complete",
+          "textLength": 5280,
+          "svgLength": 176,
+          "canvases": [
+            {
+              "w": 600,
+              "h": 150
+            }
+          ],
+          "storageKeys": [
+            "dino_user_id"
+          ]
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.002,
+            "meanDiff": 0.3,
+            "sampled": 62720,
+            "changed": 128
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0005,
+            "meanDiff": 0.1,
+            "sampled": 62720,
+            "changed": 31
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": false
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:57:03.709Z"
+          "at": "2026-12-21T11:10:55.473Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "Space",
+            "Space",
+            "ArrowUp"
+          ],
+          "clickedRun": null,
+          "focused": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [
+            "ArrowDown",
+            "Space",
+            "ArrowUp"
+          ],
+          "clickedRun": null
         }
       ],
-      "audio": null,
-      "bridgeAudio": null,
-      "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 1,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:10:55.462Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [
+          "dino_user_id"
+        ],
+        "keysAfter": [
+          "dino_user_id"
+        ],
+        "measured": true,
+        "persisted": true,
+        "restarted": true,
+        "bridgePhaseAfterRestart": "loaded",
+        "overlap": [
+          "dino_user_id"
+        ]
+      },
+      "frame": {
+        "url": "https://chromedino.com/",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png"
+        "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png",
+        "docs/phase8/real-game-validation/chrome-dino/desktop-before-input.png",
+        "docs/phase8/real-game-validation/chrome-dino/desktop-after-input.png",
+        "docs/phase8/real-game-validation/chrome-dino/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/chrome-dino/desktop-exit-console-tv.png"
       ],
-      "duration_ms": 15346,
+      "duration_ms": 13529,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -327,17 +700,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -354,12 +727,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:57:03.441Z",
+          "at": "2026-12-21T11:10:55.133Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -399,6 +772,11 @@
       "launcherCard": {
         "manifestStatus": "BLOCKED",
         "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
       }
     },
     {
@@ -426,15 +804,15 @@
           "formula-1-wasm4"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "NOT_PLAYABLE",
+      "reason": "real input was delivered but neither the rendered picture nor the game DOM changed",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
         "input_effect": false,
         "progression_observed": false,
         "motion": false,
@@ -458,7 +836,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -467,17 +845,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -486,25 +864,147 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "sapper-wasm4",
+          "gameTitle": "Sapper (WASM-4)",
+          "runtimeId": "wasm4",
+          "launchUrl": "https://ov7a.github.io/sapper/",
+          "launchedAt": "2026-12-21T11:11:08.979Z",
+          "loadedAt": "2026-12-21T11:11:09.063Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true,
+            "webAssembly": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "the page exposes on-screen WASM-4 buttons where present",
+            "touch": "tap the on-screen X/Z buttons (real touch input)",
+            "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:08.977Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 9208,
+          "nonBlankRatio": 1,
+          "colors": 4,
+          "mean": 143.4,
+          "stdDev": 99.4
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62720,
+          "changed": 0
+        },
+        "base": {
+          "title": "Sapper",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0,
+            "meanDiff": 0,
+            "sampled": 62720,
+            "changed": 0
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": false
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:57:19.026Z"
+          "at": "2026-12-21T11:11:08.987Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "KeyZ",
+            "KeyZ",
+            "KeyX",
+            "ArrowRight"
+          ],
+          "clickedRun": null,
+          "focused": true
         }
       ],
       "audio": null,
       "bridgeAudio": null,
       "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "frame": {
+        "url": "https://ov7a.github.io/sapper/",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png"
+        "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/desktop-before-input.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/desktop-after-input.png"
       ],
-      "duration_ms": 15314,
+      "duration_ms": 7544,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -513,17 +1013,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -540,12 +1040,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:57:18.788Z",
+          "at": "2026-12-21T11:11:08.676Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -612,24 +1112,24 @@
           "formula-1-wasm4"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PARTIAL",
+      "reason": "real input changed the game, but: a second input showed no continued progression",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
-        "input_effect": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
         "progression_observed": false,
-        "motion": false,
+        "motion": true,
         "audio_expected": false,
-        "audio_observed": false,
+        "audio_observed": true,
         "save_expected": false,
         "save_measured": false,
         "save_persisted": null,
-        "exit_returned_to_console_tv": false
+        "exit_returned_to_console_tv": true
       },
       "pause": {
         "supported": false,
@@ -644,7 +1144,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -653,17 +1153,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -672,25 +1172,202 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "formula-1-wasm4",
+          "gameTitle": "Formula 1 (WASM-4)",
+          "runtimeId": "wasm4",
+          "launchUrl": "https://joyrider3774.github.io/formula1_wasm4/",
+          "launchedAt": "2026-12-21T11:11:16.563Z",
+          "loadedAt": "2026-12-21T11:11:16.686Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true,
+            "webAssembly": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "the page exposes on-screen WASM-4 buttons where present",
+            "touch": "tap the on-screen X/Z buttons (real touch input)",
+            "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:16.561Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 11226,
+          "nonBlankRatio": 0.9515,
+          "colors": 5,
+          "mean": 101,
+          "stdDev": 75.5
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62720,
+          "changed": 0
+        },
+        "base": {
+          "title": "Formula 1",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 3
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0939,
+            "meanDiff": 12.8,
+            "sampled": 62720,
+            "changed": 5890
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0,
+            "meanDiff": 0,
+            "sampled": 62720,
+            "changed": 0
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": false
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:57:34.341Z"
+          "at": "2026-12-21T11:11:16.570Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "KeyZ",
+            "KeyZ",
+            "KeyX",
+            "ArrowUp"
+          ],
+          "clickedRun": null,
+          "focused": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [
+            "ArrowDown",
+            "ArrowLeft",
+            "ArrowRight",
+            "KeyZ"
+          ],
+          "clickedRun": null
         }
       ],
-      "audio": null,
-      "bridgeAudio": null,
-      "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 0,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:11:16.561Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://joyrider3774.github.io/formula1_wasm4/",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png"
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-exit-console-tv.png"
       ],
-      "duration_ms": 15314,
+      "duration_ms": 9595,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -699,17 +1376,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -726,12 +1403,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:57:34.102Z",
+          "at": "2026-12-21T11:11:16.232Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -771,6 +1448,11 @@
       "launcherCard": {
         "manifestStatus": "BLOCKED",
         "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
       }
     },
     {
@@ -796,24 +1478,24 @@
           "clumsy-bird"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PARTIAL",
+      "reason": "real input changed the game, but: audio initialisation was expected but not observed in the game frame",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
-        "input_effect": false,
-        "progression_observed": false,
-        "motion": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": true,
         "audio_expected": true,
         "audio_observed": false,
         "save_expected": false,
         "save_measured": false,
         "save_persisted": null,
-        "exit_returned_to_console_tv": false
+        "exit_returned_to_console_tv": true
       },
       "pause": {
         "supported": false,
@@ -828,7 +1510,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -837,17 +1519,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -856,25 +1538,189 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "clumsy-bird",
+          "gameTitle": "Clumsy Bird",
+          "runtimeId": "melonjs",
+          "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+          "launchedAt": "2026-12-21T11:11:26.162Z",
+          "loadedAt": "2026-12-21T11:11:26.414Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "ArrowUp",
+              "start": "Space",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "ArrowUp",
+              "start": "Space",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "click/tap the canvas to flap",
+            "touch": "tap the canvas to flap",
+            "note": "Clumsy Bird reads Space and pointer/touch input."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:26.160Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 16678,
+          "nonBlankRatio": 0.9732,
+          "colors": 64,
+          "mean": 157.5,
+          "stdDev": 54.6
+        },
+        "idle": {
+          "diffRatio": 0.0055,
+          "meanDiff": 0.2,
+          "sampled": 62720,
+          "changed": 344
+        },
+        "base": {
+          "title": "Clumsy Bird",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [
+            {
+              "w": 1102,
+              "h": 735
+            }
+          ],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 3
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0638,
+            "meanDiff": 6.3,
+            "sampled": 62720,
+            "changed": 3999
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.007,
+            "meanDiff": 0.3,
+            "sampled": 62720,
+            "changed": 441
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:57:49.692Z"
+          "at": "2026-12-21T11:11:26.170Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "Space",
+            "ArrowUp",
+            "Space"
+          ],
+          "clickedRun": null,
+          "focused": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [
+            "ArrowUp",
+            "Space"
+          ],
+          "clickedRun": null
         }
       ],
       "audio": null,
-      "bridgeAudio": null,
-      "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:11:26.160Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://ellisonleao.github.io/clumsy-bird/",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/clumsy-bird/desktop-launcher.png"
+        "docs/phase8/real-game-validation/clumsy-bird/desktop-launcher.png",
+        "docs/phase8/real-game-validation/clumsy-bird/desktop-before-input.png",
+        "docs/phase8/real-game-validation/clumsy-bird/desktop-after-input.png",
+        "docs/phase8/real-game-validation/clumsy-bird/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/clumsy-bird/desktop-exit-console-tv.png"
       ],
-      "duration_ms": 15344,
+      "duration_ms": 9293,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -883,17 +1729,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -910,12 +1756,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:57:49.437Z",
+          "at": "2026-12-21T11:11:25.834Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -955,6 +1801,11 @@
       "launcherCard": {
         "manifestStatus": "BLOCKED",
         "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
       }
     },
     {
@@ -979,24 +1830,24 @@
           "blockly-games-maze"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
-        "input_effect": false,
-        "progression_observed": false,
-        "motion": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": true,
         "audio_expected": false,
-        "audio_observed": false,
+        "audio_observed": true,
         "save_expected": false,
         "save_measured": false,
         "save_persisted": null,
-        "exit_returned_to_console_tv": false
+        "exit_returned_to_console_tv": true
       },
       "pause": {
         "supported": false,
@@ -1011,7 +1862,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -1020,17 +1871,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -1039,25 +1890,197 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "blockly-games-maze",
+          "gameTitle": "Blockly Games: Maze",
+          "runtimeId": "blockly-games",
+          "launchUrl": "https://blockly.games/maze?lang=en",
+          "launchedAt": "2026-12-21T11:11:35.445Z",
+          "loadedAt": "2026-12-21T11:11:36.279Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Enter",
+              "secondary": "Enter",
+              "start": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Enter",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "click the Run Program button",
+            "touch": "tap the Run Program button",
+            "note": "Blockly Maze runs the block program with its Run Program control."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:35.443Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 37480,
+          "nonBlankRatio": 0.9998,
+          "colors": 252,
+          "mean": 244.4,
+          "stdDev": 24.9
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62720,
+          "changed": 0
+        },
+        "base": {
+          "title": "Blockly Games : Maze",
+          "readyState": "complete",
+          "textLength": 680,
+          "svgLength": 11268,
+          "canvases": [
+            {
+              "w": 300,
+              "h": 150
+            }
+          ],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 1
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0071,
+            "meanDiff": 0.5,
+            "sampled": 62720,
+            "changed": 443
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0598,
+            "meanDiff": 3.2,
+            "sampled": 62720,
+            "changed": 3748
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": true
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:58:05.006Z"
+          "at": "2026-12-21T11:11:35.454Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [],
+          "clickedRun": {
+            "text": "Run Program",
+            "id": "runButton"
+          }
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [],
+          "clickedRun": {
+            "text": "Reset",
+            "id": "resetButton"
+          }
         }
       ],
-      "audio": null,
-      "bridgeAudio": null,
-      "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "audio": {
+        "contexts": 0,
+        "running": 0,
+        "states": [],
+        "sourcesStarted": 0,
+        "mediaPlayCalls": 5,
+        "mediaPlayResolved": 5,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:11:35.443Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://blockly.games/maze?lang=en",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png"
+        "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/desktop-before-input.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/desktop-after-input.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/desktop-exit-console-tv.png"
       ],
-      "duration_ms": 15312,
+      "duration_ms": 9052,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1066,17 +2089,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -1093,12 +2116,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:58:04.774Z",
+          "at": "2026-12-21T11:11:35.126Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -1138,6 +2161,11 @@
       "launcherCard": {
         "manifestStatus": "BLOCKED",
         "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
       }
     },
     {
@@ -1163,13 +2191,13 @@
           "chrome-dino"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "NOT_PLAYABLE",
+      "reason": "the hosted page refused to load in the frame (chrome-error://chromewebdata/)",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
+        "frame_mounted": true,
         "frame_loaded": false,
         "rendered_picture": false,
         "input_effect": false,
@@ -1195,7 +2223,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -1204,17 +2232,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -1223,25 +2251,129 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "hextris",
+          "gameTitle": "Hextris",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://hextris.io/",
+          "launchedAt": "2026-12-21T11:11:44.478Z",
+          "loadedAt": "2026-12-21T11:11:44.586Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:44.476Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 4340,
+          "nonBlankRatio": 1,
+          "colors": 1,
+          "mean": 255,
+          "stdDev": 0
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62720,
+          "changed": 0
+        },
+        "base": {
+          "title": "",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 0
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:58:20.338Z"
+          "at": "2026-12-21T11:11:44.486Z"
         }
       ],
       "audio": null,
-      "bridgeAudio": null,
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:11:44.476Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
       "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "frame": {
+        "url": "chrome-error://chromewebdata/",
+        "errorPage": true
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/hextris/desktop-launcher.png"
+        "docs/phase8/real-game-validation/hextris/desktop-launcher.png",
+        "docs/phase8/real-game-validation/hextris/desktop-before-input.png",
+        "docs/phase8/real-game-validation/hextris/desktop-error-page.png"
       ],
-      "duration_ms": 15330,
+      "duration_ms": 5804,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1250,17 +2382,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -1277,12 +2409,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:58:20.086Z",
+          "at": "2026-12-21T11:11:44.179Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -1347,24 +2479,24 @@
           "chrome-dino"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
-        "input_effect": false,
-        "progression_observed": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
         "motion": false,
         "audio_expected": true,
-        "audio_observed": false,
+        "audio_observed": true,
         "save_expected": true,
-        "save_measured": false,
-        "save_persisted": null,
-        "exit_returned_to_console_tv": false
+        "save_measured": true,
+        "save_persisted": true,
+        "exit_returned_to_console_tv": true
       },
       "pause": {
         "supported": false,
@@ -1379,7 +2511,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -1388,17 +2520,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -1407,25 +2539,206 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "a-dark-room",
+          "gameTitle": "A Dark Room",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://adarkroom.doublespeakgames.com/",
+          "launchedAt": "2026-12-21T11:11:50.361Z",
+          "loadedAt": "2026-12-21T11:11:50.720Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:50.359Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 45800,
+          "nonBlankRatio": 0.9932,
+          "colors": 16,
+          "mean": 251.5,
+          "stdDev": 24.8
+        },
+        "idle": {
+          "diffRatio": 0.0295,
+          "meanDiff": 4,
+          "sampled": 62033,
+          "changed": 1827
+        },
+        "base": {
+          "title": "A Dark Room",
+          "readyState": "complete",
+          "textLength": 480,
+          "svgLength": 563,
+          "canvases": [],
+          "storageKeys": [
+            "gameState"
+          ]
+        },
+        "motion": {
+          "frames": 50,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0225,
+            "meanDiff": 1.2,
+            "sampled": 62033,
+            "changed": 1395
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": false
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0183,
+            "meanDiff": 1.1,
+            "sampled": 62033,
+            "changed": 1136
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": false
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:58:35.788Z"
+          "at": "2026-12-21T11:11:50.369Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": {
+            "id": "lightButton",
+            "text": "light fire",
+            "className": "button free disabled"
+          },
+          "keys": [],
+          "clickedRun": null
+        },
+        {
+          "step": "input-round-2",
+          "clicked": {
+            "id": "stokeButton",
+            "text": "stoke fire",
+            "className": "button free disabled"
+          },
+          "keys": [],
+          "clickedRun": null
         }
       ],
-      "audio": null,
-      "bridgeAudio": null,
-      "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 5,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:11:50.359Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": true,
+        "keysBefore": [
+          "gameState"
+        ],
+        "keysAfter": [
+          "gameState"
+        ],
+        "measured": true,
+        "persisted": true,
+        "restarted": true,
+        "bridgePhaseAfterRestart": "loaded",
+        "overlap": [
+          "gameState"
+        ]
+      },
+      "frame": {
+        "url": "https://adarkroom.doublespeakgames.com/",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/a-dark-room/mobile-launcher.png"
+        "docs/phase8/real-game-validation/a-dark-room/mobile-launcher.png",
+        "docs/phase8/real-game-validation/a-dark-room/mobile-before-input.png",
+        "docs/phase8/real-game-validation/a-dark-room/mobile-after-input.png",
+        "docs/phase8/real-game-validation/a-dark-room/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/a-dark-room/mobile-exit-console-tv.png"
       ],
-      "duration_ms": 15439,
+      "duration_ms": 20222,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1434,17 +2747,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -1461,12 +2774,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:58:35.435Z",
+          "at": "2026-12-21T11:11:50.010Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -1506,6 +2819,11 @@
       "launcherCard": {
         "manifestStatus": "BLOCKED",
         "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
       }
     },
     {
@@ -1531,24 +2849,24 @@
           "chrome-dino"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
-        "input_effect": false,
-        "progression_observed": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
         "motion": false,
         "audio_expected": false,
-        "audio_observed": false,
+        "audio_observed": true,
         "save_expected": false,
-        "save_measured": false,
-        "save_persisted": null,
-        "exit_returned_to_console_tv": false
+        "save_measured": true,
+        "save_persisted": true,
+        "exit_returned_to_console_tv": true
       },
       "pause": {
         "supported": false,
@@ -1563,7 +2881,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -1572,17 +2890,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -1591,25 +2909,212 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "chrome-dino",
+          "gameTitle": "Chrome Dino (T-Rex Runner)",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://chromedino.com/",
+          "launchedAt": "2026-12-21T11:12:10.610Z",
+          "loadedAt": "2026-12-21T11:12:11.462Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:12:10.608Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 56822,
+          "nonBlankRatio": 1,
+          "colors": 250,
+          "mean": 241.6,
+          "stdDev": 29.5
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62033,
+          "changed": 0
+        },
+        "base": {
+          "title": "Dinosaur Game — Chrome Dino T-Rex Run Online",
+          "readyState": "complete",
+          "textLength": 5280,
+          "svgLength": 176,
+          "canvases": [
+            {
+              "w": 780,
+              "h": 300
+            }
+          ],
+          "storageKeys": [
+            "dino_user_id"
+          ]
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0068,
+            "meanDiff": 1.1,
+            "sampled": 62033,
+            "changed": 424
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0019,
+            "meanDiff": 0.2,
+            "sampled": 62033,
+            "changed": 119
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:58:51.272Z"
+          "at": "2026-12-21T11:12:10.617Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "Space",
+            "Space",
+            "ArrowUp"
+          ],
+          "clickedRun": null,
+          "focused": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [
+            "ArrowDown",
+            "Space",
+            "ArrowUp"
+          ],
+          "clickedRun": null
         }
       ],
-      "audio": null,
-      "bridgeAudio": null,
-      "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 1,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:12:10.608Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [
+          "dino_user_id"
+        ],
+        "keysAfter": [
+          "dino_user_id"
+        ],
+        "measured": true,
+        "persisted": true,
+        "restarted": true,
+        "bridgePhaseAfterRestart": "loaded",
+        "overlap": [
+          "dino_user_id"
+        ]
+      },
+      "frame": {
+        "url": "https://chromedino.com/",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/chrome-dino/mobile-launcher.png"
+        "docs/phase8/real-game-validation/chrome-dino/mobile-launcher.png",
+        "docs/phase8/real-game-validation/chrome-dino/mobile-before-input.png",
+        "docs/phase8/real-game-validation/chrome-dino/mobile-after-input.png",
+        "docs/phase8/real-game-validation/chrome-dino/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/chrome-dino/mobile-exit-console-tv.png"
       ],
-      "duration_ms": 15478,
+      "duration_ms": 13345,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1618,17 +3123,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -1645,12 +3150,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:58:50.889Z",
+          "at": "2026-12-21T11:12:10.239Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -1690,6 +3195,11 @@
       "launcherCard": {
         "manifestStatus": "BLOCKED",
         "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
       }
     },
     {
@@ -1717,15 +3227,15 @@
           "formula-1-wasm4"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "NOT_PLAYABLE",
+      "reason": "real input was delivered but neither the rendered picture nor the game DOM changed",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
         "input_effect": false,
         "progression_observed": false,
         "motion": false,
@@ -1749,7 +3259,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -1758,17 +3268,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -1777,25 +3287,147 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "sapper-wasm4",
+          "gameTitle": "Sapper (WASM-4)",
+          "runtimeId": "wasm4",
+          "launchUrl": "https://ov7a.github.io/sapper/",
+          "launchedAt": "2026-12-21T11:12:23.943Z",
+          "loadedAt": "2026-12-21T11:12:24.022Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true,
+            "webAssembly": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "the page exposes on-screen WASM-4 buttons where present",
+            "touch": "tap the on-screen X/Z buttons (real touch input)",
+            "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:12:23.941Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 23789,
+          "nonBlankRatio": 1,
+          "colors": 26,
+          "mean": 145.5,
+          "stdDev": 97.9
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62033,
+          "changed": 0
+        },
+        "base": {
+          "title": "Sapper",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0,
+            "meanDiff": 0,
+            "sampled": 62033,
+            "changed": 0
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": false
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:59:06.704Z"
+          "at": "2026-12-21T11:12:23.950Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "KeyZ",
+            "KeyZ",
+            "KeyX",
+            "ArrowRight"
+          ],
+          "clickedRun": null,
+          "focused": true
         }
       ],
       "audio": null,
       "bridgeAudio": null,
       "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "frame": {
+        "url": "https://ov7a.github.io/sapper/",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png"
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-before-input.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png"
       ],
-      "duration_ms": 15426,
+      "duration_ms": 7723,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1804,17 +3436,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -1831,12 +3463,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:59:06.355Z",
+          "at": "2026-12-21T11:12:23.585Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -1903,18 +3535,18 @@
           "formula-1-wasm4"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "NOT_PLAYABLE",
+      "reason": "real input was delivered but neither the rendered picture nor the game DOM changed",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
         "input_effect": false,
         "progression_observed": false,
-        "motion": false,
+        "motion": true,
         "audio_expected": false,
         "audio_observed": false,
         "save_expected": false,
@@ -1935,7 +3567,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -1944,17 +3576,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -1963,25 +3595,147 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "formula-1-wasm4",
+          "gameTitle": "Formula 1 (WASM-4)",
+          "runtimeId": "wasm4",
+          "launchUrl": "https://joyrider3774.github.io/formula1_wasm4/",
+          "launchedAt": "2026-12-21T11:12:31.692Z",
+          "loadedAt": "2026-12-21T11:12:31.769Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true,
+            "webAssembly": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "the page exposes on-screen WASM-4 buttons where present",
+            "touch": "tap the on-screen X/Z buttons (real touch input)",
+            "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:12:31.691Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 23939,
+          "nonBlankRatio": 1,
+          "colors": 25,
+          "mean": 115.3,
+          "stdDev": 72.5
+        },
+        "idle": {
+          "diffRatio": 0.0932,
+          "meanDiff": 12.7,
+          "sampled": 62033,
+          "changed": 5783
+        },
+        "base": {
+          "title": "Formula 1",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 3
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0932,
+            "meanDiff": 12.7,
+            "sampled": 62033,
+            "changed": 5783
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": false
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:59:22.120Z"
+          "at": "2026-12-21T11:12:31.702Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "KeyZ",
+            "KeyZ",
+            "KeyX",
+            "ArrowUp"
+          ],
+          "clickedRun": null,
+          "focused": true
         }
       ],
       "audio": null,
       "bridgeAudio": null,
       "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "frame": {
+        "url": "https://joyrider3774.github.io/formula1_wasm4/",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png"
+        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-before-input.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png"
       ],
-      "duration_ms": 15415,
+      "duration_ms": 7686,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1990,17 +3744,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -2017,12 +3771,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:59:21.783Z",
+          "at": "2026-12-21T11:12:31.330Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -2087,24 +3841,24 @@
           "clumsy-bird"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PARTIAL",
+      "reason": "real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
-        "input_effect": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
         "progression_observed": false,
-        "motion": false,
+        "motion": true,
         "audio_expected": true,
         "audio_observed": false,
         "save_expected": false,
         "save_measured": false,
         "save_persisted": null,
-        "exit_returned_to_console_tv": false
+        "exit_returned_to_console_tv": true
       },
       "pause": {
         "supported": false,
@@ -2119,7 +3873,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -2128,17 +3882,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -2147,25 +3901,189 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "clumsy-bird",
+          "gameTitle": "Clumsy Bird",
+          "runtimeId": "melonjs",
+          "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+          "launchedAt": "2026-12-21T11:12:39.376Z",
+          "loadedAt": "2026-12-21T11:12:39.560Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "ArrowUp",
+              "start": "Space",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "ArrowUp",
+              "start": "Space",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "click/tap the canvas to flap",
+            "touch": "tap the canvas to flap",
+            "note": "Clumsy Bird reads Space and pointer/touch input."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:12:39.374Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 13670,
+          "nonBlankRatio": 0.9921,
+          "colors": 35,
+          "mean": 140.2,
+          "stdDev": 39.7
+        },
+        "idle": {
+          "diffRatio": 0.0082,
+          "meanDiff": 0.3,
+          "sampled": 62033,
+          "changed": 507
+        },
+        "base": {
+          "title": "Clumsy Bird",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [
+            {
+              "w": 780,
+              "h": 520
+            }
+          ],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 3
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0256,
+            "meanDiff": 2.7,
+            "sampled": 62033,
+            "changed": 1585
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0,
+            "meanDiff": 0,
+            "sampled": 62033,
+            "changed": 0
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": false
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:59:37.535Z"
+          "at": "2026-12-21T11:12:39.383Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "Space",
+            "ArrowUp",
+            "Space"
+          ],
+          "clickedRun": null,
+          "focused": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [
+            "ArrowUp",
+            "Space"
+          ],
+          "clickedRun": null
         }
       ],
       "audio": null,
-      "bridgeAudio": null,
-      "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:12:39.374Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://ellisonleao.github.io/clumsy-bird/",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png"
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png",
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-before-input.png",
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-after-input.png",
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-exit-console-tv.png"
       ],
-      "duration_ms": 15412,
+      "duration_ms": 9508,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -2174,17 +4092,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -2201,12 +4119,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:59:37.205Z",
+          "at": "2026-12-21T11:12:39.020Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -2246,6 +4164,11 @@
       "launcherCard": {
         "manifestStatus": "BLOCKED",
         "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
       }
     },
     {
@@ -2270,24 +4193,24 @@
           "blockly-games-maze"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
-        "frame_loaded": false,
-        "rendered_picture": false,
-        "input_effect": false,
-        "progression_observed": false,
-        "motion": false,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": true,
         "audio_expected": false,
-        "audio_observed": false,
+        "audio_observed": true,
         "save_expected": false,
         "save_measured": false,
         "save_persisted": null,
-        "exit_returned_to_console_tv": false
+        "exit_returned_to_console_tv": true
       },
       "pause": {
         "supported": false,
@@ -2302,7 +4225,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -2311,17 +4234,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -2330,25 +4253,197 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "blockly-games-maze",
+          "gameTitle": "Blockly Games: Maze",
+          "runtimeId": "blockly-games",
+          "launchUrl": "https://blockly.games/maze?lang=en",
+          "launchedAt": "2026-12-21T11:12:48.892Z",
+          "loadedAt": "2026-12-21T11:12:49.663Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Enter",
+              "secondary": "Enter",
+              "start": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Enter",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "click the Run Program button",
+            "touch": "tap the Run Program button",
+            "note": "Blockly Maze runs the block program with its Run Program control."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:12:48.890Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 53015,
+          "nonBlankRatio": 0.9988,
+          "colors": 351,
+          "mean": 239,
+          "stdDev": 28.5
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62033,
+          "changed": 0
+        },
+        "base": {
+          "title": "Blockly Games : Maze",
+          "readyState": "complete",
+          "textLength": 680,
+          "svgLength": 11273,
+          "canvases": [
+            {
+              "w": 300,
+              "h": 150
+            }
+          ],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 1
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0094,
+            "meanDiff": 0.9,
+            "sampled": 62033,
+            "changed": 583
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0925,
+            "meanDiff": 4.4,
+            "sampled": 62033,
+            "changed": 5735
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": true
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T10:59:52.951Z"
+          "at": "2026-12-21T11:12:48.900Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [],
+          "clickedRun": {
+            "text": "Run Program",
+            "id": "runButton"
+          }
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [],
+          "clickedRun": {
+            "text": "Reset",
+            "id": "resetButton"
+          }
         }
       ],
-      "audio": null,
-      "bridgeAudio": null,
-      "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "audio": {
+        "contexts": 0,
+        "running": 0,
+        "states": [],
+        "sourcesStarted": 0,
+        "mediaPlayCalls": 5,
+        "mediaPlayResolved": 5,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:12:48.890Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://blockly.games/maze?lang=en",
+        "errorPage": false
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/blockly-games-maze/mobile-launcher.png"
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-launcher.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-before-input.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-after-input.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-exit-console-tv.png"
       ],
-      "duration_ms": 15414,
+      "duration_ms": 9315,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -2357,17 +4452,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -2384,12 +4479,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T10:59:52.619Z",
+          "at": "2026-12-21T11:12:48.542Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -2429,6 +4524,11 @@
       "launcherCard": {
         "manifestStatus": "BLOCKED",
         "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
       }
     },
     {
@@ -2454,13 +4554,13 @@
           "chrome-dino"
         ]
       },
-      "status": "BLOCKED",
-      "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "NOT_PLAYABLE",
+      "reason": "the hosted page refused to load in the frame (chrome-error://chromewebdata/)",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
         "upstream": "PASS",
-        "frame_mounted": false,
+        "frame_mounted": true,
         "frame_loaded": false,
         "rendered_picture": false,
         "input_effect": false,
@@ -2486,7 +4586,7 @@
             "gameCount": 16,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "errors": []
           },
@@ -2495,17 +4595,17 @@
             "matched": true,
             "digests": {
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-              "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-              "run_id": "50784991106",
-              "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-              "generated_at": "2026-12-21T10:56:46.779Z"
+              "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+              "run_id": "50787305914",
+              "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+              "generated_at": "2026-12-21T11:10:33.854Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -2514,25 +4614,129 @@
             "note": "Every manifest game matches the pinned Vault playable-games.json record.",
             "mismatches": []
           }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "hextris",
+          "gameTitle": "Hextris",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://hextris.io/",
+          "launchedAt": "2026-12-21T11:12:58.242Z",
+          "loadedAt": "2026-12-21T11:12:58.260Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:12:58.240Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 5692,
+          "nonBlankRatio": 1,
+          "colors": 1,
+          "mean": 255,
+          "stdDev": 0
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62033,
+          "changed": 0
+        },
+        "base": {
+          "title": "",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 0
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T11:00:08.367Z"
+          "at": "2026-12-21T11:12:58.250Z"
         }
       ],
       "audio": null,
-      "bridgeAudio": null,
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:12:58.240Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
       "save": null,
-      "frame": null,
-      "errors": [
-        "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-      ],
+      "frame": {
+        "url": "chrome-error://chromewebdata/",
+        "errorPage": true
+      },
+      "errors": [],
       "evidence": [
-        "docs/phase8/real-game-validation/hextris/mobile-launcher.png"
+        "docs/phase8/real-game-validation/hextris/mobile-launcher.png",
+        "docs/phase8/real-game-validation/hextris/mobile-before-input.png",
+        "docs/phase8/real-game-validation/hextris/mobile-error-page.png"
       ],
-      "duration_ms": 15412,
+      "duration_ms": 5572,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -2541,17 +4745,17 @@
           "matched": true,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-            "run_id": "50784991106",
-            "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-            "generated_at": "2026-12-21T10:56:46.779Z"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+            "run_id": "50787305914",
+            "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+            "generated_at": "2026-12-21T11:10:33.854Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -2568,12 +4772,12 @@
           "gameCount": 16,
           "digests": {
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-            "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+            "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T11:00:08.031Z",
+          "at": "2026-12-21T11:12:57.850Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -2617,25 +4821,28 @@
     }
   ],
   "fatal": "",
-  "duration_ms": 216162,
-  "finished_at": "2026-12-21T11:00:23.401Z",
+  "duration_ms": 149123,
+  "finished_at": "2026-12-21T11:13:03.383Z",
   "summary": {
     "rows": 14,
     "counts": {
-      "PASS": 0,
-      "PARTIAL": 0,
-      "BLOCKED": 14,
-      "NOT_PLAYABLE": 0
+      "PASS": 5,
+      "PARTIAL": 4,
+      "BLOCKED": 0,
+      "NOT_PLAYABLE": 5
     },
     "combined": {
-      "a-dark-room": "BLOCKED",
-      "chrome-dino": "BLOCKED",
-      "sapper-wasm4": "BLOCKED",
-      "formula-1-wasm4": "BLOCKED",
-      "clumsy-bird": "BLOCKED",
-      "blockly-games-maze": "BLOCKED",
-      "hextris": "BLOCKED"
+      "a-dark-room": "PASS",
+      "chrome-dino": "PARTIAL",
+      "sapper-wasm4": "NOT_PLAYABLE",
+      "formula-1-wasm4": "NOT_PLAYABLE",
+      "clumsy-bird": "PARTIAL",
+      "blockly-games-maze": "PASS",
+      "hextris": "NOT_PLAYABLE"
     },
-    "passedRuntimeFamilies": []
+    "passedRuntimeFamilies": [
+      "html5-native",
+      "blockly-games"
+    ]
   }
 }

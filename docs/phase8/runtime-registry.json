@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.phase8.runtime-registry/1",
   "phase": 8,
-  "generated_at": "2026-12-21T11:02:14.577Z",
-  "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-  "run_id": "50784991106",
+  "generated_at": "2026-12-21T11:15:54.616Z",
+  "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+  "run_id": "50787305914",
   "upstream": {
     "role": "The Universal Gaming Source Vault is the source reference for runtime metadata, licences and game records. Its verified vertical slice is the FCEUmm libretro core in a native Linux host with a generated homebrew NES test ROM; Phase 8 reuses this record and does not reimplement that core or bundle any ROM.",
     "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
@@ -76,12 +76,12 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "BLOCKED",
+        "status": "VERIFIED",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
-          "PASS": 0,
-          "PARTIAL": 0,
-          "BLOCKED": 2,
+          "PASS": 1,
+          "PARTIAL": 1,
+          "BLOCKED": 0,
           "NOT_PLAYABLE": 0,
           "UNVERIFIED": 0
         },
@@ -92,34 +92,50 @@
         "games": [
           {
             "id": "a-dark-room",
-            "status": "BLOCKED",
-            "desktop": "BLOCKED",
-            "mobile": "BLOCKED",
+            "status": "PASS",
+            "desktop": "PASS",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/a-dark-room/desktop-launcher.png",
-              "docs/phase8/real-game-validation/a-dark-room/mobile-launcher.png"
+              "docs/phase8/real-game-validation/a-dark-room/desktop-before-input.png",
+              "docs/phase8/real-game-validation/a-dark-room/desktop-after-input.png",
+              "docs/phase8/real-game-validation/a-dark-room/desktop-after-round2.png",
+              "docs/phase8/real-game-validation/a-dark-room/desktop-exit-console-tv.png",
+              "docs/phase8/real-game-validation/a-dark-room/mobile-launcher.png",
+              "docs/phase8/real-game-validation/a-dark-room/mobile-before-input.png",
+              "docs/phase8/real-game-validation/a-dark-room/mobile-after-input.png",
+              "docs/phase8/real-game-validation/a-dark-room/mobile-after-round2.png",
+              "docs/phase8/real-game-validation/a-dark-room/mobile-exit-console-tv.png"
             ]
           },
           {
             "id": "chrome-dino",
-            "status": "BLOCKED",
-            "desktop": "BLOCKED",
-            "mobile": "BLOCKED",
+            "status": "PARTIAL",
+            "desktop": "PARTIAL",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png",
-              "docs/phase8/real-game-validation/chrome-dino/mobile-launcher.png"
+              "docs/phase8/real-game-validation/chrome-dino/desktop-before-input.png",
+              "docs/phase8/real-game-validation/chrome-dino/desktop-after-input.png",
+              "docs/phase8/real-game-validation/chrome-dino/desktop-after-round2.png",
+              "docs/phase8/real-game-validation/chrome-dino/desktop-exit-console-tv.png",
+              "docs/phase8/real-game-validation/chrome-dino/mobile-launcher.png",
+              "docs/phase8/real-game-validation/chrome-dino/mobile-before-input.png",
+              "docs/phase8/real-game-validation/chrome-dino/mobile-after-input.png",
+              "docs/phase8/real-game-validation/chrome-dino/mobile-after-round2.png",
+              "docs/phase8/real-game-validation/chrome-dino/mobile-exit-console-tv.png"
             ]
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50784991106",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50787305914",
           "runtime_job": {
-            "id": 156721043408,
-            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50784991106/job/156721043408",
+            "id": 156728838225,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50787305914/job/156728838225",
             "conclusion": "success"
           }
         },
-        "note": "The Phase 8 browser run did not complete for this runtime family."
+        "note": "At least one game in this runtime family passed both desktop and mobile measurements in this Phase 8 run."
       }
     },
     {
@@ -176,13 +192,13 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "BLOCKED",
+        "status": "NOT_PLAYABLE",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
           "PASS": 0,
           "PARTIAL": 0,
-          "BLOCKED": 2,
-          "NOT_PLAYABLE": 0,
+          "BLOCKED": 0,
+          "NOT_PLAYABLE": 2,
           "UNVERIFIED": 0
         },
         "tested_games": [
@@ -192,34 +208,44 @@
         "games": [
           {
             "id": "sapper-wasm4",
-            "status": "BLOCKED",
-            "desktop": "BLOCKED",
-            "mobile": "BLOCKED",
+            "status": "NOT_PLAYABLE",
+            "desktop": "NOT_PLAYABLE",
+            "mobile": "NOT_PLAYABLE",
             "evidence": [
               "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png",
-              "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png"
+              "docs/phase8/real-game-validation/sapper-wasm4/desktop-before-input.png",
+              "docs/phase8/real-game-validation/sapper-wasm4/desktop-after-input.png",
+              "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png",
+              "docs/phase8/real-game-validation/sapper-wasm4/mobile-before-input.png",
+              "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png"
             ]
           },
           {
             "id": "formula-1-wasm4",
-            "status": "BLOCKED",
-            "desktop": "BLOCKED",
-            "mobile": "BLOCKED",
+            "status": "NOT_PLAYABLE",
+            "desktop": "PARTIAL",
+            "mobile": "NOT_PLAYABLE",
             "evidence": [
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png"
+              "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
+              "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png",
+              "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-round2.png",
+              "docs/phase8/real-game-validation/formula-1-wasm4/desktop-exit-console-tv.png",
+              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png",
+              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-before-input.png",
+              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png"
             ]
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50784991106",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50787305914",
           "runtime_job": {
-            "id": 156721043408,
-            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50784991106/job/156721043408",
+            "id": 156728838225,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50787305914/job/156728838225",
             "conclusion": "success"
           }
         },
-        "note": "The Phase 8 browser run did not complete for this runtime family."
+        "note": "No game in this runtime family was measured playable in this run."
       }
     },
     {
@@ -274,12 +300,12 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "BLOCKED",
+        "status": "PARTIAL",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
           "PASS": 0,
-          "PARTIAL": 0,
-          "BLOCKED": 1,
+          "PARTIAL": 1,
+          "BLOCKED": 0,
           "NOT_PLAYABLE": 0,
           "UNVERIFIED": 0
         },
@@ -289,24 +315,32 @@
         "games": [
           {
             "id": "clumsy-bird",
-            "status": "BLOCKED",
-            "desktop": "BLOCKED",
-            "mobile": "BLOCKED",
+            "status": "PARTIAL",
+            "desktop": "PARTIAL",
+            "mobile": "PARTIAL",
             "evidence": [
               "docs/phase8/real-game-validation/clumsy-bird/desktop-launcher.png",
-              "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png"
+              "docs/phase8/real-game-validation/clumsy-bird/desktop-before-input.png",
+              "docs/phase8/real-game-validation/clumsy-bird/desktop-after-input.png",
+              "docs/phase8/real-game-validation/clumsy-bird/desktop-after-round2.png",
+              "docs/phase8/real-game-validation/clumsy-bird/desktop-exit-console-tv.png",
+              "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png",
+              "docs/phase8/real-game-validation/clumsy-bird/mobile-before-input.png",
+              "docs/phase8/real-game-validation/clumsy-bird/mobile-after-input.png",
+              "docs/phase8/real-game-validation/clumsy-bird/mobile-after-round2.png",
+              "docs/phase8/real-game-validation/clumsy-bird/mobile-exit-console-tv.png"
             ]
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50784991106",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50787305914",
           "runtime_job": {
-            "id": 156721043408,
-            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50784991106/job/156721043408",
+            "id": 156728838225,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50787305914/job/156728838225",
             "conclusion": "success"
           }
         },
-        "note": "The Phase 8 browser run did not complete for this runtime family."
+        "note": "Real playable input was measured, but at least one check stayed incomplete; see the game rows."
       }
     },
     {
@@ -359,12 +393,12 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "BLOCKED",
+        "status": "VERIFIED",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
-          "PASS": 0,
+          "PASS": 1,
           "PARTIAL": 0,
-          "BLOCKED": 1,
+          "BLOCKED": 0,
           "NOT_PLAYABLE": 0,
           "UNVERIFIED": 0
         },
@@ -374,37 +408,45 @@
         "games": [
           {
             "id": "blockly-games-maze",
-            "status": "BLOCKED",
-            "desktop": "BLOCKED",
-            "mobile": "BLOCKED",
+            "status": "PASS",
+            "desktop": "PASS",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png",
-              "docs/phase8/real-game-validation/blockly-games-maze/mobile-launcher.png"
+              "docs/phase8/real-game-validation/blockly-games-maze/desktop-before-input.png",
+              "docs/phase8/real-game-validation/blockly-games-maze/desktop-after-input.png",
+              "docs/phase8/real-game-validation/blockly-games-maze/desktop-after-round2.png",
+              "docs/phase8/real-game-validation/blockly-games-maze/desktop-exit-console-tv.png",
+              "docs/phase8/real-game-validation/blockly-games-maze/mobile-launcher.png",
+              "docs/phase8/real-game-validation/blockly-games-maze/mobile-before-input.png",
+              "docs/phase8/real-game-validation/blockly-games-maze/mobile-after-input.png",
+              "docs/phase8/real-game-validation/blockly-games-maze/mobile-after-round2.png",
+              "docs/phase8/real-game-validation/blockly-games-maze/mobile-exit-console-tv.png"
             ]
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50784991106",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50787305914",
           "runtime_job": {
-            "id": 156721043408,
-            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50784991106/job/156721043408",
+            "id": 156728838225,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50787305914/job/156728838225",
             "conclusion": "success"
           }
         },
-        "note": "The Phase 8 browser run did not complete for this runtime family."
+        "note": "At least one game in this runtime family passed both desktop and mobile measurements in this Phase 8 run."
       }
     }
   ],
   "summary": {
     "runtime_families": 4,
-    "verified_families": [],
-    "partial_families": [],
-    "blocked_families": [
+    "verified_families": [
       "html5-native",
-      "wasm4",
-      "melonjs",
       "blockly-games"
     ],
+    "partial_families": [
+      "melonjs"
+    ],
+    "blocked_families": [],
     "regression": true,
     "overall": "see FINAL-REPORT.md"
   }

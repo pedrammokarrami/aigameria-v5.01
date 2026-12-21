@@ -20,24 +20,24 @@
       "blockly-games-maze"
     ]
   },
-  "status": "BLOCKED",
-  "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+  "status": "PASS",
+  "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
   "checks": {
     "launcher_ready": true,
     "manifest_integrity": "PASS",
     "upstream": "PASS",
-    "frame_mounted": false,
-    "frame_loaded": false,
-    "rendered_picture": false,
-    "input_effect": false,
-    "progression_observed": false,
-    "motion": false,
+    "frame_mounted": true,
+    "frame_loaded": true,
+    "rendered_picture": true,
+    "input_effect": true,
+    "progression_observed": true,
+    "motion": true,
     "audio_expected": false,
-    "audio_observed": false,
+    "audio_observed": true,
     "save_expected": false,
     "save_measured": false,
     "save_persisted": null,
-    "exit_returned_to_console_tv": false
+    "exit_returned_to_console_tv": true
   },
   "pause": {
     "supported": false,
@@ -52,7 +52,7 @@
         "gameCount": 16,
         "digests": {
           "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-          "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+          "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
         },
         "errors": []
       },
@@ -61,17 +61,17 @@
         "matched": true,
         "digests": {
           "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-          "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+          "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
         },
         "pinned": {
           "schema": "aigameria.phase8.integrity/1",
           "algorithm": "SHA-256",
           "canonical": "JSON.stringify(JSON.parse(text))",
           "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-          "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-          "run_id": "50784991106",
-          "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-          "generated_at": "2026-12-21T10:56:46.779Z"
+          "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+          "run_id": "50787305914",
+          "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+          "generated_at": "2026-12-21T11:10:33.854Z"
         },
         "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
       },
@@ -80,25 +80,197 @@
         "note": "Every manifest game matches the pinned Vault playable-games.json record.",
         "mismatches": []
       }
+    },
+    "bridge": {
+      "phase": "loaded",
+      "gameId": "blockly-games-maze",
+      "gameTitle": "Blockly Games: Maze",
+      "runtimeId": "blockly-games",
+      "launchUrl": "https://blockly.games/maze?lang=en",
+      "launchedAt": "2026-12-21T11:11:35.445Z",
+      "loadedAt": "2026-12-21T11:11:36.279Z",
+      "closedAt": "",
+      "restarts": 0,
+      "launches": 1,
+      "errors": [],
+      "slow": false,
+      "exitRequested": false,
+      "exitedTo": "",
+      "padEvents": [],
+      "requires": {
+        "iframe": true
+      },
+      "profile": {
+        "keyboard": {
+          "left": "ArrowLeft",
+          "right": "ArrowRight",
+          "up": "ArrowUp",
+          "down": "ArrowDown",
+          "action": "Enter",
+          "secondary": "Enter",
+          "start": "Enter",
+          "pause": "KeyP",
+          "back": "Escape"
+        },
+        "gamepad": {
+          "action": "Enter",
+          "secondary": "Enter",
+          "start": "Enter",
+          "up": "ArrowUp",
+          "down": "ArrowDown",
+          "left": "ArrowLeft",
+          "right": "ArrowRight"
+        },
+        "pointer": "click the Run Program button",
+        "touch": "tap the Run Program button",
+        "note": "Blockly Maze runs the block program with its Run Program control."
+      },
+      "pauseSupported": false,
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+      },
+      "framePresent": true,
+      "audio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T11:11:35.443Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "gamepad": {
+        "polling": true,
+        "physicalHardwareVerified": false
+      }
+    },
+    "picture": {
+      "width": 1280,
+      "height": 735,
+      "bytes": 37480,
+      "nonBlankRatio": 0.9998,
+      "colors": 252,
+      "mean": 244.4,
+      "stdDev": 24.9
+    },
+    "idle": {
+      "diffRatio": 0,
+      "meanDiff": 0,
+      "sampled": 62720,
+      "changed": 0
+    },
+    "base": {
+      "title": "Blockly Games : Maze",
+      "readyState": "complete",
+      "textLength": 680,
+      "svgLength": 11268,
+      "canvases": [
+        {
+          "w": 300,
+          "h": 150
+        }
+      ],
+      "storageKeys": []
+    },
+    "motion": {
+      "frames": 49,
+      "changedSamples": 1
+    },
+    "round1": {
+      "diff": {
+        "diffRatio": 0.0071,
+        "meanDiff": 0.5,
+        "sampled": 62720,
+        "changed": 443
+      },
+      "domChanged": true,
+      "textChanged": true,
+      "svgChanged": false,
+      "pixelPass": true
+    },
+    "round2": {
+      "diff": {
+        "diffRatio": 0.0598,
+        "meanDiff": 3.2,
+        "sampled": 62720,
+        "changed": 3748
+      },
+      "domChanged": true,
+      "textChanged": true,
+      "svgChanged": false,
+      "pixelPass": true
     }
   },
   "steps": [
     {
       "step": "play-clicked",
-      "at": "2026-12-21T10:58:05.006Z"
+      "at": "2026-12-21T11:11:35.454Z"
+    },
+    {
+      "step": "input-round-1",
+      "clicked": null,
+      "keys": [],
+      "clickedRun": {
+        "text": "Run Program",
+        "id": "runButton"
+      }
+    },
+    {
+      "step": "input-round-2",
+      "clicked": null,
+      "keys": [],
+      "clickedRun": {
+        "text": "Reset",
+        "id": "resetButton"
+      }
     }
   ],
-  "audio": null,
-  "bridgeAudio": null,
-  "save": null,
-  "frame": null,
-  "errors": [
-    "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-  ],
+  "audio": {
+    "contexts": 0,
+    "running": 0,
+    "states": [],
+    "sourcesStarted": 0,
+    "mediaPlayCalls": 5,
+    "mediaPlayResolved": 5,
+    "mediaPlayRejected": 0,
+    "errors": [],
+    "audibleOutputObservable": false,
+    "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+  },
+  "bridgeAudio": {
+    "supported": true,
+    "state": "running",
+    "running": true,
+    "contexts": 1,
+    "unlockedAt": "2026-12-21T11:11:35.443Z",
+    "gesture": "pointerdown",
+    "audibleOutputObservable": false,
+    "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+  },
+  "save": {
+    "expected": false,
+    "keysBefore": [],
+    "keysAfter": [],
+    "measured": false,
+    "persisted": null,
+    "note": "no save data expected and no localStorage keys written"
+  },
+  "frame": {
+    "url": "https://blockly.games/maze?lang=en",
+    "errorPage": false
+  },
+  "errors": [],
   "evidence": [
-    "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png"
+    "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png",
+    "docs/phase8/real-game-validation/blockly-games-maze/desktop-before-input.png",
+    "docs/phase8/real-game-validation/blockly-games-maze/desktop-after-input.png",
+    "docs/phase8/real-game-validation/blockly-games-maze/desktop-after-round2.png",
+    "docs/phase8/real-game-validation/blockly-games-maze/desktop-exit-console-tv.png"
   ],
-  "duration_ms": 15312,
+  "duration_ms": 9052,
   "launcher": {
     "ready": true,
     "errors": [],
@@ -107,17 +279,17 @@
       "matched": true,
       "digests": {
         "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-        "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+        "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
       },
       "pinned": {
         "schema": "aigameria.phase8.integrity/1",
         "algorithm": "SHA-256",
         "canonical": "JSON.stringify(JSON.parse(text))",
         "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-        "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "generated_at": "2026-12-21T10:56:46.779Z"
+        "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "generated_at": "2026-12-21T11:10:33.854Z"
       },
       "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
     },
@@ -134,12 +306,12 @@
       "gameCount": 16,
       "digests": {
         "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-        "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+        "games": "f9105e3ed3a1a17fc9eb45363825fa9da5d1f7db35d26d9b6d114ab4b399c974"
       },
       "errors": []
     },
     "capabilities": {
-      "at": "2026-12-21T10:58:04.774Z",
+      "at": "2026-12-21T11:11:35.126Z",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
       "platform": "Linux x86_64",
       "language": "en-US",
@@ -179,5 +351,10 @@
   "launcherCard": {
     "manifestStatus": "BLOCKED",
     "badge": "BLOCKED"
+  },
+  "exit": {
+    "url": "http://127.0.0.1:4198/console-tv.html",
+    "view": "makers",
+    "makerCards": 16
   }
 }

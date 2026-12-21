@@ -10,13 +10,13 @@ Every game below is opened at its own official hosted page inside a frame. No RO
 | game | runtime | licence | legal status | Phase 8 status | notes |
 | --- | --- | --- | --- | --- | --- |
 | 2048 (`2048`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
-| A Dark Room (`a-dark-room`) | html5-native | MPL-2.0 | OPEN_LICENSE | BLOCKED |  |
-| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | BSD-3-Clause (extracted source) | PARTIAL_OPEN_LICENSE | BLOCKED |  |
-| Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | MIT | OPEN_LICENSE | BLOCKED |  |
-| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | MIT | OPEN_LICENSE | BLOCKED |  |
-| Clumsy Bird (`clumsy-bird`) | melonjs | GPL-3.0 | OPEN_LICENSE | BLOCKED |  |
-| Blockly Games: Maze (`blockly-games-maze`) | blockly-games | Apache-2.0 | OPEN_LICENSE | BLOCKED |  |
-| Hextris (`hextris`) | html5-native | NOASSERTION (see repository LICENSE) | UNVERIFIED | BLOCKED |  |
+| A Dark Room (`a-dark-room`) | html5-native | MPL-2.0 | OPEN_LICENSE | PASS |  |
+| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | BSD-3-Clause (extracted source) | PARTIAL_OPEN_LICENSE | PARTIAL |  |
+| Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
+| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
+| Clumsy Bird (`clumsy-bird`) | melonjs | GPL-3.0 | OPEN_LICENSE | PARTIAL |  |
+| Blockly Games: Maze (`blockly-games-maze`) | blockly-games | Apache-2.0 | OPEN_LICENSE | PASS |  |
+| Hextris (`hextris`) | html5-native | NOASSERTION (see repository LICENSE) | UNVERIFIED | NOT_PLAYABLE |  |
 | HexGL (`hexgl`) | html5-native | MIT | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
 | Astray (`astray`) | html5-native | Unlicense | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
 | Floppy Bird (`floppy-bird`) | melonjs | Apache-2.0 | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |

@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.phase8.game-playability/1",
   "phase": 8,
-  "generated_at": "2026-12-21T11:02:14.577Z",
-  "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-  "run_id": "50784991106",
+  "generated_at": "2026-12-21T11:15:54.616Z",
+  "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+  "run_id": "50787305914",
   "upstream": {
     "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
     "branch": "runtime/universal-gaming-v4",
@@ -13,41 +13,47 @@
   "audit": {
     "file": "docs/phase8/real-game-validation/audit.json",
     "present": true,
-    "run_id": "50784991106",
-    "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-    "generated_at": "2026-12-21T10:56:47.240Z",
+    "run_id": "50787305914",
+    "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+    "generated_at": "2026-12-21T11:10:34.260Z",
     "browser": "Chromium 161.0.8219.4",
-    "duration_ms": 216162,
+    "duration_ms": 149123,
     "summary": {
       "rows": 14,
       "counts": {
-        "PASS": 0,
-        "PARTIAL": 0,
-        "BLOCKED": 14,
-        "NOT_PLAYABLE": 0
+        "PASS": 5,
+        "PARTIAL": 4,
+        "BLOCKED": 0,
+        "NOT_PLAYABLE": 5
       },
       "combined": {
-        "a-dark-room": "BLOCKED",
-        "chrome-dino": "BLOCKED",
-        "sapper-wasm4": "BLOCKED",
-        "formula-1-wasm4": "BLOCKED",
-        "clumsy-bird": "BLOCKED",
-        "blockly-games-maze": "BLOCKED",
-        "hextris": "BLOCKED"
+        "a-dark-room": "PASS",
+        "chrome-dino": "PARTIAL",
+        "sapper-wasm4": "NOT_PLAYABLE",
+        "formula-1-wasm4": "NOT_PLAYABLE",
+        "clumsy-bird": "PARTIAL",
+        "blockly-games-maze": "PASS",
+        "hextris": "NOT_PLAYABLE"
       },
-      "passedRuntimeFamilies": []
+      "passedRuntimeFamilies": [
+        "html5-native",
+        "blockly-games"
+      ]
     },
     "fatal": ""
   },
   "counts": {
     "total": 16,
     "tested": 7,
-    "PASS": 0,
-    "PARTIAL": 0,
-    "BLOCKED": 7,
-    "NOT_PLAYABLE": 9
+    "PASS": 2,
+    "PARTIAL": 2,
+    "BLOCKED": 0,
+    "NOT_PLAYABLE": 12
   },
-  "passedRuntimeFamilies": [],
+  "passedRuntimeFamilies": [
+    "html5-native",
+    "blockly-games"
+  ],
   "overall": "PARTIAL",
   "phase7VerifiedInAigameria": [
     "chrome-dino",
@@ -58,7 +64,7 @@
     "file": "docs/phase8/regression/regression-summary.json",
     "consoles_ok": true,
     "phase7_regression_ok": true,
-    "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50784991106"
+    "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50787305914"
   },
   "games": [
     {
@@ -82,9 +88,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -98,139 +104,437 @@
       "upstreamStatus": "PLAYABLE",
       "tested": true,
       "control": false,
-      "status": "BLOCKED",
-      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PASS",
+      "reason": "desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
       "evidence": [
         "docs/phase8/real-game-validation/a-dark-room/desktop-launcher.png",
-        "docs/phase8/real-game-validation/a-dark-room/mobile-launcher.png"
+        "docs/phase8/real-game-validation/a-dark-room/desktop-before-input.png",
+        "docs/phase8/real-game-validation/a-dark-room/desktop-after-input.png",
+        "docs/phase8/real-game-validation/a-dark-room/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/a-dark-room/desktop-exit-console-tv.png",
+        "docs/phase8/real-game-validation/a-dark-room/mobile-launcher.png",
+        "docs/phase8/real-game-validation/a-dark-room/mobile-before-input.png",
+        "docs/phase8/real-game-validation/a-dark-room/mobile-after-input.png",
+        "docs/phase8/real-game-validation/a-dark-room/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/a-dark-room/mobile-exit-console-tv.png"
       ],
       "viewports": {
         "desktop": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "PASS",
+          "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
           "viewport": {
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 15703,
-          "frame_url": "",
-          "rendered": false,
-          "input_effect": false,
-          "progression_observed": false,
-          "motion": false,
+          "duration_ms": 20307,
+          "frame_url": "https://adarkroom.doublespeakgames.com/",
+          "rendered": true,
+          "input_effect": true,
+          "progression_observed": true,
+          "motion": true,
           "audio": {
             "expected": true,
-            "observed": false,
-            "measurement": null
+            "observed": true,
+            "measurement": {
+              "contexts": 1,
+              "running": 2,
+              "states": [
+                "running",
+                "running"
+              ],
+              "sourcesStarted": 5,
+              "mediaPlayCalls": 0,
+              "mediaPlayResolved": 0,
+              "mediaPlayRejected": 0,
+              "errors": [],
+              "audibleOutputObservable": false,
+              "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+            }
           },
-          "save": null,
+          "save": {
+            "expected": true,
+            "keysBefore": [
+              "gameState"
+            ],
+            "keysAfter": [
+              "gameState"
+            ],
+            "measured": true,
+            "persisted": true,
+            "restarted": true,
+            "bridgePhaseAfterRestart": "loaded",
+            "overlap": [
+              "gameState"
+            ]
+          },
           "pause": {
             "supported": false,
             "tested": false,
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
-          "exit_returned_to_console_tv": false,
-          "frame": null,
+          "exit_returned_to_console_tv": true,
+          "frame": {
+            "url": "https://adarkroom.doublespeakgames.com/",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
-            "input_effect": false,
-            "progression_observed": false,
-            "motion": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
+            "input_effect": true,
+            "progression_observed": true,
+            "motion": true,
             "audio_expected": true,
-            "audio_observed": false,
+            "audio_observed": true,
             "save_expected": true,
-            "save_measured": false,
-            "save_persisted": null,
-            "exit_returned_to_console_tv": false
+            "save_measured": true,
+            "save_persisted": true,
+            "exit_returned_to_console_tv": true
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
-            "round2": null,
-            "motion": null
+            "picture": {
+              "width": 1280,
+              "height": 735,
+              "bytes": 31986,
+              "nonBlankRatio": 0.9999,
+              "colors": 193,
+              "mean": 253.2,
+              "stdDev": 15.8
+            },
+            "idle": {
+              "diffRatio": 0.017,
+              "meanDiff": 1.6,
+              "sampled": 62720,
+              "changed": 1066
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0.0206,
+                "meanDiff": 0.8,
+                "sampled": 62720,
+                "changed": 1289
+              },
+              "domChanged": true,
+              "textChanged": true,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "round2": {
+              "diff": {
+                "diffRatio": 0.0076,
+                "meanDiff": 0.3,
+                "sampled": 62720,
+                "changed": 476
+              },
+              "domChanged": true,
+              "textChanged": true,
+              "svgChanged": false,
+              "pixelPass": false
+            },
+            "motion": {
+              "frames": 50,
+              "changedSamples": 1
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "a-dark-room",
+            "gameTitle": "A Dark Room",
+            "runtimeId": "html5-native",
+            "launchUrl": "https://adarkroom.doublespeakgames.com/",
+            "launchedAt": "2026-12-21T11:10:35.321Z",
+            "loadedAt": "2026-12-21T11:10:35.631Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "Space",
+                "secondary": "Enter",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "Space",
+                "secondary": "Enter",
+                "start": "Enter",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "native game controls in the frame",
+              "touch": "native game controls in the frame",
+              "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:10:35.318Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:10:35.318Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/a-dark-room/desktop-launcher.png"
+            "docs/phase8/real-game-validation/a-dark-room/desktop-launcher.png",
+            "docs/phase8/real-game-validation/a-dark-room/desktop-before-input.png",
+            "docs/phase8/real-game-validation/a-dark-room/desktop-after-input.png",
+            "docs/phase8/real-game-validation/a-dark-room/desktop-after-round2.png",
+            "docs/phase8/real-game-validation/a-dark-room/desktop-exit-console-tv.png"
           ]
         },
         "mobile": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "PASS",
+          "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
           "viewport": {
             "width": 390,
             "height": 844
           },
-          "duration_ms": 15439,
-          "frame_url": "",
-          "rendered": false,
-          "input_effect": false,
-          "progression_observed": false,
+          "duration_ms": 20222,
+          "frame_url": "https://adarkroom.doublespeakgames.com/",
+          "rendered": true,
+          "input_effect": true,
+          "progression_observed": true,
           "motion": false,
           "audio": {
             "expected": true,
-            "observed": false,
-            "measurement": null
+            "observed": true,
+            "measurement": {
+              "contexts": 1,
+              "running": 2,
+              "states": [
+                "running",
+                "running"
+              ],
+              "sourcesStarted": 5,
+              "mediaPlayCalls": 0,
+              "mediaPlayResolved": 0,
+              "mediaPlayRejected": 0,
+              "errors": [],
+              "audibleOutputObservable": false,
+              "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+            }
           },
-          "save": null,
+          "save": {
+            "expected": true,
+            "keysBefore": [
+              "gameState"
+            ],
+            "keysAfter": [
+              "gameState"
+            ],
+            "measured": true,
+            "persisted": true,
+            "restarted": true,
+            "bridgePhaseAfterRestart": "loaded",
+            "overlap": [
+              "gameState"
+            ]
+          },
           "pause": {
             "supported": false,
             "tested": false,
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
-          "exit_returned_to_console_tv": false,
-          "frame": null,
+          "exit_returned_to_console_tv": true,
+          "frame": {
+            "url": "https://adarkroom.doublespeakgames.com/",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
-            "input_effect": false,
-            "progression_observed": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
+            "input_effect": true,
+            "progression_observed": true,
             "motion": false,
             "audio_expected": true,
-            "audio_observed": false,
+            "audio_observed": true,
             "save_expected": true,
-            "save_measured": false,
-            "save_persisted": null,
-            "exit_returned_to_console_tv": false
+            "save_measured": true,
+            "save_persisted": true,
+            "exit_returned_to_console_tv": true
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
-            "round2": null,
-            "motion": null
+            "picture": {
+              "width": 780,
+              "height": 1352,
+              "bytes": 45800,
+              "nonBlankRatio": 0.9932,
+              "colors": 16,
+              "mean": 251.5,
+              "stdDev": 24.8
+            },
+            "idle": {
+              "diffRatio": 0.0295,
+              "meanDiff": 4,
+              "sampled": 62033,
+              "changed": 1827
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0.0225,
+                "meanDiff": 1.2,
+                "sampled": 62033,
+                "changed": 1395
+              },
+              "domChanged": true,
+              "textChanged": true,
+              "svgChanged": false,
+              "pixelPass": false
+            },
+            "round2": {
+              "diff": {
+                "diffRatio": 0.0183,
+                "meanDiff": 1.1,
+                "sampled": 62033,
+                "changed": 1136
+              },
+              "domChanged": true,
+              "textChanged": true,
+              "svgChanged": false,
+              "pixelPass": false
+            },
+            "motion": {
+              "frames": 50,
+              "changedSamples": 0
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "a-dark-room",
+            "gameTitle": "A Dark Room",
+            "runtimeId": "html5-native",
+            "launchUrl": "https://adarkroom.doublespeakgames.com/",
+            "launchedAt": "2026-12-21T11:11:50.361Z",
+            "loadedAt": "2026-12-21T11:11:50.720Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "Space",
+                "secondary": "Enter",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "Space",
+                "secondary": "Enter",
+                "start": "Enter",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "native game controls in the frame",
+              "touch": "native game controls in the frame",
+              "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:11:50.359Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:50.359Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/a-dark-room/mobile-launcher.png"
+            "docs/phase8/real-game-validation/a-dark-room/mobile-launcher.png",
+            "docs/phase8/real-game-validation/a-dark-room/mobile-before-input.png",
+            "docs/phase8/real-game-validation/a-dark-room/mobile-after-input.png",
+            "docs/phase8/real-game-validation/a-dark-room/mobile-after-round2.png",
+            "docs/phase8/real-game-validation/a-dark-room/mobile-exit-console-tv.png"
           ]
         }
       },
       "verification": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -244,139 +548,437 @@
       "upstreamStatus": "PLAYABLE",
       "tested": true,
       "control": false,
-      "status": "BLOCKED",
-      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PARTIAL",
+      "reason": "desktop: real input changed the game, but: a second input showed no continued progression | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
       "evidence": [
         "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png",
-        "docs/phase8/real-game-validation/chrome-dino/mobile-launcher.png"
+        "docs/phase8/real-game-validation/chrome-dino/desktop-before-input.png",
+        "docs/phase8/real-game-validation/chrome-dino/desktop-after-input.png",
+        "docs/phase8/real-game-validation/chrome-dino/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/chrome-dino/desktop-exit-console-tv.png",
+        "docs/phase8/real-game-validation/chrome-dino/mobile-launcher.png",
+        "docs/phase8/real-game-validation/chrome-dino/mobile-before-input.png",
+        "docs/phase8/real-game-validation/chrome-dino/mobile-after-input.png",
+        "docs/phase8/real-game-validation/chrome-dino/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/chrome-dino/mobile-exit-console-tv.png"
       ],
       "viewports": {
         "desktop": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "PARTIAL",
+          "reason": "real input changed the game, but: a second input showed no continued progression",
           "viewport": {
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 15346,
-          "frame_url": "",
-          "rendered": false,
-          "input_effect": false,
+          "duration_ms": 13529,
+          "frame_url": "https://chromedino.com/",
+          "rendered": true,
+          "input_effect": true,
           "progression_observed": false,
           "motion": false,
           "audio": {
             "expected": false,
-            "observed": false,
-            "measurement": null
+            "observed": true,
+            "measurement": {
+              "contexts": 1,
+              "running": 2,
+              "states": [
+                "running",
+                "running"
+              ],
+              "sourcesStarted": 1,
+              "mediaPlayCalls": 0,
+              "mediaPlayResolved": 0,
+              "mediaPlayRejected": 0,
+              "errors": [],
+              "audibleOutputObservable": false,
+              "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+            }
           },
-          "save": null,
+          "save": {
+            "expected": false,
+            "keysBefore": [
+              "dino_user_id"
+            ],
+            "keysAfter": [
+              "dino_user_id"
+            ],
+            "measured": true,
+            "persisted": true,
+            "restarted": true,
+            "bridgePhaseAfterRestart": "loaded",
+            "overlap": [
+              "dino_user_id"
+            ]
+          },
           "pause": {
             "supported": false,
             "tested": false,
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
-          "exit_returned_to_console_tv": false,
-          "frame": null,
+          "exit_returned_to_console_tv": true,
+          "frame": {
+            "url": "https://chromedino.com/",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
-            "input_effect": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
+            "input_effect": true,
             "progression_observed": false,
             "motion": false,
             "audio_expected": false,
-            "audio_observed": false,
+            "audio_observed": true,
             "save_expected": false,
-            "save_measured": false,
-            "save_persisted": null,
-            "exit_returned_to_console_tv": false
+            "save_measured": true,
+            "save_persisted": true,
+            "exit_returned_to_console_tv": true
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
-            "round2": null,
-            "motion": null
+            "picture": {
+              "width": 1280,
+              "height": 735,
+              "bytes": 31986,
+              "nonBlankRatio": 1,
+              "colors": 254,
+              "mean": 245,
+              "stdDev": 16.6
+            },
+            "idle": {
+              "diffRatio": 0,
+              "meanDiff": 0,
+              "sampled": 62720,
+              "changed": 0
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0.002,
+                "meanDiff": 0.3,
+                "sampled": 62720,
+                "changed": 128
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "round2": {
+              "diff": {
+                "diffRatio": 0.0005,
+                "meanDiff": 0.1,
+                "sampled": 62720,
+                "changed": 31
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": false
+            },
+            "motion": {
+              "frames": 49,
+              "changedSamples": 0
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "chrome-dino",
+            "gameTitle": "Chrome Dino (T-Rex Runner)",
+            "runtimeId": "html5-native",
+            "launchUrl": "https://chromedino.com/",
+            "launchedAt": "2026-12-21T11:10:55.464Z",
+            "loadedAt": "2026-12-21T11:10:56.480Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "Space",
+                "secondary": "Enter",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "Space",
+                "secondary": "Enter",
+                "start": "Enter",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "native game controls in the frame",
+              "touch": "native game controls in the frame",
+              "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:10:55.462Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:10:55.462Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png"
+            "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png",
+            "docs/phase8/real-game-validation/chrome-dino/desktop-before-input.png",
+            "docs/phase8/real-game-validation/chrome-dino/desktop-after-input.png",
+            "docs/phase8/real-game-validation/chrome-dino/desktop-after-round2.png",
+            "docs/phase8/real-game-validation/chrome-dino/desktop-exit-console-tv.png"
           ]
         },
         "mobile": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "PASS",
+          "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
           "viewport": {
             "width": 390,
             "height": 844
           },
-          "duration_ms": 15478,
-          "frame_url": "",
-          "rendered": false,
-          "input_effect": false,
-          "progression_observed": false,
+          "duration_ms": 13345,
+          "frame_url": "https://chromedino.com/",
+          "rendered": true,
+          "input_effect": true,
+          "progression_observed": true,
           "motion": false,
           "audio": {
             "expected": false,
-            "observed": false,
-            "measurement": null
+            "observed": true,
+            "measurement": {
+              "contexts": 1,
+              "running": 2,
+              "states": [
+                "running",
+                "running"
+              ],
+              "sourcesStarted": 1,
+              "mediaPlayCalls": 0,
+              "mediaPlayResolved": 0,
+              "mediaPlayRejected": 0,
+              "errors": [],
+              "audibleOutputObservable": false,
+              "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+            }
           },
-          "save": null,
+          "save": {
+            "expected": false,
+            "keysBefore": [
+              "dino_user_id"
+            ],
+            "keysAfter": [
+              "dino_user_id"
+            ],
+            "measured": true,
+            "persisted": true,
+            "restarted": true,
+            "bridgePhaseAfterRestart": "loaded",
+            "overlap": [
+              "dino_user_id"
+            ]
+          },
           "pause": {
             "supported": false,
             "tested": false,
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
-          "exit_returned_to_console_tv": false,
-          "frame": null,
+          "exit_returned_to_console_tv": true,
+          "frame": {
+            "url": "https://chromedino.com/",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
-            "input_effect": false,
-            "progression_observed": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
+            "input_effect": true,
+            "progression_observed": true,
             "motion": false,
             "audio_expected": false,
-            "audio_observed": false,
+            "audio_observed": true,
             "save_expected": false,
-            "save_measured": false,
-            "save_persisted": null,
-            "exit_returned_to_console_tv": false
+            "save_measured": true,
+            "save_persisted": true,
+            "exit_returned_to_console_tv": true
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
-            "round2": null,
-            "motion": null
+            "picture": {
+              "width": 780,
+              "height": 1352,
+              "bytes": 56822,
+              "nonBlankRatio": 1,
+              "colors": 250,
+              "mean": 241.6,
+              "stdDev": 29.5
+            },
+            "idle": {
+              "diffRatio": 0,
+              "meanDiff": 0,
+              "sampled": 62033,
+              "changed": 0
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0.0068,
+                "meanDiff": 1.1,
+                "sampled": 62033,
+                "changed": 424
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "round2": {
+              "diff": {
+                "diffRatio": 0.0019,
+                "meanDiff": 0.2,
+                "sampled": 62033,
+                "changed": 119
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "motion": {
+              "frames": 49,
+              "changedSamples": 0
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "chrome-dino",
+            "gameTitle": "Chrome Dino (T-Rex Runner)",
+            "runtimeId": "html5-native",
+            "launchUrl": "https://chromedino.com/",
+            "launchedAt": "2026-12-21T11:12:10.610Z",
+            "loadedAt": "2026-12-21T11:12:11.462Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "Space",
+                "secondary": "Enter",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "Space",
+                "secondary": "Enter",
+                "start": "Enter",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "native game controls in the frame",
+              "touch": "native game controls in the frame",
+              "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:12:10.608Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:12:10.608Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/chrome-dino/mobile-launcher.png"
+            "docs/phase8/real-game-validation/chrome-dino/mobile-launcher.png",
+            "docs/phase8/real-game-validation/chrome-dino/mobile-before-input.png",
+            "docs/phase8/real-game-validation/chrome-dino/mobile-after-input.png",
+            "docs/phase8/real-game-validation/chrome-dino/mobile-after-round2.png",
+            "docs/phase8/real-game-validation/chrome-dino/mobile-exit-console-tv.png"
           ]
         }
       },
       "verification": {
-        "status": "BLOCKED",
+        "status": "PARTIAL",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -390,23 +992,27 @@
       "upstreamStatus": "PLAYABLE",
       "tested": true,
       "control": false,
-      "status": "BLOCKED",
-      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input was delivered but neither the rendered picture nor the game DOM changed",
       "evidence": [
         "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png",
-        "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png"
+        "docs/phase8/real-game-validation/sapper-wasm4/desktop-before-input.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/desktop-after-input.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-before-input.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png"
       ],
       "viewports": {
         "desktop": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "NOT_PLAYABLE",
+          "reason": "real input was delivered but neither the rendered picture nor the game DOM changed",
           "viewport": {
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 15314,
-          "frame_url": "",
-          "rendered": false,
+          "duration_ms": 7544,
+          "frame_url": "https://ov7a.github.io/sapper/",
+          "rendered": true,
           "input_effect": false,
           "progression_observed": false,
           "motion": false,
@@ -422,14 +1028,17 @@
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
           "exit_returned_to_console_tv": false,
-          "frame": null,
+          "frame": {
+            "url": "https://ov7a.github.io/sapper/",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
             "input_effect": false,
             "progression_observed": false,
             "motion": false,
@@ -441,31 +1050,125 @@
             "exit_returned_to_console_tv": false
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
+            "picture": {
+              "width": 1280,
+              "height": 735,
+              "bytes": 9208,
+              "nonBlankRatio": 1,
+              "colors": 4,
+              "mean": 143.4,
+              "stdDev": 99.4
+            },
+            "idle": {
+              "diffRatio": 0,
+              "meanDiff": 0,
+              "sampled": 62720,
+              "changed": 0
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0,
+                "meanDiff": 0,
+                "sampled": 62720,
+                "changed": 0
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": false
+            },
             "round2": null,
-            "motion": null
+            "motion": {
+              "frames": 49,
+              "changedSamples": 0
+            }
           },
-          "bridge": null,
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "sapper-wasm4",
+            "gameTitle": "Sapper (WASM-4)",
+            "runtimeId": "wasm4",
+            "launchUrl": "https://ov7a.github.io/sapper/",
+            "launchedAt": "2026-12-21T11:11:08.979Z",
+            "loadedAt": "2026-12-21T11:11:09.063Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true,
+              "canvas": true,
+              "webAssembly": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "KeyZ",
+                "secondary": "KeyX",
+                "start": "KeyZ",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "KeyZ",
+                "secondary": "KeyX",
+                "start": "KeyZ",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "the page exposes on-screen WASM-4 buttons where present",
+              "touch": "tap the on-screen X/Z buttons (real touch input)",
+              "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:11:08.977Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
           "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png"
+            "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png",
+            "docs/phase8/real-game-validation/sapper-wasm4/desktop-before-input.png",
+            "docs/phase8/real-game-validation/sapper-wasm4/desktop-after-input.png"
           ]
         },
         "mobile": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "NOT_PLAYABLE",
+          "reason": "real input was delivered but neither the rendered picture nor the game DOM changed",
           "viewport": {
             "width": 390,
             "height": 844
           },
-          "duration_ms": 15426,
-          "frame_url": "",
-          "rendered": false,
+          "duration_ms": 7723,
+          "frame_url": "https://ov7a.github.io/sapper/",
+          "rendered": true,
           "input_effect": false,
           "progression_observed": false,
           "motion": false,
@@ -481,14 +1184,17 @@
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
           "exit_returned_to_console_tv": false,
-          "frame": null,
+          "frame": {
+            "url": "https://ov7a.github.io/sapper/",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
             "input_effect": false,
             "progression_observed": false,
             "motion": false,
@@ -500,29 +1206,123 @@
             "exit_returned_to_console_tv": false
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
+            "picture": {
+              "width": 780,
+              "height": 1352,
+              "bytes": 23789,
+              "nonBlankRatio": 1,
+              "colors": 26,
+              "mean": 145.5,
+              "stdDev": 97.9
+            },
+            "idle": {
+              "diffRatio": 0,
+              "meanDiff": 0,
+              "sampled": 62033,
+              "changed": 0
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0,
+                "meanDiff": 0,
+                "sampled": 62033,
+                "changed": 0
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": false
+            },
             "round2": null,
-            "motion": null
+            "motion": {
+              "frames": 49,
+              "changedSamples": 0
+            }
           },
-          "bridge": null,
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "sapper-wasm4",
+            "gameTitle": "Sapper (WASM-4)",
+            "runtimeId": "wasm4",
+            "launchUrl": "https://ov7a.github.io/sapper/",
+            "launchedAt": "2026-12-21T11:12:23.943Z",
+            "loadedAt": "2026-12-21T11:12:24.022Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true,
+              "canvas": true,
+              "webAssembly": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "KeyZ",
+                "secondary": "KeyX",
+                "start": "KeyZ",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "KeyZ",
+                "secondary": "KeyX",
+                "start": "KeyZ",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "the page exposes on-screen WASM-4 buttons where present",
+              "touch": "tap the on-screen X/Z buttons (real touch input)",
+              "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:12:23.941Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
           "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png"
+            "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png",
+            "docs/phase8/real-game-validation/sapper-wasm4/mobile-before-input.png",
+            "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png"
           ]
         }
       },
       "verification": {
-        "status": "BLOCKED",
+        "status": "NOT_PLAYABLE",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -536,85 +1336,231 @@
       "upstreamStatus": "PLAYABLE",
       "tested": true,
       "control": false,
-      "status": "BLOCKED",
-      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input changed the game, but: a second input showed no continued progression | mobile: real input was delivered but neither the rendered picture nor the game DOM changed",
       "evidence": [
         "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
-        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png"
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-exit-console-tv.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-before-input.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png"
       ],
       "viewports": {
         "desktop": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "PARTIAL",
+          "reason": "real input changed the game, but: a second input showed no continued progression",
           "viewport": {
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 15314,
-          "frame_url": "",
-          "rendered": false,
-          "input_effect": false,
+          "duration_ms": 9595,
+          "frame_url": "https://joyrider3774.github.io/formula1_wasm4/",
+          "rendered": true,
+          "input_effect": true,
           "progression_observed": false,
-          "motion": false,
+          "motion": true,
           "audio": {
             "expected": false,
-            "observed": false,
-            "measurement": null
+            "observed": true,
+            "measurement": {
+              "contexts": 1,
+              "running": 2,
+              "states": [
+                "running",
+                "running"
+              ],
+              "sourcesStarted": 0,
+              "mediaPlayCalls": 0,
+              "mediaPlayResolved": 0,
+              "mediaPlayRejected": 0,
+              "errors": [],
+              "audibleOutputObservable": false,
+              "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+            }
           },
-          "save": null,
+          "save": {
+            "expected": false,
+            "keysBefore": [],
+            "keysAfter": [],
+            "measured": false,
+            "persisted": null,
+            "note": "no save data expected and no localStorage keys written"
+          },
           "pause": {
             "supported": false,
             "tested": false,
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
-          "exit_returned_to_console_tv": false,
-          "frame": null,
+          "exit_returned_to_console_tv": true,
+          "frame": {
+            "url": "https://joyrider3774.github.io/formula1_wasm4/",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
-            "input_effect": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
+            "input_effect": true,
             "progression_observed": false,
-            "motion": false,
+            "motion": true,
             "audio_expected": false,
-            "audio_observed": false,
+            "audio_observed": true,
             "save_expected": false,
             "save_measured": false,
             "save_persisted": null,
-            "exit_returned_to_console_tv": false
+            "exit_returned_to_console_tv": true
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
-            "round2": null,
-            "motion": null
+            "picture": {
+              "width": 1280,
+              "height": 735,
+              "bytes": 11226,
+              "nonBlankRatio": 0.9515,
+              "colors": 5,
+              "mean": 101,
+              "stdDev": 75.5
+            },
+            "idle": {
+              "diffRatio": 0,
+              "meanDiff": 0,
+              "sampled": 62720,
+              "changed": 0
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0.0939,
+                "meanDiff": 12.8,
+                "sampled": 62720,
+                "changed": 5890
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "round2": {
+              "diff": {
+                "diffRatio": 0,
+                "meanDiff": 0,
+                "sampled": 62720,
+                "changed": 0
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": false
+            },
+            "motion": {
+              "frames": 49,
+              "changedSamples": 3
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "formula-1-wasm4",
+            "gameTitle": "Formula 1 (WASM-4)",
+            "runtimeId": "wasm4",
+            "launchUrl": "https://joyrider3774.github.io/formula1_wasm4/",
+            "launchedAt": "2026-12-21T11:11:16.563Z",
+            "loadedAt": "2026-12-21T11:11:16.686Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true,
+              "canvas": true,
+              "webAssembly": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "KeyZ",
+                "secondary": "KeyX",
+                "start": "KeyZ",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "KeyZ",
+                "secondary": "KeyX",
+                "start": "KeyZ",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "the page exposes on-screen WASM-4 buttons where present",
+              "touch": "tap the on-screen X/Z buttons (real touch input)",
+              "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:11:16.561Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:16.561Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png"
+            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
+            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
+            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png",
+            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-round2.png",
+            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-exit-console-tv.png"
           ]
         },
         "mobile": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "NOT_PLAYABLE",
+          "reason": "real input was delivered but neither the rendered picture nor the game DOM changed",
           "viewport": {
             "width": 390,
             "height": 844
           },
-          "duration_ms": 15415,
-          "frame_url": "",
-          "rendered": false,
+          "duration_ms": 7686,
+          "frame_url": "https://joyrider3774.github.io/formula1_wasm4/",
+          "rendered": true,
           "input_effect": false,
           "progression_observed": false,
-          "motion": false,
+          "motion": true,
           "audio": {
             "expected": false,
             "observed": false,
@@ -627,17 +1573,20 @@
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
           "exit_returned_to_console_tv": false,
-          "frame": null,
+          "frame": {
+            "url": "https://joyrider3774.github.io/formula1_wasm4/",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
             "input_effect": false,
             "progression_observed": false,
-            "motion": false,
+            "motion": true,
             "audio_expected": false,
             "audio_observed": false,
             "save_expected": false,
@@ -646,29 +1595,123 @@
             "exit_returned_to_console_tv": false
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
+            "picture": {
+              "width": 780,
+              "height": 1352,
+              "bytes": 23939,
+              "nonBlankRatio": 1,
+              "colors": 25,
+              "mean": 115.3,
+              "stdDev": 72.5
+            },
+            "idle": {
+              "diffRatio": 0.0932,
+              "meanDiff": 12.7,
+              "sampled": 62033,
+              "changed": 5783
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0.0932,
+                "meanDiff": 12.7,
+                "sampled": 62033,
+                "changed": 5783
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": false
+            },
             "round2": null,
-            "motion": null
+            "motion": {
+              "frames": 49,
+              "changedSamples": 3
+            }
           },
-          "bridge": null,
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "formula-1-wasm4",
+            "gameTitle": "Formula 1 (WASM-4)",
+            "runtimeId": "wasm4",
+            "launchUrl": "https://joyrider3774.github.io/formula1_wasm4/",
+            "launchedAt": "2026-12-21T11:12:31.692Z",
+            "loadedAt": "2026-12-21T11:12:31.769Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true,
+              "canvas": true,
+              "webAssembly": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "KeyZ",
+                "secondary": "KeyX",
+                "start": "KeyZ",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "KeyZ",
+                "secondary": "KeyX",
+                "start": "KeyZ",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "the page exposes on-screen WASM-4 buttons where present",
+              "touch": "tap the on-screen X/Z buttons (real touch input)",
+              "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:12:31.691Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
           "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png"
+            "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png",
+            "docs/phase8/real-game-validation/formula-1-wasm4/mobile-before-input.png",
+            "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png"
           ]
         }
       },
       "verification": {
-        "status": "BLOCKED",
+        "status": "NOT_PLAYABLE",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -682,139 +1725,397 @@
       "upstreamStatus": "PLAYABLE",
       "tested": true,
       "control": false,
-      "status": "BLOCKED",
-      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PARTIAL",
+      "reason": "desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame",
       "evidence": [
         "docs/phase8/real-game-validation/clumsy-bird/desktop-launcher.png",
-        "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png"
+        "docs/phase8/real-game-validation/clumsy-bird/desktop-before-input.png",
+        "docs/phase8/real-game-validation/clumsy-bird/desktop-after-input.png",
+        "docs/phase8/real-game-validation/clumsy-bird/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/clumsy-bird/desktop-exit-console-tv.png",
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png",
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-before-input.png",
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-after-input.png",
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-exit-console-tv.png"
       ],
       "viewports": {
         "desktop": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "PARTIAL",
+          "reason": "real input changed the game, but: audio initialisation was expected but not observed in the game frame",
           "viewport": {
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 15344,
-          "frame_url": "",
-          "rendered": false,
-          "input_effect": false,
-          "progression_observed": false,
-          "motion": false,
+          "duration_ms": 9293,
+          "frame_url": "https://ellisonleao.github.io/clumsy-bird/",
+          "rendered": true,
+          "input_effect": true,
+          "progression_observed": true,
+          "motion": true,
           "audio": {
             "expected": true,
             "observed": false,
             "measurement": null
           },
-          "save": null,
+          "save": {
+            "expected": false,
+            "keysBefore": [],
+            "keysAfter": [],
+            "measured": false,
+            "persisted": null,
+            "note": "no save data expected and no localStorage keys written"
+          },
           "pause": {
             "supported": false,
             "tested": false,
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
-          "exit_returned_to_console_tv": false,
-          "frame": null,
+          "exit_returned_to_console_tv": true,
+          "frame": {
+            "url": "https://ellisonleao.github.io/clumsy-bird/",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
-            "input_effect": false,
-            "progression_observed": false,
-            "motion": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
+            "input_effect": true,
+            "progression_observed": true,
+            "motion": true,
             "audio_expected": true,
             "audio_observed": false,
             "save_expected": false,
             "save_measured": false,
             "save_persisted": null,
-            "exit_returned_to_console_tv": false
+            "exit_returned_to_console_tv": true
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
-            "round2": null,
-            "motion": null
+            "picture": {
+              "width": 1280,
+              "height": 735,
+              "bytes": 16678,
+              "nonBlankRatio": 0.9732,
+              "colors": 64,
+              "mean": 157.5,
+              "stdDev": 54.6
+            },
+            "idle": {
+              "diffRatio": 0.0055,
+              "meanDiff": 0.2,
+              "sampled": 62720,
+              "changed": 344
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0.0638,
+                "meanDiff": 6.3,
+                "sampled": 62720,
+                "changed": 3999
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "round2": {
+              "diff": {
+                "diffRatio": 0.007,
+                "meanDiff": 0.3,
+                "sampled": 62720,
+                "changed": 441
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "motion": {
+              "frames": 49,
+              "changedSamples": 3
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "clumsy-bird",
+            "gameTitle": "Clumsy Bird",
+            "runtimeId": "melonjs",
+            "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+            "launchedAt": "2026-12-21T11:11:26.162Z",
+            "loadedAt": "2026-12-21T11:11:26.414Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true,
+              "canvas": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "Space",
+                "secondary": "ArrowUp",
+                "start": "Space",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "Space",
+                "secondary": "ArrowUp",
+                "start": "Space",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "click/tap the canvas to flap",
+              "touch": "tap the canvas to flap",
+              "note": "Clumsy Bird reads Space and pointer/touch input."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:11:26.160Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:26.160Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/clumsy-bird/desktop-launcher.png"
+            "docs/phase8/real-game-validation/clumsy-bird/desktop-launcher.png",
+            "docs/phase8/real-game-validation/clumsy-bird/desktop-before-input.png",
+            "docs/phase8/real-game-validation/clumsy-bird/desktop-after-input.png",
+            "docs/phase8/real-game-validation/clumsy-bird/desktop-after-round2.png",
+            "docs/phase8/real-game-validation/clumsy-bird/desktop-exit-console-tv.png"
           ]
         },
         "mobile": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "PARTIAL",
+          "reason": "real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame",
           "viewport": {
             "width": 390,
             "height": 844
           },
-          "duration_ms": 15412,
-          "frame_url": "",
-          "rendered": false,
-          "input_effect": false,
+          "duration_ms": 9508,
+          "frame_url": "https://ellisonleao.github.io/clumsy-bird/",
+          "rendered": true,
+          "input_effect": true,
           "progression_observed": false,
-          "motion": false,
+          "motion": true,
           "audio": {
             "expected": true,
             "observed": false,
             "measurement": null
           },
-          "save": null,
+          "save": {
+            "expected": false,
+            "keysBefore": [],
+            "keysAfter": [],
+            "measured": false,
+            "persisted": null,
+            "note": "no save data expected and no localStorage keys written"
+          },
           "pause": {
             "supported": false,
             "tested": false,
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
-          "exit_returned_to_console_tv": false,
-          "frame": null,
+          "exit_returned_to_console_tv": true,
+          "frame": {
+            "url": "https://ellisonleao.github.io/clumsy-bird/",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
-            "input_effect": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
+            "input_effect": true,
             "progression_observed": false,
-            "motion": false,
+            "motion": true,
             "audio_expected": true,
             "audio_observed": false,
             "save_expected": false,
             "save_measured": false,
             "save_persisted": null,
-            "exit_returned_to_console_tv": false
+            "exit_returned_to_console_tv": true
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
-            "round2": null,
-            "motion": null
+            "picture": {
+              "width": 780,
+              "height": 1352,
+              "bytes": 13670,
+              "nonBlankRatio": 0.9921,
+              "colors": 35,
+              "mean": 140.2,
+              "stdDev": 39.7
+            },
+            "idle": {
+              "diffRatio": 0.0082,
+              "meanDiff": 0.3,
+              "sampled": 62033,
+              "changed": 507
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0.0256,
+                "meanDiff": 2.7,
+                "sampled": 62033,
+                "changed": 1585
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "round2": {
+              "diff": {
+                "diffRatio": 0,
+                "meanDiff": 0,
+                "sampled": 62033,
+                "changed": 0
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": false
+            },
+            "motion": {
+              "frames": 49,
+              "changedSamples": 3
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "clumsy-bird",
+            "gameTitle": "Clumsy Bird",
+            "runtimeId": "melonjs",
+            "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+            "launchedAt": "2026-12-21T11:12:39.376Z",
+            "loadedAt": "2026-12-21T11:12:39.560Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true,
+              "canvas": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "Space",
+                "secondary": "ArrowUp",
+                "start": "Space",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "Space",
+                "secondary": "ArrowUp",
+                "start": "Space",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "click/tap the canvas to flap",
+              "touch": "tap the canvas to flap",
+              "note": "Clumsy Bird reads Space and pointer/touch input."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:12:39.374Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:12:39.374Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png"
+            "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png",
+            "docs/phase8/real-game-validation/clumsy-bird/mobile-before-input.png",
+            "docs/phase8/real-game-validation/clumsy-bird/mobile-after-input.png",
+            "docs/phase8/real-game-validation/clumsy-bird/mobile-after-round2.png",
+            "docs/phase8/real-game-validation/clumsy-bird/mobile-exit-console-tv.png"
           ]
         }
       },
       "verification": {
-        "status": "BLOCKED",
+        "status": "PARTIAL",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -828,139 +2129,417 @@
       "upstreamStatus": "PLAYABLE",
       "tested": true,
       "control": false,
-      "status": "BLOCKED",
-      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "PASS",
+      "reason": "desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
       "evidence": [
         "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png",
-        "docs/phase8/real-game-validation/blockly-games-maze/mobile-launcher.png"
+        "docs/phase8/real-game-validation/blockly-games-maze/desktop-before-input.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/desktop-after-input.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/desktop-exit-console-tv.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-launcher.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-before-input.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-after-input.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-exit-console-tv.png"
       ],
       "viewports": {
         "desktop": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "PASS",
+          "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
           "viewport": {
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 15312,
-          "frame_url": "",
-          "rendered": false,
-          "input_effect": false,
-          "progression_observed": false,
-          "motion": false,
+          "duration_ms": 9052,
+          "frame_url": "https://blockly.games/maze?lang=en",
+          "rendered": true,
+          "input_effect": true,
+          "progression_observed": true,
+          "motion": true,
           "audio": {
             "expected": false,
-            "observed": false,
-            "measurement": null
+            "observed": true,
+            "measurement": {
+              "contexts": 0,
+              "running": 0,
+              "states": [],
+              "sourcesStarted": 0,
+              "mediaPlayCalls": 5,
+              "mediaPlayResolved": 5,
+              "mediaPlayRejected": 0,
+              "errors": [],
+              "audibleOutputObservable": false,
+              "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+            }
           },
-          "save": null,
+          "save": {
+            "expected": false,
+            "keysBefore": [],
+            "keysAfter": [],
+            "measured": false,
+            "persisted": null,
+            "note": "no save data expected and no localStorage keys written"
+          },
           "pause": {
             "supported": false,
             "tested": false,
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
-          "exit_returned_to_console_tv": false,
-          "frame": null,
+          "exit_returned_to_console_tv": true,
+          "frame": {
+            "url": "https://blockly.games/maze?lang=en",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
-            "input_effect": false,
-            "progression_observed": false,
-            "motion": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
+            "input_effect": true,
+            "progression_observed": true,
+            "motion": true,
             "audio_expected": false,
-            "audio_observed": false,
+            "audio_observed": true,
             "save_expected": false,
             "save_measured": false,
             "save_persisted": null,
-            "exit_returned_to_console_tv": false
+            "exit_returned_to_console_tv": true
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
-            "round2": null,
-            "motion": null
+            "picture": {
+              "width": 1280,
+              "height": 735,
+              "bytes": 37480,
+              "nonBlankRatio": 0.9998,
+              "colors": 252,
+              "mean": 244.4,
+              "stdDev": 24.9
+            },
+            "idle": {
+              "diffRatio": 0,
+              "meanDiff": 0,
+              "sampled": 62720,
+              "changed": 0
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0.0071,
+                "meanDiff": 0.5,
+                "sampled": 62720,
+                "changed": 443
+              },
+              "domChanged": true,
+              "textChanged": true,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "round2": {
+              "diff": {
+                "diffRatio": 0.0598,
+                "meanDiff": 3.2,
+                "sampled": 62720,
+                "changed": 3748
+              },
+              "domChanged": true,
+              "textChanged": true,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "motion": {
+              "frames": 49,
+              "changedSamples": 1
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "blockly-games-maze",
+            "gameTitle": "Blockly Games: Maze",
+            "runtimeId": "blockly-games",
+            "launchUrl": "https://blockly.games/maze?lang=en",
+            "launchedAt": "2026-12-21T11:11:35.445Z",
+            "loadedAt": "2026-12-21T11:11:36.279Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "Enter",
+                "secondary": "Enter",
+                "start": "Enter",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "Enter",
+                "secondary": "Enter",
+                "start": "Enter",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "click the Run Program button",
+              "touch": "tap the Run Program button",
+              "note": "Blockly Maze runs the block program with its Run Program control."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:11:35.443Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:35.443Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png"
+            "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png",
+            "docs/phase8/real-game-validation/blockly-games-maze/desktop-before-input.png",
+            "docs/phase8/real-game-validation/blockly-games-maze/desktop-after-input.png",
+            "docs/phase8/real-game-validation/blockly-games-maze/desktop-after-round2.png",
+            "docs/phase8/real-game-validation/blockly-games-maze/desktop-exit-console-tv.png"
           ]
         },
         "mobile": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "PASS",
+          "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
           "viewport": {
             "width": 390,
             "height": 844
           },
-          "duration_ms": 15414,
-          "frame_url": "",
-          "rendered": false,
-          "input_effect": false,
-          "progression_observed": false,
-          "motion": false,
+          "duration_ms": 9315,
+          "frame_url": "https://blockly.games/maze?lang=en",
+          "rendered": true,
+          "input_effect": true,
+          "progression_observed": true,
+          "motion": true,
           "audio": {
             "expected": false,
-            "observed": false,
-            "measurement": null
+            "observed": true,
+            "measurement": {
+              "contexts": 0,
+              "running": 0,
+              "states": [],
+              "sourcesStarted": 0,
+              "mediaPlayCalls": 5,
+              "mediaPlayResolved": 5,
+              "mediaPlayRejected": 0,
+              "errors": [],
+              "audibleOutputObservable": false,
+              "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+            }
           },
-          "save": null,
+          "save": {
+            "expected": false,
+            "keysBefore": [],
+            "keysAfter": [],
+            "measured": false,
+            "persisted": null,
+            "note": "no save data expected and no localStorage keys written"
+          },
           "pause": {
             "supported": false,
             "tested": false,
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
-          "exit_returned_to_console_tv": false,
-          "frame": null,
+          "exit_returned_to_console_tv": true,
+          "frame": {
+            "url": "https://blockly.games/maze?lang=en",
+            "errorPage": false
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
-            "frame_loaded": false,
-            "rendered_picture": false,
-            "input_effect": false,
-            "progression_observed": false,
-            "motion": false,
+            "frame_mounted": true,
+            "frame_loaded": true,
+            "rendered_picture": true,
+            "input_effect": true,
+            "progression_observed": true,
+            "motion": true,
             "audio_expected": false,
-            "audio_observed": false,
+            "audio_observed": true,
             "save_expected": false,
             "save_measured": false,
             "save_persisted": null,
-            "exit_returned_to_console_tv": false
+            "exit_returned_to_console_tv": true
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
-            "round1": null,
-            "round2": null,
-            "motion": null
+            "picture": {
+              "width": 780,
+              "height": 1352,
+              "bytes": 53015,
+              "nonBlankRatio": 0.9988,
+              "colors": 351,
+              "mean": 239,
+              "stdDev": 28.5
+            },
+            "idle": {
+              "diffRatio": 0,
+              "meanDiff": 0,
+              "sampled": 62033,
+              "changed": 0
+            },
+            "round1": {
+              "diff": {
+                "diffRatio": 0.0094,
+                "meanDiff": 0.9,
+                "sampled": 62033,
+                "changed": 583
+              },
+              "domChanged": true,
+              "textChanged": true,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "round2": {
+              "diff": {
+                "diffRatio": 0.0925,
+                "meanDiff": 4.4,
+                "sampled": 62033,
+                "changed": 5735
+              },
+              "domChanged": true,
+              "textChanged": true,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "motion": {
+              "frames": 49,
+              "changedSamples": 1
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "blockly-games-maze",
+            "gameTitle": "Blockly Games: Maze",
+            "runtimeId": "blockly-games",
+            "launchUrl": "https://blockly.games/maze?lang=en",
+            "launchedAt": "2026-12-21T11:12:48.892Z",
+            "loadedAt": "2026-12-21T11:12:49.663Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "Enter",
+                "secondary": "Enter",
+                "start": "Enter",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "Enter",
+                "secondary": "Enter",
+                "start": "Enter",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "click the Run Program button",
+              "touch": "tap the Run Program button",
+              "note": "Blockly Maze runs the block program with its Run Program control."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:12:48.890Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:12:48.890Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/blockly-games-maze/mobile-launcher.png"
+            "docs/phase8/real-game-validation/blockly-games-maze/mobile-launcher.png",
+            "docs/phase8/real-game-validation/blockly-games-maze/mobile-before-input.png",
+            "docs/phase8/real-game-validation/blockly-games-maze/mobile-after-input.png",
+            "docs/phase8/real-game-validation/blockly-games-maze/mobile-after-round2.png",
+            "docs/phase8/real-game-validation/blockly-games-maze/mobile-exit-console-tv.png"
           ]
         }
       },
       "verification": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -974,22 +2553,26 @@
       "upstreamStatus": "PLAYABLE",
       "tested": true,
       "control": true,
-      "status": "BLOCKED",
-      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the hosted page refused to load in the frame (chrome-error://chromewebdata/) | mobile: the hosted page refused to load in the frame (chrome-error://chromewebdata/)",
       "evidence": [
         "docs/phase8/real-game-validation/hextris/desktop-launcher.png",
-        "docs/phase8/real-game-validation/hextris/mobile-launcher.png"
+        "docs/phase8/real-game-validation/hextris/desktop-before-input.png",
+        "docs/phase8/real-game-validation/hextris/desktop-error-page.png",
+        "docs/phase8/real-game-validation/hextris/mobile-launcher.png",
+        "docs/phase8/real-game-validation/hextris/mobile-before-input.png",
+        "docs/phase8/real-game-validation/hextris/mobile-error-page.png"
       ],
       "viewports": {
         "desktop": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "NOT_PLAYABLE",
+          "reason": "the hosted page refused to load in the frame (chrome-error://chromewebdata/)",
           "viewport": {
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 15330,
-          "frame_url": "",
+          "duration_ms": 5804,
+          "frame_url": "chrome-error://chromewebdata/",
           "rendered": false,
           "input_effect": false,
           "progression_observed": false,
@@ -1006,12 +2589,15 @@
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
           "exit_returned_to_console_tv": false,
-          "frame": null,
+          "frame": {
+            "url": "chrome-error://chromewebdata/",
+            "errorPage": true
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
+            "frame_mounted": true,
             "frame_loaded": false,
             "rendered_picture": false,
             "input_effect": false,
@@ -1025,30 +2611,119 @@
             "exit_returned_to_console_tv": false
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
+            "picture": {
+              "width": 1280,
+              "height": 735,
+              "bytes": 4340,
+              "nonBlankRatio": 1,
+              "colors": 1,
+              "mean": 255,
+              "stdDev": 0
+            },
+            "idle": {
+              "diffRatio": 0,
+              "meanDiff": 0,
+              "sampled": 62720,
+              "changed": 0
+            },
             "round1": null,
             "round2": null,
-            "motion": null
+            "motion": {
+              "frames": 49,
+              "changedSamples": 0
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "hextris",
+            "gameTitle": "Hextris",
+            "runtimeId": "html5-native",
+            "launchUrl": "https://hextris.io/",
+            "launchedAt": "2026-12-21T11:11:44.478Z",
+            "loadedAt": "2026-12-21T11:11:44.586Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "Space",
+                "secondary": "Enter",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "Space",
+                "secondary": "Enter",
+                "start": "Enter",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "native game controls in the frame",
+              "touch": "native game controls in the frame",
+              "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:11:44.476Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:11:44.476Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/hextris/desktop-launcher.png"
+            "docs/phase8/real-game-validation/hextris/desktop-launcher.png",
+            "docs/phase8/real-game-validation/hextris/desktop-before-input.png",
+            "docs/phase8/real-game-validation/hextris/desktop-error-page.png"
           ]
         },
         "mobile": {
-          "status": "BLOCKED",
-          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "status": "NOT_PLAYABLE",
+          "reason": "the hosted page refused to load in the frame (chrome-error://chromewebdata/)",
           "viewport": {
             "width": 390,
             "height": 844
           },
-          "duration_ms": 15412,
-          "frame_url": "",
+          "duration_ms": 5572,
+          "frame_url": "chrome-error://chromewebdata/",
           "rendered": false,
           "input_effect": false,
           "progression_observed": false,
@@ -1065,12 +2740,15 @@
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
           "exit_returned_to_console_tv": false,
-          "frame": null,
+          "frame": {
+            "url": "chrome-error://chromewebdata/",
+            "errorPage": true
+          },
           "checks": {
             "launcher_ready": true,
             "manifest_integrity": "PASS",
             "upstream": "PASS",
-            "frame_mounted": false,
+            "frame_mounted": true,
             "frame_loaded": false,
             "rendered_picture": false,
             "input_effect": false,
@@ -1084,29 +2762,118 @@
             "exit_returned_to_console_tv": false
           },
           "measurements": {
-            "picture": null,
-            "idle": null,
+            "picture": {
+              "width": 780,
+              "height": 1352,
+              "bytes": 5692,
+              "nonBlankRatio": 1,
+              "colors": 1,
+              "mean": 255,
+              "stdDev": 0
+            },
+            "idle": {
+              "diffRatio": 0,
+              "meanDiff": 0,
+              "sampled": 62033,
+              "changed": 0
+            },
             "round1": null,
             "round2": null,
-            "motion": null
+            "motion": {
+              "frames": 49,
+              "changedSamples": 0
+            }
           },
-          "bridge": null,
-          "bridge_audio": null,
-          "errors": [
-            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
-          ],
+          "bridge": {
+            "phase": "loaded",
+            "gameId": "hextris",
+            "gameTitle": "Hextris",
+            "runtimeId": "html5-native",
+            "launchUrl": "https://hextris.io/",
+            "launchedAt": "2026-12-21T11:12:58.242Z",
+            "loadedAt": "2026-12-21T11:12:58.260Z",
+            "closedAt": "",
+            "restarts": 0,
+            "launches": 1,
+            "errors": [],
+            "slow": false,
+            "exitRequested": false,
+            "exitedTo": "",
+            "padEvents": [],
+            "requires": {
+              "iframe": true
+            },
+            "profile": {
+              "keyboard": {
+                "left": "ArrowLeft",
+                "right": "ArrowRight",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "action": "Space",
+                "secondary": "Enter",
+                "pause": "KeyP",
+                "back": "Escape"
+              },
+              "gamepad": {
+                "action": "Space",
+                "secondary": "Enter",
+                "start": "Enter",
+                "up": "ArrowUp",
+                "down": "ArrowDown",
+                "left": "ArrowLeft",
+                "right": "ArrowRight"
+              },
+              "pointer": "native game controls in the frame",
+              "touch": "native game controls in the frame",
+              "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+            },
+            "pauseSupported": false,
+            "pause": {
+              "supported": false,
+              "tested": false,
+              "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+            },
+            "framePresent": true,
+            "audio": {
+              "supported": true,
+              "state": "running",
+              "running": true,
+              "contexts": 1,
+              "unlockedAt": "2026-12-21T11:12:58.240Z",
+              "gesture": "pointerdown",
+              "audibleOutputObservable": false,
+              "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+            },
+            "gamepad": {
+              "polling": true,
+              "physicalHardwareVerified": false
+            }
+          },
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T11:12:58.240Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [],
           "evidence": [
-            "docs/phase8/real-game-validation/hextris/mobile-launcher.png"
+            "docs/phase8/real-game-validation/hextris/mobile-launcher.png",
+            "docs/phase8/real-game-validation/hextris/mobile-before-input.png",
+            "docs/phase8/real-game-validation/hextris/mobile-error-page.png"
           ]
         }
       },
       "verification": {
-        "status": "BLOCKED",
+        "status": "NOT_PLAYABLE",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -1131,9 +2898,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -1158,9 +2925,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -1185,9 +2952,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -1212,9 +2979,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -1239,9 +3006,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -1266,9 +3033,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -1293,9 +3060,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -1320,9 +3087,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50784991106",
-        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
-        "measured_at": "2026-12-21T10:56:47.240Z",
+        "run_id": "50787305914",
+        "commit": "4569731464cbd1e784986d33f0911110aa37a9a3",
+        "measured_at": "2026-12-21T11:10:34.260Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     }
