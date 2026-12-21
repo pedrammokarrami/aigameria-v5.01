@@ -29,33 +29,33 @@ Every playable game is reachable from at least one Console TV console and has it
 
 ## Playwright acceptance
 
-- Real tests: **21** · passed **14** · not passed **7**
+- Real tests: **21** · passed **18** · not passed **3**
 - Projects/viewports: desktop, iphone-13, pixel-7
 - Report: `tests/local/report/results.json`
 
 | project | test | status | duration (ms) |
 |---|---|---|---:|
-| desktop | every INXANITY game is in Console TV and every probed playable game embeds | passed | 1047 |
-| pixel-7 | every INXANITY game is in Console TV and every probed playable game embeds | passed | 1444 |
-| iphone-13 | every INXANITY game is in Console TV and every probed playable game embeds | passed | 853 |
-| desktop | Console TV plays PES 6 inside the PS2 and returns to the console | failed | 49027 |
-| pixel-7 | Console TV plays PES 6 inside the PS2 and returns to the console | failed | 49923 |
-| iphone-13 | Console TV plays PES 6 inside the PS2 and returns to the console | failed | 49260 |
-| desktop | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | passed | 21384 |
-| pixel-7 | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | failed | 21639 |
-| iphone-13 | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | passed | 21103 |
-| desktop | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 34649 |
-| pixel-7 | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 34881 |
-| iphone-13 | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 34637 |
-| desktop | Console TV plays a probed PC game through the shared console kit | passed | 7367 |
-| pixel-7 | Console TV plays a probed PC game through the shared console kit | passed | 7949 |
-| iphone-13 | Console TV plays a probed PC game through the shared console kit | passed | 7451 |
-| desktop | UNAVAILABLE and BROKEN games show their real status and never claim Play | passed | 2322 |
-| pixel-7 | UNAVAILABLE and BROKEN games show their real status and never claim Play | passed | 2306 |
-| iphone-13 | UNAVAILABLE and BROKEN games show their real status and never claim Play | passed | 1940 |
-| desktop | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 6703 |
-| pixel-7 | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 7413 |
-| iphone-13 | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 7104 |
+| desktop | every INXANITY game is in Console TV and every probed playable game embeds | passed | 945 |
+| pixel-7 | every INXANITY game is in Console TV and every probed playable game embeds | passed | 1439 |
+| iphone-13 | every INXANITY game is in Console TV and every probed playable game embeds | passed | 1042 |
+| desktop | Console TV plays PES 6 inside the PSP and returns to the console | passed | 7791 |
+| pixel-7 | Console TV plays PES 6 inside the PSP and returns to the console | passed | 7848 |
+| iphone-13 | Console TV plays PES 6 inside the PSP and returns to the console | passed | 7645 |
+| desktop | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | passed | 20420 |
+| pixel-7 | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | passed | 21762 |
+| iphone-13 | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | passed | 20741 |
+| desktop | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 35519 |
+| pixel-7 | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 35087 |
+| iphone-13 | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 35051 |
+| desktop | Console TV plays a probed PC game through the shared console kit | passed | 7438 |
+| pixel-7 | Console TV plays a probed PC game through the shared console kit | passed | 7857 |
+| iphone-13 | Console TV plays a probed PC game through the shared console kit | passed | 7467 |
+| desktop | UNAVAILABLE and BROKEN games show their real status and never claim Play | passed | 2435 |
+| pixel-7 | UNAVAILABLE and BROKEN games show their real status and never claim Play | passed | 2588 |
+| iphone-13 | UNAVAILABLE and BROKEN games show their real status and never claim Play | passed | 1960 |
+| desktop | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 7356 |
+| pixel-7 | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 7669 |
+| iphone-13 | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 7180 |
 
 ## Archive validation, licence and security audits
 
