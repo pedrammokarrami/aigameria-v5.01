@@ -1,14 +1,16 @@
 {
-  "mission": "GTA SAN ANDREAS — FAST-TRACK REAL RUNTIME INTEGRATION",
+  "mission": "GTA SAN ANDREAS — REAL GAMEPLAY VERIFICATION",
   "at": "2026-12-21",
   "status": "PARTIALLY_VERIFIED",
+  "acceptance_decision": "NOT ACCEPTED as a gameplay PASS: no real game files were supplied, so initialization, 3D world rendering, player spawn, movement, camera, touch controls and save/load are NOT TESTED. Build, menu, local-folder gate, framing and the manifest configuration checks are VERIFIED; the Gostown fetch demo is FAILED.",
   "runtime_chosen": {
     "id": "opensa",
     "name": "OpenSA",
     "repo": "https://github.com/Avatarchik/opensa",
     "license": "AGPL-3.0",
     "stack": "TypeScript, three.js, Rapier, Vite",
-    "why": "a ready, real, from-scratch RenderWare-compatible game engine that runs GTA San Andreas in the browser; its dependencies installed and its Vite production build succeeded in FreeMilk, and its menu and local-folder gate rendered in the phone viewport with no script errors",
+    "project_status": "opensa.cc closed on 2026-08-25; the site says the source code and the demo are no longer available, while the GitHub repository and its clone remain",
+    "build": "VERIFIED — FreeMilk publish_preview built the repo (npm install + package.json build script) and published the preview",
     "projects_inspected_but_not_built": [
       "LakoMoor/openSA (C++/librw) — not cloned or built",
       "bssth/opensamp (C++) — not cloned or built",
@@ -17,46 +19,93 @@
       "in0finite/SanAndreasUnity (Unity WebGL) — no UNITY_LICENSE"
     ]
   },
-  "preview": {
-    "url": "https://opensa-ipqs--preview.freemilk.app",
-    "published_by": "publish_preview on the opensa repository (FreeMilk build with npm install and the package.json build script)",
-    "published": true
+  "demo_configuration": {
+    "VITE_STATIC_URL": "fixed in code: the static base now defaults to '' when unset (no /undefined/ in a manifest URL). Per deploy/README.md the production value is https://<domain>/static and the local-dev value is http://localhost:3001 (npm run serve:static)",
+    "gostown_manifest": {
+      "expected_path": "static/games/gostown-0.2.0/manifest.json (built by npm run build:game:gostown from game-src/gostown/ — not in the repository, which ships no game assets; the deploy notes say gostown is devOnly and its chunks must not be uploaded to the public CDN)",
+      "old_host": "https://opensa.cc/static/games/gostown-0.2.0/manifest.json -> HTTP 200, content-type text/html, 6923 bytes: the opensa.cc 'Project closed' HTML page, NOT JSON",
+      "preview_host": "https://opensa-ipqs--preview.freemilk.app/games/gostown-0.2.0/manifest.json -> HTTP 404, content-type text/plain, body 'Not found' (no chunk folder is served at /games/ on this preview)",
+      "result": "FAILED — manifest fetch failed: 404; no asset or zip request was ever made"
+    },
+    "san_andreas_local": "no static manifest is fetched: the local loader reads the visitor's picked folder; VITE_STATIC_URL is not used for it"
   },
-  "browser_inspection": {
-    "viewport": "phone 430x932",
-    "page_rendered": true,
-    "menu": "OpenSA logo and wordmark rendered; RUN GOSTOWN PARADISE [WEB] and RUN SAN ANDREAS [LOCAL ONLY] menu items, GITHUB, BLOG, VIDEOS links and the disclaimer footer painted",
-    "local_only_gate": "RUN SAN ANDREAS [LOCAL ONLY] opens the local-folder gate: the disclaimer and the CHOOSE GAME FOLDER button rendered",
-    "folder_picker_tapped": false,
-    "script_errors": 0,
-    "canvas_created": false,
-    "gostown_failure": "after OK on the BEFORE YOU PLAY disclaimer the fetch demo fails: Error: manifest fetch failed: 404; the request went to /undefined/games/gostown-0.2.0/manifest.json because VITE_STATIC_URL is not set in this build",
-    "limitation": "no real world, player, vehicles, collision or audio was verified: the visitor's own GTA San Andreas folder was not supplied, and the browser was in background (static) mode"
+  "browser": {
+    "preview_url": "https://opensa-ipqs--preview.freemilk.app",
+    "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 (iPhone Safari-class UA in the preview browser)",
+    "viewport": "phone 430x932 at first load; later reads 394x669",
+    "secure_context": true,
+    "hardwareConcurrency": 4,
+    "deviceMemory": null,
+    "performance_memory": null,
+    "showDirectoryPicker": "undefined — the File System Access picker is not available in this iPhone Safari-class browser",
+    "framing_headers": "no X-Frame-Options, no Content-Security-Policy, no Cross-Origin-Opener-Policy on the preview page (fetch of location.href: status 200)"
+  },
+  "device_access_matrix": {
+    "desktop_chrome": "supported — Chrome's File System Access docs list Chromium browsers on Windows, macOS, ChromeOS, Linux and Android; NOT TESTED on a desktop Chrome here",
+    "chrome_android": "supported per Chrome's docs; NOT TESTED on a physical Android device",
+    "ios_safari": "unsupported — window.showDirectoryPicker is undefined in the preview browser (iPhone Safari UA); VERIFIED in the headless preview browser only",
+    "brave": "behind a flag per Chrome's docs; NOT TESTED",
+    "iframe": "the preview framed inside a same-origin iframe (400x800) loaded in under 8 s and painted the full menu; the native directory picker was NOT driven inside the frame",
+    "standalone": "the preview opened directly painted the menu and the local-folder gate; AIGAMERIA keeps an 'Open in a new tab' link as the standalone fallback"
+  },
+  "real_game_test": {
+    "game_files_supplied": false,
+    "game_files_committed": false,
+    "synthetic_fixtures_counted_as_gameplay": false,
+    "verified": [
+      "menu rendered",
+      "RUN SAN ANDREAS [LOCAL ONLY] opens the CHOOSE GAME FOLDER gate"
+    ],
+    "not_tested": [
+      "game initialization with real files",
+      "3D world rendering",
+      "player spawn",
+      "movement and camera",
+      "touch controls on a physical Android device",
+      "save/load"
+    ],
+    "procedure": "On a Chromium browser (desktop Chrome or Chrome on Android): open https://opensa-ipqs--preview.freemilk.app (or the runtime in AIGAMERIA's Console TV / its 'Open in a new tab' link), press RUN SAN ANDREAS [LOCAL ONLY], press CHOOSE GAME FOLDER and pick a legally owned GTA San Andreas folder; record a screenshot of the canvas after the world renders, spawn and movement, the touch overlay on Android, and the DevTools network log. Do not upload the files."
+  },
+  "performance": {
+    "menu_navigation": {
+      "ttfb_ms": 1235,
+      "dom_content_loaded_ms": 1475,
+      "load_ms": 1544,
+      "first_contentful_paint_ms": 1535,
+      "transfer_bytes": 1649,
+      "scripts_transferred": "main 22020 B, jsx-runtime 61011 B, build-texture 143693 B, ifp 706 B; css 2115 B",
+      "memory": "performance.memory unavailable in this browser"
+    },
+    "gostown_failure": "the error card appeared after about 14 s (loading progress then manifest fetch failed: 404)",
+    "gameplay_fps": "NOT MEASURED — no real game ran",
+    "mobile_bottlenecks": [
+      "iOS Safari has no showDirectoryPicker, so the local folder gate cannot open a picker there",
+      "the fetch demo's static chunks are not hosted for this preview (/games/... 404)",
+      "no physical Android or iPhone was tested"
+    ]
   },
   "screenshots": {
-    "menu": "opensa-menu-phone.jpg",
-    "local_folder_gate": "opensa-folder-gate-phone.jpg",
-    "gostown_manifest_404": "opensa-gostown-manifest-404.jpg"
+    "menu_verified": "opensa-preview-menu-phone.jpg",
+    "folder_gate_ios_safari": "opensa-folder-gate-ios-safari.jpg",
+    "gostown_manifest_404": "opensa-gostown-manifest-404-after-14s.jpg",
+    "framed_inside_iframe": "opensa-framed-inside-iframe.jpg"
   },
-  "integrated_in_aigameria": {
-    "files": [
-      "apps/web/game-player/gta-sa-opensa.js",
-      "apps/web/game-player/runtime.js"
-    ],
-    "behaviour": "gameRuntime() returns the OpenSA runtime for GTA San Andreas before the inner-runtime probe; Console TV frames the OpenSA build in its own frame, shows the folder hint, keeps Open in a new tab, Pause, Fullscreen and Back, and records the runtime that last ran in localStorage (aigameria.gta-sa.opensa.v1)"
+  "video": "NOT CAPTURED — no video capture tool was available; gameplay video needs the real game files on a Chromium browser",
+  "ci": {
+    "workflow": ".github/workflows/gta-sa-fast-runtime-integration.yml",
+    "passed_run": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50808991178/job/156801932162",
+    "tests": "14 passed, 0 failed (negative cases first, positive after)"
   },
   "game_files": {
     "committed": false,
     "downloaded": false,
-    "synthetic_fixtures_counted_as_gameplay": false,
     "needed": "the visitor's own legally owned GTA San Andreas folder, inside OpenSA via Choose game folder"
   },
   "remaining_blockers": [
-    "no legally owned GTA San Andreas files were supplied, so the real world, player spawn and movement, camera and touch controls and saving inside the world stay unverified",
-    "the fetch demo (GosTown Paradise) has no static archives hosted for this build: VITE_STATIC_URL is undefined, so its manifest URL becomes /undefined/games/gostown-0.2.0/manifest.json and 404s",
-    "the folder picker needs the File System Access API (Chromium and Chrome on Android); it was not exercised headlessly",
-    "no physical Android or iPhone device was tested",
-    "OpenSA is AGPL-3.0: AIGAMERIA frames its build rather than copying its code; a network service that runs a modified OpenSA must offer its source",
-    "no video was recorded"
+    "no legally owned GTA San Andreas files were supplied, so real initialization, world rendering, spawn, movement, camera, touch controls and saving are NOT TESTED",
+    "the Gostown fetch demo has no hosted chunks: its manifest 404s on the preview and the old opensa.cc host is closed (returns an HTML 'Project closed' page)",
+    "iOS Safari's File System Access picker is missing; desktop Chrome and Chrome on Android are required (physical Android NOT TESTED)",
+    "no physical Android or iPhone device was tested and no gameplay video was recorded",
+    "OpenSA is AGPL-3.0: AIGAMERIA frames its build rather than copying its code; a network service that runs a modified OpenSA must offer its source"
   ]
 }

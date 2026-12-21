@@ -19,7 +19,7 @@ export const OPENSA = {
     'the OpenSA preview built and published in FreeMilk: its menu, local-folder gate and disclaimer rendered in a phone viewport with no script errors; the world and the player need the visitor’s own game files',
   limitations: [
     'needs your own legally owned GTA San Andreas folder — files stay on your device and are never uploaded',
-    'the folder picker uses the File System Access API (Chromium and Chrome on Android)',
+    'the folder picker uses the File System Access API: Chrome on desktop and Chrome on Android; iOS Safari and Brave (unless enabled) do not provide it — if the frame blocks the picker, open the runtime in a new tab with a Chromium browser',
   ],
   notice:
     'Inside OpenSA choose Run San Andreas [local only], then Choose game folder and select your installed GTA San Andreas folder. Files stay on your device.',

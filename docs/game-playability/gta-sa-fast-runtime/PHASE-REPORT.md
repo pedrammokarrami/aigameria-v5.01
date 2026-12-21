@@ -1,64 +1,102 @@
-# GTA San Andreas — fast-track real runtime integration
+# GTA San Andreas — real gameplay verification report
 
-AIGAMERIA's Game Player now plays GTA San Andreas in the browser through **OpenSA**, an open-source,
-from-scratch RenderWare-compatible engine (TypeScript, three.js, Rapier, Vite) in its own repository,
-`https://github.com/Avatarchik/opensa` (AGPL-3.0).
+**Acceptance decision: NOT ACCEPTED as a gameplay PASS.** Real game files were not supplied, so real
+initialization, 3D world rendering, player spawn, movement, camera, touch controls and saving are
+**NOT TESTED**. What is verified below is the build, the menu, the local-folder gate, framing, the
+manifest configuration and the Gostown failure.
 
-## What was built and run
+## 1. OpenSA demo configuration
 
-| Project | Built | Ran | Notes |
-| --- | --- | --- | --- |
-| Avatarchik/opensa | yes — `npm install` + `npm run build` on FreeMilk | yes — its preview published and inspected in a phone viewport | the runtime that was chosen |
-| LakoMoor/openSA | no | no | C++/librw, not cloned |
-| bssth/opensamp | no | no | C++, not cloned |
-| openmultiplayer/open.mp | no | no | multiplayer server, not a renderer |
-| agrippa1994/SA-MP-WebSockets | no | no | networking only |
-| in0finite/SanAndreasUnity | no | no | no UNITY_LICENSE, so no WebGL build |
+**Runtime:** [OpenSA](https://github.com/Avatarchik/opensa) (AGPL-3.0, TypeScript, three.js, Rapier,
+Vite). Its own site, opensa.cc, says the project closed on 25 August 2026 and that the source code and the
+demo are no longer available; the GitHub repository and the clone still build and run.
 
-**Preview:** https://opensa-ipqs--preview.freemilk.app
+**Build — VERIFIED:** FreeMilk `publish_preview` built the repository (`npm install` + the
+package.json build script `tsc -b && vite build`) and published the preview at
+https://opensa-ipqs--preview.freemilk.app.
 
-## What actually worked (verified in the shared browser, phone viewport 430×932)
+**`VITE_STATIC_URL` — fixed in code but the hosted files are gone:**
 
-- The OpenSA menu rendered: its logo and wordmark, `RUN GOSTOWN PARADISE [WEB]` and
-  `RUN SAN ANDREAS [LOCAL ONLY]`, the GITHUB / BLOG / VIDEOS links and the disclaimer footer.
-- `RUN SAN ANDREAS [LOCAL ONLY]` opened the local-folder gate: the disclaimer and the
-  `CHOOSE GAME FOLDER` button rendered.
-- No script errors (no uncaught exceptions, no `console.error`).
-- Screenshots: [`opensa-menu-phone.jpg`](./opensa-menu-phone.jpg),
-  [`opensa-folder-gate-phone.jpg`](./opensa-folder-gate-phone.jpg).
+- The manifest URL was built as `${import.meta.env.VITE_STATIC_URL}/games/<game>-<version>/manifest.json`
+  and, with the variable unset, the browser asked for `/undefined/games/gostown-0.2.0/manifest.json`.
+  `apps/web/src/ui/shell/use-asset-boot.ts` and `apps/web/src/ui/canvas-host.tsx` in the opensa clone
+  now default the static base to `''` (no `/undefined/`).
+- The correct Gostown configuration per `deploy/README.md` is `static/games/gostown-0.2.0/manifest.json`,
+  built by `npm run build:game:gostown` from `game-src/gostown/` (not in the repository — no game files
+  are shipped; the deploy notes say the dev-only Gostown demo must not be uploaded to the public CDN), and
+  served from `VITE_STATIC_URL` (production: `https://<domain>/static`; local dev:
+  `http://localhost:3001`, `npm run serve:static`).
+- **Actual HTTP response from the old host — FAILED:** `https://opensa.cc/static/games/gostown-0.2.0/manifest.json`
+  returns HTTP 200, `content-type: text/html`, 6923 bytes of the opensa.cc "Project closed" page — not JSON.
+- **Actual HTTP response on the rebuilt preview — FAILED:** `https://opensa-ipqs--preview.freemilk.app/games/gostown-0.2.0/manifest.json`
+  returns HTTP 404, `content-type: text/plain`, body `Not found`. The Gostown flow shows
+  `Error: manifest fetch failed: 404` after about 14 s and never requests an asset zip.
+  Screenshot: [`opensa-gostown-manifest-404-after-14s.jpg`](./opensa-gostown-manifest-404-after-14s.jpg).
+- San Andreas (local) does not use `VITE_STATIC_URL`: its local loader reads the visitor's picked folder.
 
-## What did not work yet
+## 2. Local game-folder access
 
-- The fetch demo (`RUN GOSTOWN PARADISE [WEB]`) failed after the disclaimer:
-  `Error: manifest fetch failed: 404`. The asset base URL is not set in this build, so the request
-  went to `/undefined/games/gostown-0.2.0/manifest.json`. Screenshot:
-  [`opensa-gostown-manifest-404.jpg`](./opensa-gostown-manifest-404.jpg).
-- No real world area, player spawn or movement, camera/touch controls or in-world saving was
-  verified: the visitor's own legally owned GTA San Andreas folder was not supplied, so
-  `CHOOSE GAME FOLDER` was not tapped. No game file is committed or downloaded, and no synthetic
-  fixture is counted as gameplay.
+| Where | Result |
+| --- | --- |
+| Preview opened directly (standalone) | **VERIFIED** — the menu and the CHOOSE GAME FOLDER gate render |
+| Preview inside a same-origin iframe (400×800) | **VERIFIED** — loaded in under 8 s, painted the full menu; the native picker was not driven headlessly |
+| Framing headers | **VERIFIED** — the preview page has no `X-Frame-Options`, no CSP and no COOP; `fetch(location.href)` → 200 |
+| Desktop Chrome | Supported per Chrome's File System Access docs; **NOT TESTED** here |
+| Chrome on Android | Supported per Chrome's docs; **NOT TESTED** on a physical device |
+| iOS Safari | **UNSUPPORTED** — `window.showDirectoryPicker` is `undefined` in the preview browser (iPhone Safari UA) |
+| Brave | Behind a flag per Chrome's docs; **NOT TESTED** |
 
-## What entered AIGAMERIA
+AIGAMERIA's runtime keeps the "Open in a new tab" link as the standalone fallback, so a blocked iframe
+picker can be opened outside the frame. The runtime limitation text names Chrome on desktop and Chrome on
+Android and notes that iOS Safari and Brave lack the picker.
 
-- `apps/web/game-player/gta-sa-opensa.js` — the OpenSA runtime record for GTA San Andreas:
-  its launch URL, license, what was verified, its limitations and the folder hint; plus a small
-  localStorage record of the runtime that last ran (`aigameria.gta-sa.opensa.v1`).
-- `apps/web/game-player/runtime.js` — `gameRuntime()` returns the OpenSA runtime for GTA San
-  Andreas before the inner-runtime probe. Console TV frames the OpenSA build in its own frame,
-  shows the folder hint ("Run San Andreas [local only] → Choose game folder"), keeps
-  Open in a new tab, Pause, Fullscreen, Back and Esc, and records the runtime in
-  `data-runtime`.
-- `tests/playability/gta-sa-opensa-runtime.test.mjs` — negative and positive cases for the
-  runtime choice, the limitations, the runtime wiring and the saved session record.
-- `.github/workflows/gta-sa-fast-runtime-integration.yml` — parses the files and runs the tests
-  on the feature branch and keeps the log.
+## 3. Reproducible real-game test — NOT TESTED (no owned game files)
 
-## Release and legal notes
+No legally owned GTA San Andreas installation was available on this device or in CI, and no game file was
+uploaded or committed. The test procedure:
 
-- Branch `feat/gta-sa-fast-runtime-integration`, backed up at `backup/gta-sa-fast-runtime-before`;
-  `main` is untouched, nothing is merged or deployed.
-- OpenSA is AGPL-3.0: AIGAMERIA frames its build; it does not copy its code. A network service
-  that runs a modified OpenSA must offer its source.
-- OpenSA ships no game assets: the visitor supplies their own legally owned GTA San Andreas
-  folder, and the files are read locally in the browser (File System Access API), never uploaded.
-- The folder picker needs Chromium or Chrome on Android; no physical device was tested.
+1. In a Chromium browser (desktop Chrome or Chrome on Android), open the preview or the runtime in
+   AIGAMERIA's Console TV / its "Open in a new tab" link.
+2. Press `RUN SAN ANDREAS [LOCAL ONLY]`, press `CHOOSE GAME FOLDER` and select a legally owned GTA San
+   Andreas folder (files stay local; nothing is uploaded).
+3. Record a screenshot of the rendered 3D world, the player spawn, movement and camera, the touch overlay on
+   a physical Android device, and the DevTools network log; save/load if the build supports it.
+
+## 4. Evidence
+
+- Screenshots: [`opensa-preview-menu-phone.jpg`](./opensa-preview-menu-phone.jpg) (menu),
+  [`opensa-folder-gate-ios-safari.jpg`](./opensa-folder-gate-ios-safari.jpg) (folder gate),
+  [`opensa-gostown-manifest-404-after-14s.jpg`](./opensa-gostown-manifest-404-after-14s.jpg) (Gostown
+  failure), [`opensa-framed-inside-iframe.jpg`](./opensa-framed-inside-iframe.jpg) (framing test).
+- Browser: iPhone Safari-class UA, 430×932 phone viewport, secure context, 4 hardware threads;
+  `showDirectoryPicker` undefined; no uncaught script errors.
+- Network: preview `GET /games/gostown-0.2.0/manifest.json` → 404 text/plain `Not found`; old host
+  `https://opensa.cc/static/games/gostown-0.2.0/manifest.json` → 200 text/html 6923 bytes "Project closed";
+  `GET /site.webmanifest` → 200 `application/manifest+json`.
+- Video: **NOT CAPTURED** — no video capture tool was available; it needs the real game running.
+- CI (real, green): [run 50808991178 / job 156801932162](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50808991178/job/156801932162)
+  — 14 passed, 0 failed, log artifact `gta-sa-fast-runtime-evidence`.
+
+## 5. Performance (measured, not targets)
+
+- Menu: TTFB 1235 ms, DOMContentLoaded 1475 ms, load 1544 ms, first contentful paint 1535 ms; scripts
+  transferred 22 KB main + 61 KB jsx-runtime + 144 KB build-texture (+ small chunks), CSS 2 KB.
+- `performance.memory` is unavailable in this browser; no gameplay FPS was measured (no game ran).
+- Gostown fetch shows its 404 error card after about 14 s.
+- Mobile bottlenecks: iOS Safari lacks the folder picker; the fetch demo's chunks are not hosted here; no
+  physical Android or iPhone was tested.
+
+## 6. Integration
+
+- AIGAMERIA's Console TV integration is preserved: `gameRuntime()` still returns the OpenSA runtime for
+  GTA San Andreas, framed in the Console TV with Back, Pause, Fullscreen and the "Open in a new tab" link,
+  and records the runtime that last ran. Console TV itself is untouched.
+- OpenSA is framed, not copied (AGPL-3.0). `main` is untouched; nothing is merged or deployed. Backup:
+  `backup/gta-sa-fast-runtime-before`; work branch `feat/gta-sa-fast-runtime-integration` (pushed as
+  `feat/gta-sa-fast-runtime-integration-opensa`).
+
+## 7. Fastest next action
+
+Provide a legally owned GTA San Andreas folder and run the procedure above on desktop Chrome (or Chrome on
+Android). To fix the Gostown demo, host the built `static/games/gostown-0.2.0/` chunks at the configured
+`VITE_STATIC_URL`.
