@@ -75,7 +75,7 @@ const STRATEGIES = [
 ];
 
 test('OCR tuning: compare preprocessing on the real game screenshot', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-chrome', 'tuning runs once on desktop Chrome');
+  test.skip(testInfo.project.name === 'iphone-safari', 'tuning runs on the Chromium projects');
   test.setTimeout(300_000);
   const file = path.join(FIXTURES, 'walking-dead-dialogue.jpg');
   const reference = 'a neighbor her babysitter just some guy';
