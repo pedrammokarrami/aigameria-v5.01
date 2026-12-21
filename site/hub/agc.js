@@ -20,9 +20,10 @@
   var SOCIAL = '/api/v1/social/rooms';
   var ARENA = '/api/v1/arena/matches';
   var CONSOLES = '/ai/console-catalog/catalog.json';
-  /* Game Sub is its own app in its own repository (petrosub-web), so its card
-     opens that page rather than a panel drawn in this repository. */
-  var GAME_SUB = 'https://pedrammokarrami.github.io/petrosub-web/';
+  /* Game Sub is served by Aigameria itself at /game-sub/ (the same page
+     petrosub, built in site/game-sub) and reaches the Aigameria backend over
+     the same origin; the card opens that page. */
+  var GAME_SUB = '/game-sub/';
   var FEED_MS = 60000;
   var AGAIN_MS = 20000;
 

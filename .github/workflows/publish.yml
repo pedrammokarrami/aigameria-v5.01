@@ -126,6 +126,41 @@ jobs:
           ssh_run "ls $T/index.html $T/js/account.js $T/level/index.html $T/social/index.html | wc -l"
           echo 'the hub, the account page, the level and the social page are served'
 
+      - name: The Game Sub page, inside Aigameria
+        run: |
+          set -euo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          send() {
+            base64 -w0 "$1" | ssh_run "mkdir -p '$3' && base64 -d > '$2'"
+          }
+          # Game Sub is this site's own page (site/game-sub): the same UI as
+          # petrosub, served at /game-sub/ on aigameria.com. It reaches this
+          # repository's own backend at /aigameria-ai/api/v1/ on the same
+          # origin for every translated line and voice, and the site's own game
+          # archive (/api/v1/games) for its game list: no public translation
+          # site is called by the page and no game title is hard-coded in it.
+          T=$TARGET
+          ssh_run "rm -rf $T/game-sub && mkdir -p $T/game-sub/src/subtitle"
+          send site/game-sub/index.html "$T/game-sub/index.html" "$T/game-sub"
+          send site/game-sub/styles.css "$T/game-sub/styles.css" "$T/game-sub"
+          send site/game-sub/sw.js "$T/game-sub/sw.js" "$T/game-sub"
+          send site/game-sub/manifest.webmanifest "$T/game-sub/manifest.webmanifest" "$T/game-sub"
+          send site/game-sub/version.json "$T/game-sub/version.json" "$T/game-sub"
+          send site/game-sub/favicon.png "$T/game-sub/favicon.png" "$T/game-sub"
+          send site/game-sub/apple-touch-icon.png "$T/game-sub/apple-touch-icon.png" "$T/game-sub"
+          for asset in site/game-sub/src/*.js; do
+            [ -f "$asset" ] || continue
+            send "$asset" "$T/game-sub/src/$(basename "$asset")" "$T/game-sub/src"
+          done
+          for asset in site/game-sub/src/subtitle/*.js; do
+            [ -f "$asset" ] || continue
+            send "$asset" "$T/game-sub/src/subtitle/$(basename "$asset")" "$T/game-sub/src/subtitle"
+          done
+          ssh_run "ls -l $T/game-sub/index.html $T/game-sub/src/main.js $T/game-sub/src/data.js | wc -l"
+          echo 'the Game Sub page is served at /game-sub/'
+
       - name: The AI core
         run: |
           set -euo pipefail
@@ -211,6 +246,11 @@ jobs:
           live "https://aigameria.com/level/index.html" 'three.min.js' 'the level is not served'
           live "https://aigameria.com/social/" 'id="dock"' 'the social page is not served'
           live "https://aigameria.com/ai/" 'src/main.js' 'the AI core is not served'
+          live "https://aigameria.com/game-sub/index.html" 'src/main.js' 'the Game Sub page is not served'
+          live "https://aigameria.com/game-sub/src/main.js" 'aigameria-ai/api/v1' 'the Game Sub page is not wired to the Aigameria backend'
+          live "https://aigameria.com/game-sub/src/data.js" '/api/v1/games' 'the Game Sub page does not read the game archive'
+          live "https://aigameria.com/js/agc.js" '/game-sub/' 'the hub does not open the Game Sub page'
+          live "https://aigameria.com/js/rooms.js" '/game-sub/' 'the hub room does not open the Game Sub page'
           curl -fsS -m 20 "https://aigameria.com/aigameria-ai/health" -o "$tmp/health"
           grep -q '"status":"ok"' "$tmp/health" \
             || { echo 'the coach is not answering through the site' >&2; exit 1; }

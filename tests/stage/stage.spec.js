@@ -63,7 +63,7 @@ async function open(page) {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   try {
     await page.waitForFunction(
-      () => !!window.AIGAMERIA && !!window.AIGAMERIA.stage && !!window.AigameriaGameSub,
+      () => !!window.AIGAMERIA && !!window.AIGAMERIA.stage,
       null,
       { timeout: 15_000 }
     );
@@ -127,10 +127,7 @@ test.describe('the rooms', () => {
     await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('href', '/arena/');
     await expect(page.locator('.mod[data-app="console"]')).toHaveAttribute('href', '/ai/console-tv.html');
     await expect(page.locator('.mod[data-app="coach"]')).toHaveAttribute('href', '/coach/');
-    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute(
-      'href',
-      'https://pedrammokarrami.github.io/petrosub-web/'
-    );
+    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute('href', '/game-sub/');
     await expect(page.locator('.mod[data-app="search"]')).toHaveAttribute('data-world-search', '');
     await expect(page.locator('.mod[data-app="profile"]')).toHaveAttribute('data-ag-profile', '');
     // Games carries the live archive's own search and list
@@ -282,7 +279,7 @@ test.describe('the account', () => {
     await expect(page.locator('#ag-wrap')).toBeVisible();
   });
 
-  test('the profile room opens the account, and Game Sub links to its own app', async ({ page }) => {
+  test('the profile room opens the account, and Game Sub links to its own page', async ({ page }) => {
     await open(page);
     await signOut(page);
     await page.locator('.mod[data-app="profile"] .cta').click();
@@ -290,12 +287,9 @@ test.describe('the account', () => {
     await expect(page.locator('#ag-wrap')).toBeVisible();
 
     await open(page);
-    // Game Sub is its own page in its own repository: the room is a real link
+    // Game Sub is Aigameria's own page at /game-sub/: the room is a real link
     // to it, never a panel redrawn in this site.
-    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute(
-      'href',
-      'https://pedrammokarrami.github.io/petrosub-web/'
-    );
+    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute('href', '/game-sub/');
     await expect(page.locator('.mod[data-app="game-sub"]')).not.toHaveAttribute(
       'data-open-game-sub',
       ''
