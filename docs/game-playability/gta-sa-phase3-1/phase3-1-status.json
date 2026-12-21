@@ -59,10 +59,10 @@
       "reason": "no real map rendered, no character spawned, no screenshot or video of real gameplay"
     },
     "deviceValidation": {
-      "desktopChrome": "PASS (real installed Chrome 159.0.8154.58; runtime synthetic PASS; VFS bridge PASS)",
-      "desktopEdge": "PASS (real installed Edge 159.0.4402.55; runtime synthetic PASS job 156658214860; VFS bridge PASS)",
-      "androidChrome": "EMULATED_PROFILE_PASS (Pixel 7 profile, Chromium 161.0.8219.4); physical Android BLOCKED",
-      "iphoneSafari": "EMULATED_PROFILE_PASS (iPhone 13 profile, WebKit 27.2); physical iPhone BLOCKED"
+        "desktopChrome": "PASS (real installed Chrome channel 159.0.8154.58, pixels 61338, rendered red triangle visible in the screenshot), keyboard 6.3, pointer 0.448, save/load OK",
+        "desktopEdge": "PASS_AUTOMATED_VISUAL_UNPROVEN (real installed Edge channel 159.0.4402.55, job 156658214860 passed, pixels 1024000 = all pixels; screenshot is a white canvas with HUD 'models 0 loaded, 1 pending, drawn 0, 1 fps' — automated tests PASS but visual render in Edge is NOT_PROVEN)",
+        "androidChrome": "EMULATED_PROFILE_PASS (Pixel 7 profile, Chromium 161.0.8219.4, pixels 57519); physical Android BLOCKED",
+        "iphoneSafari": "EMULATED_PROFILE_PASS (iPhone 13 profile, WebKit 27.2, pixels 50462); physical iPhone BLOCKED"
     },
     "legalAudit": {
       "status": "AUDITED",
@@ -82,6 +82,7 @@
     "real asset mount: no legal GTA SA files supplied",
     "real runtime boot and real gameplay: depend on the mount",
     "physical Android and physical iPhone tests: not available; Pixel 7 and iPhone 13 are Playwright profiles only",
+    "Edge visual runtime: automated runtime check PASS but screenshot is a white canvas at 1 fps (models 0 loaded); visual render is NOT_PROVEN",
     "WebGL compatibility code compiled/tested in Unity: no licensed editor",
     "C# VFS bridge inside Loader/ArchiveManager: source written, not wired and not compiled"
   ],
