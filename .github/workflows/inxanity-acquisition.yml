@@ -22,7 +22,9 @@ on:
       - 'apps/web/game-library/platforms.js'
       - 'apps/web/game-library/play-status.js'
       - 'apps/web/console-store/**'
+      - 'apps/web/console-os/**'
       - 'apps/web/console-themes/console-kit.js'
+      - 'apps/web/game-player/runtime.js'
       - 'apps/web/console-tv.html'
       - 'scripts/inxanity-*.mjs'
       - 'tests/inxanity/**'
@@ -67,6 +69,14 @@ jobs:
           node --check /tmp/play-status.mjs
           cp apps/web/console-themes/console-kit.js /tmp/console-kit.mjs
           node --check /tmp/console-kit.mjs
+          cp apps/web/game-library/inner-verified.js /tmp/inner-verified.mjs
+          node --check /tmp/inner-verified.mjs
+          cp apps/web/game-player/runtime.js /tmp/game-runtime.mjs
+          node --check /tmp/game-runtime.mjs
+          for file in apps/web/console-os/playstation/ps2/ps2.js apps/web/console-os/playstation/psp/psp.js apps/web/console-os/playstation/ps1/ps1.js apps/web/console-os/nintendo/wii/wii.js apps/web/console-os/xbox/xbox360/xbox360.js; do
+            cp "$file" "/tmp/$(basename "$file" .js).mjs"
+            node --check "/tmp/$(basename "$file" .js).mjs"
+          done
           cp apps/web/game-library/inxanity/catalog-core.js /tmp/inxanity-catalog-core.mjs
           node --check /tmp/inxanity-catalog-core.mjs
           cp apps/web/game-library/inxanity-source.js /tmp/inxanity-source.mjs
