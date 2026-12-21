@@ -16,6 +16,7 @@
 import { coverFor } from './cover-art.js';
 import { genreLabel } from './genres.js';
 import { archivePlatformsOf } from './platforms.js';
+import { mergeInxanity } from './inxanity-source.js';
 
 export const ARCHIVE_REPO = 'https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive';
 export const ARCHIVE_BASE =
@@ -116,9 +117,13 @@ function writeStoredSnapshot(saved) {
   }
 }
 
+// Every archive answer passes through the INXANITY source first: the archive's
+// own games are kept and the INXANITY catalog of apps/web/game-library/inxanity
+// is merged into it (only new games, new source ports of matched games and
+// the real probe evidence are added; an archive error stays an error).
 function annotate(archive, source, stale, extra) {
   return {
-    ...archive,
+    ...mergeInxanity(archive),
     source,
     stale: Boolean(stale),
     ...(extra || {}),

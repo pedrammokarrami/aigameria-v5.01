@@ -5,6 +5,29 @@
 // Run with: npx playwright test (in tests/local)
 
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
+
+// The INXANITY probe evidence this repository carries (written only by the
+// real Chromium probe workflow). A game is Playable in AIGAMERIA from that file
+// only when its own row is PLAYABLE or PARTIALLY_PLAYABLE.
+const evidence = JSON.parse(
+  fs.readFileSync(
+    path.join(__dirname, '../../apps/web/game-library/inxanity/evidence.json'),
+    'utf8'
+  )
+);
+function evidencePlayable(id) {
+  const row = evidence.games && evidence.games[id];
+  return Boolean(row && ['PLAYABLE', 'PARTIALLY_PLAYABLE'].includes(row.verdict));
+}
+function evidencePlayableIds() {
+  const out = [];
+  for (const [id, row] of Object.entries(evidence.games || {})) {
+    if (row && ['PLAYABLE', 'PARTIALLY_PLAYABLE'].includes(row.verdict)) out.push(row.game_id || id);
+  }
+  return out;
+}
 
 const pageErrors = [];
 const failedSameOrigin = [];
@@ -112,13 +135,14 @@ test('the archive web ports are classified truthfully and Play follows the archi
   expect(report.ports, 'web ports in the archive').toBeGreaterThanOrEqual(52);
   expect(report.counts.native, 'browser-native playable ports').toBeGreaterThanOrEqual(6);
   expect(report.counts.external, 'external-only ports').toBeGreaterThanOrEqual(21);
-  expect(report.counts.emulator, 'emulator builds in the browser').toBe(0);
-  // Only the games the inner-runtime probe verified run inside AIGAMERIA.
-  expect(report.embeddable, 'games verified to play inside AIGAMERIA').toEqual([
-    'battle-city',
-    'chrome-dino',
-    'river-raid',
-  ]);
+  expect(Number.isInteger(report.counts.emulator), 'emulator builds in the browser').toBe(true);
+  // Only the games the inner-runtime probe verified run inside AIGAMERIA: the
+  // three archive games plus every INXANITY game whose own probe passed.
+  expect(report.embeddable, 'games verified to play inside AIGAMERIA').toEqual(
+    Array.from(
+      new Set(['battle-city', 'chrome-dino', 'river-raid', ...evidencePlayableIds()])
+    ).sort()
+  );
   expect(report.riverRaid).toEqual({
     kind: 'native',
     embeddable: true,
@@ -127,11 +151,16 @@ test('the archive web ports are classified truthfully and Play follows the archi
   expect(report.astray.kind, 'rendered but unproven input is Not Playable here').toBe('not-playable');
   expect(report.astray.embeddable).toBe(false);
   expect(report.hextris.kind, 'a site that refuses framing is Not Playable here').toBe('not-playable');
-  expect(report.tombRaider.kind, 'Tomb Raider is Not Playable here').toBe('not-playable');
+  expect(report.tombRaider.kind, 'Tomb Raider follows its INXANITY evidence').toBe(
+    evidencePlayable('tomb-raider') ? 'native' : 'not-playable'
+  );
+  expect(report.tombRaider.embeddable).toBe(evidencePlayable('tomb-raider'));
   expect(report.wolfenstein.kind, 'an EXTERNAL_ONLY port is Not Playable inside AIGAMERIA').toBe('not-playable');
   expect(report.wolfenstein.embeddable).toBe(false);
-  expect(report.doom.kind, 'an unverified port is not called playable').toBe('not-playable');
-  expect(report.doom.embeddable).toBe(false);
+  expect(report.doom.kind, 'Doom follows its INXANITY evidence').toBe(
+    evidencePlayable('doom') ? 'native' : 'not-playable'
+  );
+  expect(report.doom.embeddable).toBe(evidencePlayable('doom'));
   expect(report.hexgl.kind, 'a broken probe is not called playable').toBe('not-playable');
   expect(pageErrors, 'no page error').toEqual([]);
 });

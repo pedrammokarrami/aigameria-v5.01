@@ -9,8 +9,35 @@
 // Run with: npx playwright test catalog-campaign.local.spec.js (in tests/local)
 
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const ORIGIN = 'http://127.0.0.1:4173';
+
+// The console merges the INXANITY Games catalog into the archive answer: the
+// 48 archive games plus the 284 new INXANITY games, and the 38 archive
+// platforms plus the two INXANITY additions.
+const INXANITY_NEW_GAMES = 284;
+const ARCHIVE_GAMES_AFTER_MERGE = 48 + INXANITY_NEW_GAMES;
+
+// The INXANITY probe evidence written by the real Chromium probe workflow.
+const evidence = JSON.parse(
+  fs.readFileSync(
+    path.join(__dirname, '../../apps/web/game-library/inxanity/evidence.json'),
+    'utf8'
+  )
+);
+function evidencePlayable(id) {
+  const row = evidence.games && evidence.games[id];
+  return Boolean(row && ['PLAYABLE', 'PARTIALLY_PLAYABLE'].includes(row.verdict));
+}
+function evidencePlayableIds() {
+  const out = [];
+  for (const [id, row] of Object.entries(evidence.games || {})) {
+    if (row && ['PLAYABLE', 'PARTIALLY_PLAYABLE'].includes(row.verdict)) out.push(row.game_id || id);
+  }
+  return out;
+}
 
 function watch(page, log) {
   const pageErrors = [];
@@ -88,7 +115,7 @@ test('Console TV reads the catalog snapshot over the network, not GitHub and not
   expect(archive.source, 'the catalog came from the snapshot').toBe('snapshot');
   expect(archive.stale, 'a fresh snapshot is not stale').toBe(false);
   expect(archive.platforms, 'archive platforms').toBeGreaterThanOrEqual(38);
-  expect(archive.games, 'archive games').toBe(48);
+  expect(archive.games, 'archive games after the INXANITY merge').toBe(ARCHIVE_GAMES_AFTER_MERGE);
   expect(archive.sha256, 'the snapshot carries its sha256').toMatch(/^[0-9a-f]{64}$/);
   expect(errors, 'no page error').toEqual([]);
 });
@@ -182,7 +209,9 @@ test('a failed snapshot endpoint falls back to the last-known-good snapshot on t
   expect(state.error, 'the stale snapshot is used without an error screen').toBe('');
   expect(state.source, 'the catalog came from the device snapshot').toBe('local-snapshot');
   expect(state.stale, 'the device snapshot is marked stale').toBe(true);
-  expect(state.games, 'the device snapshot keeps the 48 archive games').toBe(48);
+  expect(state.games, 'the device snapshot keeps the 48 archive games and the 284 INXANITY games').toBe(
+    ARCHIVE_GAMES_AFTER_MERGE
+  );
   expect(secondLog.snapshot.length, 'the endpoint was called and answered 503').toBeGreaterThan(0);
   expect(secondLog.snapshot.every((one) => one.status === 503)).toBe(true);
   expect(secondLog.github, 'nothing was read from GitHub').toEqual([]);
@@ -226,14 +255,19 @@ test('a non-playable archive game is never shown as playable', async ({ page }) 
       halo: check('halo-combat-evolved'),
     };
   });
-  expect(report.playable, 'exactly the six probed archive games are playable').toEqual([
-    'a-dark-room',
-    'astray',
-    'battle-city',
-    'chrome-dino',
-    'hextris',
-    'river-raid',
-  ]);
+  expect(report.playable, 'the archive probed games plus the INXANITY probe passes are playable').toEqual(
+    Array.from(
+      new Set([
+        'a-dark-room',
+        'astray',
+        'battle-city',
+        'chrome-dino',
+        'hextris',
+        'river-raid',
+        ...evidencePlayableIds(),
+      ])
+    ).sort()
+  );
   expect(report.battleCity.playable, 'Battle City is probed playable').toBe(true);
   expect(report.zelda).toMatchObject({
     playable: false,
@@ -241,7 +275,9 @@ test('a non-playable archive game is never shown as playable', async ({ page }) 
     statusText: 'Needs the game files',
   });
   expect(report.zelda.launchUrl, 'a NEEDS_ASSETS game keeps its link but is not playable').not.toBe('');
-  expect(report.halo.playable, 'Halo needs assets and is not playable').toBe(false);
+  expect(report.halo.playable, 'Halo follows its INXANITY evidence').toBe(
+    evidencePlayable('halo-combat-evolved')
+  );
   expect(report.riverRaid.playable, 'River Raid is probed playable').toBe(true);
   expect(errors, 'no page error').toEqual([]);
 });

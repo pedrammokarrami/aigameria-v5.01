@@ -79,6 +79,9 @@ jobs:
           set -euo pipefail
           for file in \
             apps/web/game-library/archive-source.js \
+            apps/web/game-library/inxanity-source.js \
+            apps/web/game-library/inner-verified.js \
+            apps/web/game-library/inxanity/catalog-core.js \
             apps/web/game-library/platforms.js \
             apps/web/game-library/catalog-integrity.js \
             apps/web/game-library/genres.js \
@@ -99,7 +102,7 @@ jobs:
       - name: The 53 consoles, the stores and the game catalog
         run: |
           set +e
-          node --test tests/console-catalog.test.mjs > /tmp/catalog.tap 2>&1
+          node --test tests/console-catalog.test.mjs tests/inxanity.test.mjs > /tmp/catalog.tap 2>&1
           status=$?
           cat /tmp/catalog.tap
           echo '--- failing assertions ---'

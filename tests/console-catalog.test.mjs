@@ -23,6 +23,7 @@ import {
 import { ARCHIVE_PLATFORM_OF_CONSOLE, archivePlatformsOf } from '../apps/web/game-library/platforms.js';
 import { canonicalGames, catalogProblems, gamesOnConsole } from '../apps/web/game-library/catalog-integrity.js';
 import { brandTitleFor, storeKindFor, storeNameFor } from '../apps/web/game-library/store-adapter.js';
+import { buildInxanityCatalog } from '../apps/web/game-library/inxanity/catalog-core.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const web = join(root, 'apps/web');
@@ -34,6 +35,28 @@ const archive = buildArchive({
   playable: fixture('playable-games.json'),
   genres: fixture('genres.json'),
 });
+
+// The two platforms the INXANITY Games acquisition adds for its GameCube and
+// Wii ports: the wall's own handbook consoles map to them, so they are real
+// archive platforms the TV can reach.
+const inxSource = (file) =>
+  readFileSync(join(web, 'game-library/inxanity/source', file), 'utf8');
+const inxCatalog = buildInxanityCatalog({
+  snapshot: JSON.parse(inxSource('games.snapshot.json')),
+  categories: {
+    pc: inxSource('categories/pc.html'),
+    ps2: inxSource('categories/ps2.html'),
+    psp: inxSource('categories/psp.html'),
+    phone: inxSource('categories/phone.html'),
+    multiplayer: inxSource('categories/multiplayer.html'),
+  },
+  archive: {
+    platforms: fixture('platforms.json').platforms,
+    games: fixture('games.json').games,
+    genres: fixture('genres.json').genres,
+  },
+}).catalog;
+const inxPlatformIds = new Set(inxCatalog.platforms.map((platform) => platform.id));
 
 const catalogData = JSON.parse(readFileSync(join(web, 'console-catalog/catalog.json'), 'utf8'));
 const familyById = new Map(catalogData.families.map((family) => [family.id, family]));
@@ -67,7 +90,10 @@ test('the archive catalog holds no problems of its own', () => {
 
 test('the wall still holds its 53 consoles and every one maps to real archive platforms', (t) => {
   assert.equal(wallConsoles.length, 53);
-  const known = new Set(archive.platforms.map((platform) => platform.id));
+  const known = new Set([
+    ...archive.platforms.map((platform) => platform.id),
+    ...inxPlatformIds,
+  ]);
   for (const entry of wallConsoles) {
     for (const platform of archivePlatformsOf(entry)) {
       assert.ok(known.has(platform), `${entry.id} names ${platform}, which the archive lists`);
