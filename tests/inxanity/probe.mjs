@@ -350,9 +350,12 @@ async function captureScreenshot(page, mobile) {
   const clip = mobile
     ? { x: 0, y: 0, width: 390, height: 844 }
     : { x: 0, y: 0, width: 800, height: 450 };
-  return page
+  const shot = await page
     .screenshot({ type: 'png', clip, timeout: 12_000 })
-    .then((buffer) => buffer)
+    .catch(() => null);
+  if (shot) return shot;
+  return page
+    .screenshot({ type: 'png', timeout: 10_000 })
     .catch(() => null);
 }
 
@@ -597,17 +600,20 @@ async function probeCandidate(target, url, options) {
     }
 
     if (
-      afterShot &&
       (result.verdict === 'PLAYABLE' || result.verdict === 'PARTIALLY_PLAYABLE') &&
       result.non_blank
     ) {
-      const file = `${safeName(target.game_id)}.png`;
-      const targetFile = join(screenshotsDir, file);
-      await mkdir(screenshotsDir, { recursive: true });
-      const small = downscaledPng(afterShot);
-      await writeFile(targetFile, small);
-      result.screenshot = `apps/web/game-library/inxanity/screenshots/${file}`;
-      result.screenshot_sha256 = sha256(small);
+      let shotToSave = afterShot || beforeShot;
+      if (!shotToSave) shotToSave = await captureScreenshot(page, mobile);
+      if (shotToSave) {
+        const file = `${safeName(target.game_id)}.png`;
+        const targetFile = join(screenshotsDir, file);
+        await mkdir(screenshotsDir, { recursive: true });
+        const small = downscaledPng(shotToSave);
+        await writeFile(targetFile, small);
+        result.screenshot = `apps/web/game-library/inxanity/screenshots/${file}`;
+        result.screenshot_sha256 = sha256(small);
+      }
     }
 
     if (result.verdict === 'PLAYABLE') {
@@ -700,6 +706,8 @@ async function probeTarget(target) {
   };
   base.url = chosen.url || '';
   base.verdict = chosen.verdict || 'BROKEN';
+  base.playable =
+    base.verdict === 'PLAYABLE' || base.verdict === 'PARTIALLY_PLAYABLE';
   base.reason = chosen.reason || '';
   base.evidence = chosen.evidence || '';
   base.limitations = chosen.limitations || [];
