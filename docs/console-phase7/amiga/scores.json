@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.console-phase7.scores/1",
   "phase": 7,
-  "generated_at": "2026-12-21T08:52:59.634Z",
-  "commit": "f928e543c9e46d1627c6ba9a3eddbce2ff1e2897",
-  "run_id": "50762447949",
+  "generated_at": "2026-12-21T09:27:12.916Z",
+  "commit": "2c641cd52df543e59806cb909587a267376d3914",
+  "run_id": "50768794062",
   "console": "amiga",
   "name": "Commodore Amiga",
   "no_hand_typed_scores": true,
@@ -16,8 +16,8 @@
     "ok": true
   },
   "phase7": {
-    "status": "FAIL",
-    "acceptance_score": 9,
+    "status": "PASS",
+    "acceptance_score": 10,
     "acceptance_score_note": "Derived from the measured PASS/PARTIAL/FAIL criteria in this file; it is not a visual design score.",
     "criteria": {
       "phase6_regression_desktop": {
@@ -38,23 +38,23 @@
       },
       "honest_state_and_metadata": {
         "status": "PASS",
-        "note": "Expected system text, its real archive count and its own game titles matched in the rendered home."
+        "note": "Rendered home checks — expected system text: desktop=PASS, mobile=PASS; archive count equals the console's games: desktop=PASS, mobile=PASS; real archive metadata: desktop=PASS, mobile=PASS."
       },
       "store_library": {
         "status": "PASS",
-        "note": "The console Store opened with its own content and closed again."
+        "note": "The console Store opened with its own content and closed again (opens desktop=PASS, mobile=PASS; content desktop=PASS, mobile=PASS; closes desktop=PASS, mobile=PASS)."
       },
       "search": {
-        "status": "FAIL",
-        "note": "The shared search overlay opened, accepted input and closed."
+        "status": "PASS",
+        "note": "The shared search overlay opened, accepted input and closed (opens desktop=PASS, mobile=PASS; input desktop=PASS, mobile=PASS; closes desktop=PASS, mobile=PASS)."
       },
       "audio": {
         "status": "PASS",
-        "note": "The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues."
+        "note": "Sound manager loaded, unlocked on a real gesture and recorded real cue activity (manager desktop=PASS, mobile=PASS; cues desktop=PASS, mobile=PASS). Audible speaker output is not observable in headless Chromium."
       },
       "back_and_exit": {
         "status": "PASS",
-        "note": "Back returned to the wall and Esc returned from each launched game to the console home."
+        "note": "Back returned to the wall at both sizes (back to wall desktop=PASS, mobile=PASS)."
       },
       "game_execution": {
         "status": "PASS",
@@ -73,42 +73,40 @@
         "note": "Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status."
       },
       "gamepad_controller": {
-        "status": "PARTIAL",
-        "note": "Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.store-shell').first() to be visible\n    16 × locator resolved to hidden <div hidden=\"\" class=\"store-shell\"></div>\n"
+        "status": "PASS",
+        "note": "desktop: Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner). mobile: Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner). Gamepad input was injected as a synthetic standard pad through navigator.getGamepads; the CI runner has no physical pad, while pointer and keyboard input were exercised directly."
       },
       "no_page_errors": {
         "status": "PASS",
-        "note": "No console or page error was recorded in the desktop and mobile audits."
+        "note": "Page-origin console/page errors recorded: desktop=0, mobile=0. Console messages logged by an embedded external game page are listed separately under known limitations."
       }
     },
     "claimed_playable_games": [],
-    "criteria_passed": 13,
-    "criteria_partial": 1,
-    "criteria_failed": 1
+    "criteria_passed": 15,
+    "criteria_partial": 0,
+    "criteria_failed": 0
   },
   "known_limitations": [
-    "search: The shared search overlay opened, accepted input and closed.",
-    "gamepad_controller: Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.store-shell').first() to be visible\n    16 × locator resolved to hidden <div hidden=\"\" class=\"store-shell\"></div>\n",
-    "Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.store-shell').first() to be visible\n    16 × locator resolved to hidden <div hidden=\"\" class=\"store-shell\"></div>\n",
+    "Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner).",
     "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured."
   ],
   "ci_jobs": [
     {
-      "id": 156645809353,
+      "id": 156666042152,
       "name": "Phase 6 regression (amiga)",
       "status": "completed",
       "conclusion": "success",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50762447949/job/156645809353",
-      "started_at": "2026-12-21T08:43:39Z",
-      "completed_at": "2026-12-21T08:44:31Z"
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156666042152",
+      "started_at": "2026-12-21T09:20:55Z",
+      "completed_at": "2026-12-21T09:21:50Z"
     },
     {
-      "id": 156650344135,
+      "id": 156669530907,
       "name": "Phase 7 evidence and job links",
       "status": "in_progress",
       "conclusion": "",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50762447949/job/156650344135",
-      "started_at": "2026-12-21T08:52:30Z",
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156669530907",
+      "started_at": "2026-12-21T09:26:53Z",
       "completed_at": ""
     }
   ],
@@ -116,6 +114,8 @@
     "docs/console-phase7/amiga/REPORT.md",
     "docs/console-phase7/amiga/scores.json",
     "docs/console-phase7/amiga/runtime-audit.json",
+    "docs/console-phase7/amiga/runtime-audit-desktop.json",
+    "docs/console-phase7/amiga/runtime-audit-mobile.json",
     "docs/console-phase7/amiga/test-results/desktop.json",
     "docs/console-phase7/amiga/test-results/mobile.json",
     "docs/console-phase7/amiga/screenshots/"

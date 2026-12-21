@@ -1,17 +1,17 @@
 {
   "schema": "aigameria.console-phase7.console-runtime-audit/1",
   "phase": 7,
-  "generated_at": "2026-12-21T08:44:13.768Z",
-  "commit": "f928e543c9e46d1627c6ba9a3eddbce2ff1e2897",
-  "run_id": "50762447949",
+  "generated_at": "2026-12-21T09:26:40.821Z",
+  "commit": "2c641cd52df543e59806cb909587a267376d3914",
+  "run_id": "50768794062",
   "job": "runtime",
   "browser": "Chromium 161.0.8219.4",
   "console": "sega32x",
   "name": "Sega 32X",
   "gamepad": {
     "connected": true,
-    "pressed": false,
-    "note": "Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.store-shell').first() to be visible\n    16 × locator resolved to hidden <div hidden=\"\" class=\"store-shell\"></div>\n"
+    "pressed": true,
+    "note": "Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner)."
   },
   "independent": true,
   "viewports": {
@@ -31,9 +31,9 @@
         "store_opens": true,
         "store_has_content": true,
         "store_closes": true,
-        "search_opens": false,
-        "search_input": false,
-        "search_closes": false,
+        "search_opens": true,
+        "search_input": true,
+        "search_closes": true,
         "sound_manager_ready": true,
         "sound_cues_played": true,
         "back_returns_to_wall": true,
@@ -55,10 +55,10 @@
           "note": "SEGA\nLEGACY CATALOG\n\n✕\n\nCATALOG EMPTY\n\nNO SEGA 32X GAMES ARE ON THE AIGAMERIA SERVER YET"
         },
         "search": {
-          "opened": false,
-          "input": false,
-          "closed": false,
-          "note": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.env-sega32x').first().locator('[data-kit=\"search\"], [data-act=\"search\"], .env-search').first() to be visible\n"
+          "opened": true,
+          "input": true,
+          "closed": true,
+          "note": ""
         },
         "sound": {
           "present": true,
@@ -66,13 +66,14 @@
           "unlocked": true,
           "events": 10,
           "consoles": 53,
-          "playing": 0,
-          "recent": 16,
+          "playing": 1,
+          "recent": 19,
           "error": ""
         }
       },
       "games": [],
       "gameExecutions": [],
+      "externalConsoleMessages": [],
       "knownLimitations": [
         "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured."
       ],
@@ -80,11 +81,11 @@
       "evidence": [
         "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/sega32x/screenshots/sega32x-desktop-home.png"
       ],
-      "status": "FAIL",
+      "status": "PASS",
       "gamepad": {
         "connected": true,
-        "pressed": false,
-        "note": "Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.store-shell').first() to be visible\n    16 × locator resolved to hidden <div hidden=\"\" class=\"store-shell\"></div>\n"
+        "pressed": true,
+        "note": "Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner)."
       }
     },
     "mobile": {
@@ -103,9 +104,9 @@
         "store_opens": true,
         "store_has_content": true,
         "store_closes": true,
-        "search_opens": false,
-        "search_input": false,
-        "search_closes": false,
+        "search_opens": true,
+        "search_input": true,
+        "search_closes": true,
         "sound_manager_ready": true,
         "sound_cues_played": true,
         "back_returns_to_wall": true,
@@ -127,10 +128,10 @@
           "note": "SEGA\nLEGACY CATALOG\n\n✕\n\nCATALOG EMPTY\n\nNO SEGA 32X GAMES ARE ON THE AIGAMERIA SERVER YET"
         },
         "search": {
-          "opened": false,
-          "input": false,
-          "closed": false,
-          "note": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.env-sega32x').first().locator('[data-kit=\"search\"], [data-act=\"search\"], .env-search').first() to be visible\n"
+          "opened": true,
+          "input": true,
+          "closed": true,
+          "note": ""
         },
         "sound": {
           "present": true,
@@ -138,13 +139,14 @@
           "unlocked": true,
           "events": 10,
           "consoles": 53,
-          "playing": 0,
-          "recent": 18,
+          "playing": 1,
+          "recent": 20,
           "error": ""
         }
       },
       "games": [],
       "gameExecutions": [],
+      "externalConsoleMessages": [],
       "knownLimitations": [
         "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured."
       ],
@@ -152,11 +154,11 @@
       "evidence": [
         "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/sega32x/screenshots/sega32x-mobile-home.png"
       ],
-      "status": "FAIL",
+      "status": "PASS",
       "gamepad": {
         "connected": true,
-        "pressed": false,
-        "note": "Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.store-shell').first() to be visible\n    16 × locator resolved to hidden <div hidden=\"\" class=\"store-shell\"></div>\n"
+        "pressed": true,
+        "note": "Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner)."
       }
     }
   },

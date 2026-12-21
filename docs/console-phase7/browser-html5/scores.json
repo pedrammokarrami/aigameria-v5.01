@@ -1,16 +1,16 @@
 {
   "schema": "aigameria.console-phase7.scores/1",
   "phase": 7,
-  "generated_at": "2026-12-21T08:52:59.648Z",
-  "commit": "f928e543c9e46d1627c6ba9a3eddbce2ff1e2897",
-  "run_id": "50762447949",
+  "generated_at": "2026-12-21T09:27:12.941Z",
+  "commit": "2c641cd52df543e59806cb909587a267376d3914",
+  "run_id": "50768794062",
   "console": "browser-html5",
   "name": "Browser (HTML5) Native",
   "no_hand_typed_scores": true,
   "phase6": null,
   "phase7": {
-    "status": "FAIL",
-    "acceptance_score": 8,
+    "status": "PASS",
+    "acceptance_score": 10,
     "acceptance_score_note": "Derived from the measured PASS/PARTIAL/FAIL criteria in this file; it is not a visual design score.",
     "criteria": {
       "phase6_regression_desktop": {
@@ -31,7 +31,7 @@
       },
       "honest_state_and_metadata": {
         "status": "PASS",
-        "note": "Expected system text, its real archive count and its own game titles matched in the rendered home."
+        "note": "Rendered home checks — expected system text: desktop=PASS, mobile=PASS; archive count equals the console's games: desktop=PASS, mobile=PASS; real archive metadata: desktop=PASS, mobile=PASS."
       },
       "store_library": {
         "status": "NOT_APPLICABLE",
@@ -43,15 +43,15 @@
       },
       "audio": {
         "status": "PASS",
-        "note": "The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues."
+        "note": "Sound manager loaded, unlocked on a real gesture and recorded real cue activity (manager desktop=PASS, mobile=PASS; cues desktop=PASS, mobile=PASS). Audible speaker output is not observable in headless Chromium."
       },
       "back_and_exit": {
         "status": "PASS",
-        "note": "Back returned to the wall and Esc returned from each launched game to the console home."
+        "note": "Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=PASS, mobile=PASS; game exit checks are in game_execution)."
       },
       "game_execution": {
-        "status": "FAIL",
-        "note": "1 claimed playable game(s) were each launched, rendered and accepted real input."
+        "status": "PASS",
+        "note": "1 claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games."
       },
       "pause_resume": {
         "status": "PASS",
@@ -67,11 +67,11 @@
       },
       "gamepad_controller": {
         "status": "PASS",
-        "note": "Synthetic gamepad was read through navigator.getGamepads; the archive-only card has no own Store button for RB."
+        "note": "desktop: Synthetic gamepad was read through navigator.getGamepads; the archive-only card has no own Store button for RB. mobile: Synthetic gamepad was read through navigator.getGamepads; the archive-only card has no own Store button for RB. Gamepad input was injected as a synthetic standard pad through navigator.getGamepads; the CI runner has no physical pad, while pointer and keyboard input were exercised directly."
       },
       "no_page_errors": {
-        "status": "FAIL",
-        "note": "No console or page error was recorded in the desktop and mobile audits."
+        "status": "PASS",
+        "note": "Page-origin console/page errors recorded: desktop=0, mobile=0. Console messages logged by an embedded external game page are listed separately under known limitations."
       }
     },
     "claimed_playable_games": [
@@ -79,33 +79,31 @@
         "id": "chrome-dino",
         "title": "Chrome Dino (T-Rex Runner)",
         "runtimeKind": "native",
-        "status": "FAIL",
-        "desktop": "FAIL",
+        "status": "PASS",
+        "desktop": "PASS",
         "mobile": "PASS",
         "launchUrl": "https://chromedino.com/",
         "assetRequirements": []
       }
     ],
-    "criteria_passed": 8,
+    "criteria_passed": 10,
     "criteria_partial": 0,
-    "criteria_failed": 2
+    "criteria_failed": 0
   },
   "known_limitations": [
-    "game_execution: 1 claimed playable game(s) were each launched, rendered and accepted real input.",
-    "no_page_errors: No console or page error was recorded in the desktop and mobile audits.",
     "Synthetic gamepad was read through navigator.getGamepads; the archive-only card has no own Store button for RB.",
     "This archive-only console has no environment module of its own; its store and per-console search are not present, so those checks are not applicable.",
     "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.",
-    "A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry."
+    "An embedded external game page logged 1 console message(s), recorded apart from this console's own page errors: console: Permissions policy violation: unload is not allowed in this document. (https://chromedino.com/js/jquery.min.js)"
   ],
   "ci_jobs": [
     {
-      "id": 156650344135,
+      "id": 156669530907,
       "name": "Phase 7 evidence and job links",
       "status": "in_progress",
       "conclusion": "",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50762447949/job/156650344135",
-      "started_at": "2026-12-21T08:52:30Z",
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156669530907",
+      "started_at": "2026-12-21T09:26:53Z",
       "completed_at": ""
     }
   ],
@@ -113,6 +111,8 @@
     "docs/console-phase7/browser-html5/REPORT.md",
     "docs/console-phase7/browser-html5/scores.json",
     "docs/console-phase7/browser-html5/runtime-audit.json",
+    "docs/console-phase7/browser-html5/runtime-audit-desktop.json",
+    "docs/console-phase7/browser-html5/runtime-audit-mobile.json",
     "docs/console-phase7/browser-html5/test-results/desktop.json",
     "docs/console-phase7/browser-html5/test-results/mobile.json",
     "docs/console-phase7/browser-html5/screenshots/"

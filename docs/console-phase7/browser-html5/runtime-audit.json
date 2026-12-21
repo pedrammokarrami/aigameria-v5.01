@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.console-phase7.console-runtime-audit/1",
   "phase": 7,
-  "generated_at": "2026-12-21T08:44:13.768Z",
-  "commit": "f928e543c9e46d1627c6ba9a3eddbce2ff1e2897",
-  "run_id": "50762447949",
+  "generated_at": "2026-12-21T09:26:40.826Z",
+  "commit": "2c641cd52df543e59806cb909587a267376d3914",
+  "run_id": "50768794062",
   "job": "runtime",
   "browser": "Chromium 161.0.8219.4",
   "console": "browser-html5",
@@ -37,7 +37,7 @@
         "sound_manager_ready": true,
         "sound_cues_played": true,
         "back_returns_to_wall": true,
-        "no_page_errors": false
+        "no_page_errors": true
       },
       "measurements": {
         "archive": {
@@ -197,7 +197,7 @@
             "frame_mounted": true,
             "frame_loaded": true,
             "rendered_picture": true,
-            "input_changed_picture": false,
+            "input_changed_picture": true,
             "pause_supported": true,
             "pause_held_picture": true,
             "exit_returned_home": true
@@ -206,13 +206,13 @@
             "before": {
               "width": 1256,
               "height": 651,
-              "bytes": 24544,
+              "bytes": 24475,
               "nonDarkShare": 0.9999,
               "meanLuma": 245.2,
               "colorBuckets": 226
             },
-            "inputChangedShare": 0.0019,
-            "pauseChangedShare": 0.0005
+            "inputChangedShare": 0.0018,
+            "pauseChangedShare": 0.0026
           },
           "errors": [],
           "evidence": [
@@ -223,21 +223,22 @@
             "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/browser-html5/screenshots/game-chrome-dino-desktop-after-pause.png",
             "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/games/chrome-dino/desktop/browser-html5-after-pause.png"
           ],
-          "status": "FAIL"
+          "status": "PASS"
         }
+      ],
+      "externalConsoleMessages": [
+        "console: Permissions policy violation: unload is not allowed in this document. (https://chromedino.com/js/jquery.min.js)"
       ],
       "knownLimitations": [
         "This archive-only console has no environment module of its own; its store and per-console search are not present, so those checks are not applicable.",
         "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.",
-        "A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry."
+        "An embedded external game page logged 1 console message(s), recorded apart from this console's own page errors: console: Permissions policy violation: unload is not allowed in this document. (https://chromedino.com/js/jquery.min.js)"
       ],
-      "errors": [
-        "console: Permissions policy violation: unload is not allowed in this document."
-      ],
+      "errors": [],
       "evidence": [
         "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/browser-html5/screenshots/browser-html5-desktop-home.png"
       ],
-      "status": "FAIL",
+      "status": "PASS",
       "gamepad": {
         "connected": true,
         "pressed": true,
@@ -266,7 +267,7 @@
         "sound_manager_ready": true,
         "sound_cues_played": true,
         "back_returns_to_wall": true,
-        "no_page_errors": false
+        "no_page_errors": true
       },
       "measurements": {
         "archive": {
@@ -435,13 +436,13 @@
             "before": {
               "width": 366,
               "height": 725,
-              "bytes": 23292,
+              "bytes": 23107,
               "nonDarkShare": 0.9997,
               "meanLuma": 241.4,
-              "colorBuckets": 317
+              "colorBuckets": 316
             },
-            "inputChangedShare": 0.0057,
-            "pauseChangedShare": 0.0011
+            "inputChangedShare": 0.0056,
+            "pauseChangedShare": 0.0063
           },
           "errors": [],
           "evidence": [
@@ -455,17 +456,19 @@
           "status": "PASS"
         }
       ],
+      "externalConsoleMessages": [
+        "console: Permissions policy violation: unload is not allowed in this document. (https://chromedino.com/js/jquery.min.js)"
+      ],
       "knownLimitations": [
         "This archive-only console has no environment module of its own; its store and per-console search are not present, so those checks are not applicable.",
-        "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured."
+        "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.",
+        "An embedded external game page logged 1 console message(s), recorded apart from this console's own page errors: console: Permissions policy violation: unload is not allowed in this document. (https://chromedino.com/js/jquery.min.js)"
       ],
-      "errors": [
-        "console: Permissions policy violation: unload is not allowed in this document."
-      ],
+      "errors": [],
       "evidence": [
         "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/browser-html5/screenshots/browser-html5-mobile-home.png"
       ],
-      "status": "FAIL",
+      "status": "PASS",
       "gamepad": {
         "connected": true,
         "pressed": true,
@@ -476,6 +479,6 @@
   "knownLimitations": [
     "This archive-only console has no environment module of its own; its store and per-console search are not present, so those checks are not applicable.",
     "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.",
-    "A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry."
+    "An embedded external game page logged 1 console message(s), recorded apart from this console's own page errors: console: Permissions policy violation: unload is not allowed in this document. (https://chromedino.com/js/jquery.min.js)"
   ]
 }
