@@ -266,7 +266,7 @@ async def translate_interface(req: TranslateStringsRequest) -> TranslateStringsR
     try:
         translations = await asyncio.wait_for(
             translate_strings(req.strings, target, services.router),
-            timeout=max(services.settings.request_timeout, 60.0),
+            timeout=max(services.settings.request_timeout, 120.0),
         )
     except asyncio.TimeoutError as exc:
         raise HTTPException(
