@@ -4,22 +4,73 @@ const path = require('node:path');
 const { FIXTURES, evidence, similarity, wordRecall, openPage } = require('./helpers');
 
 const STRATEGIES = [
-  { id: 'original', scale: 1 },
-  { id: 'x2', scale: 2 },
-  { id: 'x3', scale: 3 },
-  { id: 'x3-gray-c18', scale: 3, gray: true, contrast: 1.8 },
-  { id: 'x3-gray-c18-sharp', scale: 3, gray: true, contrast: 1.8, sharpen: true },
-  { id: 'x3-gray-otsu', scale: 3, gray: true, contrast: 1.4, threshold: true },
-  { id: 'x2-gray-c18-sharp', scale: 2, gray: true, contrast: 1.8, sharpen: true },
-  { id: 'crop-bottom-1280', crop: { sx: 0.05, sy: 0.45, sw: 0.9, sh: 0.55 }, targetWidth: 1280 },
-  { id: 'crop-dialogue-1280', crop: { sx: 0.12, sy: 0.48, sw: 0.76, sh: 0.45 }, targetWidth: 1280 },
+  { id: 'x3-gray-sharp-p3', scale: 3, gray: true, contrast: 1.8, sharpen: true, psm: 3 },
+  { id: 'x3-gray-sharp-p11', scale: 3, gray: true, contrast: 1.8, sharpen: true, psm: 11 },
+  { id: 'x4-gray-sharp-p3', scale: 4, gray: true, contrast: 1.8, sharpen: true, psm: 3 },
+  { id: 'x4-gray-sharp-p11', scale: 4, gray: true, contrast: 1.8, sharpen: true, psm: 11 },
+  { id: 'x6-gray-sharp-p11', scale: 6, gray: true, contrast: 1.8, sharpen: true, psm: 11 },
   {
-    id: 'crop-bottom-1280-gray-sharp',
-    crop: { sx: 0.05, sy: 0.45, sw: 0.9, sh: 0.55 },
+    id: 'crop-dialogue-1280-gray-sharp-p6',
+    crop: { sx: 0.28, sy: 0.58, sw: 0.5, sh: 0.36 },
     targetWidth: 1280,
     gray: true,
     contrast: 1.8,
     sharpen: true,
+    psm: 6,
+  },
+  {
+    id: 'crop-dialogue-1280-gray-sharp-p11',
+    crop: { sx: 0.28, sy: 0.58, sw: 0.5, sh: 0.36 },
+    targetWidth: 1280,
+    gray: true,
+    contrast: 1.8,
+    sharpen: true,
+    psm: 11,
+  },
+  {
+    id: 'crop-tight-1280-gray-sharp-p6',
+    crop: { sx: 0.36, sy: 0.58, sw: 0.42, sh: 0.36 },
+    targetWidth: 1280,
+    gray: true,
+    contrast: 1.8,
+    sharpen: true,
+    psm: 6,
+  },
+  {
+    id: 'crop-tight-1280-gray-sharp-p11',
+    crop: { sx: 0.36, sy: 0.58, sw: 0.42, sh: 0.36 },
+    targetWidth: 1280,
+    gray: true,
+    contrast: 1.8,
+    sharpen: true,
+    psm: 11,
+  },
+  {
+    id: 'crop-tight-1600-gray-sharp-p11',
+    crop: { sx: 0.36, sy: 0.58, sw: 0.42, sh: 0.36 },
+    targetWidth: 1600,
+    gray: true,
+    contrast: 1.8,
+    sharpen: true,
+    psm: 11,
+  },
+  {
+    id: 'crop-tight-1280-color-sharp-p11',
+    crop: { sx: 0.36, sy: 0.58, sw: 0.42, sh: 0.36 },
+    targetWidth: 1280,
+    contrast: 1.6,
+    sharpen: true,
+    psm: 11,
+  },
+  {
+    id: 'crop-tight-1280-gray-otsu-p6',
+    crop: { sx: 0.36, sy: 0.58, sw: 0.42, sh: 0.36 },
+    targetWidth: 1280,
+    gray: true,
+    contrast: 1.8,
+    sharpen: true,
+    threshold: true,
+    psm: 6,
   },
 ];
 
@@ -38,8 +89,9 @@ test('OCR tuning: compare preprocessing on the real game screenshot', async ({ p
   const started = Date.now();
   const raw = await page.evaluate(
     async ({ dataUrl, strategies }) => {
-      const { createOcrEngine } = await import('/game-sub/src/subtitle/ocr.js');
-      const engine = await createOcrEngine({ lang: 'eng' });
+      const module = await import('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.esm.min.js');
+      const createWorker = module.createWorker ?? module.default?.createWorker;
+      const worker = await createWorker('eng', 1);
       const image = await new Promise((resolve, reject) => {
         const node = new Image();
         node.onload = () => resolve(node);
@@ -156,7 +208,9 @@ test('OCR tuning: compare preprocessing on the real game screenshot', async ({ p
         let text = '';
         let error = null;
         try {
-          text = await engine.recognize(blob);
+          await worker.setParameters({ tessedit_pageseg_mode: String(strategy.psm || 3) });
+          const result = await worker.recognize(blob);
+          text = String(result?.data?.text ?? '');
         } catch (err) {
           error = String(err?.message || err);
         }
@@ -164,12 +218,13 @@ test('OCR tuning: compare preprocessing on the real game screenshot', async ({ p
           id: strategy.id,
           width: cw,
           height: ch,
+          psm: strategy.psm || 3,
           ms: Date.now() - then,
           text,
           error,
         });
       }
-      await engine.terminate();
+      await worker.terminate();
       return results;
     },
     {
