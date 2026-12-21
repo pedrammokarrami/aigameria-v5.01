@@ -230,9 +230,11 @@ export function readStructuredFrame(result, options = {}) {
   const lines = dedupe(mergeWrapped(keptLines.map((line) => line.text)), options);
   const cues = toCues(lines, options);
   const confidenceByText = new Map(keptLines.map((line) => [normalizeLine(line.text), line.confidence]));
+  const bboxByText = new Map(keptLines.map((line) => [normalizeLine(line.text), line.bbox || null]));
   for (const cue of cues) {
     const values = cue.lines.map((line) => confidenceByText.get(normalizeLine(line)) ?? 0);
     cue.confidence = values.length ? Math.round(Math.min(...values) * 10) / 10 : 0;
+    cue.bbox = cue.lines.map((line) => bboxByText.get(normalizeLine(line))).find(Boolean) || null;
     cue.uncertain = relaxed || cue.confidence < uncertainConfidence;
   }
   const diagnostics = { ...pass.diagnostics, relaxed, initialKept };

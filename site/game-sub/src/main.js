@@ -48,6 +48,8 @@ import { displaySupport, imageSupport } from './subtitle/capture.js';
 import { describeCapabilities } from './subtitle/capabilities.js';
 import { mountLive, mountDisplay, TEXT_LANGUAGES } from './subtitle/panel.js';
 import { contextualizeTranslation, translationContext } from './subtitle/translation.js';
+import { createCorrections } from './subtitle/corrections.js';
+import { createOutbox } from './subtitle/outbox.js';
 import { createMusic } from './sound.js';
 
 const KEY = 'petrosub.v3';
@@ -109,7 +111,8 @@ const PREF_DEFAULTS = {
   size: 'm',
   game: '',
   volume: 0.5,
-  sound: true
+  sound: true,
+  voiceInput: 'en'
 };
 /* The games the server's own archive holds; filled by loadGameList(), never
    written in this file. `ready` is false until the server has answered. */
@@ -161,7 +164,8 @@ function readStored() {
         ...PREF_DEFAULTS,
         ...(fresh.prefs || {}),
         ocr: pick(fresh.prefs?.ocr, TEXT_LANGUAGES.map((l) => l.id), PREF_DEFAULTS.ocr),
-        size: pick(fresh.prefs?.size, SIZES, PREF_DEFAULTS.size)
+        size: pick(fresh.prefs?.size, SIZES, PREF_DEFAULTS.size),
+        voiceInput: pick(fresh.prefs?.voiceInput, ['en', 'fa'], PREF_DEFAULTS.voiceInput)
       }
     };
   }
@@ -611,12 +615,22 @@ function startLive(action = null) {
       target: state.setup.target,
       subtitle: state.setup.subtitle,
       uiLang: state.setup.lang,
+      voiceInput: state.prefs.voiceInput,
+      sourceLanguage: OCR_ISO[state.prefs.ocr] || 'en',
       targetLabel: TARGETS.find((item) => item.id === state.setup.target)?.name || '',
       platform: PLATFORMS.find((item) => item.id === state.setup.platform)?.short || '',
       game: GAMES.find((item) => item.id === state.prefs.game)?.title || ''
     }),
     translate: (text, cue) => fetchTranslation(text, cue),
+    transcribe: (blob, language, signal) => transcribeVoice(blob, language, signal),
     speak: (text) => speakTranslated(text),
+    rememberCorrection: (source, text, context) => corrections.remember(source, text, context),
+    forgetCorrection: (source, context) => corrections.forget(source, context),
+    onPause: pauseSpeech,
+    onResume: resumeSpeech,
+    onStopVoice: cancelSpeech,
+    queueCount: () => outbox.count(),
+    queued: () => queueSnapshot.length,
     sheet,
     onSettings: () => openSettings(),
     onExit: () => endLive()
@@ -746,6 +760,13 @@ function settingsHtml() {
       ).join('')}</select>
     </div>
     <div class="set">
+      <span>${esc(t('setVoiceInput'))}</span>
+      <select data-set="voiceInput">
+        <option value="en"${state.prefs.voiceInput === 'en' ? ' selected' : ''}>${esc(t('voiceInputEn'))}</option>
+        <option value="fa"${state.prefs.voiceInput === 'fa' ? ' selected' : ''}>${esc(t('voiceInputFa'))}</option>
+      </select>
+    </div>
+    <div class="set">
       <span>${esc(t('setGame'))}</span>
       <input type="search" autocomplete="off" data-set="gameQuery" placeholder="${esc(t('gameSearchPh'))}" aria-label="${esc(t('gameSearch'))}" />
       <div id="set-games" data-query="">${gameListHtml('')}</div>
@@ -843,16 +864,42 @@ function backendError(status, body) {
  * backend itself (`POST /aigameria-ai/api/v1/translate`). The engine is the
  * backend's own name — no public translation site is called by this page.
  */
-async function fetchTranslation(text, cue = {}) {
-  const source = OCR_ISO[state.prefs.ocr] || 'en';
-  const target = state.setup.target || 'fa';
-  const game = GAMES.find((item) => item.id === state.prefs.game)?.title || '';
-  const context = translationContext({
-    game,
-    previous: cue.previous || '',
-    next: cue.next || '',
-    target
-  });
+const corrections = createCorrections();
+let queueSnapshot = [];
+const outbox = createOutbox({
+  send: async (item) => {
+    const saved = corrections.get(item.text, { sourceLang: item.source, target: item.target });
+    if (saved) {
+      return { text: saved.text, engine: 'aigameria', source: item.source, target: item.target, corrected: true };
+    }
+    const context = translationContext({
+      game: item.game,
+      previous: item.previous,
+      next: item.next,
+      target: item.target
+    });
+    return requestTranslation({
+      text: item.text,
+      source: item.source,
+      target: item.target,
+      context
+    });
+  },
+  onChange: (rows) => {
+    queueSnapshot = rows;
+    if (live) live.refresh();
+  }
+});
+
+async function flushOutbox() {
+  const results = await outbox.flush();
+  if (results.length) {
+    window.dispatchEvent(new CustomEvent('aigameria:recovered', { detail: results }));
+  }
+  return results;
+}
+
+async function requestTranslation({ text, source, target, context }) {
   let response;
   try {
     response = await fetch(subtitleUrl('/translate'), {
@@ -867,7 +914,7 @@ async function fetchTranslation(text, cue = {}) {
       })
     });
   } catch (error) {
-    throw new Error('service');
+    throw new Error(navigator.onLine === false ? 'offline' : 'service');
   }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw backendError(response.status, body);
@@ -875,7 +922,80 @@ async function fetchTranslation(text, cue = {}) {
   if (!translated) throw new Error('service');
   return {
     text: contextualizeTranslation(text, translated, context),
-    engine: String(body.engine || 'aigameria')
+    engine: String(body.engine || 'aigameria'),
+    source,
+    target
+  };
+}
+
+async function fetchTranslation(text, cue = {}) {
+  const source = String(cue.source || OCR_ISO[state.prefs.ocr] || 'en').toLowerCase();
+  const target = state.setup.target || 'fa';
+  const game = GAMES.find((item) => item.id === state.prefs.game)?.title || '';
+  const context = translationContext({
+    game,
+    previous: cue.previous || '',
+    next: cue.next || '',
+    target
+  });
+  const saved = corrections.get(text, { sourceLang: source, target });
+  if (saved) {
+    return {
+      text: saved.text,
+      engine: 'aigameria',
+      source,
+      sourceLang: source,
+      corrected: true,
+      queued: false
+    };
+  }
+  if (source === target) {
+    return { text, engine: 'aigameria', source, sourceLang: source, corrected: false, queued: false };
+  }
+  const request = { text, source, target, game: context.game, previous: context.previous, next: context.next };
+  if (navigator.onLine === false) {
+    outbox.queue(request);
+    throw new Error('queued');
+  }
+  try {
+    const answer = await requestTranslation({ ...request, context });
+    return { ...answer, sourceLang: source, corrected: false, queued: false };
+  } catch (error) {
+    if (error.message === 'offline' || error.message === 'service') {
+      outbox.queue(request);
+      throw new Error('queued');
+    }
+    throw error;
+  }
+}
+
+/** Records the microphone audio with the backend's own faster-whisper voice route. */
+async function transcribeVoice(blob, language = 'en', signal) {
+  const lang = language === 'fa' ? 'fa' : 'en';
+  let response;
+  try {
+    response = await fetch(`${subtitleUrl('/voice')}?lang=${encodeURIComponent(lang)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': blob.type || 'audio/webm', accept: 'application/json' },
+      body: blob,
+      signal
+    });
+  } catch (error) {
+    if (error?.name === 'AbortError') throw new Error('cancelled');
+    throw new Error(navigator.onLine === false ? 'offline' : 'service');
+  }
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    if (response.status === 422) throw new Error('empty');
+    if (response.status === 429) throw new Error('quota');
+    if (response.status === 400 || response.status === 403) throw new Error('blocked');
+    throw new Error('service');
+  }
+  const text = String(body.text || '').trim();
+  if (!text) throw new Error('empty');
+  return {
+    text,
+    language: String(body.language || lang).toLowerCase().startsWith('fa') ? 'fa' : 'en'
   };
 }
 
@@ -897,14 +1017,92 @@ async function loadInterface(language) {
   return adoptWords(language, body.translations);
 }
 
+const speech = {
+  audio: null,
+  utterance: null,
+  finish: null,
+  token: 0,
+  paused: false,
+  url: null
+};
+
+function cancelSpeech() {
+  speech.token += 1;
+  const finish = speech.finish;
+  speech.finish = null;
+  if (speech.audio) {
+    try {
+      speech.audio.pause();
+      speech.audio.src = '';
+    } catch (error) {
+      /* already stopped */
+    }
+    speech.audio = null;
+  }
+  if ('speechSynthesis' in window) {
+    try {
+      speechSynthesis.cancel();
+    } catch (error) {
+      /* no device voice */
+    }
+  }
+  if (speech.url) {
+    try {
+      URL.revokeObjectURL(speech.url);
+    } catch (error) {
+      /* already revoked */
+    }
+    speech.url = null;
+  }
+  speech.utterance = null;
+  speech.paused = false;
+  if (finish) finish(true);
+}
+
+function pauseSpeech() {
+  if (speech.audio) {
+    try {
+      speech.audio.pause();
+      speech.paused = true;
+    } catch (error) {
+      /* already stopped */
+    }
+  } else if ('speechSynthesis' in window && speechSynthesis.speaking) {
+    try {
+      speechSynthesis.pause();
+      speech.paused = true;
+    } catch (error) {
+      /* no device voice */
+    }
+  }
+}
+
+function resumeSpeech() {
+  if (!speech.paused) return;
+  speech.paused = false;
+  if (speech.audio) {
+    const played = speech.audio.play();
+    if (played && played.catch) played.catch(() => {});
+  } else if ('speechSynthesis' in window && speechSynthesis.paused) {
+    try {
+      speechSynthesis.resume();
+    } catch (error) {
+      /* no device voice */
+    }
+  }
+}
+
 /**
  * Plays the line with the backend's own voice: `POST /aigameria-ai/api/v1/say`
  * answers audio/mpeg in the target language. The device's own voice is the
  * fallback when the backend cannot play here, and when neither exists the
- * screen says so instead of reading the line silently.
+ * screen says so instead of reading the line silently. Playback can be paused,
+ * resumed and cancelled by the live controls.
  */
 async function speakFromBackend(text) {
   const target = state.setup.target || 'fa';
+  cancelSpeech();
+  const token = speech.token;
   const response = await fetch(subtitleUrl('/say'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -914,20 +1112,49 @@ async function speakFromBackend(text) {
       game: GAMES.find((item) => item.id === state.prefs.game)?.title || ''
     })
   });
+  if (token !== speech.token) return true;
   if (!response.ok) throw new Error('ttsFail');
   const type = response.headers.get('content-type') || '';
   if (!type.startsWith('audio/')) throw new Error('ttsFail');
   const url = URL.createObjectURL(await response.blob());
+  if (token !== speech.token) {
+    URL.revokeObjectURL(url);
+    return true;
+  }
   const audio = new Audio(url);
+  speech.audio = audio;
+  speech.url = url;
   try {
     await new Promise((resolve, reject) => {
-      audio.addEventListener('ended', resolve, { once: true });
-      audio.addEventListener('error', () => reject(new Error('ttsFail')), { once: true });
-      const played = audio.play();
-      if (played && played.catch) played.catch(() => reject(new Error('ttsFail')));
+      let settled = false;
+      const finish = (ok) => {
+        if (settled) return;
+        settled = true;
+        if (speech.audio === audio) {
+          speech.audio = null;
+          speech.finish = null;
+          speech.url = null;
+          try {
+            URL.revokeObjectURL(url);
+          } catch (error) {
+            /* already revoked */
+          }
+        }
+        if (ok) resolve(true);
+        else reject(new Error('ttsFail'));
+      };
+      speech.finish = finish;
+      audio.addEventListener('ended', () => finish(true), { once: true });
+      audio.addEventListener('error', () => finish(false), { once: true });
+      try {
+        const played = audio.play();
+        if (played && played.catch) played.catch(() => finish(false));
+      } catch (error) {
+        finish(false);
+      }
     });
   } finally {
-    URL.revokeObjectURL(url);
+    if (speech.audio === audio) speech.audio = null;
   }
   return true;
 }
@@ -947,6 +1174,7 @@ async function speakTranslated(text) {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.voice = voice;
   utterance.lang = voice.lang;
+  speech.utterance = utterance;
   speechSynthesis.cancel();
   speechSynthesis.speak(utterance);
 }
@@ -1068,6 +1296,9 @@ function bindEvents() {
       state.setup = applyChoice(state.setup, 'voice', event.target.value, env());
       persist();
       if (live) live.refresh();
+    } else if (field === 'voiceInput') {
+      state.prefs.voiceInput = pick(event.target.value, ['en', 'fa'], 'en');
+      persist();
     }
   });
 
@@ -1143,6 +1374,7 @@ function bindEvents() {
   window.addEventListener('online', () => {
     if (live) live.refresh();
     else paint();
+    flushOutbox().catch(() => {});
   });
   window.addEventListener('offline', () => {
     if (live) live.refresh();
@@ -1258,6 +1490,7 @@ function init() {
   loadGameList();
   // PETROSUB opens on the Max Payne 1 style main menu.
   paint();
+  if (navigator.onLine !== false) flushOutbox().catch(() => {});
 }
 
 init();

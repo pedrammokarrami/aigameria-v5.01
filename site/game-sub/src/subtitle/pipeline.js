@@ -95,6 +95,7 @@ export function createPipeline({
           error: null,
           confidence: cue.confidence ?? null,
           uncertain: Boolean(cue.uncertain),
+          bbox: cue.bbox || null,
           at: now(),
           ms: 0
         };

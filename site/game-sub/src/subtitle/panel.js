@@ -28,6 +28,7 @@ import {
   acceptsMirror
 } from './relay.js';
 import { createOcrEngine, OCR_LANGS } from './ocr.js';
+import { recordVoice, voiceSupport } from './voice.js';
 import { createSession, reduceSession, sessionSummary } from './session.js';
 
 const CODE_KEY = 'petrosub.sub';
@@ -96,7 +97,21 @@ function engineNote(item) {
  * `settings()` is read on every frame, so a change in the sheet applies at once
  * without reloading the page.
  */
-export function mountLive({ settings, translate, speak, sheet, onSettings, onExit }) {
+export function mountLive({
+  settings,
+  translate,
+  transcribe,
+  speak,
+  rememberCorrection,
+  forgetCorrection,
+  onPause,
+  onResume,
+  onStopVoice,
+  queueCount = () => 0,
+  sheet,
+  onSettings,
+  onExit
+}) {
   const ui = {
     code: loadCode(),
     capture: null,
@@ -107,12 +122,20 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     pending: '',
     picked: null,
     engine: null,
+    voice: {
+      state: 'idle',
+      handle: null,
+      controller: null,
+      timer: null,
+      token: 0,
+      support: voiceSupport()
+    },
     pipeline: createPipeline({
       read: async (blob) => {
         if (!ui.engine) throw new Error('ocrLoad');
         return ui.engine.recognize(blob);
       },
-      translate: (text) => translate(text)
+      translate: (text, cue) => translate(text, cue)
     }),
     items: [],
     seq: 0,
@@ -145,7 +168,9 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     controls: $('live-controls'),
     pause: $('live-pause'),
     history: $('live-history'),
-    display: $('live-display')
+    display: $('live-display'),
+    voice: $('live-voice'),
+    correct: $('live-correct')
   };
 
   /** One phase of the little session machine, so the status is never made up. */
@@ -156,12 +181,43 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
 
   function paintStatus() {
     const phase = ui.session.phase;
-    const state = ui.paused ? 'paused' : STATUS[phase] || 'ready';
+    const state =
+      navigator.onLine === false ? 'offline' : ui.paused ? 'paused' : STATUS[phase] || 'ready';
     el.status.dataset.state = state;
     el.status.textContent = t(`status${state.charAt(0).toUpperCase()}${state.slice(1)}`);
     el.share.textContent = t(ui.capture ? 'subStop' : 'subShare');
     el.pause.textContent = t(ui.paused ? 'liveResume' : 'livePause');
     el.pause.disabled = !ui.capture;
+    paintVoice();
+    paintCorrect();
+  }
+
+  function paintVoice() {
+    if (!el.voice) return;
+    const support = ui.voice.support || voiceSupport();
+    const state = ui.voice.state;
+    const key =
+      state === 'recording'
+        ? 'liveVoiceStop'
+        : state === 'sending'
+          ? 'liveVoiceCancel'
+          : support.ok
+            ? 'liveVoice'
+            : support.reason === 'secure'
+              ? 'voiceSecure'
+              : support.reason === 'recorder'
+                ? 'voiceRecorder'
+                : 'voiceUnsupported';
+    el.voice.dataset.voiceState = state;
+    el.voice.textContent = t(key);
+    el.voice.setAttribute('aria-label', t(key));
+    el.voice.disabled = state === 'idle' && !support.ok;
+    if (state === 'idle' && !support.ok) el.voice.title = t(key);
+    else el.voice.removeAttribute('title');
+  }
+
+  function paintCorrect() {
+    if (el.correct) el.correct.disabled = !ui.items.length;
   }
 
   function paintMeta() {
@@ -243,6 +299,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
       el.source.dir = 'auto';
     }
     el.prev.textContent = before ? before.target : '';
+    paintCorrect();
     if (!items.length) paintNotice(t('liveEmpty'));
     paintOverlay(items);
   }
@@ -508,6 +565,241 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     ui.timer = setTimeout(tick, 0);
   }
 
+  function voiceNotice(error) {
+    const key =
+      {
+        denied: 'voiceDenied',
+        missing: 'voiceMissing',
+        busy: 'voiceBusy',
+        recorder: 'voiceRecorder',
+        secure: 'voiceSecure',
+        api: 'voiceUnsupported',
+        unsupported: 'voiceUnsupported',
+        quota: 'trQuota',
+        blocked: 'trBlocked',
+        empty: 'voiceEmpty',
+        offline: 'trOffline',
+        service: 'trFail'
+      }[error?.message] || 'voiceFail';
+    return t(key);
+  }
+
+  function paintVoiceState(state) {
+    ui.voice.state = state;
+    paintVoice();
+  }
+
+  function cancelVoice() {
+    clearTimeout(ui.voice.timer);
+    ui.voice.timer = null;
+    ui.voice.token += 1;
+    if (ui.voice.handle) {
+      const handle = ui.voice.handle;
+      ui.voice.handle = null;
+      handle.cancel();
+    }
+    if (ui.voice.controller) {
+      ui.voice.controller.abort();
+      ui.voice.controller = null;
+    }
+    paintVoiceState('idle');
+  }
+
+  async function runVoiceText(text, language) {
+    const started = Date.now();
+    ui.seq += 1;
+    const item = {
+      id: ui.seq,
+      source: text,
+      target: '',
+      engine: '',
+      status: 'pending',
+      error: null,
+      confidence: null,
+      uncertain: false,
+      sourceLang: language || 'en',
+      at: Date.now(),
+      ms: 0
+    };
+    try {
+      const answer = await translate(text, { source: language || 'en' });
+      item.target = String(answer?.text || '');
+      item.engine = String(answer?.engine || '');
+      item.sourceLang = String(answer?.sourceLang || language || 'en');
+      item.corrected = Boolean(answer?.corrected);
+      item.status = item.target ? 'done' : 'empty';
+    } catch (error) {
+      item.status = 'error';
+      item.error = String(error?.message || 'translate');
+    }
+    item.ms = Date.now() - started;
+    ui.items = ui.items.concat(item).slice(-HISTORY_MAX);
+    paintLines(ui.items);
+    if (item.status === 'done') {
+      paintNotice('');
+      publish([item]);
+      speakLast([item]);
+      return;
+    }
+    const queued = item.error === 'queued' || item.error === 'offline';
+    paintNotice(
+      t(
+        queued
+          ? 'trQueued'
+          : item.error === 'quota'
+            ? 'trQuota'
+            : item.error === 'blocked'
+              ? 'trBlocked'
+              : item.status === 'empty'
+                ? 'trEmpty'
+                : 'trFail',
+        queued ? { n: Math.max(1, queueCount()) } : {}
+      ),
+      true
+    );
+  }
+
+  async function finishVoice() {
+    const handle = ui.voice.handle;
+    if (!handle) return;
+    ui.voice.handle = null;
+    clearTimeout(ui.voice.timer);
+    ui.voice.timer = null;
+    const token = ++ui.voice.token;
+    const controller = new AbortController();
+    ui.voice.controller = controller;
+    paintVoiceState('sending');
+    paintNotice(t('voiceWait'));
+    try {
+      const recorded = await handle.stop();
+      if (token !== ui.voice.token || ui.erased) return;
+      if (typeof transcribe !== 'function') throw new Error('unsupported');
+      const answer = await transcribe(recorded.blob, recorded.language, controller.signal);
+      if (token !== ui.voice.token) return;
+      const text = String(answer?.text || '').trim();
+      if (!text) throw new Error('empty');
+      await runVoiceText(text, answer?.language || recorded.language);
+    } catch (error) {
+      if (token !== ui.voice.token) return;
+      if (error?.name === 'AbortError' || error?.message === 'cancelled') {
+        paintNotice(t('voiceCancel'));
+        return;
+      }
+      paintNotice(voiceNotice(error), true);
+    } finally {
+      if (token === ui.voice.token) {
+        ui.voice.controller = null;
+        paintVoiceState('idle');
+      }
+    }
+  }
+
+  async function startVoice() {
+    const support = voiceSupport();
+    ui.voice.support = support;
+    if (!support.ok) {
+      paintVoice();
+      paintNotice(
+        t(support.reason === 'secure' ? 'voiceSecure' : support.reason === 'recorder' ? 'voiceRecorder' : 'voiceUnsupported'),
+        true
+      );
+      return;
+    }
+    const token = ++ui.voice.token;
+    try {
+      const handle = await recordVoice({ language: settings().voiceInput || 'en', maxMs: 15000 });
+      if (token !== ui.voice.token || ui.erased) {
+        handle.cancel();
+        return;
+      }
+      ui.voice.handle = handle;
+      paintVoiceState('recording');
+      paintNotice(t('voiceListening'));
+      clearTimeout(ui.voice.timer);
+      ui.voice.timer = setTimeout(() => {
+        if (ui.voice.state === 'recording') finishVoice();
+      }, 15000);
+    } catch (error) {
+      if (token !== ui.voice.token) return;
+      paintVoiceState('idle');
+      paintNotice(voiceNotice(error), true);
+    }
+  }
+
+  function toggleVoice() {
+    if (ui.voice.state === 'recording') {
+      finishVoice();
+      return;
+    }
+    if (ui.voice.state === 'sending') {
+      cancelVoice();
+      paintNotice(t('voiceCancel'));
+      return;
+    }
+    startVoice();
+  }
+
+  /**
+   * Lets the visitor correct the latest translated line. The correction is stored
+   * for this exact source/source-language/target and used for the same line next
+   * time; it never invents a backend answer for other text.
+   */
+  function openCorrect() {
+    const last = ui.items[ui.items.length - 1];
+    if (!last) {
+      paintNotice(t('correctEmpty'), true);
+      return;
+    }
+    const context = {
+      target: settings().target || 'fa',
+      sourceLang: last.sourceLang || settings().sourceLanguage || 'en'
+    };
+    sheet.open({
+      title: t('correctTitle'),
+      html: `<div class="set">
+          <span>${esc(t('correctSource'))}</span>
+          <p class="live__src" dir="auto">${esc(last.source)}</p>
+          <label class="set"><span>${esc(t('correctTarget'))}</span>
+            <textarea id="correct-input" rows="3" dir="auto">${esc(last.target || '')}</textarea>
+          </label>
+          <div class="row">
+            <button type="button" id="correct-save" class="btn primary">${esc(t('correctSave'))}</button>
+            <button type="button" id="correct-reset" class="btn ghost">${esc(t('correctReset'))}</button>
+          </div>
+          <p class="note" id="correct-note" role="status"></p>
+        </div>`,
+      after: (root) => {
+        const input = root.querySelector('#correct-input');
+        const note = root.querySelector('#correct-note');
+        const say = (text, error = false) => {
+          note.textContent = text;
+          note.classList.toggle('error', error);
+        };
+        root.querySelector('#correct-save')?.addEventListener('click', () => {
+          const value = input.value.trim();
+          if (!value) return say(t('correctEmpty'), true);
+          if (typeof rememberCorrection === 'function') rememberCorrection(last.source, value, context);
+          last.target = value;
+          last.engine = 'aigameria';
+          last.corrected = true;
+          last.uncertain = false;
+          last.status = 'done';
+          last.error = null;
+          paintLines(ui.items);
+          publish([last]);
+          say(t('correctSaved'));
+        });
+        root.querySelector('#correct-reset')?.addEventListener('click', () => {
+          if (typeof forgetCorrection === 'function') forgetCorrection(last.source, context);
+          last.corrected = false;
+          paintLines(ui.items);
+          say(t('correctResetDone'));
+        });
+        input.focus();
+      }
+    });
+  }
+
   function openHistory() {
     const rows = ui.items
       .slice()
@@ -665,17 +957,29 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
               target: result,
               engine: answer.engine,
               status: 'done',
+              sourceLang: answer.sourceLang || settings().sourceLanguage || 'en',
+              corrected: Boolean(answer.corrected),
+              queued: Boolean(answer.queued),
               at: Date.now(),
               ms: 0
             };
             ui.items = ui.items.concat(item).slice(-HISTORY_MAX);
             paintLines(ui.items);
-            paintNotice('');
+            paintNotice(answer.queued ? t('trQueued', { n: 1 }) : '');
             publish([item]);
           } catch (error) {
             say(
               t(
-                error.message === 'quota' ? 'trQuota' : error.message === 'blocked' ? 'trBlocked' : 'trFail'
+                error.message === 'queued' || error.message === 'offline'
+                  ? 'trQueued'
+                  : error.message === 'quota'
+                    ? 'trQuota'
+                    : error.message === 'blocked'
+                      ? 'trBlocked'
+                      : 'trFail',
+                error.message === 'queued' || error.message === 'offline'
+                  ? { n: Math.max(1, queueCount()) }
+                  : {}
               ),
               true
             );
@@ -711,6 +1015,8 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
 
   function stop() {
     ui.erased = true;
+    cancelVoice();
+    if (typeof onStopVoice === 'function') onStopVoice();
     clearTimeout(ui.timer);
     clearTimeout(ui.idleTimer);
     ui.timer = null;
@@ -770,10 +1076,21 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     await readFrame(blob);
   });
 
-  el.pause.addEventListener('click', () => (ui.paused ? resume() : pause()));
+  el.pause.addEventListener('click', () => {
+    if (ui.paused) {
+      resume();
+      if (typeof onResume === 'function') onResume();
+    } else {
+      if (ui.voice.state !== 'idle') cancelVoice();
+      pause();
+      if (typeof onPause === 'function') onPause();
+    }
+  });
   el.history.addEventListener('click', openHistory);
   el.display.addEventListener('click', openDisplay);
   el.settings.addEventListener('click', () => onSettings());
+  el.voice?.addEventListener('click', toggleVoice);
+  el.correct?.addEventListener('click', openCorrect);
   // A phone has no Escape: the back arrow leaves the live screen, one tap.
   el.exit.addEventListener('click', stop);
 
@@ -784,7 +1101,9 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
   window.addEventListener('offline', () => {
     clearTimeout(ui.timer);
     ui.timer = null;
-    paintNotice(t('trFail'), true);
+    if (ui.voice.state !== 'idle') cancelVoice();
+    const pending = queueCount();
+    paintNotice(pending ? t('trQueued', { n: pending }) : t('trFail'), true);
     el.status.dataset.state = 'offline';
     el.status.textContent = t('statusOffline');
   });
@@ -792,11 +1111,59 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     paintStatus();
     if (ui.capture && !ui.paused) resume();
   });
+  window.addEventListener('aigameria:recovered', (event) => {
+    const results = Array.isArray(event.detail) ? event.detail : [];
+    if (!results.length) return;
+    let added = [];
+    let recovered = 0;
+    for (const result of results) {
+      if (result.status !== 'done' || !result.answer) continue;
+      const target = String(result.answer.text || '').trim();
+      if (!target) continue;
+      const source = String(result.text || '').trim();
+      const existing = ui.items
+        .slice()
+        .reverse()
+        .find((item) => item.source === source && (item.status !== 'done' || item.corrected));
+      if (existing) {
+        existing.target = target;
+        existing.engine = String(result.answer.engine || '');
+        existing.status = 'done';
+        existing.error = null;
+        existing.uncertain = false;
+        added.push(existing);
+      } else {
+        ui.seq += 1;
+        const item = {
+          id: ui.seq,
+          source,
+          target,
+          engine: String(result.answer.engine || ''),
+          status: 'done',
+          error: null,
+          confidence: null,
+          uncertain: false,
+          sourceLang: result.source || 'en',
+          recovered: true,
+          at: Date.now(),
+          ms: 0
+        };
+        ui.items = ui.items.concat(item).slice(-HISTORY_MAX);
+        added.push(item);
+      }
+      recovered += 1;
+    }
+    if (!recovered) return;
+    paintLines(ui.items);
+    publish(added);
+    paintNotice(t('trRecovered', { n: recovered }));
+  });
 
   const support = displaySupport();
   el.title.textContent = t('liveNoPicture');
   el.hint.textContent = t('liveIdleHint');
   paintMeta();
+  paintVoice();
   paintLines([]);
   if (!support.ok) {
     el.status.dataset.state = 'unsupported';

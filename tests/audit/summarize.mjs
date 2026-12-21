@@ -128,3 +128,9 @@ const translationContext = evidence['translation-context'];
 if (translationContext) {
   console.log(`AUDIT_SUMMARY_TRANSLATION_CONTEXT ${JSON.stringify(translationContext)}`);
 }
+
+const p1 = Object.keys(evidence)
+  .filter((name) => ['voice-input', 'voice-output', 'outbox-recovery', 'translation-correction', 'p1-automated'].includes(name))
+  .sort()
+  .map((name) => evidence[name]);
+if (p1.length) console.log(`AUDIT_SUMMARY_P1 ${JSON.stringify(p1)}`);
