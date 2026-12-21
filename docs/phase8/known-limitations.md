@@ -14,10 +14,10 @@
 
 - **2048** (`2048`, wasm4, NOT_PLAYABLE): Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. No cartridge file is bundled: the official GitHub Pages build of each MIT cartridge is linked.
 - **A Dark Room** (`a-dark-room`, html5-native, PASS): Game audio initialisation is expected; audible output is not observable in headless Chromium. The game's own localStorage save is verified only as surviving a bridge Restart, inside its own origin.
-- **Chrome Dino (T-Rex Runner)** (`chrome-dino`, html5-native, PARTIAL): desktop: real input changed the game, but: a second input showed no continued progression | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit
-- **Sapper (WASM-4)** (`sapper-wasm4`, wasm4, NOT_PLAYABLE): desktop: no real input could be delivered to the game inside the frame | mobile: real input changed the game, but: a second input showed no continued progression
-- **Formula 1 (WASM-4)** (`formula-1-wasm4`, wasm4, PARTIAL): desktop: real input changed the game, but: a second input showed no continued progression | mobile: real input changed the game, but: a second input showed no continued progression
-- **Clumsy Bird** (`clumsy-bird`, melonjs, PARTIAL): Game audio initialisation is expected; audible output is not observable in headless Chromium. desktop: real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame
+- **Chrome Dino (T-Rex Runner)** (`chrome-dino`, html5-native, PASS): No extra limitation beyond the shared ones above.
+- **Sapper (WASM-4)** (`sapper-wasm4`, wasm4, NOT_PLAYABLE): desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input was delivered but neither the rendered picture nor the game DOM changed
+- **Formula 1 (WASM-4)** (`formula-1-wasm4`, wasm4, NOT_PLAYABLE): desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input was delivered but neither the rendered picture nor the game DOM changed
+- **Clumsy Bird** (`clumsy-bird`, melonjs, PARTIAL): Game audio initialisation is expected; audible output is not observable in headless Chromium. desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame
 - **Blockly Games: Maze** (`blockly-games-maze`, blockly-games, PASS): No extra limitation beyond the shared ones above.
 - **Hextris** (`hextris`, html5-native, NOT_PLAYABLE): Hextris is kept as a framing-block control: the Vault recorded its site refusing framing; if it renders and plays here it is measured, otherwise it is Not Playable. desktop: the hosted page refused to load in the frame (chrome-error://chromewebdata/) | mobile: the hosted page refused to load in the frame (chrome-error://chromewebdata/)
 - **HexGL** (`hexgl`, html5-native, NOT_PLAYABLE): Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The game is hosted on its own origin inside a cross-origin frame; the bridge cannot pause it, read its save slot directly, or inject trusted keys into it. Real keyboard, pointer and touch input are delivered by the browser to the focused frame.
@@ -31,7 +31,7 @@
 
 ## Measured run state
 
-- The browser run wrote its audit (run 50809829874, commit 0b61ed7dc68feab4fb3d20da65acd254d48f5fa7, browser Chromium 161.0.8219.4).
+- The browser run wrote its audit (run 50837930250, commit 8c263db9429fb1fa2d95b12d8444acfa196a2528, browser Chromium 161.0.8219.4).
 - Phase 7 regression: all 10 consoles and the runtime audit passed.
 - CI job list: read from this run.
 

@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.phase8.runtime-registry/1",
   "phase": 8,
-  "generated_at": "2026-12-21T13:27:16.389Z",
-  "commit": "0b61ed7dc68feab4fb3d20da65acd254d48f5fa7",
-  "run_id": "50809829874",
+  "generated_at": "2026-12-21T16:05:49.321Z",
+  "commit": "8c263db9429fb1fa2d95b12d8444acfa196a2528",
+  "run_id": "50837930250",
   "upstream": {
     "role": "The Universal Gaming Source Vault is the source reference for runtime metadata, licences and game records. Its verified vertical slice is the FCEUmm libretro core in a native Linux host with a generated homebrew NES test ROM; Phase 8 reuses this record and does not reimplement that core or bundle any ROM.",
     "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
@@ -79,8 +79,8 @@
         "status": "VERIFIED",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
-          "PASS": 1,
-          "PARTIAL": 1,
+          "PASS": 2,
+          "PARTIAL": 0,
           "BLOCKED": 0,
           "NOT_PLAYABLE": 0,
           "UNVERIFIED": 0
@@ -110,8 +110,8 @@
           },
           {
             "id": "chrome-dino",
-            "status": "PARTIAL",
-            "desktop": "PARTIAL",
+            "status": "PASS",
+            "desktop": "PASS",
             "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png",
@@ -128,10 +128,10 @@
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250",
           "runtime_job": {
-            "id": 156805121101,
-            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156805121101",
+            "id": 156902506778,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902506778",
             "conclusion": "success"
           }
         },
@@ -192,13 +192,13 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "PARTIAL",
+        "status": "NOT_PLAYABLE",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
           "PASS": 0,
-          "PARTIAL": 1,
+          "PARTIAL": 0,
           "BLOCKED": 0,
-          "NOT_PLAYABLE": 1,
+          "NOT_PLAYABLE": 2,
           "UNVERIFIED": 0
         },
         "tested_games": [
@@ -210,46 +210,40 @@
             "id": "sapper-wasm4",
             "status": "NOT_PLAYABLE",
             "desktop": "NOT_PLAYABLE",
-            "mobile": "PARTIAL",
+            "mobile": "NOT_PLAYABLE",
             "evidence": [
               "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png",
               "docs/phase8/real-game-validation/sapper-wasm4/desktop-before-input.png",
               "docs/phase8/real-game-validation/sapper-wasm4/desktop-after-input.png",
               "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png",
               "docs/phase8/real-game-validation/sapper-wasm4/mobile-before-input.png",
-              "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png",
-              "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-round2.png",
-              "docs/phase8/real-game-validation/sapper-wasm4/mobile-exit-console-tv.png"
+              "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png"
             ]
           },
           {
             "id": "formula-1-wasm4",
-            "status": "PARTIAL",
-            "desktop": "PARTIAL",
-            "mobile": "PARTIAL",
+            "status": "NOT_PLAYABLE",
+            "desktop": "NOT_PLAYABLE",
+            "mobile": "NOT_PLAYABLE",
             "evidence": [
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-round2.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/desktop-exit-console-tv.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/mobile-before-input.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-round2.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-exit-console-tv.png"
+              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png"
             ]
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250",
           "runtime_job": {
-            "id": 156805121101,
-            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156805121101",
+            "id": 156902506778,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902506778",
             "conclusion": "success"
           }
         },
-        "note": "Real playable input was measured, but at least one check stayed incomplete; see the game rows."
+        "note": "No game in this runtime family was measured playable in this run."
       }
     },
     {
@@ -337,10 +331,10 @@
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250",
           "runtime_job": {
-            "id": 156805121101,
-            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156805121101",
+            "id": 156902506778,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902506778",
             "conclusion": "success"
           }
         },
@@ -430,10 +424,10 @@
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250",
           "runtime_job": {
-            "id": 156805121101,
-            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156805121101",
+            "id": 156902506778,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902506778",
             "conclusion": "success"
           }
         },
@@ -448,7 +442,6 @@
       "blockly-games"
     ],
     "partial_families": [
-      "wasm4",
       "melonjs"
     ],
     "blocked_families": [],
