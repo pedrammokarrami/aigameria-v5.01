@@ -135,8 +135,12 @@ test('the two different games that share a slug or title keep their own records'
   assert.ok(tekken, 'the PS2 Tekken 5 is merged into the archive Tekken 5');
   const tekkenPorts = tekken.web_ports.map((port) => port.source_url);
   assert.ok(
-    !tekkenPorts.some((url) => /gamingretro\.online|tekkendr/i.test(url)),
+    !tekkenPorts.some((url) => /tekkendr|tekdarkres|tekken\.lauta\.site/i.test(url)),
     'the Dark Resurrection port is not attached to the PS2 Tekken 5'
+  );
+  assert.ok(
+    tekkenPorts.some((url) => /tekken5\.gamingretro\.online/i.test(url)),
+    'the PS2 Tekken 5 source port is attached to the archive Tekken 5'
   );
 });
 
