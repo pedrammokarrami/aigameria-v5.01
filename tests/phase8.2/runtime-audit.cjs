@@ -1084,6 +1084,16 @@ async function auditGame(context, viewport, candidate) {
     const frameShot = async () => frameEl.screenshot({ timeout: 25000 }).catch(() => null);
     const baseInfo = await readGameFrame(gameFrame, plan);
     const baseInstance = baseInfo && baseInfo.frameInstance ? baseInfo.frameInstance : '';
+    // The launcher's own page at this viewport. The game's own document inside
+    // the cross-origin frame is measured separately (its own scrollbars are the
+    // game's page, not AIGAMERIA's launcher or frame box).
+    const baseLauncher = await page.evaluate(() => ({
+      innerWidth: window.innerWidth,
+      innerHeight: window.innerHeight,
+      scrollWidth: document.documentElement.scrollWidth,
+      overflowX: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+    })).catch(() => null);
+    result.measurements.baseLauncher = baseLauncher;
     const shot0 = await frameShot();
     const picture = shot0 ? pictureStats(shot0) : null;
     result.measurements.picture = picture;
@@ -1652,6 +1662,7 @@ async function auditGame(context, viewport, candidate) {
       const frameBoxFits = Boolean(frameBoxNow && frameBoxNow.x >= -1 && frameBoxNow.y >= -1 && frameBoxNow.x + frameBoxNow.width <= launcherOverflow.innerWidth + 1 && frameBoxNow.y + frameBoxNow.height <= launcherOverflow.innerHeight + 1);
       const surfaceNow = frameOverflow && frameOverflow.surface ? frameOverflow.surface : null;
       result.measurements.overflow = {
+        baseLauncher,
         launcher: launcherOverflow,
         frameBox: frameBoxNow,
         frameBoxFits,
@@ -1664,7 +1675,7 @@ async function auditGame(context, viewport, candidate) {
           : null,
       };
       result.checks.overflow = Boolean(
-        baseInfo && typeof baseInfo.overflowX === 'number' && baseInfo.overflowX <= 1 &&
+        baseLauncher && baseLauncher.overflowX <= 1 &&
         launcherOverflow.overflowX <= 1 && launcherOverflow.exitVisible &&
         frameBoxFits && frameOverflow && !frameOverflow.error && surfaceNow
       );
