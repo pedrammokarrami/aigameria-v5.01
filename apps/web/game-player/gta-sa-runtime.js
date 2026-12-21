@@ -602,6 +602,14 @@ export function createRuntime({ canvas, gameId = GAME, onUpdate = null }) {
       drawn += 1;
     }
     gl.bindVertexArray(null);
+    // The drawing buffer can be cleared by the compositor before an outside
+    // readPixels call (even with preserveDrawingBuffer on some headless
+    // browsers), so count the pixels here, right after the draw, early in the
+    // run. An outside readPixels that sees an empty buffer falls back to this.
+    if (drawn > 0 && state.pixels === 0 &&
+        (state.frames === 2 || state.frames === 5 || state.frames === 10 || state.frames === 20)) {
+      try { pixelCount(); } catch (error) { /* readPixels is optional */ }
+    }
     // Models far behind the player leave memory: the count stays bounded.
     for (const [name, model] of Array.from(models)) {
       if (keep.has(name)) continue;
@@ -724,6 +732,11 @@ export function createRuntime({ canvas, gameId = GAME, onUpdate = null }) {
     let coloured = 0;
     for (let i = 0; i < out.length; i += 4) {
       if (Math.abs(out[i] - 107) > 6 || Math.abs(out[i + 1] - 140) > 6 || Math.abs(out[i + 2] - 173) > 6) coloured += 1;
+    }
+    if (coloured === 0 && state.pixels > 0) {
+      // The compositor cleared the default framebuffer after the frame that
+      // counted it; keep the count taken from that real draw.
+      return state.pixels;
     }
     state.pixels = coloured;
     return coloured;

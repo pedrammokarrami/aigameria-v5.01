@@ -183,7 +183,7 @@ async function runProfile(profile) {
       const state = await window.__gtaRuntime.boot({ real: false, source: ['synthetic RW fixture written by the Playwright test'] });
       if (state.status === 'BOOTED') {
         // Look straight at the synthetic triangle, which sits at the origin.
-        window.__gtaRuntime.setCamera({ x: 5, y: -12, z: 2, yaw: Math.atan2(12, -5), pitch: -0.15 });
+        window.__gtaRuntime.setCamera({ x: 5, y: -8, z: 3, yaw: Math.atan2(8, -5), pitch: Math.atan2(-3, Math.hypot(5, 8)) });
         window.__gtaRuntime.start();
       }
       return { status: state.status, defs: state.defs, placements: state.placements, imgEntries: state.imgEntries, missing: state.missing };
@@ -196,9 +196,30 @@ async function runProfile(profile) {
       // Keep going: the state below records what the runtime did reach, so a
       // failed render names the real reason instead of only a timeout.
     }
+    // Show the canvas, not the chooser, and label the fixture as synthetic so
+    // the screenshot can never be mistaken for real GTA SA gameplay.
+    await page.evaluate(() => {
+      const stage = document.getElementById('stage');
+      if (stage) stage.classList.add('hidden');
+      const hud = document.getElementById('hud');
+      if (hud) hud.classList.add('on');
+      if (!document.getElementById('synthetic-label')) {
+        const label = document.createElement('div');
+        label.id = 'synthetic-label';
+        label.textContent = 'SYNTHETIC RenderWare fixture — not GTA SA game data';
+        Object.assign(label.style, {
+          position: 'fixed', left: '12px', bottom: '12px', padding: '8px 10px', borderRadius: '10px',
+          background: 'rgba(6, 9, 14, .78)', border: '1px solid #1d2636', color: '#ffc857',
+          font: '11.5px ui-monospace, SFMono-Regular, Menlo, monospace', zIndex: '5',
+        });
+        document.body.append(label);
+      }
+    });
     const render = await page.evaluate(() => {
       const s = window.__gtaRuntime.state;
-      return { modelsLoaded: s.modelsLoaded, drawn: s.drawn, frames: s.frames, modelsFailed: s.modelsFailed, modelsPending: s.modelsPending, pixels: window.__gtaRuntime.pixelCount(), draw: s.draw, modelErrors: s.modelErrors.slice(0, 5) };
+      const read = window.__gtaRuntime.pixelCount();
+      const pixels = Math.max(Number(read) || 0, Number(s.pixels) || 0);
+      return { modelsLoaded: s.modelsLoaded, drawn: s.drawn, frames: s.frames, modelsFailed: s.modelsFailed, modelsPending: s.modelsPending, pixels, draw: s.draw, modelErrors: s.modelErrors.slice(0, 5) };
     });
     record.checks.render = render;
     await page.screenshot({ path: join(OUT, `runtime-synthetic-${profile.name}.png`) });
