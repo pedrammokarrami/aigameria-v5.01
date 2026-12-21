@@ -433,31 +433,109 @@ async function pressRunProgram(gameFrame, patterns) {
   return null;
 }
 
-// Clicks one of the WASM-4 web runtime's on-screen controls. They live in
-// the WASM4-VIRTUAL-GAMEPAD shadow root as div#dpad, div#action1 (X) and
-// div#action2 (Z); Playwright locators pierce open shadow roots.
-async function clickWasm4Button(gameFrame, selector, waitMs) {
+// The WASM-4 web runtime's virtual gamepad (WASM4-VIRTUAL-GAMEPAD shadow
+// root: div.dpad, div.action1 "X", div.action2 "Z") only reacts to touch
+// pointer events: its handler ignores every pointerType that is not "touch".
+// A touch pointerdown on the control, held for a moment, is a real press.
+async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs) {
   const deadline = Date.now() + (waitMs || 6000);
   while (Date.now() <= deadline) {
-    try {
-      const button = gameFrame.locator(selector).first();
-      if ((await button.count()) > 0 && await button.isVisible().catch(() => false)) {
-        await button.click({ timeout: 4000, force: true });
-        await button.evaluate((element) => {
-          try {
-            element.click();
-          } catch (error) {
-            /* the pointer click above may be enough */
+    const point = await gameFrame.evaluate((request) => {
+      const reach = (root) => {
+        const direct = root.querySelector(request.selector);
+        if (direct) return direct;
+        for (const node of root.querySelectorAll('*')) {
+          if (node.shadowRoot) {
+            const found = reach(node.shadowRoot);
+            if (found) return found;
           }
-        }).catch(() => {});
-        return { selector, clicked: true };
-      }
-    } catch (error) {
-      /* the shadow root may still be warming up; keep trying */
+        }
+        return null;
+      };
+      const node = reach(document);
+      if (!node) return null;
+      const rect = node.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      return {
+        x: Math.round(rect.x + rect.width / 2 + request.offsetX),
+        y: Math.round(rect.y + rect.height / 2 + request.offsetY),
+      };
+    }, { selector, offsetX: offsetX || 0, offsetY: offsetY || 0 }).catch(() => null);
+    if (point) {
+      const fire = (type) => gameFrame.evaluate((payload) => {
+        const options = {
+          pointerType: 'touch', pointerId: 71, isPrimary: true,
+          clientX: payload.x, clientY: payload.y, bubbles: true, cancelable: true, composed: true,
+        };
+        for (const target of [window, document]) {
+          try {
+            target.dispatchEvent(new PointerEvent(payload.type, options));
+          } catch (error) { /* the other target may still take it */ }
+        }
+      }, { x: point.x, y: point.y, type }).catch(() => {});
+      await fire('pointerdown');
+      await sleep(220);
+      await fire('pointerup');
+      return { selector, point, clicked: true };
     }
     await sleep(500);
   }
   return { selector, clicked: false };
+}
+
+async function clickWasm4Button(gameFrame, selector, waitMs) {
+  return touchWasm4Control(gameFrame, selector, 0, 0, waitMs);
+}
+
+async function tapWasm4Dpad(gameFrame, direction, waitMs) {
+  const offsets = { left: [-54, 0], right: [54, 0], up: [0, -54], down: [0, 54] };
+  const offset = offsets[direction] || [54, 0];
+  return touchWasm4Control(gameFrame, '.dpad', offset[0], offset[1], waitMs);
+}
+
+const KEY_INFO = {
+  Space: { code: 'Space', key: ' ', keyCode: 32 },
+  ArrowUp: { code: 'ArrowUp', key: 'ArrowUp', keyCode: 38 },
+  ArrowDown: { code: 'ArrowDown', key: 'ArrowDown', keyCode: 40 },
+  ArrowLeft: { code: 'ArrowLeft', key: 'ArrowLeft', keyCode: 37 },
+  ArrowRight: { code: 'ArrowRight', key: 'ArrowRight', keyCode: 39 },
+  Enter: { code: 'Enter', key: 'Enter', keyCode: 13 },
+  KeyZ: { code: 'KeyZ', key: 'z', keyCode: 90 },
+  KeyX: { code: 'KeyX', key: 'x', keyCode: 88 },
+};
+
+// Presses keys both with the browser keyboard and as synthetic KeyboardEvents
+// dispatched on the game frame's document and window, so a game whose listener
+// sits on its own document still receives them.
+async function dispatchKeys(gameFrame, page, keys, holdMs) {
+  const pressed = [];
+  for (const key of keys || []) {
+    const info = KEY_INFO[key] || { code: key, key: String(key), keyCode: 0 };
+    try {
+      if (gameFrame) {
+        await gameFrame.evaluate((k) => {
+          const options = { code: k.code, key: k.key, keyCode: k.keyCode, which: k.keyCode, bubbles: true, cancelable: true, composed: true };
+          for (const target of [window, document]) {
+            try { target.dispatchEvent(new KeyboardEvent('keydown', options)); } catch (error) { /* the other target may still take it */ }
+          }
+        }, info).catch(() => {});
+      }
+      await page.keyboard.press(key, { delay: holdMs || 120 }).catch(() => {});
+      await sleep(holdMs || 120);
+      if (gameFrame) {
+        await gameFrame.evaluate((k) => {
+          const options = { code: k.code, key: k.key, keyCode: k.keyCode, which: k.keyCode, bubbles: true, cancelable: true, composed: true };
+          for (const target of [document, window]) {
+            try { target.dispatchEvent(new KeyboardEvent('keyup', options)); } catch (error) { /* the other target may still take it */ }
+          }
+        }, info).catch(() => {});
+      }
+      pressed.push(key);
+    } catch (error) {
+      /* a refused key is simply not pressed */
+    }
+  }
+  return pressed;
 }
 
 async function pressKeys(page, keys, holdMs) {
@@ -691,8 +769,8 @@ async function auditGame(context, viewport, candidate) {
         await sleep(plan.settleMs || 900);
       } else if (plan.kind === 'wasm4') {
         round1.clicks = [];
-        for (const selector of plan.round1Selectors || ['#action2', '#action1']) {
-          round1.clicks.push(await clickWasm4Button(gameFrame, selector, 6000));
+        for (const selector of plan.round1Selectors || ['.action1']) {
+          round1.clicks.push(await clickWasm4Button(gameFrame, selector, 8000));
           await sleep(350);
         }
         await sleep(plan.settleMs || 800);
@@ -700,7 +778,7 @@ async function auditGame(context, viewport, candidate) {
         round1.focused = await clickCenterOf(gameFrame, frameEl);
         const keys = plan.round1Keys || plan.keys || ['Space', 'ArrowUp'];
         const half = plan.round1Keys ? keys.length : Math.max(1, Math.ceil(keys.length / 2));
-        round1.keys = await pressKeys(page, keys.slice(0, half), plan.holdMs || 120);
+        round1.keys = await dispatchKeys(gameFrame, page, keys.slice(0, half), plan.holdMs || 120);
         await sleep(plan.settleMs || 500);
       }
       const shotR1 = await frameShot();
@@ -739,8 +817,12 @@ async function auditGame(context, viewport, candidate) {
           await sleep(plan.settleMs || 900);
         } else if (plan.kind === 'wasm4') {
           round2.clicks = [];
-          for (const selector of plan.round2Selectors || ['#action1', '#action2']) {
+          for (const selector of plan.round2Selectors || ['.action1', '.action2']) {
             round2.clicks.push(await clickWasm4Button(gameFrame, selector, 4000));
+            await sleep(350);
+          }
+          for (const direction of plan.round2Dpad || []) {
+            round2.clicks.push(await tapWasm4Dpad(gameFrame, direction, 3000));
             await sleep(350);
           }
           await sleep(plan.settleMs || 800);
@@ -748,7 +830,7 @@ async function auditGame(context, viewport, candidate) {
           const keys = plan.keys || ['Space', 'ArrowUp'];
           const half = Math.max(1, Math.ceil(keys.length / 2));
           const rest = plan.round2Keys || (keys.slice(half).length ? keys.slice(half) : keys);
-          round2.keys = await pressKeys(page, rest, plan.holdMs || 120);
+          round2.keys = await dispatchKeys(gameFrame, page, rest, plan.holdMs || 120);
           await sleep(plan.settleMs || 500);
         }
         const shotR2 = await frameShot();
