@@ -29,33 +29,15 @@ Every playable game is reachable from at least one Console TV console and has it
 
 ## Playwright acceptance
 
-- Real tests: **21** · passed **18** · not passed **3**
-- Projects/viewports: desktop, iphone-13, pixel-7
+- Real tests: **3** · passed **2** · not passed **1**
+- Projects/viewports: desktop
 - Report: `tests/local/report/results.json`
 
 | project | test | status | duration (ms) |
 |---|---|---|---:|
-| desktop | every INXANITY game is in Console TV and every probed playable game embeds | passed | 945 |
-| pixel-7 | every INXANITY game is in Console TV and every probed playable game embeds | passed | 1439 |
-| iphone-13 | every INXANITY game is in Console TV and every probed playable game embeds | passed | 1042 |
-| desktop | Console TV plays PES 6 inside the PSP and returns to the console | passed | 7791 |
-| pixel-7 | Console TV plays PES 6 inside the PSP and returns to the console | passed | 7848 |
-| iphone-13 | Console TV plays PES 6 inside the PSP and returns to the console | passed | 7645 |
-| desktop | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | passed | 20420 |
-| pixel-7 | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | passed | 21762 |
-| iphone-13 | Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime | passed | 20741 |
-| desktop | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 35519 |
-| pixel-7 | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 35087 |
-| iphone-13 | Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA | failed | 35051 |
-| desktop | Console TV plays a probed PC game through the shared console kit | passed | 7438 |
-| pixel-7 | Console TV plays a probed PC game through the shared console kit | passed | 7857 |
-| iphone-13 | Console TV plays a probed PC game through the shared console kit | passed | 7467 |
-| desktop | UNAVAILABLE and BROKEN games show their real status and never claim Play | passed | 2435 |
-| pixel-7 | UNAVAILABLE and BROKEN games show their real status and never claim Play | passed | 2588 |
-| iphone-13 | UNAVAILABLE and BROKEN games show their real status and never claim Play | passed | 1960 |
-| desktop | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 7356 |
-| pixel-7 | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 7669 |
-| iphone-13 | with every external site blocked, the catalog, statuses and runtime Back still work | passed | 7180 |
+| desktop | Atari 2600 lists only its archive game and plays River Raid inside the TV | passed | 19603 |
+| desktop | the archive web ports are classified truthfully and Play follows the archive | failed | 495 |
+| desktop | search finds a real archive game and Play names how that game runs | passed | 919 |
 
 ## Archive validation, licence and security audits
 
