@@ -351,7 +351,9 @@ test.describe('the Game Sub page, live', () => {
     await page.locator('#sound').click();
     await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true');
     const beforeLive = await page.evaluate(() => window.__audio.closed);
-    await page.locator('[data-action="start"]').click();
+    // The keyboard opens the same door while the theme is playing.
+    await page.locator('[data-action="start"]').focus();
+    await page.keyboard.press('Enter');
     await expect(page.locator('#live')).toBeVisible();
     await page.locator('#live-exit').click();
     await expect(page.locator('.menu-item')).toHaveCount(7);
