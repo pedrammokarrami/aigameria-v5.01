@@ -116,14 +116,14 @@ async function openPspGame(page, title) {
   };
 }
 
-// Opens a game directly in Steam's own PC interface (the shared console kit):
-// its library row holds the game; the selected row opens its details and an
-// unselected row is selected first.
-async function openSteamGame(page, title) {
-  await openConsole(page, 'valve', 'steam');
+// Opens a game directly in the PC desktop's own interface (the shared console
+// kit): its library icons hold the games; the selected icon opens its details
+// and an unselected icon is selected first.
+async function openPcGame(page, title) {
+  await openConsole(page, 'pc', 'pcdesktop');
   const tile = page
-    .locator('#tvOs .steam-row')
-    .filter({ has: page.locator('strong', { hasText: exactText(title) }) })
+    .locator('#tvOs .pc-icon')
+    .filter({ has: page.locator('.pc-icon-label', { hasText: exactText(title) }) })
     .first();
   await expect(tile).toBeVisible({ timeout: 30_000 });
   await openTileDetails(page, tile, '.ck-details');
@@ -418,7 +418,7 @@ test('Console TV plays a probed PC game through the shared console kit', async (
   });
   expect(pcRow, 'a probed playable PC game exists').toBeTruthy();
   const title = titleFor(pcRow);
-  const detail = await openSteamGame(page, title);
+  const detail = await openPcGame(page, title);
   expect(detail.kind, `${title} opens the shared console kit`).toBe('ck');
   await expect(detail.details).toContainText('Playable in the browser');
   await expect(detail.play).toHaveText('Play');
