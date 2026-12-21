@@ -172,7 +172,7 @@ async function openGameDetail(page, title) {
     return {
       kind: 'collection',
       details: page.locator('#tvDetail'),
-      play: page.locator('#tvDetail [data-play]'),
+      play: page.locator('#tvDetail .tv-detail-actions button').first(),
     };
   }
   throw new Error(`unknown Console TV environment for ${title}`);
