@@ -19,7 +19,7 @@ import {
 } from '../../apps/web/game-player/gta-sa-opensa.js';
 import { gameRuntime } from '../../apps/web/game-player/runtime.js';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const runtimeSource = readFileSync(
   join(root, 'apps/web/game-player/runtime.js'),
   'utf8'
