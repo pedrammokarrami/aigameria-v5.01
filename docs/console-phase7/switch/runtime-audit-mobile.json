@@ -1,0 +1,72 @@
+{
+  "console": "switch",
+  "name": "Nintendo Switch",
+  "viewport": "mobile",
+  "viewportSize": {
+    "width": 390,
+    "height": 844
+  },
+  "checks": {
+    "console_home_mounted": true,
+    "honest_expected_text": true,
+    "archive_counts_match": true,
+    "real_metadata_shown": true,
+    "store_opens": true,
+    "store_has_content": true,
+    "store_closes": true,
+    "search_opens": false,
+    "search_input": false,
+    "search_closes": false,
+    "sound_manager_ready": true,
+    "sound_cues_played": true,
+    "back_returns_to_wall": true,
+    "no_page_errors": true
+  },
+  "measurements": {
+    "archive": {
+      "platforms": 38,
+      "games": 48,
+      "webPorts": 52,
+      "consoleGames": 0,
+      "archiveError": "",
+      "storeError": ""
+    },
+    "store": {
+      "opened": true,
+      "content": true,
+      "closed": true,
+      "note": "e\nShop\n\n✕\n\nThis shop is empty\n\nNo Nintendo Switch games are on the AIGAMERIA server yet."
+    },
+    "search": {
+      "opened": false,
+      "input": false,
+      "closed": false,
+      "note": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.env-switch').first().locator('[data-kit=\"search\"], [data-act=\"search\"], .env-search').first() to be visible\n"
+    },
+    "sound": {
+      "present": true,
+      "ready": true,
+      "unlocked": true,
+      "events": 10,
+      "consoles": 53,
+      "playing": 0,
+      "recent": 17,
+      "error": ""
+    }
+  },
+  "games": [],
+  "gameExecutions": [],
+  "knownLimitations": [
+    "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured."
+  ],
+  "errors": [],
+  "evidence": [
+    "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/switch/screenshots/switch-mobile-home.png"
+  ],
+  "status": "FAIL",
+  "gamepad": {
+    "connected": true,
+    "pressed": false,
+    "note": "Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.store-shell').first() to be visible\n    16 × locator resolved to hidden <div hidden=\"\" class=\"store-shell\"></div>\n"
+  }
+}

@@ -1,16 +1,16 @@
 {
   "schema": "aigameria.console-phase7.scores/1",
   "phase": 7,
-  "generated_at": "2026-12-21T08:42:55.748Z",
-  "commit": "cf564088e358e104b937d5e1f91af6d08d97b775",
-  "run_id": "50760570025",
+  "generated_at": "2026-12-21T08:52:59.648Z",
+  "commit": "f928e543c9e46d1627c6ba9a3eddbce2ff1e2897",
+  "run_id": "50762447949",
   "console": "browser-html5",
   "name": "Browser (HTML5) Native",
   "no_hand_typed_scores": true,
   "phase6": null,
   "phase7": {
     "status": "FAIL",
-    "acceptance_score": 3.5,
+    "acceptance_score": 8,
     "acceptance_score_note": "Derived from the measured PASS/PARTIAL/FAIL criteria in this file; it is not a visual design score.",
     "criteria": {
       "phase6_regression_desktop": {
@@ -26,11 +26,11 @@
         "note": "Archive-only card: no Phase 6 visual score or regression suite exists for it."
       },
       "console_home_mounted": {
-        "status": "FAIL",
-        "note": "No runtime audit was written for this console."
+        "status": "PASS",
+        "note": "Console TV opened the console home at desktop and mobile sizes."
       },
       "honest_state_and_metadata": {
-        "status": "FAIL",
+        "status": "PASS",
         "note": "Expected system text, its real archive count and its own game titles matched in the rendered home."
       },
       "store_library": {
@@ -42,60 +42,70 @@
         "note": "Archive-only console card has no per-console search."
       },
       "audio": {
-        "status": "FAIL",
+        "status": "PASS",
         "note": "The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues."
       },
       "back_and_exit": {
-        "status": "FAIL",
+        "status": "PASS",
         "note": "Back returned to the wall and Esc returned from each launched game to the console home."
       },
       "game_execution": {
-        "status": "PASS",
-        "note": "No game is claimed playable in AIGAMERIA on this console; the archive games on it are honestly shown as Not Playable."
+        "status": "FAIL",
+        "note": "1 claimed playable game(s) were each launched, rendered and accepted real input."
       },
       "pause_resume": {
         "status": "PASS",
-        "note": "No claimed playable game on this console; pause/resume is not applicable."
+        "note": "The Pause control was exercised; the frame after Resume was compared with the frame before Pause for each game."
       },
       "asset_vault": {
         "status": "PASS",
         "note": "No external game asset is required by the claimed playable builds; no unverified build is labeled playable."
       },
       "unverified_not_labeled_playable": {
-        "status": "FAIL",
+        "status": "PASS",
         "note": "Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status."
       },
       "gamepad_controller": {
-        "status": "PARTIAL",
-        "note": "No physical gamepad is attached to the CI runner; pointer and keyboard input were exercised, gamepad input was not measured in this pass."
+        "status": "PASS",
+        "note": "Synthetic gamepad was read through navigator.getGamepads; the archive-only card has no own Store button for RB."
       },
       "no_page_errors": {
         "status": "FAIL",
         "note": "No console or page error was recorded in the desktop and mobile audits."
       }
     },
-    "claimed_playable_games": [],
-    "criteria_passed": 3,
-    "criteria_partial": 1,
-    "criteria_failed": 6
+    "claimed_playable_games": [
+      {
+        "id": "chrome-dino",
+        "title": "Chrome Dino (T-Rex Runner)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "PASS",
+        "launchUrl": "https://chromedino.com/",
+        "assetRequirements": []
+      }
+    ],
+    "criteria_passed": 8,
+    "criteria_partial": 0,
+    "criteria_failed": 2
   },
   "known_limitations": [
-    "console_home_mounted: No runtime audit was written for this console.",
-    "honest_state_and_metadata: Expected system text, its real archive count and its own game titles matched in the rendered home.",
-    "audio: The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues.",
-    "back_and_exit: Back returned to the wall and Esc returned from each launched game to the console home.",
-    "unverified_not_labeled_playable: Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status.",
-    "gamepad_controller: No physical gamepad is attached to the CI runner; pointer and keyboard input were exercised, gamepad input was not measured in this pass.",
-    "no_page_errors: No console or page error was recorded in the desktop and mobile audits."
+    "game_execution: 1 claimed playable game(s) were each launched, rendered and accepted real input.",
+    "no_page_errors: No console or page error was recorded in the desktop and mobile audits.",
+    "Synthetic gamepad was read through navigator.getGamepads; the archive-only card has no own Store button for RB.",
+    "This archive-only console has no environment module of its own; its store and per-console search are not present, so those checks are not applicable.",
+    "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.",
+    "A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry."
   ],
   "ci_jobs": [
     {
-      "id": 156645056375,
+      "id": 156650344135,
       "name": "Phase 7 evidence and job links",
       "status": "in_progress",
       "conclusion": "",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50760570025/job/156645056375",
-      "started_at": "2026-12-21T08:42:22Z",
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50762447949/job/156650344135",
+      "started_at": "2026-12-21T08:52:30Z",
       "completed_at": ""
     }
   ],

@@ -1,6 +1,6 @@
 # Nintendo Switch — Phase 7 real console validation
 
-Generated: 2026-12-21T08:42:55.742Z · Commit: `cf564088e358e104b937d5e1f91af6d08d97b775` · Run: 50760570025 · Console status: **FAIL**
+Generated: 2026-12-21T08:52:59.641Z · Commit: `f928e543c9e46d1627c6ba9a3eddbce2ff1e2897` · Run: 50762447949 · Console status: **FAIL**
 
 Scope: this report is written from the real browser run of this branch. The Phase 6 screenshots, reports and stored references were preserved; no visual redesign was made in this pass.
 
@@ -11,18 +11,22 @@ Scope: this report is written from the real browser run of this branch. The Phas
 | phase6_regression_desktop | PASS | Phase 6 regression test passed |
 | phase6_regression_mobile | PASS | Phase 6 regression test passed |
 | phase6_quality_preserved | PASS | Phase 6 evidence and its screenshots are preserved; both regression viewports pass. |
-| console_home_mounted | FAIL | No runtime audit was written for this console. |
-| honest_state_and_metadata | FAIL | Expected system text, its real archive count and its own game titles matched in the rendered home. |
-| store_library | FAIL | The console Store opened with its own content and closed again. |
+| console_home_mounted | PASS | Console TV opened the console home at desktop and mobile sizes. |
+| honest_state_and_metadata | PASS | Expected system text, its real archive count and its own game titles matched in the rendered home. |
+| store_library | PASS | The console Store opened with its own content and closed again. |
 | search | FAIL | The shared search overlay opened, accepted input and closed. |
-| audio | FAIL | The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues. |
-| back_and_exit | FAIL | Back returned to the wall and Esc returned from each launched game to the console home. |
+| audio | PASS | The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues. |
+| back_and_exit | PASS | Back returned to the wall and Esc returned from each launched game to the console home. |
 | game_execution | PASS | No game is claimed playable in AIGAMERIA on this console; the archive games on it are honestly shown as Not Playable. |
 | pause_resume | PASS | No claimed playable game on this console; pause/resume is not applicable. |
 | asset_vault | PASS | No external game asset is required by the claimed playable builds; no unverified build is labeled playable. |
-| unverified_not_labeled_playable | FAIL | Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status. |
-| gamepad_controller | PARTIAL | No physical gamepad is attached to the CI runner; pointer and keyboard input were exercised, gamepad input was not measured in this pass. |
-| no_page_errors | FAIL | No console or page error was recorded in the desktop and mobile audits. |
+| unverified_not_labeled_playable | PASS | Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status. |
+| gamepad_controller | PARTIAL | Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator('.store-shell').first() to be visible
+    16 × locator resolved to hidden <div hidden="" class="store-shell"></div>
+ |
+| no_page_errors | PASS | No console or page error was recorded in the desktop and mobile audits. |
 
 ## Phase 6 baseline carried forward
 
@@ -38,24 +42,34 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 ## Real runtime checks
 
-- No runtime audit was written for this console.
+### desktop (1280×800)
+
+- Status: **FAIL**
+- Archive and console game counts: {"platforms":38,"games":48,"webPorts":52,"consoleGames":0,"archiveError":"","storeError":""}
+### mobile (390×844)
+
+- Status: **FAIL**
+- Archive and console game counts: {"platforms":38,"games":48,"webPorts":52,"consoleGames":0,"archiveError":"","storeError":""}
 
 ## Known limitations and remaining blockers
 
-- console_home_mounted: No runtime audit was written for this console.
-- honest_state_and_metadata: Expected system text, its real archive count and its own game titles matched in the rendered home.
-- store_library: The console Store opened with its own content and closed again.
 - search: The shared search overlay opened, accepted input and closed.
-- audio: The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues.
-- back_and_exit: Back returned to the wall and Esc returned from each launched game to the console home.
-- unverified_not_labeled_playable: Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status.
-- gamepad_controller: No physical gamepad is attached to the CI runner; pointer and keyboard input were exercised, gamepad input was not measured in this pass.
-- no_page_errors: No console or page error was recorded in the desktop and mobile audits.
+- gamepad_controller: Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator('.store-shell').first() to be visible
+    16 × locator resolved to hidden <div hidden="" class="store-shell"></div>
+
+- Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator('.store-shell').first() to be visible
+    16 × locator resolved to hidden <div hidden="" class="store-shell"></div>
+
+- Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.
 
 ## CI
 
-- [Phase 6 regression (switch)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50760570025/job/156638711222) — job id **156638711222** · completed / success · commit `cf564088e358e104b937d5e1f91af6d08d97b775`
-- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50760570025/job/156645056375) — job id **156645056375** · in_progress / pending · commit `cf564088e358e104b937d5e1f91af6d08d97b775`
+- [Phase 6 regression (switch)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50762447949/job/156645809397) — job id **156645809397** · completed / success · commit `f928e543c9e46d1627c6ba9a3eddbce2ff1e2897`
+- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50762447949/job/156650344135) — job id **156650344135** · in_progress / pending · commit `f928e543c9e46d1627c6ba9a3eddbce2ff1e2897`
 
 ## Evidence files
 

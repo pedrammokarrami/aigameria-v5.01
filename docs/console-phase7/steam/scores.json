@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.console-phase7.scores/1",
   "phase": 7,
-  "generated_at": "2026-12-21T08:42:55.744Z",
-  "commit": "cf564088e358e104b937d5e1f91af6d08d97b775",
-  "run_id": "50760570025",
+  "generated_at": "2026-12-21T08:52:59.643Z",
+  "commit": "f928e543c9e46d1627c6ba9a3eddbce2ff1e2897",
+  "run_id": "50762447949",
   "console": "steam",
   "name": "Steam Desktop",
   "no_hand_typed_scores": true,
@@ -17,7 +17,7 @@
   },
   "phase7": {
     "status": "FAIL",
-    "acceptance_score": 4.33,
+    "acceptance_score": 9,
     "acceptance_score_note": "Derived from the measured PASS/PARTIAL/FAIL criteria in this file; it is not a visual design score.",
     "criteria": {
       "phase6_regression_desktop": {
@@ -33,23 +33,23 @@
         "note": "Phase 6 evidence and its screenshots are preserved; both regression viewports pass."
       },
       "console_home_mounted": {
-        "status": "FAIL",
-        "note": "No runtime audit was written for this console."
+        "status": "PASS",
+        "note": "Console TV opened the console home at desktop and mobile sizes."
       },
       "honest_state_and_metadata": {
-        "status": "FAIL",
+        "status": "PASS",
         "note": "Expected system text, its real archive count and its own game titles matched in the rendered home."
       },
       "store_library": {
-        "status": "FAIL",
+        "status": "PASS",
         "note": "The console Store opened with its own content and closed again."
       },
       "search": {
-        "status": "FAIL",
+        "status": "PASS",
         "note": "The shared search overlay opened, accepted input and closed."
       },
       "audio": {
-        "status": "FAIL",
+        "status": "PASS",
         "note": "The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues."
       },
       "back_and_exit": {
@@ -69,51 +69,46 @@
         "note": "No external game asset is required by the claimed playable builds; no unverified build is labeled playable."
       },
       "unverified_not_labeled_playable": {
-        "status": "FAIL",
+        "status": "PASS",
         "note": "Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status."
       },
       "gamepad_controller": {
         "status": "PARTIAL",
-        "note": "No physical gamepad is attached to the CI runner; pointer and keyboard input were exercised, gamepad input was not measured in this pass."
+        "note": "Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.store-shell').first() to be visible\n    16 × locator resolved to hidden <div hidden=\"\" class=\"store-shell\"></div>\n"
       },
       "no_page_errors": {
-        "status": "FAIL",
+        "status": "PASS",
         "note": "No console or page error was recorded in the desktop and mobile audits."
       }
     },
     "claimed_playable_games": [],
-    "criteria_passed": 6,
+    "criteria_passed": 13,
     "criteria_partial": 1,
-    "criteria_failed": 8
+    "criteria_failed": 1
   },
   "known_limitations": [
-    "console_home_mounted: No runtime audit was written for this console.",
-    "honest_state_and_metadata: Expected system text, its real archive count and its own game titles matched in the rendered home.",
-    "store_library: The console Store opened with its own content and closed again.",
-    "search: The shared search overlay opened, accepted input and closed.",
-    "audio: The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues.",
     "back_and_exit: Back returned to the wall and Esc returned from each launched game to the console home.",
-    "unverified_not_labeled_playable: Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status.",
-    "gamepad_controller: No physical gamepad is attached to the CI runner; pointer and keyboard input were exercised, gamepad input was not measured in this pass.",
-    "no_page_errors: No console or page error was recorded in the desktop and mobile audits."
+    "gamepad_controller: Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.store-shell').first() to be visible\n    16 × locator resolved to hidden <div hidden=\"\" class=\"store-shell\"></div>\n",
+    "Synthetic gamepad check: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('.store-shell').first() to be visible\n    16 × locator resolved to hidden <div hidden=\"\" class=\"store-shell\"></div>\n",
+    "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured."
   ],
   "ci_jobs": [
     {
-      "id": 156638711237,
+      "id": 156645809187,
       "name": "Phase 6 regression (steam)",
       "status": "completed",
       "conclusion": "success",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50760570025/job/156638711237",
-      "started_at": "2026-12-21T08:30:03Z",
-      "completed_at": "2026-12-21T08:30:56Z"
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50762447949/job/156645809187",
+      "started_at": "2026-12-21T08:43:51Z",
+      "completed_at": "2026-12-21T08:45:15Z"
     },
     {
-      "id": 156645056375,
+      "id": 156650344135,
       "name": "Phase 7 evidence and job links",
       "status": "in_progress",
       "conclusion": "",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50760570025/job/156645056375",
-      "started_at": "2026-12-21T08:42:22Z",
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50762447949/job/156650344135",
+      "started_at": "2026-12-21T08:52:30Z",
       "completed_at": ""
     }
   ],
