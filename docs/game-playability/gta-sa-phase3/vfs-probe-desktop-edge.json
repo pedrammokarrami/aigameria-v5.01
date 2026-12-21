@@ -1,0 +1,131 @@
+{
+  "profile": "desktop-edge",
+  "label": "Microsoft Edge, desktop",
+  "engine": "chromium",
+  "channel": "msedge",
+  "emulated": false,
+  "note": "the installed Microsoft Edge channel on the desktop viewport",
+  "at": "2026-12-21T01:06:38.794Z",
+  "status": "FAIL",
+  "browserVersion": "159.0.4402.55",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "probe": {
+    "at": "2026-12-21T01:06:42.121Z",
+    "game": "grand-theft-auto-san-andreas-probe",
+    "chunkSize": 4194304,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "sources": {
+      "indexedDb": true,
+      "opfs": true
+    },
+    "rows": [
+      {
+        "name": "webgl-context",
+        "status": "PASS",
+        "detail": "webgl2 — WebGL 2.0 (OpenGL ES 3.0 Chromium) — ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "metrics": {
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (Microsoft)"
+        }
+      },
+      {
+        "name": "bridge-contract",
+        "status": "PASS",
+        "detail": "sources: idb, opfs; chunk 4194304 bytes",
+        "metrics": null
+      },
+      {
+        "name": "idb-sparse-put-512mb",
+        "status": "PASS",
+        "detail": "536870912 bytes, 128 chunks, 4 stored",
+        "metrics": {
+          "ms": 114,
+          "meta": {
+            "heapBytes": 19097219,
+            "limitBytes": 4395630592
+          }
+        }
+      },
+      {
+        "name": "idb-random-read-seeks",
+        "status": "PASS",
+        "detail": "magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes",
+        "metrics": {
+          "firstReadsAndRangeMs": 33,
+          "seekBytes": 2621440,
+          "chunksFetched": 51,
+          "largestFetch": 4194304,
+          "meta": {
+            "heapBytes": 65360131,
+            "limitBytes": 4395630592
+          }
+        }
+      },
+      {
+        "name": "idb-incomplete-file",
+        "status": "PASS",
+        "detail": "chunk 1 of a 16 MiB file is missing: E_INCOMPLETE",
+        "metrics": null
+      },
+      {
+        "name": "idb-errors-and-closed",
+        "status": "PASS",
+        "detail": "E_RANGE, E_CLOSED, E_NOT_FOUND and E_ACCESS are reported by code",
+        "metrics": null
+      },
+      {
+        "name": "opfs-large-write-and-read",
+        "status": "PASS",
+        "detail": "64 MiB written chunk by chunk in 97 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND",
+        "metrics": {
+          "writeMs": 97,
+          "readMs": 169,
+          "largestFetch": 4194304,
+          "meta": {
+            "heapBytes": 44259478,
+            "limitBytes": 4395630592
+          }
+        }
+      },
+      {
+        "name": "validate-magic",
+        "status": "FAIL",
+        "detail": "the wrong magic was accepted"
+      },
+      {
+        "name": "unity-vfs-adapter",
+        "status": "PASS",
+        "detail": "sync preloaded read, awaited read, close; save staged and committed in OPFS (8 bytes)",
+        "metrics": null
+      },
+      {
+        "name": "cleanup",
+        "status": "PASS",
+        "detail": "the synthetic IndexedDB files were removed",
+        "metrics": null
+      }
+    ],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "webgl": {
+      "ok": true,
+      "kind": "webgl2",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (Microsoft)"
+    },
+    "loadMs": 1462,
+    "readMs": 316,
+    "status": "FAIL"
+  },
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "screenshot": "vfs-probe-desktop-edge.png",
+  "reasons": [
+    "console errors: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "failed checks: validate-magic"
+  ],
+  "httpStatus": 200
+}
