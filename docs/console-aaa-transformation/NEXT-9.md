@@ -8,8 +8,8 @@
 - [x] MSX (`msx`) — completed: Authenticity 9.5/10, AAA 9.56/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/msx/REPORT.md`.
 - [x] NEC PC Engine (`pcengine`) — completed: Authenticity 10/10, AAA 9.89/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/pcengine/REPORT.md`.
 - [x] Nintendo Switch (`switch`) — completed: Authenticity 10/10, AAA 9.78/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/switch/REPORT.md`.
-- [ ] Steam Desktop (`steam`) — in progress.
-- [ ] Game Boy Color (`gbc`) — pending.
+- [x] Steam Desktop (`steam`) — completed: Authenticity 10/10, AAA 9.67/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/steam/REPORT.md`.
+- [ ] Game Boy Color (`gbc`) — in progress.
 - [ ] Mega Drive (`megadrive`) — pending.
 
 C64 is the only console implemented in this phase. This file records the
