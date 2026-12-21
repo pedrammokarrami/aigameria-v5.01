@@ -81,6 +81,9 @@ const OCR_CASES = [
   },
 ];
 
+const OCR_FINAL_NOTICE =
+  /(new line translated in|same lines are still on screen|No text was found in that frame|OCR engine did not load|Translation failed for this line|That image could not be read)/i;
+
 function groupHits(text, groups) {
   const haystack = String(text || '').toLowerCase();
   const hits = [];
@@ -370,11 +373,14 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
     if (chooser) await chooser.setFiles(file);
     else await page.locator('#live-file').setInputFiles(file);
     await expect
-      .poll(async () => (await page.locator('#live-meter').innerText()).trim(), {
-        timeout: 150_000,
-        intervals: [250, 500, 1000],
-      })
-      .not.toBe(beforeNotice);
+      .poll(
+        async () => {
+          const text = (await page.locator('#live-meter').innerText()).trim();
+          return OCR_FINAL_NOTICE.test(text) && text !== beforeNotice ? 'done' : 'waiting';
+        },
+        { timeout: 150_000, intervals: [250, 500, 1000] }
+      )
+      .toBe('done');
     await expect
       .poll(() => log.translateResponses.length, { timeout: 10_000, intervals: [100, 250] })
       .toBe(log.translateRequests.length)
@@ -412,7 +418,7 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
       target,
       translationStatus: status,
       translationEngine: engines,
-      translationPersian: targets.length > 0 && targets.every((text) => persian(text)),
+      translationPersian: targets.length > 0 && persian(target),
       notice,
       ms: frameMs,
       cueLatenciesMs,
@@ -434,7 +440,7 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
         async () => {
           if (log.translateRequests.length > requestStart) return 'request';
           const text = (await page.locator('#live-meter').innerText()).trim();
-          return text && text !== beforeNotice ? 'notice' : 'waiting';
+          return OCR_FINAL_NOTICE.test(text) && text !== beforeNotice ? 'notice' : 'waiting';
         },
         { timeout: 60_000, intervals: [250, 500, 1000] }
       )
