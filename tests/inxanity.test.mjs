@@ -128,7 +128,10 @@ test('the two different games that share a slug or title keep their own records'
   assert.equal(NEW_IDS.doom, 'doom-ii-multiplayer');
   const doom = catalog.games.find((game) => game.id === 'doom-ii-multiplayer');
   assert.ok(doom, 'DOOM II Multiplayer has its own archive game id');
-  assert.ok(doom.aliases.includes('doom'), 'the INXANITY doom slug stays an alias');
+  assert.ok(
+    !doom.aliases.includes('doom'),
+    'the archive Doom keeps its own id; the INXANITY doom slug is not copied as an alias'
+  );
   const dr = catalog.games.find((game) => game.id === 'tekken-5-dark-resurrection');
   assert.ok(dr, 'Tekken 5: Dark Resurrection has its own archive game id');
   const tekken = catalog.merges.find((merge) => merge.game_id === 'tekken-5');

@@ -347,7 +347,7 @@ lines.push('The full per-game JSON (URL, reason, evidence, mobile screenshot, re
 lines.push('');
 lines.push('## Limitations');
 lines.push('');
-lines.push('- A game that refuses framing (X-Frame-Options/CSP) is EXTERNAL_ONLY: it plays on its creator's own site and the Console TV shows its real status card instead of claiming Play inside the TV.');
+lines.push('- A game that refuses framing (X-Frame-Options/CSP) is EXTERNAL_ONLY: it plays on its own site and the Console TV shows its real status card instead of claiming Play inside the TV.');
 lines.push('- PARTIALLY_PLAYABLE means the frame rendered a real game surface but at least one probe check was limited (loading overlay, DOM page, input not changing the picture, blank picture, getGamepads permission policy in a nested frame, WebGPU/WASM limits); the limitation is recorded per game in `evidence.json` and shown in the details/runtime.');
 lines.push('- A game that needs the game files or a free account stays recorded as such; the console claims no play without the files/account.');
 lines.push('- No ROM, ISO, BIOS or game asset is stored; every licence is UNVERIFIED.');
