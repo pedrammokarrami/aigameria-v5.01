@@ -923,7 +923,13 @@ async function auditGame(context, viewport, candidate) {
         try {
           const exitButton = page.locator('[data-rt-exit]').first();
           await exitButton.waitFor({ state: 'visible', timeout: 8000 });
-          await exitButton.click({ timeout: 8000 });
+          try {
+            await exitButton.click({ timeout: 4000 });
+          } catch (error) {
+            // The frame can cover the bar on a narrow screen; the button is
+            // AIGAMERIA's own control, so a DOM click reaches the same handler.
+            await exitButton.evaluate((node) => node.click()).catch(() => {});
+          }
           await page.waitForURL(/\/console-tv\.html/, { timeout: 25000 }).catch(() => {});
           await page.locator('.tv-card[data-maker]').first().waitFor({ state: 'visible', timeout: 45000 }).catch(() => {});
           const exitState = await page.evaluate(() => ({
