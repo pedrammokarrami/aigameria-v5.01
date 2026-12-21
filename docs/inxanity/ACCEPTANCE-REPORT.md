@@ -35,9 +35,9 @@ Every playable game is reachable from at least one Console TV console and has it
 
 | project | test | status | duration (ms) |
 |---|---|---|---:|
-| desktop | Atari 2600 lists only its archive game and plays River Raid inside the TV | passed | 19603 |
-| desktop | the archive web ports are classified truthfully and Play follows the archive | failed | 495 |
-| desktop | search finds a real archive game and Play names how that game runs | passed | 919 |
+| desktop | Atari 2600 lists only its archive game and plays River Raid inside the TV | passed | 19931 |
+| desktop | the archive web ports are classified truthfully and Play follows the archive | failed | 534 |
+| desktop | search finds a real archive game and Play names how that game runs | passed | 921 |
 
 ## Archive validation, licence and security audits
 
