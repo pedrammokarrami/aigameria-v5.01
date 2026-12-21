@@ -57,6 +57,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Start with no stale evidence
+        run: rm -rf docs/game-playability/gta-sa-phase3
+
       - name: Everything parses
         run: |
           set -euo pipefail
@@ -123,6 +126,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Start with no stale evidence
+        run: rm -rf docs/game-playability/gta-sa-phase3
+
       - name: Install Playwright
         working-directory: tests/playability
         shell: bash
@@ -167,6 +173,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Start with no stale evidence
+        run: rm -rf docs/game-playability/gta-sa-phase3
 
       - name: Is a Unity licence supplied?
         id: licence

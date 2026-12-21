@@ -94,7 +94,7 @@ async function runProfile(name) {
   let browser = null;
   try {
     let browserType = profile.engine === 'webkit' ? webkit : chromium;
-    const options = { args: ['--no-sandbox', '--disable-dev-shm-usage'] };
+    const options = profile.engine === 'webkit' ? {} : { args: ['--no-sandbox', '--disable-dev-shm-usage'] };
     if (profile.channel) options.channel = profile.channel;
     browser = await browserType.launch(options);
     record.browserVersion = browser.version();
