@@ -51,13 +51,13 @@ test('repeat screenshot: the shot button stays visible and every image is proces
       continue;
     }
     if (!first) await expect(page.locator('#live')).toBeVisible();
-    const shotVisible = first ? await page.locator('#live-shot').isVisible() : await page.locator('#live-shot').isVisible();
     const before = (await page.locator('#live-meter').innerText()).trim();
     const startRequests = log.translateRequests.length;
     const chooserPromise = page.waitForEvent('filechooser', { timeout: 20_000 });
     if (first) await page.locator('[data-action="shot"]').click();
     else await page.locator('#live-shot').click();
     const chooser = await chooserPromise;
+    const shotVisible = await page.locator('#live-shot').isVisible();
     await chooser.setFiles(file);
     const requests = await waitDone(page, log, before, startRequests);
     rows.push({

@@ -52,7 +52,14 @@ function extractLines(data) {
     if (Array.isArray(node.blocks)) node.blocks.forEach(walk);
     if (Array.isArray(node.words) && !node.lines && typeof node.text === 'string') addLine(node);
   };
-  walk(data);
+  const roots = Array.isArray(data?.blocks) && data.blocks.length
+    ? data.blocks
+    : Array.isArray(data?.paragraphs) && data.paragraphs.length
+      ? data.paragraphs
+      : Array.isArray(data?.lines) && data.lines.length
+        ? data.lines
+        : [];
+  if (roots.length) walk(roots);
   if (!lines.length && Array.isArray(data?.lines)) data.lines.forEach(addLine);
   if (!lines.length && data?.text) {
     const fallback = String(data.text)

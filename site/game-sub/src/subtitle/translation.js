@@ -151,6 +151,17 @@ export function contextualizeTranslation(source, translated, context = {}) {
     text = text.replace(/کلید|سوئیچ/g, 'عوض کن');
   }
 
+  // Word order the keyless engines commonly invert for these short game orders.
+  if (/\bfire\s+at\s+(?:the\s+)?[^.!?]+/i.test(src)) {
+    text = text.replace(/^(?:شلیک|آتش)\s+در\s+(.+?)([.!؟]?)$/u, (match, target, end) => `به ${target} شلیک کن${end || '!'}`);
+  }
+  if (/\bshoot\s+(?:the\s+|a\s+|an\s+)?[^.!?]+/i.test(src)) {
+    text = text.replace(/^شلیک\s+به\s+(.+?)([.!؟]?)$/u, (match, target, end) => `به ${target} شلیک کن${end || '!'}`);
+  }
+  if (/\bcharge\s+(?:the\s+|a\s+|an\s+)?[^.!?]+/i.test(src)) {
+    text = text.replace(/^(.+?)\s+را\s+(?:شارژ|حمله)\s+کنید\s*([.!؟]?)$/u, (match, target, end) => `به ${target} حمله کنید${end || '!'}`);
+  }
+
   return normalizeGamingPunctuation(text);
 }
 

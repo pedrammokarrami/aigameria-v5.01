@@ -309,7 +309,10 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
       el.live.dataset.ocrConfidence = String(diagnostics.averageConfidence ?? 0);
       el.live.dataset.ocrKept = String(diagnostics.kept ?? 0);
       el.live.dataset.ocrDropped = String(diagnostics.dropped ?? diagnostics.lowConfidence ?? 0);
-      el.live.dataset.ocrDiagnostics = JSON.stringify(diagnostics).slice(0, 4000);
+      el.live.dataset.ocrDiagnostics = JSON.stringify({
+        ...diagnostics,
+        lines: (diagnostics.lines || []).slice(0, 24)
+      });
     } catch (error) {
       /* a dataset limit must never break the subtitles */
     }

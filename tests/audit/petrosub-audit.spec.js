@@ -264,13 +264,15 @@ test('type a line: real translations, order, names, latency and session history'
       body = null;
     }
     const sent = request.postDataJSON();
-    const target = String(body?.text || '');
-    await expect(page.locator('#type-line')).toHaveText(target);
+    const rawTarget = String(body?.text || '');
+    await expect(page.locator('#type-line')).toBeVisible();
+    const target = (await page.locator('#type-line').innerText()).trim();
     const hits = groupHits(target, item.groups);
     results.push({
       source: item.text,
       sent: sent.text,
       reference: item.reference,
+      rawTarget,
       target,
       referenceSimilarity: Math.round(similarity(item.reference, target) * 100),
       persian: persian(target),
@@ -640,8 +642,9 @@ test('display window mirrors a real translated line over BroadcastChannel', asyn
   await page.locator('#type-run').click();
   const response = await responsePromise;
   const body = await response.json();
-  const target = String(body.text || '');
-  await expect(popup.locator('#display-lines .sub-line').first()).toHaveText(target, { timeout: 20_000 });
+  const rawTarget = String(body.text || '');
+  await expect(popup.locator('#display-lines .sub-line').first()).toBeVisible({ timeout: 20_000 });
+  const target = (await popup.locator('#display-lines .sub-line').first().innerText()).trim();
   const shown = {
     source: (await popup.locator('#display-lines .sub-src').first().innerText()).trim(),
     target: (await popup.locator('#display-lines .sub-line').first().innerText()).trim(),

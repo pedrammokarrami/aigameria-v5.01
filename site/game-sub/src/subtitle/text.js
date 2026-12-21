@@ -149,7 +149,7 @@ export function readFrame(input, options = {}) {
  */
 export function readStructuredFrame(result, options = {}) {
   const minLineConfidence = Number.isFinite(Number(options.minLineConfidence)) ? Number(options.minLineConfidence) : 50;
-  const minWordConfidence = Number.isFinite(Number(options.minWordConfidence)) ? Number(options.minWordConfidence) : 25;
+  const minWordConfidence = Number.isFinite(Number(options.minWordConfidence)) ? Number(options.minWordConfidence) : 10;
   const uncertainConfidence = Number.isFinite(Number(options.uncertainConfidence))
     ? Number(options.uncertainConfidence)
     : 65;
