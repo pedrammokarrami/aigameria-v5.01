@@ -1,0 +1,167 @@
+name: gta sa runtime
+
+# AIGAMERIA — GTA San Andreas Phase 3: the clean-room WebGL2 runtime.
+#
+#   runtime  the runtime in a real browser: a SYNTHETIC RenderWare fixture
+#            written by the test (IMG + DFF + TXD + IDE + IPL) exercises the
+#            readers, the WebGL2 render, keyboard, pointer and save/load, in
+#            desktop Chromium and the Pixel 7 and iPhone 13 profiles. A
+#            profile whose browser cannot start is BLOCKED, never PASS.
+#   report   copies the evidence into docs/game-playability/gta-sa-phase3 and
+#            commits it to this branch. Never merges into main, never deploys.
+#
+# The visitor's own GTA San Andreas folder (GTA_SA_RUNTIME_FILES_DIR) is not
+# in the repository; without it the real boot is recorded BLOCKED.
+
+on:
+  push:
+    branches:
+      - 'feat/gta-sa-webgl-spike'
+    paths:
+      - 'apps/web/game-player/gta-sa-runtime-*'
+      - 'apps/web/game-player/gta-sa-rw-formats.js'
+      - 'tests/playability/gta-sa-runtime.mjs'
+      - 'tests/playability/rw-synthetic.mjs'
+      - '.github/workflows/gta-sa-runtime.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: gta-sa-runtime
+  cancel-in-progress: false
+
+env:
+  AUDIT_BASE_URL: http://127.0.0.1:4173
+
+jobs:
+  runtime:
+    name: GTA SA runtime, browsers
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-webgl-spike
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          cp apps/web/game-player/gta-sa-rw-formats.js /tmp/gta-sa-rw-formats.mjs
+          node --check /tmp/gta-sa-rw-formats.mjs
+          cp apps/web/game-player/gta-sa-runtime.js /tmp/gta-sa-runtime.mjs
+          node --check /tmp/gta-sa-runtime.mjs
+          cp apps/web/game-player/gta-sa-vfs-bridge.js /tmp/gta-sa-vfs-bridge.mjs
+          node --check /tmp/gta-sa-vfs-bridge.mjs
+          node --check tests/playability/gta-sa-runtime.mjs
+          echo 'the runtime, the readers, the bridge and the browser test parse'
+
+      - name: Install Playwright, Chromium and WebKit
+        working-directory: tests/playability
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium webkit || npx playwright install chromium webkit || npx playwright install chromium
+
+      - name: The runtime in real browsers
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web &
+          SERVER=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/game-player/gta-sa-runtime.html > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          if command -v xvfb-run > /dev/null 2>&1; then
+            AUDIT_BASE_URL=http://127.0.0.1:4173 xvfb-run -a node tests/playability/gta-sa-runtime.mjs
+          else
+            AUDIT_BASE_URL=http://127.0.0.1:4173 node tests/playability/gta-sa-runtime.mjs
+          fi
+          kill "$SERVER" || true
+
+      - name: Keep the runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-sa-runtime-evidence
+          path: docs/game-playability/gta-sa-phase3
+          if-no-files-found: warn
+          retention-days: 14
+
+  report:
+    name: Runtime report and evidence
+    needs: runtime
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-webgl-spike
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Take the runtime artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: gta-sa-runtime-evidence
+          path: docs/game-playability/gta-sa-phase3
+
+      - name: Write the runtime report
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const file = "docs/game-playability/gta-sa-phase3/runtime-evidence.json";
+            if (!fs.existsSync(file)) { console.log("no runtime evidence was written"); process.exit(0); }
+            const data = JSON.parse(fs.readFileSync(file, "utf8"));
+            const statuses = (data.profiles || []).map((one) => `${one.profile}: ${one.status}`).join("; ") || "none";
+            const lines = [
+              "# AIGAMERIA — GTA San Andreas runtime (clean-room WebGL2)",
+              "",
+              `Written ${data.at} on branch \`feat/gta-sa-webgl-spike\`. Not merged into \`main\`, never deployed.`,
+              "",
+              "| gate | verdict | evidence |",
+              "|---|---|---|",
+              `| 1. VFS integration with real game assets | **${data.real.status === "PASS" ? "PASS" : "BLOCKED"}** | ${data.real.status === "PASS" ? "the visitor folder was chosen, stored and its IMG/DFF/TXD/IDE/IPL were read" : (data.real.reasons || []).join("; ")} |`,
+              `| 2. Runtime boot of a real scene | **${data.real.status === "PASS" ? "PASS" : "BLOCKED"}** | ${data.real.status === "PASS" ? "data/gta.dat listed the IDE and IPL files the runtime placed and rendered" : "no real game files in this run; the synthetic fixture only proves the readers"} |`,
+              `| 3. Real gameplay | **${data.real.status === "PASS" ? "PASS" : "BLOCKED"}** | ${data.real.status === "PASS" ? "the real map rendered in the browser with keyboard and pointer input; see the real screenshot" : "not claimed — only a synthetic fixture rendered"} |`,
+              `| 4. Platform compatibility | emulated profiles only | ${statuses} |`,
+              `| 5. Licensing | clean-room | readers written from the public GTMods documentation (CC BY 4.0); no game code or game data ships here |`,
+              "",
+              "The synthetic check validates the runtime, not GTA SA itself.",
+            ];
+            fs.writeFileSync("GTA-SA-RUNTIME-REPORT.md", lines.join("\n"));
+            console.log("RUNTIME REPORT " + JSON.stringify({ profiles: statuses, real: data.real.status }));
+          '
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-sa-runtime-report
+          path: |
+            GTA-SA-RUNTIME-REPORT.md
+            docs/game-playability/gta-sa-phase3
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Commit the runtime report to this branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GTA-SA-RUNTIME-REPORT.md docs/game-playability/gta-sa-phase3
+          if git diff --cached --quiet; then
+            echo 'the runtime report wrote no change this run'
+          else
+            git commit -m "docs: the GTA SA clean-room runtime report, its fixture evidence and its browser results"
+            git push origin HEAD:feat/gta-sa-webgl-spike
+            echo 'pushed the runtime report to feat/gta-sa-webgl-spike'
+          fi

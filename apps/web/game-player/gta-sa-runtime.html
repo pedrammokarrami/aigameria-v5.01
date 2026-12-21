@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>AIGAMERIA — GTA San Andreas runtime</title>
+<link rel="icon" type="image/svg+xml" href="./gta-sa-vfs-probe-icon.svg">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #05070b; color: #e8eaf0; font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow: hidden; }
+  #view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #131a26 0%, #05070b 70%); padding: 20px; overflow: auto; }
+  #stage.hidden { display: none; }
+  .panel { width: min(620px, 100%); background: rgba(14, 18, 27, .92); border: 1px solid #232b3b; border-radius: 16px; padding: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.55); }
+  h1 { font-size: 15px; margin: 0 0 6px; letter-spacing: .12em; text-transform: uppercase; }
+  p { color: #98a1b3; margin: 0 0 14px; font-size: 12.5px; }
+  label, button { display: inline-flex; align-items: center; gap: 8px; }
+  input[type=file] { color: #c8d0df; font: inherit; font-size: 12px; margin-bottom: 12px; max-width: 100%; }
+  button { font: inherit; font-size: 12.5px; padding: 9px 14px; margin: 4px 6px 4px 0; border-radius: 10px; border: 1px solid #2c374c; background: #162032; color: #e8eaf0; cursor: pointer; }
+  button.primary { background: #1f6feb; border-color: #3b8bff; }
+  button:disabled { opacity: .45; cursor: default; }
+  #log { margin-top: 12px; padding: 10px; border-radius: 10px; background: #0a0e16; border: 1px solid #1a2232; color: #98a1b3; font-size: 12px; white-space: pre-wrap; min-height: 68px; max-height: 150px; overflow: auto; }
+  #hud { position: fixed; left: 12px; top: 12px; padding: 8px 10px; border-radius: 10px; background: rgba(6, 9, 14, .7); border: 1px solid #1d2636; color: #b9c4d6; font-size: 11.5px; pointer-events: none; white-space: pre; display: none; }
+  #hud.on { display: block; }
+  #hud b { color: #5be49b; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud"></div>
+<div id="stage">
+  <div class="panel">
+    <h1>AIGAMERIA — GTA San Andreas runtime</h1>
+    <p>Choose your own GTA San Andreas folder (the one with <code>models/gta3.img</code> and <code>data/gta.dat</code>). Your files are read in this browser and stored in its IndexedDB, never uploaded; nothing is downloaded.</p>
+    <input id="folder" type="file" webkitdirectory multiple>
+    <div>
+      <button id="import" type="button">1. Store my files</button>
+      <button id="play" class="primary" type="button">2. Play</button>
+      <button id="save" type="button">Save camera</button>
+    </div>
+    <div id="log">ready — choose your GTA San Andreas folder.</div>
+  </div>
+</div>
+<script type="module">
+  import { createRuntime } from './gta-sa-runtime.js';
+
+  const view = document.getElementById('view');
+  const stage = document.getElementById('stage');
+  const hud = document.getElementById('hud');
+  const log = document.getElementById('log');
+  const folder = document.getElementById('folder');
+  const importBtn = document.getElementById('import');
+  const playBtn = document.getElementById('play');
+  const saveBtn = document.getElementById('save');
+
+  function say(message) {
+    log.textContent = message;
+    if (window.__gtaRuntimeLog) window.__gtaRuntimeLog.push(message);
+  }
+  window.__gtaRuntimeLog = [];
+
+  let runtime = null;
+  try {
+    runtime = createRuntime({
+      canvas: view,
+      onUpdate(state) {
+        hud.textContent =
+          `GTA San Andreas · ${state.status}\n` +
+          `defs ${state.defs} · placements ${state.placements} · img ${state.imgEntries} entries\n` +
+          `models ${state.modelsLoaded} loaded, ${state.modelsPending} pending, ${state.modelsFailed} failed · drawn ${state.drawn}\n` +
+          `x ${state.camera.x.toFixed(1)} y ${state.camera.y.toFixed(1)} z ${state.camera.z.toFixed(1)} · ${state.fps} fps`;
+      },
+    });
+  } catch (error) {
+    say('WebGL2 is not available in this browser: ' + String(error && error.message || error));
+  }
+  window.__gtaRuntimeProbe = () => runtime && runtime.stats();
+
+  importBtn.addEventListener('click', async () => {
+    if (!runtime) return;
+    const files = folder.files;
+    if (!files || !files.length) { say('choose the GTA San Andreas folder first.'); return; }
+    importBtn.disabled = true;
+    try {
+      say('storing your files in this browser…');
+      const out = await runtime.importFiles(files, (done, total, path) => {
+        say(`storing ${done}/${total}: ${path}`);
+      });
+      say(`stored ${out.files} files, ${(out.bytes / 1048576).toFixed(1)} MiB in this browser's own IndexedDB.`);
+    } catch (error) {
+      say('import failed: ' + String(error && error.message || error));
+    } finally {
+      importBtn.disabled = false;
+    }
+  });
+
+  playBtn.addEventListener('click', async () => {
+    if (!runtime) return;
+    playBtn.disabled = true;
+    try {
+      say('booting: reading data/gta.dat, the IDE and IPL maps and the IMG archives…');
+      const state = await runtime.boot({ real: true, source: ['the folder you chose in this browser'] });
+      if (state.status === 'BOOTED') {
+        runtime.start();
+        stage.classList.add('hidden');
+        hud.classList.add('on');
+        if (window.__gtaRuntimeLog) window.__gtaRuntimeLog.push('booted ' + state.placements + ' placements');
+      } else {
+        say(state.status + (state.missing.length ? ' — missing: ' + state.missing.map((one) => one.path).filter(Boolean).join(', ') : ''));
+      }
+    } catch (error) {
+      say('boot failed: ' + String(error && error.message || error));
+    } finally {
+      playBtn.disabled = false;
+    }
+  });
+
+  saveBtn.addEventListener('click', async () => {
+    if (!runtime) return;
+    try {
+      await runtime.saveState();
+      say('camera saved in this browser.');
+    } catch (error) {
+      say('save failed: ' + String(error && error.message || error));
+    }
+  });
+  window.addEventListener('keydown', async (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && runtime) {
+      event.preventDefault();
+      try { await runtime.saveState(); say('camera saved in this browser.'); } catch (error) { say('save failed'); }
+    }
+  });
+</script>
+</body>
+</html>
