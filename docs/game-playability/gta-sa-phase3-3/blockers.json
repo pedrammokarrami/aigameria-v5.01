@@ -1,0 +1,15 @@
+{
+  "phase": "3.3",
+  "status": "PARTIAL",
+  "definitionOfDoneMet": false,
+  "blockers": [
+    { "id": "B1", "stage": "real assets", "status": "MOUNT_BLOCKED", "detail": "No legal GTA_SA_FILES_DIR; gta_sa.exe/models/gta3.img/data/gta.dat absent." },
+    { "id": "B2", "stage": "Unity build", "status": "BUILD_BLOCKED", "detail": "No UNITY_LICENSE; no WASM/JS/data output or build size/time." },
+    { "id": "B3", "stage": "Unity compatibility", "status": "NOT_COMPILED", "detail": "SanAndreasUnity commit 5106d48 source uncompiled; VFS not wired into Loader/ArchiveManager." },
+    { "id": "B4", "stage": "renderers for real files", "status": "NOT_IMPLEMENTED", "detail": "No COL2/COL3 collision, native geometry/tristrips/BinMesh, IFP animation/skinning, player models outside gta3.img, vehicles/handling, NPC AI, audio or mission scripting; gta.dat COLFILE index not consumed." },
+    { "id": "B5", "stage": "Edge visual", "status": "NOT_PROVEN", "detail": "Automated PASS on a white canvas (pixels 1024000, 1 fps)." },
+    { "id": "B6", "stage": "physical devices", "status": "BLOCKED", "detail": "No physical Android/iPhone; only Playwright profiles. iPhone OPFS refused in headless WebKit; IndexedDB fallback." },
+    { "id": "B7", "stage": "CI", "status": "NOT_RUN", "detail": "Phase 3.3 workflow gta-sa-phase3-3.yml not yet run; code/test commit d7b7d9f local, shared tree branch race." },
+    { "id": "B8", "stage": "legal", "status": "OPEN_FOR_REVIEW", "detail": "UnityStandardAssets/NavMeshes/UGameCoreUtilities no licence at pinned commits; Assets/Resources/*.txt game-derived; MirrorLite MIT." }
+  ]
+}
