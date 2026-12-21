@@ -111,6 +111,7 @@ body.live-open {
 .app {
   position: relative;
   z-index: 2;
+  height: 100dvh;
   min-height: 100dvh;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -232,6 +233,7 @@ body[data-screen="menu"] .wordmark {
   gap: clamp(10px, 2vh, 20px);
   min-height: 0;
   padding-block: clamp(10px, 3vh, 34px) 0;
+  overflow: hidden;
 }
 
 .menu-screen {
@@ -241,7 +243,10 @@ body[data-screen="menu"] .wordmark {
   align-items: flex-start;
   justify-content: flex-start;
   gap: clamp(16px, 3.2vh, 34px);
-  min-height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: clamp(4px, 2vh, 22px) 0 clamp(6px, 2vh, 18px);
   isolation: isolate;
 }
