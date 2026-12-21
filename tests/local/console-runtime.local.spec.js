@@ -155,8 +155,9 @@ test('the archive web ports are classified truthfully and Play follows the archi
     evidencePlayable('tomb-raider') ? 'native' : 'not-playable'
   );
   expect(report.tombRaider.embeddable).toBe(evidencePlayable('tomb-raider'));
-  expect(report.wolfenstein.kind, 'an EXTERNAL_ONLY port is Not Playable inside AIGAMERIA').toBe('not-playable');
+  expect(report.wolfenstein.kind, 'an EXTERNAL_ONLY game keeps its own-site status card').toBe('external');
   expect(report.wolfenstein.embeddable).toBe(false);
+  expect(report.wolfenstein.launchUrl).toBe('https://silentspacemarine.com/');
   expect(report.doom.kind, 'Doom follows its INXANITY evidence').toBe(
     evidencePlayable('doom') ? 'native' : 'not-playable'
   );
