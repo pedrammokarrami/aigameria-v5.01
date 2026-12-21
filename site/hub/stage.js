@@ -100,8 +100,10 @@
       title: 'Game Sub',
       kicker: 'Translation laboratory',
       lede: 'In-game dialogue becomes a readable subtitle, line by line, as it is spoken.',
-      href: '#game-sub',
-      open: 'game-sub',
+      /* Game Sub is its own app in its own repository (petrosub-web, published
+         over GitHub Pages), so the room opens that page rather than a panel
+         redrawn here. */
+      href: 'https://pedrammokarrami.github.io/petrosub-web/',
       accent: '143, 243, 196',
       access: 'guest',
       weight: 1,
@@ -508,10 +510,6 @@
     if (tag === 'a') {
       node.href = def.href;
       node.setAttribute('aria-label', def.cta && def.cta.label ? def.cta.label + ' — ' + def.title : def.title);
-    }
-    if (def.open === 'game-sub') {
-      node.href = '#game-sub';
-      node.setAttribute('data-open-game-sub', '');
     }
     if (def.open === 'search') node.setAttribute('data-world-search', '');
     if (def.open === 'account') node.setAttribute('data-ag-profile', '');

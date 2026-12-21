@@ -20,6 +20,9 @@
   var SOCIAL = '/api/v1/social/rooms';
   var ARENA = '/api/v1/arena/matches';
   var CONSOLES = '/ai/console-catalog/catalog.json';
+  /* Game Sub is its own app in its own repository (petrosub-web), so its card
+     opens that page rather than a panel drawn in this repository. */
+  var GAME_SUB = 'https://pedrammokarrami.github.io/petrosub-web/';
   var FEED_MS = 60000;
   var AGAIN_MS = 20000;
 
@@ -647,7 +650,7 @@
       named: true,
       title: say.translateLine,
       subtitle: say.translateHint,
-      action: 'gamesub'
+      href: GAME_SUB
     });
     if (/(live|listen|mic|voice|audio|subtitle|زیرنویس|لایو|صدا|میکروفون)/i.test(needle)) {
       out.gamesub.push({
@@ -657,7 +660,7 @@
         named: true,
         title: say.liveSub,
         subtitle: say.liveSubHint,
-        action: 'gamesub'
+        href: GAME_SUB
       });
     }
 
@@ -682,17 +685,6 @@
     function open_() {
       if (typeof window.onAigameriaCardClick === 'function') {
         window.onAigameriaCardClick(item, type);
-        return;
-      }
-      // The Game Sub card opens the existing live subtitle panel.
-      if (item.action === 'gamesub') {
-        hide();
-        if (window.AigameriaGameSub && typeof window.AigameriaGameSub.open === 'function') {
-          window.AigameriaGameSub.open();
-        } else {
-          var trigger = document.querySelector('[data-open-game-sub]');
-          if (trigger) trigger.click();
-        }
         return;
       }
       // A talk or a match belongs to the app it lives in.
