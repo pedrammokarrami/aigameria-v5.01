@@ -98,9 +98,10 @@ const CANDIDATES = [
     test: {
       kind: 'canvas-keys',
       clickCenter: true,
-      keys: ['Space', 'Space', 'ArrowUp', 'ArrowDown', 'Space', 'ArrowUp'],
-      settleMs: 500,
-      holdMs: 140,
+      round1Keys: ['Space', 'Space', 'ArrowUp'],
+      round2Keys: ['Space', 'ArrowUp', 'Space', 'ArrowUp'],
+      settleMs: 560,
+      holdMs: 150,
     },
   },
   {
@@ -119,11 +120,10 @@ const CANDIDATES = [
     saveExpected: false,
     pauseSupported: false,
     test: {
-      kind: 'canvas-keys',
-      clickCenter: true,
-      keys: ['KeyZ', 'KeyZ', 'KeyX', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'KeyZ'],
-      settleMs: 450,
-      holdMs: 130,
+      kind: 'wasm4',
+      buttonPattern: '^z$',
+      secondPattern: '^[zx]$',
+      settleMs: 800,
     },
   },
   {
@@ -142,11 +142,10 @@ const CANDIDATES = [
     saveExpected: false,
     pauseSupported: false,
     test: {
-      kind: 'canvas-keys',
-      clickCenter: true,
-      keys: ['KeyZ', 'KeyZ', 'KeyX', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyZ'],
-      settleMs: 450,
-      holdMs: 130,
+      kind: 'wasm4',
+      buttonPattern: '^z$',
+      secondPattern: '^[zx]$',
+      settleMs: 800,
     },
   },
   {
@@ -167,9 +166,10 @@ const CANDIDATES = [
     test: {
       kind: 'canvas-keys',
       clickCenter: true,
-      keys: ['Space', 'ArrowUp', 'Space', 'ArrowUp', 'Space'],
-      settleMs: 550,
-      holdMs: 150,
+      round1Keys: ['Space', 'Space', 'Space', 'Space'],
+      round2Keys: ['Space', 'Space', 'Space', 'Space'],
+      settleMs: 420,
+      holdMs: 160,
     },
   },
   {

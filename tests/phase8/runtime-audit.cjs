@@ -366,35 +366,36 @@ async function clickCenterOf(gameFrame, frameEl) {
   }
 }
 
-// Clicks the first visible, enabled DOM button inside the game frame whose
-// words match the pattern. Real DOM click on the game's own control.
+// Clicks the first visible, enabled button inside the game frame whose words
+// match the pattern. Playwright's locators pierce open shadow roots, which the
+// WASM-4 web runtime uses for its canvas and on-screen X/Z buttons.
 async function clickMatchingButton(gameFrame, patternSource, waitMs) {
   const deadline = Date.now() + waitMs;
+  const re = new RegExp(patternSource, 'i');
   while (Date.now() <= deadline) {
-    const clicked = await gameFrame.evaluate((source) => {
-      const re = new RegExp(source, 'i');
-      const nodes = Array.from(document.querySelectorAll('div.button, button, .button, [role="button"]'));
-      for (const node of nodes) {
-        const rect = node.getBoundingClientRect();
-        const visible = rect.width > 0 && rect.height > 0 && node.offsetParent !== null;
-        const disabled = node.classList.contains('disabled') || node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true';
-        const words = String(node.innerText || node.textContent || '').trim();
-        if (!visible || disabled || !re.test(words)) continue;
-        try {
-          node.click();
-        } catch (error) {
-          /* try the next one */
-        }
+    try {
+      const candidates = gameFrame.locator('button, [role="button"], div.button, .button');
+      const count = await candidates.count();
+      for (let i = 0; i < count; i += 1) {
+        const node = candidates.nth(i);
+        if (!(await node.isVisible().catch(() => false))) continue;
+        const cls = (await node.getAttribute('class').catch(() => '')) || '';
+        if (/\bdisabled\b/.test(cls)) continue;
+        const disabled = await node.isDisabled().catch(() => false);
+        if (disabled) continue;
+        const text = ((await node.innerText().catch(() => '')) || '').trim();
+        if (!re.test(text)) continue;
+        await node.click({ timeout: 4000, force: true });
         return {
-          id: node.id || '',
-          text: words.slice(0, 90),
-          className: String(node.className || '').slice(0, 60),
+          id: (await node.getAttribute('id').catch(() => '')) || '',
+          text: text.slice(0, 90),
+          className: cls.slice(0, 60),
         };
       }
-      return null;
-    }, patternSource).catch(() => null);
-    if (clicked) return clicked;
-    await sleep(700);
+    } catch (error) {
+      /* the frame may be navigating; keep trying */
+    }
+    await sleep(600);
   }
   return null;
 }
@@ -654,10 +655,19 @@ async function auditGame(context, viewport, candidate) {
         await clickCenterOf(gameFrame, frameEl);
         round1.clickedRun = await pressRunProgram(gameFrame, plan.runButtons || [/run program/i]);
         await sleep(plan.settleMs || 900);
+      } else if (plan.kind === 'wasm4') {
+        round1.clicked = await clickMatchingButton(gameFrame, plan.buttonPattern || '^z$', 10000);
+        if (!round1.clicked) {
+          round1.focused = await clickCenterOf(gameFrame, frameEl);
+          round1.keys = await pressKeys(page, plan.round1Keys || ['KeyZ'], plan.holdMs || 120);
+        } else {
+          round1.secondClick = await clickMatchingButton(gameFrame, plan.buttonPattern || '^z$', 1200);
+        }
+        await sleep(plan.settleMs || 800);
       } else {
         round1.focused = await clickCenterOf(gameFrame, frameEl);
-        const keys = plan.keys || ['Space', 'ArrowUp'];
-        const half = Math.max(1, Math.ceil(keys.length / 2));
+        const keys = plan.round1Keys || plan.keys || ['Space', 'ArrowUp'];
+        const half = plan.round1Keys ? keys.length : Math.max(1, Math.ceil(keys.length / 2));
         round1.keys = await pressKeys(page, keys.slice(0, half), plan.holdMs || 120);
         await sleep(plan.settleMs || 500);
       }
@@ -695,11 +705,15 @@ async function auditGame(context, viewport, candidate) {
         } else if (plan.kind === 'blockly') {
           round2.clickedRun = await pressRunProgram(gameFrame, plan.runButtons || [/reset program/i, /run program/i]);
           await sleep(plan.settleMs || 900);
+        } else if (plan.kind === 'wasm4') {
+          round2.clicked = await clickMatchingButton(gameFrame, plan.secondPattern || plan.buttonPattern || '^[zx]$', 5000);
+          round2.clicked2 = await clickMatchingButton(gameFrame, plan.secondPattern || plan.buttonPattern || '^[zx]$', 1500);
+          await sleep(plan.settleMs || 800);
         } else {
           const keys = plan.keys || ['Space', 'ArrowUp'];
           const half = Math.max(1, Math.ceil(keys.length / 2));
-          const rest = keys.slice(half);
-          round2.keys = await pressKeys(page, rest.length ? rest : keys, plan.holdMs || 120);
+          const rest = plan.round2Keys || (keys.slice(half).length ? keys.slice(half) : keys);
+          round2.keys = await pressKeys(page, rest, plan.holdMs || 120);
           await sleep(plan.settleMs || 500);
         }
         const shotR2 = await frameShot();
