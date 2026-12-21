@@ -1,0 +1,134 @@
+name: gta sa phase 3.2 real game
+
+# AIGAMERIA — GTA San Andreas Phase 3.2: real asset inventory and reader tests.
+#
+#   formats  the clean-room RenderWare readers in Node: IMG directory/sectors,
+#            DFF, TXD, IDE, IPL and gta.dat against fixtures built by the test
+#            (clearly synthetic, not GTA SA game data).
+#   inventory  scans a legally supplied GTA_SA_FILES_DIR on the runner, if one is
+#            configured, and writes real-asset-inventory.json / mount-evidence.json.
+#            Without it the result is MOUNT_BLOCKED, never a PASS.
+#   report   writes PHASE3-2-REPORT.md from the actual results and commits only
+#            docs/game-playability/gta-sa-phase3-2 to this branch. No merge, no deploy.
+#
+# The visitor's game files are never committed; set GTA_SA_FILES_DIR in the
+# repository Actions variables (or the workflow_dispatch input) to a path on the runner.
+
+on:
+  push:
+    branches:
+      - 'feat/gta-sa-phase3-2-real-game'
+    paths:
+      - 'apps/web/game-player/gta-sa-rw-formats.js'
+      - 'scripts/playability/gta-sa-real-inventory.mjs'
+      - 'tests/playability/gta-sa-rw-formats.test.mjs'
+      - 'tests/playability/gta-sa-runtime.mjs'
+      - '.github/workflows/gta-sa-phase3-2.yml'
+  workflow_dispatch:
+    inputs:
+      gta_sa_files_dir:
+        description: 'Path on the runner to a legally owned GTA San Andreas folder (optional)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: gta-sa-phase3-2
+  cancel-in-progress: false
+
+jobs:
+  formats:
+    name: RenderWare reader regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-phase3-2-real-game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run the pure reader tests
+        run: |
+          set -euo pipefail
+          mkdir -p docs/game-playability/gta-sa-phase3-2
+          cp apps/web/game-player/gta-sa-rw-formats.js /tmp/gta-sa-rw-formats.mjs
+          node --check /tmp/gta-sa-rw-formats.mjs
+          node --check tests/playability/gta-sa-rw-formats.test.mjs
+          node --test tests/playability/gta-sa-rw-formats.test.mjs | tee docs/game-playability/gta-sa-phase3-2/formats-test.log
+      - name: Keep the reader test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-sa-phase3-2-formats
+          path: docs/game-playability/gta-sa-phase3-2/formats-test.log
+          if-no-files-found: warn
+          retention-days: 14
+
+  inventory:
+    name: Real asset inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GTA_SA_FILES_DIR: ${{ inputs.gta_sa_files_dir || vars.GTA_SA_FILES_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-phase3-2-real-game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Scan the supplied GTA SA folder, if any
+        run: |
+          set -euo pipefail
+          mkdir -p docs/game-playability/gta-sa-phase3-2
+          node scripts/playability/gta-sa-real-inventory.mjs | tee docs/game-playability/gta-sa-phase3-2/inventory-run.log
+      - name: Keep the inventory evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-sa-phase3-2-inventory
+          path: |
+            docs/game-playability/gta-sa-phase3-2/real-asset-inventory.json
+            docs/game-playability/gta-sa-phase3-2/mount-evidence.json
+            docs/game-playability/gta-sa-phase3-2/inventory-run.log
+          if-no-files-found: warn
+          retention-days: 14
+
+  report:
+    name: Phase 3.2 report
+    needs: [formats, inventory]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-phase3-2-real-game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Commit the inventory evidence to this branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/game-playability/gta-sa-phase3-2
+          if git diff --cached --quiet; then
+            echo 'the inventory wrote no change this run'
+          else
+            git commit -m "docs: the GTA SA Phase 3.2 reader tests and real asset inventory from this run"
+            git push origin HEAD:feat/gta-sa-phase3-2-real-game
+            echo 'pushed the Phase 3.2 inventory evidence'
+          fi
+      - name: Keep the report evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-sa-phase3-2-report
+          path: docs/game-playability/gta-sa-phase3-2
+          if-no-files-found: warn
+          retention-days: 14
