@@ -121,9 +121,10 @@ const CANDIDATES = [
     pauseSupported: false,
     test: {
       kind: 'wasm4',
-      round1Selectors: ['.action1'],
-      round2Selectors: ['.action1', '.action2'],
-      settleMs: 800,
+      round1Keys: ['KeyX'],
+      round2Keys: ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'],
+      settleMs: 750,
+      holdMs: 140,
     },
   },
   {
@@ -143,9 +144,10 @@ const CANDIDATES = [
     pauseSupported: false,
     test: {
       kind: 'wasm4',
-      round1Selectors: ['.action1'],
-      round2Selectors: ['.action1', '.action2'],
-      settleMs: 800,
+      round1Keys: ['KeyX'],
+      round2Keys: ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'],
+      settleMs: 750,
+      holdMs: 140,
     },
   },
   {

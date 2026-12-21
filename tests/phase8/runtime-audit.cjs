@@ -769,9 +769,14 @@ async function auditGame(context, viewport, candidate) {
         await sleep(plan.settleMs || 900);
       } else if (plan.kind === 'wasm4') {
         round1.clicks = [];
-        for (const selector of plan.round1Selectors || ['.action1']) {
+        for (const selector of plan.round1Selectors || []) {
           round1.clicks.push(await clickWasm4Button(gameFrame, selector, 8000));
           await sleep(350);
+        }
+        round1.keys = [];
+        for (const key of plan.round1Keys || []) {
+          round1.keys = round1.keys.concat(await dispatchKeys(gameFrame, page, [key], plan.holdMs || 140));
+          await sleep(150);
         }
         await sleep(plan.settleMs || 800);
       } else {
@@ -800,6 +805,27 @@ async function auditGame(context, viewport, candidate) {
         pixelPass: pixelPass1,
       };
 
+      // The game's own motion in this state, measured just before the second
+      // input: the second input must change the picture beyond it. The
+      // pre-input idle can sit in a different screen (a boot or attract
+      // screen) whose motion says nothing about the state the input changes.
+      let playIdle = null;
+      let playThreshold = threshold;
+      let lastPicture = shotR1;
+      if (inputEffect && (plan.kind === 'canvas-keys' || plan.kind === 'wasm4') && shotR1) {
+        await sleep(150);
+        const idleA = await frameShot();
+        await sleep(900);
+        const idleB = await frameShot();
+        if (idleA && idleB) {
+          playIdle = diffStats(idleA, idleB);
+          playThreshold = Math.max(0.0015, playIdle.diffRatio * 1.05);
+          lastPicture = idleB;
+        }
+      }
+      result.measurements.playIdle = playIdle;
+      result.measurements.playThreshold = playThreshold;
+
       if (!inputEffect) {
         result.status = 'NOT_PLAYABLE';
         result.reason = round1.clickedRun || round1.clicked || (round1.keys && round1.keys.length)
@@ -817,13 +843,17 @@ async function auditGame(context, viewport, candidate) {
           await sleep(plan.settleMs || 900);
         } else if (plan.kind === 'wasm4') {
           round2.clicks = [];
-          for (const selector of plan.round2Selectors || ['.action1', '.action2']) {
+          for (const selector of plan.round2Selectors || []) {
             round2.clicks.push(await clickWasm4Button(gameFrame, selector, 4000));
             await sleep(350);
           }
           for (const direction of plan.round2Dpad || []) {
             round2.clicks.push(await tapWasm4Dpad(gameFrame, direction, 3000));
             await sleep(350);
+          }
+          for (const key of plan.round2Keys || []) {
+            round2.keys = round2.keys.concat(await dispatchKeys(gameFrame, page, [key], plan.holdMs || 140));
+            await sleep(150);
           }
           await sleep(plan.settleMs || 800);
         } else {
@@ -837,11 +867,11 @@ async function auditGame(context, viewport, candidate) {
         const infoR2 = await readGameFrame(gameFrame);
         result.steps.push({ step: 'input-round-2', ...round2 });
         if (shotR2) result.evidence.push(await writeShot(folder, `${viewport.label}-after-round2.png`, shotR2));
-        const diffR2 = shotR1 && shotR2 ? diffStats(shotR1, shotR2) : null;
+        const diffR2 = lastPicture && shotR2 ? diffStats(lastPicture, shotR2) : null;
         const text2 = normalizeText(infoR2 && infoR2.text);
         const svg2 = infoR2 && typeof infoR2.svgLength === 'number' ? infoR2.svgLength : 0;
         const domChanged2 = text2 !== text1 || svg2 !== svg1;
-        const pixelPass2 = Boolean(diffR2 && diffR2.diffRatio > threshold);
+        const pixelPass2 = Boolean(diffR2 && diffR2.diffRatio > playThreshold);
         const round2Changed = pixelPass2 || domChanged2;
         result.measurements.round2 = {
           diff: diffR2,
