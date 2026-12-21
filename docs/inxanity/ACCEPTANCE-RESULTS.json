@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-12-21",
-  "checked_at_iso": "2026-12-21T12:17:02.765Z",
+  "checked_at_iso": "2026-12-21T12:31:47.769Z",
   "status": "PASS",
   "errors": [],
   "summary": {
@@ -29,32 +29,160 @@
   },
   "playwright": {
     "file": "tests/local/report/results.json",
-    "total": 3,
-    "passed": 2,
-    "failed": 1,
+    "total": 21,
+    "passed": 16,
+    "failed": 5,
     "projects": [
-      "desktop"
+      "desktop",
+      "iphone-13",
+      "pixel-7"
     ],
     "tests": [
       {
         "project": "desktop",
-        "title": "Atari 2600 lists only its archive game and plays River Raid inside the TV",
+        "title": "every INXANITY game is in Console TV and every probed playable game embeds",
         "status": "passed",
-        "duration_ms": 19931,
+        "duration_ms": 956,
+        "error": ""
+      },
+      {
+        "project": "pixel-7",
+        "title": "every INXANITY game is in Console TV and every probed playable game embeds",
+        "status": "passed",
+        "duration_ms": 1429,
+        "error": ""
+      },
+      {
+        "project": "iphone-13",
+        "title": "every INXANITY game is in Console TV and every probed playable game embeds",
+        "status": "passed",
+        "duration_ms": 851,
         "error": ""
       },
       {
         "project": "desktop",
-        "title": "the archive web ports are classified truthfully and Play follows the archive",
+        "title": "Console TV plays PES 6 inside the PSP and returns to the console",
+        "status": "passed",
+        "duration_ms": 7561,
+        "error": ""
+      },
+      {
+        "project": "pixel-7",
+        "title": "Console TV plays PES 6 inside the PSP and returns to the console",
+        "status": "passed",
+        "duration_ms": 7804,
+        "error": ""
+      },
+      {
+        "project": "iphone-13",
+        "title": "Console TV plays PES 6 inside the PSP and returns to the console",
         "status": "failed",
-        "duration_ms": 534,
-        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"https://\u001b[7msilentspacemarine.com\u001b[27m/\"\u001b[39m\nReceived: \u001b[31m\"https://\u001b[7mdos.zone/wolfenstein-3d-may-05-1992\u001b[27m/\"\u001b[39m"
+        "duration_ms": 23976,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tvRuntime')\nExpected: hidden\nReceived: visible\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" locator('#tvRuntime') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tvRuntime')\u001b[22m\n\u001b[2m    34 × locator resolved to <div id=\"tvRuntime\" data-framed=\"yes\" class=\"tv-runtime\" d"
       },
       {
         "project": "desktop",
-        "title": "search finds a real archive game and Play names how that game runs",
+        "title": "Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime",
         "status": "passed",
-        "duration_ms": 921,
+        "duration_ms": 20398,
+        "error": ""
+      },
+      {
+        "project": "pixel-7",
+        "title": "Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime",
+        "status": "failed",
+        "duration_ms": 22184,
+        "error": "Error: no page error\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"SecurityError: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \\\"gamepad\\\" is disallowed by permissions policy.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+      },
+      {
+        "project": "iphone-13",
+        "title": "Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in the runtime",
+        "status": "passed",
+        "duration_ms": 20898,
+        "error": ""
+      },
+      {
+        "project": "desktop",
+        "title": "Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA",
+        "status": "passed",
+        "duration_ms": 20239,
+        "error": ""
+      },
+      {
+        "project": "pixel-7",
+        "title": "Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA",
+        "status": "passed",
+        "duration_ms": 20082,
+        "error": ""
+      },
+      {
+        "project": "iphone-13",
+        "title": "Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Play inside AIGAMERIA",
+        "status": "passed",
+        "duration_ms": 20149,
+        "error": ""
+      },
+      {
+        "project": "desktop",
+        "title": "Console TV plays a probed PC game through the shared console kit",
+        "status": "failed",
+        "duration_ms": 35469,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#tvOs .steam-row').filter({ has: locator('strong').filter({ hasText: /^\\s*GTA V\\s*$/ }) }).first()\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#tvOs .steam-row').filter({ has: locator('strong').filter({ hasText: /^\\s*GTA V\\"
+      },
+      {
+        "project": "pixel-7",
+        "title": "Console TV plays a probed PC game through the shared console kit",
+        "status": "failed",
+        "duration_ms": 36084,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#tvOs .steam-row').filter({ has: locator('strong').filter({ hasText: /^\\s*GTA V\\s*$/ }) }).first()\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#tvOs .steam-row').filter({ has: locator('strong').filter({ hasText: /^\\s*GTA V\\"
+      },
+      {
+        "project": "iphone-13",
+        "title": "Console TV plays a probed PC game through the shared console kit",
+        "status": "failed",
+        "duration_ms": 35650,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#tvOs .steam-row').filter({ has: locator('strong').filter({ hasText: /^\\s*GTA V\\s*$/ }) }).first()\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#tvOs .steam-row').filter({ has: locator('strong').filter({ hasText: /^\\s*GTA V\\"
+      },
+      {
+        "project": "desktop",
+        "title": "UNAVAILABLE and BROKEN games show their real status and never claim Play",
+        "status": "passed",
+        "duration_ms": 2056,
+        "error": ""
+      },
+      {
+        "project": "pixel-7",
+        "title": "UNAVAILABLE and BROKEN games show their real status and never claim Play",
+        "status": "passed",
+        "duration_ms": 2228,
+        "error": ""
+      },
+      {
+        "project": "iphone-13",
+        "title": "UNAVAILABLE and BROKEN games show their real status and never claim Play",
+        "status": "passed",
+        "duration_ms": 2023,
+        "error": ""
+      },
+      {
+        "project": "desktop",
+        "title": "with every external site blocked, the catalog, statuses and runtime Back still work",
+        "status": "passed",
+        "duration_ms": 6902,
+        "error": ""
+      },
+      {
+        "project": "pixel-7",
+        "title": "with every external site blocked, the catalog, statuses and runtime Back still work",
+        "status": "passed",
+        "duration_ms": 7302,
+        "error": ""
+      },
+      {
+        "project": "iphone-13",
+        "title": "with every external site blocked, the catalog, statuses and runtime Back still work",
+        "status": "passed",
+        "duration_ms": 7084,
         "error": ""
       }
     ]
