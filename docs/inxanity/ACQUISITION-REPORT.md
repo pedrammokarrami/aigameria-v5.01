@@ -33,10 +33,10 @@ A game is called playable only when its evidence row is `PLAYABLE` or `PARTIALLY
 | archive_games_after_merge | 332 |
 | platform_additions | 2 |
 | genre_additions | 10 |
-| live_web_ports | 410 |
+| live_web_ports | 409 |
 | unavailable_web_ports | 16 |
-| needs_assets_web_ports | 1 |
-| total_web_ports_added | 426 |
+| needs_assets_web_ports | 0 |
+| total_web_ports_added | 425 |
 | source_no_url | 16 |
 | phone_games | 133 |
 | multiplayer_games | 114 |
@@ -162,7 +162,7 @@ The two INXANITY entries that share a slug or title but are a different game are
 | DOSBox (WebAssembly) | 2 |
 | PCSX2 (WebAssembly) | 2 |
 | Ruffle (Flash) | 2 |
-| WebAssembly | 158 |
+| WebAssembly | 157 |
 | WebGL | 18 |
 | WebGPU | 83 |
 | an open-source engine | 2 |
@@ -171,7 +171,7 @@ The two INXANITY entries that share a slug or title but are a different game are
 | decompilation rebuild (WebAssembly) | 3 |
 | in html5 and javascript on the phaser engine | 1 |
 | it is a fan recreation built in a new engine | 1 |
-| its engine | 4 |
+| its engine | 3 |
 | its own rust engine | 1 |
 | its real engine | 1 |
 | odamex engine | 1 |
@@ -188,15 +188,14 @@ The two INXANITY entries that share a slug or title but are a different game are
 | static recompilation (WebAssembly) | 16 |
 | the engine | 1 |
 | xash3d engine | 3 |
-| requirement: free_account | 7 |
-| requirement: required_files | 4 |
+| requirement: free_account | 6 |
+| requirement: required_files | 3 |
 | requirement: saves | 115 |
 
 | port status before evidence | ports |
 |---|---:|
 | BROKEN | 1 |
 | EXTERNAL_ONLY | 195 |
-| NEEDS_ASSETS | 1 |
 | PARTIALLY_PLAYABLE | 149 |
 | PLAYABLE | 64 |
 | UNAVAILABLE | 16 |
