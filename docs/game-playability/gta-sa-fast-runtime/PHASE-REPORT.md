@@ -1,5 +1,13 @@
 # GTA San Andreas — real gameplay verification report
 
+**Update (latest preview):** the OpenSA menu now disables `RUN GOSTOWN PARADISE [WEB]` and says why
+(its built archives are not hosted at `VITE_STATIC_URL`; the old opensa.cc host closed), so the broken
+manifest no longer leads to an error screen. The local-only gate now says that the folder picker needs
+Chrome on desktop or Android (Safari does not provide it) and, in Safari, shows "This browser has no
+folder picker (Safari)". No Gostown manifest request is made on load; no script errors.
+Screenshots: [`opensa-menu-gostown-disabled-phone.jpg`](./opensa-menu-gostown-disabled-phone.jpg),
+[`opensa-folder-gate-safari-note.jpg`](./opensa-folder-gate-safari-note.jpg).
+
 **Acceptance decision: NOT ACCEPTED as a gameplay PASS.** Real game files were not supplied, so real
 initialization, 3D world rendering, player spawn, movement, camera, touch controls and saving are
 **NOT TESTED**. What is verified below is the build, the menu, the local-folder gate, framing, the
