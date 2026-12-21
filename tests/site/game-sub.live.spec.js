@@ -82,8 +82,8 @@ async function openLive(page, setup, prefs) {
   await stored(page, setup, prefs);
   await openPage(page, PAGE);
   await expect(page.locator('.wordmark')).toHaveText('PETROSUB');
-  await expect(page.locator('#stage-start')).toBeVisible();
-  await page.locator('#stage-start').click();
+  await expect(page.locator('.menu-item')).toHaveCount(7);
+  await page.locator('[data-action="start"]').click();
   await expect(page.locator('#live')).toBeVisible();
   await expect(page.locator('#live-status')).toHaveText('READY');
   return { problems, log };
@@ -115,6 +115,7 @@ test.describe('the Game Sub page, live', () => {
     const problems = watch(page);
     const log = record(page);
     await openPage(page, PAGE);
+    await page.locator('[data-action="start"]').click();
     await expect(page.locator('#stage-title')).toHaveText('Choose your language');
 
     const options = page.locator('[data-choice^="language:"]');
@@ -169,7 +170,7 @@ test.describe('the Game Sub page, live', () => {
 
     await room.click();
     await expect.poll(() => new URL(page.url()).pathname, { timeout: 20_000 }).toBe('/game-sub/');
-    await expect(page.locator('#stage-title')).toHaveText('Choose your language');
+    await expect(page.locator('.menu-item')).toHaveCount(7);
     await expect(page.locator('.wordmark')).toHaveText('PETROSUB');
     assertClean(problems);
   });
@@ -187,6 +188,8 @@ test.describe('the Game Sub page, live', () => {
     });
     await page.reload({ waitUntil: 'domcontentloaded' });
 
+    // The main menu comes first; START SESSION enters the first question.
+    await page.locator('[data-action="start"]').click();
     // Step 1: the interface language, English already chosen.
     await expect(page.locator('#stage-title')).toHaveText('Choose your language');
     await expect(page.locator('.eyebrow')).toHaveText('Step 1 of 6');

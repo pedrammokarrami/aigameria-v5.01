@@ -795,7 +795,16 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     refresh: () => {
       paintMeta();
       paintStatus();
-    }
+    },
+    // The main menu's doors open the same live screen and then its own panel
+    // from the one click, so a browser's user gesture still counts for capture.
+    startShare: () => {
+      if (!ui.capture) startReading();
+    },
+    pickShot: () => el.file.click(),
+    openHistory,
+    openDisplay,
+    openTyped
   };
 }
 

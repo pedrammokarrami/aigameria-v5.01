@@ -957,7 +957,12 @@ function bindStage() {
     if (event.target.closest('#stage-continue')) return go(nextStage(ui.stage));
     if (event.target.closest('#stage-guide')) return openGuide();
     if (event.target.closest('#stage-edit')) return go('language');
-    if (event.target.closest('#stage-start')) return startLive();
+    if (event.target.closest('#stage-start')) {
+      const pending = ui.pending;
+      ui.pending = null;
+      startLive(pending);
+      return;
+    }
   });
 
   root.addEventListener('input', (event) => {
@@ -1229,7 +1234,8 @@ function init() {
   // The game list is the server's own archive: it is read now, and the list
   // says it is being read until the answer arrives.
   loadGameList();
-  go(resumeStage());
+  // PETROSUB opens on the Max Payne 1 style main menu.
+  paint();
 }
 
 init();
