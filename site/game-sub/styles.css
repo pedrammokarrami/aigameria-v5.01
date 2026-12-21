@@ -1,29 +1,33 @@
-/* petrosub — one page, one question at a time, one screen to read.
+/* petrosub — the Max Payne 1 (2001) main menu, in black and white.
  *
- * Hybrid noir: void black, charcoal, one blood accent used rarely, a high-contrast
- * serif for the question, a quiet sans for everything else, grain over the whole
- * page, rain on the canvas behind it, and the subtitle as the brightest thing on
- * the live screen. The grain never sits between a person and a word: it is noise at
- * seven percent, under the contrast the type needs.
+ * A monochrome night city behind the page, one red wordmark, a classic vertical
+ * menu on the left with one red selected item, and quiet white and grey type
+ * everywhere else. Red belongs to the logo and the chosen menu item alone.
+ * The setup, the live screen, the sheets and the display window keep every
+ * control they had; only their surface follows the same noir frame.
  */
 :root {
   color-scheme: dark;
-  --void: #08090b;
-  --charcoal: #202226;
-  --deep: #383a3f;
-  --off: #e8e8e8;
-  --muted: #999ca3;
-  --blood: #8e1722;
-  --line: rgba(232, 232, 232, 0.16);
-  --line-soft: rgba(232, 232, 232, 0.07);
-  --surface: rgba(32, 34, 38, 0.82);
-  --serif: "Bodoni 72", Didot, "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --persian: "Vazirmatn", "SF Pro", Tahoma, system-ui, sans-serif;
+  --black: #050505;
+  --ink: #0a0a0b;
+  --coal: #141415;
+  --smoke: #1d1d1e;
+  --bone: #e9e6df;
+  --silver: #aaa69e;
+  --dim: rgba(233, 230, 223, 0.68);
+  --line: rgba(233, 230, 223, 0.22);
+  --line-soft: rgba(233, 230, 223, 0.1);
+  --red: #b1141c;
+  --red-hot: #d9232d;
+  --cond: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --persian: Tahoma, "SF Pro", system-ui, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --fast: 160ms;
   --slow: 260ms;
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.6'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.62'/%3E%3C/svg%3E");
 }
 
 * {
@@ -36,8 +40,6 @@ body {
   min-height: 100%;
 }
 
-/* On an iPhone the page is the app: no pinch zoom of type, no rubber band, and
- * a row answers on touch, not with Safari's grey flash. */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -51,20 +53,16 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* A screen that does not fit in the window scrolls, so the last answer and the
- * buttons are always reachable; the live screen is the only fixed surface. */
 body {
   min-height: 100dvh;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: none;
-  color: var(--off);
-  font-family: var(--sans);
-  background:
-    radial-gradient(120% 80% at 50% 118%, rgba(142, 23, 34, 0.09), transparent 62%),
-    radial-gradient(90% 70% at 100% 108%, rgba(56, 58, 63, 0.5), transparent 58%),
-    linear-gradient(180deg, #0c0d10 0%, var(--void) 55%, #050506 100%);
-  background-attachment: fixed;
+  color: var(--bone);
+  font-family: var(--cond);
+  font-size: clamp(16px, 1.15vw, 19px);
+  letter-spacing: 0.015em;
+  background: var(--black);
 }
 
 body.live-open {
@@ -72,29 +70,9 @@ body.live-open {
   overflow: hidden;
 }
 
-/* Film grain: fine noise over everything, never bright enough to hurt a word. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  background-image: var(--grain);
-  background-size: 140px 140px;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-}
+/* ---------- the original night city canvas, grain and vignette ---------- */
 
-/* Vignette: the frame falls off at the edges, like a lens wide open. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
-}
-
+.noir,
 #field {
   position: fixed;
   inset: 0;
@@ -102,6 +80,30 @@ body::after {
   height: 100%;
   pointer-events: none;
   z-index: 0;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+  opacity: 0.085;
+  mix-blend-mode: overlay;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    125% 95% at 50% 42%,
+    transparent 38%,
+    rgba(0, 0, 0, 0.5) 74%,
+    rgba(0, 0, 0, 0.86) 100%
+  );
 }
 
 /* ---------- the frame of the page ---------- */
@@ -114,8 +116,8 @@ body::after {
   grid-template-rows: auto minmax(0, 1fr);
   padding:
     calc(env(safe-area-inset-top, 0px) + 16px)
-    clamp(20px, 5vw, 64px)
-    calc(env(safe-area-inset-bottom, 0px) + 8px);
+    clamp(16px, 4vw, 56px)
+    calc(env(safe-area-inset-bottom, 0px) + 74px);
 }
 
 .bar {
@@ -123,18 +125,32 @@ body::after {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 14px;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line-soft);
 }
 
 .wordmark {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.32em;
-  color: var(--off);
+  font-family: var(--cond);
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  color: var(--red-hot);
   text-transform: uppercase;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.75);
+}
+
+body[data-screen="menu"] .bar {
+  align-items: start;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+body[data-screen="menu"] .wordmark {
+  font-size: clamp(3.1rem, 10.5vw, 8.4rem);
+  line-height: 0.82;
+  letter-spacing: 0.02em;
 }
 
 .bar .icon-btn {
@@ -159,12 +175,12 @@ body::after {
 }
 
 .rail li[data-done="true"] {
-  background: var(--muted);
+  background: var(--silver);
 }
 
 .rail li[data-current="true"] {
   width: 30px;
-  background: var(--off);
+  background: var(--bone);
 }
 
 .icon-btn {
@@ -175,20 +191,20 @@ body::after {
   height: 44px;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 50%;
+  border-radius: 0;
   background: none;
-  color: var(--muted);
+  color: var(--silver);
   cursor: pointer;
   transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
 }
 
 .icon-btn[aria-pressed="true"] {
-  color: var(--off);
+  color: var(--bone);
   border-color: var(--line);
 }
 
 .icon-btn:hover {
-  color: var(--off);
+  color: var(--bone);
 }
 
 .icon {
@@ -202,12 +218,12 @@ body::after {
   height: 100%;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-width: 1.4;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 
-/* ---------- one question at a time ---------- */
+/* ---------- the main menu: seven real doors, one red selection ---------- */
 
 .stage {
   position: relative;
@@ -215,14 +231,119 @@ body::after {
   grid-template-rows: minmax(0, 1fr) auto;
   gap: clamp(10px, 2vh, 20px);
   min-height: 0;
-  padding-block: clamp(14px, 3.5vh, 42px) 0;
+  padding-block: clamp(10px, 3vh, 34px) 0;
 }
 
-/* The question sits in the middle of the screen; the actions stay put below it. */
+.menu-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: clamp(16px, 3.2vh, 34px);
+  min-height: 100%;
+  padding: clamp(4px, 2vh, 22px) 0 clamp(6px, 2vh, 18px);
+  isolation: isolate;
+}
+
+.menu-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: min(68%, 680px);
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 5, 5, 0.86) 0%,
+    rgba(5, 5, 5, 0.62) 55%,
+    rgba(5, 5, 5, 0) 100%
+  );
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 470px);
+  border-top: 1px solid var(--line-soft);
+}
+
+.menu-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: clamp(46px, 6.2vh, 60px);
+  margin: 0;
+  padding: 8px 10px 8px 24px;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0;
+  background: none;
+  color: var(--bone);
+  font-family: var(--cond);
+  font-size: clamp(1.35rem, 2.7vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.07em;
+  text-align: left;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+  cursor: pointer;
+  transition:
+    color var(--fast) var(--ease),
+    padding-left var(--fast) var(--ease),
+    background var(--fast) var(--ease);
+}
+
+.menu-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  background: var(--red-hot);
+  transform: translateY(-50%);
+  transition: height 180ms var(--ease);
+}
+
+.menu-item:hover,
+.menu-item:focus-visible,
+.menu-item.is-selected {
+  color: var(--red-hot);
+  padding-left: 32px;
+  background: linear-gradient(90deg, rgba(217, 35, 45, 0.08), transparent 72%);
+}
+
+.menu-item:hover::before,
+.menu-item:focus-visible::before,
+.menu-item.is-selected::before {
+  height: 72%;
+}
+
+.menu-item:focus-visible {
+  outline: 1px solid var(--bone);
+  outline-offset: -1px;
+}
+
+.menu-note {
+  margin: auto 0 0;
+  min-height: 1.5em;
+  max-width: 44ch;
+  padding-left: 24px;
+  color: var(--dim);
+  font-family: var(--serif);
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-weight: 300;
+  line-height: 1.6;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+/* ---------- one question at a time ---------- */
+
 .stage__main {
   display: grid;
   align-content: center;
-  /* A list taller than the screen starts at its first row instead of its middle. */
   align-content: safe center;
   gap: clamp(14px, 2.4vh, 26px);
   min-height: 0;
@@ -238,29 +359,32 @@ body::after {
 
 .eyebrow {
   margin: 0 0 clamp(10px, 2vh, 18px);
-  font-size: 0.62rem;
+  font-family: var(--cond);
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.38em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--silver);
 }
 
 .question {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(2.05rem, 6.4vw, 3.7rem);
-  font-weight: 400;
+  font-size: clamp(2rem, 6.2vw, 3.7rem);
+  font-weight: 300;
   line-height: 1.04;
   letter-spacing: -0.02em;
-  color: #f4f4f4;
+  color: var(--bone);
   text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9);
 }
 
 .hint {
   margin: clamp(12px, 2vh, 18px) 0 0;
   max-width: 44ch;
-  color: var(--muted);
-  font-size: 0.92rem;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.88rem;
   line-height: 1.62;
 }
 
@@ -302,32 +426,33 @@ body::after {
   padding: 13px 2px;
   border: 0;
   border-top: 1px solid var(--line-soft);
+  border-radius: 0;
   background: none;
-  color: var(--off);
+  color: var(--bone);
   font: inherit;
   text-align: start;
   cursor: pointer;
   transition:
     padding-inline-start var(--fast) var(--ease),
-    color var(--fast) var(--ease);
+    color var(--fast) var(--ease),
+    background var(--fast) var(--ease);
 }
 
 .options .option:last-child {
   border-bottom: 1px solid var(--line-soft);
 }
 
-/* The mark of a choice: a ring that fills with blood once it is made. */
 .option::before {
   content: "";
   width: 11px;
   height: 11px;
   margin-top: 7px;
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: 0;
+  transform: rotate(45deg);
   transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
 }
 
-/* A hairline that runs down a chosen row, the only red on the setup screen. */
 .option::after {
   content: "";
   position: absolute;
@@ -335,7 +460,7 @@ body::after {
   top: -1px;
   bottom: -1px;
   width: 2px;
-  background: var(--blood);
+  background: var(--bone);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform var(--fast) var(--ease);
@@ -344,20 +469,22 @@ body::after {
 .option:hover,
 .option:focus-visible {
   padding-inline-start: 12px;
+  background: rgba(233, 230, 223, 0.04);
 }
 
 .option:hover::before {
-  border-color: var(--muted);
+  border-color: var(--silver);
 }
 
 .option[aria-checked="true"] {
   color: #fff;
+  background: rgba(233, 230, 223, 0.06);
 }
 
 .option[aria-checked="true"]::before {
-  background: var(--blood);
-  border-color: var(--blood);
-  box-shadow: 0 0 0 1px var(--blood), inset 0 0 0 3px var(--void);
+  background: var(--bone);
+  border-color: var(--bone);
+  box-shadow: 0 0 0 1px var(--bone), inset 0 0 0 3px var(--black);
 }
 
 .option[aria-checked="true"]::after {
@@ -366,7 +493,7 @@ body::after {
 
 .option[aria-disabled="true"],
 .option[disabled] {
-  color: var(--muted);
+  color: var(--silver);
   cursor: default;
 }
 
@@ -378,37 +505,40 @@ body::after {
 .option[aria-disabled="true"]:hover,
 .option[disabled]:hover {
   padding-inline-start: 2px;
+  background: none;
 }
 
 .option .name {
   display: block;
-  font-size: 1.04rem;
-  letter-spacing: 0.01em;
+  font-family: var(--cond);
+  font-size: 1.12rem;
+  letter-spacing: 0.015em;
 }
 
 .option .note {
   display: block;
   margin: 3px 0 0;
-  color: var(--muted);
-  font-size: 0.8rem;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.78rem;
   line-height: 1.45;
 }
 
 .option .tag {
   padding: 3px 8px;
   border: 1px solid var(--line-soft);
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--muted);
+  color: var(--silver);
 }
 
 .option[data-status="unavailable"] .tag {
-  color: #b8454f;
-  border-color: rgba(142, 23, 34, 0.45);
+  color: var(--silver);
+  border-color: var(--line);
 }
 
 /* A group of rows: what works here, then what a page cannot do. */
@@ -420,24 +550,22 @@ body::after {
   margin: 22px 0 0;
   padding-top: 14px;
   border-top: 1px solid var(--line-soft);
-  font-size: 0.6rem;
+  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--silver);
 }
 
-/* The way out of what a page cannot do: a person can still play on a second
- * account, so the row group says where the steps are. */
 .guide-open {
   flex: none;
   min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--off);
+  color: var(--bone);
   font: inherit;
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: underline;
@@ -451,7 +579,6 @@ body::after {
   color: #fff;
 }
 
-/* The steps, one under the other, numbered as Sony's page numbers them. */
 .guide {
   display: grid;
   gap: 18px;
@@ -472,13 +599,14 @@ body::after {
   font-family: var(--serif);
   font-size: 1rem;
   line-height: 1;
-  color: var(--blood);
+  color: var(--bone);
 }
 
 .guide p {
   margin: 0;
-  color: var(--off);
-  font-size: 0.86rem;
+  color: var(--bone);
+  font-family: var(--ui);
+  font-size: 0.84rem;
   line-height: 1.55;
 }
 
@@ -497,22 +625,23 @@ body::after {
   width: min(100%, 620px);
   min-height: 48px;
   padding: 0 16px;
-  border: 1px solid var(--line-soft);
-  border-radius: 12px;
-  background: rgba(232, 232, 232, 0.045);
-  color: var(--off);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(5, 5, 5, 0.72);
+  color: var(--bone);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
 }
 
 .search::placeholder {
-  color: var(--muted);
+  color: var(--silver);
 }
 
 .empty {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.86rem;
 }
 
 /* ---------- the confirmation ---------- */
@@ -536,33 +665,34 @@ body::after {
 }
 
 .summary dt {
-  font-size: 0.6rem;
+  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--silver);
 }
 
 .summary dd {
   margin: 0;
-  font-size: 0.98rem;
-  color: var(--off);
+  font-size: 1rem;
+  color: var(--bone);
 }
 
 .summary dd small {
   display: block;
   margin-top: 2px;
-  color: var(--muted);
-  font-size: 0.78rem;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.76rem;
   line-height: 1.4;
 }
 
-/* How an iPhone installs the app: a quiet line, never a button that fails. */
 .install {
   margin: 14px 0 0;
   max-width: 44ch;
-  color: var(--muted);
-  font-size: 0.82rem;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.8rem;
   line-height: 1.6;
 }
 
@@ -575,22 +705,32 @@ body::after {
   min-height: 52px;
   padding: 0 26px;
   border: 1px solid var(--line);
-  border-radius: 2px;
-  background: rgba(20, 21, 24, 0.72);
-  color: var(--off);
+  border-radius: 0;
+  background: rgba(5, 5, 5, 0.72);
+  color: var(--bone);
   font: inherit;
-  font-size: 0.72rem;
+  font-family: var(--cond);
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform var(--fast) var(--ease), background var(--fast) var(--ease), border-color var(--fast) var(--ease);
+  transition: transform var(--fast) var(--ease), background var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--bone);
 }
 
 .btn.primary {
-  border-color: transparent;
-  background: var(--off);
-  color: #0a0b0d;
+  border-color: var(--bone);
+  background: var(--bone);
+  color: var(--black);
+}
+
+.btn.primary:hover {
+  background: #fff;
+  border-color: #fff;
 }
 
 .btn.primary:active {
@@ -600,11 +740,12 @@ body::after {
 .btn.ghost {
   border-color: transparent;
   background: none;
-  color: var(--muted);
+  color: var(--silver);
 }
 
 .btn.ghost:hover {
-  color: var(--off);
+  color: var(--bone);
+  border-color: var(--line-soft);
 }
 
 .btn:disabled {
@@ -618,14 +759,14 @@ body::after {
 
 /* Focus is always visible, with a pointer, a keyboard or a TV remote. */
 :focus-visible {
-  outline: 2px solid var(--off);
+  outline: 2px solid var(--bone);
   outline-offset: 3px;
 }
 
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--off);
+  outline: 2px solid var(--bone);
   outline-offset: 3px;
 }
 
@@ -645,13 +786,14 @@ select:focus-visible {
   animation-delay: 80ms;
 }
 
+.stage[data-anim="in"] .menu-screen {
+  animation: rise var(--slow) var(--ease) both;
+}
+
 .stage[data-anim="out"] {
   animation: fall var(--fast) var(--ease) both;
 }
 
-/* The motion moves and sharpens the words; it never hides them, so a page that
- * is painted without its animations (a background tab, a screenshot) still
- * reads, and a person who cannot see motion loses nothing. */
 @keyframes rise {
   from {
     transform: translateY(10px);
@@ -661,12 +803,80 @@ select:focus-visible {
   }
 }
 
-/* Nothing here starts or ends invisible: a page painted without its animations
- * (a background tab, a screenshot, a paused animator) still shows every word. */
 @keyframes fall {
   to {
     transform: translateY(-10px);
   }
+}
+
+/* ---------- the music cluster: fixed at the bottom, real controls ---------- */
+
+.music {
+  position: fixed;
+  right: clamp(12px, 3vw, 32px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 10px;
+  border: 1px solid var(--line-soft);
+  background: rgba(5, 5, 5, 0.88);
+  color: var(--bone);
+  font-family: var(--cond);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.music-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--bone);
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+
+.music-toggle[aria-pressed="true"] {
+  border-color: var(--line);
+}
+
+.music-toggle:hover {
+  border-color: var(--line);
+}
+
+.music-toggle .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.music-name {
+  white-space: nowrap;
+}
+
+.music-vol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--silver);
+}
+
+.music-vol input[type="range"] {
+  width: clamp(70px, 12vw, 140px);
+  margin: 0;
+  accent-color: var(--bone);
 }
 
 /* ---------- the live screen ---------- */
@@ -698,8 +908,8 @@ select:focus-visible {
 
 .live__meta {
   margin-inline-start: auto;
-  color: var(--muted);
-  font-size: 0.66rem;
+  color: var(--silver);
+  font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -707,13 +917,12 @@ select:focus-visible {
   text-overflow: ellipsis;
 }
 
-/* The status: a dot and a word, in the six states the session really has. */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: var(--muted);
-  font-size: 0.6rem;
+  color: var(--silver);
+  font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -724,24 +933,27 @@ select:focus-visible {
   content: "";
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 0;
   background: currentColor;
+  transform: rotate(45deg);
 }
 
 .pill[data-state="listening"],
 .pill[data-state="translating"],
 .pill[data-state="paused"] {
-  color: var(--off);
+  color: var(--bone);
 }
 
 .pill[data-state="translating"]::before {
-  background: var(--blood);
+  background: var(--bone);
   animation: breathe 1.2s ease-in-out infinite;
 }
 
 .pill[data-state="error"],
 .pill[data-state="unsupported"] {
-  color: #c04a53;
+  color: var(--bone);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @keyframes breathe {
@@ -761,7 +973,6 @@ select:focus-visible {
   background-color: #050506;
 }
 
-/* Four corner marks say where the picture will be, and nothing pretends to be it. */
 .live__frame::before {
   content: "";
   position: absolute;
@@ -790,8 +1001,7 @@ select:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  /* A noir grade on a real picture: it stays the game, only quieter. */
-  filter: grayscale(0.4) contrast(1.06) brightness(0.86);
+  filter: grayscale(0.55) contrast(1.08) brightness(0.86);
 }
 
 .live__grade {
@@ -819,15 +1029,16 @@ select:focus-visible {
   margin: 0;
   font-family: var(--serif);
   font-size: clamp(1.5rem, 4.4vw, 2.3rem);
-  font-weight: 400;
-  color: #f0f0f0;
+  font-weight: 300;
+  color: var(--bone);
 }
 
 .live__hint {
   margin: 0;
   max-width: 42ch;
-  color: var(--muted);
-  font-size: 0.88rem;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.84rem;
   line-height: 1.6;
 }
 
@@ -851,33 +1062,35 @@ select:focus-visible {
     14px clamp(18px, 6vw, 90px)
     10px;
   text-align: center;
-  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72) 55%);
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.78) 55%);
 }
 
 .live__prev {
   margin: 0;
   max-width: 60ch;
-  color: var(--muted);
-  font-size: 0.86rem;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.82rem;
   line-height: 1.5;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .live__src {
   margin: 0;
   max-width: 60ch;
-  color: rgba(232, 232, 232, 0.55);
-  font-size: 0.8rem;
+  color: rgba(233, 230, 223, 0.58);
+  font-family: var(--ui);
+  font-size: 0.78rem;
   line-height: 1.5;
 }
 
 .live__line {
   margin: 0;
   max-width: 64ch;
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: clamp(1.5rem, 4.4vw, 2.5rem);
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.45;
   letter-spacing: -0.005em;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 6px 30px rgba(0, 0, 0, 0.6);
@@ -892,7 +1105,6 @@ select:focus-visible {
   font-size: clamp(1.95rem, 5.6vw, 3.2rem);
 }
 
-/* Persian is written right to left, with its own font and a taller line. */
 .live__line[dir="rtl"],
 .live__prev[dir="rtl"],
 .live__src[dir="rtl"],
@@ -917,12 +1129,13 @@ select:focus-visible {
 .live__meter {
   margin: 0;
   min-height: 1.1em;
-  color: var(--muted);
+  color: var(--silver);
+  font-family: var(--ui);
   font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
 }
 
-/* ---------- controls: there when they are wanted, gone when they are not ---------- */
+/* ---------- controls: there when they are wanted, gone when not ---------- */
 
 .live__controls {
   display: flex;
@@ -937,7 +1150,7 @@ select:focus-visible {
 .live__controls .btn {
   min-height: 44px;
   padding: 0 14px;
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   letter-spacing: 0.16em;
 }
 
@@ -956,10 +1169,10 @@ select:focus-visible {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   max-height: 88dvh;
-  border-radius: 20px 20px 0 0;
+  border-radius: 0;
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(26, 27, 30, 0.99), rgba(9, 10, 12, 0.99));
-  box-shadow: 0 -30px 90px rgba(0, 0, 0, 0.75);
+  background: linear-gradient(180deg, rgba(20, 20, 21, 0.99), rgba(5, 5, 5, 0.99));
+  box-shadow: 0 -30px 90px rgba(0, 0, 0, 0.82);
   animation: sheetIn 240ms var(--ease) both;
 }
 
@@ -983,17 +1196,15 @@ select:focus-visible {
   gap: 12px;
   padding: 14px clamp(16px, 4vw, 22px) 12px;
   border-bottom: 1px solid var(--line-soft);
-  /* Opaque, so the body never shows through it while the sheet scrolls. */
-  background: #191a1d;
-  border-radius: 20px 20px 0 0;
+  background: #141415;
 }
 
 .sheet__head h2 {
   margin: 0;
   font-family: var(--serif);
-  font-size: 1.24rem;
-  font-weight: 400;
-  color: var(--off);
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--bone);
 }
 
 .sheet__body {
@@ -1016,11 +1227,12 @@ select:focus-visible {
 
 .set__label,
 .set > span {
-  font-size: 0.6rem;
+  font-family: var(--cond);
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--silver);
 }
 
 .set select,
@@ -1030,28 +1242,32 @@ select:focus-visible {
   width: 100%;
   min-height: 46px;
   padding: 0 14px;
-  border: 1px solid var(--line-soft);
-  border-radius: 10px;
-  background: rgba(232, 232, 232, 0.05);
-  color: var(--off);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(233, 230, 223, 0.05);
+  color: var(--bone);
   font: inherit;
-  font-size: 0.92rem;
+  font-family: var(--ui);
+  font-size: 0.9rem;
 }
 
 .set select option {
-  background: var(--charcoal);
-  color: var(--off);
+  background: var(--coal);
+  color: var(--bone);
 }
 
 .set .note {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.78rem;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.76rem;
   line-height: 1.5;
 }
 
 .set .note.error {
-  color: #c04a53;
+  color: var(--bone);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .set textarea {
@@ -1059,12 +1275,13 @@ select:focus-visible {
   min-height: 84px;
   padding: 12px 14px;
   resize: vertical;
-  border: 1px solid var(--line-soft);
-  border-radius: 10px;
-  background: rgba(232, 232, 232, 0.05);
-  color: var(--off);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(233, 230, 223, 0.05);
+  color: var(--bone);
   font: inherit;
-  font-size: 0.95rem;
+  font-family: var(--ui);
+  font-size: 0.92rem;
   line-height: 1.6;
 }
 
@@ -1076,10 +1293,9 @@ select:focus-visible {
 .set input[type="range"] {
   width: 100%;
   margin: 0;
-  accent-color: var(--off);
+  accent-color: var(--bone);
 }
 
-/* A pair of controls on one line, never wrapping into a second row on a phone. */
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -1087,29 +1303,28 @@ select:focus-visible {
   gap: 8px;
 }
 
-/* A setting nested in another is one row, not a second section. */
 .set .set {
   padding-top: 4px;
   border-top: 0;
 }
 
 .live__meter.error {
-  color: #c04a53;
+  color: var(--bone);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* The typed line is read at the subtitle size, inside the sheet. */
 .sheet .live__line {
   font-size: clamp(1.15rem, 4vw, 1.6rem);
   line-height: 1.6;
   text-shadow: none;
 }
 
-/* A segmented choice, for a size or an on/off pair. */
 .seg {
   display: inline-flex;
   flex-wrap: wrap;
-  border: 1px solid var(--line-soft);
-  border-radius: 2px;
+  border: 1px solid var(--line);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -1118,25 +1333,26 @@ select:focus-visible {
   padding: 0 16px;
   border: 0;
   background: none;
-  color: var(--muted);
+  color: var(--silver);
   font: inherit;
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
+  font-family: var(--cond);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
 .seg button[aria-pressed="true"] {
-  background: var(--off);
-  color: #0a0b0d;
+  background: var(--bone);
+  color: var(--black);
 }
 
-/* The pairing code and the capability rows. */
 .code {
   margin: 0;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 1.5rem;
   letter-spacing: 0.3em;
-  color: var(--off);
+  color: var(--bone);
 }
 
 .caps {
@@ -1154,8 +1370,9 @@ select:focus-visible {
   align-items: baseline;
   padding: 11px 0;
   border-top: 1px solid var(--line-soft);
-  font-size: 0.86rem;
-  color: var(--off);
+  font-family: var(--ui);
+  font-size: 0.82rem;
+  color: var(--bone);
 }
 
 .caps li:last-child {
@@ -1163,27 +1380,30 @@ select:focus-visible {
 }
 
 .caps .cap-state {
-  font-size: 0.56rem;
+  font-family: var(--cond);
+  font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--silver);
   overflow-wrap: anywhere;
 }
 
 .code--sm {
   font-size: 0.86rem;
   letter-spacing: 0.02em;
-  color: var(--muted);
+  color: var(--silver);
   overflow-wrap: anywhere;
 }
 
 .caps .cap-state[data-state="ready"] {
-  color: var(--off);
+  color: var(--bone);
 }
 
 .caps .cap-state[data-state="unsupported"] {
-  color: #b8454f;
+  color: var(--silver);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* One line of the dialogue history. */
@@ -1201,15 +1421,17 @@ select:focus-visible {
 
 .hist .hist__src {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.78rem;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.76rem;
 }
 
 .hist .hist__line {
   margin: 0;
+  font-family: var(--serif);
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--off);
+  color: var(--bone);
 }
 
 .hist .hist__line[dir="rtl"] {
@@ -1219,8 +1441,9 @@ select:focus-visible {
 
 .hist .hist__note {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.72rem;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.7rem;
 }
 
 /* ---------- the display window (?sub=CODE) ---------- */
@@ -1236,7 +1459,7 @@ select:focus-visible {
     clamp(18px, 5vw, 56px)
     calc(env(safe-area-inset-bottom, 0px) + 18px);
   background: #040405;
-  color: var(--off);
+  color: var(--bone);
 }
 
 .display__top {
@@ -1244,10 +1467,11 @@ select:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: 0.62rem;
+  font-family: var(--cond);
+  font-size: 0.66rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgba(232, 232, 232, 0.4);
+  color: rgba(233, 230, 223, 0.45);
   transition: opacity 700ms var(--ease);
 }
 
@@ -1257,7 +1481,7 @@ select:focus-visible {
 }
 
 .display__back:hover {
-  color: var(--off);
+  color: var(--bone);
 }
 
 .display__lines {
@@ -1277,12 +1501,14 @@ select:focus-visible {
 
 .display__item .sub-src {
   margin: 0;
-  color: rgba(232, 232, 232, 0.4);
-  font-size: 0.92rem;
+  color: rgba(233, 230, 223, 0.45);
+  font-family: var(--ui);
+  font-size: 0.9rem;
 }
 
 .display__item .sub-line {
   margin: 0;
+  font-family: var(--serif);
   font-size: clamp(2rem, 4.6vw, 3.4rem);
   line-height: 1.4;
   color: #fff;
@@ -1290,8 +1516,9 @@ select:focus-visible {
 
 .display__note {
   margin: 0;
-  color: rgba(232, 232, 232, 0.5);
-  font-size: 0.86rem;
+  color: rgba(233, 230, 223, 0.55);
+  font-family: var(--ui);
+  font-size: 0.84rem;
   text-align: center;
 }
 
@@ -1299,7 +1526,7 @@ select:focus-visible {
 
 @media (min-width: 900px) {
   .stage {
-    padding-block: clamp(30px, 7vh, 90px) 0;
+    padding-block: clamp(24px, 5vh, 64px) 0;
   }
 
   .options,
@@ -1310,7 +1537,7 @@ select:focus-visible {
   }
 
   .question {
-    font-size: clamp(2.6rem, 3.4vw, 4rem);
+    font-size: clamp(2.5rem, 3.4vw, 4rem);
   }
 
   .sheet {
@@ -1320,8 +1547,8 @@ select:focus-visible {
     height: fit-content;
     max-height: 84dvh;
     border: 1px solid var(--line);
-    border-radius: 6px;
-    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8);
+    border-radius: 0;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.85);
     animation: dialogIn 220ms var(--ease) both;
   }
 
@@ -1335,7 +1562,6 @@ select:focus-visible {
   }
 }
 
-/* A television is seen from a sofa: bigger type, safe margins, no hover. */
 @media (min-width: 1000px) and (pointer: coarse), (min-width: 1280px) {
   body {
     font-size: 19px;
@@ -1346,12 +1572,12 @@ select:focus-visible {
   }
 
   .question {
-    font-size: clamp(3rem, 3.4vw, 4.4rem);
+    font-size: clamp(2.9rem, 3.4vw, 4.3rem);
   }
 
   .option {
-    min-height: 68px;
-    padding-block: 20px;
+    min-height: 64px;
+    padding-block: 18px;
   }
 
   .option .name {
@@ -1359,13 +1585,17 @@ select:focus-visible {
   }
 
   .option .note {
-    font-size: 0.9rem;
+    font-size: 0.86rem;
   }
 
   .btn {
     min-height: 58px;
     padding-inline: 32px;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
+  }
+
+  .menu-item {
+    font-size: clamp(1.6rem, 2.5vw, 2.35rem);
   }
 
   .live__line {
@@ -1381,10 +1611,10 @@ select:focus-visible {
   }
 }
 
-/* With no pointer there is no hover: a row changes only on focus. */
 @media (hover: none) {
   .option:hover {
     padding-inline-start: 2px;
+    background: none;
   }
 
   .option:hover::before {
@@ -1393,10 +1623,186 @@ select:focus-visible {
 
   .option:focus-visible {
     padding-inline-start: 12px;
+    background: rgba(233, 230, 223, 0.04);
   }
 }
 
-/* ---------- Persian: the page turns around, the subtitle keeps its own run ---------- */
+/* ---------- a phone: the menu is rebuilt for a thumb ---------- */
+
+@media (max-width: 760px) {
+  .app {
+    padding-inline: clamp(14px, 4vw, 24px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 78px);
+  }
+
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  body[data-screen="menu"] .wordmark {
+    font-size: clamp(2.7rem, 14vw, 4.8rem);
+  }
+
+  .menu-screen {
+    gap: 18px;
+    padding-top: 4px;
+  }
+
+  .menu-screen::before {
+    width: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(5, 5, 5, 0.34) 0%,
+      rgba(5, 5, 5, 0.78) 46%,
+      rgba(5, 5, 5, 0.9) 100%
+    );
+  }
+
+  .menu {
+    width: 100%;
+    border-top: 1px solid var(--line);
+  }
+
+  .menu-item {
+    min-height: 52px;
+    padding: 8px 8px 8px 18px;
+    font-size: clamp(1.35rem, 6.6vw, 1.9rem);
+    letter-spacing: 0.06em;
+  }
+
+  .menu-item:hover,
+  .menu-item:focus-visible,
+  .menu-item.is-selected {
+    padding-left: 26px;
+  }
+
+  .menu-note {
+    padding-left: 18px;
+    font-size: 0.92rem;
+  }
+
+  .music {
+    left: 10px;
+    right: 10px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+  }
+
+  .music-toggle {
+    min-height: 48px;
+    padding: 0 10px;
+  }
+
+  .music-vol {
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .music-vol span {
+    display: none;
+  }
+
+  .music-vol input[type="range"] {
+    width: min(44vw, 170px);
+    height: 36px;
+  }
+
+  .stage__foot {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    width: 100%;
+  }
+
+  .btn {
+    min-height: 54px;
+    padding: 0 20px;
+    font-size: 0.78rem;
+  }
+
+  .options,
+  .search,
+  .summary {
+    width: 100%;
+  }
+
+  .option {
+    min-height: 54px;
+    padding-block: 14px;
+  }
+
+  .option .name {
+    font-size: 1.12rem;
+  }
+
+  .summary > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .sheet {
+    max-height: 92dvh;
+  }
+
+  .live__actions .btn {
+    min-height: 54px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 380px) {
+  body[data-screen="menu"] .wordmark {
+    font-size: clamp(2.5rem, 13.5vw, 3.6rem);
+  }
+
+  .menu-item {
+    min-height: 46px;
+    font-size: 1.28rem;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .menu-note {
+    font-size: 0.86rem;
+  }
+
+  .music-toggle {
+    font-size: 0.7rem;
+    padding: 0 6px;
+  }
+
+  .music-name {
+    max-width: 82px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* A phone held on its side has very little height to spare. */
+@media (max-height: 560px) and (max-width: 900px) {
+  .menu-item {
+    min-height: 42px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: clamp(1.2rem, 3.4vw, 1.6rem);
+  }
+
+  .menu-screen {
+    gap: 10px;
+  }
+
+  body[data-screen="menu"] .wordmark {
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+  }
+}
+
+/* ---------- Persian: the page turns around ---------- */
 
 [dir="rtl"] .question,
 [dir="rtl"] .hint,
@@ -1420,12 +1826,12 @@ select:focus-visible {
 [dir="rtl"] .summary dd small,
 [dir="rtl"] .set .note,
 [dir="rtl"] .live__hint,
-[dir="rtl"] .hist__line {
+[dir="rtl"] .hist__line,
+[dir="rtl"] .menu-note {
   font-family: var(--persian);
   line-height: 1.85;
 }
 
-/* Persian and Arabic are written without the wide tracking Latin needs. */
 [dir="rtl"] .eyebrow,
 [dir="rtl"] .group-head,
 [dir="rtl"] .option .tag,
@@ -1434,6 +1840,33 @@ select:focus-visible {
 [dir="rtl"] .pill,
 [dir="rtl"] .btn {
   letter-spacing: 0.06em;
+}
+
+[dir="rtl"] .menu-item {
+  text-align: right;
+  padding: 8px 24px 8px 10px;
+}
+
+[dir="rtl"] .menu-item::before {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .menu-item:hover,
+[dir="rtl"] .menu-item:focus-visible,
+[dir="rtl"] .menu-item.is-selected {
+  padding-right: 32px;
+  padding-left: 10px;
+}
+
+[dir="rtl"] .menu-screen::before {
+  inset: 0 0 0 auto;
+  background: linear-gradient(270deg, rgba(5, 5, 5, 0.86) 0%, rgba(5, 5, 5, 0.62) 55%, rgba(5, 5, 5, 0) 100%);
+}
+
+[dir="rtl"] .menu-note {
+  padding-left: 0;
+  padding-right: 24px;
 }
 
 /* ---------- nothing moves when a person asked for that ---------- */
