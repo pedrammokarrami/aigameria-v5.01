@@ -1,0 +1,243 @@
+name: console phase 7 real experience validation
+
+# Phase 7 validates the Phase 6 consoles and C64 with real Chromium runs:
+# existing Phase 6 regression tests, the Phase 7 runtime audit (home, store,
+# search, sound, gamepad, back) and real execution of every game Console TV
+# claims plays inside AIGAMERIA. Evidence is written only under
+# docs/console-phase7, never over the Phase 6 or reference images.
+# Never merges or deploys.
+
+on:
+  push:
+    branches:
+      - 'feat/console-phase7-validation'
+    paths:
+      - 'apps/web/**'
+      - 'tests/console-phase7/**'
+      - 'tests/console-transformation/**'
+      - 'tests/fixtures/archive/**'
+      - 'scripts/console-phase7-report.mjs'
+      - 'scripts/serve-web.mjs'
+      - '.github/workflows/console-phase7-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: console-phase7-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  phase6-unit:
+    name: Phase 6 existing Node regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Every Phase 7 module and the console TV script parses
+        run: |
+          set -euo pipefail
+          node --check apps/web/game-player/runtime.js
+          node --check tests/console-phase7/runtime-audit.cjs
+          node --check tests/console-phase7/consoles.cjs
+          node --check scripts/console-phase7-report.mjs
+          node -e '
+            const fs = require("node:fs");
+            const html = fs.readFileSync("apps/web/console-tv.html", "utf8");
+            const scripts = [...html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
+            if (!scripts.length) throw new Error("console-tv.html has no module script");
+            fs.writeFileSync("/tmp/console-tv-phase7.mjs", scripts[scripts.length - 1][1]);
+          '
+          node --check /tmp/console-tv-phase7.mjs
+          echo 'phase 7 modules and console-tv script parse'
+      - name: Existing Phase 6 catalog and console tests
+        run: |
+          set +e
+          status=0
+          for file in \
+            tests/catalog-api.test.mjs \
+            tests/catalog-frontend-fallback.test.mjs \
+            tests/catalog-identity.test.mjs \
+            tests/catalog-migration.test.mjs \
+            tests/catalog-snapshot.test.mjs \
+            tests/console-catalog.test.mjs \
+            tests/console-home-compare.test.mjs \
+            tests/console-sound-library.test.mjs; do
+            echo "--- $file"
+            node --test "$file" || status=1
+          done
+          exit "$status"
+
+  phase6-regression:
+    name: Phase 6 regression (${{ matrix.console }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        console: [genesis, amiga, sega32x, msx, pcengine, switch, steam, gbc, megadrive, c64]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        working-directory: tests/console-transformation
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run the Phase 6 regression at desktop and mobile
+        env:
+          CONSOLE_TARGET: ${{ matrix.console }}
+          CONSOLE_TRANSFORMATION_RESULTS_DIR: ${{ github.workspace }}/docs/console-phase7/${{ matrix.console }}/test-results
+        run: |
+          set -euo pipefail
+          mkdir -p "docs/console-phase7/${{ matrix.console }}/test-results"
+          cd tests/console-transformation
+          if [ "${{ matrix.console }}" = "c64" ]; then
+            npx playwright test c64.spec.js
+          else
+            npx playwright test console.spec.js
+          fi
+      - name: Keep this console's Phase 6 regression results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase7-regression-${{ matrix.console }}
+          path: docs/console-phase7
+          if-no-files-found: warn
+          retention-days: 14
+
+  runtime:
+    name: Phase 7 real game execution
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright, Chromium and pngjs
+        working-directory: tests/console-phase7
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run the real Console TV runtime audit and every claimed playable game
+        env:
+          CONSOLE_PHASE7_PORT: '4199'
+        run: |
+          set -euo pipefail
+          node --check tests/console-phase7/runtime-audit.cjs
+          node tests/console-phase7/runtime-audit.cjs
+      - name: Keep the runtime audit, game execution evidence and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase7-runtime
+          path: docs/console-phase7
+          if-no-files-found: warn
+          retention-days: 14
+
+  evidence:
+    name: Phase 7 evidence and job links
+    needs: [phase6-unit, phase6-regression, runtime]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download this run's real evidence
+        uses: actions/download-artifact@v4
+        with:
+          pattern: phase7-*
+          path: docs/console-phase7
+          merge-multiple: true
+      - name: Read this run's actual CI job ids
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" \
+            -o /tmp/phase7-jobs.json
+          node -e '
+            const jobs = JSON.parse(require("node:fs").readFileSync("/tmp/phase7-jobs.json", "utf8")).jobs || [];
+            for (const job of jobs) console.log(`${job.id}\t${job.name}\t${job.status}\t${job.conclusion || ""}`);
+          '
+      - name: Write each console's REPORT.md, scores.json and the Phase 7 index
+        env:
+          PHASE7_JOBS_FILE: /tmp/phase7-jobs.json
+        run: node scripts/console-phase7-report.mjs
+      - name: Commit the Phase 7 evidence to this branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/console-phase7
+          if git diff --cached --quiet; then
+            echo 'the Phase 7 evidence is already committed'
+            exit 0
+          fi
+          git commit -m "docs: the Phase 7 real console validation evidence [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+      - name: Keep every Phase 7 report, score, audit, test result and screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase7-evidence
+          path: docs/console-phase7
+          if-no-files-found: warn
+          retention-days: 14
+
+  result:
+    name: Phase 7 console acceptance result
+    needs: [phase6-unit, phase6-regression, runtime, evidence]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Read the Phase 7 evidence written by this run
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const root = "docs/console-phase7";
+            const required = ["genesis","amiga","sega32x","msx","pcengine","switch","steam","gbc","megadrive","c64"];
+            let failed = 0;
+            for (const id of required) {
+              const file = path.join(root, id, "scores.json");
+              if (!fs.existsSync(file)) { console.log(`${id}: MISSING scores.json`); failed += 1; continue; }
+              const scores = JSON.parse(fs.readFileSync(file, "utf8"));
+              console.log(`${id}: ${scores.phase7.status} (criteria ${scores.phase7.criteria_passed} passed, ${scores.phase7.criteria_partial} partial, ${scores.phase7.criteria_failed} failed)`);
+              if (scores.phase7.status !== "PASS") failed += 1;
+            }
+            if (failed) { console.error(`${failed} required console(s) are not PASS in Phase 7`); process.exit(1); }
+            console.log("all required consoles PASS Phase 7 acceptance");
+          '
