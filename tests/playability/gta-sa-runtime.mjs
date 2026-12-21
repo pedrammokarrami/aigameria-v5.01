@@ -141,7 +141,9 @@ const fixture = [
 const b64 = (bytes) => Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString('base64');
 
 const PROFILES = [
+  { name: 'desktop-chrome', engine: 'chromium', channel: 'chrome', label: 'Google Chrome, desktop (installed channel), real browser' },
   { name: 'desktop-chromium', engine: 'chromium', label: 'Chromium, desktop browser (Chrome engine)' },
+  { name: 'desktop-edge', engine: 'chromium', channel: 'msedge', label: 'Microsoft Edge, desktop (installed channel), real browser' },
   { name: 'android-chrome-profile', engine: 'chromium', devices: 'Pixel 7', label: 'Android Chrome (Pixel 7 profile) — emulated, not a physical phone' },
   { name: 'iphone-safari-profile', engine: 'webkit', devices: 'iPhone 13', label: 'iPhone Safari (iPhone 13 profile) — WebKit emulated, not a physical iPhone' },
 ];
@@ -160,6 +162,7 @@ async function runProfile(profile) {
   try {
     const type = profile.engine === 'webkit' ? webkit : chromium;
     const options = profile.engine === 'webkit' ? {} : { args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader'] };
+    if (profile.channel) options.channel = profile.channel;
     browser = await type.launch(options);
     record.browserVersion = browser.version();
     const contextOptions = profile.devices ? devices[profile.devices] : { viewport: { width: 1280, height: 800 } };
@@ -317,7 +320,8 @@ if (result.real.status === 'NOT_RUN') {
   }
 }
 
-writeFileSync(join(OUT, 'runtime-evidence.json'), JSON.stringify(result, null, 2));
+const EVIDENCE_FILE = String(process.env.RUNTIME_EVIDENCE_FILE || 'runtime-evidence.json');
+writeFileSync(join(OUT, EVIDENCE_FILE), JSON.stringify(result, null, 2));
 const failed = result.profiles.some((one) => one.status === 'FAIL') || result.real.status === 'FAIL';
 console.log(`RUNTIME ${JSON.stringify({ profiles: result.profiles.map((one) => `${one.profile}:${one.status}`), real: result.real.status })}`);
 if (failed) process.exitCode = 1;

@@ -41,6 +41,8 @@ jobs:
     name: GTA SA runtime, browsers
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      RUNTIME_PROFILES: desktop-chrome,desktop-chromium,android-chrome-profile,iphone-safari-profile
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,9 +95,49 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  edge:
+    name: GTA SA runtime, desktop Edge
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-webgl-spike
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright
+        working-directory: tests/playability
+        shell: bash
+        run: npm install --no-audit --no-fund
+
+      - name: The runtime in Microsoft Edge
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m http.server 4173 --bind 127.0.0.1 --directory apps/web &
+          SERVER=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/game-player/gta-sa-runtime.html > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          AUDIT_BASE_URL=http://127.0.0.1:4173 RUNTIME_PROFILES=desktop-edge RUNTIME_EVIDENCE_FILE=runtime-evidence-edge.json node tests/playability/gta-sa-runtime.mjs
+          kill "$SERVER" || true
+
+      - name: Keep the Edge runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-sa-runtime-edge-evidence
+          path: docs/game-playability/gta-sa-phase3
+          if-no-files-found: warn
+          retention-days: 14
+
   report:
     name: Runtime report and evidence
-    needs: runtime
+    needs: [runtime, edge]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -114,6 +156,28 @@ jobs:
           name: gta-sa-runtime-evidence
           path: docs/game-playability/gta-sa-phase3
 
+      - name: Take the Edge runtime artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: gta-sa-runtime-edge-evidence
+          path: edge-runtime
+
+      - name: Merge the Edge runtime result into the evidence
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const main = "docs/game-playability/gta-sa-phase3/runtime-evidence.json";
+            const edge = "edge-runtime/docs/game-playability/gta-sa-phase3/runtime-evidence-edge.json";
+            if (!fs.existsSync(edge)) { console.log("no Edge runtime evidence was written"); process.exit(0); }
+            const data = JSON.parse(fs.readFileSync(main, "utf8"));
+            const extra = JSON.parse(fs.readFileSync(edge, "utf8"));
+            const known = new Set((data.profiles || []).map((one) => one.profile));
+            for (const one of extra.profiles || []) if (!known.has(one.profile)) data.profiles.push(one);
+            if ((!data.real || data.real.status === "BLOCKED") && extra.real && extra.real.status !== "BLOCKED") data.real = extra.real;
+            fs.writeFileSync(main, JSON.stringify(data, null, 2));
+          '
+          rm -f docs/game-playability/gta-sa-phase3/runtime-evidence-edge.json
+
       - name: Write the runtime report
         run: |
           node -e '
@@ -122,6 +186,8 @@ jobs:
             if (!fs.existsSync(file)) { console.log("no runtime evidence was written"); process.exit(0); }
             const data = JSON.parse(fs.readFileSync(file, "utf8"));
             const statuses = (data.profiles || []).map((one) => `${one.profile}: ${one.status}`).join("; ") || "none";
+            const desktop = (data.profiles || []).filter((one) => !one.emulated).map((one) => `${one.profile}: ${one.status}`).join("; ") || "none";
+            const phones = (data.profiles || []).filter((one) => one.emulated).map((one) => `${one.profile}: ${one.status}`).join("; ") || "none";
             const lines = [
               "# AIGAMERIA — GTA San Andreas runtime (clean-room WebGL2)",
               "",
@@ -132,7 +198,7 @@ jobs:
               `| 1. VFS integration with real game assets | **${data.real.status === "PASS" ? "PASS" : "BLOCKED"}** | ${data.real.status === "PASS" ? "the visitor folder was chosen, stored and its IMG/DFF/TXD/IDE/IPL were read" : (data.real.reasons || []).join("; ")} |`,
               `| 2. Runtime boot of a real scene | **${data.real.status === "PASS" ? "PASS" : "BLOCKED"}** | ${data.real.status === "PASS" ? "data/gta.dat listed the IDE and IPL files the runtime placed and rendered" : "no real game files in this run; the synthetic fixture only proves the readers"} |`,
               `| 3. Real gameplay | **${data.real.status === "PASS" ? "PASS" : "BLOCKED"}** | ${data.real.status === "PASS" ? "the real map rendered in the browser with keyboard and pointer input; see the real screenshot" : "not claimed — only a synthetic fixture rendered"} |`,
-              `| 4. Platform compatibility | emulated profiles only | ${statuses} |`,
+              `| 4. Platform compatibility | real desktop browsers; emulated phone profiles | desktop: ${desktop}; emulated phones: ${phones}; physical Android/iPhone: BLOCKED (not tested) |`,
               `| 5. Licensing | clean-room | readers written from the public GTMods documentation (CC BY 4.0); no game code or game data ships here |`,
               "",
               "The synthetic check validates the runtime, not GTA SA itself.",
