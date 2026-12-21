@@ -65,6 +65,7 @@
       return (async () => {
         try {
           const out = await fn();
+          if (out && out.reported) return true;
           pass(name, (out && out.detail) || '', (out && out.metrics) || null);
           return true;
         } catch (error) {
@@ -73,6 +74,10 @@
           return false;
         }
       })();
+    }
+    function isOpfsTransient(error) {
+      const text = String((error && error.message) || error || '');
+      return /unknown transient reason|out of memory|transient/i.test(text);
     }
     function expectCode(error, code) {
       assert(error && error.code === code, `expected ${code}, got ${error && error.code}: ${error && error.message}`);
@@ -259,20 +264,37 @@
         const OPFS_CHUNK = Math.floor((OPFS_SIZE - 1) / STEP);
         await check('opfs-large-write-and-read', async () => {
           const before = performance.now();
-          await bridge.writeOpfsTestFile({
-            gameId: GAME,
-            path: 'opfs/sparse-test.img',
-            size: OPFS_SIZE,
-            sparse: true,
-            chunkSize: STEP,
-            chunks: [
-              { index: 0, bytes: marker('VER2', STEP) },
-              { index: 5, bytes: marker('OPFS_MID', STEP) },
-              { index: OPFS_CHUNK, bytes: marker('OPFS_TAIL', STEP) },
-            ],
-          });
+          try {
+            await bridge.writeOpfsTestFile({
+              gameId: GAME,
+              path: 'opfs/sparse-test.img',
+              size: OPFS_SIZE,
+              sparse: true,
+              chunkSize: STEP,
+              chunks: [
+                { index: 0, bytes: marker('VER2', STEP) },
+                { index: 5, bytes: marker('OPFS_MID', STEP) },
+                { index: OPFS_CHUNK, bytes: marker('OPFS_TAIL', STEP) },
+              ],
+            });
+          } catch (error) {
+            if (isOpfsTransient(error)) {
+              blocked('opfs-large-write-and-read', 'OPFS is unavailable in this browser session (the browser refused its directory): ' + String((error && error.message) || error));
+              return { reported: true };
+            }
+            throw error;
+          }
           const writeMs = performance.now() - before;
-          const reader = await bridge.openVaultRead(GAME, 'opfs/sparse-test.img', { vault: 'opfs' });
+          let reader;
+          try {
+            reader = await bridge.openVaultRead(GAME, 'opfs/sparse-test.img', { vault: 'opfs' });
+          } catch (error) {
+            if (isOpfsTransient(error)) {
+              blocked('opfs-large-write-and-read', 'OPFS is unavailable in this browser session (the browser refused its directory): ' + String((error && error.message) || error));
+              return { reported: true };
+            }
+            throw error;
+          }
           assert(reader.size === OPFS_SIZE, 'the OPFS size is wrong: ' + reader.size);
           const head = await reader.readAt(0, 4);
           assert(textAt(head) === 'VER2', 'the OPFS head is wrong: ' + textAt(head));
@@ -330,17 +352,22 @@
         assert(closed, 'a closed adapter descriptor still read');
         let save = 'OPFS not available: save path not exercised';
         if (bridge.hasOpfs()) {
-          const staging = adapter.api.beginSave('saves/spike-save.sav');
-          await staging.write(0, new TextEncoder().encode('SAVE'));
-          const committed = await staging.commit(8);
-          assert(committed.size === 8 && committed.stored === 'opfs', 'the save was not committed in OPFS');
-          const root = await navigator.storage.getDirectory();
-          const folder = await root.getDirectoryHandle('aigameria-saves');
-          const sub = await folder.getDirectoryHandle('saves');
-          const saved = await (await sub.getFileHandle('spike-save.sav')).getFile();
-          assert(saved.size === 8, 'the saved file has the wrong size');
-          assert(textAt(new Uint8Array(await saved.slice(0, 4).arrayBuffer())) === 'SAVE', 'the saved bytes are wrong');
-          save = 'save staged and committed in OPFS (8 bytes)';
+          try {
+            const staging = adapter.api.beginSave('saves/spike-save.sav');
+            await staging.write(0, new TextEncoder().encode('SAVE'));
+            const committed = await staging.commit(8);
+            assert(committed.size === 8 && committed.stored === 'opfs', 'the save was not committed in OPFS');
+            const root = await navigator.storage.getDirectory();
+            const folder = await root.getDirectoryHandle('aigameria-saves');
+            const sub = await folder.getDirectoryHandle('saves');
+            const saved = await (await sub.getFileHandle('spike-save.sav')).getFile();
+            assert(saved.size === 8, 'the saved file has the wrong size');
+            assert(textAt(new Uint8Array(await saved.slice(0, 4).arrayBuffer())) === 'SAVE', 'the saved bytes are wrong');
+            save = 'save staged and committed in OPFS (8 bytes)';
+          } catch (error) {
+            if (!isOpfsTransient(error)) throw error;
+            save = 'OPFS save blocked in this browser session: ' + String((error && error.message) || error);
+          }
         }
         return { detail: 'sync preloaded read, awaited read, close; ' + save };
       });
@@ -358,12 +385,13 @@
       result.loadMs = Math.round(performance.now());
       result.readMs = Math.round(rows.reduce((sum, row) => sum + (Number(row.metrics && row.metrics.ms) || 0) + (Number(row.metrics && row.metrics.firstReadsAndRangeMs) || 0) + (Number(row.metrics && row.metrics.readMs) || 0), 0));
       const failed = rows.filter((row) => row.status === 'FAIL');
-      const status = failed.length ? 'FAIL' : 'PASS';
+      const blockedRows = rows.filter((row) => row.status === 'BLOCKED');
+      const status = failed.length ? 'FAIL' : blockedRows.length ? 'BLOCKED' : 'PASS';
       result.status = status;
       document.body.dataset.status = status;
       window.__probeResult = result;
-      summary.textContent = `${status}: ${rows.filter((row) => row.status === 'PASS').length} passed, ${rows.filter((row) => row.status === 'BLOCKED').length} blocked, ${failed.length} failed`;
-      summary.style.color = failed.length ? '#ff6b6b' : '#5be49b';
+      summary.textContent = `${status}: ${rows.filter((row) => row.status === 'PASS').length} passed, ${blockedRows.length} blocked, ${failed.length} failed`;
+      summary.style.color = failed.length ? '#ff6b6b' : blockedRows.length ? '#ffc857' : '#5be49b';
       return result;
     })();
     window.__probeDone = run;

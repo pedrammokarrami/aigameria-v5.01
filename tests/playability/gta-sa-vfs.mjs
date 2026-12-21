@@ -123,10 +123,12 @@ async function runProfile(name) {
     await page.screenshot({ path: join(OUT, shot), fullPage: true });
     record.screenshot = shot;
     const failed = (record.probe && record.probe.rows ? record.probe.rows : []).filter((row) => row.status === 'FAIL');
-    record.status = failed.length || record.probe.status === 'FAIL' ? 'FAIL' : 'PASS';
+    const blockedRows = (record.probe && record.probe.rows ? record.probe.rows : []).filter((row) => row.status === 'BLOCKED');
+    record.status = failed.length || record.probe.status === 'FAIL' ? 'FAIL' : (blockedRows.length || record.probe.status === 'BLOCKED') ? 'BLOCKED' : 'PASS';
     if (record.pageErrors.length) record.reasons.push('page errors: ' + record.pageErrors.slice(0, 2).join('; '));
     if (record.consoleErrors.length) record.reasons.push('console errors: ' + record.consoleErrors.slice(0, 2).join('; '));
     if (failed.length) record.reasons.push('failed checks: ' + failed.map((row) => row.name).join(', '));
+    if (blockedRows.length) record.reasons.push('blocked checks: ' + blockedRows.map((row) => row.name).join(', '));
     console.log(`${record.status}\t${name}\t${record.probe.loadMs} ms\t${record.browserVersion}`);
   } catch (error) {
     const message = String((error && error.message) || error).split('\n')[0].slice(0, 240);

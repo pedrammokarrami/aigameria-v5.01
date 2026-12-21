@@ -83,6 +83,7 @@ const playable = readJson('gta-sa-playable.json');
 
 const probePass = probes.filter((one) => one.status === 'PASS');
 const probeFail = probes.filter((one) => one.status === 'FAIL');
+const probeBlocked = probes.filter((one) => one.status === 'BLOCKED');
 const bridgePass = probePass.length > 0 && probeFail.length === 0;
 const randomReadRow = probes.some((one) => (one.probe && one.probe.rows ? one.probe.rows : []).some((row) => row.name === 'idb-random-read-seeks' && row.status === 'PASS'));
 const realBrowserEvidence = probePass.some((one) => !one.emulated && one.browserVersion && one.screenshot);
@@ -100,6 +101,7 @@ if (probeFail.length || (build && build.status === 'FAIL')) {
   else if (build.status !== 'PASS') reasons.push('the Unity WebGL build is ' + build.status);
   if (!probes.length) reasons.push('no browser probe evidence was written');
   else if (!bridgePass) reasons.push('no browser profile passed the bridge probe');
+  for (const one of probeBlocked) reasons.push(`${one.profile} is BLOCKED: ${(one.reasons || []).join('; ') || 'see its evidence'}`);
   if (probes.length && !randomReadRow) reasons.push('no passed idb-random-read-seeks row was recorded');
   if (probes.length && !realBrowserEvidence) reasons.push('no non-emulated desktop browser ran the probe with a screenshot');
   webglRuntime = reasons.length
