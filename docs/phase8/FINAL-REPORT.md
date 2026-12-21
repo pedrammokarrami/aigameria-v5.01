@@ -2,20 +2,20 @@
 
 **Overall: PARTIAL**
 
-Measured in real Chromium (Chromium 161.0.8219.4) on 2026-12-21T13:22:01.877Z, v22.24.0 on linux x64. The audit file is `docs/phase8/real-game-validation/audit.json`.
+Measured in real Chromium (Chromium 161.0.8219.4) on 2026-12-21T15:48:10.618Z, v22.24.0 on linux x64. The audit file is `docs/phase8/real-game-validation/audit.json`.
 
-- CI run: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874
-- Runtime job: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156805121101 (success)
-- Evidence job: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156808510863
-- Unit job: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804806007 (success)
-- Commit: 0b61ed7dc68feab4fb3d20da65acd254d48f5fa7
+- CI run: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250
+- Runtime job: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902506778 (success)
+- Evidence job: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156914896446
+- Unit job: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902072442 (success)
+- Commit: 8c263db9429fb1fa2d95b12d8444acfa196a2528
 
 ## Runtime families
 
 | runtime | verification | PASS | PARTIAL | BLOCKED | tested games |
 | --- | --- | --- | --- | --- | --- |
-| Browser-native HTML5 (DOM, Canvas, WebGL) (`html5-native`) | VERIFIED | 1 | 1 | 0 | a-dark-room: PASS, chrome-dino: PARTIAL |
-| WASM-4 (WebAssembly fantasy console) (`wasm4`) | PARTIAL | 0 | 1 | 0 | sapper-wasm4: NOT_PLAYABLE, formula-1-wasm4: PARTIAL |
+| Browser-native HTML5 (DOM, Canvas, WebGL) (`html5-native`) | VERIFIED | 2 | 0 | 0 | a-dark-room: PASS, chrome-dino: PASS |
+| WASM-4 (WebAssembly fantasy console) (`wasm4`) | NOT_PLAYABLE | 0 | 0 | 0 | sapper-wasm4: NOT_PLAYABLE, formula-1-wasm4: NOT_PLAYABLE |
 | MelonJS (HTML5 game engine) (`melonjs`) | PARTIAL | 0 | 1 | 0 | clumsy-bird: PARTIAL |
 | Blockly Games (visual-programming runtime) (`blockly-games`) | VERIFIED | 1 | 0 | 0 | blockly-games-maze: PASS |
 
@@ -25,10 +25,10 @@ Measured in real Chromium (Chromium 161.0.8219.4) on 2026-12-21T13:22:01.877Z, v
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2048 (`2048`) | wasm4 | not tested | NOT_PLAYABLE | — | — | 0 | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
 | A Dark Room (`a-dark-room`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
-| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | tested | PARTIAL | PARTIAL | PASS | 10 | desktop: real input changed the game, but: a second input showed no continued progression / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
-| Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | tested | NOT_PLAYABLE | NOT_PLAYABLE | PARTIAL | 8 | desktop: no real input could be delivered to the game inside the frame / mobile: real input changed the game, but: a second input showed no continued progression |
-| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: a second input showed no continued progression / mobile: real input changed the game, but: a second input showed no continued progression |
-| Clumsy Bird (`clumsy-bird`) | melonjs | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame / mobile: real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame |
+| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
+| Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | tested | NOT_PLAYABLE | NOT_PLAYABLE | NOT_PLAYABLE | 6 | desktop: real input was delivered but neither the rendered picture nor the game DOM changed / mobile: real input was delivered but neither the rendered picture nor the game DOM changed |
+| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | tested | NOT_PLAYABLE | NOT_PLAYABLE | NOT_PLAYABLE | 6 | desktop: real input was delivered but neither the rendered picture nor the game DOM changed / mobile: real input was delivered but neither the rendered picture nor the game DOM changed |
+| Clumsy Bird (`clumsy-bird`) | melonjs | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame / mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame |
 | Blockly Games: Maze (`blockly-games-maze`) | blockly-games | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
 | Hextris (`hextris`) | html5-native | tested | NOT_PLAYABLE | NOT_PLAYABLE | NOT_PLAYABLE | 6 | desktop: the hosted page refused to load in the frame (chrome-error://chromewebdata/) / mobile: the hosted page refused to load in the frame (chrome-error://chromewebdata/) |
 | HexGL (`hexgl`) | html5-native | not tested | NOT_PLAYABLE | — | — | 0 | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
@@ -46,26 +46,25 @@ All ten Phase 6 regression consoles passed in this run, and the Phase 7 real run
 
 | console | job | conclusion | link |
 | --- | --- | --- | --- |
-| genesis | 156804807074 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804807074 |
-| amiga | 156804806861 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804806861 |
-| sega32x | 156804807060 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804807060 |
-| msx | 156804807083 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804807083 |
-| pcengine | 156804806622 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804806622 |
-| switch | 156804807098 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804807098 |
-| steam | 156804807009 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804807009 |
-| gbc | 156804807041 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804807041 |
-| megadrive | 156804807054 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804807054 |
-| c64 | 156804807062 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50809829874/job/156804807062 |
+| genesis | 156902073517 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902073517 |
+| amiga | 156902073415 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902073415 |
+| sega32x | 156902073295 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902073295 |
+| msx | 156902073352 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902073352 |
+| pcengine | 156902073396 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902073396 |
+| switch | 156902073198 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902073198 |
+| steam | 156902073678 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902073678 |
+| gbc | 156902073566 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902073566 |
+| megadrive | 156902073805 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902073805 |
+| c64 | 156902073372 | success | https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50837930250/job/156902073372 |
 
 Phase 7 runtime audit: exit code 0, job conclusion success.
 
 ## Blockers and limitations
 
 - 2048 (`2048`): NOT_PLAYABLE — Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe.
-- Chrome Dino (T-Rex Runner) (`chrome-dino`): PARTIAL — desktop: real input changed the game, but: a second input showed no continued progression | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit
-- Sapper (WASM-4) (`sapper-wasm4`): NOT_PLAYABLE — desktop: no real input could be delivered to the game inside the frame | mobile: real input changed the game, but: a second input showed no continued progression
-- Formula 1 (WASM-4) (`formula-1-wasm4`): PARTIAL — desktop: real input changed the game, but: a second input showed no continued progression | mobile: real input changed the game, but: a second input showed no continued progression
-- Clumsy Bird (`clumsy-bird`): PARTIAL — desktop: real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame
+- Sapper (WASM-4) (`sapper-wasm4`): NOT_PLAYABLE — desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input was delivered but neither the rendered picture nor the game DOM changed
+- Formula 1 (WASM-4) (`formula-1-wasm4`): NOT_PLAYABLE — desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input was delivered but neither the rendered picture nor the game DOM changed
+- Clumsy Bird (`clumsy-bird`): PARTIAL — desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame
 - Hextris (`hextris`): NOT_PLAYABLE — desktop: the hosted page refused to load in the frame (chrome-error://chromewebdata/) | mobile: the hosted page refused to load in the frame (chrome-error://chromewebdata/)
 - HexGL (`hexgl`): NOT_PLAYABLE — Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe.
 - Astray (`astray`): NOT_PLAYABLE — Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe.

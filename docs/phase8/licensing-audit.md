@@ -11,9 +11,9 @@ Every game below is opened at its own official hosted page inside a frame. No RO
 | --- | --- | --- | --- | --- | --- |
 | 2048 (`2048`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
 | A Dark Room (`a-dark-room`) | html5-native | MPL-2.0 | OPEN_LICENSE | PASS |  |
-| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | BSD-3-Clause (extracted source) | PARTIAL_OPEN_LICENSE | PARTIAL |  |
+| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | BSD-3-Clause (extracted source) | PARTIAL_OPEN_LICENSE | PASS |  |
 | Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
-| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | MIT | OPEN_LICENSE | PARTIAL |  |
+| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
 | Clumsy Bird (`clumsy-bird`) | melonjs | GPL-3.0 | OPEN_LICENSE | PARTIAL |  |
 | Blockly Games: Maze (`blockly-games-maze`) | blockly-games | Apache-2.0 | OPEN_LICENSE | PASS |  |
 | Hextris (`hextris`) | html5-native | NOASSERTION (see repository LICENSE) | UNVERIFIED | NOT_PLAYABLE |  |
