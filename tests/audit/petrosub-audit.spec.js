@@ -352,13 +352,21 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
       continue;
     }
     if (!first) await expect(page.locator('#live')).toBeVisible();
-    const chooserPromise = page.waitForEvent('filechooser', { timeout: 20_000 });
-    await (first ? page.locator('[data-action="shot"]').click() : page.locator('#live-shot').click());
-    const chooser = await chooserPromise;
+    // The first image uses the visible menu/file-chooser door; after a picture is
+    // drawn the placeholder (and its shot button) is hidden, so later images in
+    // the same live session go through the same hidden input the button opens.
+    let chooser = null;
+    if (first) {
+      const chooserPromise = page.waitForEvent('filechooser', { timeout: 20_000 });
+      await page.locator('[data-action="shot"]').click();
+      chooser = await chooserPromise;
+    }
+    const shotVisible = await page.locator('#live-shot').isVisible();
     const requestPromise = page.waitForRequest(TRANSLATE_REQUEST, { timeout: 150_000 }).catch(() => null);
     const responsePromise = page.waitForResponse(TRANSLATE_PREDICATE, { timeout: 150_000 }).catch(() => null);
     const started = Date.now();
-    await chooser.setFiles(file);
+    if (chooser) await chooser.setFiles(file);
+    else await page.locator('#live-file').setInputFiles(file);
     const request = await requestPromise;
     const response = await responsePromise;
     const elapsed = Date.now() - started;
@@ -382,6 +390,8 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
     const recall = wordRecall(item.reference, ocrText);
     results.push({
       ...item,
+      shotVisible,
+      picker: chooser ? 'filechooser' : 'hidden-input',
       ocrText,
       ocrCharAccuracy: Math.round(similarity(item.reference, ocrText) * 100),
       ocrWordRecall: Math.round(recall.ratio * 100),
@@ -400,9 +410,7 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
   let duplicate = { prevented: null, notice: '' };
   const clean = path.join(FIXTURES, 'clean-large.png');
   if (fs.existsSync(clean)) {
-    const chooserPromise = page.waitForEvent('filechooser', { timeout: 20_000 });
-    await page.locator('#live-shot').click();
-    const chooser = await chooserPromise;
+    const shotVisibleAtRepeat = await page.locator('#live-shot').isVisible();
     let translatedAgain = false;
     const requestPromise = page
       .waitForRequest(TRANSLATE_REQUEST, { timeout: 8_000 })
@@ -410,11 +418,11 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
         translatedAgain = true;
       })
       .catch(() => {});
-    await chooser.setFiles(clean);
+    await page.locator('#live-file').setInputFiles(clean);
     await requestPromise;
     await page.waitForTimeout(500);
     const notice = (await page.locator('#live-meter').innerText()).trim();
-    duplicate = { prevented: !translatedAgain, notice };
+    duplicate = { prevented: !translatedAgain, notice, shotVisibleAtRepeat, picker: 'hidden-input' };
   }
 
   await screenshot(page, test, 'ocr-last-frame');
