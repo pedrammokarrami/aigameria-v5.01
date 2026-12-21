@@ -1,0 +1,73 @@
+name: Game Sub Max Payne menu
+
+on:
+  push:
+    branches: [feat/max-payne-menu]
+  pull_request:
+    paths:
+      - site/game-sub/**
+      - tests/site/**
+      - tests/game-sub/**
+      - .github/workflows/game-sub-max-payne.yml
+  workflow_dispatch:
+
+jobs:
+  game-sub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the Game Sub scripts parse
+        run: |
+          for file in site/game-sub/src/main.js site/game-sub/src/sound.js site/game-sub/src/particles.js site/game-sub/src/i18n.js site/game-sub/sw.js; do
+            node --input-type=module --check < "$file"
+          done
+          node --check tests/game-sub/serve.mjs
+          node --check tests/site/game-sub.capture.mjs
+      - name: Install the test dependencies
+        working-directory: tests/site
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium and WebKit
+        working-directory: tests/site
+        run: npx playwright install --with-deps chromium webkit
+      - name: Start the branch Game Sub server
+        run: node tests/game-sub/serve.mjs > /tmp/game-sub-server.log 2>&1 &
+      - name: Wait for the local page
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/game-sub/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/game-sub-server.log || true
+          exit 1
+      - name: Run the Game Sub page on desktop, Android, iPhone and a small phone
+        working-directory: tests/site
+        env:
+          SITE_BASE_URL: http://127.0.0.1:4173
+        run: >-
+          npx playwright test game-sub.live.spec.js
+          --project=game-sub
+          --project=game-sub-pixel-7
+          --project=game-sub-iphone
+          --project=game-sub-small
+      - name: Capture the before and after screenshots
+        if: always()
+        working-directory: tests/site
+        env:
+          SITE_BASE_URL: http://127.0.0.1:4173
+        run: node game-sub.capture.mjs
+      - name: Show the local server log
+        if: always()
+        run: cat /tmp/game-sub-server.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game-sub-max-payne-report
+          path: |
+            tests/site/report
+            tests/game-sub/evidence

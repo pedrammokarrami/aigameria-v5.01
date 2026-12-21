@@ -110,7 +110,7 @@ async function typeLine(page, text = 'Reload before the wave hits.') {
 test.describe('the Game Sub page, live', () => {
   test('the Max Payne menu offers seven real doors with a note, mouse, arrow keys and touch', async ({
     page,
-  }) => {
+  }, testInfo) => {
     const problems = watch(page);
     await openPage(page, PAGE);
     await expect(page.locator('.wordmark')).toHaveText('PETROSUB');
@@ -150,8 +150,9 @@ test.describe('the Game Sub page, live', () => {
     await expect(page.locator('.menu-item')).toHaveCount(7);
     await expect(page.locator('.menu-item').nth(0)).toHaveClass(/is-selected/);
 
-    // Touch opens a door too: SHARE SCREEN asks for the setup it still needs.
-    await page.locator('.menu-item').nth(1).tap();
+    // Touch opens a door too on a touch screen: SHARE SCREEN asks for the setup it still needs.
+    if (testInfo.project.use.hasTouch) await page.locator('.menu-item').nth(1).tap();
+    else await page.locator('.menu-item').nth(1).click();
     await expect(page.locator('#stage-title')).toHaveText('Choose your language');
     assertClean(problems);
   });
@@ -301,6 +302,7 @@ test.describe('the Game Sub page, live', () => {
       )
       .toMatchObject({ sound: false, volume: 0.2 });
 
+    await stored(page, {}, { sound: false, volume: 0.2 });
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#sound .music-name')).toHaveText('Music off');
@@ -310,7 +312,6 @@ test.describe('the Game Sub page, live', () => {
     await page.locator('#sound').click();
     await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true');
     const beforeLive = await page.evaluate(() => window.__audio.closed);
-    await stored(page);
     await page.locator('[data-action="start"]').click();
     await expect(page.locator('#live')).toBeVisible();
     await page.locator('#live-exit').click();

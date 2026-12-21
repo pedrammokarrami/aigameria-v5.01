@@ -1151,7 +1151,9 @@ function bindTvRemote() {
         const items = Array.from(menu.querySelectorAll('.menu-item'));
         if (!items.length) return;
         event.preventDefault();
-        const current = items.indexOf(document.activeElement);
+        const focused = items.indexOf(document.activeElement);
+        const chosen = items.findIndex((item) => item.classList.contains('is-selected'));
+        const current = focused === -1 ? chosen : focused;
         const step = forward ? 1 : -1;
         const next = current === -1 ? 0 : (current + step + items.length) % items.length;
         items[next].focus();
