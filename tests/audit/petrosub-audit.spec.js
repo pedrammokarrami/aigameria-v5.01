@@ -204,9 +204,9 @@ test('settings and data: real values persist across reload and clear removes the
   const before = await page.evaluate(() => JSON.parse(localStorage.getItem('petrosub.v3') || '{}'));
 
   await page.locator('#sheet [data-set="ocr"]').selectOption('deu');
-  await page.locator('#sheet [data-size="l"]').click();
+  await activate(page.locator('#sheet [data-size="l"]'));
   await page.locator('#sheet [data-set="target"]').selectOption('de');
-  await page.locator('#sheet [data-sound="off"]').click();
+  await activate(page.locator('#sheet [data-sound="off"]'));
   await page.locator('#sheet [data-set="volume"]').fill('0.35');
 
   await expect
