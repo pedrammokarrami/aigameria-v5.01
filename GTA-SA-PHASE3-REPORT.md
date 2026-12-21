@@ -1,6 +1,6 @@
 # AIGAMERIA — GTA San Andreas Phase 3: the WebGL feasibility spike
 
-Written 2026-12-21T01:32:58.115Z on branch `feat/gta-sa-webgl-spike`. Not merged into `main`, never deployed.
+Written 2026-12-21T01:36:03.737Z on branch `feat/gta-sa-webgl-spike`. Not merged into `main`, never deployed.
 
 ## Outcomes
 
@@ -69,7 +69,7 @@ They stay in the repository and in the spike build, and are recorded in the buil
 | item | value |
 |---|---|
 | status | **BLOCKED** |
-| recorded at | 2026-12-21T01:31:56.047Z |
+| recorded at | 2026-12-21T01:34:35.060Z |
 | project commit | `f685c437f48721afc0787f27d22c85d96e8684c7` |
 | Unity version | `2020.3.26f1` |
 | scripting backend | IL2CPP |
@@ -100,10 +100,10 @@ An independent JavaScript module, `apps/web/game-player/gta-sa-vfs-bridge.js`, o
 
 | profile | browser | emulated | status | browser version | probe load | page / console errors | evidence |
 |---|---|---|---|---|---|---|---|
-| Android Chrome (Pixel 7 profile) | chromium | yes — device profile, not a physical device | **PASS** | 161.0.8219.4 | 638 ms | 0 page / 0 console | vfs-probe-android-chrome.png |
-| Google Chrome, desktop | chromium | no | **PASS** | 159.0.8154.58 | 728 ms | 0 page / 0 console | vfs-probe-desktop-chrome.png |
-| Microsoft Edge, desktop | chromium | no | **PASS** | 159.0.4402.55 | 1508 ms | 0 page / 0 console | vfs-probe-desktop-edge.png |
-| iPhone Safari (iPhone 13 profile) | webkit | yes — device profile, not a physical device | **FAIL** | 27.2 | 358 ms | 0 page / 0 console | vfs-probe-iphone-safari.png |
+| Android Chrome (Pixel 7 profile) | chromium | yes — device profile, not a physical device | **PASS** | 161.0.8219.4 | 527 ms | 0 page / 0 console | vfs-probe-android-chrome.png |
+| Google Chrome, desktop | chromium | no | **PASS** | 159.0.8154.58 | 685 ms | 0 page / 0 console | vfs-probe-desktop-chrome.png |
+| Microsoft Edge, desktop | chromium | no | **PASS** | 159.0.4402.55 | 970 ms | 0 page / 0 console | vfs-probe-desktop-edge.png |
+| iPhone Safari (iPhone 13 profile) | webkit | yes — device profile, not a physical device | **FAIL** | 27.2 | 352 ms | 0 page / 0 console | vfs-probe-iphone-safari.png |
 
 ### Android Chrome (Pixel 7 profile)
 
@@ -118,11 +118,11 @@ An independent JavaScript module, `apps/web/game-player/gta-sa-vfs-bridge.js`, o
 |---|---|---|---|
 | webgl-context | PASS | webgl2 — WebGL 2.0 (OpenGL ES 3.0 Chromium) — ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) | {"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","vendor":"Google Inc. (Google)"} |
 | bridge-contract | PASS | sources: idb, opfs; chunk 4194304 bytes |  |
-| idb-sparse-put-512mb | PASS | 536870912 bytes, 128 chunks, 4 stored | {"ms":62,"meta":{"heapBytes":19300000,"limitBytes":3760000000}} |
-| idb-random-read-seeks | PASS | magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes | {"firstReadsAndRangeMs":46,"seekBytes":2621440,"chunksFetched":51,"largestFetch":4194304,"meta":{"heapBytes":19300000,"limitBytes":3760000000}} |
+| idb-sparse-put-512mb | PASS | 536870912 bytes, 128 chunks, 4 stored | {"ms":57,"meta":{"heapBytes":19300000,"limitBytes":3760000000}} |
+| idb-random-read-seeks | PASS | magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes | {"firstReadsAndRangeMs":31,"seekBytes":2621440,"chunksFetched":51,"largestFetch":4194304,"meta":{"heapBytes":19300000,"limitBytes":3760000000}} |
 | idb-incomplete-file | PASS | chunk 1 of a 16 MiB file is missing: E_INCOMPLETE |  |
 | idb-errors-and-closed | PASS | E_RANGE, E_CLOSED, E_NOT_FOUND and E_ACCESS are reported by code |  |
-| opfs-large-write-and-read | PASS | 64 MiB written chunk by chunk in 98 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND | {"writeMs":98,"readMs":169,"largestFetch":4194304,"meta":{"heapBytes":19300000,"limitBytes":3760000000}} |
+| opfs-large-write-and-read | PASS | 64 MiB written chunk by chunk in 82 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND | {"writeMs":82,"readMs":132,"largestFetch":4194304,"meta":{"heapBytes":19300000,"limitBytes":3760000000}} |
 | validate-magic | PASS | VER2 at 0 accepted, MZ at 0 rejected (it saw "VE" at 0) |  |
 | unity-vfs-adapter | PASS | sync preloaded read, awaited read, close; save staged and committed in OPFS (8 bytes) |  |
 | cleanup | PASS | the synthetic IndexedDB files were removed |  |
@@ -140,11 +140,11 @@ An independent JavaScript module, `apps/web/game-player/gta-sa-vfs-bridge.js`, o
 |---|---|---|---|
 | webgl-context | PASS | webgl2 — WebGL 2.0 (OpenGL ES 3.0 Chromium) — ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) | {"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","vendor":"Google Inc. (Google)"} |
 | bridge-contract | PASS | sources: idb, opfs; chunk 4194304 bytes |  |
-| idb-sparse-put-512mb | PASS | 536870912 bytes, 128 chunks, 4 stored | {"ms":91,"meta":{"heapBytes":19411433,"limitBytes":4395630592}} |
-| idb-random-read-seeks | PASS | magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes | {"firstReadsAndRangeMs":35,"seekBytes":2621440,"chunksFetched":51,"largestFetch":4194304,"meta":{"heapBytes":65508469,"limitBytes":4395630592}} |
+| idb-sparse-put-512mb | PASS | 536870912 bytes, 128 chunks, 4 stored | {"ms":69,"meta":{"heapBytes":19411421,"limitBytes":4395630592}} |
+| idb-random-read-seeks | PASS | magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes | {"firstReadsAndRangeMs":30,"seekBytes":2621440,"chunksFetched":51,"largestFetch":4194304,"meta":{"heapBytes":65475757,"limitBytes":4395630592}} |
 | idb-incomplete-file | PASS | chunk 1 of a 16 MiB file is missing: E_INCOMPLETE |  |
 | idb-errors-and-closed | PASS | E_RANGE, E_CLOSED, E_NOT_FOUND and E_ACCESS are reported by code |  |
-| opfs-large-write-and-read | PASS | 64 MiB written chunk by chunk in 105 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND | {"writeMs":105,"readMs":162,"largestFetch":4194304,"meta":{"heapBytes":23092936,"limitBytes":4395630592}} |
+| opfs-large-write-and-read | PASS | 64 MiB written chunk by chunk in 152 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND | {"writeMs":152,"readMs":150,"largestFetch":4194304,"meta":{"heapBytes":23092924,"limitBytes":4395630592}} |
 | validate-magic | PASS | VER2 at 0 accepted, MZ at 0 rejected (it saw "VE" at 0) |  |
 | unity-vfs-adapter | PASS | sync preloaded read, awaited read, close; save staged and committed in OPFS (8 bytes) |  |
 | cleanup | PASS | the synthetic IndexedDB files were removed |  |
@@ -162,11 +162,11 @@ An independent JavaScript module, `apps/web/game-player/gta-sa-vfs-bridge.js`, o
 |---|---|---|---|
 | webgl-context | PASS | webgl2 — WebGL 2.0 (OpenGL ES 3.0 Chromium) — ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) | {"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","vendor":"Google Inc. (Google)"} |
 | bridge-contract | PASS | sources: idb, opfs; chunk 4194304 bytes |  |
-| idb-sparse-put-512mb | PASS | 536870912 bytes, 128 chunks, 4 stored | {"ms":126,"meta":{"heapBytes":19424066,"limitBytes":4395630592}} |
-| idb-random-read-seeks | PASS | magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes | {"firstReadsAndRangeMs":14,"seekBytes":2621440,"chunksFetched":51,"largestFetch":4194304,"meta":{"heapBytes":65505562,"limitBytes":4395630592}} |
+| idb-sparse-put-512mb | PASS | 536870912 bytes, 128 chunks, 4 stored | {"ms":207,"meta":{"heapBytes":19424078,"limitBytes":4395630592}} |
+| idb-random-read-seeks | PASS | magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes | {"firstReadsAndRangeMs":19,"seekBytes":2621440,"chunksFetched":51,"largestFetch":4194304,"meta":{"heapBytes":65472862,"limitBytes":4395630592}} |
 | idb-incomplete-file | PASS | chunk 1 of a 16 MiB file is missing: E_INCOMPLETE |  |
 | idb-errors-and-closed | PASS | E_RANGE, E_CLOSED, E_NOT_FOUND and E_ACCESS are reported by code |  |
-| opfs-large-write-and-read | PASS | 64 MiB written chunk by chunk in 46 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND | {"writeMs":46,"readMs":130,"largestFetch":4194304,"meta":{"heapBytes":44409757,"limitBytes":4395630592}} |
+| opfs-large-write-and-read | PASS | 64 MiB written chunk by chunk in 60 ms; head, middle, tail and 20 random 64 KiB seeks read; fetched 24 chunks; missing file: E_NOT_FOUND | {"writeMs":60,"readMs":156,"largestFetch":4194304,"meta":{"heapBytes":31621165,"limitBytes":4395630592}} |
 | validate-magic | PASS | VER2 at 0 accepted, MZ at 0 rejected (it saw "VE" at 0) |  |
 | unity-vfs-adapter | PASS | sync preloaded read, awaited read, close; save staged and committed in OPFS (8 bytes) |  |
 | cleanup | PASS | the synthetic IndexedDB files were removed |  |
@@ -185,8 +185,8 @@ An independent JavaScript module, `apps/web/game-player/gta-sa-vfs-bridge.js`, o
 |---|---|---|---|
 | webgl-context | PASS | webgl2 — WebGL 2.0 — Apple GPU | {"renderer":"Apple GPU","vendor":"Apple Inc."} |
 | bridge-contract | PASS | sources: idb, opfs; chunk 4194304 bytes |  |
-| idb-sparse-put-512mb | PASS | 536870912 bytes, 128 chunks, 4 stored | {"ms":76,"meta":null} |
-| idb-random-read-seeks | PASS | magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes | {"firstReadsAndRangeMs":42,"seekBytes":2621440,"chunksFetched":51,"largestFetch":4194304,"meta":null} |
+| idb-sparse-put-512mb | PASS | 536870912 bytes, 128 chunks, 4 stored | {"ms":66,"meta":null} |
+| idb-random-read-seeks | PASS | magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes | {"firstReadsAndRangeMs":33,"seekBytes":2621440,"chunksFetched":51,"largestFetch":4194304,"meta":null} |
 | idb-incomplete-file | PASS | chunk 1 of a 16 MiB file is missing: E_INCOMPLETE |  |
 | idb-errors-and-closed | PASS | E_RANGE, E_CLOSED, E_NOT_FOUND and E_ACCESS are reported by code |  |
 | opfs-large-write-and-read | FAIL | E_ACCESS: OPFS refused its directory: The operation failed for an unknown transient reason (e.g. out of memory). |  |
