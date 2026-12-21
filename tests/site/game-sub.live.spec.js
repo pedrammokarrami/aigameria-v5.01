@@ -148,6 +148,9 @@ test.describe('the Game Sub page, live', () => {
     await expect(page.locator('#stage-title')).toHaveText('Choose your language');
     await page.keyboard.press('Escape');
     await expect(page.locator('.menu-item')).toHaveCount(7);
+    // The menu opens on START SESSION; point at it again in case the pointer
+    // still rests where the old menu item was.
+    await page.locator('.menu-item').nth(0).hover();
     await expect(page.locator('.menu-item').nth(0)).toHaveClass(/is-selected/);
 
     // Touch opens a door too on a touch screen: SHARE SCREEN asks for the setup it still needs.

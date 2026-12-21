@@ -1030,6 +1030,9 @@ function bindEvents() {
     if (!sheet.isOpen()) return;
     if ($('sheet').contains(event.target)) return;
     if (event.target.closest('[data-sheet-keep]')) return;
+    // A menu door opens its own sheet from this same click; it must not be
+    // closed again as the click bubbles up to the page.
+    if (event.target.closest('.menu-item')) return;
     sheet.close();
   });
 

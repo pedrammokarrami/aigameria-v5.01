@@ -184,7 +184,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.video.srcObject = stream;
     el.video.hidden = false;
     el.frame.dataset.picture = 'true';
-    el.placeholder.hidden = true;
+    el.title.hidden = true;
     el.hint.hidden = true;
   }
 
@@ -208,7 +208,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.frame.style.backgroundImage = `url("${url}")`;
     el.frame.dataset.picture = 'true';
     el.video.hidden = true;
-    el.placeholder.hidden = true;
+    el.title.hidden = true;
     el.hint.hidden = true;
   }
 
