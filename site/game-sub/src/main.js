@@ -940,6 +940,12 @@ function bindStage() {
   const root = $('stage');
 
   root.addEventListener('click', (event) => {
+    const menuItem = event.target.closest('.menu-item');
+    if (menuItem) {
+      selectMenuItem(menuItem, { cue: false });
+      menuAction(menuItem.dataset.action);
+      return;
+    }
     const choice = event.target.closest('[data-choice]');
     if (choice) {
       const [stage, id] = choice.dataset.choice.split(':');
@@ -947,6 +953,7 @@ function bindStage() {
       return;
     }
     if (event.target.closest('#stage-back')) return go(previousStage(ui.stage));
+    if (event.target.closest('#stage-menu')) return go('menu');
     if (event.target.closest('#stage-continue')) return go(nextStage(ui.stage));
     if (event.target.closest('#stage-guide')) return openGuide();
     if (event.target.closest('#stage-edit')) return go('language');
@@ -964,12 +971,49 @@ function bindStage() {
 function bindEvents() {
   bindStage();
 
+  // A browser gives no sound before a person's own first gesture: the score
+  // starts there, and only when the preference is on.
+  let armed = false;
+  const armMusic = () => {
+    if (armed) return;
+    armed = true;
+    music.gesture();
+    if (state.prefs.sound) music.start(state.prefs.volume);
+  };
+  document.addEventListener('pointerdown', armMusic, { once: true, capture: true });
+  document.addEventListener('keydown', armMusic, { once: true, capture: true });
+  document.addEventListener('touchstart', armMusic, { once: true, capture: true, passive: true });
+
   $('sound').addEventListener('click', () => {
     state.prefs.sound = !state.prefs.sound;
     persist();
     paintSound();
-    if (state.prefs.sound) ambient.start(state.prefs.volume);
-    else ambient.stop();
+    if (state.prefs.sound) {
+      music.start(state.prefs.volume);
+      music.cue('select');
+    } else {
+      music.cue('back');
+      music.stop();
+    }
+  });
+
+  $('volume')?.addEventListener('input', (event) => {
+    state.prefs.volume = Math.min(1, Math.max(0, Number(event.target.value) || 0));
+    persist();
+    music.setVolume(state.prefs.volume);
+    paintSound();
+  });
+
+  // The menu answers the pointer: hovering selects the item and says what it does.
+  document.addEventListener('pointerover', (event) => {
+    if (!event.target || !event.target.closest) return;
+    const item = event.target.closest('.menu-item');
+    if (item) selectMenuItem(item);
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!event.target || !event.target.closest) return;
+    const item = event.target.closest('.menu-item');
+    if (item) selectMenuItem(item);
   });
 
   $('sheet-close').addEventListener('click', () => sheet.close());
@@ -1028,8 +1072,8 @@ function bindEvents() {
       state.prefs.sound = sound.dataset.sound === 'on';
       persist();
       paintSound();
-      if (state.prefs.sound) ambient.start(state.prefs.volume);
-      else ambient.stop();
+      if (state.prefs.sound) music.start(state.prefs.volume);
+      else music.stop();
       body.querySelectorAll('[data-sound]').forEach((button) => {
         button.setAttribute('aria-pressed', String(button.dataset.sound === (state.prefs.sound ? 'on' : 'off')));
       });
@@ -1047,8 +1091,28 @@ function bindEvents() {
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (sheet.isOpen()) sheet.close();
-    else if (live) live.stop();
+    if (sheet.isOpen()) {
+      sheet.close();
+      return;
+    }
+    if (live) {
+      live.stop();
+      return;
+    }
+    if (ui.stage === 'options') {
+      music.cue('back');
+      go('menu');
+      return;
+    }
+    if (ui.stage === 'language' || ui.stage === 'ready') {
+      music.cue('back');
+      go('menu');
+      return;
+    }
+    if (QUESTIONS.includes(ui.stage)) {
+      music.cue('back');
+      go(previousStage(ui.stage));
+    }
   });
 
   window.addEventListener('online', () => {
@@ -1076,6 +1140,20 @@ function bindTvRemote() {
     const forward = event.key === 'ArrowDown' || event.key === 'ArrowRight';
     const backward = event.key === 'ArrowUp' || event.key === 'ArrowLeft';
     if (!forward && !backward) return;
+    if (!sheet.isOpen() && !live) {
+      const menu = document.querySelector('#stage .menu');
+      if (menu) {
+        const items = Array.from(menu.querySelectorAll('.menu-item'));
+        if (!items.length) return;
+        event.preventDefault();
+        const current = items.indexOf(document.activeElement);
+        const step = forward ? 1 : -1;
+        const next = current === -1 ? 0 : (current + step + items.length) % items.length;
+        items[next].focus();
+        selectMenuItem(items[next]);
+        return;
+      }
+    }
     if (!sheet.isOpen() && typing(document.activeElement)) return;
 
     const scope = sheet.isOpen() ? $('sheet') : live ? $('live') : $('app');
