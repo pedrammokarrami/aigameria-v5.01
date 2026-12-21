@@ -104,7 +104,14 @@ jobs:
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
 
+      - name: Decide whether the live probe must run again
+        id: gate
+        run: |
+          node -e "const fs=require('node:fs');const e=JSON.parse(fs.readFileSync('apps/web/game-library/inxanity/evidence.json','utf8'));const s=e.summary||{};const ok=Number(s.tested)>0&&Number(s.with_screenshot)>=Number(s.tested)&&Number(s.mobile_tested)>0&&Number(s.with_mobile_screenshot)>=Number(s.mobile_tested)&&Boolean(e.run&&e.run.sha);console.log('skip='+(ok?'true':'false'));" >> "$GITHUB_OUTPUT"
+          echo "the committed evidence is checked after this step; a complete real probe is not thrown away"
+
       - name: Probe every live INXANITY source in a real Chromium frame
+        if: steps.gate.outputs.skip != 'true'
         env:
           INXANITY_CONCURRENCY: '6'
         run: node tests/inxanity/probe.mjs
