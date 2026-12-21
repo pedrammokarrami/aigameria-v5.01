@@ -1,7 +1,7 @@
 // The live homepage, aigameria.com, in a real browser.
 //
 // The nine rooms, the live game archive, the global search over every room,
-// the guest's sign-in gate, the Game Sub panel, the profile door, the layouts
+// the guest's sign-in gate, the Game Sub page, the profile door, the layouts
 // and the WebKit path are all exercised against the deployed page. The API is
 // the real one; nothing is mocked.
 
@@ -52,7 +52,10 @@ test.describe('the live homepage', () => {
     await expect(page.locator('.mod[data-app="social"]')).toHaveAttribute('href', '/social/');
     await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('href', '/arena/');
     await expect(page.locator('.mod[data-app="coach"]')).toHaveAttribute('href', '/coach/');
-    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute('data-open-game-sub', '');
+    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute(
+      'href',
+      'https://pedrammokarrami.github.io/petrosub-web/'
+    );
     await expect(page.locator('.mod[data-app="search"]')).toHaveAttribute('data-world-search', '');
     await expect(page.locator('.mod[data-app="profile"]')).toHaveAttribute('data-ag-profile', '');
     const socialBackground = await page
@@ -143,7 +146,7 @@ test.describe('the live homepage', () => {
     assertClean(problems);
   });
 
-  test('a guest meets the sign-in gate, the Game Sub panel and the profile door', async ({
+  test('a guest meets the sign-in gate, the Game Sub page and the profile door', async ({
     page,
   }) => {
     const problems = await openHome(page);
@@ -155,13 +158,14 @@ test.describe('the live homepage', () => {
     await page.locator('#ag-wrap .guest').click();
     await expect(page.locator('#ag-wrap')).toHaveCount(0);
 
-    await page.locator('.mod[data-app="game-sub"] .cta').click();
-    await expect(page.locator('#ag-sub')).toBeVisible();
-    await expect(page.locator('#ag-sub')).toContainText('Game sub');
-    await expect(page.locator('#ag-sub-in')).toBeVisible();
-    await expect(page.locator('#ag-sub-run')).toBeVisible();
-    await page.locator('#ag-sub').getByRole('button', { name: 'Close', exact: true }).click();
-    await expect(page.locator('#ag-sub')).toHaveCount(0);
+    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute(
+      'href',
+      'https://pedrammokarrami.github.io/petrosub-web/'
+    );
+    await expect(page.locator('footer a', { hasText: 'Game Sub' })).toHaveAttribute(
+      'href',
+      'https://pedrammokarrami.github.io/petrosub-web/'
+    );
 
     await page.locator('.mod[data-app="search"] .cta').click();
     await expect
