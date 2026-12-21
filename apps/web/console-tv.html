@@ -1013,6 +1013,10 @@ function launchPlayer(entry, game) {
   if (entry) {
     rememberPlayed(entry.id, game.id);
     rememberGame(entry.id, game.id);
+  } else {
+    // Started from the vault shelf on the wall: the TV room becomes the stage.
+    pick.hidden = true;
+    room.hidden = false;
   }
   if (state.environment && typeof state.environment.setActive === 'function') state.environment.setActive(false);
   state.view = 'runtime';
@@ -1036,6 +1040,9 @@ function launchPlayer(entry, game) {
         if (typeof state.environment.refocus === 'function') state.environment.refocus();
       } else {
         gamesEl.hidden = false;
+        pick.hidden = false;
+        room.hidden = true;
+        document.body.dataset.view = 'makers';
       }
       if (state.detail) detailEl.hidden = false;
     },
