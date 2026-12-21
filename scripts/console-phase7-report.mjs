@@ -212,10 +212,12 @@ async function buildConsole(cfg) {
     phase6_regression_desktop: regD,
     phase6_regression_mobile: regM,
     phase6_quality_preserved: {
-      status: phase6 && phase6.ok && regD.status === STATUS.PASS && regM.status === STATUS.PASS ? STATUS.PASS : STATUS.FAIL,
-      note: phase6 && phase6.ok
-        ? 'Phase 6 evidence and its screenshots are preserved; both regression viewports pass.'
-        : 'Phase 6 evidence is missing or its regression did not pass.',
+      status: cfg.extra ? STATUS.NA : phase6 && phase6.ok && regD.status === STATUS.PASS && regM.status === STATUS.PASS ? STATUS.PASS : STATUS.FAIL,
+      note: cfg.extra
+        ? 'Archive-only card: no Phase 6 visual score or regression suite exists for it.'
+        : phase6 && phase6.ok
+          ? 'Phase 6 evidence and its screenshots are preserved; both regression viewports pass.'
+          : 'Phase 6 evidence is missing or its regression did not pass.',
     },
     console_home_mounted: {
       status: hasRuntime ? statusOf(home) : STATUS.FAIL,
@@ -284,6 +286,7 @@ async function buildConsole(cfg) {
       for (const line of list) if (!runtimeLimitations.includes(line)) runtimeLimitations.push(line);
     }
   }
+  if (runtime && runtime.gamepad && runtime.gamepad.note) limitations.push(runtime.gamepad.note);
   limitations.push(...runtimeLimitations);
   if (games.some((game) => game.status === STATUS.PARTIAL)) {
     limitations.push('Pause is measured on the frame comparison for the real cross-origin game; see pause_resume and each game runs.');
@@ -469,7 +472,7 @@ async function main() {
   lines.push('');
   lines.push(`Overall: **${allRequired && results.every((one) => one.phase7.status === STATUS.PASS) ? 'PASS' : 'BLOCKED'}**`);
   lines.push('');
-  lines.push('Phase 7 does not redesign any console. It validates the Phase 6 homes, the archive data and, for every game that Console TV claims plays in AIGAMERIA, real execution in Chromium with screenshots. A missing evidence file is reported, never assumed to pass.');
+  lines.push('Phase 7 does not redesign any console. It validates the Phase 6 homes, the archive data and, for every game that Console TV claims plays in AIGAMERIA, real execution in Chromium with screenshots. A missing evidence file is reported, never assumed to pass. The Browser (HTML5) card is an archive-only extra (where Chrome Dino lives), not one of the nine Phase 6 consoles or the C64 benchmark.');
   lines.push('');
   lines.push('## Console-by-console result');
   lines.push('');

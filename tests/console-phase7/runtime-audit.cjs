@@ -195,16 +195,48 @@ async function catalogReport(page, cfg) {
   }, entryFor(cfg));
 }
 
+async function storeIsOpen(page) {
+  return page.evaluate(() => {
+    const shell = document.querySelector('.store-shell');
+    return Boolean(shell && !shell.hidden);
+  }).catch(() => false);
+}
+
+async function closeStore(page) {
+  const selectors = [
+    '.store-shell [data-psn-close]',
+    '.store-shell [data-xbs-close]',
+    '.store-shell [data-esh-close]',
+    '.store-shell [data-st-close]',
+    '.store-shell [data-slc-close]',
+    '.store-shell [data-close]',
+  ];
+  for (const selector of selectors) {
+    const button = page.locator(selector).first();
+    if (await button.isVisible().catch(() => false)) {
+      await button.click({ timeout: 5000 }).catch(() => {});
+      break;
+    }
+  }
+  await page.keyboard.press('Escape').catch(() => {});
+  await page.waitForFunction(() => {
+    const shell = document.querySelector('.store-shell');
+    return !shell || shell.hidden;
+  }, { timeout: 6000 }).catch(() => {});
+  return !(await storeIsOpen(page));
+}
+
 async function openStore(page, cfg, folder) {
   const result = { opened: false, content: false, closed: false, note: '' };
   try {
+    if (await storeIsOpen(page)) await closeStore(page);
     const button = page.locator('.env-store').first();
     await button.waitFor({ state: 'visible', timeout: 8000 });
-    await button.click();
+    await button.click({ timeout: 8000 });
     const shell = page.locator('.store-shell').first();
     await shell.waitFor({ state: 'visible', timeout: 15000 });
     result.opened = true;
-    await page.waitForTimeout(1400);
+    await page.waitForTimeout(1200);
     const content = await page.evaluate(() => {
       const shell = document.querySelector('.store-shell');
       if (!shell || shell.hidden) return { children: 0, text: '' };
@@ -216,12 +248,7 @@ async function openStore(page, cfg, folder) {
     result.content = content.children > 0 && content.text.length > 0;
     result.note = content.text;
     await writeShot(folder, `${cfg.id}-${folder.split(path.sep).slice(-2, -1)[0]}-store.png`, await page.screenshot());
-    await page.keyboard.press('Escape');
-    await page.waitForFunction(() => {
-      const shell = document.querySelector('.store-shell');
-      return !shell || shell.hidden;
-    }, { timeout: 6000 });
-    result.closed = true;
+    result.closed = await closeStore(page);
   } catch (error) {
     result.note = String((error && error.message) || error);
   }
@@ -231,10 +258,11 @@ async function openStore(page, cfg, folder) {
 async function openSearch(page, cfg) {
   const result = { opened: false, input: false, closed: false, note: '' };
   try {
+    if (await storeIsOpen(page)) await closeStore(page);
     const host = page.locator(cfg.selector).first();
     const button = host.locator('[data-kit="search"], [data-act="search"], .env-search').first();
     await button.waitFor({ state: 'visible', timeout: 6000 });
-    await button.click();
+    await button.click({ timeout: 8000 });
     const overlay = page.locator('.ck-search').first();
     await overlay.waitFor({ state: 'visible', timeout: 8000 });
     result.opened = true;
@@ -289,8 +317,7 @@ async function gamepadCheck(page, cfg) {
     await shell.waitFor({ state: 'visible', timeout: 6000 });
     result.pressed = true;
     result.note = 'Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner).';
-    await page.keyboard.press('Escape');
-    await shell.waitFor({ state: 'hidden', timeout: 6000 });
+    await closeStore(page);
   } catch (error) {
     result.note = `Synthetic gamepad check: ${String((error && error.message) || error)}`;
     await page.evaluate(() => {
@@ -361,12 +388,12 @@ async function runGame(page, cfg, game, viewport, folder) {
   try {
     const menu = page.getByRole('button', { name: new RegExp(escapeRegex(game.title || game.id).slice(0, 40), 'i') }).first();
     await menu.waitFor({ state: 'visible', timeout: 8000 });
-    await menu.click();
+    await menu.click({ timeout: 8000 });
     result.checks.menu_selected = true;
     const play = page.getByRole('button', { name: 'Play', exact: true }).first();
     await play.waitFor({ state: 'visible', timeout: 8000 });
     result.checks.detail_opened = true;
-    await play.click();
+    await play.click({ timeout: 8000 });
     const runtime = page.locator('#tvRuntime');
     await runtime.waitFor({ state: 'visible', timeout: 10000 });
     result.checks.play_opened = true;
@@ -392,7 +419,9 @@ async function runGame(page, cfg, game, viewport, folder) {
     const box = await frame.boundingBox();
     if (box) await frame.click({ position: { x: Math.round(box.width * 0.5), y: Math.round(box.height * 0.5) }, timeout: 6000 }).catch(() => {});
     await page.keyboard.press('Space');
+    await page.keyboard.press('Enter');
     await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowUp');
     await page.waitForTimeout(900);
     const after = await frame.screenshot({ timeout: 30000 });
     const afterPath = await writeShot(path.join(folder, 'screenshots'), `${slug}-after-input.png`, after);
@@ -405,11 +434,11 @@ async function runGame(page, cfg, game, viewport, folder) {
     if (await pauseButton.isVisible()) {
       result.checks.pause_supported = true;
       const pauseBefore = await frame.screenshot({ timeout: 20000 });
-      await pauseButton.click();
+      await pauseButton.click({ timeout: 6000 });
       const overlayVisible = await page.locator('#tvRuntime [data-rt-paused]').first().isVisible().catch(() => false);
       await page.waitForTimeout(1400);
-      if (!overlayVisible) await pauseButton.click();
-      else await page.locator('#tvRuntime [data-rt-resume]').first().click();
+      if (!overlayVisible) await pauseButton.click({ timeout: 6000 });
+      else await page.locator('#tvRuntime [data-rt-resume]').first().click({ timeout: 6000 });
       await page.waitForTimeout(250);
       const pauseAfter = await frame.screenshot({ timeout: 20000 });
       const pauseDiff = changedShare(pauseBefore, pauseAfter);
