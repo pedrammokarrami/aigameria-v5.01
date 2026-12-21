@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.phase8.game-playability/1",
   "phase": 8,
-  "generated_at": "2026-12-21T12:19:41.850Z",
-  "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-  "run_id": "50798001083",
+  "generated_at": "2026-12-21T13:01:54.664Z",
+  "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+  "run_id": "50805309362",
   "upstream": {
     "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
     "branch": "runtime/universal-gaming-v4",
@@ -13,24 +13,24 @@
   "audit": {
     "file": "docs/phase8/real-game-validation/audit.json",
     "present": true,
-    "run_id": "50798001083",
-    "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-    "generated_at": "2026-12-21T12:14:39.033Z",
+    "run_id": "50805309362",
+    "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+    "generated_at": "2026-12-21T12:56:59.987Z",
     "browser": "Chromium 161.0.8219.4",
-    "duration_ms": 196745,
+    "duration_ms": 194992,
     "summary": {
       "rows": 14,
       "counts": {
-        "PASS": 5,
-        "PARTIAL": 3,
+        "PASS": 6,
+        "PARTIAL": 5,
         "BLOCKED": 0,
-        "NOT_PLAYABLE": 6
+        "NOT_PLAYABLE": 3
       },
       "combined": {
         "a-dark-room": "PASS",
         "chrome-dino": "PARTIAL",
         "sapper-wasm4": "NOT_PLAYABLE",
-        "formula-1-wasm4": "NOT_PLAYABLE",
+        "formula-1-wasm4": "PARTIAL",
         "clumsy-bird": "PARTIAL",
         "blockly-games-maze": "PASS",
         "hextris": "NOT_PLAYABLE"
@@ -46,9 +46,9 @@
     "total": 16,
     "tested": 7,
     "PASS": 2,
-    "PARTIAL": 2,
+    "PARTIAL": 3,
     "BLOCKED": 0,
-    "NOT_PLAYABLE": 12
+    "NOT_PLAYABLE": 11
   },
   "passedRuntimeFamilies": [
     "html5-native",
@@ -64,7 +64,7 @@
     "file": "docs/phase8/regression/regression-summary.json",
     "consoles_ok": true,
     "phase7_regression_ok": true,
-    "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50798001083"
+    "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50805309362"
   },
   "games": [
     {
@@ -88,9 +88,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -126,7 +126,7 @@
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 19939,
+          "duration_ms": 20272,
           "frame_url": "https://adarkroom.doublespeakgames.com/",
           "rendered": true,
           "input_effect": true,
@@ -198,24 +198,24 @@
             "picture": {
               "width": 1280,
               "height": 735,
-              "bytes": 31988,
+              "bytes": 31854,
               "nonBlankRatio": 0.9999,
-              "colors": 170,
-              "mean": 253.6,
-              "stdDev": 11.9
+              "colors": 192,
+              "mean": 253.2,
+              "stdDev": 15.8
             },
             "idle": {
-              "diffRatio": 0.0158,
-              "meanDiff": 0.9,
+              "diffRatio": 0.017,
+              "meanDiff": 1.6,
               "sampled": 62720,
-              "changed": 992
+              "changed": 1066
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0225,
-                "meanDiff": 1.5,
+                "diffRatio": 0.0206,
+                "meanDiff": 0.8,
                 "sampled": 62720,
-                "changed": 1412
+                "changed": 1290
               },
               "domChanged": true,
               "textChanged": true,
@@ -235,7 +235,7 @@
               "pixelPass": false
             },
             "motion": {
-              "frames": 49,
+              "frames": 50,
               "changedSamples": 1
             }
           },
@@ -245,8 +245,8 @@
             "gameTitle": "A Dark Room",
             "runtimeId": "html5-native",
             "launchUrl": "https://adarkroom.doublespeakgames.com/",
-            "launchedAt": "2026-12-21T12:14:39.873Z",
-            "loadedAt": "2026-12-21T12:14:40.200Z",
+            "launchedAt": "2026-12-21T12:57:00.984Z",
+            "loadedAt": "2026-12-21T12:57:01.289Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -294,7 +294,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:14:39.871Z",
+              "unlockedAt": "2026-12-21T12:57:00.982Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -309,7 +309,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T12:14:39.871Z",
+            "unlockedAt": "2026-12-21T12:57:00.982Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -330,12 +330,12 @@
             "width": 390,
             "height": 844
           },
-          "duration_ms": 19922,
+          "duration_ms": 20024,
           "frame_url": "https://adarkroom.doublespeakgames.com/",
           "rendered": true,
           "input_effect": true,
           "progression_observed": true,
-          "motion": true,
+          "motion": false,
           "audio": {
             "expected": true,
             "observed": true,
@@ -390,7 +390,7 @@
             "rendered_picture": true,
             "input_effect": true,
             "progression_observed": true,
-            "motion": true,
+            "motion": false,
             "audio_expected": true,
             "audio_observed": true,
             "save_expected": true,
@@ -402,29 +402,29 @@
             "picture": {
               "width": 780,
               "height": 1352,
-              "bytes": 54613,
-              "nonBlankRatio": 1,
-              "colors": 14,
-              "mean": 251.7,
-              "stdDev": 21.4
+              "bytes": 45800,
+              "nonBlankRatio": 0.9932,
+              "colors": 16,
+              "mean": 251.5,
+              "stdDev": 24.8
             },
             "idle": {
-              "diffRatio": 0.0291,
-              "meanDiff": 3.1,
+              "diffRatio": 0.0295,
+              "meanDiff": 4,
               "sampled": 62033,
-              "changed": 1808
+              "changed": 1827
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.044,
-                "meanDiff": 2.1,
+                "diffRatio": 0.0226,
+                "meanDiff": 1.2,
                 "sampled": 62033,
-                "changed": 2728
+                "changed": 1405
               },
               "domChanged": true,
               "textChanged": true,
               "svgChanged": false,
-              "pixelPass": true
+              "pixelPass": false
             },
             "round2": {
               "diff": {
@@ -439,8 +439,8 @@
               "pixelPass": false
             },
             "motion": {
-              "frames": 49,
-              "changedSamples": 1
+              "frames": 50,
+              "changedSamples": 0
             }
           },
           "bridge": {
@@ -449,8 +449,8 @@
             "gameTitle": "A Dark Room",
             "runtimeId": "html5-native",
             "launchUrl": "https://adarkroom.doublespeakgames.com/",
-            "launchedAt": "2026-12-21T12:16:16.049Z",
-            "loadedAt": "2026-12-21T12:16:16.395Z",
+            "launchedAt": "2026-12-21T12:58:40.743Z",
+            "loadedAt": "2026-12-21T12:58:41.067Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -498,7 +498,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:16:16.048Z",
+              "unlockedAt": "2026-12-21T12:58:40.741Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -513,7 +513,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T12:16:16.048Z",
+            "unlockedAt": "2026-12-21T12:58:40.741Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -532,9 +532,9 @@
         "status": "PASS",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -570,7 +570,7 @@
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 13870,
+          "duration_ms": 14207,
           "frame_url": "https://chromedino.com/",
           "rendered": true,
           "input_effect": true,
@@ -642,9 +642,9 @@
             "picture": {
               "width": 1280,
               "height": 735,
-              "bytes": 31865,
+              "bytes": 31635,
               "nonBlankRatio": 1,
-              "colors": 254,
+              "colors": 251,
               "mean": 245,
               "stdDev": 16.6
             },
@@ -656,10 +656,10 @@
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0021,
+                "diffRatio": 0.0022,
                 "meanDiff": 0.3,
                 "sampled": 62720,
-                "changed": 134
+                "changed": 136
               },
               "domChanged": false,
               "textChanged": false,
@@ -668,10 +668,10 @@
             },
             "round2": {
               "diff": {
-                "diffRatio": 0.0007,
+                "diffRatio": 0.0006,
                 "meanDiff": 0.1,
                 "sampled": 62720,
-                "changed": 45
+                "changed": 40
               },
               "domChanged": false,
               "textChanged": false,
@@ -689,8 +689,8 @@
             "gameTitle": "Chrome Dino (T-Rex Runner)",
             "runtimeId": "html5-native",
             "launchUrl": "https://chromedino.com/",
-            "launchedAt": "2026-12-21T12:14:59.553Z",
-            "loadedAt": "2026-12-21T12:15:00.794Z",
+            "launchedAt": "2026-12-21T12:57:20.980Z",
+            "loadedAt": "2026-12-21T12:57:22.203Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -738,7 +738,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:14:59.552Z",
+              "unlockedAt": "2026-12-21T12:57:20.978Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -753,7 +753,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T12:14:59.552Z",
+            "unlockedAt": "2026-12-21T12:57:20.978Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -774,7 +774,7 @@
             "width": 390,
             "height": 844
           },
-          "duration_ms": 16849,
+          "duration_ms": 13593,
           "frame_url": "https://chromedino.com/",
           "rendered": true,
           "input_effect": true,
@@ -846,11 +846,11 @@
             "picture": {
               "width": 780,
               "height": 1352,
-              "bytes": 55794,
+              "bytes": 56371,
               "nonBlankRatio": 1,
-              "colors": 244,
+              "colors": 252,
               "mean": 241.6,
-              "stdDev": 29.3
+              "stdDev": 29.4
             },
             "idle": {
               "diffRatio": 0,
@@ -860,10 +860,10 @@
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0066,
-                "meanDiff": 1,
+                "diffRatio": 0.007,
+                "meanDiff": 1.1,
                 "sampled": 62033,
-                "changed": 408
+                "changed": 434
               },
               "domChanged": false,
               "textChanged": false,
@@ -872,10 +872,10 @@
             },
             "round2": {
               "diff": {
-                "diffRatio": 0.0018,
+                "diffRatio": 0.0019,
                 "meanDiff": 0.2,
                 "sampled": 62033,
-                "changed": 113
+                "changed": 118
               },
               "domChanged": false,
               "textChanged": false,
@@ -893,8 +893,8 @@
             "gameTitle": "Chrome Dino (T-Rex Runner)",
             "runtimeId": "html5-native",
             "launchUrl": "https://chromedino.com/",
-            "launchedAt": "2026-12-21T12:16:35.883Z",
-            "loadedAt": "2026-12-21T12:16:40.191Z",
+            "launchedAt": "2026-12-21T12:59:00.759Z",
+            "loadedAt": "2026-12-21T12:59:01.890Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -942,7 +942,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:16:35.881Z",
+              "unlockedAt": "2026-12-21T12:59:00.757Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -957,7 +957,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T12:16:35.881Z",
+            "unlockedAt": "2026-12-21T12:59:00.757Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -976,9 +976,9 @@
         "status": "PARTIAL",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -993,14 +993,15 @@
       "tested": true,
       "control": false,
       "status": "NOT_PLAYABLE",
-      "reason": "desktop: no real input could be delivered to the game inside the frame | mobile: no real input could be delivered to the game inside the frame",
+      "reason": "desktop: no real input could be delivered to the game inside the frame | mobile: real input changed the game, but: a second input showed no continued progression; exit did not return to Console TV",
       "evidence": [
         "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png",
         "docs/phase8/real-game-validation/sapper-wasm4/desktop-before-input.png",
         "docs/phase8/real-game-validation/sapper-wasm4/desktop-after-input.png",
         "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png",
         "docs/phase8/real-game-validation/sapper-wasm4/mobile-before-input.png",
-        "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png"
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-round2.png"
       ],
       "viewports": {
         "desktop": {
@@ -1010,7 +1011,7 @@
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 19249,
+          "duration_ms": 15045,
           "frame_url": "https://ov7a.github.io/sapper/",
           "rendered": true,
           "input_effect": false,
@@ -1089,8 +1090,8 @@
             "gameTitle": "Sapper (WASM-4)",
             "runtimeId": "wasm4",
             "launchUrl": "https://ov7a.github.io/sapper/",
-            "launchedAt": "2026-12-21T12:15:13.435Z",
-            "loadedAt": "2026-12-21T12:15:13.561Z",
+            "launchedAt": "2026-12-21T12:57:35.179Z",
+            "loadedAt": "2026-12-21T12:57:35.352Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -1141,7 +1142,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:15:13.434Z",
+              "unlockedAt": "2026-12-21T12:57:35.177Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1160,24 +1161,45 @@
           ]
         },
         "mobile": {
-          "status": "NOT_PLAYABLE",
-          "reason": "no real input could be delivered to the game inside the frame",
+          "status": "PARTIAL",
+          "reason": "real input changed the game, but: a second input showed no continued progression; exit did not return to Console TV",
           "viewport": {
             "width": 390,
             "height": 844
           },
-          "duration_ms": 19432,
+          "duration_ms": 17461,
           "frame_url": "https://ov7a.github.io/sapper/",
           "rendered": true,
-          "input_effect": false,
+          "input_effect": true,
           "progression_observed": false,
           "motion": false,
           "audio": {
             "expected": false,
-            "observed": false,
-            "measurement": null
+            "observed": true,
+            "measurement": {
+              "contexts": 1,
+              "running": 2,
+              "states": [
+                "running",
+                "running"
+              ],
+              "sourcesStarted": 0,
+              "mediaPlayCalls": 0,
+              "mediaPlayResolved": 0,
+              "mediaPlayRejected": 0,
+              "errors": [],
+              "audibleOutputObservable": false,
+              "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+            }
           },
-          "save": null,
+          "save": {
+            "expected": false,
+            "keysBefore": [],
+            "keysAfter": [],
+            "measured": false,
+            "persisted": null,
+            "note": "no save data expected and no localStorage keys written"
+          },
           "pause": {
             "supported": false,
             "tested": false,
@@ -1195,11 +1217,11 @@
             "frame_mounted": true,
             "frame_loaded": true,
             "rendered_picture": true,
-            "input_effect": false,
+            "input_effect": true,
             "progression_observed": false,
             "motion": false,
             "audio_expected": false,
-            "audio_observed": false,
+            "audio_observed": true,
             "save_expected": false,
             "save_measured": false,
             "save_persisted": null,
@@ -1223,9 +1245,20 @@
             },
             "round1": {
               "diff": {
+                "diffRatio": 1,
+                "meanDiff": 255,
+                "resized": true
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": true
+            },
+            "round2": {
+              "diff": {
                 "diffRatio": 0,
                 "meanDiff": 0,
-                "sampled": 62033,
+                "sampled": 62698,
                 "changed": 0
               },
               "domChanged": false,
@@ -1233,7 +1266,6 @@
               "svgChanged": false,
               "pixelPass": false
             },
-            "round2": null,
             "motion": {
               "frames": 49,
               "changedSamples": 0
@@ -1245,8 +1277,8 @@
             "gameTitle": "Sapper (WASM-4)",
             "runtimeId": "wasm4",
             "launchUrl": "https://ov7a.github.io/sapper/",
-            "launchedAt": "2026-12-21T12:16:52.732Z",
-            "loadedAt": "2026-12-21T12:16:52.809Z",
+            "launchedAt": "2026-12-21T12:59:14.358Z",
+            "loadedAt": "2026-12-21T12:59:14.484Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -1297,7 +1329,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:16:52.730Z",
+              "unlockedAt": "2026-12-21T12:59:14.357Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1307,12 +1339,24 @@
               "physicalHardwareVerified": false
             }
           },
-          "bridge_audio": null,
-          "errors": [],
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T12:59:14.357Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [
+            "exit: locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[data-rt-exit]').first()\n    - locator resolved to <button type=\"button\" data-rt-exit=\"\" class=\"rt-btn primary\">Exit to Console TV</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <iframe loading=\"eager\" class=\"rt-frame\" allowfullscreen=\"\" title=\"Sapper (WASM-4)\" referrerpolicy=\"no-referrer\" src=\"https://ov7a.github.io/sapper/\" allow=\"fullscreen; gamepad; autoplay; clipboard-read; clipboard-write\"></iframe> from <div class=\"rt-stage\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <iframe loading=\"eager\" class=\"rt-frame\" allowfullscreen=\"\" title=\"Sapper (WASM-4)\" referrerpolicy=\"no-referrer\" src=\"https://ov7a.github.io/sapper/\" allow=\"fullscreen; gamepad; autoplay; clipboard-read; clipboard-write\"></iframe> from <div class=\"rt-stage\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    15 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <iframe loading=\"eager\" class=\"rt-frame\" allowfullscreen=\"\" title=\"Sapper (WASM-4)\" referrerpolicy=\"no-referrer\" src=\"https://ov7a.github.io/sapper/\" allow=\"fullscreen; gamepad; autoplay; clipboard-read; clipboard-write\"></iframe> from <div class=\"rt-stage\">…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+          ],
           "evidence": [
             "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png",
             "docs/phase8/real-game-validation/sapper-wasm4/mobile-before-input.png",
-            "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png"
+            "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png",
+            "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-round2.png"
           ]
         }
       },
@@ -1320,9 +1364,9 @@
         "status": "NOT_PLAYABLE",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -1336,42 +1380,66 @@
       "upstreamStatus": "PLAYABLE",
       "tested": true,
       "control": false,
-      "status": "NOT_PLAYABLE",
-      "reason": "desktop: no real input could be delivered to the game inside the frame | mobile: no real input could be delivered to the game inside the frame",
+      "status": "PARTIAL",
+      "reason": "desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit | mobile: real input changed the game, but: exit did not return to Console TV",
       "evidence": [
         "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
         "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
         "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-exit-console-tv.png",
         "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png",
         "docs/phase8/real-game-validation/formula-1-wasm4/mobile-before-input.png",
-        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png"
+        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-round2.png"
       ],
       "viewports": {
         "desktop": {
-          "status": "NOT_PLAYABLE",
-          "reason": "no real input could be delivered to the game inside the frame",
+          "status": "PASS",
+          "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
           "viewport": {
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 19256,
+          "duration_ms": 25047,
           "frame_url": "https://joyrider3774.github.io/formula1_wasm4/",
           "rendered": true,
-          "input_effect": false,
-          "progression_observed": false,
+          "input_effect": true,
+          "progression_observed": true,
           "motion": true,
           "audio": {
             "expected": false,
-            "observed": false,
-            "measurement": null
+            "observed": true,
+            "measurement": {
+              "contexts": 1,
+              "running": 2,
+              "states": [
+                "running",
+                "running"
+              ],
+              "sourcesStarted": 0,
+              "mediaPlayCalls": 0,
+              "mediaPlayResolved": 0,
+              "mediaPlayRejected": 0,
+              "errors": [],
+              "audibleOutputObservable": false,
+              "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+            }
           },
-          "save": null,
+          "save": {
+            "expected": false,
+            "keysBefore": [],
+            "keysAfter": [],
+            "measured": false,
+            "persisted": null,
+            "note": "no save data expected and no localStorage keys written"
+          },
           "pause": {
             "supported": false,
             "tested": false,
             "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
           },
-          "exit_returned_to_console_tv": false,
+          "exit_returned_to_console_tv": true,
           "frame": {
             "url": "https://joyrider3774.github.io/formula1_wasm4/",
             "errorPage": false
@@ -1383,15 +1451,15 @@
             "frame_mounted": true,
             "frame_loaded": true,
             "rendered_picture": true,
-            "input_effect": false,
-            "progression_observed": false,
+            "input_effect": true,
+            "progression_observed": true,
             "motion": true,
             "audio_expected": false,
-            "audio_observed": false,
+            "audio_observed": true,
             "save_expected": false,
             "save_measured": false,
             "save_persisted": null,
-            "exit_returned_to_console_tv": false
+            "exit_returned_to_console_tv": true
           },
           "measurements": {
             "picture": {
@@ -1411,17 +1479,28 @@
             },
             "round1": {
               "diff": {
-                "diffRatio": 0,
-                "meanDiff": 0,
+                "diffRatio": 0.0939,
+                "meanDiff": 12.8,
                 "sampled": 62720,
-                "changed": 0
+                "changed": 5890
               },
               "domChanged": false,
               "textChanged": false,
               "svgChanged": false,
-              "pixelPass": false
+              "pixelPass": true
             },
-            "round2": null,
+            "round2": {
+              "diff": {
+                "diffRatio": 0.0939,
+                "meanDiff": 12.8,
+                "sampled": 62720,
+                "changed": 5890
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": true
+            },
             "motion": {
               "frames": 49,
               "changedSamples": 3
@@ -1433,8 +1512,8 @@
             "gameTitle": "Formula 1 (WASM-4)",
             "runtimeId": "wasm4",
             "launchUrl": "https://joyrider3774.github.io/formula1_wasm4/",
-            "launchedAt": "2026-12-21T12:15:32.685Z",
-            "loadedAt": "2026-12-21T12:15:32.774Z",
+            "launchedAt": "2026-12-21T12:57:50.245Z",
+            "loadedAt": "2026-12-21T12:57:50.408Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -1485,7 +1564,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:15:32.683Z",
+              "unlockedAt": "2026-12-21T12:57:50.243Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1495,33 +1574,65 @@
               "physicalHardwareVerified": false
             }
           },
-          "bridge_audio": null,
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T12:57:50.243Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
           "errors": [],
           "evidence": [
             "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
             "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
-            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png"
+            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png",
+            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-round2.png",
+            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-exit-console-tv.png"
           ]
         },
         "mobile": {
-          "status": "NOT_PLAYABLE",
-          "reason": "no real input could be delivered to the game inside the frame",
+          "status": "PARTIAL",
+          "reason": "real input changed the game, but: exit did not return to Console TV",
           "viewport": {
             "width": 390,
             "height": 844
           },
-          "duration_ms": 19425,
+          "duration_ms": 17499,
           "frame_url": "https://joyrider3774.github.io/formula1_wasm4/",
           "rendered": true,
-          "input_effect": false,
-          "progression_observed": false,
+          "input_effect": true,
+          "progression_observed": true,
           "motion": true,
           "audio": {
             "expected": false,
-            "observed": false,
-            "measurement": null
+            "observed": true,
+            "measurement": {
+              "contexts": 1,
+              "running": 2,
+              "states": [
+                "running",
+                "running"
+              ],
+              "sourcesStarted": 0,
+              "mediaPlayCalls": 0,
+              "mediaPlayResolved": 0,
+              "mediaPlayRejected": 0,
+              "errors": [],
+              "audibleOutputObservable": false,
+              "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+            }
           },
-          "save": null,
+          "save": {
+            "expected": false,
+            "keysBefore": [],
+            "keysAfter": [],
+            "measured": false,
+            "persisted": null,
+            "note": "no save data expected and no localStorage keys written"
+          },
           "pause": {
             "supported": false,
             "tested": false,
@@ -1539,11 +1650,11 @@
             "frame_mounted": true,
             "frame_loaded": true,
             "rendered_picture": true,
-            "input_effect": false,
-            "progression_observed": false,
+            "input_effect": true,
+            "progression_observed": true,
             "motion": true,
             "audio_expected": false,
-            "audio_observed": false,
+            "audio_observed": true,
             "save_expected": false,
             "save_measured": false,
             "save_persisted": null,
@@ -1553,34 +1664,44 @@
             "picture": {
               "width": 780,
               "height": 1352,
-              "bytes": 23939,
-              "nonBlankRatio": 1,
-              "colors": 25,
-              "mean": 115.3,
-              "stdDev": 72.5
+              "bytes": 26108,
+              "nonBlankRatio": 0.9519,
+              "colors": 26,
+              "mean": 103.4,
+              "stdDev": 74.9
             },
             "idle": {
-              "diffRatio": 0.0932,
-              "meanDiff": 12.7,
+              "diffRatio": 0,
+              "meanDiff": 0,
               "sampled": 62033,
-              "changed": 5783
+              "changed": 0
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0932,
-                "meanDiff": 12.7,
-                "sampled": 62033,
-                "changed": 5783
+                "diffRatio": 1,
+                "meanDiff": 255,
+                "resized": true
               },
               "domChanged": false,
               "textChanged": false,
               "svgChanged": false,
-              "pixelPass": false
+              "pixelPass": true
             },
-            "round2": null,
+            "round2": {
+              "diff": {
+                "diffRatio": 0.0748,
+                "meanDiff": 10.2,
+                "sampled": 62698,
+                "changed": 4690
+              },
+              "domChanged": false,
+              "textChanged": false,
+              "svgChanged": false,
+              "pixelPass": true
+            },
             "motion": {
               "frames": 49,
-              "changedSamples": 2
+              "changedSamples": 3
             }
           },
           "bridge": {
@@ -1589,8 +1710,8 @@
             "gameTitle": "Formula 1 (WASM-4)",
             "runtimeId": "wasm4",
             "launchUrl": "https://joyrider3774.github.io/formula1_wasm4/",
-            "launchedAt": "2026-12-21T12:17:12.197Z",
-            "loadedAt": "2026-12-21T12:17:12.243Z",
+            "launchedAt": "2026-12-21T12:59:31.824Z",
+            "loadedAt": "2026-12-21T12:59:31.959Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -1641,7 +1762,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:17:12.196Z",
+              "unlockedAt": "2026-12-21T12:59:31.823Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1651,22 +1772,34 @@
               "physicalHardwareVerified": false
             }
           },
-          "bridge_audio": null,
-          "errors": [],
+          "bridge_audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-21T12:59:31.823Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "errors": [
+            "exit: locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[data-rt-exit]').first()\n    - locator resolved to <button type=\"button\" data-rt-exit=\"\" class=\"rt-btn primary\">Exit to Console TV</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <iframe loading=\"eager\" class=\"rt-frame\" allowfullscreen=\"\" title=\"Formula 1 (WASM-4)\" referrerpolicy=\"no-referrer\" src=\"https://joyrider3774.github.io/formula1_wasm4/\" allow=\"fullscreen; gamepad; autoplay; clipboard-read; clipboard-write\"></iframe> from <div class=\"rt-stage\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <iframe loading=\"eager\" class=\"rt-frame\" allowfullscreen=\"\" title=\"Formula 1 (WASM-4)\" referrerpolicy=\"no-referrer\" src=\"https://joyrider3774.github.io/formula1_wasm4/\" allow=\"fullscreen; gamepad; autoplay; clipboard-read; clipboard-write\"></iframe> from <div class=\"rt-stage\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    15 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <iframe loading=\"eager\" class=\"rt-frame\" allowfullscreen=\"\" title=\"Formula 1 (WASM-4)\" referrerpolicy=\"no-referrer\" src=\"https://joyrider3774.github.io/formula1_wasm4/\" allow=\"fullscreen; gamepad; autoplay; clipboard-read; clipboard-write\"></iframe> from <div class=\"rt-stage\">…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+          ],
           "evidence": [
             "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png",
             "docs/phase8/real-game-validation/formula-1-wasm4/mobile-before-input.png",
-            "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png"
+            "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png",
+            "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-round2.png"
           ]
         }
       },
       "verification": {
-        "status": "NOT_PLAYABLE",
+        "status": "PARTIAL",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -1681,7 +1814,7 @@
       "tested": true,
       "control": false,
       "status": "PARTIAL",
-      "reason": "desktop: real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame",
+      "reason": "desktop: real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame",
       "evidence": [
         "docs/phase8/real-game-validation/clumsy-bird/desktop-launcher.png",
         "docs/phase8/real-game-validation/clumsy-bird/desktop-before-input.png",
@@ -1702,7 +1835,7 @@
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 9565,
+          "duration_ms": 10235,
           "frame_url": "https://ellisonleao.github.io/clumsy-bird/",
           "rendered": true,
           "input_effect": true,
@@ -1752,24 +1885,24 @@
             "picture": {
               "width": 1280,
               "height": 735,
-              "bytes": 16676,
+              "bytes": 16669,
               "nonBlankRatio": 0.9732,
               "colors": 64,
               "mean": 157.5,
               "stdDev": 54.6
             },
             "idle": {
-              "diffRatio": 0.0085,
+              "diffRatio": 0.0087,
               "meanDiff": 0.3,
               "sampled": 62720,
-              "changed": 536
+              "changed": 544
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0708,
-                "meanDiff": 6.6,
+                "diffRatio": 0.0558,
+                "meanDiff": 6,
                 "sampled": 62720,
-                "changed": 4441
+                "changed": 3497
               },
               "domChanged": false,
               "textChanged": false,
@@ -1778,10 +1911,10 @@
             },
             "round2": {
               "diff": {
-                "diffRatio": 0,
-                "meanDiff": 0,
+                "diffRatio": 0.0069,
+                "meanDiff": 0.3,
                 "sampled": 62720,
-                "changed": 0
+                "changed": 432
               },
               "domChanged": false,
               "textChanged": false,
@@ -1799,8 +1932,8 @@
             "gameTitle": "Clumsy Bird",
             "runtimeId": "melonjs",
             "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
-            "launchedAt": "2026-12-21T12:15:51.951Z",
-            "loadedAt": "2026-12-21T12:15:52.260Z",
+            "launchedAt": "2026-12-21T12:58:15.277Z",
+            "loadedAt": "2026-12-21T12:58:15.771Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -1850,7 +1983,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:15:51.950Z",
+              "unlockedAt": "2026-12-21T12:58:15.275Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1865,7 +1998,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T12:15:51.950Z",
+            "unlockedAt": "2026-12-21T12:58:15.275Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1881,16 +2014,16 @@
         },
         "mobile": {
           "status": "PARTIAL",
-          "reason": "real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame",
+          "reason": "real input changed the game, but: audio initialisation was expected but not observed in the game frame",
           "viewport": {
             "width": 390,
             "height": 844
           },
-          "duration_ms": 9777,
+          "duration_ms": 10372,
           "frame_url": "https://ellisonleao.github.io/clumsy-bird/",
           "rendered": true,
           "input_effect": true,
-          "progression_observed": false,
+          "progression_observed": true,
           "motion": true,
           "audio": {
             "expected": true,
@@ -1923,7 +2056,7 @@
             "frame_loaded": true,
             "rendered_picture": true,
             "input_effect": true,
-            "progression_observed": false,
+            "progression_observed": true,
             "motion": true,
             "audio_expected": true,
             "audio_observed": false,
@@ -1936,24 +2069,24 @@
             "picture": {
               "width": 780,
               "height": 1352,
-              "bytes": 13660,
+              "bytes": 13669,
               "nonBlankRatio": 0.9921,
               "colors": 35,
               "mean": 140.2,
               "stdDev": 39.7
             },
             "idle": {
-              "diffRatio": 0.0038,
-              "meanDiff": 0.2,
+              "diffRatio": 0.0026,
+              "meanDiff": 0.1,
               "sampled": 62033,
-              "changed": 235
+              "changed": 161
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0248,
-                "meanDiff": 2.6,
+                "diffRatio": 0.0345,
+                "meanDiff": 3,
                 "sampled": 62033,
-                "changed": 1541
+                "changed": 2140
               },
               "domChanged": false,
               "textChanged": false,
@@ -1962,15 +2095,15 @@
             },
             "round2": {
               "diff": {
-                "diffRatio": 0,
-                "meanDiff": 0,
+                "diffRatio": 0.0028,
+                "meanDiff": 0.1,
                 "sampled": 62033,
-                "changed": 0
+                "changed": 171
               },
               "domChanged": false,
               "textChanged": false,
               "svgChanged": false,
-              "pixelPass": false
+              "pixelPass": true
             },
             "motion": {
               "frames": 49,
@@ -1983,8 +2116,8 @@
             "gameTitle": "Clumsy Bird",
             "runtimeId": "melonjs",
             "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
-            "launchedAt": "2026-12-21T12:17:31.614Z",
-            "loadedAt": "2026-12-21T12:17:31.762Z",
+            "launchedAt": "2026-12-21T12:59:49.423Z",
+            "loadedAt": "2026-12-21T12:59:49.915Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -2034,7 +2167,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:17:31.612Z",
+              "unlockedAt": "2026-12-21T12:59:49.422Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2049,7 +2182,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T12:17:31.612Z",
+            "unlockedAt": "2026-12-21T12:59:49.422Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2068,9 +2201,9 @@
         "status": "PARTIAL",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -2106,12 +2239,12 @@
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 8801,
+          "duration_ms": 9489,
           "frame_url": "https://blockly.games/maze?lang=en",
           "rendered": true,
           "input_effect": true,
           "progression_observed": true,
-          "motion": false,
+          "motion": true,
           "audio": {
             "expected": false,
             "observed": true,
@@ -2155,7 +2288,7 @@
             "rendered_picture": true,
             "input_effect": true,
             "progression_observed": true,
-            "motion": false,
+            "motion": true,
             "audio_expected": false,
             "audio_observed": true,
             "save_expected": false,
@@ -2167,7 +2300,7 @@
             "picture": {
               "width": 1280,
               "height": 735,
-              "bytes": 36914,
+              "bytes": 36825,
               "nonBlankRatio": 0.9998,
               "colors": 252,
               "mean": 244.5,
@@ -2205,7 +2338,7 @@
             },
             "motion": {
               "frames": 49,
-              "changedSamples": 0
+              "changedSamples": 1
             }
           },
           "bridge": {
@@ -2214,8 +2347,8 @@
             "gameTitle": "Blockly Games: Maze",
             "runtimeId": "blockly-games",
             "launchUrl": "https://blockly.games/maze?lang=en",
-            "launchedAt": "2026-12-21T12:16:01.518Z",
-            "loadedAt": "2026-12-21T12:16:02.626Z",
+            "launchedAt": "2026-12-21T12:58:25.510Z",
+            "loadedAt": "2026-12-21T12:58:26.866Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -2264,7 +2397,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:16:01.516Z",
+              "unlockedAt": "2026-12-21T12:58:25.509Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2279,7 +2412,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T12:16:01.516Z",
+            "unlockedAt": "2026-12-21T12:58:25.509Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2300,7 +2433,7 @@
             "width": 390,
             "height": 844
           },
-          "duration_ms": 9037,
+          "duration_ms": 9749,
           "frame_url": "https://blockly.games/maze?lang=en",
           "rendered": true,
           "input_effect": true,
@@ -2361,7 +2494,7 @@
             "picture": {
               "width": 780,
               "height": 1352,
-              "bytes": 53297,
+              "bytes": 53730,
               "nonBlankRatio": 0.9988,
               "colors": 350,
               "mean": 238.9,
@@ -2408,8 +2541,8 @@
             "gameTitle": "Blockly Games: Maze",
             "runtimeId": "blockly-games",
             "launchUrl": "https://blockly.games/maze?lang=en",
-            "launchedAt": "2026-12-21T12:17:41.396Z",
-            "loadedAt": "2026-12-21T12:17:42.381Z",
+            "launchedAt": "2026-12-21T12:59:59.840Z",
+            "loadedAt": "2026-12-21T13:00:01.144Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -2458,7 +2591,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:17:41.394Z",
+              "unlockedAt": "2026-12-21T12:59:59.838Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2473,7 +2606,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T12:17:41.394Z",
+            "unlockedAt": "2026-12-21T12:59:59.838Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2492,9 +2625,9 @@
         "status": "PASS",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -2526,7 +2659,7 @@
             "width": 1280,
             "height": 800
           },
-          "duration_ms": 5530,
+          "duration_ms": 5673,
           "frame_url": "chrome-error://chromewebdata/",
           "rendered": false,
           "input_effect": false,
@@ -2594,8 +2727,8 @@
             "gameTitle": "Hextris",
             "runtimeId": "html5-native",
             "launchUrl": "https://hextris.io/",
-            "launchedAt": "2026-12-21T12:16:10.316Z",
-            "loadedAt": "2026-12-21T12:16:10.411Z",
+            "launchedAt": "2026-12-21T12:58:35.010Z",
+            "loadedAt": "2026-12-21T12:58:35.192Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -2643,7 +2776,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:16:10.315Z",
+              "unlockedAt": "2026-12-21T12:58:35.008Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2658,7 +2791,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T12:16:10.315Z",
+            "unlockedAt": "2026-12-21T12:58:35.008Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2677,7 +2810,7 @@
             "width": 390,
             "height": 844
           },
-          "duration_ms": 5649,
+          "duration_ms": 5773,
           "frame_url": "chrome-error://chromewebdata/",
           "rendered": false,
           "input_effect": false,
@@ -2745,8 +2878,8 @@
             "gameTitle": "Hextris",
             "runtimeId": "html5-native",
             "launchUrl": "https://hextris.io/",
-            "launchedAt": "2026-12-21T12:17:50.429Z",
-            "loadedAt": "2026-12-21T12:17:50.476Z",
+            "launchedAt": "2026-12-21T13:00:09.573Z",
+            "loadedAt": "2026-12-21T13:00:09.597Z",
             "closedAt": "",
             "restarts": 0,
             "launches": 1,
@@ -2794,7 +2927,7 @@
               "state": "running",
               "running": true,
               "contexts": 1,
-              "unlockedAt": "2026-12-21T12:17:50.428Z",
+              "unlockedAt": "2026-12-21T13:00:09.572Z",
               "gesture": "pointerdown",
               "audibleOutputObservable": false,
               "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2809,7 +2942,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T12:17:50.428Z",
+            "unlockedAt": "2026-12-21T13:00:09.572Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2826,9 +2959,9 @@
         "status": "NOT_PLAYABLE",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -2853,9 +2986,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -2880,9 +3013,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -2907,9 +3040,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -2934,9 +3067,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -2961,9 +3094,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -2988,9 +3121,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -3015,9 +3148,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -3042,9 +3175,9 @@
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
         "audit_present": true,
-        "run_id": "50798001083",
-        "commit": "5b1e5cf9958d2f17e25880a2f8562bd7c123d8ab",
-        "measured_at": "2026-12-21T12:14:39.033Z",
+        "run_id": "50805309362",
+        "commit": "3e9dfbec936c0723f9edac62c81b43aba91ba224",
+        "measured_at": "2026-12-21T12:56:59.987Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     }
