@@ -5,15 +5,109 @@
   "channel": "",
   "emulated": true,
   "note": "WebKit with Playwright's iPhone 13 device profile: iOS Safari emulation, not a real iPhone",
-  "at": "2026-12-21T01:29:13.954Z",
-  "status": "BLOCKED",
-  "browserVersion": "",
-  "userAgent": "",
-  "probe": null,
+  "at": "2026-12-21T01:32:33.863Z",
+  "status": "FAIL",
+  "browserVersion": "27.2",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "probe": {
+    "at": "2026-12-21T01:32:37.222Z",
+    "game": "grand-theft-auto-san-andreas-probe",
+    "chunkSize": 4194304,
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "sources": {
+      "indexedDb": true,
+      "opfs": true
+    },
+    "rows": [
+      {
+        "name": "webgl-context",
+        "status": "PASS",
+        "detail": "webgl2 — WebGL 2.0 — Apple GPU",
+        "metrics": {
+          "renderer": "Apple GPU",
+          "vendor": "Apple Inc."
+        }
+      },
+      {
+        "name": "bridge-contract",
+        "status": "PASS",
+        "detail": "sources: idb, opfs; chunk 4194304 bytes",
+        "metrics": null
+      },
+      {
+        "name": "idb-sparse-put-512mb",
+        "status": "PASS",
+        "detail": "536870912 bytes, 128 chunks, 4 stored",
+        "metrics": {
+          "ms": 76,
+          "meta": null
+        }
+      },
+      {
+        "name": "idb-random-read-seeks",
+        "status": "PASS",
+        "detail": "magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched 51 of 128 chunks, largest fetch 4194304 bytes",
+        "metrics": {
+          "firstReadsAndRangeMs": 42,
+          "seekBytes": 2621440,
+          "chunksFetched": 51,
+          "largestFetch": 4194304,
+          "meta": null
+        }
+      },
+      {
+        "name": "idb-incomplete-file",
+        "status": "PASS",
+        "detail": "chunk 1 of a 16 MiB file is missing: E_INCOMPLETE",
+        "metrics": null
+      },
+      {
+        "name": "idb-errors-and-closed",
+        "status": "PASS",
+        "detail": "E_RANGE, E_CLOSED, E_NOT_FOUND and E_ACCESS are reported by code",
+        "metrics": null
+      },
+      {
+        "name": "opfs-large-write-and-read",
+        "status": "FAIL",
+        "detail": "E_ACCESS: OPFS refused its directory: The operation failed for an unknown transient reason (e.g. out of memory)."
+      },
+      {
+        "name": "validate-magic",
+        "status": "PASS",
+        "detail": "VER2 at 0 accepted, MZ at 0 rejected (it saw \"VE\" at 0)",
+        "metrics": null
+      },
+      {
+        "name": "unity-vfs-adapter",
+        "status": "FAIL",
+        "detail": "The operation failed for an unknown transient reason (e.g. out of memory)."
+      },
+      {
+        "name": "cleanup",
+        "status": "PASS",
+        "detail": "the synthetic IndexedDB files were removed",
+        "metrics": null
+      }
+    ],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "webgl": {
+      "ok": true,
+      "kind": "webgl2",
+      "version": "WebGL 2.0",
+      "renderer": "Apple GPU",
+      "vendor": "Apple Inc."
+    },
+    "loadMs": 358,
+    "readMs": 118,
+    "status": "FAIL"
+  },
   "pageErrors": [],
   "consoleErrors": [],
-  "screenshot": "",
+  "screenshot": "vfs-probe-iphone-safari.png",
   "reasons": [
-    "the browser could not run the probe: browserType.launch: Target page, context or browser has been closed"
-  ]
+    "failed checks: opfs-large-write-and-read, unity-vfs-adapter"
+  ],
+  "httpStatus": 200
 }
