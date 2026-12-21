@@ -1,0 +1,383 @@
+name: gta sa webgl spike
+
+# AIGAMERIA — GTA San Andreas Phase 3: the WebGL feasibility spike.
+#
+#   bridge       the Asset Vault Bridge in real browsers: desktop Chrome and
+#                the Pixel 7 and iPhone 13 profiles (emulated phones). It
+#                reads synthetic test files from IndexedDB and OPFS, seeks a
+#                512 MiB sparse file and a 64 MiB OPFS file, handles missing
+#                chunks, bad ranges, a closed reader and a storage error.
+#   edge         the same probe in Microsoft Edge on Windows.
+#   unity-build  the real Unity WebGL build (IL2CPP, single-threaded, static)
+#                of SanAndreasUnity at its pinned commit. It needs a Unity
+#                licence in the UNITY_LICENSE secret; without one the job
+#                records BLOCKED, never PASS.
+#   report       writes GTA-SA-PHASE3-REPORT.md and the evidence JSON from
+#                what the jobs actually wrote, and commits them to this
+#                branch. Never merges into main and never deploys.
+
+on:
+  push:
+    branches:
+      - 'feat/gta-sa-webgl-spike'
+    paths:
+      - 'apps/web/game-player/gta-sa-vfs-bridge.js'
+      - 'apps/web/game-player/gta-sa-vfs-probe.html'
+      - 'apps/web/game-player/gta-sa-unity-vfs-adapter.js'
+      - 'tests/playability/gta-sa-vfs.mjs'
+      - 'scripts/playability/gta-sa-phase3-report.mjs'
+      - '.github/workflows/gta-sa-webgl-spike.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: gta-sa-webgl-spike
+  cancel-in-progress: false
+
+env:
+  AUDIT_BASE_URL: http://127.0.0.1:4173
+  SAU_REPO: https://github.com/in0finite/SanAndreasUnity
+  SAU_SHA: f685c437f48721afc0787f27d22c85d96e8684c7
+  UNITY_VERSION: 2020.3.26f1
+
+jobs:
+  bridge:
+    name: Asset Vault Bridge, desktop Chrome and phones
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-webgl-spike
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          cp apps/web/game-player/gta-sa-vfs-bridge.js /tmp/gta-sa-vfs-bridge.mjs
+          node --check /tmp/gta-sa-vfs-bridge.mjs
+          cp apps/web/game-player/gta-sa-unity-vfs-adapter.js /tmp/gta-sa-unity-vfs-adapter.mjs
+          node --check /tmp/gta-sa-unity-vfs-adapter.mjs
+          node --check tests/playability/gta-sa-vfs.mjs
+          node --check scripts/playability/gta-sa-phase3-report.mjs
+          echo 'the bridge, the adapter, the browser test and the report parse'
+
+      - name: Install Playwright, Chromium and WebKit
+        working-directory: tests/playability
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium webkit
+
+      - name: The Asset Vault Bridge in real browsers
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web &
+          SERVER=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/game-player/gta-sa-vfs-probe.html > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          AUDIT_BASE_URL=http://127.0.0.1:4173 SPIKE_PROFILES=desktop-chrome,android-chrome,iphone-safari node tests/playability/gta-sa-vfs.mjs
+          kill "$SERVER" || true
+
+      - name: Keep the bridge evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spike-bridge-evidence
+          path: docs/game-playability/gta-sa-phase3
+          if-no-files-found: warn
+          retention-days: 14
+
+  edge:
+    name: Asset Vault Bridge, desktop Edge
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-webgl-spike
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright
+        working-directory: tests/playability
+        shell: bash
+        run: npm install --no-audit --no-fund
+
+      - name: The Asset Vault Bridge in Microsoft Edge
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m http.server 4173 --bind 127.0.0.1 --directory apps/web &
+          SERVER=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/game-player/gta-sa-vfs-probe.html > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          AUDIT_BASE_URL=http://127.0.0.1:4173 SPIKE_PROFILES=desktop-edge node tests/playability/gta-sa-vfs.mjs
+          kill "$SERVER" || true
+
+      - name: Keep the Edge evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spike-edge-evidence
+          path: docs/game-playability/gta-sa-phase3
+          if-no-files-found: warn
+          retention-days: 14
+
+  unity-build:
+    name: Unity WebGL build (IL2CPP, single-threaded, static)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-webgl-spike
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Is a Unity licence supplied?
+        id: licence
+        run: |
+          set -euo pipefail
+          mkdir -p docs/game-playability/gta-sa-phase3
+          if [ -n "${UNITY_LICENSE:-}" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo 'a Unity licence is supplied: the WebGL build will run'
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            node -e '
+              const fs = require("node:fs");
+              fs.writeFileSync("docs/game-playability/gta-sa-phase3/unity-webgl-build.json", JSON.stringify({
+                at: new Date().toISOString(),
+                status: "BLOCKED",
+                repo: process.env.SAU_REPO,
+                commit: process.env.SAU_SHA,
+                unityVersion: process.env.UNITY_VERSION,
+                backend: "IL2CPP",
+                webgl: "WebGL2",
+                threads: false,
+                staticOutput: true,
+                reasons: ["no UNITY_LICENSE secret is configured, so no licensed Unity editor could build the WebGL player"]
+              }, null, 2));
+            '
+            echo 'REAL UNITY WEBGL BUILD BLOCKED: no UNITY_LICENSE secret'
+          fi
+
+      - name: Clone SanAndreasUnity at its pinned commit
+        if: steps.licence.outputs.available == 'true'
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none "$SAU_REPO" unity-src
+          cd unity-src
+          git checkout "$SAU_SHA"
+          git submodule update --init --recursive
+          git rev-parse HEAD > ../.sau-commit
+          echo "cloned $(cat ../.sau-commit)"
+
+      - name: Assemble the Unity project
+        if: steps.licence.outputs.available == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p .spike-unity
+          cp -R unity-src/Assets .spike-unity/Assets
+          cp -R unity-src/ProjectSettings .spike-unity/ProjectSettings
+          if [ -d unity-src/Packages ]; then cp -R unity-src/Packages .spike-unity/Packages; fi
+          mkdir -p .spike-unity/Assets/Editor
+          cat > .spike-unity/Assets/Editor/AigameriaSpikeBuild.cs <<'CS'
+          using UnityEditor;
+          using UnityEngine;
+          using UnityEngine.Rendering;
+
+          // The spike build: WebGL2, IL2CPP, single-threaded, uncompressed
+          // static files, from the Startup scene. It only builds; it never
+          // uploads or publishes anything.
+          public static class AigameriaSpikeBuild {
+            public static void Build() {
+              PlayerSettings.SetScriptingBackend(BuildTargetGroup.WebGL, ScriptingImplementation.IL2CPP);
+              PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.WebGL, false);
+              PlayerSettings.SetGraphicsAPIs(BuildTarget.WebGL, new[] { GraphicsDeviceType.OpenGLES3 });
+              PlayerSettings.WebGL.threadsSupport = false;
+              PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+              PlayerSettings.WebGL.dataCaching = false;
+              var options = new BuildPlayerOptions {
+                scenes = new[] { "Assets/Scenes/Startup.unity" },
+                locationPathName = "Builds/WebGL",
+                target = BuildTarget.WebGL,
+                options = BuildOptions.None
+              };
+              var report = BuildPipeline.BuildPlayer(options);
+              if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) {
+                EditorApplication.Exit(1);
+              }
+            }
+          }
+          CS
+          echo 'the spike project is assembled with AigameriaSpikeBuild.Build'
+
+      - name: Build the WebGL player
+        id: build
+        if: steps.licence.outputs.available == 'true'
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: .spike-unity
+          targetPlatform: WebGL
+          buildMethod: AigameriaSpikeBuild.Build
+          buildsPath: .spike-unity/Builds
+          allowDirtyBuild: true
+
+      - name: Record the WebGL build result
+        if: always() && steps.licence.outputs.available == 'true'
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const out = "docs/game-playability/gta-sa-phase3";
+            fs.mkdirSync(out, { recursive: true });
+            const root = ".spike-unity/Builds/WebGL";
+            const outcome = process.env.BUILD_OUTCOME || "unknown";
+            const record = {
+              at: new Date().toISOString(),
+              status: "FAIL",
+              outcome,
+              repo: process.env.SAU_REPO,
+              commit: process.env.SAU_SHA,
+              unityVersion: process.env.UNITY_VERSION,
+              backend: "IL2CPP",
+              webgl: "WebGL2",
+              threads: false,
+              staticOutput: true,
+              compression: "Disabled",
+              scene: "Assets/Scenes/Startup.unity",
+              outputDir: root,
+              files: [],
+              totalBytes: 0,
+              reasons: []
+            };
+            let files = [];
+            const walk = (dir) => {
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full);
+                else files.push({ name: path.relative(root, full), bytes: fs.statSync(full).size });
+              }
+            };
+            if (fs.existsSync(root)) {
+              walk(root);
+              files.sort((a, b) => b.bytes - a.bytes);
+              record.files = files.slice(0, 50);
+              record.totalBytes = files.reduce((sum, one) => sum + one.bytes, 0);
+            } else {
+              record.reasons.push("no WebGL build output was written at " + root);
+            }
+            const names = files.map((one) => one.name);
+            const hasIndex = names.some((one) => /(^|\/)index\.html$/.test(one));
+            const hasFramework = names.some((one) => /\.(js|wasm|data)$/.test(one));
+            if (outcome !== "success") record.reasons.push("the Unity build step ended with " + outcome);
+            if (!hasIndex) record.reasons.push("the build has no index.html");
+            if (!hasFramework) record.reasons.push("the build has no .js/.wasm/.data output");
+            if (!record.reasons.length) record.status = "PASS";
+            // The game-derived Resources text files the source audit flagged.
+            const resources = [];
+            const scan = (dir) => {
+              if (!fs.existsSync(dir)) return;
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) scan(full);
+                else if (/\.txt$/i.test(entry.name)) resources.push({ name: path.relative(".spike-unity", full), bytes: fs.statSync(full).size });
+              }
+            };
+            scan(".spike-unity/Assets/Resources");
+            record.resourcesTextFiles = resources;
+            record.notForPublication = "The spike build stays in the run artifacts; the Resources text files need an audit before any public build.";
+            fs.writeFileSync(path.join(out, "unity-webgl-build.json"), JSON.stringify(record, null, 2));
+            console.log("UNITY WEBGL BUILD " + record.status + " " + record.totalBytes + " bytes, " + files.length + " files");
+            if (record.status !== "PASS") process.exitCode = 1;
+          '
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+
+      - name: Keep the Unity build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spike-unity-build
+          path: docs/game-playability/gta-sa-phase3
+          if-no-files-found: warn
+          retention-days: 14
+
+  report:
+    name: Phase 3 report and evidence
+    needs: [bridge, edge, unity-build]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-webgl-spike
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Take every artifact this run wrote
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Place the evidence where the report reads it
+        run: |
+          set -euo pipefail
+          mkdir -p docs/game-playability/gta-sa-phase3
+          find artifacts -type f \( -name 'vfs-probe-*.json' -o -name 'vfs-probe-*.png' -o -name 'unity-webgl-build.json' \) -exec cp {} docs/game-playability/gta-sa-phase3/ \;
+          ls -la docs/game-playability/gta-sa-phase3
+
+      - name: Write the Phase 3 report
+        run: node scripts/playability/gta-sa-phase3-report.mjs
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-sa-phase3-report
+          path: |
+            GTA-SA-PHASE3-REPORT.md
+            docs/game-playability/gta-sa-phase3
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Commit the report and the evidence to this branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GTA-SA-PHASE3-REPORT.md docs/game-playability/gta-sa-phase3
+          if git diff --cached --quiet; then
+            echo 'the spike report wrote no change this run'
+          else
+            git commit -m "docs: the GTA SA Phase 3 WebGL spike report, its bridge evidence and its test results"
+            git push origin HEAD:feat/gta-sa-webgl-spike
+            echo 'pushed the report to feat/gta-sa-webgl-spike'
+          fi

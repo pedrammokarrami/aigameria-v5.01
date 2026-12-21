@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA SA — Asset Vault Bridge probe</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #0b0d12; color: #e6e8ee; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  h1 { font-size: 16px; margin: 0 0 4px; letter-spacing: .04em; text-transform: uppercase; }
+  p { color: #9aa0ab; margin: 0 0 16px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: 8px 10px; border-top: 1px solid #1d2230; text-align: left; vertical-align: top; }
+  th { color: #7d8595; font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .status { font-weight: 700; }
+  .status[data-s="PASS"] { color: #5be49b; }
+  .status[data-s="FAIL"] { color: #ff6b6b; }
+  .status[data-s="BLOCKED"] { color: #ffc857; }
+  .detail { color: #9aa0ab; white-space: pre-wrap; word-break: break-word; }
+  .metrics { color: #7d8595; }
+  #summary { margin-top: 16px; color: #9aa0ab; }
+</style>
+</head>
+<body data-status="RUNNING">
+  <h1>Asset Vault Bridge — synthetic probe</h1>
+  <p>IndexedDB and OPFS chunk reads of synthetic test files only. No game file is imported, uploaded or bundled.</p>
+  <table>
+    <thead><tr><th>check</th><th>status</th><th>detail</th><th>metrics</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="summary">running…</div>
+  <script type="module">
+    import * as bridge from './gta-sa-vfs-bridge.js';
+    import { createUnityVfsAdapter } from './gta-sa-unity-vfs-adapter.js';
+
+    const rows = [];
+    const table = document.getElementById('rows');
+    const summary = document.getElementById('summary');
+    const GAME = 'grand-theft-auto-san-andreas-probe';
+
+    function show(row) {
+      rows.push(row);
+      const tr = document.createElement('tr');
+      const name = document.createElement('td');
+      name.textContent = row.name;
+      const status = document.createElement('td');
+      status.className = 'status';
+      status.dataset.s = row.status;
+      status.textContent = row.status;
+      const detail = document.createElement('td');
+      detail.className = 'detail';
+      detail.textContent = row.detail || '';
+      const metrics = document.createElement('td');
+      metrics.className = 'metrics';
+      metrics.textContent = row.metrics ? JSON.stringify(row.metrics) : '';
+      tr.append(name, status, detail, metrics);
+      table.append(tr);
+    }
+    function pass(name, detail, metrics) { show({ name, status: 'PASS', detail, metrics }); }
+    function fail(name, detail, metrics) { show({ name, status: 'FAIL', detail, metrics }); }
+    function blocked(name, detail, metrics) { show({ name, status: 'BLOCKED', detail, metrics }); }
+    function assert(condition, message) { if (!condition) throw new Error(message); }
+    function check(name, fn) {
+      return (async () => {
+        try {
+          const out = await fn();
+          pass(name, (out && out.detail) || '', (out && out.metrics) || null);
+          return true;
+        } catch (error) {
+          const code = error && error.code ? String(error.code) : '';
+          fail(name, (code ? code + ': ' : '') + String((error && error.message) || error));
+          return false;
+        }
+      })();
+    }
+    function expectCode(error, code) {
+      assert(error && error.code === code, `expected ${code}, got ${error && error.code}: ${error && error.message}`);
+    }
+    function marker(text, length = bridge.VFS.chunkSize, fill = 0) {
+      const bytes = new Uint8Array(length);
+      if (fill) bytes.fill(fill);
+      const ascii = Array.from(text).map((one) => one.charCodeAt(0));
+      bytes.set(ascii, 0);
+      return bytes;
+    }
+    function textAt(bytes) {
+      return Array.from(bytes).map((code) => String.fromCharCode(code)).join('');
+    }
+    function seeded(seed) {
+      let state = seed >>> 0;
+      return () => {
+        state = (state * 1664525 + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+    }
+    function meta() {
+      const memory = typeof performance !== 'undefined' && performance.memory ? { heapBytes: performance.memory.usedJSHeapSize, limitBytes: performance.memory.jsHeapSizeLimit } : null;
+      return { heap: memory, ua: navigator.userAgent };
+    }
+
+    const result = {
+      at: new Date().toISOString(),
+      game: GAME,
+      chunkSize: bridge.VFS.chunkSize,
+      userAgent: navigator.userAgent,
+      sources: { indexedDb: bridge.hasIndexedDb(), opfs: bridge.hasOpfs() },
+      rows: [],
+      pageErrors: [],
+      consoleErrors: [],
+    };
+    window.__probe = result;
+
+    const run = (async () => {
+      window.addEventListener('error', (event) => result.pageErrors.push(String(event.message || event.error || '').slice(0, 200)));
+      window.addEventListener('unhandledrejection', (event) => result.pageErrors.push(String(event.reason && event.reason.message || event.reason || '').slice(0, 200)));
+
+      // 0a. The browser's own WebGL: this is the harness's context, not the
+      //     Unity build (which needs a Unity licence to be built).
+      await check('webgl-context', async () => {
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+        assert(gl, 'the browser has no WebGL context');
+        const kind = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext ? 'webgl2' : 'webgl';
+        let renderer = '';
+        let vendor = '';
+        try {
+          const info = gl.getExtension('WEBGL_debug_renderer_info');
+          renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+          vendor = info ? String(gl.getParameter(info.UNMASKED_VENDOR_WEBGL)) : '';
+        } catch (error) { /* the extension is optional */ }
+        const version = String(gl.getParameter(gl.VERSION));
+        result.webgl = { ok: true, kind, version, renderer, vendor };
+        const lose = gl.getExtension('WEBGL_lose_context');
+        if (lose) lose.loseContext();
+        return { detail: kind + ' — ' + version + (renderer ? ' — ' + renderer : ''), metrics: { renderer, vendor } };
+      });
+
+      // 0b. The bridge itself: the contract and the two sources it declares.
+      await check('bridge-contract', async () => {
+        assert(bridge.hasIndexedDb(), 'IndexedDB is not available');
+        const contract = bridge.vfsContract();
+        assert(contract.sources.join(',') === 'idb,opfs', 'the contract must name both sources');
+        return { detail: 'sources: ' + contract.sources.join(', ') + '; chunk ' + contract.chunkSize + ' bytes' };
+      });
+
+      // 1. A large synthetic sparse file in IndexedDB: 512 MiB declared, four
+      //    chunks stored. No whole-file read may happen: every read fetches at
+      //    most the chunks it covers.
+      const SIZE = 512 * 1024 * 1024;
+      const STEP = bridge.VFS.chunkSize;
+      const LAST_CHUNK = Math.floor((SIZE - 1) / STEP);
+      const MARKS = [
+        { index: 0, at: 0, text: 'VER2' },
+        { index: 10, at: 10 * STEP, text: 'MID_A' },
+        { index: 64, at: 64 * STEP, text: 'HALF' },
+        { index: LAST_CHUNK, at: LAST_CHUNK * STEP, text: 'TAIL' },
+      ];
+      await check('idb-sparse-put-512mb', async () => {
+        const before = performance.now();
+        const file = await bridge.putVaultFile({
+          gameId: GAME,
+          path: 'models/sparse-test.img',
+          size: SIZE,
+          sparse: true,
+          chunkSize: STEP,
+          chunks: MARKS.map((one) => ({ index: one.index, bytes: marker(one.text, STEP, one.index === 0 ? 0x5a : 0) })),
+        });
+        const ms = performance.now() - before;
+        assert(file.chunkCount === Math.ceil(SIZE / STEP), 'the chunk count is wrong');
+        return { detail: `${file.size} bytes, ${file.chunkCount} chunks, 4 stored`, metrics: { ms: Math.round(ms), meta: meta().heap } };
+      });
+
+      await check('idb-random-read-seeks', async () => {
+        const reader = await bridge.openVaultRead(GAME, 'models/sparse-test.img', { vault: 'idb' });
+        const magic = await reader.readAt(0, 4);
+        assert(textAt(magic) === 'VER2', 'the first magic is wrong: ' + textAt(magic));
+        const half = await reader.readAt(64 * STEP, 4);
+        assert(textAt(half) === 'HALF', 'the middle marker is wrong: ' + textAt(half));
+        const tail = await reader.readAt(LAST_CHUNK * STEP, 4);
+        assert(textAt(tail) === 'TAIL', 'the tail marker is wrong: ' + textAt(tail));
+        const cross = await reader.readAt(STEP - 2, 4);
+        assert(cross[0] === 0x5a && cross[1] === 0x5a, 'the stored chunk tail is wrong');
+        assert(cross[2] === 0 && cross[3] === 0, 'the missing sparse chunk is not zero-filled');
+        const mid = await reader.readAt(10 * STEP, 5);
+        assert(textAt(mid) === 'MID_A', 'the seek marker is wrong: ' + textAt(mid));
+        const last = await reader.readAt(SIZE - 4, 4);
+        assert(last.byteLength === 4, 'the last read is short');
+        const range = [];
+        for await (const piece of await reader.readRange(64 * STEP, 64 * 1024, 16 * 1024)) range.push(piece.bytes.byteLength);
+        assert(range.reduce((sum, one) => sum + one, 0) === 64 * 1024, 'the streamed range lost bytes');
+        const random = seeded(0x5a17);
+        const started = performance.now();
+        let total = 0;
+        for (let i = 0; i < 40; i += 1) {
+          const offset = Math.floor(random() * (SIZE - 65536));
+          const piece = await reader.readAt(offset, 65536);
+          assert(piece.byteLength === 65536, 'a seek read was short');
+          total += piece.byteLength;
+        }
+        const seeksMs = performance.now() - started;
+        const stats = reader.stats;
+        assert(stats.largestFetch <= STEP, 'a read fetched more than one chunk: ' + stats.largestFetch);
+        assert(stats.chunksFetched < reader.stat().chunks, 'the reader fetched every chunk of the file');
+        const chunkCount = reader.stat().chunks;
+        reader.close();
+        return {
+          detail: `magic, half, tail, sparse boundary, 40 random 64 KiB seeks, 64 KiB streamed range; fetched ${stats.chunksFetched} of ${chunkCount} chunks, largest fetch ${stats.largestFetch} bytes`,
+          metrics: { firstReadsAndRangeMs: Math.round(seeksMs), seekBytes: total, chunksFetched: stats.chunksFetched, largestFetch: stats.largestFetch, meta: meta().heap },
+        };
+      });
+
+      await check('idb-incomplete-file', async () => {
+        const SMALL = 16 * 1024 * 1024;
+        await bridge.putVaultFile({
+          gameId: GAME,
+          path: 'incomplete.img',
+          size: SMALL,
+          sparse: false,
+          chunkSize: STEP,
+          chunks: [{ index: 0, bytes: marker('HALF', STEP) }],
+        });
+        const reader = await bridge.openVaultRead(GAME, 'incomplete.img', { vault: 'idb' });
+        try {
+          await reader.readAt(STEP, 4);
+          throw new Error('the missing chunk was not reported');
+        } catch (error) {
+          expectCode(error, 'E_INCOMPLETE');
+        }
+        reader.close();
+        return { detail: 'chunk 1 of a 16 MiB file is missing: E_INCOMPLETE' };
+      });
+
+      await check('idb-errors-and-closed', async () => {
+        const reader = await bridge.openVaultRead(GAME, 'models/sparse-test.img', { vault: 'idb' });
+        try { await reader.readAt(SIZE + 1, 4); throw new Error('an out-of-range offset was accepted'); } catch (error) { expectCode(error, 'E_RANGE'); }
+        try { await reader.readAt(0, -1); throw new Error('a negative length was accepted'); } catch (error) { expectCode(error, 'E_RANGE'); }
+        reader.close();
+        try { await reader.readAt(0, 4); throw new Error('a closed reader still read'); } catch (error) { expectCode(error, 'E_CLOSED'); }
+        const missing = await bridge.statVaultFile(GAME, 'missing.img');
+        assert(missing === null, 'a missing file had a record');
+        try { await bridge.openVaultRead(GAME, 'missing.img', { vault: 'idb' }); throw new Error('a missing file opened'); } catch (error) { expectCode(error, 'E_NOT_FOUND'); }
+        const failing = {
+          name: 'failing',
+          async getMeta() { return { size: 8, chunkSize: STEP, chunkCount: 1, sparse: false }; },
+          async getChunk() { throw new Error('the browser refused the transaction'); },
+        };
+        const broken = await bridge.openVaultRead(GAME, 'failing.img', { source: failing });
+        try { await broken.readAt(0, 4); throw new Error('a failed chunk read was accepted'); } catch (error) { expectCode(error, 'E_ACCESS'); }
+        return { detail: 'E_RANGE, E_CLOSED, E_NOT_FOUND and E_ACCESS are reported by code' };
+      });
+
+      // 2. OPFS: a 64 MiB synthetic file, written chunk by chunk, read through
+      //    Blob.slice. A browser without OPFS is BLOCKED, never PASS.
+      if (!bridge.hasOpfs()) {
+        blocked('opfs-large-write-and-read', 'OPFS is not available in this browser (navigator.storage.getDirectory is missing)');
+      } else {
+        const OPFS_SIZE = 64 * 1024 * 1024;
+        const OPFS_CHUNK = Math.floor((OPFS_SIZE - 1) / STEP);
+        await check('opfs-large-write-and-read', async () => {
+          const before = performance.now();
+          await bridge.writeOpfsTestFile({
+            gameId: GAME,
+            path: 'opfs/sparse-test.img',
+            size: OPFS_SIZE,
+            sparse: true,
+            chunkSize: STEP,
+            chunks: [
+              { index: 0, bytes: marker('VER2', STEP) },
+              { index: 5, bytes: marker('OPFS_MID', STEP) },
+              { index: OPFS_CHUNK, bytes: marker('OPFS_TAIL', STEP) },
+            ],
+          });
+          const writeMs = performance.now() - before;
+          const reader = await bridge.openVaultRead(GAME, 'opfs/sparse-test.img', { vault: 'opfs' });
+          assert(reader.size === OPFS_SIZE, 'the OPFS size is wrong: ' + reader.size);
+          const head = await reader.readAt(0, 4);
+          assert(textAt(head) === 'VER2', 'the OPFS head is wrong: ' + textAt(head));
+          const mid = await reader.readAt(5 * STEP, 8);
+          assert(textAt(mid) === 'OPFS_MID', 'the OPFS middle is wrong: ' + textAt(mid));
+          const tail = await reader.readAt(OPFS_CHUNK * STEP, 9);
+          assert(textAt(tail) === 'OPFS_TAIL', 'the OPFS tail is wrong: ' + textAt(tail));
+          const readBefore = performance.now();
+          const random = seeded(0x0f95);
+          for (let i = 0; i < 20; i += 1) {
+            const offset = Math.floor(random() * (OPFS_SIZE - 65536));
+            const piece = await reader.readAt(offset, 65536);
+            assert(piece.byteLength === 65536, 'an OPFS seek read was short');
+          }
+          const readMs = performance.now() - readBefore;
+          const stats = reader.stats;
+          assert(stats.largestFetch <= STEP, 'an OPFS read fetched more than one chunk: ' + stats.largestFetch);
+          reader.close();
+          try { await bridge.openVaultRead(GAME, 'opfs/missing.img', { vault: 'opfs' }); throw new Error('a missing OPFS file opened'); } catch (error) { expectCode(error, 'E_NOT_FOUND'); }
+          return {
+            detail: `64 MiB written chunk by chunk in ${Math.round(writeMs)} ms; head, middle, tail and 20 random 64 KiB seeks read; fetched ${stats.chunksFetched} chunks; missing file: E_NOT_FOUND`,
+            metrics: { writeMs: Math.round(writeMs), readMs: Math.round(readMs), largestFetch: stats.largestFetch, meta: meta().heap },
+          };
+        });
+      }
+
+      // 3. Static validation of a file by its own bytes.
+      await check('validate-magic', async () => {
+        const reader = await bridge.openVaultRead(GAME, 'models/sparse-test.img', { vault: 'idb' });
+        const good = await bridge.validateVaultFile(reader, [{ offset: 0, magic: 'VER2' }]);
+        assert(good.ok, 'the right magic was rejected');
+        const bad = await bridge.validateVaultFile(reader, [{ offset: 0, magic: 'MZ' }]);
+        assert(!bad.ok && bad.findings[0].seen === 'VER2', 'the wrong magic was accepted');
+        reader.close();
+        return { detail: 'VER2 at 0 accepted, MZ at 0 rejected' };
+      });
+
+      // 3b. The Unity WebGL VFS adapter: the synchronous preloaded read a
+      //     .jslib call makes, over the same synthetic file.
+      await check('unity-vfs-adapter', async () => {
+        const adapter = createUnityVfsAdapter({ gameId: GAME });
+        const refreshed = await adapter.api.refresh(['models/sparse-test.img']);
+        assert(refreshed['models/sparse-test.img'] && refreshed['models/sparse-test.img'].size === SIZE, 'the adapter did not load the size');
+        assert(adapter.api.stat('models/sparse-test.img').size === SIZE, 'the synchronous stat is wrong');
+        const fd = await adapter.api.open('models/sparse-test.img');
+        await adapter.api.preload(fd, 64 * STEP, 4);
+        const sync = adapter.api.preadPreloaded(fd, 64 * STEP, 4);
+        assert(textAt(sync) === 'HALF', 'the preloaded synchronous read is wrong: ' + textAt(sync));
+        const awaited = await adapter.api.pread(fd, 0, 4);
+        assert(textAt(awaited) === 'VER2', 'the awaited read is wrong: ' + textAt(awaited));
+        assert(adapter.slots.size > 0, 'the preloaded slot was not kept');
+        adapter.api.close(fd);
+        let closed = false;
+        try { adapter.api.preadPreloaded(fd, 64 * STEP, 4); } catch (error) { closed = error.code === 'E_USAGE'; }
+        assert(closed, 'a closed adapter descriptor still read');
+        let save = 'OPFS not available: save path not exercised';
+        if (bridge.hasOpfs()) {
+          const staging = adapter.api.beginSave('saves/spike-save.sav');
+          await staging.write(0, new TextEncoder().encode('SAVE'));
+          const committed = await staging.commit(8);
+          assert(committed.size === 8 && committed.stored === 'opfs', 'the save was not committed in OPFS');
+          const root = await navigator.storage.getDirectory();
+          const folder = await root.getDirectoryHandle('aigameria-saves');
+          const sub = await folder.getDirectoryHandle('saves');
+          const saved = await (await sub.getFileHandle('spike-save.sav')).getFile();
+          assert(saved.size === 8, 'the saved file has the wrong size');
+          assert(textAt(new Uint8Array(await saved.slice(0, 4).arrayBuffer())) === 'SAVE', 'the saved bytes are wrong');
+          save = 'save staged and committed in OPFS (8 bytes)';
+        }
+        return { detail: 'sync preloaded read, awaited read, close; ' + save };
+      });
+
+      // 4. Clean up the synthetic files this probe stored.
+      await check('cleanup', async () => {
+        await bridge.deleteVaultFile(GAME, 'models/sparse-test.img');
+        await bridge.deleteVaultFile(GAME, 'incomplete.img');
+        const left = await bridge.statVaultFile(GAME, 'models/sparse-test.img');
+        assert(left === null, 'the sparse test file was not removed');
+        return { detail: 'the synthetic IndexedDB files were removed' };
+      });
+
+      result.rows = rows.slice();
+      result.loadMs = Math.round(performance.now());
+      result.readMs = Math.round(rows.reduce((sum, row) => sum + (Number(row.metrics && row.metrics.ms) || 0) + (Number(row.metrics && row.metrics.firstReadsAndRangeMs) || 0) + (Number(row.metrics && row.metrics.readMs) || 0), 0));
+      const failed = rows.filter((row) => row.status === 'FAIL');
+      const status = failed.length ? 'FAIL' : 'PASS';
+      result.status = status;
+      document.body.dataset.status = status;
+      window.__probeResult = result;
+      summary.textContent = `${status}: ${rows.filter((row) => row.status === 'PASS').length} passed, ${rows.filter((row) => row.status === 'BLOCKED').length} blocked, ${failed.length} failed`;
+      summary.style.color = failed.length ? '#ff6b6b' : '#5be49b';
+      return result;
+    })();
+    window.__probeDone = run;
+  </script>
+</body>
+</html>
