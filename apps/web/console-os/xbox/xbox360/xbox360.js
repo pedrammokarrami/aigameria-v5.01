@@ -10,6 +10,7 @@ import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { searchGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
+import { playLabelFor, statusTextFor, requirementTextFor, notesTextFor } from '../../../game-library/play-status.js';
 import { reducedMotion } from '../../../console-themes/settings.js';
 import { esc, xboxMarkup } from './xbox360-markup.js';
 import { createBlades } from './xbox360-blades.js';
@@ -118,13 +119,19 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
     el.detailsMeta.textContent = `${game.developer} \u00b7 ${game.year}`;
     el.detailsBody.textContent = game.description;
     el.detailsGrid.innerHTML = [
+      ['Status', statusTextFor(game)],
       ['Publisher', game.publisher],
       ['Players', game.players],
       ['Size', game.size],
       ['Platform', entry.name],
+      ['Needs', requirementTextFor(game)],
+      ['Notes', notesTextFor(game)],
     ]
+      .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
+    const playButton = el.details.querySelector('[data-act="play"]');
+    if (playButton) playButton.textContent = playLabelFor(game);
     el.details.hidden = false;
   }
 
