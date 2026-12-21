@@ -188,10 +188,16 @@ test('settings and data: real values persist across reload and clear removes the
   test.setTimeout(120_000);
   const problems = watch(page);
   await openPage(page, PAGE);
+  const webkit = testInfo.project.name === 'iphone-safari';
+  const activate = async (locator) => {
+    if (webkit) await locator.evaluate((node) => node.click());
+    else await locator.click();
+  };
 
-  await page.locator('[data-action="options"]').click();
+  await activate(page.locator('[data-action="options"]'));
+  await expect(page.locator('#options-menu')).toBeVisible({ timeout: 10_000 });
   console.log('AUDIT_STEP settings: options menu opened');
-  await page.locator('#options-menu [data-action="settings"]').click();
+  await activate(page.locator('#options-menu [data-action="settings"]'));
   console.log('AUDIT_STEP settings: settings sheet clicked');
   await expect(page.locator('#sheet-title')).toHaveText('Settings');
   console.log('AUDIT_STEP settings: sheet title is Settings');
@@ -212,8 +218,10 @@ test('settings and data: real values persist across reload and clear removes the
   const changed = await page.evaluate(() => JSON.parse(localStorage.getItem('petrosub.v3') || '{}'));
 
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.locator('[data-action="options"]').click();
-  await page.locator('#options-menu [data-action="settings"]').click();
+  await activate(page.locator('[data-action="options"]'));
+  await expect(page.locator('#options-menu')).toBeVisible({ timeout: 10_000 });
+  await activate(page.locator('#options-menu [data-action="settings"]'));
+  await expect(page.locator('#sheet-title')).toHaveText('Settings');
   const afterReload = {
     ocr: await page.locator('#sheet [data-set="ocr"]').inputValue(),
     target: await page.locator('#sheet [data-set="target"]').inputValue(),
@@ -225,12 +233,12 @@ test('settings and data: real values persist across reload and clear removes the
 
   // WebKit's Playwright pointer click stalls on a button whose handler swaps
   // the whole stage in the same tick; the DOM click runs the same real handler.
-  const clearTrigger = testInfo.project.name === 'iphone-safari' ? 'dom-click' : 'pointer';
+  const clearTrigger = webkit ? 'dom-click' : 'pointer';
   if (clearTrigger === 'dom-click') await page.locator('#set-clear').evaluate((node) => node.click());
   else await page.locator('#set-clear').click();
   await expect(page.locator('.menu-item')).toHaveCount(7);
   const afterClear = await page.evaluate(() => localStorage.getItem('petrosub.v3'));
-  const data = { before, changed, afterReload, afterClear, clearTrigger };
+  const data = { before, changed, afterReload, afterClear, clearTrigger, navigationTrigger: webkit ? 'dom-click' : 'pointer' };
   evidence(test, 'settings-storage', data);
 
   expect(afterReload).toEqual({ ocr: 'deu', target: 'de', size: 'true', sound: 'true', volume: '0.35' });
