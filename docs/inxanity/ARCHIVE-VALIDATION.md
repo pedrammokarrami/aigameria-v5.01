@@ -2,7 +2,7 @@
 
 Archive read from https://raw.githubusercontent.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/main/api/v1/ (live main) on 2026-12-21.
 
-**Status: FAIL** — 2 error(s), 16 warning(s).
+**Status: PASS** — 0 error(s), 16 warning(s).
 
 ## What was checked
 
@@ -31,17 +31,14 @@ Archive read from https://raw.githubusercontent.com/pedrammokarrami/AIGAMERIA-HT
 ## Duplicate checks
 
 - Duplicate game candidates: **0**
-- Duplicate launch/source URL candidates: **1**
-- Approved shared launcher exceptions: **1** (WebXash: Half-Life + Counter-Strike 1.6)
+- Duplicate launch/source URL candidates: **0**
+- Shared launcher exceptions: **2** (https://x8bitrain.github.io/webxash: counter-strike-1-6 + half-life; https://www.lemon-web.net/applications/lemon-web-games: minecraft-1-8-8 + resident-evil-1996 + resident-evil-2 + resident-evil-3-nemesis)
 - Near-duplicate title candidates reported (not failing): **9**
-
-| shared URL | games |
-|---|---|
-| https://www.lemon-web.net/applications/lemon-web-games | minecraft-1-8-8, resident-evil-1996, resident-evil-2, resident-evil-3-nemesis |
 
 | shared launcher URL | games | exception |
 |---|---|---|
 | https://x8bitrain.github.io/webxash | counter-strike-1-6, half-life | WebXash is a shared GoldSrc browser launcher used by Half-Life and Counter-Strike 1.6. |
+| https://www.lemon-web.net/applications/lemon-web-games | minecraft-1-8-8, resident-evil-1996, resident-evil-2, resident-evil-3-nemesis | Lemon Web is a shared browser launcher: each game opens the same page with its own #hash. |
 
 ## Collisions pruned in the payload
 
@@ -77,8 +74,7 @@ Archive read from https://raw.githubusercontent.com/pedrammokarrami/AIGAMERIA-HT
 
 ## Errors and warnings
 
-- ERROR: game seedbed: invalid original_release_year
-- ERROR: the same URL https://www.lemon-web.net/applications/lemon-web-games is attached to minecraft-1-8-8 and resident-evil-1996 and resident-evil-2 and resident-evil-3-nemesis
+Errors: none.
 - warning: game cyberpunk-2077 web_ports[0]: UNAVAILABLE has no last_verified date
 - warning: game mario-kart-8 web_ports[0]: UNAVAILABLE has no last_verified date
 - warning: game fortnite-og web_ports[0]: UNAVAILABLE has no last_verified date
