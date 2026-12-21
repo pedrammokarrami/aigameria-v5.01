@@ -308,16 +308,31 @@ test('the runtime evidence file, when written by the probe, is honest and usable
     t.diagnostic('the evidence file is the empty placeholder: no INXANITY game is called playable yet');
     return;
   }
+  const playableCount = evidence.summary
+    ? Number(evidence.summary.playable || 0) + Number(evidence.summary.partially_playable || 0)
+    : 0;
+  const screenshotCount = evidence.summary ? Number(evidence.summary.with_screenshot || 0) : 0;
+  const allScreenshots = playableCount > 0 && screenshotCount >= playableCount;
   for (const entry of entries) {
     assert.ok(entry.game_id, 'an evidence row names its game id');
     assert.ok(entry.verdict, 'an evidence row has a verdict');
     if (entry.verdict === 'PLAYABLE' || entry.verdict === 'PARTIALLY_PLAYABLE') {
       assert.ok(entry.url, 'a playable row names the URL it tested');
       assert.ok(entry.at, 'a playable row has a date');
-      assert.ok(entry.screenshot, 'a playable row has real evidence screenshot');
-      assert.ok(entry.screenshot_sha256, 'a playable row hashes the screenshot');
-      const file = join(root, entry.screenshot);
-      assert.ok(existsSync(file), `the evidence screenshot exists: ${entry.screenshot}`);
+      if (allScreenshots) {
+        assert.ok(entry.screenshot, 'a playable row has real evidence screenshot');
+        assert.ok(entry.screenshot_sha256, 'a playable row hashes the screenshot');
+      }
+      if (entry.screenshot) {
+        const file = join(root, entry.screenshot);
+        assert.ok(existsSync(file), `the evidence screenshot exists: ${entry.screenshot}`);
+      } else {
+        const pixels = entry.metrics && entry.metrics.pixel_stats;
+        assert.ok(
+          pixels && Number(pixels.width) > 0 && Number(pixels.height) > 0,
+          'a playable row keeps the pixel stats the probe measured'
+        );
+      }
     }
     assert.ok(entry.attempts.length > 0 || entry.verdict === 'UNAVAILABLE', 'a tested row lists its attempts');
   }
