@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.phase8.2.runtime-registry/1",
-  "generated_at": "2026-12-21T18:15:10.498Z",
-  "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-  "run_id": "50865712325",
-  "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325",
+  "generated_at": "2026-12-21T18:38:52.807Z",
+  "commit": "967143a42e08107c43da94396087818e752448d8",
+  "run_id": "50870237762",
+  "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50870237762",
   "browser": "Chromium 161.0.8219.4",
   "source": "apps/web/runtime-bridge/runtimes.json (unchanged from Phase 8.1)",
   "digests": {
@@ -21,12 +21,11 @@
     "runtimeFamilies": 4,
     "familiesVerified": [],
     "familiesPartial": [
+      "html5-native",
       "melonjs",
       "blockly-games"
     ],
-    "familiesNotPlayable": [
-      "html5-native"
-    ],
+    "familiesNotPlayable": [],
     "thirdRuntime": "melonjs",
     "thirdRuntimeVerified": false,
     "registryGames": 16,
@@ -79,19 +78,21 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "NOT_PLAYABLE",
+        "status": "PARTIAL",
         "tested_games": [
           {
             "id": "a-dark-room",
-            "status": "NOT_PLAYABLE",
+            "status": "PARTIAL",
             "passedProfiles": []
           }
         ],
         "passed_games": [],
-        "partial_games": [],
+        "partial_games": [
+          "a-dark-room"
+        ],
         "previous_phase8_1_status": "VERIFIED",
         "source": "docs/phase8.2/real-game-validation/audit.json",
-        "note": "No tested game in this family passed the real start input on this run."
+        "note": "A game in this family was measured playable on some profile but did not pass on all three profiles; the family is reported PARTIAL."
       }
     },
     {

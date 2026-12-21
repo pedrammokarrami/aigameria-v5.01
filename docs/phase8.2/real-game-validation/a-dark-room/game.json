@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.2.game-validation/1",
-  "generated_at": "2026-12-21T18:12:19.251Z",
-  "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-  "run_id": "50865712325",
+  "generated_at": "2026-12-21T18:35:57.700Z",
+  "commit": "967143a42e08107c43da94396087818e752448d8",
+  "run_id": "50870237762",
   "browser": "Chromium 161.0.8219.4",
   "id": "a-dark-room",
   "title": "A Dark Room",
@@ -12,7 +12,7 @@
   "launchUrl": "https://adarkroom.doublespeakgames.com/",
   "license": "MPL-2.0",
   "legalStatus": "OPEN_LICENSE",
-  "status": "NOT_PLAYABLE",
+  "status": "PARTIAL",
   "viewports": {
     "desktop": {
       "schema": "aigameria.phase8.2.real-game-validation/1",
@@ -43,29 +43,30 @@
           "chrome-dino"
         ]
       },
-      "status": "NOT_PLAYABLE",
-      "reason": "real input was delivered but neither the game DOM nor the rendered picture changed",
+      "status": "PARTIAL",
+      "reason": "real input changed the game, but: the second input showed no effect of its own; 4 failed request(s) and 0 error response(s) were seen",
       "checks": {
         "load": true,
         "scene_visible": true,
-        "game_start": false,
-        "input_effect": false,
+        "game_start": true,
+        "input_effect": true,
         "second_input_effect": false,
         "progress_observed": false,
         "touch_control": "NOT_APPLICABLE",
         "keyboard_control": "NOT_APPLICABLE",
-        "resize": false,
-        "exit_to_console_tv": false,
-        "js_errors": false,
+        "resize": true,
+        "exit_to_console_tv": true,
+        "js_errors": true,
         "failed_requests": false,
-        "assets": false,
-        "overflow": false,
+        "assets": true,
+        "overflow": true,
         "audio_expected": true,
-        "audio_observed": false,
+        "audio_observed": true,
         "save_expected": true,
-        "save_persisted": null,
+        "save_persisted": true,
         "bridge_intact": true,
-        "manifest": "PASS"
+        "manifest": "PASS",
+        "save_measured": true
       },
       "pause": {
         "supported": false,
@@ -97,9 +98,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50865712325",
-              "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-              "generated_at": "2026-12-21T18:11:17.915Z"
+              "run_id": "50870237762",
+              "commit": "967143a42e08107c43da94396087818e752448d8",
+              "generated_at": "2026-12-21T18:34:14.307Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -115,8 +116,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-21T18:11:27.797Z",
-          "loadedAt": "2026-12-21T18:11:28.108Z",
+          "launchedAt": "2026-12-21T18:34:24.483Z",
+          "loadedAt": "2026-12-21T18:34:24.899Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -164,7 +165,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T18:11:27.796Z",
+            "unlockedAt": "2026-12-21T18:34:24.482Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -198,11 +199,11 @@
             "gameState"
           ],
           "state": null,
-          "frameInstance": "mxxlcyrr-gnncdici",
+          "frameInstance": "mxxm6h2q-89vs8mzn",
           "auditPresent": true
         },
         "motion": {
-          "frames": 49
+          "frames": 50
         },
         "idle": {
           "samples": [
@@ -220,7 +221,7 @@
             },
             {
               "diffRatio": 0.0094,
-              "meanDiff": 1.1,
+              "meanDiff": 1.2,
               "sampled": 60120,
               "changed": 564
             }
@@ -231,14 +232,106 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0059,
+            "diffRatio": 0.0168,
+            "meanDiff": 1.7,
+            "sampled": 60120,
+            "changed": 1011
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pictureChanged": true,
+          "dialogButton": {
+            "id": "yes",
+            "text": "enable audio",
+            "className": "button",
+            "channel": "click"
+          }
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0018,
             "meanDiff": 0.1,
             "sampled": 60120,
-            "changed": 353
+            "changed": 110
           },
           "domChanged": false,
           "textChanged": false,
+          "svgChanged": false,
           "pictureChanged": false
+        },
+        "resize": {
+          "viewport": {
+            "width": 1024,
+            "height": 700
+          },
+          "before": {
+            "innerWidth": 1440,
+            "innerHeight": 835,
+            "surface": {
+              "kind": "svg",
+              "x": 10,
+              "y": 791,
+              "cssW": 51,
+              "cssH": 40
+            },
+            "overflowX": 0
+          },
+          "after": {
+            "innerWidth": 1024,
+            "innerHeight": 635,
+            "surface": {
+              "kind": "svg",
+              "x": 10,
+              "y": 591,
+              "cssW": 51,
+              "cssH": 40
+            },
+            "overflowX": 0,
+            "overflowY": 85
+          },
+          "viewportChanged": true,
+          "surfaceChanged": true,
+          "surfaceFits": true,
+          "noOverflow": true,
+          "stillRendered": true,
+          "picture": {
+            "width": 1024,
+            "height": 635,
+            "bytes": 25336,
+            "nonBlankRatio": 0.9995,
+            "colors": 218,
+            "mean": 253.5,
+            "stdDev": 15.2
+          }
+        },
+        "audio": {
+          "contexts": 1,
+          "running": 2,
+          "states": [
+            "running",
+            "running"
+          ],
+          "sourcesStarted": 3,
+          "mediaPlayCalls": 0,
+          "mediaPlayResolved": 0,
+          "mediaPlayRejected": 0,
+          "errors": [],
+          "frameErrors": []
+        },
+        "overflow": {
+          "launcher": {
+            "innerWidth": 1024,
+            "scrollWidth": 1024,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frame": {
+            "innerWidth": 1024,
+            "scrollWidth": 1024,
+            "overflowX": 0,
+            "overflowY": 85
+          }
         }
       },
       "inputs": {
@@ -274,7 +367,7 @@
           "after": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 2,
+            "trustedPointers": 3,
             "trustedTouches": 0,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
@@ -288,13 +381,70 @@
               "pointerType": "mouse",
               "isTrusted": true
             },
-            "audioSourcesStarted": 1,
+            "audioSourcesStarted": 3,
             "mediaPlayCalls": 0
           },
           "delta": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 2,
+            "trustedPointers": 3,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "isTrusted": true
+            }
+          }
+        },
+        "round2": {
+          "before": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 3,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
+            "pointerTypes": [
+              "mouse"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 3,
+            "mediaPlayCalls": 0
+          },
+          "after": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 3,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
+            "pointerTypes": [
+              "mouse"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 3,
+            "mediaPlayCalls": 0
+          },
+          "delta": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 0,
             "trustedTouches": 0,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
@@ -311,7 +461,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T18:11:27.804Z"
+          "at": "2026-12-21T18:34:24.492Z"
         },
         {
           "step": "input-round-1",
@@ -323,39 +473,141 @@
               "className": "button free",
               "channel": "click"
             },
-            "second": {
+            "dialogButton": {
+              "id": "yes",
+              "text": "enable audio",
+              "className": "button",
+              "channel": "click"
+            },
+            "start": {
               "id": "lightButton",
               "text": "light fire",
               "className": "button free",
               "channel": "click"
+            },
+            "second": null
+          }
+        },
+        {
+          "step": "input-round-2",
+          "channel": "",
+          "detail": {
+            "second": null,
+            "input": {
+              "trustedKeydowns": 0,
+              "trustedKeyups": 0,
+              "trustedPointers": 0,
+              "trustedTouches": 0,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 0,
+              "lastKeydown": null,
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "mouse",
+                "isTrusted": true
+              }
             }
           }
         }
       ],
-      "audio": null,
-      "bridgeAudio": null,
-      "save": null,
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 3,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T18:34:24.482Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": true,
+        "keysBefore": [
+          "gameState"
+        ],
+        "keysAfter": [
+          "gameState"
+        ],
+        "measured": true,
+        "persisted": true,
+        "restarted": true,
+        "bridgePhaseAfterRestart": "loaded",
+        "overlap": [
+          "gameState"
+        ]
+      },
       "frame": {
         "url": "https://adarkroom.doublespeakgames.com/",
         "origin": "https://adarkroom.doublespeakgames.com",
         "errorPage": false
       },
       "resources": {
-        "requests": 0,
-        "failed": [],
+        "requests": 310,
+        "failed": [
+          {
+            "url": "https://adarkroom.doublespeakgames.com/",
+            "type": "document",
+            "error": "net::ERR_ABORTED",
+            "phase": "setup",
+            "atMs": 333
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "resize",
+            "atMs": 14782
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/",
+            "type": "document",
+            "error": "net::ERR_ABORTED",
+            "phase": "resize",
+            "atMs": 14784
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "exit",
+            "atMs": 17314
+          }
+        ],
         "badResponses": [],
-        "gameOrigin": "https://adarkroom.doublespeakgames.com"
+        "gameOrigin": "https://adarkroom.doublespeakgames.com",
+        "abortedOnExit": []
       },
       "errors": [],
-      "consoleLog": [],
+      "consoleLog": [
+        "[warning] Allow attribute will take precedence over 'allowfullscreen'. (http://127.0.0.1:4199/runtime-bridge/bridge.js)"
+      ],
       "notes": [],
       "evidence": [
         "docs/phase8.2/real-game-validation/a-dark-room/desktop-launcher.png",
         "docs/phase8.2/real-game-validation/a-dark-room/desktop-before-input.png",
-        "docs/phase8.2/real-game-validation/a-dark-room/desktop-after-start-input.png"
+        "docs/phase8.2/real-game-validation/a-dark-room/desktop-after-start-input.png",
+        "docs/phase8.2/real-game-validation/a-dark-room/desktop-after-second-input.png",
+        "docs/phase8.2/real-game-validation/a-dark-room/desktop-after-resize.png",
+        "docs/phase8.2/real-game-validation/a-dark-room/desktop-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/a-dark-room-desktop.zip",
-      "duration_ms": 0,
+      "duration_ms": 17639,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -372,9 +624,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50865712325",
-            "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-            "generated_at": "2026-12-21T18:11:17.915Z"
+            "run_id": "50870237762",
+            "commit": "967143a42e08107c43da94396087818e752448d8",
+            "generated_at": "2026-12-21T18:34:14.307Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -396,7 +648,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T18:11:27.578Z",
+          "at": "2026-12-21T18:34:24.231Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -436,6 +688,16 @@
       "launcherCard": {
         "manifestStatus": "PASS",
         "badge": "PASS"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4199/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      },
+      "jsErrorList": [],
+      "assets": {
+        "brokenImages": [],
+        "assetFailures": []
       }
     },
     "iphone15promax": {
@@ -467,29 +729,30 @@
           "chrome-dino"
         ]
       },
-      "status": "NOT_PLAYABLE",
-      "reason": "real input was delivered but neither the game DOM nor the rendered picture changed",
+      "status": "PARTIAL",
+      "reason": "real input changed the game, but: the second input showed no effect of its own; the touch control test failed; 4 failed request(s) and 0 error response(s) were seen",
       "checks": {
         "load": true,
         "scene_visible": true,
-        "game_start": false,
-        "input_effect": false,
+        "game_start": true,
+        "input_effect": true,
         "second_input_effect": false,
         "progress_observed": false,
         "touch_control": "FAIL",
         "keyboard_control": "NOT_APPLICABLE",
-        "resize": false,
-        "exit_to_console_tv": false,
-        "js_errors": false,
+        "resize": true,
+        "exit_to_console_tv": true,
+        "js_errors": true,
         "failed_requests": false,
-        "assets": false,
-        "overflow": false,
+        "assets": true,
+        "overflow": true,
         "audio_expected": true,
-        "audio_observed": false,
+        "audio_observed": true,
         "save_expected": true,
-        "save_persisted": null,
+        "save_persisted": true,
         "bridge_intact": true,
-        "manifest": "PASS"
+        "manifest": "PASS",
+        "save_measured": true
       },
       "pause": {
         "supported": false,
@@ -521,9 +784,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50865712325",
-              "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-              "generated_at": "2026-12-21T18:11:17.915Z"
+              "run_id": "50870237762",
+              "commit": "967143a42e08107c43da94396087818e752448d8",
+              "generated_at": "2026-12-21T18:34:14.307Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -539,8 +802,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-21T18:11:50.963Z",
-          "loadedAt": "2026-12-21T18:11:51.192Z",
+          "launchedAt": "2026-12-21T18:35:01.899Z",
+          "loadedAt": "2026-12-21T18:35:02.224Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -588,7 +851,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T18:11:50.961Z",
+            "unlockedAt": "2026-12-21T18:35:01.897Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -622,7 +885,7 @@
             "gameState"
           ],
           "state": null,
-          "frameInstance": "mxxldgmf-xhhmem32",
+          "frameInstance": "mxxm79vu-j4yekhcl",
           "auditPresent": true
         },
         "motion": {
@@ -637,32 +900,124 @@
               "changed": 0
             },
             {
-              "diffRatio": 0.0177,
-              "meanDiff": 0.4,
+              "diffRatio": 0.0212,
+              "meanDiff": 2.6,
               "sampled": 60341,
-              "changed": 1071
+              "changed": 1277
             },
             {
-              "diffRatio": 0.0214,
-              "meanDiff": 2.9,
+              "diffRatio": 0.0191,
+              "meanDiff": 0.8,
               "sampled": 60341,
-              "changed": 1294
+              "changed": 1154
             }
           ],
-          "max": 0.0214,
-          "mean": 0.013,
-          "threshold": 0.025679999999999998
+          "max": 0.0212,
+          "mean": 0.0134,
+          "threshold": 0.02544
         },
         "round1": {
           "diff": {
-            "diffRatio": 0,
-            "meanDiff": 0,
+            "diffRatio": 0.0377,
+            "meanDiff": 5,
             "sampled": 60341,
-            "changed": 0
+            "changed": 2273
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pictureChanged": true,
+          "dialogButton": {
+            "id": "yes",
+            "text": "enable audio",
+            "className": "button",
+            "channel": "tap"
+          }
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0058,
+            "meanDiff": 0.2,
+            "sampled": 60341,
+            "changed": 347
           },
           "domChanged": false,
           "textChanged": false,
+          "svgChanged": false,
           "pictureChanged": false
+        },
+        "resize": {
+          "viewport": {
+            "width": 932,
+            "height": 430
+          },
+          "before": {
+            "innerWidth": 430,
+            "innerHeight": 764,
+            "surface": {
+              "kind": "svg",
+              "x": 10,
+              "y": 719,
+              "cssW": 51,
+              "cssH": 40
+            },
+            "overflowX": 490
+          },
+          "after": {
+            "innerWidth": 932,
+            "innerHeight": 365,
+            "surface": {
+              "kind": "svg",
+              "x": 10,
+              "y": 320,
+              "cssW": 51,
+              "cssH": 40
+            },
+            "overflowX": 0,
+            "overflowY": 355
+          },
+          "viewportChanged": true,
+          "surfaceChanged": true,
+          "surfaceFits": true,
+          "noOverflow": true,
+          "stillRendered": true,
+          "picture": {
+            "width": 2796,
+            "height": 1095,
+            "bytes": 87889,
+            "nonBlankRatio": 0.9969,
+            "colors": 16,
+            "mean": 252.5,
+            "stdDev": 21.4
+          }
+        },
+        "audio": {
+          "contexts": 1,
+          "running": 2,
+          "states": [
+            "running",
+            "running"
+          ],
+          "sourcesStarted": 3,
+          "mediaPlayCalls": 0,
+          "mediaPlayResolved": 0,
+          "mediaPlayRejected": 0,
+          "errors": [],
+          "frameErrors": []
+        },
+        "overflow": {
+          "launcher": {
+            "innerWidth": 932,
+            "scrollWidth": 932,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frame": {
+            "innerWidth": 932,
+            "scrollWidth": 932,
+            "overflowX": 0,
+            "overflowY": 355
+          }
         }
       },
       "inputs": {
@@ -698,11 +1053,11 @@
           "after": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 2,
-            "trustedTouches": 2,
+            "trustedPointers": 3,
+            "trustedTouches": 3,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
-            "touchPointers": 2,
+            "touchPointers": 3,
             "pointerTypes": [
               "touch"
             ],
@@ -712,17 +1067,74 @@
               "pointerType": "touch",
               "isTrusted": true
             },
-            "audioSourcesStarted": 1,
+            "audioSourcesStarted": 3,
             "mediaPlayCalls": 0
           },
           "delta": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 2,
-            "trustedTouches": 2,
+            "trustedPointers": 3,
+            "trustedTouches": 3,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
-            "touchPointers": 2,
+            "touchPointers": 3,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            }
+          }
+        },
+        "round2": {
+          "before": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 3,
+            "trustedTouches": 3,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 3,
+            "pointerTypes": [
+              "touch"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 3,
+            "mediaPlayCalls": 0
+          },
+          "after": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 3,
+            "trustedTouches": 3,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 3,
+            "pointerTypes": [
+              "touch"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 3,
+            "mediaPlayCalls": 0
+          },
+          "delta": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 0,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
             "lastKeydown": null,
             "lastPointer": {
               "type": "pointerup",
@@ -735,7 +1147,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T18:11:50.969Z"
+          "at": "2026-12-21T18:35:01.907Z"
         },
         {
           "step": "input-round-1",
@@ -747,39 +1159,141 @@
               "className": "button free",
               "channel": "tap"
             },
-            "second": {
+            "dialogButton": {
+              "id": "yes",
+              "text": "enable audio",
+              "className": "button",
+              "channel": "tap"
+            },
+            "start": {
               "id": "lightButton",
               "text": "light fire",
               "className": "button free",
               "channel": "tap"
+            },
+            "second": null
+          }
+        },
+        {
+          "step": "input-round-2",
+          "channel": "",
+          "detail": {
+            "second": null,
+            "input": {
+              "trustedKeydowns": 0,
+              "trustedKeyups": 0,
+              "trustedPointers": 0,
+              "trustedTouches": 0,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 0,
+              "lastKeydown": null,
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "touch",
+                "isTrusted": true
+              }
             }
           }
         }
       ],
-      "audio": null,
-      "bridgeAudio": null,
-      "save": null,
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 3,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T18:35:01.897Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": true,
+        "keysBefore": [
+          "gameState"
+        ],
+        "keysAfter": [
+          "gameState"
+        ],
+        "measured": true,
+        "persisted": true,
+        "restarted": true,
+        "bridgePhaseAfterRestart": "loaded",
+        "overlap": [
+          "gameState"
+        ]
+      },
       "frame": {
         "url": "https://adarkroom.doublespeakgames.com/",
         "origin": "https://adarkroom.doublespeakgames.com",
         "errorPage": false
       },
       "resources": {
-        "requests": 0,
-        "failed": [],
+        "requests": 310,
+        "failed": [
+          {
+            "url": "https://adarkroom.doublespeakgames.com/",
+            "type": "document",
+            "error": "net::ERR_ABORTED",
+            "phase": "setup",
+            "atMs": 683
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "resize",
+            "atMs": 16133
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/",
+            "type": "document",
+            "error": "net::ERR_ABORTED",
+            "phase": "resize",
+            "atMs": 16135
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "exit",
+            "atMs": 18663
+          }
+        ],
         "badResponses": [],
-        "gameOrigin": "https://adarkroom.doublespeakgames.com"
+        "gameOrigin": "https://adarkroom.doublespeakgames.com",
+        "abortedOnExit": []
       },
       "errors": [],
-      "consoleLog": [],
+      "consoleLog": [
+        "[warning] Allow attribute will take precedence over 'allowfullscreen'. (http://127.0.0.1:4199/runtime-bridge/bridge.js)"
+      ],
       "notes": [],
       "evidence": [
         "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-launcher.png",
         "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-before-input.png",
-        "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-after-start-input.png"
+        "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-after-start-input.png",
+        "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-after-second-input.png",
+        "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-after-resize.png",
+        "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/a-dark-room-iphone15promax.zip",
-      "duration_ms": 0,
+      "duration_ms": 19396,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -796,9 +1310,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50865712325",
-            "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-            "generated_at": "2026-12-21T18:11:17.915Z"
+            "run_id": "50870237762",
+            "commit": "967143a42e08107c43da94396087818e752448d8",
+            "generated_at": "2026-12-21T18:34:14.307Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -820,7 +1334,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T18:11:50.478Z",
+          "at": "2026-12-21T18:35:01.308Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -860,6 +1374,16 @@
       "launcherCard": {
         "manifestStatus": "PASS",
         "badge": "PASS"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4199/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      },
+      "jsErrorList": [],
+      "assets": {
+        "brokenImages": [],
+        "assetFailures": []
       }
     },
     "iphonese": {
@@ -891,29 +1415,30 @@
           "chrome-dino"
         ]
       },
-      "status": "NOT_PLAYABLE",
-      "reason": "real input was delivered but neither the game DOM nor the rendered picture changed",
+      "status": "PARTIAL",
+      "reason": "real input changed the game, but: the second input showed no effect of its own; the touch control test failed; the resize test failed; 4 failed request(s) and 0 error response(s) were seen; the frame or the launcher overflowed on this viewport",
       "checks": {
         "load": true,
         "scene_visible": true,
-        "game_start": false,
-        "input_effect": false,
+        "game_start": true,
+        "input_effect": true,
         "second_input_effect": false,
         "progress_observed": false,
         "touch_control": "FAIL",
         "keyboard_control": "NOT_APPLICABLE",
         "resize": false,
-        "exit_to_console_tv": false,
-        "js_errors": false,
+        "exit_to_console_tv": true,
+        "js_errors": true,
         "failed_requests": false,
-        "assets": false,
+        "assets": true,
         "overflow": false,
         "audio_expected": true,
-        "audio_observed": false,
+        "audio_observed": true,
         "save_expected": true,
-        "save_persisted": null,
+        "save_persisted": true,
         "bridge_intact": true,
-        "manifest": "PASS"
+        "manifest": "PASS",
+        "save_measured": true
       },
       "pause": {
         "supported": false,
@@ -945,9 +1470,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50865712325",
-              "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-              "generated_at": "2026-12-21T18:11:17.915Z"
+              "run_id": "50870237762",
+              "commit": "967143a42e08107c43da94396087818e752448d8",
+              "generated_at": "2026-12-21T18:34:14.307Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -963,8 +1488,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-21T18:12:14.712Z",
-          "loadedAt": "2026-12-21T18:12:14.934Z",
+          "launchedAt": "2026-12-21T18:35:40.447Z",
+          "loadedAt": "2026-12-21T18:35:40.746Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -1012,7 +1537,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T18:12:14.711Z",
+            "unlockedAt": "2026-12-21T18:35:40.445Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1046,7 +1571,7 @@
             "gameState"
           ],
           "state": null,
-          "frameInstance": "mxxldyyv-c8dm3qel",
+          "frameInstance": "mxxm83n0-al0352jc",
           "auditPresent": true
         },
         "motion": {
@@ -1079,14 +1604,106 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0,
-            "meanDiff": 0,
+            "diffRatio": 0.0649,
+            "meanDiff": 7.5,
             "sampled": 62375,
-            "changed": 0
+            "changed": 4051
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pictureChanged": true,
+          "dialogButton": {
+            "id": "yes",
+            "text": "enable audio",
+            "className": "button",
+            "channel": "tap"
+          }
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0101,
+            "meanDiff": 0.3,
+            "sampled": 62375,
+            "changed": 632
           },
           "domChanged": false,
           "textChanged": false,
+          "svgChanged": false,
           "pictureChanged": false
+        },
+        "resize": {
+          "viewport": {
+            "width": 667,
+            "height": 375
+          },
+          "before": {
+            "innerWidth": 375,
+            "innerHeight": 499,
+            "surface": {
+              "kind": "svg",
+              "x": 10,
+              "y": 454,
+              "cssW": 51,
+              "cssH": 40
+            },
+            "overflowX": 545
+          },
+          "after": {
+            "innerWidth": 667,
+            "innerHeight": 263,
+            "surface": {
+              "kind": "svg",
+              "x": 10,
+              "y": 218,
+              "cssW": 51,
+              "cssH": 40
+            },
+            "overflowX": 253,
+            "overflowY": 457
+          },
+          "viewportChanged": true,
+          "surfaceChanged": true,
+          "surfaceFits": true,
+          "noOverflow": false,
+          "stillRendered": true,
+          "picture": {
+            "width": 1334,
+            "height": 526,
+            "bytes": 47115,
+            "nonBlankRatio": 0.995,
+            "colors": 16,
+            "mean": 250.5,
+            "stdDev": 28.2
+          }
+        },
+        "audio": {
+          "contexts": 1,
+          "running": 2,
+          "states": [
+            "running",
+            "running"
+          ],
+          "sourcesStarted": 3,
+          "mediaPlayCalls": 0,
+          "mediaPlayResolved": 0,
+          "mediaPlayRejected": 0,
+          "errors": [],
+          "frameErrors": []
+        },
+        "overflow": {
+          "launcher": {
+            "innerWidth": 667,
+            "scrollWidth": 667,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frame": {
+            "innerWidth": 667,
+            "scrollWidth": 920,
+            "overflowX": 253,
+            "overflowY": 457
+          }
         }
       },
       "inputs": {
@@ -1122,11 +1739,11 @@
           "after": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 2,
-            "trustedTouches": 2,
+            "trustedPointers": 3,
+            "trustedTouches": 3,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
-            "touchPointers": 2,
+            "touchPointers": 3,
             "pointerTypes": [
               "touch"
             ],
@@ -1136,17 +1753,74 @@
               "pointerType": "touch",
               "isTrusted": true
             },
-            "audioSourcesStarted": 1,
+            "audioSourcesStarted": 3,
             "mediaPlayCalls": 0
           },
           "delta": {
             "trustedKeydowns": 0,
             "trustedKeyups": 0,
-            "trustedPointers": 2,
-            "trustedTouches": 2,
+            "trustedPointers": 3,
+            "trustedTouches": 3,
             "syntheticKeydowns": 0,
             "syntheticPointers": 0,
-            "touchPointers": 2,
+            "touchPointers": 3,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            }
+          }
+        },
+        "round2": {
+          "before": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 3,
+            "trustedTouches": 3,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 3,
+            "pointerTypes": [
+              "touch"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 3,
+            "mediaPlayCalls": 0
+          },
+          "after": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 3,
+            "trustedTouches": 3,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 3,
+            "pointerTypes": [
+              "touch"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 3,
+            "mediaPlayCalls": 0
+          },
+          "delta": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 0,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
             "lastKeydown": null,
             "lastPointer": {
               "type": "pointerup",
@@ -1159,7 +1833,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T18:12:14.719Z"
+          "at": "2026-12-21T18:35:40.454Z"
         },
         {
           "step": "input-round-1",
@@ -1171,39 +1845,141 @@
               "className": "button free",
               "channel": "tap"
             },
-            "second": {
+            "dialogButton": {
+              "id": "yes",
+              "text": "enable audio",
+              "className": "button",
+              "channel": "tap"
+            },
+            "start": {
               "id": "lightButton",
               "text": "light fire",
               "className": "button free",
               "channel": "tap"
+            },
+            "second": null
+          }
+        },
+        {
+          "step": "input-round-2",
+          "channel": "",
+          "detail": {
+            "second": null,
+            "input": {
+              "trustedKeydowns": 0,
+              "trustedKeyups": 0,
+              "trustedPointers": 0,
+              "trustedTouches": 0,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 0,
+              "lastKeydown": null,
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "touch",
+                "isTrusted": true
+              }
             }
           }
         }
       ],
-      "audio": null,
-      "bridgeAudio": null,
-      "save": null,
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 3,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-21T18:35:40.445Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": true,
+        "keysBefore": [
+          "gameState"
+        ],
+        "keysAfter": [
+          "gameState"
+        ],
+        "measured": true,
+        "persisted": true,
+        "restarted": true,
+        "bridgePhaseAfterRestart": "loaded",
+        "overlap": [
+          "gameState"
+        ]
+      },
       "frame": {
         "url": "https://adarkroom.doublespeakgames.com/",
         "origin": "https://adarkroom.doublespeakgames.com",
         "errorPage": false
       },
       "resources": {
-        "requests": 0,
-        "failed": [],
+        "requests": 310,
+        "failed": [
+          {
+            "url": "https://adarkroom.doublespeakgames.com/",
+            "type": "document",
+            "error": "net::ERR_ABORTED",
+            "phase": "setup",
+            "atMs": 397
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "resize",
+            "atMs": 14728
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/",
+            "type": "document",
+            "error": "net::ERR_ABORTED",
+            "phase": "resize",
+            "atMs": 14731
+          },
+          {
+            "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
+            "type": "ping",
+            "error": "net::ERR_ABORTED",
+            "phase": "exit",
+            "atMs": 17260
+          }
+        ],
         "badResponses": [],
-        "gameOrigin": "https://adarkroom.doublespeakgames.com"
+        "gameOrigin": "https://adarkroom.doublespeakgames.com",
+        "abortedOnExit": []
       },
       "errors": [],
-      "consoleLog": [],
+      "consoleLog": [
+        "[warning] Allow attribute will take precedence over 'allowfullscreen'. (http://127.0.0.1:4199/runtime-bridge/bridge.js)"
+      ],
       "notes": [],
       "evidence": [
         "docs/phase8.2/real-game-validation/a-dark-room/iphonese-launcher.png",
         "docs/phase8.2/real-game-validation/a-dark-room/iphonese-before-input.png",
-        "docs/phase8.2/real-game-validation/a-dark-room/iphonese-after-start-input.png"
+        "docs/phase8.2/real-game-validation/a-dark-room/iphonese-after-start-input.png",
+        "docs/phase8.2/real-game-validation/a-dark-room/iphonese-after-second-input.png",
+        "docs/phase8.2/real-game-validation/a-dark-room/iphonese-after-resize.png",
+        "docs/phase8.2/real-game-validation/a-dark-room/iphonese-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/a-dark-room-iphonese.zip",
-      "duration_ms": 0,
+      "duration_ms": 17632,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1220,9 +1996,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50865712325",
-            "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
-            "generated_at": "2026-12-21T18:11:17.915Z"
+            "run_id": "50870237762",
+            "commit": "967143a42e08107c43da94396087818e752448d8",
+            "generated_at": "2026-12-21T18:34:14.307Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -1244,7 +2020,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T18:12:14.460Z",
+          "at": "2026-12-21T18:35:40.131Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -1284,6 +2060,16 @@
       "launcherCard": {
         "manifestStatus": "PASS",
         "badge": "PASS"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4199/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      },
+      "jsErrorList": [],
+      "assets": {
+        "brokenImages": [],
+        "assetFailures": []
       }
     }
   }
