@@ -357,8 +357,9 @@ test('the runtime evidence file, when written by the probe, is honest and usable
     );
     for (const entry of mobileRows) {
       assert.ok(entry.mobile.screenshot, `${entry.game_id} phone pass has a screenshot`);
-      assert.ok(
-        entry.mobile.screenshot.endsWith('-mobile.png'),
+      assert.equal(
+        entry.mobile.screenshot,
+        `apps/web/game-library/inxanity/screenshots/${entry.game_id}-mobile.png`,
         `${entry.game_id} phone screenshot keeps its own -mobile.png file`
       );
       assert.notEqual(
@@ -374,8 +375,9 @@ test('the runtime evidence file, when written by the probe, is honest and usable
     }
     for (const entry of testedRows) {
       assert.ok(entry.screenshot, `${entry.game_id} keeps the real screenshot its probe took`);
-      assert.ok(
-        !entry.screenshot.endsWith('-mobile.png'),
+      assert.equal(
+        entry.screenshot,
+        `apps/web/game-library/inxanity/screenshots/${entry.game_id}.png`,
         `${entry.game_id} desktop screenshot is its own desktop picture`
       );
       assert.ok(entry.screenshot_sha256, `${entry.game_id} desktop screenshot is hashed`);
