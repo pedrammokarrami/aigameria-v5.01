@@ -3,7 +3,7 @@
 // endpoints, storage keys and any mock/fake/stub words in the served code.
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const BASE = 'https://aigameria.com/game-sub/';
+const BASE = process.env.AUDIT_STATIC_BASE || 'https://aigameria.com/game-sub/';
 const FILES = [
   'index.html',
   'sw.js',
@@ -18,6 +18,7 @@ const FILES = [
   'src/subtitle/relay.js',
   'src/subtitle/text.js',
   'src/subtitle/capture.js',
+  'src/subtitle/translation.js',
   'src/subtitle/capabilities.js',
   'src/i18n.js',
   'src/flow.js',

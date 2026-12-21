@@ -391,6 +391,28 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
       .catch(() => {});
     const frameMs = Date.now() - started;
     const notice = (await page.locator('#live-meter').innerText()).trim();
+    const diagnostics = await page.evaluate(() => {
+      const live = document.querySelector('#live');
+      let lines = [];
+      try {
+        lines = JSON.parse(live?.dataset.ocrDiagnostics || '{}').lines || [];
+      } catch (error) {
+        lines = [];
+      }
+      return {
+        confidence: Number(live?.dataset.ocrConfidence || 0),
+        kept: Number(live?.dataset.ocrKept || 0),
+        dropped: Number(live?.dataset.ocrDropped || 0),
+        lines: lines.map((line) => ({
+          text: line.text,
+          confidence: line.confidence,
+          words: line.words,
+          goodWords: line.goodWords,
+          kept: line.kept,
+          reason: line.reason,
+        })),
+      };
+    });
     first = false;
     const frameRequests = log.translateRequests.slice(requestStart);
     const frameResponses = log.translateResponses.slice(responseStart);
@@ -426,6 +448,10 @@ test('OCR of real and controlled images, translation and duplicate prevention', 
       notice,
       ms: frameMs,
       cueLatenciesMs,
+      ocrConfidence: diagnostics.confidence,
+      ocrKept: diagnostics.kept,
+      ocrDropped: diagnostics.dropped,
+      ocrLines: diagnostics.lines,
     });
   }
 

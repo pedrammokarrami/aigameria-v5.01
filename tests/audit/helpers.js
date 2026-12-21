@@ -2,8 +2,8 @@ const { expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const ORIGIN = 'https://aigameria.com';
-const PAGE = '/game-sub/';
+const ORIGIN = (process.env.AUDIT_ORIGIN || 'https://aigameria.com').replace(/\/+$/, '');
+const PAGE = process.env.AUDIT_PAGE || '/game-sub/';
 const SETUP = {
   lang: 'en',
   platform: 'ps5',
@@ -91,6 +91,11 @@ function record(page) {
 }
 
 async function openPage(page, pathname = PAGE) {
+  if (process.env.AUDIT_LOCAL === '1') {
+    await page.addInitScript(() => {
+      window.AIGAMERIA_BACKEND = window.location.origin;
+    });
+  }
   const response = await page.goto(pathname, { waitUntil: 'domcontentloaded', timeout: 45_000 });
   expect(response, `no response for ${pathname}`).not.toBeNull();
   expect(response.status(), `${pathname} must be served`).toBeLessThan(400);

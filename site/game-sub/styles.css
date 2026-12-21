@@ -1000,6 +1000,10 @@ select:focus-visible {
   opacity: 0;
 }
 
+.live__line[data-uncertain="true"] {
+  opacity: 0.72;
+}
+
 .live__video {
   position: absolute;
   inset: 0;
@@ -1048,11 +1052,16 @@ select:focus-visible {
 }
 
 .live__actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(10px, 2vw, 18px);
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 6px;
+  padding: 0 clamp(10px, 3vw, 20px);
 }
 
 /* ---------- the subtitle: the brightest words on the screen ---------- */

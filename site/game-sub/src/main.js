@@ -47,6 +47,7 @@ import {
 import { displaySupport, imageSupport } from './subtitle/capture.js';
 import { describeCapabilities } from './subtitle/capabilities.js';
 import { mountLive, mountDisplay, TEXT_LANGUAGES } from './subtitle/panel.js';
+import { contextualizeTranslation, translationContext } from './subtitle/translation.js';
 import { createMusic } from './sound.js';
 
 const KEY = 'petrosub.v3';
@@ -614,7 +615,7 @@ function startLive(action = null) {
       platform: PLATFORMS.find((item) => item.id === state.setup.platform)?.short || '',
       game: GAMES.find((item) => item.id === state.prefs.game)?.title || ''
     }),
-    translate: (text) => fetchTranslation(text),
+    translate: (text, cue) => fetchTranslation(text, cue),
     speak: (text) => speakTranslated(text),
     sheet,
     onSettings: () => openSettings(),
@@ -842,15 +843,28 @@ function backendError(status, body) {
  * backend itself (`POST /aigameria-ai/api/v1/translate`). The engine is the
  * backend's own name — no public translation site is called by this page.
  */
-async function fetchTranslation(text) {
+async function fetchTranslation(text, cue = {}) {
   const source = OCR_ISO[state.prefs.ocr] || 'en';
   const target = state.setup.target || 'fa';
+  const game = GAMES.find((item) => item.id === state.prefs.game)?.title || '';
+  const context = translationContext({
+    game,
+    previous: cue.previous || '',
+    next: cue.next || '',
+    target
+  });
   let response;
   try {
     response = await fetch(subtitleUrl('/translate'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ text, source, target })
+      body: JSON.stringify({
+        text,
+        source,
+        target,
+        game: context.game || undefined,
+        context: { previous: context.previous || undefined, next: context.next || undefined }
+      })
     });
   } catch (error) {
     throw new Error('service');
@@ -859,7 +873,10 @@ async function fetchTranslation(text) {
   if (!response.ok) throw backendError(response.status, body);
   const translated = String((body && body.text) || '').trim();
   if (!translated) throw new Error('service');
-  return { text: translated, engine: String(body.engine || 'aigameria') };
+  return {
+    text: contextualizeTranslation(text, translated, context),
+    engine: String(body.engine || 'aigameria')
+  };
 }
 
 /** Reads the interface words for a language the backend must translate. */

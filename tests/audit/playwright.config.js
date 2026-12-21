@@ -10,7 +10,7 @@ const CAPTURE_ARGS = [
 
 module.exports = defineConfig({
   testDir: '.',
-  testMatch: /petrosub-(audit|tuning)\.spec\.js/,
+  testMatch: /petrosub-(audit|tuning|p0)\.spec\.js/,
   timeout: 90_000,
   expect: { timeout: 20_000 },
   fullyParallel: false,
@@ -21,7 +21,7 @@ module.exports = defineConfig({
     ['json', { outputFile: 'report/results.json' }],
   ],
   use: {
-    baseURL: 'https://aigameria.com',
+    baseURL: process.env.AUDIT_BASE_URL || 'https://aigameria.com',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'off',

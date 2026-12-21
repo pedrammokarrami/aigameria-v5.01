@@ -120,11 +120,98 @@ export function toCues(lines, { maxChars = 84, maxLines = 2 } = {}) {
 /**
  * One OCR result in, cues out: line breaks joined, noise counted, duplicates
  * dropped, then grouped. `dropped` is what the UI reports instead of hiding it.
+ * A structured engine result (lines with confidence and word boxes) is filtered
+ * by confidence before the same text rules run; a plain string keeps the old
+ * behaviour so every caller and test stays compatible.
  */
-export function readFrame(text, options = {}) {
-  const raw = splitLines(text);
+export function readFrame(input, options = {}) {
+  if (input && typeof input === 'object' && Array.isArray(input.lines)) {
+    return readStructuredFrame(input, options);
+  }
+  const raw = splitLines(input);
   // Noise goes first, so a HUD number never merges into the line beside it.
   const kept = raw.filter((line) => !isNoise(line));
   const lines = dedupe(mergeWrapped(kept), options);
-  return { lines, cues: toCues(lines, options), dropped: raw.length - kept.length, total: raw.length };
+  return {
+    lines,
+    cues: toCues(lines, options),
+    dropped: raw.length - kept.length,
+    total: raw.length,
+    diagnostics: { totalLines: raw.length, kept: lines.length, lowConfidence: 0, droppedNoise: raw.length - kept.length }
+  };
+}
+
+/**
+ * Computes the confidence of a line and drops the low-confidence words; the
+ * line itself is kept only when its confidence clears the threshold and its
+ * remaining text is real dialogue. `diagnostics` records every decision, so a
+ * failed frame can be inspected instead of guessed at.
+ */
+export function readStructuredFrame(result, options = {}) {
+  const minLineConfidence = Number.isFinite(Number(options.minLineConfidence)) ? Number(options.minLineConfidence) : 50;
+  const minWordConfidence = Number.isFinite(Number(options.minWordConfidence)) ? Number(options.minWordConfidence) : 25;
+  const uncertainConfidence = Number.isFinite(Number(options.uncertainConfidence))
+    ? Number(options.uncertainConfidence)
+    : 65;
+  const sourceLines = Array.isArray(result.lines) ? result.lines : [];
+  const keptLines = [];
+  const diagnostics = {
+    totalLines: sourceLines.length,
+    kept: 0,
+    lowConfidence: 0,
+    noise: 0,
+    empty: 0,
+    minLineConfidence,
+    minWordConfidence,
+    lines: []
+  };
+  for (const line of sourceLines) {
+    const words = Array.isArray(line.words) ? line.words : [];
+    const goodWords = words.filter((word) => (Number(word.confidence) || 0) >= minWordConfidence);
+    const confidence = Number(line.confidence) || 0;
+    const text = normalizeLine(
+      words.length ? goodWords.map((word) => word.text).join(' ') : String(line.text ?? '')
+    );
+    let kept = false;
+    let reason = 'kept';
+    if (confidence < minLineConfidence) {
+      reason = 'low-confidence';
+      diagnostics.lowConfidence += 1;
+    } else if (!text || isNoise(text) || (words.length > 0 && goodWords.length === 0)) {
+      reason = 'noise';
+      diagnostics.noise += 1;
+    } else {
+      kept = true;
+      diagnostics.kept += 1;
+      keptLines.push({ text, confidence, bbox: line.bbox || null });
+    }
+    diagnostics.lines.push({
+      text: normalizeLine(line.text),
+      confidence: Math.round(confidence * 10) / 10,
+      words: words.length,
+      goodWords: goodWords.length,
+      bbox: line.bbox || null,
+      kept,
+      reason
+    });
+  }
+  const lines = dedupe(mergeWrapped(keptLines.map((line) => line.text)), options);
+  const cues = toCues(lines, options);
+  const confidenceByText = new Map(keptLines.map((line) => [normalizeLine(line.text), line.confidence]));
+  for (const cue of cues) {
+    const values = cue.lines.map((line) => confidenceByText.get(normalizeLine(line)) ?? 0);
+    cue.confidence = values.length ? Math.round(Math.min(...values) * 10) / 10 : 0;
+    cue.uncertain = cue.confidence < uncertainConfidence;
+  }
+  const keptValues = keptLines.map((line) => line.confidence);
+  diagnostics.averageConfidence = keptValues.length
+    ? Math.round((keptValues.reduce((sum, value) => sum + value, 0) / keptValues.length) * 10) / 10
+    : 0;
+  return {
+    lines,
+    cues,
+    dropped: Math.max(0, sourceLines.length - keptLines.length),
+    total: sourceLines.length,
+    diagnostics
+  };
 }

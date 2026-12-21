@@ -184,6 +184,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.video.srcObject = stream;
     el.video.hidden = false;
     el.frame.dataset.picture = 'true';
+    el.placeholder.hidden = true;
     el.title.hidden = true;
     el.hint.hidden = true;
   }
@@ -208,6 +209,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.frame.style.backgroundImage = `url("${url}")`;
     el.frame.dataset.picture = 'true';
     el.video.hidden = true;
+    el.placeholder.hidden = true;
     el.title.hidden = true;
     el.hint.hidden = true;
   }
@@ -217,6 +219,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.video.hidden = true;
     el.frame.dataset.picture = 'false';
     el.placeholder.hidden = false;
+    el.title.hidden = false;
     el.hint.hidden = false;
     el.frame.style.backgroundImage = '';
     if (ui.picked) {
@@ -235,6 +238,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     if (last) {
       el.line.textContent = last.target || '—';
       el.line.dataset.fresh = 'true';
+      el.line.dataset.uncertain = last.uncertain ? 'true' : 'false';
       el.source.textContent = last.source;
       el.source.dir = 'auto';
     }
@@ -298,6 +302,19 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     return ui.engine;
   }
 
+  function paintDiagnostics(result) {
+    const diagnostics = result && result.diagnostics ? result.diagnostics : null;
+    if (!diagnostics) return;
+    try {
+      el.live.dataset.ocrConfidence = String(diagnostics.averageConfidence ?? 0);
+      el.live.dataset.ocrKept = String(diagnostics.kept ?? 0);
+      el.live.dataset.ocrDropped = String(diagnostics.dropped ?? diagnostics.lowConfidence ?? 0);
+      el.live.dataset.ocrDiagnostics = JSON.stringify(diagnostics).slice(0, 4000);
+    } catch (error) {
+      /* a dataset limit must never break the subtitles */
+    }
+  }
+
   async function readFrame(blob) {
     try {
       await ensureEngine();
@@ -308,6 +325,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     }
     move({ type: 'frame' });
     const result = await ui.pipeline.runFrame(blob);
+    paintDiagnostics(result);
     if (result.status === 'ok') {
       ui.items = ui.pipeline.getItems().slice(-HISTORY_MAX);
       paintLines(ui.items);
@@ -734,6 +752,9 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     const file = event.target.files && event.target.files[0];
     event.target.value = '';
     if (!file) return;
+    // The picked picture is shown from the original file; only the copy sent
+    // to OCR is enlarged/grayscaled, so the screen still shows the real colour.
+    showPicked(file);
     let blob;
     try {
       blob = await readImage(file);
@@ -743,7 +764,6 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     }
     // A picked frame needs no stream: the picture being read is the one chosen,
     // drawn from its own file, never a stand-in image.
-    showPicked(blob);
     await readFrame(blob);
   });
 

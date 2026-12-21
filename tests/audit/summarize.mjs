@@ -121,3 +121,10 @@ console.log(
 
 const tuning = evidence['ocr-tuning'];
 if (tuning) console.log(`AUDIT_SUMMARY_TUNING ${JSON.stringify(tuning)}`);
+
+const repeatShot = evidence['repeat-screenshot'];
+if (repeatShot) console.log(`AUDIT_SUMMARY_REPEAT ${JSON.stringify(repeatShot)}`);
+const translationContext = evidence['translation-context'];
+if (translationContext) {
+  console.log(`AUDIT_SUMMARY_TRANSLATION_CONTEXT ${JSON.stringify(translationContext)}`);
+}
