@@ -1,0 +1,48 @@
+{
+  "phase": "3.2",
+  "at": "2026-12-21",
+  "note": "Results from the verified Phase 3 runtime run 50766439744 at 5ebfe37 and the later Edge merge job 156658214860; Phase 3.2 synthetic runtime was not re-run in a clean CI job because the shared tree was switching branches. No real GTA SA files existed for any browser.",
+  "browsers": {
+    "desktopChrome": {
+      "testing": "real desktop browser (installed channel)",
+      "browserVersion": "159.0.8154.58",
+      "status": "PASS",
+      "evidence": "runtime-evidence.json desktop-chrome: WebGL2, BOOTED, modelsLoaded 1, drawn 1, pixels 61338, keyboard moved 6.3, pointer yaw 0.448, save/load OK; screenshot shows the red synthetic triangle"
+    },
+    "desktopChromium": {
+      "testing": "real desktop browser",
+      "browserVersion": "161.0.8219.4",
+      "status": "PASS",
+      "evidence": "runtime-evidence.json desktop-chromium: pixels 61338; screenshot shows the red synthetic triangle"
+    },
+    "desktopEdge": {
+      "testing": "real desktop browser (installed channel, Windows runner)",
+      "browserVersion": "159.0.4402.55",
+      "status": "PARTIAL",
+      "automatedStatus": "PASS (job 156658214860, 41 s)",
+      "visualStatus": "NOT_PROVEN",
+      "evidence": "runtime-evidence.json desktop-edge: pixels 1024000 (every pixel), keyboard/pointer/save/load OK; screenshot runtime-synthetic-desktop-edge.png is a white canvas with HUD 'models 0 loaded, 1 pending, drawn 0, 1 fps'",
+      "finding": "The automated pixel count passed on a white canvas; Edge WebGL rendering needs an independent re-check, not accepted as visual PASS."
+    },
+    "androidChrome": {
+      "testing": "Playwright emulation: Pixel 7 device profile in Chromium (not a physical phone)",
+      "emulated": true,
+      "physicalDevice": false,
+      "browserVersion": "161.0.8219.4",
+      "status": "PASS",
+      "evidence": "runtime-evidence.json android-chrome-profile: WebGL2, BOOTED, pixels 57519, keyboard 6.3, pointer 0.144, save/load OK",
+      "note": "A physical Android Chrome was not tested."
+    },
+    "iphoneSafari": {
+      "testing": "Playwright emulation: iPhone 13 device profile in WebKit 27.2 (not a physical iPhone)",
+      "emulated": true,
+      "physicalDevice": false,
+      "browserVersion": "27.2",
+      "status": "PASS (synthetic runtime); OPFS BLOCKED",
+      "evidence": "runtime-evidence.json iphone-safari-profile: WebGL2, BOOTED, pixels 50462, keyboard 6.34, pointer 0.136, save/load OK; OPFS check BLOCKED with 'unknown transient reason (e.g. out of memory)'; IndexedDB fallback works",
+      "note": "A physical iPhone Safari was not tested; OPFS in WebKit headless refused its directory."
+    }
+  },
+  "physicalTesting": { "status": "BLOCKED", "devices": [], "reason": "no physical Android or iPhone available; profiles are emulation only" },
+  "realGameFiles": { "status": "MOUNT_BLOCKED", "reason": "no GTA SA files supplied to any browser" }
+}

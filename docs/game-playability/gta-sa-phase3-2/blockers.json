@@ -1,0 +1,63 @@
+{
+  "phase": "3.2",
+  "complete": false,
+  "reason": "Definition of Done requires legally supplied real GTA SA assets mounted, decoded and rendered with a real entity and gameplay; no game files were available",
+  "blockers": [
+    {
+      "id": "B1",
+      "stage": "real-asset mount",
+      "status": "MOUNT_BLOCKED",
+      "detail": "No GTA_SA_FILES_DIR / GTA_SA_RUNTIME_FILES_DIR was supplied; gta_sa.exe, models/gta3.img and data/gta.dat were not found on this device or CI.",
+      "unblock": "Supply a legally owned GTA SA folder via GTA_SA_FILES_DIR and run scripts/playability/gta-sa-real-inventory.mjs; open the runtime page and choose the folder."
+    },
+    {
+      "id": "B2",
+      "stage": "unity webgl build",
+      "status": "BUILD_BLOCKED",
+      "detail": "No UNITY_LICENSE secret; no licensed Unity editor build; no WASM/JS/data output or build size/time.",
+      "unblock": "Add a Unity licence secret and run the build job on a clean runner."
+    },
+    {
+      "id": "B3",
+      "stage": "unity compatibility source",
+      "status": "IMPLEMENTED_NOT_COMPILED",
+      "detail": "WebGLJobQueue, WebGLSocketTransport + jslib, AigameriaVfs + jslib, WebGL AudioStream exist at SanAndreasUnity commit 5106d48; not compiled; AigameriaVfs is not wired into Loader/ArchiveManager.",
+      "unblock": "Compile in a licensed Unity, wire the VFS reader into Loader/ArchiveManager, and run real-file tests."
+    },
+    {
+      "id": "B4",
+      "stage": "real gameplay systems",
+      "status": "NOT_IMPLEMENTED",
+      "detail": "Clean-room runtime is a map/free-camera viewer: no COL2/COL3 collision, gravity, character spawn, animation, vehicles, NPCs, audio or missions; native geometry/tristrips/BinMesh/PS2 TXD and COL reading missing.",
+      "unblock": "Implement collision and a walker/player, then vehicles/audio/NPCs; add reader fixtures for native geometry and COL."
+    },
+    {
+      "id": "B5",
+      "stage": "Edge webgl visual",
+      "status": "NOT_PROVEN",
+      "detail": "Edge runtime job PASS (156658214860) but screenshot is a white canvas at 1 fps with HUD models 0; pixels 1024000 equals every pixel.",
+      "unblock": "Re-test Edge with a real rendered frame and capture a screenshot showing the scene."
+    },
+    {
+      "id": "B6",
+      "stage": "physical devices",
+      "status": "BLOCKED",
+      "detail": "Only Playwright Pixel 7 and iPhone 13 profiles (emulation) ran; no physical Android/iPhone. iPhone WebKit OPFS refused its directory; IndexedDB fallback works.",
+      "unblock": "Run on physical Android Chrome and physical iPhone Safari; record device logs/screenshots."
+    },
+    {
+      "id": "B7",
+      "stage": "Phase 3.2 CI",
+      "status": "NOT_RUN",
+      "detail": "Commit 2872a06 (formats test, inventory script, workflow) is local; the shared working tree was switched by concurrent chats, so Phase 3.2 workflow was not pushed/run in a clean job.",
+      "unblock": "Push feat/gta-sa-phase3-2-real-game from a clean checkout and read the workflow run log."
+    },
+    {
+      "id": "B8",
+      "stage": "legal audit",
+      "status": "OPEN_FOR_REVIEW",
+      "detail": "UnityStandardAssets, NavMeshes and UGameCoreUtilities have no licence file at their pinned commits; Assets/Resources/*.txt are game-derived; MirrorLite is MIT in Mirror/LICENSE.",
+      "unblock": "Review or replace those files before any public Unity build; no legal decision is made here."
+    }
+  ]
+}

@@ -1,0 +1,1248 @@
+{
+  "schema": "aigameria.console-aaa-transformation/1",
+  "phase": 6,
+  "generated_at": "2026-12-21T00:58:45.433Z",
+  "commit": "f05fbab",
+  "console": "megadrive",
+  "name": "Mega Drive",
+  "maker": "Sega",
+  "duration_ms": 4256,
+  "scope": "Mega Drive only; desktop 1280x800 and mobile 390x844; stored references read only",
+  "measurement_note": "Uses the corrected CSS-rule reader from the C64 Phase 5 pass (CSSRuleList index walk and CSSStyleRule before nested cssRules). docs/console-benchmark and the stored references were not regenerated or edited.",
+  "before": {
+    "source": "docs/console-benchmark/scores.json (untouched)",
+    "quality_average": 5.33,
+    "quality_scores": {
+      "material": 3,
+      "lighting": 3,
+      "typography": 9,
+      "iconography": 8,
+      "background": 4,
+      "depth": 6,
+      "animation": 2,
+      "responsive": 7,
+      "identity": 6
+    },
+    "authenticity_score": 4.67,
+    "similarity": {
+      "max_similarity": 0.9828,
+      "most_similar_to": "sega32x",
+      "same_lineage": true
+    },
+    "regression": {
+      "desktop": {
+        "status": "match",
+        "difference_score": 0,
+        "layout_score": 0,
+        "color_score": 0,
+        "layout_pixels": 0,
+        "color_pixels": 0,
+        "error": ""
+      }
+    },
+    "mobile_responsive": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "horizontalOverflow": false,
+      "offscreenCount": 0,
+      "smallTargets": 2,
+      "clippedText": 0,
+      "interactiveCount": 2,
+      "hasViewportMeta": true
+    }
+  },
+  "after": {
+    "quality": {
+      "average": 9.89,
+      "total": 89,
+      "aaa_gap": 0.11,
+      "weakest": [
+        "lighting",
+        "animation",
+        "background"
+      ],
+      "criteria": {
+        "material": {
+          "score": 10,
+          "rubric": "2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)",
+          "evidence": {
+            "gradients": 23,
+            "gradientRules": 33,
+            "shadows": 8,
+            "shadowRules": 18,
+            "borders": 17,
+            "radii": 16,
+            "backdropFilters": 0,
+            "filters": 1,
+            "blendModes": 1,
+            "textures": 3,
+            "pseudoLayers": 6
+          },
+          "label": "Material Quality"
+        },
+        "lighting": {
+          "score": 9,
+          "rubric": "2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2)",
+          "evidence": {
+            "radialGradients": 4,
+            "coloredShadows": 3,
+            "glowMarks": 1,
+            "blendModes": 1,
+            "filters": 1,
+            "gradients": 23,
+            "textures": 3
+          },
+          "label": "Lighting & Reflections"
+        },
+        "typography": {
+          "score": 10,
+          "rubric": "2 two or more font families, 2 four or more sizes, 2 three or more weights, 2 tracking/uppercase/text-shadow, 2 distinct display/logo face (each 0-2)",
+          "evidence": {
+            "familyCount": 16,
+            "families": [
+              "\"Arial Black\", Impact, \"Helvetica Neue\", sans-serif",
+              "\"Helvetica Neue\", Arial, sans-serif"
+            ],
+            "sizeCount": 12,
+            "weightCount": 4,
+            "letterSpacingCount": 33,
+            "uppercaseCount": 30,
+            "textShadowCount": 2,
+            "italicCount": 16,
+            "categories": [
+              "retro-sans",
+              "modern-sans",
+              "serif",
+              "mono",
+              "pixel",
+              "display-italic"
+            ]
+          },
+          "label": "Typography"
+        },
+        "iconography": {
+          "score": 10,
+          "rubric": "2 at least two custom icon marks, 2 two or more drawn svg/art marks, 2 zero emoji, 2 labelled controls, 2 logo/wordmark mark (each 0-2)",
+          "evidence": {
+            "iconMarks": 11,
+            "svgCount": 5,
+            "imgCount": 5,
+            "emojis": 0,
+            "buttonsWithTextRatio": 1,
+            "logoMarks": 2
+          },
+          "label": "Iconography"
+        },
+        "background": {
+          "score": 10,
+          "rubric": "2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2)",
+          "evidence": {
+            "backgroundLayers": 26,
+            "radialGradients": 4,
+            "textures": 3,
+            "pseudoLayers": 6,
+            "hueFamilies": 4
+          },
+          "label": "Background & Environment"
+        },
+        "depth": {
+          "score": 10,
+          "rubric": "2 z-index/stacking, 2 layered shadows, 2 transform/perspective depth, 2 three or more surface tones, 2 blur/filter/overlay separation (each 0-2)",
+          "evidence": {
+            "zIndex": 31,
+            "shadows": 8,
+            "transforms": 0,
+            "perspective": 0,
+            "distinctBackgrounds": 35,
+            "overlays": 7
+          },
+          "label": "Depth & Layering"
+        },
+        "animation": {
+          "score": 10,
+          "rubric": "2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)",
+          "evidence": {
+            "transitionRules": 17,
+            "animationRules": 3,
+            "keyframesUsed": 3,
+            "keyframesDeclared": 90,
+            "animationNames": [
+              "mdr-grid-drift",
+              "mdr-boot-in",
+              "mdr-blink"
+            ],
+            "reducedMotionRules": 7,
+            "interactionCode": true
+          },
+          "label": "Animation & Transitions"
+        },
+        "responsive": {
+          "score": 10,
+          "rubric": "mobile 390x844: 2 no horizontal overflow, 2 no off-screen controls, 2 no targets under 32px, 2 no clipped text, 2 console media-query rules (each 0-2)",
+          "evidence": {
+            "mobileReady": true,
+            "horizontalOverflow": false,
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "offscreenCount": 0,
+            "smallTargets": 0,
+            "clippedText": 0,
+            "interactiveCount": 4,
+            "responsiveRules": 48
+          },
+          "label": "Responsive Quality"
+        },
+        "identity": {
+          "score": 10,
+          "rubric": "3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)",
+          "evidence": {
+            "authenticityScore": 10,
+            "maxSimilarity": 0.6313,
+            "mostSimilarTo": "genesis",
+            "hueFamilies": 4,
+            "logoMarks": 2,
+            "brandPresent": true
+          },
+          "label": "Visual Identity"
+        }
+      },
+      "problems": [],
+      "suggestions": []
+    },
+    "authenticity": {
+      "score": 10,
+      "criteria": {
+        "palette": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            {
+              "token": "black",
+              "share": 0.3764
+            },
+            {
+              "token": "blue",
+              "share": 0.5441
+            },
+            {
+              "token": "gold",
+              "share": 0.0199
+            },
+            {
+              "token": "white",
+              "share": 0.0316
+            }
+          ],
+          "misses": []
+        },
+        "typography": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "retro-sans",
+            "display-italic"
+          ],
+          "misses": [],
+          "detected": [
+            "retro-sans",
+            "modern-sans",
+            "serif",
+            "mono",
+            "pixel",
+            "display-italic"
+          ],
+          "matchedFamilies": {
+            "retro-sans": "\"Arial Black\", Impact, \"Helvetica Neue\", sans-serif",
+            "modern-sans": "Inter",
+            "serif": "sans-serif",
+            "mono": "\"Courier New\"",
+            "pixel": "\"GBC Pixel\""
+          }
+        },
+        "layout": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "tile-grid",
+            "list",
+            "side-menu"
+          ],
+          "misses": [],
+          "signals": {
+            "hasNav": true,
+            "menuLike": true,
+            "sidebarLike": false,
+            "horizontalBar": true,
+            "gridLike": true,
+            "horizontalRow": false,
+            "listLike": true,
+            "channelGrid": false,
+            "bubbleHome": false,
+            "terminalLike": true,
+            "cartridgeLike": true,
+            "discListLike": false,
+            "memoryCardLike": false,
+            "dashboardLike": true,
+            "tabsLike": true,
+            "tileRowLike": false,
+            "tileGridLike": true,
+            "logoText": true,
+            "clockText": true
+          }
+        },
+        "icons": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "pictograms",
+            "minimal-glyphs"
+          ],
+          "misses": [],
+          "iconMarks": 11,
+          "svgCount": 5
+        },
+        "signature": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "Mega Drive",
+            "SEGA"
+          ],
+          "misses": []
+        }
+      },
+      "violations": [],
+      "penalty": 0,
+      "gaps": [],
+      "suggestions": [],
+      "rubric": {
+        "palette": "0-2: matched expected hue families in the rendered screenshot (each expected family counted once)",
+        "typography": "0-2: matched expected typography categories in computed/declared fonts and italic style",
+        "layout": "0-2: matched expected menu/layout signals in the rendered DOM and geometry",
+        "icons": "0-2: matched expected icon traits in the rendered icon/svg/text-label evidence",
+        "signature": "0-2: matched expected console signature keywords in rendered text, classes and aria labels",
+        "avoid": "up to -1: anti-authenticity patterns detected in CSS/DOM (glassmorphism, neon glow, modern cards, generic dashboard, stock photo)"
+      },
+      "palette": {
+        "hues": {
+          "red": 0,
+          "orange": 0.0007,
+          "yellow": 0.0199,
+          "green": 0,
+          "cyan": 0,
+          "blue": 0.5441,
+          "indigo": 0,
+          "violet": 0,
+          "pink": 0,
+          "brown": 0.0219,
+          "black": 0.3764,
+          "grey": 0.0054,
+          "white": 0.0316
+        },
+        "luminanceMean": 31.2,
+        "sampled": 128000
+      }
+    },
+    "similarity": {
+      "max_similarity": 0.6313,
+      "most_similar_to": "genesis",
+      "same_lineage": true,
+      "flagged_pairs_with_this": [],
+      "threshold": 0.85,
+      "comparison_set": "the current console set: transformed captures where completed, stored references for untouched consoles"
+    },
+    "functional_fidelity": {
+      "score": 10,
+      "max": 10,
+      "rubric": {
+        "mount_and_honest_state": "2 mounts with zero page errors and renders the authentic honest system state",
+        "controls_labelled_and_sized": "2 every visible control is labelled, reachable and at least 44px on mobile (32px desktop)",
+        "layout_clean": "2 no horizontal overflow and no clipped text",
+        "interaction_and_navigation": "2 pointer commands, keyboard navigation and Enter confirmation change real state",
+        "search_reduced_motion_and_errors": "2 search overlay opens/closes with its honest empty state, reduced motion is honoured and no console/network errors occur"
+      },
+      "groups": {
+        "mount_and_honest_state": {
+          "score": 2,
+          "checks": [
+            "homeMounted",
+            "honestState"
+          ]
+        },
+        "controls_labelled_and_sized": {
+          "score": 2,
+          "checks": [
+            "buttonsLabelled",
+            "minTarget44",
+            "noOffscreen"
+          ]
+        },
+        "layout_clean": {
+          "score": 2,
+          "checks": [
+            "noOverflow",
+            "noClippedText"
+          ]
+        },
+        "interaction_and_navigation": {
+          "score": 2,
+          "checks": [
+            "pointerCommands",
+            "keyboardNavigation",
+            "confirmAction"
+          ]
+        },
+        "search_reduced_motion_and_errors": {
+          "score": 2,
+          "checks": [
+            "searchOverlay",
+            "searchShowsEmpty",
+            "reducedMotion",
+            "noErrors"
+          ]
+        }
+      },
+      "desktop_passed": "14/14",
+      "mobile_passed": "14/14",
+      "desktop_ok": true,
+      "mobile_ok": true
+    },
+    "palette": {
+      "hues": {
+        "red": 0,
+        "orange": 0.0007,
+        "yellow": 0.0199,
+        "green": 0,
+        "cyan": 0,
+        "blue": 0.5441,
+        "indigo": 0,
+        "violet": 0,
+        "pink": 0,
+        "brown": 0.0219,
+        "black": 0.3764,
+        "grey": 0.0054,
+        "white": 0.0316
+      },
+      "luminanceMean": 31.2,
+      "sampled": 128000
+    },
+    "desktop_evidence": {
+      "viewport": {
+        "label": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      "view": "os|0",
+      "elementCount": 154,
+      "visibleCount": 83,
+      "marksText": "mega drive\nsega · pal · 1988\n16-bit\ncartridge slot 1 · no cartridge\nstore\n12:00\nmega drive\n16-bit\ncartridge slot 1\nmd-01\nhigh definition 16-bit\nmega drive cartridge\nno cartridge in slot 1\nslot 1 empty · 0 games in the archive\ninsert cartridge\n\n16-bit system\n\nmega drive\n\ncpu\n68000\nsound\nym2612 + sn76489\nvideo\n320 × 224\nregion\npal\n\nslot 1 empty · insert a cartridge from the archive\n\nf1 cartridge · f2 controller · f3 search · arrows select · enter open · esc back\n\ncartridge\nslot 1\ncontroller\n3-button pad\nsearch\ndirectory tv-os console-env env-megadrive mdr-room mdr-grid mdr-ambient-glow mdr-tower mdr-tower-brand mdr-mark mdr-wordmark mdr-plate mdr-tower-side mdr-status mdr-clock-side env-store env-clock mdr-main mdr-band mdr-headline mdr-headline-bit mdr-body mdr-bay mdr-slot-top mdr-slot-label mdr-slot-code mdr-slot-frame mdr-slot-mouth mdr-slot-tab mdr-label mdr-label-mark mdr-label-copy mdr-list mdr-row mdr-empty mdr-empty-title mdr-empty-sub mdr-prompt mdr-cursor mdr-info-panel mdr-info-kicker mdr-info-title mdr-info-grid mdr-info-note env-hint mdr-menu mdr-menu-btn is-on mdr-icon mdr-menu-copy env-search ck                                                                 open the store                            mega drive cartridge bay                                                        mega drive cartridge list                        mega drive system information                                                                        mega drive system controls                                                                                       ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-megadrive",
+        "mdr-room",
+        "mdr-grid",
+        "mdr-ambient-glow",
+        "mdr-tower",
+        "mdr-tower-brand",
+        "mdr-mark",
+        "mdr-wordmark",
+        "mdr-plate",
+        "mdr-tower-side",
+        "mdr-status",
+        "mdr-clock-side",
+        "env-store",
+        "env-clock",
+        "mdr-main",
+        "mdr-band",
+        "mdr-headline",
+        "mdr-headline-bit",
+        "mdr-body",
+        "mdr-bay",
+        "mdr-slot-top",
+        "mdr-slot-label",
+        "mdr-slot-code",
+        "mdr-slot-frame",
+        "mdr-slot-mouth",
+        "mdr-slot-tab",
+        "mdr-label",
+        "mdr-label-mark",
+        "mdr-label-copy",
+        "mdr-list",
+        "mdr-row",
+        "mdr-empty",
+        "mdr-empty-title",
+        "mdr-empty-sub",
+        "mdr-prompt",
+        "mdr-cursor",
+        "mdr-info-panel",
+        "mdr-info-kicker",
+        "mdr-info-title",
+        "mdr-info-grid",
+        "mdr-info-note",
+        "env-hint",
+        "mdr-menu",
+        "mdr-menu-btn",
+        "is-on",
+        "mdr-icon",
+        "mdr-menu-copy",
+        "env-search",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"Arial Black\", Impact, \"Helvetica Neue\", sans-serif",
+            "count": 17
+          },
+          {
+            "family": "\"Helvetica Neue\", Arial, sans-serif",
+            "count": 16
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Arial",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          8,
+          8.5,
+          9,
+          9.5,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          24,
+          30
+        ],
+        "weights": [
+          "900",
+          "700",
+          "800",
+          "400"
+        ],
+        "italicCount": 16,
+        "uppercaseCount": 30,
+        "letterSpacingCount": 33,
+        "textShadowCount": 2
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#f2f5ff",
+            "count": 63
+          },
+          {
+            "hex": "#ffd76a",
+            "count": 26
+          },
+          {
+            "hex": "#ffffff",
+            "count": 19
+          },
+          {
+            "hex": "#9aa3bd",
+            "count": 14
+          },
+          {
+            "hex": "#161000",
+            "count": 9
+          },
+          {
+            "hex": "#1a46c4",
+            "count": 7
+          },
+          {
+            "hex": "#4b5884",
+            "count": 4
+          },
+          {
+            "hex": "#e2b33c",
+            "count": 4
+          },
+          {
+            "hex": "#121826",
+            "count": 3
+          },
+          {
+            "hex": "#11131c",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#080808",
+            "count": 2
+          },
+          {
+            "hex": "#141824",
+            "count": 2
+          },
+          {
+            "hex": "#3a4a70",
+            "count": 2
+          },
+          {
+            "hex": "#c7d6ff",
+            "count": 2
+          },
+          {
+            "hex": "#3a2400",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#080a10",
+            "count": 1
+          },
+          {
+            "hex": "#050608",
+            "count": 1
+          },
+          {
+            "hex": "#1a1200",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 35
+      },
+      "signals": {
+        "gradients": 23,
+        "radialGradients": 4,
+        "textures": 3,
+        "shadows": 8,
+        "coloredShadows": 3,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 17,
+        "radii": 16,
+        "roundedLarge": 0,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 16,
+        "pseudoLayers": 6,
+        "svgCount": 5,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 11,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": false,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": false,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": true,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": true,
+        "tabsLike": true,
+        "tileRowLike": false,
+        "tileGridLike": true,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 214,
+        "transitionRules": 17,
+        "animationRules": 3,
+        "animationNames": [
+          "mdr-grid-drift",
+          "mdr-boot-in",
+          "mdr-blink"
+        ],
+        "keyframesUsed": 3,
+        "keyframesDeclared": 90,
+        "gradientRules": 33,
+        "backdropRules": 0,
+        "shadowRules": 18,
+        "radiusRules": 27,
+        "fontRules": 60,
+        "textShadowRules": 3,
+        "blendRules": 1,
+        "filterRules": 1,
+        "transformRules": 1,
+        "zIndexRules": 15,
+        "responsiveRules": 59,
+        "reducedMotionRules": 7,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Arial",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1280,
+        "scrollHeight": 800,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "mobile_evidence": {
+      "viewport": {
+        "label": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "view": "os|0",
+      "elementCount": 154,
+      "visibleCount": 62,
+      "marksText": "mega drive\nsega · pal · 1988\n16-bit\ncartridge slot 1 · no cartridge\nstore\n12:00\nmega drive\n16-bit\ncartridge slot 1\nmd-01\nhigh definition 16-bit\nmega drive cartridge\nno cartridge in slot 1\nslot 1 empty · 0 games in the archive\ninsert cartridge\ncartridge\ncontroller\nsearch tv-os console-env env-megadrive mdr-room mdr-grid mdr-ambient-glow mdr-tower mdr-tower-brand mdr-mark mdr-wordmark mdr-plate mdr-tower-side mdr-status mdr-clock-side env-store env-clock mdr-main mdr-band mdr-headline mdr-headline-bit mdr-body mdr-bay mdr-slot-top mdr-slot-label mdr-slot-code mdr-slot-frame mdr-slot-mouth mdr-slot-tab mdr-label mdr-label-mark mdr-label-copy mdr-list mdr-row mdr-empty mdr-empty-title mdr-empty-sub mdr-prompt mdr-cursor mdr-menu mdr-menu-btn is-on mdr-icon mdr-menu-copy env-search ck                                                                 open the store                            mega drive cartridge bay                                                        mega drive cartridge list                        mega drive system controls                                                                           ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-megadrive",
+        "mdr-room",
+        "mdr-grid",
+        "mdr-ambient-glow",
+        "mdr-tower",
+        "mdr-tower-brand",
+        "mdr-mark",
+        "mdr-wordmark",
+        "mdr-plate",
+        "mdr-tower-side",
+        "mdr-status",
+        "mdr-clock-side",
+        "env-store",
+        "env-clock",
+        "mdr-main",
+        "mdr-band",
+        "mdr-headline",
+        "mdr-headline-bit",
+        "mdr-body",
+        "mdr-bay",
+        "mdr-slot-top",
+        "mdr-slot-label",
+        "mdr-slot-code",
+        "mdr-slot-frame",
+        "mdr-slot-mouth",
+        "mdr-slot-tab",
+        "mdr-label",
+        "mdr-label-mark",
+        "mdr-label-copy",
+        "mdr-list",
+        "mdr-row",
+        "mdr-empty",
+        "mdr-empty-title",
+        "mdr-empty-sub",
+        "mdr-prompt",
+        "mdr-cursor",
+        "mdr-menu",
+        "mdr-menu-btn",
+        "is-on",
+        "mdr-icon",
+        "mdr-menu-copy",
+        "env-search",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"Arial Black\", Impact, \"Helvetica Neue\", sans-serif",
+            "count": 12
+          },
+          {
+            "family": "\"Helvetica Neue\", Arial, sans-serif",
+            "count": 6
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Arial",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          8,
+          8.5,
+          9,
+          10,
+          11,
+          12,
+          13,
+          20
+        ],
+        "weights": [
+          "900",
+          "700",
+          "800"
+        ],
+        "italicCount": 11,
+        "uppercaseCount": 15,
+        "letterSpacingCount": 18,
+        "textShadowCount": 1
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#f2f5ff",
+            "count": 51
+          },
+          {
+            "hex": "#ffd76a",
+            "count": 22
+          },
+          {
+            "hex": "#ffffff",
+            "count": 9
+          },
+          {
+            "hex": "#161000",
+            "count": 9
+          },
+          {
+            "hex": "#1a46c4",
+            "count": 7
+          },
+          {
+            "hex": "#4b5884",
+            "count": 4
+          },
+          {
+            "hex": "#e2b33c",
+            "count": 4
+          },
+          {
+            "hex": "#121826",
+            "count": 3
+          },
+          {
+            "hex": "#11131c",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#080808",
+            "count": 2
+          },
+          {
+            "hex": "#9aa3bd",
+            "count": 2
+          },
+          {
+            "hex": "#141824",
+            "count": 2
+          },
+          {
+            "hex": "#3a4a70",
+            "count": 2
+          },
+          {
+            "hex": "#c7d6ff",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#080a10",
+            "count": 1
+          },
+          {
+            "hex": "#050608",
+            "count": 1
+          },
+          {
+            "hex": "#1a1200",
+            "count": 1
+          },
+          {
+            "hex": "#6a92ff",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 31
+      },
+      "signals": {
+        "gradients": 22,
+        "radialGradients": 4,
+        "textures": 2,
+        "shadows": 7,
+        "coloredShadows": 3,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 15,
+        "radii": 15,
+        "roundedLarge": 0,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 14,
+        "pseudoLayers": 6,
+        "svgCount": 5,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 11,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": false,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": true,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": true,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": false,
+        "tabsLike": true,
+        "tileRowLike": false,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 175,
+        "transitionRules": 17,
+        "animationRules": 3,
+        "animationNames": [
+          "mdr-grid-drift",
+          "mdr-boot-in",
+          "mdr-blink"
+        ],
+        "keyframesUsed": 3,
+        "keyframesDeclared": 90,
+        "gradientRules": 33,
+        "backdropRules": 0,
+        "shadowRules": 9,
+        "radiusRules": 27,
+        "fontRules": 51,
+        "textShadowRules": 2,
+        "blendRules": 1,
+        "filterRules": 1,
+        "transformRules": 1,
+        "zIndexRules": 13,
+        "responsiveRules": 48,
+        "reducedMotionRules": 7,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Arial",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 844,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "desktop_errors": [],
+    "mobile_errors": []
+  },
+  "reference_drift": {
+    "desktop": {
+      "status": "layout_drift",
+      "difference_score": 71.5345,
+      "layout_score": 6.9763,
+      "color_score": 64.5582,
+      "layout_pixels": 71437,
+      "color_pixels": 661076
+    },
+    "mobile": {
+      "status": "layout_drift",
+      "difference_score": 90.7282,
+      "layout_score": 9.5303,
+      "color_score": 81.1979,
+      "layout_pixels": 31370,
+      "color_pixels": 267271
+    },
+    "before_after_similarity": 0.2746
+  },
+  "interactions": {
+    "desktop": {
+      "console": "megadrive",
+      "name": "Mega Drive",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "Open the store",
+          "width": 53.5,
+          "height": 32,
+          "left": 1146.4,
+          "right": 1199.9
+        },
+        {
+          "label": "CARTRIDGE\nSLOT 1",
+          "width": 190,
+          "height": 56,
+          "left": 1056,
+          "right": 1246
+        },
+        {
+          "label": "CONTROLLER\n3-BUTTON PAD",
+          "width": 190,
+          "height": 56,
+          "left": 1056,
+          "right": 1246
+        },
+        {
+          "label": "SEARCH\nDIRECTORY",
+          "width": 190,
+          "height": 56,
+          "left": 1056,
+          "right": 1246
+        }
+      ],
+      "layout": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "CARTRIDGE SLOT 1 · NO CARTRIDGE",
+        "CONTROLLER PORT 1 · 3-BUTTON PAD"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-21T00:58:33.683Z"
+    },
+    "mobile": {
+      "console": "megadrive",
+      "name": "Mega Drive",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "Open the store",
+          "width": 49.7,
+          "height": 44,
+          "left": 202.7,
+          "right": 252.3
+        },
+        {
+          "label": "CARTRIDGE",
+          "width": 113.3,
+          "height": 56,
+          "left": 19,
+          "right": 132.3
+        },
+        {
+          "label": "CONTROLLER",
+          "width": 113.3,
+          "height": 56,
+          "left": 138.3,
+          "right": 251.7
+        },
+        {
+          "label": "SEARCH",
+          "width": 113.3,
+          "height": 56,
+          "left": 257.7,
+          "right": 371
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "CARTRIDGE SLOT 1 · NO CARTRIDGE",
+        "CONTROLLER PORT 1 · 3-BUTTON PAD"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-21T00:58:40.482Z"
+    }
+  },
+  "targets": {
+    "aaa_at_least_8_5": true,
+    "authenticity_at_least_8_5": true,
+    "functional_fidelity_at_least_8_5": true,
+    "animation_at_least_8": true,
+    "lighting_at_least_8": true,
+    "material_at_least_8": true,
+    "zero_layout_overflow": true,
+    "zero_unusable_mobile_controls": true,
+    "zero_console_network_errors": true,
+    "interactions_ok": true
+  },
+  "ok": true,
+  "images": {
+    "before_desktop": "docs/console-aaa-transformation/megadrive/before-desktop.png",
+    "after_desktop": "docs/console-aaa-transformation/megadrive/after-desktop.png",
+    "before_mobile": "docs/console-aaa-transformation/megadrive/before-mobile.png",
+    "after_mobile": "docs/console-aaa-transformation/megadrive/after-mobile.png",
+    "comparison": "docs/console-aaa-transformation/megadrive/compare-reference-vs-after.png"
+  },
+  "changed_files": [
+    "apps/web/console-os/sega/megadrive/megadrive.js",
+    "apps/web/console-os/sega/sega-homes-1.css",
+    "tests/console-transformation/consoles.js",
+    "tests/console-transformation/console.spec.js",
+    "tests/console-transformation/run-console.js",
+    "tests/console-transformation/playwright.config.js",
+    ".github/workflows/console-aaa-transformation.yml",
+    "docs/console-aaa-transformation/megadrive/REPORT.md",
+    "docs/console-aaa-transformation/megadrive/scores.json",
+    "docs/console-aaa-transformation/megadrive/before-desktop.png",
+    "docs/console-aaa-transformation/megadrive/after-desktop.png",
+    "docs/console-aaa-transformation/megadrive/before-mobile.png",
+    "docs/console-aaa-transformation/megadrive/after-mobile.png",
+    "docs/console-aaa-transformation/megadrive/compare-reference-vs-after.png",
+    "docs/console-aaa-transformation/megadrive/test-results/desktop.json",
+    "docs/console-aaa-transformation/megadrive/test-results/mobile.json"
+  ]
+}

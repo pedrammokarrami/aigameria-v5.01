@@ -1,0 +1,34 @@
+{
+  "phase": "3.2",
+  "status": "MOUNT_BLOCKED",
+  "reason": "No legally owned GTA SA folder was supplied; gta_sa.exe, models/gta3.img and data/gta.dat were not present on the device or CI",
+  "imgOpened": false,
+  "ideIplRecordsParsed": 0,
+  "realDffLoaded": 0,
+  "realTxdLoaded": 0,
+  "realWorldRendered": false,
+  "playerLoaded": false,
+  "screenshots": [],
+  "video": null,
+  "syntheticOnly": {
+    "label": "SYNTHETIC RenderWare fixture — not GTA SA game data",
+    "img": "6144-byte VER2 IMG with one DFF triangle and one 4x4 TXD texture",
+    "ideIpl": "1 synthetic IDE definition and 1 synthetic IPL placement",
+    "render": "one red triangle; pixels 61338 on desktop Chrome/Chromium, 57519 Pixel 7 profile, 50462 iPhone 13 profile; Edge screenshot white (NOT_PROVEN)",
+    "input": "keyboard and pointer move a free camera; no collision, no gravity, no character",
+    "save": "camera JSON in IndexedDB, reload restores it",
+    "screenshots": "docs/game-playability/gta-sa-phase3/runtime-synthetic-desktop-chrome.png, runtime-synthetic-desktop-chromium.png, runtime-synthetic-android-chrome-profile.png, runtime-synthetic-iphone-safari-profile.png, runtime-synthetic-desktop-edge.png (white)"
+  },
+  "capabilities": {
+    "A_realArchiveOpened": "BLOCKED",
+    "B_realIdeIplParsed": "BLOCKED",
+    "C_realDffTxdLoaded": "BLOCKED",
+    "D_realWorldRendered": "BLOCKED",
+    "E_realPlayerEntityLoaded": "BLOCKED",
+    "F_cameraKeyboardPointer": "PARTIAL (free camera in synthetic runtime; no real scene)",
+    "G_collisionMovement": "NOT_IMPLEMENTED (no COL2/COL3 reader; free camera clips through the world)",
+    "H_audio": "NOT_IMPLEMENTED (no audio in the clean-room runtime; Unity audio path uncompiled)",
+    "I_saveLoad": "PARTIAL (camera save/load PASS in synthetic runtime; no game progress save)"
+  },
+  "gameplayInteractionDemonstrated": false
+}

@@ -1,0 +1,1241 @@
+{
+  "schema": "aigameria.console-aaa-transformation/1",
+  "phase": 6,
+  "generated_at": "2026-12-21T00:53:55.690Z",
+  "commit": "dc477ea",
+  "console": "gbc",
+  "name": "Game Boy Color",
+  "maker": "Nintendo",
+  "duration_ms": 5153,
+  "scope": "Game Boy Color only; desktop 1280x800 and mobile 390x844; stored references read only",
+  "measurement_note": "Uses the corrected CSS-rule reader from the C64 Phase 5 pass (CSSRuleList index walk and CSSStyleRule before nested cssRules). docs/console-benchmark and the stored references were not regenerated or edited.",
+  "before": {
+    "source": "docs/console-benchmark/scores.json (untouched)",
+    "quality_average": 5.22,
+    "quality_scores": {
+      "material": 3,
+      "lighting": 2,
+      "typography": 10,
+      "iconography": 10,
+      "background": 3,
+      "depth": 4,
+      "animation": 2,
+      "responsive": 7,
+      "identity": 6
+    },
+    "authenticity_score": 5.8,
+    "similarity": {
+      "max_similarity": 0.8174,
+      "most_similar_to": "gba",
+      "same_lineage": true
+    },
+    "regression": {
+      "desktop": {
+        "status": "match",
+        "difference_score": 0,
+        "layout_score": 0,
+        "color_score": 0,
+        "layout_pixels": 0,
+        "color_pixels": 0,
+        "error": ""
+      }
+    },
+    "mobile_responsive": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "horizontalOverflow": false,
+      "offscreenCount": 0,
+      "smallTargets": 2,
+      "clippedText": 0,
+      "interactiveCount": 2,
+      "hasViewportMeta": true
+    }
+  },
+  "after": {
+    "quality": {
+      "average": 9.89,
+      "total": 89,
+      "aaa_gap": 0.11,
+      "weakest": [
+        "lighting",
+        "animation",
+        "background"
+      ],
+      "criteria": {
+        "material": {
+          "score": 10,
+          "rubric": "2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)",
+          "evidence": {
+            "gradients": 15,
+            "gradientRules": 25,
+            "shadows": 6,
+            "shadowRules": 16,
+            "borders": 14,
+            "radii": 10,
+            "backdropFilters": 0,
+            "filters": 1,
+            "blendModes": 1,
+            "textures": 2,
+            "pseudoLayers": 2
+          },
+          "label": "Material Quality"
+        },
+        "lighting": {
+          "score": 9,
+          "rubric": "2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2)",
+          "evidence": {
+            "radialGradients": 4,
+            "coloredShadows": 1,
+            "glowMarks": 1,
+            "blendModes": 1,
+            "filters": 1,
+            "gradients": 15,
+            "textures": 2
+          },
+          "label": "Lighting & Reflections"
+        },
+        "typography": {
+          "score": 10,
+          "rubric": "2 two or more font families, 2 four or more sizes, 2 three or more weights, 2 tracking/uppercase/text-shadow, 2 distinct display/logo face (each 0-2)",
+          "evidence": {
+            "familyCount": 16,
+            "families": [
+              "\"Courier New\", monospace",
+              "\"GBC Pixel\", \"Courier New\", monospace"
+            ],
+            "sizeCount": 10,
+            "weightCount": 3,
+            "letterSpacingCount": 20,
+            "uppercaseCount": 19,
+            "textShadowCount": 0,
+            "italicCount": 0,
+            "categories": [
+              "mono",
+              "pixel",
+              "modern-sans",
+              "serif",
+              "retro-sans"
+            ]
+          },
+          "label": "Typography"
+        },
+        "iconography": {
+          "score": 10,
+          "rubric": "2 at least two custom icon marks, 2 two or more drawn svg/art marks, 2 zero emoji, 2 labelled controls, 2 logo/wordmark mark (each 0-2)",
+          "evidence": {
+            "iconMarks": 10,
+            "svgCount": 4,
+            "imgCount": 5,
+            "emojis": 0,
+            "buttonsWithTextRatio": 1,
+            "logoMarks": 2
+          },
+          "label": "Iconography"
+        },
+        "background": {
+          "score": 10,
+          "rubric": "2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2)",
+          "evidence": {
+            "backgroundLayers": 17,
+            "radialGradients": 4,
+            "textures": 2,
+            "pseudoLayers": 2,
+            "hueFamilies": 4
+          },
+          "label": "Background & Environment"
+        },
+        "depth": {
+          "score": 10,
+          "rubric": "2 z-index/stacking, 2 layered shadows, 2 transform/perspective depth, 2 three or more surface tones, 2 blur/filter/overlay separation (each 0-2)",
+          "evidence": {
+            "zIndex": 13,
+            "shadows": 6,
+            "transforms": 0,
+            "perspective": 0,
+            "distinctBackgrounds": 25,
+            "overlays": 3
+          },
+          "label": "Depth & Layering"
+        },
+        "animation": {
+          "score": 10,
+          "rubric": "2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)",
+          "evidence": {
+            "transitionRules": 17,
+            "animationRules": 2,
+            "keyframesUsed": 2,
+            "keyframesDeclared": 90,
+            "animationNames": [
+              "cgb-tile-drift",
+              "cgb-blink"
+            ],
+            "reducedMotionRules": 7,
+            "interactionCode": true
+          },
+          "label": "Animation & Transitions"
+        },
+        "responsive": {
+          "score": 10,
+          "rubric": "mobile 390x844: 2 no horizontal overflow, 2 no off-screen controls, 2 no targets under 32px, 2 no clipped text, 2 console media-query rules (each 0-2)",
+          "evidence": {
+            "mobileReady": true,
+            "horizontalOverflow": false,
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "offscreenCount": 0,
+            "smallTargets": 0,
+            "clippedText": 0,
+            "interactiveCount": 4,
+            "responsiveRules": 46
+          },
+          "label": "Responsive Quality"
+        },
+        "identity": {
+          "score": 10,
+          "rubric": "3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)",
+          "evidence": {
+            "authenticityScore": 10,
+            "maxSimilarity": 0.6423,
+            "mostSimilarTo": "msx",
+            "hueFamilies": 4,
+            "logoMarks": 2,
+            "brandPresent": true
+          },
+          "label": "Visual Identity"
+        }
+      },
+      "problems": [],
+      "suggestions": []
+    },
+    "authenticity": {
+      "score": 10,
+      "criteria": {
+        "palette": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            {
+              "token": "black",
+              "share": 0.1704
+            },
+            {
+              "token": "red",
+              "share": 0.0261
+            },
+            {
+              "token": "blue",
+              "share": 0.6209
+            },
+            {
+              "token": "yellow",
+              "share": 0.0147
+            },
+            {
+              "token": "grey",
+              "share": 0.1518
+            }
+          ],
+          "misses": []
+        },
+        "typography": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "pixel",
+            "mono"
+          ],
+          "misses": [],
+          "detected": [
+            "mono",
+            "pixel",
+            "modern-sans",
+            "serif",
+            "retro-sans"
+          ],
+          "matchedFamilies": {
+            "mono": "\"Courier New\", monospace",
+            "pixel": "\"GBC Pixel\", \"Courier New\", monospace",
+            "modern-sans": "Inter",
+            "serif": "sans-serif",
+            "retro-sans": "\"Arial Black\""
+          }
+        },
+        "layout": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "cartridge",
+            "list",
+            "tile-grid"
+          ],
+          "misses": [],
+          "signals": {
+            "hasNav": true,
+            "menuLike": true,
+            "sidebarLike": false,
+            "horizontalBar": true,
+            "gridLike": true,
+            "horizontalRow": false,
+            "listLike": true,
+            "channelGrid": false,
+            "bubbleHome": false,
+            "terminalLike": true,
+            "cartridgeLike": true,
+            "discListLike": false,
+            "memoryCardLike": false,
+            "dashboardLike": false,
+            "tabsLike": true,
+            "tileRowLike": false,
+            "tileGridLike": true,
+            "logoText": true,
+            "clockText": true
+          }
+        },
+        "icons": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "pixel-icons",
+            "text-labels"
+          ],
+          "misses": [],
+          "iconMarks": 10,
+          "svgCount": 4
+        },
+        "signature": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "Game Boy Color",
+            "GBC",
+            "Nintendo"
+          ],
+          "misses": []
+        }
+      },
+      "violations": [],
+      "penalty": 0,
+      "gaps": [],
+      "suggestions": [],
+      "rubric": {
+        "palette": "0-2: matched expected hue families in the rendered screenshot (each expected family counted once)",
+        "typography": "0-2: matched expected typography categories in computed/declared fonts and italic style",
+        "layout": "0-2: matched expected menu/layout signals in the rendered DOM and geometry",
+        "icons": "0-2: matched expected icon traits in the rendered icon/svg/text-label evidence",
+        "signature": "0-2: matched expected console signature keywords in rendered text, classes and aria labels",
+        "avoid": "up to -1: anti-authenticity patterns detected in CSS/DOM (glassmorphism, neon glow, modern cards, generic dashboard, stock photo)"
+      },
+      "palette": {
+        "hues": {
+          "red": 0.0261,
+          "orange": 0,
+          "yellow": 0.0147,
+          "green": 0.0001,
+          "cyan": 0,
+          "blue": 0.6209,
+          "indigo": 0,
+          "violet": 0,
+          "pink": 0,
+          "brown": 0.0156,
+          "black": 0.1704,
+          "grey": 0.1518,
+          "white": 0.0004
+        },
+        "luminanceMean": 55.2,
+        "sampled": 128000
+      }
+    },
+    "similarity": {
+      "max_similarity": 0.6423,
+      "most_similar_to": "msx",
+      "same_lineage": false,
+      "flagged_pairs_with_this": [],
+      "threshold": 0.85,
+      "comparison_set": "the current console set: transformed captures where completed, stored references for untouched consoles"
+    },
+    "functional_fidelity": {
+      "score": 10,
+      "max": 10,
+      "rubric": {
+        "mount_and_honest_state": "2 mounts with zero page errors and renders the authentic honest system state",
+        "controls_labelled_and_sized": "2 every visible control is labelled, reachable and at least 44px on mobile (32px desktop)",
+        "layout_clean": "2 no horizontal overflow and no clipped text",
+        "interaction_and_navigation": "2 pointer commands, keyboard navigation and Enter confirmation change real state",
+        "search_reduced_motion_and_errors": "2 search overlay opens/closes with its honest empty state, reduced motion is honoured and no console/network errors occur"
+      },
+      "groups": {
+        "mount_and_honest_state": {
+          "score": 2,
+          "checks": [
+            "homeMounted",
+            "honestState"
+          ]
+        },
+        "controls_labelled_and_sized": {
+          "score": 2,
+          "checks": [
+            "buttonsLabelled",
+            "minTarget44",
+            "noOffscreen"
+          ]
+        },
+        "layout_clean": {
+          "score": 2,
+          "checks": [
+            "noOverflow",
+            "noClippedText"
+          ]
+        },
+        "interaction_and_navigation": {
+          "score": 2,
+          "checks": [
+            "pointerCommands",
+            "keyboardNavigation",
+            "confirmAction"
+          ]
+        },
+        "search_reduced_motion_and_errors": {
+          "score": 2,
+          "checks": [
+            "searchOverlay",
+            "searchShowsEmpty",
+            "reducedMotion",
+            "noErrors"
+          ]
+        }
+      },
+      "desktop_passed": "14/14",
+      "mobile_passed": "14/14",
+      "desktop_ok": true,
+      "mobile_ok": true
+    },
+    "palette": {
+      "hues": {
+        "red": 0.0261,
+        "orange": 0,
+        "yellow": 0.0147,
+        "green": 0.0001,
+        "cyan": 0,
+        "blue": 0.6209,
+        "indigo": 0,
+        "violet": 0,
+        "pink": 0,
+        "brown": 0.0156,
+        "black": 0.1704,
+        "grey": 0.1518,
+        "white": 0.0004
+      },
+      "luminanceMean": 55.2,
+      "sampled": 128000
+    },
+    "desktop_evidence": {
+      "viewport": {
+        "label": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      "view": "os|0",
+      "elementCount": 148,
+      "visibleCount": 77,
+      "marksText": "game boy color\nnintendo · gbc · 1998\ngame pak slot · no game pak inserted\nstore\n12:00\ngame boy color\ngbc · 1998\nno game pak inserted\ngame pak slot empty · 0 games in the archive\ngbc · 1998\n\ninsert a game pak in the slot · 0 games in the archive\n\ngame pak\nslot\nlink\nport\nsearch\ndirectory\npower\ngame boy color · gbc · 1998 · nintendo\n\nf1 game pak · f2 link · f3 search · arrows select · enter open · esc back tv-os console-env env-gbc cgb-room cgb-tile cgb-ambient-glow cgb-shell cgb-top cgb-brand cgb-mark cgb-wordmark cgb-top-side cgb-status cgb-clock-side env-store env-clock cgb-body cgb-lcd cgb-lcd-bar cgb-lcd-title cgb-lcd-note cgb-cartridge-bay cgb-slot-frame cgb-slot-mouth cgb-slot-tab cgb-list cgb-row cgb-empty cgb-empty-title cgb-empty-sub cgb-prompt cgb-cursor cgb-lcd-note-line cgb-menu cgb-menu-btn cgb-tab-red is-on cgb-icon cgb-menu-copy cgb-tab-blue cgb-tab-yellow env-search cgb-foot cgb-power cgb-led cgb-fine env-hint ck                                                                                     open the store            game boy color lcd                game pak cartridge slot                game boy color cartridge list                            game boy color system controls                                                                                                                                                       ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-gbc",
+        "cgb-room",
+        "cgb-tile",
+        "cgb-ambient-glow",
+        "cgb-shell",
+        "cgb-top",
+        "cgb-brand",
+        "cgb-mark",
+        "cgb-wordmark",
+        "cgb-top-side",
+        "cgb-status",
+        "cgb-clock-side",
+        "env-store",
+        "env-clock",
+        "cgb-body",
+        "cgb-lcd",
+        "cgb-lcd-bar",
+        "cgb-lcd-title",
+        "cgb-lcd-note",
+        "cgb-cartridge-bay",
+        "cgb-slot-frame",
+        "cgb-slot-mouth",
+        "cgb-slot-tab",
+        "cgb-list",
+        "cgb-row",
+        "cgb-empty",
+        "cgb-empty-title",
+        "cgb-empty-sub",
+        "cgb-prompt",
+        "cgb-cursor",
+        "cgb-lcd-note-line",
+        "cgb-menu",
+        "cgb-menu-btn",
+        "cgb-tab-red",
+        "is-on",
+        "cgb-icon",
+        "cgb-menu-copy",
+        "cgb-tab-blue",
+        "cgb-tab-yellow",
+        "env-search",
+        "cgb-foot",
+        "cgb-power",
+        "cgb-led",
+        "cgb-fine",
+        "env-hint",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"Courier New\", monospace",
+            "count": 12
+          },
+          {
+            "family": "\"GBC Pixel\", \"Courier New\", monospace",
+            "count": 8
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          7.5,
+          8,
+          8.5,
+          9,
+          9.5,
+          10,
+          11,
+          12,
+          13,
+          19
+        ],
+        "weights": [
+          "900",
+          "700",
+          "400"
+        ],
+        "italicCount": 0,
+        "uppercaseCount": 19,
+        "letterSpacingCount": 20,
+        "textShadowCount": 0
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#17181c",
+            "count": 69
+          },
+          {
+            "hex": "#ffffff",
+            "count": 39
+          },
+          {
+            "hex": "#2f6ad8",
+            "count": 15
+          },
+          {
+            "hex": "#f2c230",
+            "count": 8
+          },
+          {
+            "hex": "#a8b0bc",
+            "count": 5
+          },
+          {
+            "hex": "#2a2d33",
+            "count": 4
+          },
+          {
+            "hex": "#f2f4f6",
+            "count": 4
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#08090b",
+            "count": 2
+          },
+          {
+            "hex": "#050608",
+            "count": 2
+          },
+          {
+            "hex": "#3a3f47",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#9a9ca2",
+            "count": 1
+          },
+          {
+            "hex": "#d2d4d9",
+            "count": 1
+          },
+          {
+            "hex": "#c2c4c9",
+            "count": 1
+          },
+          {
+            "hex": "#20242a",
+            "count": 1
+          },
+          {
+            "hex": "#3a3d44",
+            "count": 1
+          },
+          {
+            "hex": "#15171b",
+            "count": 1
+          },
+          {
+            "hex": "#32363d",
+            "count": 1
+          },
+          {
+            "hex": "#c6c8cd",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 25
+      },
+      "signals": {
+        "gradients": 15,
+        "radialGradients": 4,
+        "textures": 2,
+        "shadows": 6,
+        "coloredShadows": 1,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 14,
+        "radii": 10,
+        "roundedLarge": 1,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 6,
+        "pseudoLayers": 2,
+        "svgCount": 4,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 10,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": false,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": false,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": true,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": false,
+        "tabsLike": true,
+        "tileRowLike": false,
+        "tileGridLike": true,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 198,
+        "transitionRules": 17,
+        "animationRules": 2,
+        "animationNames": [
+          "cgb-tile-drift",
+          "cgb-blink"
+        ],
+        "keyframesUsed": 2,
+        "keyframesDeclared": 90,
+        "gradientRules": 25,
+        "backdropRules": 0,
+        "shadowRules": 16,
+        "radiusRules": 21,
+        "fontRules": 53,
+        "textShadowRules": 1,
+        "blendRules": 1,
+        "filterRules": 2,
+        "transformRules": 1,
+        "zIndexRules": 7,
+        "responsiveRules": 57,
+        "reducedMotionRules": 7,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1280,
+        "scrollHeight": 800,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "mobile_evidence": {
+      "viewport": {
+        "label": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "view": "os|0",
+      "elementCount": 148,
+      "visibleCount": 71,
+      "marksText": "game boy color\nnintendo · gbc · 1998\ngame pak slot · no game pak inserted\nstore\n12:00\ngame boy color\ngbc · 1998\nno game pak inserted\ngame pak slot empty · 0 games in the archive\ngbc · 1998\ngame pak\nlink\nsearch\npower tv-os console-env env-gbc cgb-room cgb-tile cgb-ambient-glow cgb-shell cgb-top cgb-brand cgb-mark cgb-wordmark cgb-top-side cgb-status cgb-clock-side env-store env-clock cgb-body cgb-lcd cgb-lcd-bar cgb-lcd-title cgb-lcd-note cgb-cartridge-bay cgb-slot-frame cgb-slot-mouth cgb-slot-tab cgb-list cgb-row cgb-empty cgb-empty-title cgb-empty-sub cgb-prompt cgb-cursor cgb-menu cgb-menu-btn cgb-tab-red is-on cgb-icon cgb-menu-copy cgb-tab-blue cgb-tab-yellow env-search cgb-foot cgb-power cgb-led ck                                                                                     open the store            game boy color lcd                game pak cartridge slot                game boy color cartridge list                        game boy color system controls                                                                                                                                   ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-gbc",
+        "cgb-room",
+        "cgb-tile",
+        "cgb-ambient-glow",
+        "cgb-shell",
+        "cgb-top",
+        "cgb-brand",
+        "cgb-mark",
+        "cgb-wordmark",
+        "cgb-top-side",
+        "cgb-status",
+        "cgb-clock-side",
+        "env-store",
+        "env-clock",
+        "cgb-body",
+        "cgb-lcd",
+        "cgb-lcd-bar",
+        "cgb-lcd-title",
+        "cgb-lcd-note",
+        "cgb-cartridge-bay",
+        "cgb-slot-frame",
+        "cgb-slot-mouth",
+        "cgb-slot-tab",
+        "cgb-list",
+        "cgb-row",
+        "cgb-empty",
+        "cgb-empty-title",
+        "cgb-empty-sub",
+        "cgb-prompt",
+        "cgb-cursor",
+        "cgb-menu",
+        "cgb-menu-btn",
+        "cgb-tab-red",
+        "is-on",
+        "cgb-icon",
+        "cgb-menu-copy",
+        "cgb-tab-blue",
+        "cgb-tab-yellow",
+        "env-search",
+        "cgb-foot",
+        "cgb-power",
+        "cgb-led",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"GBC Pixel\", \"Courier New\", monospace",
+            "count": 8
+          },
+          {
+            "family": "\"Courier New\", monospace",
+            "count": 6
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          7,
+          7.5,
+          8,
+          8.5,
+          9,
+          10,
+          11.5,
+          14
+        ],
+        "weights": [
+          "900",
+          "700"
+        ],
+        "italicCount": 0,
+        "uppercaseCount": 13,
+        "letterSpacingCount": 14,
+        "textShadowCount": 0
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#17181c",
+            "count": 67
+          },
+          {
+            "hex": "#ffffff",
+            "count": 35
+          },
+          {
+            "hex": "#2f6ad8",
+            "count": 15
+          },
+          {
+            "hex": "#f2c230",
+            "count": 8
+          },
+          {
+            "hex": "#a8b0bc",
+            "count": 4
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#08090b",
+            "count": 2
+          },
+          {
+            "hex": "#2a2d33",
+            "count": 2
+          },
+          {
+            "hex": "#050608",
+            "count": 2
+          },
+          {
+            "hex": "#f2f4f6",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#9a9ca2",
+            "count": 1
+          },
+          {
+            "hex": "#d2d4d9",
+            "count": 1
+          },
+          {
+            "hex": "#c2c4c9",
+            "count": 1
+          },
+          {
+            "hex": "#20242a",
+            "count": 1
+          },
+          {
+            "hex": "#3a3d44",
+            "count": 1
+          },
+          {
+            "hex": "#15171b",
+            "count": 1
+          },
+          {
+            "hex": "#32363d",
+            "count": 1
+          },
+          {
+            "hex": "#c6c8cd",
+            "count": 1
+          },
+          {
+            "hex": "#6a6e76",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 25
+      },
+      "signals": {
+        "gradients": 15,
+        "radialGradients": 4,
+        "textures": 2,
+        "shadows": 6,
+        "coloredShadows": 1,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 13,
+        "radii": 10,
+        "roundedLarge": 1,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 5,
+        "pseudoLayers": 2,
+        "svgCount": 4,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 10,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": false,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": true,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": true,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": false,
+        "tabsLike": true,
+        "tileRowLike": true,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 159,
+        "transitionRules": 17,
+        "animationRules": 2,
+        "animationNames": [
+          "cgb-tile-drift",
+          "cgb-blink"
+        ],
+        "keyframesUsed": 2,
+        "keyframesDeclared": 90,
+        "gradientRules": 25,
+        "backdropRules": 0,
+        "shadowRules": 7,
+        "radiusRules": 21,
+        "fontRules": 44,
+        "textShadowRules": 0,
+        "blendRules": 1,
+        "filterRules": 2,
+        "transformRules": 1,
+        "zIndexRules": 5,
+        "responsiveRules": 46,
+        "reducedMotionRules": 7,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 844,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "desktop_errors": [],
+    "mobile_errors": []
+  },
+  "reference_drift": {
+    "desktop": {
+      "status": "layout_drift",
+      "difference_score": 79.5025,
+      "layout_score": 7.2973,
+      "color_score": 72.2053,
+      "layout_pixels": 74724,
+      "color_pixels": 739382
+    },
+    "mobile": {
+      "status": "layout_drift",
+      "difference_score": 77.7172,
+      "layout_score": 12.0139,
+      "color_score": 65.7033,
+      "layout_pixels": 39545,
+      "color_pixels": 216269
+    },
+    "before_after_similarity": 0.641
+  },
+  "interactions": {
+    "desktop": {
+      "console": "gbc",
+      "name": "Game Boy Color",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "Open the store",
+          "width": 47.9,
+          "height": 32,
+          "left": 1158.9,
+          "right": 1206.8
+        },
+        {
+          "label": "GAME PAK\nSLOT",
+          "width": 152,
+          "height": 187.1,
+          "left": 1098,
+          "right": 1250
+        },
+        {
+          "label": "LINK\nPORT",
+          "width": 152,
+          "height": 187.1,
+          "left": 1098,
+          "right": 1250
+        },
+        {
+          "label": "SEARCH\nDIRECTORY",
+          "width": 152,
+          "height": 187.1,
+          "left": 1098,
+          "right": 1250
+        }
+      ],
+      "layout": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "GAME PAK SLOT · NO GAME PAK INSERTED",
+        "LINK PORT · NOT CONNECTED"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-21T00:53:42.644Z"
+    },
+    "mobile": {
+      "console": "gbc",
+      "name": "Game Boy Color",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "Open the store",
+          "width": 46.4,
+          "height": 44,
+          "left": 289.6,
+          "right": 336
+        },
+        {
+          "label": "GAME PAK",
+          "width": 113.3,
+          "height": 54,
+          "left": 19,
+          "right": 132.3
+        },
+        {
+          "label": "LINK",
+          "width": 113.3,
+          "height": 54,
+          "left": 138.3,
+          "right": 251.7
+        },
+        {
+          "label": "SEARCH",
+          "width": 113.3,
+          "height": 54,
+          "left": 257.7,
+          "right": 371
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "GAME PAK SLOT · NO GAME PAK INSERTED",
+        "LINK PORT · NOT CONNECTED"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-21T00:53:49.622Z"
+    }
+  },
+  "targets": {
+    "aaa_at_least_8_5": true,
+    "authenticity_at_least_8_5": true,
+    "functional_fidelity_at_least_8_5": true,
+    "animation_at_least_8": true,
+    "lighting_at_least_8": true,
+    "material_at_least_8": true,
+    "zero_layout_overflow": true,
+    "zero_unusable_mobile_controls": true,
+    "zero_console_network_errors": true,
+    "interactions_ok": true
+  },
+  "ok": true,
+  "images": {
+    "before_desktop": "docs/console-aaa-transformation/gbc/before-desktop.png",
+    "after_desktop": "docs/console-aaa-transformation/gbc/after-desktop.png",
+    "before_mobile": "docs/console-aaa-transformation/gbc/before-mobile.png",
+    "after_mobile": "docs/console-aaa-transformation/gbc/after-mobile.png",
+    "comparison": "docs/console-aaa-transformation/gbc/compare-reference-vs-after.png"
+  },
+  "changed_files": [
+    "apps/web/console-os/nintendo/gbc/gbc.js",
+    "apps/web/console-os/nintendo/nintendo-homes-2.css",
+    "tests/console-transformation/consoles.js",
+    "tests/console-transformation/console.spec.js",
+    "tests/console-transformation/run-console.js",
+    "tests/console-transformation/playwright.config.js",
+    ".github/workflows/console-aaa-transformation.yml",
+    "docs/console-aaa-transformation/gbc/REPORT.md",
+    "docs/console-aaa-transformation/gbc/scores.json",
+    "docs/console-aaa-transformation/gbc/before-desktop.png",
+    "docs/console-aaa-transformation/gbc/after-desktop.png",
+    "docs/console-aaa-transformation/gbc/before-mobile.png",
+    "docs/console-aaa-transformation/gbc/after-mobile.png",
+    "docs/console-aaa-transformation/gbc/compare-reference-vs-after.png",
+    "docs/console-aaa-transformation/gbc/test-results/desktop.json",
+    "docs/console-aaa-transformation/gbc/test-results/mobile.json"
+  ]
+}

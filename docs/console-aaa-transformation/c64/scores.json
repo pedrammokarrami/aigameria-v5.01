@@ -1,0 +1,1220 @@
+{
+  "schema": "aigameria.console-aaa-transformation/1",
+  "generated_at": "2026-12-20T23:10:52.929Z",
+  "commit": "b929f29",
+  "console": "c64",
+  "name": "Commodore 64",
+  "maker": "Commodore",
+  "duration_ms": 4408,
+  "scope": "C64 only; desktop 1280x800 and mobile 390x844; stored references read only",
+  "measurement_note": "tests/console-benchmark/capture.js now walks CSSRuleList by index and reads a CSSStyleRule before any nested cssRules, so CSS-rule-derived evidence is measured instead of being zero for every console. docs/console-benchmark and the 53 stored reference images were not regenerated or edited.",
+  "before": {
+    "source": "docs/console-benchmark/scores.json (untouched)",
+    "quality_average": 4.44,
+    "quality_scores": {
+      "material": 3,
+      "lighting": 2,
+      "typography": 7,
+      "iconography": 6,
+      "background": 2,
+      "depth": 5,
+      "animation": 2,
+      "responsive": 7,
+      "identity": 6
+    },
+    "authenticity_score": 6.33,
+    "similarity": {
+      "max_similarity": 0.7625,
+      "most_similar_to": "gba",
+      "same_lineage": false
+    },
+    "regression": {
+      "desktop": {
+        "status": "match",
+        "difference_score": 0,
+        "layout_score": 0,
+        "color_score": 0,
+        "layout_pixels": 0,
+        "color_pixels": 0,
+        "error": ""
+      }
+    },
+    "mobile_responsive": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "horizontalOverflow": false,
+      "offscreenCount": 0,
+      "smallTargets": 2,
+      "clippedText": 0,
+      "interactiveCount": 2,
+      "hasViewportMeta": true
+    }
+  },
+  "after": {
+    "quality": {
+      "average": 9.89,
+      "total": 89,
+      "aaa_gap": 0.11,
+      "weakest": [
+        "lighting",
+        "animation",
+        "background"
+      ],
+      "criteria": {
+        "material": {
+          "score": 10,
+          "rubric": "2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)",
+          "evidence": {
+            "gradients": 74,
+            "gradientRules": 29,
+            "shadows": 13,
+            "shadowRules": 22,
+            "borders": 69,
+            "radii": 66,
+            "backdropFilters": 0,
+            "filters": 3,
+            "blendModes": 2,
+            "textures": 6,
+            "pseudoLayers": 4
+          },
+          "label": "Material Quality"
+        },
+        "lighting": {
+          "score": 9,
+          "rubric": "2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2)",
+          "evidence": {
+            "radialGradients": 6,
+            "coloredShadows": 4,
+            "glowMarks": 1,
+            "blendModes": 2,
+            "filters": 3,
+            "gradients": 74,
+            "textures": 6
+          },
+          "label": "Lighting & Reflections"
+        },
+        "typography": {
+          "score": 10,
+          "rubric": "2 two or more font families, 2 four or more sizes, 2 three or more weights, 2 tracking/uppercase/text-shadow, 2 distinct display/logo face (each 0-2)",
+          "evidence": {
+            "familyCount": 17,
+            "families": [
+              "\"Courier New\", monospace",
+              "\"C64 Pixel\", \"Courier New\", monospace"
+            ],
+            "sizeCount": 13,
+            "weightCount": 3,
+            "letterSpacingCount": 38,
+            "uppercaseCount": 37,
+            "textShadowCount": 10,
+            "italicCount": 0,
+            "categories": [
+              "mono",
+              "pixel",
+              "modern-sans",
+              "serif",
+              "retro-sans"
+            ]
+          },
+          "label": "Typography"
+        },
+        "iconography": {
+          "score": 10,
+          "rubric": "2 at least two custom icon marks, 2 two or more drawn svg/art marks, 2 zero emoji, 2 labelled controls, 2 logo/wordmark mark (each 0-2)",
+          "evidence": {
+            "iconMarks": 18,
+            "svgCount": 7,
+            "imgCount": 5,
+            "emojis": 0,
+            "buttonsWithTextRatio": 1,
+            "logoMarks": 9
+          },
+          "label": "Iconography"
+        },
+        "background": {
+          "score": 10,
+          "rubric": "2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2)",
+          "evidence": {
+            "backgroundLayers": 80,
+            "radialGradients": 6,
+            "textures": 6,
+            "pseudoLayers": 4,
+            "hueFamilies": 5
+          },
+          "label": "Background & Environment"
+        },
+        "depth": {
+          "score": 10,
+          "rubric": "2 z-index/stacking, 2 layered shadows, 2 transform/perspective depth, 2 three or more surface tones, 2 blur/filter/overlay separation (each 0-2)",
+          "evidence": {
+            "zIndex": 29,
+            "shadows": 13,
+            "transforms": 1,
+            "perspective": 2,
+            "distinctBackgrounds": 55,
+            "overlays": 7
+          },
+          "label": "Depth & Layering"
+        },
+        "animation": {
+          "score": 10,
+          "rubric": "2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)",
+          "evidence": {
+            "transitionRules": 8,
+            "animationRules": 4,
+            "keyframesUsed": 4,
+            "keyframesDeclared": 90,
+            "animationNames": [
+              "c64-boot-in",
+              "c64-scan-drift",
+              "c64-cursor-blink",
+              "c64-led-pulse"
+            ],
+            "reducedMotionRules": 5,
+            "interactionCode": true
+          },
+          "label": "Animation & Transitions"
+        },
+        "responsive": {
+          "score": 10,
+          "rubric": "mobile 390x844: 2 no horizontal overflow, 2 no off-screen controls, 2 no targets under 32px, 2 no clipped text, 2 console media-query rules (each 0-2)",
+          "evidence": {
+            "mobileReady": true,
+            "horizontalOverflow": false,
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "offscreenCount": 0,
+            "smallTargets": 0,
+            "clippedText": 0,
+            "interactiveCount": 4,
+            "responsiveRules": 56
+          },
+          "label": "Responsive Quality"
+        },
+        "identity": {
+          "score": 10,
+          "rubric": "3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)",
+          "evidence": {
+            "authenticityScore": 10,
+            "maxSimilarity": 0.558,
+            "mostSimilarTo": "steambigpicture",
+            "hueFamilies": 5,
+            "logoMarks": 9,
+            "brandPresent": true
+          },
+          "label": "Visual Identity"
+        }
+      },
+      "problems": [],
+      "suggestions": []
+    },
+    "authenticity": {
+      "score": 10,
+      "criteria": {
+        "palette": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            {
+              "token": "blue",
+              "share": 0.6271
+            },
+            {
+              "token": "lightblue",
+              "share": 0.6271
+            },
+            {
+              "token": "white",
+              "share": 0.0386
+            },
+            {
+              "token": "grey",
+              "share": 0.1558
+            }
+          ],
+          "misses": []
+        },
+        "typography": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "pixel",
+            "mono"
+          ],
+          "misses": [],
+          "detected": [
+            "mono",
+            "pixel",
+            "modern-sans",
+            "serif",
+            "retro-sans"
+          ],
+          "matchedFamilies": {
+            "mono": "\"Courier New\", monospace",
+            "pixel": "\"C64 Pixel\", \"Courier New\", monospace",
+            "modern-sans": "Inter",
+            "serif": "sans-serif",
+            "retro-sans": "\"Arial Black\""
+          }
+        },
+        "layout": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "terminal",
+            "list",
+            "side-menu"
+          ],
+          "misses": [],
+          "signals": {
+            "hasNav": true,
+            "menuLike": true,
+            "sidebarLike": true,
+            "horizontalBar": false,
+            "gridLike": false,
+            "horizontalRow": false,
+            "listLike": true,
+            "channelGrid": false,
+            "bubbleHome": false,
+            "terminalLike": true,
+            "cartridgeLike": false,
+            "discListLike": false,
+            "memoryCardLike": false,
+            "dashboardLike": false,
+            "tabsLike": false,
+            "tileRowLike": false,
+            "tileGridLike": false,
+            "logoText": true,
+            "clockText": true
+          }
+        },
+        "icons": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "pixel-icons",
+            "text-labels"
+          ],
+          "misses": [],
+          "iconMarks": 18,
+          "svgCount": 7
+        },
+        "signature": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "Commodore 64",
+            "READY",
+            "BASIC",
+            "LOAD"
+          ],
+          "misses": []
+        }
+      },
+      "violations": [],
+      "penalty": 0,
+      "gaps": [],
+      "suggestions": [],
+      "rubric": {
+        "palette": "0-2: matched expected hue families in the rendered screenshot (each expected family counted once)",
+        "typography": "0-2: matched expected typography categories in computed/declared fonts and italic style",
+        "layout": "0-2: matched expected menu/layout signals in the rendered DOM and geometry",
+        "icons": "0-2: matched expected icon traits in the rendered icon/svg/text-label evidence",
+        "signature": "0-2: matched expected console signature keywords in rendered text, classes and aria labels",
+        "avoid": "up to -1: anti-authenticity patterns detected in CSS/DOM (glassmorphism, neon glow, modern cards, generic dashboard, stock photo)"
+      },
+      "palette": {
+        "hues": {
+          "red": 0.0001,
+          "orange": 0.0004,
+          "yellow": 0.0356,
+          "green": 0.0003,
+          "cyan": 0,
+          "blue": 0.6271,
+          "indigo": 0.0031,
+          "violet": 0.0001,
+          "pink": 0.0001,
+          "brown": 0,
+          "black": 0.1388,
+          "grey": 0.1558,
+          "white": 0.0386
+        },
+        "luminanceMean": 65.8,
+        "sampled": 128000
+      }
+    },
+    "similarity": {
+      "max_similarity": 0.558,
+      "most_similar_to": "steambigpicture",
+      "same_lineage": false,
+      "flagged_pairs_with_c64": [],
+      "threshold": 0.85,
+      "comparison_set": "the 52 stored console-home reference images (untouched and matching the unchanged homes)"
+    },
+    "palette": {
+      "hues": {
+        "red": 0.0001,
+        "orange": 0.0004,
+        "yellow": 0.0356,
+        "green": 0.0003,
+        "cyan": 0,
+        "blue": 0.6271,
+        "indigo": 0.0031,
+        "violet": 0.0001,
+        "pink": 0.0001,
+        "brown": 0,
+        "black": 0.1388,
+        "grey": 0.1558,
+        "white": 0.0386
+      },
+      "luminanceMean": 65.8,
+      "sampled": 128000
+    },
+    "desktop_evidence": {
+      "viewport": {
+        "label": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      "view": "os|0",
+      "elementCount": 251,
+      "visibleCount": 180,
+      "marksText": "commodore 64\ndisk commands\n1541 · serial 8 · 1982\ndirectory\nf1 · list\nload \"$\",8\nf3 · load\nsearch\n/ · find\npower\ndevice 8 · ready.\n1541 · 170 kb · 5.25 in\ncommodore\ncolor monitor · 1982\n\n**** commodore 64 basic v2 ****\n\n64k ram system 38911 basic bytes free\n\nload \"$\",8\n\nsearching for $\n\n0 \"game archive\"\n\n0 files on this disk\n664 blocks free.\n\nready.\n\npower\n1702\nstore\n12:00\ncommodore 64\n64k · 38911 basic bytes free\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n-\n=\ndel\nq\nw\ne\nr\nt\ny\nu\ni\no\np\n[\n]\na\ns\nd\nf\ng\nh\nj\nk\nl\n;\nreturn\nshift\nz\nx\nc\nv\nb\nn\nm\n,\n.\nshift\nspace\ncommodore 1541\n\ndisk directory\n\ndevice 8 · ready.\n\n0 files on this disk\n\ntrack 18 · sector 01\n\n5.25 in · single sided · 170 kb\n\ndirectory · 0 files\n\nf1 directory · f3 load · / search · enter open · esc back tv-os console-env env-c64 c64-room c64-room-glow c64-menu c64-menu-head c64-menu-brand c64-brandmark c64-wordmark c64-menu-kicker c64-menu-model c64-menu-nav c64-menu-btn is-on c64-icon c64-menu-copy env-search c64-menu-search c64-menu-foot c64-power c64-led c64-menu-state c64-menu-fine c64-stage c64-hardware c64-computer c64-monitor c64-monitor-top c64-monitor-brand c64-brandname c64-monitor-model c64-crt c64-screen c64-boot c64-boot-line c64-cmd c64-cmd-dim c64-dirhead c64-list c64-row c64-row-empty c64-empty-message c64-empty-free c64-ready c64-cursor c64-scanline c64-monitor-foot c64-monitor-power c64-monitor-name c64-status-side env-store env-clock c64-breadbin c64-case-top c64-case-brand c64-case-note c64-keyboard c64-keyrow c64-key c64-key-wide c64-key-space c64-drive c64-drive-top c64-drive-title c64-diskmark c64-drive-led c64-drive-slot c64-drive-latch c64-drive-mouth c64-label c64-label-title c64-label-line c64-label-fine c64-drive-vent c64-drive-foot env-hint ck                 commodore 64 disk commands                                                disk commands                                                                                        search the disk directory                                                                        commodore 64 with 1702 monitor                                                    commodore 64 basic screen                                disk directory                                                open the store        commodore 64 breadbin case                                                                                                                                                                                                                                                                    commodore 1541 disk drive                                                                                               ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-c64",
+        "c64-room",
+        "c64-room-glow",
+        "c64-menu",
+        "c64-menu-head",
+        "c64-menu-brand",
+        "c64-brandmark",
+        "c64-wordmark",
+        "c64-menu-kicker",
+        "c64-menu-model",
+        "c64-menu-nav",
+        "c64-menu-btn",
+        "is-on",
+        "c64-icon",
+        "c64-menu-copy",
+        "env-search",
+        "c64-menu-search",
+        "c64-menu-foot",
+        "c64-power",
+        "c64-led",
+        "c64-menu-state",
+        "c64-menu-fine",
+        "c64-stage",
+        "c64-hardware",
+        "c64-computer",
+        "c64-monitor",
+        "c64-monitor-top",
+        "c64-monitor-brand",
+        "c64-brandname",
+        "c64-monitor-model",
+        "c64-crt",
+        "c64-screen",
+        "c64-boot",
+        "c64-boot-line",
+        "c64-cmd",
+        "c64-cmd-dim",
+        "c64-dirhead",
+        "c64-list",
+        "c64-row",
+        "c64-row-empty",
+        "c64-empty-message",
+        "c64-empty-free",
+        "c64-ready",
+        "c64-cursor",
+        "c64-scanline",
+        "c64-monitor-foot",
+        "c64-monitor-power",
+        "c64-monitor-name",
+        "c64-status-side",
+        "env-store",
+        "env-clock",
+        "c64-breadbin",
+        "c64-case-top",
+        "c64-case-brand",
+        "c64-case-note",
+        "c64-keyboard",
+        "c64-keyrow",
+        "c64-key",
+        "c64-key-wide",
+        "c64-key-space",
+        "c64-drive",
+        "c64-drive-top",
+        "c64-drive-title",
+        "c64-diskmark",
+        "c64-drive-led",
+        "c64-drive-slot",
+        "c64-drive-latch",
+        "c64-drive-mouth",
+        "c64-label",
+        "c64-label-title",
+        "c64-label-line",
+        "c64-label-fine",
+        "c64-drive-vent",
+        "c64-drive-foot",
+        "env-hint",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"Courier New\", monospace",
+            "count": 69
+          },
+          {
+            "family": "\"C64 Pixel\", \"Courier New\", monospace",
+            "count": 16
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"C64 Pixel\"",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          6.5,
+          8,
+          8.5,
+          9,
+          9.5,
+          10,
+          10.5,
+          11,
+          11.5,
+          12,
+          12.5,
+          13,
+          18
+        ],
+        "weights": [
+          "900",
+          "700",
+          "400"
+        ],
+        "italicCount": 0,
+        "uppercaseCount": 37,
+        "letterSpacingCount": 38,
+        "textShadowCount": 10
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#c9d2ff",
+            "count": 99
+          },
+          {
+            "hex": "#c8c5bb",
+            "count": 48
+          },
+          {
+            "hex": "#3a3730",
+            "count": 48
+          },
+          {
+            "hex": "#e0dcd2",
+            "count": 48
+          },
+          {
+            "hex": "#3e3b34",
+            "count": 40
+          },
+          {
+            "hex": "#f2f2f2",
+            "count": 30
+          },
+          {
+            "hex": "#1c1860",
+            "count": 19
+          },
+          {
+            "hex": "#4a4740",
+            "count": 16
+          },
+          {
+            "hex": "#2a2833",
+            "count": 6
+          },
+          {
+            "hex": "#7b8cff",
+            "count": 4
+          },
+          {
+            "hex": "#9a978f",
+            "count": 4
+          },
+          {
+            "hex": "#b8c4ff",
+            "count": 4
+          },
+          {
+            "hex": "#45423b",
+            "count": 4
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#2a2680",
+            "count": 2
+          },
+          {
+            "hex": "#20202a",
+            "count": 2
+          },
+          {
+            "hex": "#56566c",
+            "count": 2
+          },
+          {
+            "hex": "#ff6257",
+            "count": 2
+          },
+          {
+            "hex": "#54120f",
+            "count": 2
+          },
+          {
+            "hex": "#d6d2c8",
+            "count": 2
+          }
+        ],
+        "distinctBackgrounds": 55
+      },
+      "signals": {
+        "gradients": 74,
+        "radialGradients": 6,
+        "textures": 6,
+        "shadows": 13,
+        "coloredShadows": 4,
+        "backdropFilters": 0,
+        "filters": 3,
+        "blendModes": 2,
+        "borders": 69,
+        "radii": 66,
+        "roundedLarge": 3,
+        "transforms": 1,
+        "perspective": 2,
+        "zIndex": 16,
+        "pseudoLayers": 4,
+        "svgCount": 7,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 18,
+        "logoMarks": 9,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": true,
+        "horizontalBar": false,
+        "gridLike": false,
+        "horizontalRow": false,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": false,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": false,
+        "tabsLike": false,
+        "tileRowLike": false,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 231,
+        "transitionRules": 8,
+        "animationRules": 4,
+        "animationNames": [
+          "c64-boot-in",
+          "c64-scan-drift",
+          "c64-cursor-blink",
+          "c64-led-pulse"
+        ],
+        "keyframesUsed": 4,
+        "keyframesDeclared": 90,
+        "gradientRules": 29,
+        "backdropRules": 0,
+        "shadowRules": 22,
+        "radiusRules": 23,
+        "fontRules": 59,
+        "textShadowRules": 4,
+        "blendRules": 2,
+        "filterRules": 3,
+        "transformRules": 2,
+        "zIndexRules": 13,
+        "responsiveRules": 67,
+        "reducedMotionRules": 5,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"C64 Pixel\"",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1280,
+        "scrollHeight": 800,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "mobile_evidence": {
+      "viewport": {
+        "label": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "view": "os|0",
+      "elementCount": 251,
+      "visibleCount": 104,
+      "marksText": "commodore 64\ndisk commands\ndirectory\nload \"$\",8\nsearch\ndevice 8 · ready.\ncommodore\n\n**** commodore 64 basic v2 ****\n\n64k ram system 38911 basic bytes free\n\nload \"$\",8\n\nsearching for $\n\n0 \"game archive\"\n\n0 files on this disk\n664 blocks free.\n\nready.\n\npower\nstore\n12:00\ncommodore 1541\n\ndisk directory\n\ndevice 8 · ready.\n\n0 files on this disk\n\ntrack 18 · sector 01\n\ndirectory · 0 files tv-os console-env env-c64 c64-room c64-room-glow c64-menu c64-menu-head c64-menu-brand c64-brandmark c64-wordmark c64-menu-kicker c64-menu-nav c64-menu-btn is-on c64-icon c64-menu-copy env-search c64-menu-search c64-menu-foot c64-menu-state c64-stage c64-hardware c64-computer c64-monitor c64-monitor-top c64-monitor-brand c64-brandname c64-crt c64-screen c64-boot c64-boot-line c64-cmd c64-cmd-dim c64-dirhead c64-list c64-row c64-row-empty c64-empty-message c64-empty-free c64-ready c64-cursor c64-scanline c64-monitor-foot c64-monitor-power c64-led c64-status-side env-store env-clock c64-drive c64-drive-top c64-drive-title c64-diskmark c64-drive-led c64-drive-slot c64-drive-latch c64-drive-mouth c64-label c64-label-title c64-label-line c64-drive-vent c64-drive-foot ck                 commodore 64 disk commands                                            disk commands                                                                                search the disk directory                                                        commodore 64 with 1702 monitor                                                commodore 64 basic screen                                disk directory                                            open the store        commodore 1541 disk drive                                                                                       ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-c64",
+        "c64-room",
+        "c64-room-glow",
+        "c64-menu",
+        "c64-menu-head",
+        "c64-menu-brand",
+        "c64-brandmark",
+        "c64-wordmark",
+        "c64-menu-kicker",
+        "c64-menu-nav",
+        "c64-menu-btn",
+        "is-on",
+        "c64-icon",
+        "c64-menu-copy",
+        "env-search",
+        "c64-menu-search",
+        "c64-menu-foot",
+        "c64-menu-state",
+        "c64-stage",
+        "c64-hardware",
+        "c64-computer",
+        "c64-monitor",
+        "c64-monitor-top",
+        "c64-monitor-brand",
+        "c64-brandname",
+        "c64-crt",
+        "c64-screen",
+        "c64-boot",
+        "c64-boot-line",
+        "c64-cmd",
+        "c64-cmd-dim",
+        "c64-dirhead",
+        "c64-list",
+        "c64-row",
+        "c64-row-empty",
+        "c64-empty-message",
+        "c64-empty-free",
+        "c64-ready",
+        "c64-cursor",
+        "c64-scanline",
+        "c64-monitor-foot",
+        "c64-monitor-power",
+        "c64-led",
+        "c64-status-side",
+        "env-store",
+        "env-clock",
+        "c64-drive",
+        "c64-drive-top",
+        "c64-drive-title",
+        "c64-diskmark",
+        "c64-drive-led",
+        "c64-drive-slot",
+        "c64-drive-latch",
+        "c64-drive-mouth",
+        "c64-label",
+        "c64-label-title",
+        "c64-label-line",
+        "c64-drive-vent",
+        "c64-drive-foot",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"C64 Pixel\", \"Courier New\", monospace",
+            "count": 15
+          },
+          {
+            "family": "\"Courier New\", monospace",
+            "count": 10
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"C64 Pixel\"",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          8,
+          9,
+          9.5,
+          10,
+          10.5,
+          11,
+          13,
+          15
+        ],
+        "weights": [
+          "900",
+          "700",
+          "400"
+        ],
+        "italicCount": 0,
+        "uppercaseCount": 25,
+        "letterSpacingCount": 25,
+        "textShadowCount": 10
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#c9d2ff",
+            "count": 84
+          },
+          {
+            "hex": "#f2f2f2",
+            "count": 30
+          },
+          {
+            "hex": "#3e3b34",
+            "count": 20
+          },
+          {
+            "hex": "#1c1860",
+            "count": 19
+          },
+          {
+            "hex": "#4a4740",
+            "count": 14
+          },
+          {
+            "hex": "#2a2833",
+            "count": 6
+          },
+          {
+            "hex": "#7b8cff",
+            "count": 4
+          },
+          {
+            "hex": "#45423b",
+            "count": 4
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#20202a",
+            "count": 2
+          },
+          {
+            "hex": "#56566c",
+            "count": 2
+          },
+          {
+            "hex": "#d6d2c8",
+            "count": 2
+          },
+          {
+            "hex": "#ffffff",
+            "count": 2
+          },
+          {
+            "hex": "#aebaff",
+            "count": 2
+          },
+          {
+            "hex": "#b9c4ff",
+            "count": 2
+          },
+          {
+            "hex": "#a9a69d",
+            "count": 2
+          },
+          {
+            "hex": "#1e1c28",
+            "count": 2
+          },
+          {
+            "hex": "#4a473f",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#12121a",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 42
+      },
+      "signals": {
+        "gradients": 23,
+        "radialGradients": 5,
+        "textures": 5,
+        "shadows": 10,
+        "coloredShadows": 3,
+        "backdropFilters": 0,
+        "filters": 3,
+        "blendModes": 2,
+        "borders": 18,
+        "radii": 15,
+        "roundedLarge": 2,
+        "transforms": 1,
+        "perspective": 2,
+        "zIndex": 14,
+        "pseudoLayers": 4,
+        "svgCount": 7,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 14,
+        "logoMarks": 6,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": false,
+        "horizontalBar": true,
+        "gridLike": false,
+        "horizontalRow": true,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": false,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": false,
+        "tabsLike": false,
+        "tileRowLike": false,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 192,
+        "transitionRules": 8,
+        "animationRules": 4,
+        "animationNames": [
+          "c64-boot-in",
+          "c64-scan-drift",
+          "c64-cursor-blink",
+          "c64-led-pulse"
+        ],
+        "keyframesUsed": 4,
+        "keyframesDeclared": 90,
+        "gradientRules": 29,
+        "backdropRules": 0,
+        "shadowRules": 13,
+        "radiusRules": 23,
+        "fontRules": 50,
+        "textShadowRules": 3,
+        "blendRules": 2,
+        "filterRules": 3,
+        "transformRules": 2,
+        "zIndexRules": 11,
+        "responsiveRules": 56,
+        "reducedMotionRules": 5,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"C64 Pixel\"",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 844,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "desktop_errors": [],
+    "mobile_errors": []
+  },
+  "reference_drift": {
+    "desktop": {
+      "status": "layout_drift",
+      "difference_score": 85.7072,
+      "layout_score": 8.0646,
+      "color_score": 77.6427,
+      "layout_pixels": 82581,
+      "color_pixels": 795061
+    },
+    "mobile": {
+      "status": "layout_drift",
+      "difference_score": 92.843,
+      "layout_score": 13.9902,
+      "color_score": 78.8528,
+      "layout_pixels": 46050,
+      "color_pixels": 259552
+    },
+    "before_after_similarity": 0.3251
+  },
+  "interactions": {
+    "desktop": {
+      "console": "c64",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "brandAndScreen": true,
+        "sideMenu": true,
+        "buttonsLabelled": true,
+        "directoryCommand": true,
+        "loadFlow": true,
+        "keyboardFKeys": true,
+        "searchOverlay": true,
+        "reducedMotion": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "DIRECTORY\nF1 · LIST",
+          "width": 192,
+          "height": 56,
+          "left": 44,
+          "right": 236
+        },
+        {
+          "label": "LOAD \"$\",8\nF3 · LOAD",
+          "width": 192,
+          "height": 56,
+          "left": 44,
+          "right": 236
+        },
+        {
+          "label": "Search the disk directory",
+          "width": 192,
+          "height": 56,
+          "left": 44,
+          "right": 236
+        },
+        {
+          "label": "Open the store",
+          "width": 60,
+          "height": 32,
+          "left": 752.7,
+          "right": 812.7
+        }
+      ],
+      "layout": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "directory": true,
+        "load": true,
+        "keyboardFKeys": true,
+        "searchOverlay": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-20T23:10:39.896Z"
+    },
+    "mobile": {
+      "console": "c64",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "brandAndScreen": true,
+        "sideMenu": true,
+        "buttonsLabelled": true,
+        "directoryCommand": true,
+        "loadFlow": true,
+        "keyboardFKeys": true,
+        "searchOverlay": true,
+        "reducedMotion": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "DIRECTORY",
+          "width": 112,
+          "height": 56,
+          "left": 21,
+          "right": 133
+        },
+        {
+          "label": "LOAD \"$\",8",
+          "width": 112,
+          "height": 56,
+          "left": 139,
+          "right": 251
+        },
+        {
+          "label": "Search the disk directory",
+          "width": 112,
+          "height": 56,
+          "left": 257,
+          "right": 369
+        },
+        {
+          "label": "Open the store",
+          "width": 60,
+          "height": 44,
+          "left": 266,
+          "right": 326
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "directory": true,
+        "load": true,
+        "keyboardFKeys": true,
+        "searchOverlay": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-20T23:10:47.697Z"
+    }
+  },
+  "targets": {
+    "aaa_at_least_8_5": true,
+    "authenticity_at_least_8_5": true,
+    "animation_at_least_8": true,
+    "lighting_at_least_8": true,
+    "material_at_least_8": true,
+    "zero_layout_overflow": true,
+    "zero_unusable_mobile_controls": true,
+    "zero_console_network_errors": true,
+    "interactions_ok": true
+  },
+  "ok": true,
+  "images": {
+    "before_desktop": "docs/console-aaa-transformation/c64/before-desktop.png",
+    "after_desktop": "docs/console-aaa-transformation/c64/after-desktop.png",
+    "before_mobile": "docs/console-aaa-transformation/c64/before-mobile.png",
+    "after_mobile": "docs/console-aaa-transformation/c64/after-mobile.png",
+    "comparison": "docs/console-aaa-transformation/c64/compare-reference-vs-after.png"
+  },
+  "changed_files": [
+    "apps/web/console-os/other/c64/c64.js",
+    "apps/web/console-os/historic-homes-2.css",
+    "tests/console-benchmark/capture.js",
+    "tests/console-transformation/package.json",
+    "tests/console-transformation/playwright.config.js",
+    "tests/console-transformation/c64.spec.js",
+    "tests/console-transformation/run-c64.js",
+    ".github/workflows/console-aaa-transformation.yml",
+    "docs/console-aaa-transformation/c64/REPORT.md",
+    "docs/console-aaa-transformation/c64/scores.json",
+    "docs/console-aaa-transformation/c64/before-desktop.png",
+    "docs/console-aaa-transformation/c64/after-desktop.png",
+    "docs/console-aaa-transformation/c64/before-mobile.png",
+    "docs/console-aaa-transformation/c64/after-mobile.png",
+    "docs/console-aaa-transformation/c64/compare-reference-vs-after.png",
+    "docs/console-aaa-transformation/c64/test-results/desktop.json",
+    "docs/console-aaa-transformation/c64/test-results/mobile.json"
+  ]
+}

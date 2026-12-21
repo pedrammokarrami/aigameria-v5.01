@@ -290,3 +290,175 @@
     width: 112px;
   }
 }
+
+
+/* ========================================================== Phase 6 PC Engine */
+
+.env-pcengine {
+  --hu-white: #f2efe8; --hu-shell: #e6e2d8; --hu-grey: #b8b4aa; --hu-grey-dark: #6e6a62; --hu-orange: #ff7a00; --hu-orange-bright: #ff9a2e; --hu-black: #141418; --hu-screen: #101014; --hu-muted: #6a6660;
+  background-color: #141418;
+  background-image: radial-gradient(58% 50% at 82% 12%, rgba(255, 122, 0, 0.2) 0%, rgba(255, 122, 0, 0) 62%), radial-gradient(55% 55% at 12% 84%, rgba(184, 180, 170, 0.16) 0%, rgba(184, 180, 170, 0) 68%), linear-gradient(180deg, #232227 0%, #141418 50%, #1c1b20 100%);
+  color: #141418;
+  font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(20, 20, 24, 0.96); --ck-panel: linear-gradient(170deg, #ffffff, #dcd8ce); --ck-line: var(--hu-orange); --ck-accent: var(--hu-orange); --ck-accent-ink: #141418; --ck-ink: #141418; --ck-muted: #5c5852; --ck-radius: 3px; --ck-font: "Helvetica Neue", Arial, sans-serif; --ck-title-font: "Arial Black", Impact, "Helvetica Neue", sans-serif; --ck-shadow: 0 24px 46px rgba(0, 0, 0, 0.7);
+}
+
+.env-pcengine, .env-pcengine *, .env-pcengine *::before, .env-pcengine *::after { box-sizing: border-box; }
+
+.env-pcengine .hu-room { position: relative; isolation: isolate; width: 100%; height: 100%; padding: 18px 20px 28px; overflow: hidden; background-color: #17161a; background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 1px, rgba(0, 0, 0, 0) 1px 5px); }
+
+.env-pcengine .hu-room::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(90% 75% at 52% 45%, rgba(4, 4, 8, 0) 44%, rgba(4, 4, 8, 0.6) 100%); }
+
+.env-pcengine .hu-grid { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; background-color: transparent; background-image: repeating-linear-gradient(0deg, rgba(255, 122, 0, 0.08) 0 1px, rgba(0, 0, 0, 0) 1px 36px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0) 1px 54px); animation: hu-grid-drift 9s steps(18, end) infinite; }
+
+.env-pcengine .hu-ambient-glow { position: absolute; top: -16%; left: 24%; z-index: 0; display: block; width: 56%; height: 46%; pointer-events: none; background-image: radial-gradient(52% 54% at 50% 48%, rgba(255, 122, 0, 0.24) 0%, rgba(255, 122, 0, 0.05) 44%, rgba(255, 122, 0, 0) 72%), radial-gradient(40% 44% at 76% 70%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%); filter: blur(2px); mix-blend-mode: screen; }
+
+.env-pcengine .hu-shell { position: relative; z-index: 2; display: grid; grid-template-columns: 204px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top top" "menu main"; gap: 10px 12px; width: 100%; height: 100%; padding: 12px 14px; overflow: hidden; border: 2px solid var(--hu-black); border-top-color: #ffffff; border-bottom-color: #8a867c; border-radius: 8px; background-color: #e8e8e8; background-image: linear-gradient(170deg, #f6f6f6 0%, #e2e2e2 46%, #cfcfcf 100%); box-shadow: 0 24px 44px rgba(0, 0, 0, 0.55); }
+
+.env-pcengine .hu-top-strip { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 8px 10px; border-bottom: 3px solid var(--hu-orange); background-color: #ffffff; background-image: linear-gradient(180deg, #ffffff 0%, #efefef 100%); }
+
+.env-pcengine .hu-brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; color: var(--hu-black); }
+
+.env-pcengine .hu-mark { flex: none; fill: currentColor; color: var(--hu-orange); }
+
+.env-pcengine .hu-wordmark { display: block; font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; color: var(--hu-black); }
+
+.env-pcengine .hu-brand small { display: block; margin-top: 2px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #6a5a48; }
+
+.env-pcengine .hu-strip-right { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+
+.env-pcengine .hu-strip-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: #6a5a48; text-align: right; }
+
+.env-pcengine .hu-status-side { display: inline-flex; align-items: center; gap: 6px; }
+
+.env-pcengine .hu-status { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; color: #1a1000; text-align: right; overflow-wrap: anywhere; }
+
+.env-pcengine .hu-status-side .env-clock { color: var(--hu-black); font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 900; line-height: 1.2; letter-spacing: 0.04em; opacity: 1; }
+
+.env-pcengine .hu-menu { grid-area: menu; position: relative; z-index: 3; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+
+.env-pcengine .hu-menu-btn { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 58px; padding: 8px 8px; border: 2px solid var(--hu-black); border-left: 6px solid var(--hu-orange); border-radius: 3px; background-color: #f4f1ea; background-image: linear-gradient(180deg, #ffffff 0%, #e4e0d6 100%); color: var(--hu-black); font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 11px; font-weight: 700; font-style: italic; line-height: 1.25; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end), transform 0.1s ease; }
+
+.env-pcengine .hu-menu-btn:hover { background-color: #ffffff; transform: translateX(2px); }
+
+.env-pcengine .hu-menu-btn.is-on { border-color: #5a2a00; background-color: var(--hu-orange); background-image: linear-gradient(180deg, #ffb14d, #e26c00); color: #1a1000; box-shadow: 0 0 16px rgba(255, 122, 0, 0.4); }
+
+.env-pcengine .hu-menu-btn:focus-visible, .env-pcengine .hu-row:focus-visible { outline: 2px solid var(--hu-black); outline-offset: -3px; }
+
+.env-pcengine .hu-icon { flex: none; width: 20px; height: 20px; fill: currentColor; }
+
+.env-pcengine .hu-menu-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.env-pcengine .hu-menu-copy strong { font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 11px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.03em; text-transform: uppercase; color: inherit; }
+
+.env-pcengine .hu-menu-copy em { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; font-style: normal; line-height: 1.25; letter-spacing: 0.1em; text-transform: uppercase; color: #5a4a38; }
+
+.env-pcengine .hu-menu-btn.is-on .hu-menu-copy em { color: #3a2200; }
+
+.env-pcengine .hu-main { grid-area: main; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 12px; min-width: 0; min-height: 0; }
+
+.env-pcengine .hu-screen { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; padding: 14px 16px; overflow: hidden; border: 2px solid var(--hu-black); border-top-color: #4a4a52; border-bottom-color: #000000; border-radius: 4px; background-color: #0a0a0c; background-image: radial-gradient(80% 70% at 50% 28%, rgba(255, 122, 0, 0.14) 0%, rgba(10, 10, 12, 0) 64%), linear-gradient(180deg, #17171c 0%, #0e0e11 54%, #070709 100%); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(255, 122, 0, 0.16); }
+
+.env-pcengine .hu-screen > :not(.hu-scanline) { position: relative; z-index: 2; }
+
+.env-pcengine .hu-boot { margin: 0 0 4px; font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--hu-white); text-shadow: 0 0 10px rgba(255, 122, 0, 0.35); }
+
+.env-pcengine .hu-line { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11px; font-weight: 800; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: #d8d4cc; }
+
+.env-pcengine .hu-ready { display: inline-flex; align-items: center; gap: 4px; margin: 4px 0 0; font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 900; font-style: italic; line-height: 1.3; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hu-orange-bright); }
+
+.env-pcengine .hu-cursor { display: inline-block; width: 0.62em; height: 1.02em; background-color: var(--hu-orange-bright); animation: hu-blink 1s steps(2, end) infinite; }
+
+.env-pcengine .hu-scanline { position: absolute; inset: 0; z-index: 3; display: block; pointer-events: none; background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, rgba(0, 0, 0, 0) 1px 3px); mix-blend-mode: multiply; opacity: 0.55; }
+
+.env-pcengine .hu-panel { position: relative; display: flex; flex-direction: column; gap: 9px; min-width: 0; min-height: 0; padding: 11px 11px 12px; overflow: hidden; border: 2px solid var(--hu-black); border-radius: 4px; background-color: #c0c0c0; background-image: linear-gradient(180deg, #dedede 0%, #c0c0c0 60%, #a8a8a8 100%); }
+
+.env-pcengine .hu-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.env-pcengine .hu-panel-label { font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 11px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hu-black); }
+
+.env-pcengine .hu-panel-code { padding: 2px 6px; border: 1px solid var(--hu-black); border-radius: 2px; background-color: #141418; color: var(--hu-white); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; line-height: 1.2; letter-spacing: 0.1em; }
+
+.env-pcengine .hu-hucard-door { position: relative; display: block; height: 48px; overflow: hidden; border: 2px solid #2a2824; border-top-color: #0c0c0e; border-radius: 3px; background-color: #1c1b20; background-image: linear-gradient(180deg, #0e0e12 0%, #2a2a30 55%, #15151a 100%); box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.65); }
+
+.env-pcengine .hu-hucard-door::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; background-image: repeating-linear-gradient(90deg, #46443e 0 5px, #121216 5px 10px); opacity: 0.85; }
+
+.env-pcengine .hu-hucard-mouth { position: absolute; left: 16px; right: 16px; bottom: 10px; height: 3px; background-color: #08080a; }
+
+.env-pcengine .hu-hucard-tab { position: absolute; top: 12px; right: 16px; width: 46px; height: 15px; border: 1px solid #6e6a62; border-radius: 1px; background-color: #c6c2b8; background-image: linear-gradient(180deg, #dedad0, #8c887e); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+
+.env-pcengine .hu-orange-plate { display: flex; flex-direction: column; gap: 2px; padding: 9px 10px; border: 2px solid #5a2a00; border-radius: 3px; background-color: var(--hu-orange); background-image: linear-gradient(180deg, #ffb14d 0%, #ff7a00 52%, #d45c00 100%); color: #1a1000; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), 0 0 16px rgba(255, 122, 0, 0.25); }
+
+.env-pcengine .hu-orange-title { font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: #1a1000; }
+
+.env-pcengine .hu-orange-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: #3a1a00; }
+
+.env-pcengine .hu-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; scrollbar-width: none; }
+
+.env-pcengine .hu-list::-webkit-scrollbar { display: none; }
+
+.env-pcengine .hu-list li { display: block; }
+
+.env-pcengine .hu-row { display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 8px 9px; border: 1px solid #b8b4aa; border-left: 4px solid var(--hu-orange); border-radius: 2px; background-color: #f0ede5; }
+
+.env-pcengine .hu-list .hu-row { display: flex; flex-direction: column; }
+
+.env-pcengine .hu-list .hu-game { flex-direction: row; align-items: center; gap: 8px; min-height: 36px; padding: 7px 9px; border-left: 4px solid var(--hu-orange); color: var(--hu-black); font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 11px; font-weight: 800; font-style: italic; line-height: 1.25; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-pcengine .hu-list .hu-game:hover { background-color: #ffffff; }
+
+.env-pcengine .hu-list .hu-game.is-selected { background-color: var(--hu-orange); background-image: linear-gradient(180deg, #ffb14d, #e26c00); color: #1a1000; }
+
+.env-pcengine .hu-row-num { flex: none; width: 26px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5px; font-weight: 800; font-style: normal; letter-spacing: 0.04em; }
+
+.env-pcengine .hu-row-name { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+.env-pcengine .hu-row-ext { flex: none; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; font-style: normal; letter-spacing: 0.06em; }
+
+.env-pcengine .hu-empty-title { font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: var(--hu-black); }
+
+.env-pcengine .hu-empty-sub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: #5a5650; }
+
+.env-pcengine .hu-prompt { display: inline-flex; align-items: center; gap: 3px; margin-top: 2px; font-family: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif; font-size: 9.5px; font-weight: 900; font-style: italic; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; color: #b34e00; }
+
+.env-pcengine .hu-prompt .hu-cursor { display: inline-block; width: 0.62em; height: 1.02em; background-color: var(--hu-orange); }
+
+.env-pcengine .hu-panel-note { margin: auto 0 0; padding-top: 7px; border-top: 1px solid #b8b4aa; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 800; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: #5a5650; }
+
+.env-pcengine .env-store { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 44px; margin-right: 4px; padding: 4px 9px; border: 2px solid var(--hu-black); border-radius: 3px; background-color: var(--hu-orange); background-image: linear-gradient(180deg, #ffb14d, #e26c00); color: #1a1000; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end); }
+
+.env-pcengine .env-store:hover { background-color: #1a1000; color: #ffb14d; }
+
+.env-pcengine .env-hint { color: rgba(20, 20, 24, 0.66); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: none; }
+
+@keyframes hu-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes hu-grid-drift { 0% { background-position: 0 0; } 100% { background-position: 0 36px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-pcengine .hu-grid, .env-pcengine .hu-cursor { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .env-pcengine .hu-menu-btn, .env-pcengine .hu-row { transition-duration: 0.01ms !important; }
+  .env-pcengine .hu-menu-btn:hover { transform: none; }
+}
+
+@media (max-width: 700px) {
+  .env-pcengine .hu-room { padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+  .env-pcengine .hu-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top" "menu" "main"; gap: 8px; padding: 8px 9px; }
+  .env-pcengine .hu-top-strip { padding: 6px 8px; gap: 6px; flex-wrap: wrap; }
+  .env-pcengine .hu-wordmark { font-size: 16px; }
+  .env-pcengine .hu-strip-note { display: none; }
+  .env-pcengine .hu-status { font-size: 7.5px; }
+  .env-pcengine .hu-menu { flex-direction: row; gap: 5px; }
+  .env-pcengine .hu-menu-btn { flex: 1 1 0; min-width: 0; min-height: 56px; flex-direction: column; justify-content: center; gap: 3px; padding: 5px 3px; text-align: center; border-left-width: 2px; }
+  .env-pcengine .hu-menu-copy { align-items: center; gap: 0; }
+  .env-pcengine .hu-menu-copy strong { font-size: 9px; letter-spacing: 0.01em; }
+  .env-pcengine .hu-menu-copy em { display: none; }
+  .env-pcengine .hu-main { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .env-pcengine .hu-screen { padding: 10px 11px; gap: 4px; }
+  .env-pcengine .hu-boot { font-size: 17px; }
+  .env-pcengine .hu-line { font-size: 9.5px; }
+  .env-pcengine .hu-ready { font-size: 11px; }
+  .env-pcengine .hu-panel { display: none; }
+  .env-pcengine .env-store { min-height: 44px; min-width: 44px; padding: 0 8px; font-size: 8.5px; }
+  .env-pcengine .env-hint { display: none; }
+}

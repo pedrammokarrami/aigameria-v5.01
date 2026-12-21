@@ -638,3 +638,191 @@
     -webkit-line-clamp: 2;
   }
 }
+
+
+/* ============================================================ Phase 6 Steam */
+
+.env-steam {
+  --stm-black: #07090c; --stm-client: #1b2838; --stm-panel: #243447; --stm-panel-deep: #16202e; --stm-line: #2a475e; --stm-cyan: #3ad8e8; --stm-cyan-bright: #9ff4fb; --stm-white: #ffffff; --stm-ink: #c7d5e0; --stm-muted: #8f98a0; --stm-grey: #3a3d42;
+  background-color: #07090c;
+  background-image: radial-gradient(58% 50% at 84% 10%, rgba(102, 192, 244, 0.16) 0%, rgba(102, 192, 244, 0) 62%), radial-gradient(55% 55% at 12% 86%, rgba(42, 71, 94, 0.42) 0%, rgba(42, 71, 94, 0) 68%), linear-gradient(180deg, #10151d 0%, #07090c 50%, #0c1118 100%);
+  color: var(--stm-ink);
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(11, 16, 23, 0.96); --ck-panel: linear-gradient(170deg, #243447, #10161f); --ck-line: #2a475e; --ck-accent: var(--stm-cyan); --ck-accent-ink: #0b1622; --ck-ink: var(--stm-ink); --ck-muted: var(--stm-muted); --ck-radius: 3px; --ck-font: Inter, "Segoe UI", system-ui, sans-serif; --ck-title-font: Inter, "Segoe UI", system-ui, sans-serif; --ck-shadow: 0 24px 46px rgba(0, 0, 0, 0.7);
+}
+
+.env-steam, .env-steam *, .env-steam *::before, .env-steam *::after { box-sizing: border-box; }
+
+.env-steam .stm-room { position: relative; isolation: isolate; width: 100%; height: 100%; padding: 14px 16px 24px; overflow: hidden; background-color: #07090c; background-image: repeating-linear-gradient(0deg, rgba(102, 192, 244, 0.03) 0 1px, rgba(0, 0, 0, 0) 1px 5px); }
+
+.env-steam .stm-room::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(90% 75% at 52% 45%, rgba(4, 6, 10, 0) 44%, rgba(3, 5, 8, 0.64) 100%); }
+
+.env-steam .stm-grid { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; background-color: transparent; background-image: repeating-linear-gradient(0deg, rgba(102, 192, 244, 0.05) 0 1px, rgba(0, 0, 0, 0) 1px 34px), repeating-linear-gradient(90deg, rgba(42, 71, 94, 0.16) 0 1px, rgba(0, 0, 0, 0) 1px 52px); animation: stm-grid-drift 9s steps(18, end) infinite; }
+
+.env-steam .stm-ambient-glow { position: absolute; top: -14%; right: 8%; z-index: 0; display: block; width: 54%; height: 44%; pointer-events: none; background-image: radial-gradient(52% 54% at 54% 48%, rgba(102, 192, 244, 0.18) 0%, rgba(102, 192, 244, 0.04) 44%, rgba(102, 192, 244, 0) 72%), radial-gradient(40% 44% at 24% 70%, rgba(42, 71, 94, 0.32) 0%, rgba(42, 71, 94, 0) 70%); filter: blur(2px); mix-blend-mode: screen; }
+
+.env-steam .stm-frame { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 9px; width: 100%; height: 100%; min-width: 0; min-height: 0; padding: 11px 13px 12px; overflow: hidden; border: 1px solid var(--stm-line); border-top-color: #3d6a8a; border-bottom-color: #0e141c; border-radius: 5px; background-color: var(--stm-client); background-image: linear-gradient(160deg, #223246 0%, #1b2838 46%, #141d2a 100%); box-shadow: 0 24px 44px rgba(0, 0, 0, 0.6); }
+
+.env-steam .stm-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 2px 2px 9px; border-bottom: 1px solid var(--stm-line); }
+
+.env-steam .stm-brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; color: var(--stm-white); }
+
+.env-steam .stm-mark { flex: none; fill: currentColor; color: var(--stm-cyan); }
+
+.env-steam .stm-wordmark { display: block; font-family: Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stm-white); }
+
+.env-steam .stm-brand small { display: block; margin-top: 3px; font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 8px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stm-muted); }
+
+.env-steam .stm-top-side { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+
+.env-steam .stm-status { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 9px; font-weight: 600; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stm-cyan); text-align: right; overflow-wrap: anywhere; }
+
+.env-steam .stm-clock-side { display: inline-flex; align-items: center; }
+
+.env-steam .stm-clock-side .env-clock { padding: 2px 7px; border-radius: 3px; background-color: var(--stm-panel); color: #e4eef6; font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: 0.02em; opacity: 1; }
+
+.env-steam .stm-body { display: grid; grid-template-columns: 226px minmax(0, 1fr); gap: 10px; flex: 1; min-width: 0; min-height: 0; }
+
+.env-steam .stm-menu { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; padding: 9px 9px 10px; overflow: hidden; border: 1px solid var(--stm-line); border-radius: 4px; background-color: #131a24; background-image: linear-gradient(180deg, rgba(102, 192, 244, 0.08), rgba(19, 26, 36, 0) 36%), linear-gradient(160deg, #17222f 0%, #10161f 100%); box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45); }
+
+.env-steam .stm-menu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 2px 8px; border-bottom: 1px solid var(--stm-line); }
+
+.env-steam .stm-menu-title { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stm-white); }
+
+.env-steam .stm-menu-count { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 8.5px; font-weight: 600; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stm-cyan); }
+
+.env-steam .stm-side-list { display: flex; flex-direction: column; gap: 5px; min-height: 0; }
+
+.env-steam .stm-side-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border-left: 3px solid var(--stm-cyan); border-radius: 2px; background-color: var(--stm-grey); color: #f2f5f8; font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 10px; font-weight: 600; line-height: 1.3; letter-spacing: 0.05em; text-transform: uppercase; }
+
+.env-steam .stm-side-row b { flex: none; color: var(--stm-cyan-bright); font-weight: 700; }
+
+.env-steam .stm-cyan-panel { display: flex; flex-direction: column; gap: 3px; margin-top: auto; padding: 9px 10px; border: 1px solid #c8f8fc; border-radius: 3px; background-color: var(--stm-cyan); background-image: linear-gradient(180deg, #b4f6fc 0%, #18b8cc 100%); color: #06222a; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), 0 0 18px rgba(58, 216, 232, 0.3); }
+
+.env-steam .stm-cyan-title { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: #06222a; }
+
+.env-steam .stm-cyan-note { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 8.5px; font-weight: 600; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; color: #0a3540; }
+
+.env-steam .stm-menu-foot { padding-top: 7px; border-top: 1px solid var(--stm-line); }
+
+.env-steam .stm-fine { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 8px; font-weight: 600; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stm-muted); }
+
+.env-steam .stm-main { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 9px; min-width: 0; min-height: 0; }
+
+.env-steam .stm-tile-row { display: flex; flex-direction: row; align-items: stretch; gap: 8px; width: 100%; min-width: 0; padding: 2px 0; }
+
+.env-steam .stm-menu-btn { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 52px; padding: 6px 8px; border: 1px solid var(--stm-line); border-top-color: #3d6a8a; border-bottom-color: #0e141c; border-radius: 3px; background-color: var(--stm-panel); background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.24)); color: #f2f5f8; font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 600; line-height: 1.25; text-align: center; cursor: pointer; transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; }
+
+.env-steam .stm-top-btn { flex: 1 1 0; }
+
+.env-steam .stm-menu-btn:hover { border-color: #3d6a8a; background-color: #2a475e; color: #ffffff; }
+
+.env-steam .stm-menu-btn.is-on { border-color: #c8f8fc; background-color: var(--stm-cyan); background-image: linear-gradient(180deg, #b4f6fc, #16aec4); color: #06222a; }
+
+.env-steam .stm-menu-btn:focus-visible, .env-steam .stm-row:focus-visible { outline: 2px solid var(--stm-cyan-bright); outline-offset: -3px; }
+
+.env-steam .stm-icon { flex: none; width: 22px; height: 22px; }
+
+.env-steam .stm-menu-copy { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+
+.env-steam .stm-menu-copy strong { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: inherit; }
+
+.env-steam .stm-menu-copy em { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 8px; font-weight: 600; font-style: normal; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stm-muted); }
+
+.env-steam .stm-menu-btn.is-on .stm-menu-copy em { color: #12324a; }
+
+.env-steam .stm-library { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; overflow: hidden; border: 1px solid var(--stm-line); border-radius: 4px; background-color: var(--stm-panel-deep); background-image: radial-gradient(80% 70% at 20% 16%, rgba(102, 192, 244, 0.12) 0%, rgba(22, 32, 46, 0) 64%), linear-gradient(180deg, #1b2838 0%, #16202e 54%, #111822 100%); box-shadow: 0 18px 32px rgba(0, 0, 0, 0.45); animation: stm-boot-in 380ms ease both; }
+
+.env-steam .stm-library-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 3px; background-color: #ffffff; }
+
+.env-steam .stm-library-title { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: #0b1622; }
+
+.env-steam .stm-library-sort { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 8.5px; font-weight: 600; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: #0e4c5a; }
+
+.env-steam .stm-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; scrollbar-width: none; }
+
+.env-steam .stm-list::-webkit-scrollbar { display: none; }
+
+.env-steam .stm-list li { display: block; }
+
+.env-steam .stm-row { display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 9px 11px; border: 1px solid var(--stm-line); border-left: 4px solid var(--stm-cyan); border-radius: 3px; background-color: #1e2c3e; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.2)); }
+
+.env-steam .stm-list .stm-row { display: flex; flex-direction: column; }
+
+.env-steam .stm-list .stm-game { flex-direction: row; align-items: center; gap: 9px; min-height: 40px; padding: 8px 11px; color: #f2f5f8; font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 600; line-height: 1.25; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.12s ease, color 0.12s ease; }
+
+.env-steam .stm-list .stm-game:hover { background-color: #2a475e; color: #ffffff; }
+
+.env-steam .stm-list .stm-game.is-selected { background-color: var(--stm-cyan); background-image: linear-gradient(180deg, #a4e0ff, #3d9fd6); color: #0b1622; }
+
+.env-steam .stm-row-icon { display: inline-flex; flex: none; }
+
+.env-steam .stm-row-name { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+.env-steam .stm-row-ext { flex: none; font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.06em; color: var(--stm-cyan); }
+
+.env-steam .stm-empty-title { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: 0.03em; text-transform: uppercase; color: #ffffff; }
+
+.env-steam .stm-empty-sub { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 10px; font-weight: 600; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: #d0d8e0; }
+
+.env-steam .stm-prompt { display: inline-flex; align-items: center; gap: 4px; margin-top: 3px; font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 10px; font-weight: 700; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stm-cyan-bright); }
+
+.env-steam .stm-cursor { display: inline-block; width: 0.62em; height: 1.02em; background-color: var(--stm-cyan); animation: stm-blink 1s steps(2, end) infinite; }
+
+.env-steam .stm-library-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px; border-radius: 3px; background-color: #101010; }
+
+.env-steam .stm-library-note { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 8px; font-weight: 600; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: #d0d8e0; }
+
+.env-steam .stm-library-count { flex: none; font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 8.5px; font-weight: 700; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stm-cyan); }
+
+.env-steam .env-store { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 44px; margin-right: 4px; padding: 4px 9px; border: 1px solid var(--stm-line); border-radius: 3px; background-color: var(--stm-panel); background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.24)); color: #f2f5f8; font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 9px; font-weight: 600; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color 0.12s ease, color 0.12s ease; }
+
+.env-steam .env-store:hover { background-color: var(--stm-cyan); color: #0b1622; }
+
+.env-steam .env-hint { color: rgba(199, 213, 224, 0.58); font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 9px; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: none; }
+
+@keyframes stm-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes stm-grid-drift { 0% { background-position: 0 0; } 100% { background-position: 0 34px; } }
+
+@keyframes stm-boot-in { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-steam .stm-grid, .env-steam .stm-cursor, .env-steam .stm-library { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .env-steam .stm-menu-btn, .env-steam .stm-row { transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 700px) {
+  .env-steam .stm-room { padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom)); }
+  .env-steam .stm-frame { padding: 8px 9px; gap: 7px; }
+  .env-steam .stm-top { gap: 6px; flex-wrap: wrap; padding: 0 0 7px; }
+  .env-steam .stm-wordmark { font-size: 17px; }
+  .env-steam .stm-brand small { font-size: 7px; }
+  .env-steam .stm-top-side { gap: 6px; }
+  .env-steam .stm-status { font-size: 8px; }
+  .env-steam .stm-clock-side .env-clock { font-size: 11px; padding: 2px 5px; }
+  .env-steam .stm-body { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .env-steam .stm-main { order: 1; gap: 7px; }
+  .env-steam .stm-menu { order: 2; padding: 7px 8px; gap: 6px; }
+  .env-steam .stm-cyan-panel, .env-steam .stm-menu-foot { display: none; }
+  .env-steam .stm-side-list { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  .env-steam .stm-side-row { flex: 1 1 0; min-width: 0; padding: 5px 6px; font-size: 8px; }
+  .env-steam .stm-tile-row { gap: 4px; }
+  .env-steam .stm-menu-btn { min-height: 48px; flex-direction: column; gap: 2px; padding: 4px 2px; }
+  .env-steam .stm-menu-copy { align-items: center; gap: 0; }
+  .env-steam .stm-menu-copy strong { font-size: 8px; letter-spacing: 0.01em; }
+  .env-steam .stm-menu-copy em { display: none; }
+  .env-steam .stm-icon { width: 18px; height: 18px; }
+  .env-steam .stm-library { padding: 8px 9px; gap: 6px; }
+  .env-steam .stm-library-title { font-size: 13px; }
+  .env-steam .stm-library-sort { font-size: 7.5px; }
+  .env-steam .stm-empty-title { font-size: 14px; }
+  .env-steam .stm-empty-sub { font-size: 9px; }
+  .env-steam .stm-library-foot { padding: 5px 6px; }
+  .env-steam .stm-library-note { font-size: 7px; }
+  .env-steam .stm-library-count { font-size: 7.5px; }
+  .env-steam .stm-row { padding: 7px 8px; }
+  .env-steam .stm-list .stm-game { min-height: 44px; }
+  .env-steam .env-store { min-height: 44px; min-width: 44px; padding: 0 8px; font-size: 8.5px; }
+  .env-steam .env-hint { display: none; }
+}

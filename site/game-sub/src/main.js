@@ -1,0 +1,1246 @@
+/**
+ * Game Sub: one question at a time, then the live translator.
+ *
+ * The same page as petrosub, served by Aigameria itself at /game-sub/ and
+ * connected to the independent Aigameria backend: every line is translated by
+ * that service (`POST /aigameria-ai/api/v1/translate`) and spoken by its own
+ * voice (`POST /aigameria-ai/api/v1/say`), and the game list is the site's own
+ * archive (`GET /api/v1/games`). No public translation site is called here and
+ * no game or line is hard-coded.
+ *
+ * The first run is one continuous page: language, platform, connection, target
+ * language, subtitle, voice, and then "You're ready" — never a dashboard, never
+ * two questions at once. This file holds the page, the sheet and the services it
+ * calls; what each answer allows lives in ./flow.js, and the live screen and its
+ * display window live in ./subtitle/panel.js.
+ */
+import { loadGames } from './data.js';
+import { startField } from './particles.js';
+import { ICONS } from './icons.js';
+import {
+  setLang,
+  t,
+  applyTranslations,
+  langDir,
+  hasWords,
+  englishWords,
+  adoptWords,
+  restoreWords
+} from './i18n.js';
+import { installHint } from './device.js';
+import {
+  QUESTIONS,
+  PLATFORMS,
+  TARGETS,
+  normalizeSetup,
+  applyChoice,
+  options as stageOptions,
+  valueOf,
+  nextStage,
+  previousStage,
+  firstMissing,
+  isReady,
+  answered,
+  summary,
+  migrateLegacy
+} from './flow.js';
+import { displaySupport, imageSupport } from './subtitle/capture.js';
+import { describeCapabilities } from './subtitle/capabilities.js';
+import { mountLive, mountDisplay, TEXT_LANGUAGES } from './subtitle/panel.js';
+import { createMusic } from './sound.js';
+
+const KEY = 'petrosub.v3';
+const LEGACY_KEY = 'petrosub.v2';
+const SIZES = ['s', 'm', 'l'];
+const SIZE_KEY = { s: 'sizeS', m: 'sizeM', l: 'sizeL' };
+const ASK = {
+  language: 'askLanguage',
+  platform: 'askPlatform',
+  connection: 'askConnection',
+  target: 'askTarget',
+  subtitle: 'askSubtitle',
+  voice: 'askVoice'
+};
+const HINT = {
+  language: 'hintLanguage',
+  platform: 'hintPlatform',
+  connection: 'hintConnection',
+  target: 'hintTarget',
+  subtitle: 'hintSubtitle',
+  voice: 'hintVoice'
+};
+/** The Max Payne 1 style main menu: seven items, every one a real door. */
+const MENU = [
+  { action: 'start', key: 'menuStart', note: 'menuNoteStart' },
+  { action: 'share', key: 'menuShare', note: 'menuNoteShare' },
+  { action: 'shot', key: 'menuShot', note: 'menuNoteShot' },
+  { action: 'type', key: 'menuType', note: 'menuNoteType' },
+  { action: 'history', key: 'menuHistory', note: 'menuNoteHistory' },
+  { action: 'options', key: 'menuOptions', note: 'menuNoteOptions' },
+  { action: 'exit', key: 'menuExit', note: 'menuNoteExit' }
+];
+const OPTIONS_MENU = [
+  { action: 'display', key: 'optionsDisplay', note: 'optionsNoteDisplay' },
+  { action: 'settings', key: 'optionsSettings', note: 'optionsNoteSettings' },
+  { action: 'menu', key: 'optionsBack', note: 'optionsNoteBack' }
+];
+const OCR_KEY = {
+  eng: 'ocrEng',
+  jpn: 'ocrJpn',
+  kor: 'ocrKor',
+  chi_sim: 'ocrChi',
+  rus: 'ocrRus',
+  ara: 'ocrAra',
+  fas: 'ocrFas',
+  deu: 'ocrDeu',
+  fra: 'ocrFra',
+  spa: 'ocrSpa'
+};
+/** The language the OCR engine read, as a translation source. */
+const OCR_ISO = { eng: 'en', jpn: 'ja', kor: 'ko', chi_sim: 'zh', rus: 'ru', ara: 'ar', fas: 'fa', deu: 'de', fra: 'fr', spa: 'es' };
+/* The independent Aigameria backend: same-origin on the site itself, and the
+   site's own address anywhere else (a host page may also name one first). */
+const SITE_ORIGIN = 'https://aigameria.com';
+const SUBTITLE_API = '/aigameria-ai/api/v1';
+
+const PREF_DEFAULTS = {
+  ocr: 'eng',
+  size: 'm',
+  game: '',
+  volume: 0.5,
+  sound: true
+};
+/* The games the server's own archive holds; filled by loadGameList(), never
+   written in this file. `ready` is false until the server has answered. */
+let GAMES = [];
+let gamesState = { ready: false, error: null, total: 0 };
+
+const $ = (id) => document.getElementById(id);
+const esc = (value) =>
+  String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
+
+/**
+ * What this device really gives, read again at every decision so a phone that
+ * goes offline or a browser without screen capture is told the truth at once.
+ */
+function env() {
+  return {
+    displayMedia: displaySupport().ok,
+    images: imageSupport().ok,
+    broadcast: typeof BroadcastChannel === 'function',
+    // The Aigameria backend speaks any target language when it is reachable;
+    // with no network only a voice installed on this device can.
+    speech: navigator.onLine !== false || hasVoice(),
+    online: navigator.onLine !== false
+  };
+}
+
+function hasVoice() {
+  if (!('speechSynthesis' in window)) return false;
+  const target = state.setup.target || 'fa';
+  return speechSynthesis
+    .getVoices()
+    .some((voice) => voice.lang && voice.lang.toLowerCase().startsWith(target));
+}
+
+/** Reads what the previous build stored, so nobody answers the same question twice. */
+function readStored() {
+  let fresh = null;
+  try {
+    fresh = JSON.parse(localStorage.getItem(KEY) || 'null');
+  } catch (error) {
+    fresh = null;
+  }
+  if (fresh && typeof fresh === 'object') {
+    return {
+      setup: normalizeSetup(fresh.setup || {}, env()),
+      prefs: {
+        ...PREF_DEFAULTS,
+        ...(fresh.prefs || {}),
+        ocr: pick(fresh.prefs?.ocr, TEXT_LANGUAGES.map((l) => l.id), PREF_DEFAULTS.ocr),
+        size: pick(fresh.prefs?.size, SIZES, PREF_DEFAULTS.size)
+      }
+    };
+  }
+  let old = null;
+  try {
+    old = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null');
+  } catch (error) {
+    old = null;
+  }
+  if (!old || typeof old !== 'object') return null;
+  return {
+    setup: migrateLegacy(old, env()) || normalizeSetup({}, env()),
+    prefs: {
+      ocr: 'eng',
+      size: pick(old.aaSize, SIZES, PREF_DEFAULTS.size),
+      game: typeof old.game === 'string' ? old.game : '',
+      volume: PREF_DEFAULTS.volume,
+      sound: false
+    }
+  };
+}
+
+// The live setup starts from the defaults, then takes what was stored, so every
+// function below can read it while the page is being built.
+const state = {
+  setup: normalizeSetup(
+    { target: 'fa' },
+    { displayMedia: true, images: true, broadcast: true, speech: false, online: true }
+  ),
+  prefs: { ...PREF_DEFAULTS }
+};
+const stored = readStored();
+if (stored) {
+  state.setup = stored.setup;
+  state.prefs = stored.prefs;
+}
+
+const ui = {
+  stage: 'menu',
+  query: '',
+  run: 0,
+  ending: false,
+  focus: null,
+  pending: null
+};
+const music = createMusic();
+let live = null;
+
+function persist() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ setup: state.setup, prefs: state.prefs }));
+  } catch (error) {
+    /* blocked storage: this visit keeps its own setup */
+  }
+}
+
+/* ---------- the sheet: one surface for settings, history and the code ---------- */
+
+const sheet = {
+  open({ title, html, after }) {
+    $('sheet-title').textContent = title;
+    $('sheet-body').innerHTML = html;
+    ui.focus = document.activeElement;
+    $('sheet').hidden = false;
+    document.body.classList.add('sheet-open');
+    $('sheet-close').focus();
+    if (after) after($('sheet-body'));
+  },
+  close() {
+    if ($('sheet').hidden) return;
+    $('sheet').hidden = true;
+    document.body.classList.remove('sheet-open');
+    if (ui.focus && ui.focus.focus) ui.focus.focus();
+    ui.focus = null;
+  },
+  isOpen: () => !$('sheet').hidden
+};
+
+/* ---------- the page ---------- */
+
+function filteredOptions(stage) {
+  const query = ui.query.trim().toLowerCase();
+  const rows = stageOptions(stage, state.setup, env());
+  if (!query) return rows;
+  return rows.filter((option) => (option.name || t(option.key)).toLowerCase().includes(query));
+}
+
+function optionHtml(stage, option, value) {
+  const label = option.name || t(option.key);
+  const note = option.noteKey ? t(option.noteKey) : '';
+  const tag =
+    option.status === 'works'
+      ? ''
+      : `<span class="tag">${esc(t(option.status === 'setup' ? 'stateSetup' : 'stateUnavailable'))}</span>`;
+  return `<button type="button" class="option" role="radio" aria-checked="${option.id === value ? 'true' : 'false'}" data-choice="${stage}:${esc(option.id)}" data-status="${esc(option.status)}"${option.selectable ? '' : ' aria-disabled="true" disabled'}>
+    <span class="label">
+      <span class="name">${esc(label)}</span>
+      ${note ? `<span class="note">${esc(note)}</span>` : ''}
+    </span>
+    ${tag}
+  </button>`;
+}
+
+/**
+ * A PlayStation gets a guide, because only a PlayStation has the second account:
+ * Remote Play takes the controller when the main account signs in, and a second
+ * account watches the picture instead. The guide is words a person follows, not a
+ * sign-in this page cannot do.
+ */
+function guideButton() {
+  const platform = PLATFORMS.find((option) => option.id === state.setup.platform);
+  if (platform?.family !== 'console') return '';
+  if (platform.id !== 'ps5' && platform.id !== 'ps4') return '';
+  return ` <button type="button" id="stage-guide" class="guide-open" data-sheet-keep>${esc(
+    t('guideOpen')
+  )}</button>`;
+}
+
+/** The second-account steps, in the order Sony's own app takes them. */
+function guideHtml() {
+  const steps = [1, 2, 3, 4]
+    .map((n) => `<li><span class="guide-n">${n}</span><p>${esc(t(`guideStep${n}`))}</p></li>`)
+    .join('');
+  return `<p class="note">${esc(t('guideLead'))}</p>
+    <ol class="guide">${steps}</ol>
+    <p class="note">${esc(t('guideSafe'))}</p>`;
+}
+
+function optionsHtml(stage) {
+  const rows = filteredOptions(stage);
+  const value = valueOf(stage, state.setup);
+  if (!rows.length) return '';
+  if (stage !== 'connection') {
+    return `<div class="options" role="radiogroup" aria-labelledby="stage-title">${rows
+      .map((option) => optionHtml(stage, option, value))
+      .join('')}</div>`;
+  }
+  const works = rows.filter((option) => option.selectable);
+  const rest = rows.filter((option) => !option.selectable);
+  const list = (group) =>
+    `<div class="options" role="radiogroup" aria-labelledby="stage-title">${group
+      .map((option) => optionHtml(stage, option, value))
+      .join('')}</div>`;
+  return `${works.length ? `<p class="group-head">${esc(t('groupWorks'))}</p>${list(works)}` : ''}
+    ${
+      rest.length
+        ? `<p class="group-head">${esc(t('groupUnavailable'))}${guideButton()}</p>${list(rest)}`
+        : ''
+    }`;
+}
+
+function stageHtml(stage) {
+  if (stage === 'menu') return menuHtml();
+  if (stage === 'options') return optionsMenuHtml();
+  if (stage === 'ready') return readyHtml();
+  const index = QUESTIONS.indexOf(stage) + 1;
+  const search =
+    stage === 'language' || stage === 'target'
+      ? `<input id="stage-search" class="search" type="search" autocomplete="off" spellcheck="false" value="${esc(ui.query)}" placeholder="${esc(t('searchPh'))}" aria-label="${esc(t('searchPh'))}" />`
+      : '';
+  const hint =
+    stage === 'language' ? `${t('hintLanguage')} ${t('languageNote')}` : t(HINT[stage]);
+  const back =
+    stage === 'language'
+      ? `<button type="button" id="stage-menu" class="btn ghost">${esc(t('mainMenu'))}</button>`
+      : `<button type="button" id="stage-back" class="btn ghost">${esc(t('back'))}</button>`;
+  const ahead = valueOf(stage, state.setup)
+    ? `<button type="button" id="stage-continue" class="btn primary">${esc(t('continue'))}</button>`
+    : '';
+  const empty = filteredOptions(stage).length ? 'hidden' : '';
+  return `<div class="stage__main">
+      <div class="stage__ask">
+        <p class="eyebrow">${esc(t('stepOf', { n: index, total: QUESTIONS.length }))}</p>
+        <h1 class="question" id="stage-title">${esc(t(ASK[stage]))}</h1>
+        <p class="hint" id="stage-hint">${esc(hint)}</p>
+      </div>
+      <div class="stage__body">
+        ${search}
+        <div id="stage-options">${optionsHtml(stage)}</div>
+        <p class="empty" id="stage-empty" ${empty}>${esc(t('searchEmpty'))}</p>
+      </div>
+    </div>
+    <div class="stage__foot">${back}${ahead}</div>`;
+}
+
+function readyHtml() {
+  const rows = summary(state.setup, env());
+  const row = (label, option) =>
+    option
+      ? `<div><dt>${esc(t(label))}</dt><dd>${esc(option.name || t(option.key))}${
+          option.noteKey ? `<small>${esc(t(option.noteKey))}</small>` : ''
+        }</dd></div>`
+      : '';
+  const game = GAMES.find((item) => item.id === state.prefs.game);
+  // An iPhone has no install button: Safari's Share sheet is the only way in.
+  const install = installHint();
+  return `<div class="stage__main">
+      <div class="stage__ask">
+        <p class="eyebrow">${esc(t('eyebrowReady'))}</p>
+        <h1 class="question" id="stage-title">${esc(t('readyTitle'))}</h1>
+        <p class="hint" id="stage-hint">${esc(t('readyHint'))}</p>
+      </div>
+      <dl class="summary" id="stage-summary">
+        ${row('summaryPlatform', rows.platform)}
+        ${row('summaryConnection', rows.connection)}
+        ${row('summaryTarget', rows.target)}
+        ${row('summarySubtitle', rows.subtitle)}
+        ${row('summaryVoice', rows.voice)}
+        ${game ? `<div><dt>${esc(t('setGame'))}</dt><dd>${esc(game.title)}</dd></div>` : ''}
+      </dl>
+      ${install ? `<p class="install" id="install-note">${esc(t(install))}</p>` : ''}
+      ${
+        state.setup.lang !== 'en' && !hasWords(state.setup.lang)
+          ? `<p class="note" id="ui-fallback">${esc(t('langFallback'))}</p>`
+          : ''
+      }
+    </div>
+    <div class="stage__foot">
+      <button type="button" id="stage-edit" class="btn ghost">${esc(t('editSetup'))}</button>
+      <button type="button" id="stage-start" class="btn primary">${esc(t('startTranslating'))}</button>
+    </div>`;
+}
+
+function paintRail() {
+  if (!QUESTIONS.includes(ui.stage) && ui.stage !== 'ready') {
+    $('stage-rail').innerHTML = '';
+    return;
+  }
+  const done = answered(state.setup, env());
+  const current = QUESTIONS.indexOf(ui.stage);
+  $('stage-rail').innerHTML = QUESTIONS.map(
+    (stage, index) =>
+      `<li data-done="${index < done || ui.stage === 'ready'}" data-current="${
+        ui.stage !== 'ready' && index === current
+      }"></li>`
+  ).join('');
+}
+
+function paintSound() {
+  const on = state.prefs.sound;
+  const button = $('sound');
+  if (!button) return;
+  button.setAttribute('aria-pressed', on ? 'true' : 'false');
+  button.setAttribute('aria-label', t(on ? 'soundOn' : 'soundOff'));
+  button.querySelector('.icon').innerHTML = ICONS[on ? 'sound' : 'mute'];
+  const name = button.querySelector('.music-name');
+  if (name) name.textContent = t(on ? 'soundOn' : 'soundOff');
+  const volume = $('volume');
+  if (volume && Number(volume.value) !== state.prefs.volume) volume.value = String(state.prefs.volume);
+}
+
+/** One menu item is selected at a time: hover, focus and the arrow keys. */
+function selectMenuItem(item, { cue = true } = {}) {
+  const menu = item && item.closest ? item.closest('.menu') : null;
+  if (!menu) return;
+  const items = Array.from(menu.querySelectorAll('.menu-item'));
+  const changed = !item.classList.contains('is-selected');
+  items.forEach((one) => {
+    const on = one === item;
+    one.classList.toggle('is-selected', on);
+    one.setAttribute('aria-current', on ? 'true' : 'false');
+  });
+  const note = $('menu-note');
+  if (note) note.textContent = t(item.dataset.noteKey || '');
+  if (changed && cue) music.cue('move');
+}
+
+function menuButton(item) {
+  return `<button type="button" class="menu-item" role="menuitem" data-action="${item.action}" data-note-key="${item.note}">${esc(t(item.key))}</button>`;
+}
+
+function menuHtml() {
+  const first = MENU[0];
+  return `<div class="menu-screen">
+      <nav class="menu" id="menu" role="menu" aria-label="PETROSUB">
+        ${MENU.map((item, index) => menuButton(item).replace('class="menu-item"', index === 0 ? 'class="menu-item is-selected" aria-current="true"' : 'class="menu-item"')).join('\n        ')}
+      </nav>
+      <p class="menu-note" id="menu-note" aria-live="polite">${esc(t(first.note))}</p>
+    </div>`;
+}
+
+function optionsMenuHtml() {
+  return `<div class="menu-screen">
+      <nav class="menu" id="options-menu" role="menu" aria-label="${esc(t('menuOptions'))}">
+        ${OPTIONS_MENU.map((item) => menuButton(item)).join('\n        ')}
+      </nav>
+      <p class="menu-note" id="menu-note" aria-live="polite">${esc(t('optionsNoteBack'))}</p>
+    </div>`;
+}
+
+/** Every menu item is a real door: nothing here is decoration. */
+function menuAction(action) {
+  if (action === 'start') {
+    music.cue('select');
+    if (isReady(state.setup, env())) {
+      ui.pending = null;
+      startLive();
+    } else {
+      ui.pending = null;
+      go(resumeStage());
+    }
+    return;
+  }
+  if (action === 'share' || action === 'shot' || action === 'history' || action === 'display') {
+    music.cue('select');
+    if (!isReady(state.setup, env())) {
+      ui.pending = action;
+      go(resumeStage());
+      return;
+    }
+    ui.pending = null;
+    startLive(action);
+    return;
+  }
+  if (action === 'type') {
+    music.cue('select');
+    if (!isReady(state.setup, env())) {
+      ui.pending = 'type';
+      go(resumeStage());
+      return;
+    }
+    ui.pending = null;
+    startLive('type');
+    return;
+  }
+  if (action === 'options') {
+    music.cue('select');
+    go('options');
+    return;
+  }
+  if (action === 'settings') {
+    music.cue('select');
+    openSettings();
+    return;
+  }
+  if (action === 'menu') {
+    music.cue('back');
+    go('menu');
+    return;
+  }
+  if (action === 'exit') {
+    music.cue('back');
+    window.location.href = '/';
+  }
+}
+
+function applyLogos(root = document) {
+  root.querySelectorAll('[data-logo]').forEach((node) => {
+    node.innerHTML = ICONS[node.dataset.logo] || '';
+  });
+}
+
+function paint() {
+  const root = $('stage');
+  setLang(state.setup.lang);
+  const wizard = QUESTIONS.includes(ui.stage) || ui.stage === 'ready';
+  document.body.dataset.screen = wizard ? 'setup' : ui.stage;
+  root.dataset.anim = 'in';
+  root.innerHTML = stageHtml(ui.stage);
+  document.documentElement.lang = state.setup.lang;
+  document.documentElement.dir = langDir(state.setup.lang);
+  applyTranslations(document);
+  paintRail();
+  applyLogos();
+  paintSound();
+}
+
+/** One stage leaves upward, the next arrives from below; reduced motion skips it. */
+function go(stage) {
+  if (!['menu', 'options', 'ready'].includes(stage) && !QUESTIONS.includes(stage)) return;
+  if (stage === 'menu') ui.pending = null;
+  if (stage === ui.stage && !['menu', 'ready'].includes(stage)) {
+    paint();
+    return;
+  }
+  ui.stage = stage;
+  ui.query = '';
+  ui.run += 1;
+  const run = ui.run;
+  if (reduceMotion()) {
+    paint();
+    return;
+  }
+  $('stage').dataset.anim = 'out';
+  setTimeout(() => {
+    if (run === ui.run) paint();
+  }, 150);
+}
+
+async function choose(stage, id) {
+  const option = stageOptions(stage, state.setup, env()).find((row) => row.id === id);
+  if (!option || !option.selectable) return;
+  state.setup = applyChoice(state.setup, stage, id, env());
+  if (stage === 'language') setLang(state.setup.lang);
+  persist();
+  ui.query = '';
+  // The choice is confirmed where it was made, then the next question arrives.
+  $('stage-options').innerHTML = optionsHtml(stage);
+  $('stage-empty').hidden = Boolean(filteredOptions(stage).length);
+  if (stage === 'language') {
+    document.documentElement.lang = state.setup.lang;
+    document.documentElement.dir = langDir(state.setup.lang);
+    applyTranslations(document);
+    $('stage-title').textContent = t(ASK[stage]);
+    $('stage-hint').textContent = `${t('hintLanguage')} ${t('languageNote')}`;
+  }
+  if (stage === 'target') {
+    $('stage-search').placeholder = t('searchPh');
+  }
+  // The sound label follows the interface language, so it is painted last.
+  paintSound();
+  // A language whose interface words are not written here is translated from
+  // English by the Aigameria backend before the next question arrives; when
+  // the backend does not answer, the ready screen says the interface is English.
+  if (stage === 'language' && !hasWords(state.setup.lang)) {
+    const wanted = state.setup.lang;
+    $('stage-hint').textContent = t('langBusy');
+    await loadInterface(wanted);
+    if (state.setup.lang !== wanted) return;
+  }
+  setTimeout(() => {
+    if (ui.stage === stage) go(nextStage(stage));
+  }, reduceMotion() ? 0 : 280);
+}
+
+function resumeStage() {
+  if (!stored) return 'language';
+  if (isReady(state.setup, env())) return 'ready';
+  const missing = firstMissing(state.setup, env());
+  return missing === 'language' ? 'platform' : missing;
+}
+
+/* ---------- live ---------- */
+
+function startLive(action = null) {
+  $('app').hidden = true;
+  $('live').hidden = false;
+  document.body.classList.add('live-open');
+  document.documentElement.lang = state.setup.lang;
+  applyTranslations(document);
+  applyLogos(document);
+  live = mountLive({
+    settings: () => ({
+      ocr: state.prefs.ocr,
+      size: state.prefs.size,
+      voice: state.setup.voice,
+      target: state.setup.target,
+      subtitle: state.setup.subtitle,
+      uiLang: state.setup.lang,
+      targetLabel: TARGETS.find((item) => item.id === state.setup.target)?.name || '',
+      platform: PLATFORMS.find((item) => item.id === state.setup.platform)?.short || '',
+      game: GAMES.find((item) => item.id === state.prefs.game)?.title || ''
+    }),
+    translate: (text) => fetchTranslation(text),
+    speak: (text) => speakTranslated(text),
+    sheet,
+    onSettings: () => openSettings(),
+    onExit: () => endLive()
+  });
+  // The menu's own door: the live screen opens first, then the panel it asked
+  // for opens from this same gesture (a browser requires one for capture).
+  const handle = live;
+  if (handle && ['share', 'shot', 'history', 'display', 'type'].includes(action)) {
+    if (action === 'share' && typeof handle.startShare === 'function') handle.startShare();
+    if (action === 'shot' && typeof handle.pickShot === 'function') handle.pickShot();
+    if (action === 'history' && typeof handle.openHistory === 'function') handle.openHistory();
+    if (action === 'display' && typeof handle.openDisplay === 'function') handle.openDisplay();
+    if (action === 'type' && typeof handle.openTyped === 'function') handle.openTyped();
+  }
+}
+
+function endLive() {
+  if (ui.ending) return;
+  ui.ending = true;
+  const handle = live;
+  live = null;
+  if (handle) handle.stop();
+  $('live').hidden = true;
+  $('app').hidden = false;
+  document.body.classList.remove('live-open');
+  ui.ending = false;
+  // The live screen goes back to the main menu; the music never stops for it.
+  go('menu');
+}
+
+/* ---------- the sheet: settings ---------- */
+
+/**
+ * Reads the games from the Aigameria archive. Until it answers the list says
+ * it is being read; when it fails the list says so instead of showing a
+ * hard-coded title.
+ */
+function loadGameList() {
+  return loadGames().then((result) => {
+    GAMES = result.games;
+    gamesState = { ready: true, error: result.error, total: result.total };
+    const box = $('set-games');
+    if (box) box.innerHTML = gameListHtml(box.dataset.query || '');
+    if (ui.stage === 'ready' && !sheet.isOpen()) paint();
+  });
+}
+
+function gameListHtml(query) {
+  if (!gamesState.ready) {
+    return `<p class="note" id="game-note" role="status">${esc(t('gameLoading'))}</p>`;
+  }
+  if (gamesState.error) {
+    return `<p class="note error" id="game-note" role="status">${esc(t('gameLoadFail'))}</p>`;
+  }
+  const text = query.trim().toLowerCase();
+  const list = text ? GAMES.filter((game) => game.title.toLowerCase().includes(text)) : GAMES;
+  if (!list.length) return `<p class="empty">${esc(t('gameEmpty'))}</p>`;
+  const rows = list
+    .slice(0, 40)
+    .map(
+      (game) =>
+        `<button type="button" class="option" role="radio" aria-checked="${
+          state.prefs.game === game.id
+        }" data-game="${esc(game.id)}" data-status="works"><span class="label"><span class="name">${esc(
+          game.title
+        )}</span></span></button>`
+    )
+    .join('');
+  return `<p class="note">${esc(t('gameCount', { n: list.length, total: gamesState.total || GAMES.length }))}</p><div class="options">${rows}</div>`;
+}
+
+function settingsHtml() {
+  const current = state.setup;
+  const envNow = env();
+  const voice = stageOptions('voice', current, envNow).filter((option) => option.selectable);
+  const caps = describeCapabilities({
+    displayMedia: envNow.displayMedia,
+    image: envNow.images,
+    ocr: Boolean(live && live.hasEngine()),
+    translate: envNow.online,
+    dom: true,
+    broadcast: envNow.broadcast,
+    tts: envNow.speech
+  })
+    .map(
+      (row) =>
+        `<li><span class="cap-state" data-state="${esc(row.status)}">${esc(
+          t(
+            { ready: 'subCapsReady', 'needs-setup': 'subCapsSetup', unsupported: 'subCapsUnsupported' }[row.status]
+          )
+        )}</span><span>${esc(t(row.key || row.label))}</span></li>`
+    )
+    .join('');
+  return `<div class="set">
+      <span>${esc(t('setTextLang'))}</span>
+      <select data-set="ocr">${TEXT_LANGUAGES.map(
+        (language) =>
+          `<option value="${esc(language.id)}"${language.id === state.prefs.ocr ? ' selected' : ''}>${esc(
+            t(OCR_KEY[language.id] || language.label)
+          )}</option>`
+      ).join('')}</select>
+    </div>
+    <div class="set">
+      <span>${esc(t('setTarget'))}</span>
+      <select data-set="target">${TARGETS.map(
+        (target) =>
+          `<option value="${esc(target.id)}"${target.id === current.target ? ' selected' : ''}>${esc(
+            target.name
+          )}</option>`
+      ).join('')}</select>
+    </div>
+    <div class="set">
+      <span>${esc(t('setSize'))}</span>
+      <div class="seg">${SIZES.map(
+        (size) =>
+          `<button type="button" data-size="${size}" aria-pressed="${
+            state.prefs.size === size ? 'true' : 'false'
+          }">${esc(t(SIZE_KEY[size]))}</button>`
+      ).join('')}</div>
+    </div>
+    <div class="set">
+      <span>${esc(t('setVoice'))}</span>
+      <select data-set="voice">${voice.map(
+        (option) => `<option value="${esc(option.id)}"${option.id === current.voice ? ' selected' : ''}>${esc(
+          option.name || t(option.key)
+        )}</option>`
+      ).join('')}</select>
+    </div>
+    <div class="set">
+      <span>${esc(t('setGame'))}</span>
+      <input type="search" autocomplete="off" data-set="gameQuery" placeholder="${esc(t('gameSearchPh'))}" aria-label="${esc(t('gameSearch'))}" />
+      <div id="set-games" data-query="">${gameListHtml('')}</div>
+    </div>
+    <div class="set">
+      <span>${esc(t('setSound'))}</span>
+      <div class="seg">
+        <button type="button" data-sound="off" aria-pressed="${state.prefs.sound ? 'false' : 'true'}">${esc(t('soundOff'))}</button>
+        <button type="button" data-sound="on" aria-pressed="${state.prefs.sound ? 'true' : 'false'}">${esc(t('soundOn'))}</button>
+      </div>
+      <label class="set"><span>${esc(t('volume'))}</span>
+        <input type="range" data-set="volume" min="0" max="1" step="0.05" value="${esc(state.prefs.volume)}" />
+      </label>
+    </div>
+    <div class="set">
+      <span>${esc(t('setWorks'))}</span>
+      <ul class="caps">${caps}</ul>
+    </div>
+    <div class="set">
+      <button type="button" class="btn ghost" id="set-clear" data-sheet-keep>${esc(t('setClear'))}</button>
+      <p class="note" id="set-note" role="status"></p>
+    </div>`;
+}
+
+function openGuide() {
+  sheet.open({ title: t('guideTitle'), html: guideHtml() });
+}
+
+function openSettings() {
+  // The live module holds the capability rows (it knows the loaded engine).
+  sheet.open({
+    title: t('settingsTitle'),
+    html: settingsHtml(),
+    after: (root) => {
+      const note = root.querySelector('#set-note');
+      const say = (text, error = false) => {
+        note.textContent = text;
+        note.classList.toggle('error', error);
+      };
+      root.querySelector('#set-clear')?.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(KEY);
+          localStorage.removeItem(LEGACY_KEY);
+        } catch (error) {
+          /* blocked storage: nothing was stored */
+        }
+        state.setup = normalizeSetup({ target: 'fa' }, env());
+        state.prefs = { ...PREF_DEFAULTS };
+        setLang(state.setup.lang);
+        music.stop();
+        if (live) live.stop();
+        sheet.close();
+        go('menu');
+        say(t('setCleared'));
+        if (state.prefs.sound) music.start(state.prefs.volume);
+      });
+      root.querySelector('[data-set="volume"]')?.addEventListener('input', (event) => {
+        state.prefs.volume = Number(event.target.value) || 0;
+        persist();
+        music.setVolume(state.prefs.volume);
+        paintSound();
+      });
+    }
+  });
+}
+
+/* ---------- translation and voice ---------- */
+
+/**
+ * The independent Aigameria backend: on the site itself it is same-origin, and
+ * anywhere else it is reached at the site's own address. A host page may name
+ * another first, through `window.AIGAMERIA_BACKEND`.
+ */
+function backendBase() {
+  if (typeof window !== 'undefined' && window.AIGAMERIA_BACKEND) {
+    return String(window.AIGAMERIA_BACKEND).replace(/\/+$/, '');
+  }
+  if (typeof location !== 'undefined' && /(^|\.)aigameria\.com$/i.test(location.hostname)) return '';
+  return SITE_ORIGIN;
+}
+
+const subtitleUrl = (path) => `${backendBase()}${SUBTITLE_API}${path}`;
+
+/** The backend's own refusal, said as the screen's own words. */
+function backendError(status, body) {
+  if (status === 429) return new Error('quota');
+  if (status === 400 || status === 403) return new Error('blocked');
+  const detail = String((body && (body.detail || body.error)) || '');
+  if (!detail) return new Error('service');
+  return new Error('service');
+}
+
+/**
+ * One line in, one line out: `{ text, engine }`, translated by the Aigameria
+ * backend itself (`POST /aigameria-ai/api/v1/translate`). The engine is the
+ * backend's own name — no public translation site is called by this page.
+ */
+async function fetchTranslation(text) {
+  const source = OCR_ISO[state.prefs.ocr] || 'en';
+  const target = state.setup.target || 'fa';
+  let response;
+  try {
+    response = await fetch(subtitleUrl('/translate'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ text, source, target })
+    });
+  } catch (error) {
+    throw new Error('service');
+  }
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw backendError(response.status, body);
+  const translated = String((body && body.text) || '').trim();
+  if (!translated) throw new Error('service');
+  return { text: translated, engine: String(body.engine || 'aigameria') };
+}
+
+/** Reads the interface words for a language the backend must translate. */
+async function loadInterface(language) {
+  if (hasWords(language)) return true;
+  let response;
+  try {
+    response = await fetch(subtitleUrl('/translate/strings'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ target: language, source: 'en', strings: englishWords() })
+    });
+  } catch (error) {
+    return false;
+  }
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || !body.ok || !Array.isArray(body.translations)) return false;
+  return adoptWords(language, body.translations);
+}
+
+/**
+ * Plays the line with the backend's own voice: `POST /aigameria-ai/api/v1/say`
+ * answers audio/mpeg in the target language. The device's own voice is the
+ * fallback when the backend cannot play here, and when neither exists the
+ * screen says so instead of reading the line silently.
+ */
+async function speakFromBackend(text) {
+  const target = state.setup.target || 'fa';
+  const response = await fetch(subtitleUrl('/say'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      text,
+      language: target,
+      game: GAMES.find((item) => item.id === state.prefs.game)?.title || ''
+    })
+  });
+  if (!response.ok) throw new Error('ttsFail');
+  const type = response.headers.get('content-type') || '';
+  if (!type.startsWith('audio/')) throw new Error('ttsFail');
+  const url = URL.createObjectURL(await response.blob());
+  const audio = new Audio(url);
+  try {
+    await new Promise((resolve, reject) => {
+      audio.addEventListener('ended', resolve, { once: true });
+      audio.addEventListener('error', () => reject(new Error('ttsFail')), { once: true });
+      const played = audio.play();
+      if (played && played.catch) played.catch(() => reject(new Error('ttsFail')));
+    });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+  return true;
+}
+
+async function speakTranslated(text) {
+  if (!text) return;
+  const target = state.setup.target || 'fa';
+  try {
+    await speakFromBackend(text);
+    return;
+  } catch (error) {
+    /* the device's own voice, when the backend's voice cannot play here */
+  }
+  if (!('speechSynthesis' in window)) throw new Error('trNoSpeech');
+  const voice = speechSynthesis.getVoices().find((item) => item.lang && item.lang.toLowerCase().startsWith(target));
+  if (!voice) throw new Error('trNoVoice');
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.voice = voice;
+  utterance.lang = voice.lang;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
+
+/* ---------- events ---------- */
+
+function bindStage() {
+  const root = $('stage');
+
+  root.addEventListener('click', (event) => {
+    const menuItem = event.target.closest('.menu-item');
+    if (menuItem) {
+      selectMenuItem(menuItem, { cue: false });
+      menuAction(menuItem.dataset.action);
+      return;
+    }
+    const choice = event.target.closest('[data-choice]');
+    if (choice) {
+      const [stage, id] = choice.dataset.choice.split(':');
+      choose(stage, id);
+      return;
+    }
+    if (event.target.closest('#stage-back')) return go(previousStage(ui.stage));
+    if (event.target.closest('#stage-menu')) return go('menu');
+    if (event.target.closest('#stage-continue')) return go(nextStage(ui.stage));
+    if (event.target.closest('#stage-guide')) return openGuide();
+    if (event.target.closest('#stage-edit')) return go('language');
+    if (event.target.closest('#stage-start')) {
+      const pending = ui.pending;
+      ui.pending = null;
+      startLive(pending);
+      return;
+    }
+  });
+
+  root.addEventListener('input', (event) => {
+    if (event.target.id !== 'stage-search') return;
+    ui.query = event.target.value;
+    $('stage-options').innerHTML = optionsHtml(ui.stage);
+    $('stage-empty').hidden = Boolean(filteredOptions(ui.stage).length);
+  });
+}
+
+function bindEvents() {
+  bindStage();
+
+  // A browser gives no sound before a person's own first gesture: the score
+  // starts there, and only when the preference is on.
+  let armed = false;
+  const armMusic = () => {
+    if (armed) return;
+    armed = true;
+    music.gesture();
+    if (state.prefs.sound) music.start(state.prefs.volume);
+  };
+  document.addEventListener('pointerdown', armMusic, { once: true, capture: true });
+  document.addEventListener('keydown', armMusic, { once: true, capture: true });
+  document.addEventListener('touchstart', armMusic, { once: true, capture: true, passive: true });
+
+  $('sound').addEventListener('click', () => {
+    state.prefs.sound = !state.prefs.sound;
+    persist();
+    paintSound();
+    if (state.prefs.sound) {
+      music.start(state.prefs.volume);
+      music.cue('select');
+    } else {
+      music.cue('back');
+      music.stop();
+    }
+  });
+
+  $('volume')?.addEventListener('input', (event) => {
+    state.prefs.volume = Math.min(1, Math.max(0, Number(event.target.value) || 0));
+    persist();
+    music.setVolume(state.prefs.volume);
+    paintSound();
+  });
+
+  // The menu answers the pointer: hovering selects the item and says what it does.
+  document.addEventListener('pointerover', (event) => {
+    if (!event.target || !event.target.closest) return;
+    const item = event.target.closest('.menu-item');
+    if (item) selectMenuItem(item);
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!event.target || !event.target.closest) return;
+    const item = event.target.closest('.menu-item');
+    if (item) selectMenuItem(item);
+  });
+
+  $('sheet-close').addEventListener('click', () => sheet.close());
+  $('sheet').addEventListener('click', (event) => {
+    if (event.target === $('sheet')) sheet.close();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!sheet.isOpen()) return;
+    if ($('sheet').contains(event.target)) return;
+    if (event.target.closest('[data-sheet-keep]')) return;
+    // A menu door opens its own sheet from this same click; it must not be
+    // closed again as the click bubbles up to the page.
+    if (event.target.closest('.menu-item')) return;
+    sheet.close();
+  });
+
+  const body = $('sheet-body');
+
+  body.addEventListener('change', (event) => {
+    const field = event.target.dataset.set;
+    if (field === 'ocr') {
+      state.prefs.ocr = pick(event.target.value, TEXT_LANGUAGES.map((language) => language.id), 'eng');
+      persist();
+    } else if (field === 'target') {
+      state.setup = applyChoice(state.setup, 'target', event.target.value, env());
+      persist();
+      if (live) live.refresh();
+    } else if (field === 'voice') {
+      state.setup = applyChoice(state.setup, 'voice', event.target.value, env());
+      persist();
+      if (live) live.refresh();
+    }
+  });
+
+  body.addEventListener('input', (event) => {
+    const field = event.target.dataset.set;
+    if (field === 'gameQuery') {
+      const box = body.querySelector('#set-games');
+      if (!box) return;
+      box.dataset.query = event.target.value;
+      box.innerHTML = gameListHtml(event.target.value);
+    }
+  });
+
+  body.addEventListener('click', (event) => {
+    const size = event.target.closest('[data-size]');
+    if (size) {
+      state.prefs.size = pick(size.dataset.size, SIZES, 'm');
+      persist();
+      body.querySelectorAll('[data-size]').forEach((button) => {
+        button.setAttribute('aria-pressed', button.dataset.size === state.prefs.size ? 'true' : 'false');
+      });
+      if (live) live.refresh();
+      return;
+    }
+    const sound = event.target.closest('[data-sound]');
+    if (sound) {
+      state.prefs.sound = sound.dataset.sound === 'on';
+      persist();
+      paintSound();
+      if (state.prefs.sound) music.start(state.prefs.volume);
+      else music.stop();
+      body.querySelectorAll('[data-sound]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.sound === (state.prefs.sound ? 'on' : 'off')));
+      });
+      return;
+    }
+    const game = event.target.closest('[data-game]');
+    if (game) {
+      state.prefs.game = game.dataset.game;
+      persist();
+      game.parentElement.querySelectorAll('[data-game]').forEach((button) => {
+        button.setAttribute('aria-checked', String(button.dataset.game === state.prefs.game));
+      });
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (sheet.isOpen()) {
+      sheet.close();
+      return;
+    }
+    if (live) {
+      live.stop();
+      return;
+    }
+    if (ui.stage === 'options') {
+      music.cue('back');
+      go('menu');
+      return;
+    }
+    if (ui.stage === 'language' || ui.stage === 'ready') {
+      music.cue('back');
+      go('menu');
+      return;
+    }
+    if (QUESTIONS.includes(ui.stage)) {
+      music.cue('back');
+      go(previousStage(ui.stage));
+    }
+  });
+
+  window.addEventListener('online', () => {
+    if (live) live.refresh();
+    else paint();
+  });
+  window.addEventListener('offline', () => {
+    if (live) live.refresh();
+  });
+}
+
+/**
+ * Android TV remote: the arrows move focus in reading order and the centre
+ * button (Enter) activates, because a D-pad has no pointer. A typing field and a
+ * select keep their own arrow behaviour.
+ */
+function bindTvRemote() {
+  const typing = (el) =>
+    el &&
+    (el.tagName === 'TEXTAREA' ||
+      el.tagName === 'SELECT' ||
+      (el.tagName === 'INPUT' && el.type !== 'range'));
+
+  document.addEventListener('keydown', (event) => {
+    const forward = event.key === 'ArrowDown' || event.key === 'ArrowRight';
+    const backward = event.key === 'ArrowUp' || event.key === 'ArrowLeft';
+    if (!forward && !backward) return;
+    if (!sheet.isOpen() && !live) {
+      const menu = document.querySelector('#stage .menu');
+      if (menu) {
+        const items = Array.from(menu.querySelectorAll('.menu-item'));
+        if (!items.length) return;
+        event.preventDefault();
+        const focused = items.indexOf(document.activeElement);
+        const chosen = items.findIndex((item) => item.classList.contains('is-selected'));
+        const current = focused === -1 ? chosen : focused;
+        const step = forward ? 1 : -1;
+        const next = current === -1 ? 0 : (current + step + items.length) % items.length;
+        items[next].focus();
+        selectMenuItem(items[next]);
+        return;
+      }
+    }
+    if (!sheet.isOpen() && typing(document.activeElement)) return;
+
+    const scope = sheet.isOpen() ? $('sheet') : live ? $('live') : $('app');
+    const items = Array.from(
+      scope.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href], [tabindex="0"]'
+      )
+    ).filter((el) => !el.closest('[hidden]') && el.getClientRects().length > 0);
+    if (!items.length) return;
+
+    event.preventDefault();
+    const current = items.indexOf(document.activeElement);
+    const step = forward ? 1 : -1;
+    const next = current === -1 ? 0 : (current + step + items.length) % items.length;
+    items[next].focus();
+    items[next].scrollIntoView({ block: 'nearest' });
+  });
+}
+
+/** Installs the offline shell when the app is served over http(s); optional. */
+function registerShell() {
+  if (!('serviceWorker' in navigator)) return;
+  if (!window.location.protocol.startsWith('http')) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {
+      /* the app runs without the offline shell */
+    });
+  });
+}
+
+/**
+ * A phone keeps the copy of the page it opened, so a build published while that
+ * copy sits in the background is noticed when it comes back: the version file is
+ * asked for once more, and only a different version reloads the page. A phone that
+ * is offline keeps the copy it has. Bump `version.json` with every change here.
+ */
+const VERSION_URL = 'version.json';
+let build = null;
+
+async function readBuild() {
+  try {
+    const response = await fetch(`${VERSION_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return typeof data.build === 'string' ? data.build : null;
+  } catch (error) {
+    return null; // offline: this copy stays, and nothing is reloaded
+  }
+}
+
+function watchBuild() {
+  readBuild().then((value) => {
+    build = value;
+  });
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible' || !build) return;
+    const fresh = await readBuild();
+    if (fresh && fresh !== build) location.reload();
+  });
+}
+
+function init() {
+  // A display window (?sub=CODE) shows the mirrored lines and nothing else.
+  if (mountDisplay()) return;
+
+  startField($('field'), { reduceMotion: reduceMotion() });
+  setLang(state.setup.lang);
+  restoreWords(state.setup.lang);
+  bindEvents();
+  bindTvRemote();
+  registerShell();
+  watchBuild();
+  // The game list is the server's own archive: it is read now, and the list
+  // says it is being read until the answer arrives.
+  loadGameList();
+  // PETROSUB opens on the Max Payne 1 style main menu.
+  paint();
+}
+
+init();

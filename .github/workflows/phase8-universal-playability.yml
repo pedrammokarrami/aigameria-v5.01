@@ -1,0 +1,385 @@
+name: universal phase 8 real game playability
+
+# Phase 8 drives the Universal Runtime Bridge in real Chromium: it validates
+# the runtime registry (apps/web/runtime-bridge) and the served page
+# (apps/web/universal-runtime.html), runs the Phase 7 regression suite and
+# its runtime audit as a regression check, launches every tested candidate at
+# desktop 1280x800 and mobile 390x844, and measures what really happens.
+# Evidence is written only under docs/phase8. The report job commits the
+# evidence to this branch; nothing is merged and nothing is deployed.
+
+on:
+  push:
+    branches:
+      - 'feat/phase8-universal-playability'
+    paths:
+      - 'apps/web/runtime-bridge/**'
+      - 'apps/web/universal-runtime.html'
+      - 'tests/phase8/**'
+      - 'scripts/phase8-integrity.mjs'
+      - 'scripts/phase8-report.mjs'
+      - 'scripts/serve-web.mjs'
+      - '.github/workflows/phase8-universal-playability.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: phase8-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phase8-unit:
+    name: Phase 8 unit and manifest checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Every Phase 8 module and script parses
+        run: |
+          set -euo pipefail
+          for file in apps/web/runtime-bridge/app.js apps/web/runtime-bridge/assets.js apps/web/runtime-bridge/audio.js apps/web/runtime-bridge/bridge.js apps/web/runtime-bridge/capabilities.js apps/web/runtime-bridge/input.js apps/web/runtime-bridge/registry.js apps/web/runtime-bridge/save.js; do
+            copy=$(mktemp --suffix=.mjs)
+            cp "$file" "$copy"
+            node --check "$copy"
+            rm -f "$copy"
+          done
+          node --check tests/phase8/candidates.cjs
+          node --check tests/phase8/runtime-audit.cjs
+          node --check scripts/phase8-integrity.mjs
+          node --check scripts/phase8-report.mjs
+          test -f apps/web/universal-runtime.html
+          grep -q 'runtime-bridge/app.js' apps/web/universal-runtime.html
+          grep -q 'console-tv.html' apps/web/universal-runtime.html
+          echo 'every Phase 8 file parses and the page links its module and Console TV'
+      - name: Pin the served manifest digests for this run
+        run: node scripts/phase8-integrity.mjs --write
+      - name: Phase 8 registry, capability and input unit checks
+        run: node --test tests/phase8/unit.test.mjs
+      - name: Existing Phase 7 catalog and console unit regression
+        run: |
+          set -euo pipefail
+          for file in \
+            tests/catalog-api.test.mjs \
+            tests/catalog-frontend-fallback.test.mjs \
+            tests/catalog-identity.test.mjs \
+            tests/catalog-migration.test.mjs \
+            tests/catalog-snapshot.test.mjs \
+            tests/console-catalog.test.mjs \
+            tests/console-home-compare.test.mjs \
+            tests/console-sound-library.test.mjs; do
+            [ -f "$file" ] || { echo "missing Phase 7 unit test: $file" >&2; exit 1; }
+            node --test "$file"
+          done
+
+  phase7-regression:
+    name: Phase 7 regression (${{ matrix.console }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        console: [genesis, amiga, sega32x, msx, pcengine, switch, steam, gbc, megadrive, c64]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        working-directory: tests/console-transformation
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run the Phase 6 regression at desktop and mobile
+        env:
+          CONSOLE_TARGET: ${{ matrix.console }}
+          CONSOLE_TRANSFORMATION_RESULTS_DIR: ${{ github.workspace }}/docs/phase8/regression/${{ matrix.console }}/test-results
+        run: |
+          set -euo pipefail
+          mkdir -p "docs/phase8/regression/${{ matrix.console }}/test-results"
+          cd tests/console-transformation
+          if [ "${{ matrix.console }}" = "c64" ]; then
+            npx playwright test c64.spec.js
+          else
+            npx playwright test console.spec.js
+          fi
+      - name: Keep this console's Phase 7 regression results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase8-regression-${{ matrix.console }}
+          path: docs/phase8/regression/${{ matrix.console }}
+          if-no-files-found: warn
+          retention-days: 14
+
+  phase7-runtime:
+    name: Phase 7 runtime audit regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright, Chromium and pngjs
+        working-directory: tests/console-phase7
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run the Phase 7 runtime audit and record its exit code
+        env:
+          CONSOLE_PHASE7_PORT: '4197'
+        run: |
+          set +e
+          mkdir -p docs/phase8/regression
+          node --check tests/console-phase7/runtime-audit.cjs
+          node tests/console-phase7/runtime-audit.cjs > docs/phase8/regression/phase7-runtime.log 2>&1
+          code=$?
+          set -e
+          tail -40 docs/phase8/regression/phase7-runtime.log || true
+          echo "exit_code=$code"
+          CODE="$code" node -e '
+            const fs = require("node:fs");
+            fs.writeFileSync("docs/phase8/regression/phase7-runtime-summary.json", JSON.stringify({
+              schema: "aigameria.phase8.phase7-runtime-summary/1",
+              exit_code: Number(process.env.CODE),
+              job: process.env.GITHUB_JOB || "",
+              run_id: process.env.GITHUB_RUN_ID || "",
+              commit: process.env.GITHUB_SHA || "",
+              generated_at: new Date().toISOString()
+            }, null, 2) + "\n");
+          '
+          exit "$code"
+      - name: Keep the Phase 7 runtime regression log and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase8-phase7-runtime
+          path: docs/phase8/regression
+          if-no-files-found: warn
+          retention-days: 14
+
+  phase8-runtime:
+    name: Phase 8 real game validation
+    needs: [phase8-unit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CONSOLE_PHASE8_PORT: '4198'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright, Chromium and pngjs
+        working-directory: tests/phase8
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Pin the manifest digests the browser run serves
+        run: node scripts/phase8-integrity.mjs --write
+      - name: Run the real Chromium game validation
+        run: |
+          set -euo pipefail
+          node --check tests/phase8/runtime-audit.cjs
+          node tests/phase8/runtime-audit.cjs
+      - name: Keep every screenshot, result and the audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase8-runtime-evidence
+          path: docs/phase8/real-game-validation
+          if-no-files-found: warn
+          retention-days: 14
+
+  phase8-evidence:
+    name: Phase 8 evidence and reports
+    needs: [phase8-unit, phase7-regression, phase7-runtime, phase8-runtime]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download this run's browser evidence
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: phase8-runtime-evidence
+          path: docs/phase8/real-game-validation
+      - name: Download this run's Phase 7 regression results
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: phase8-regression-*
+          path: .phase8-regression
+      - name: Put each console's regression results in its own folder
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const ids = ["genesis","amiga","sega32x","msx","pcengine","switch","steam","gbc","megadrive","c64"];
+            for (const id of ids) {
+              const from = path.join(".phase8-regression", `phase8-regression-${id}`);
+              if (!fs.existsSync(from)) { console.log(`${id}: no regression artifact`); continue; }
+              const to = path.join("docs/phase8/regression", id);
+              fs.mkdirSync(to, { recursive: true });
+              fs.cpSync(from, to, { recursive: true });
+              console.log(`${id}: regression results copied`);
+            }
+          '
+      - name: Download the Phase 7 runtime regression log
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: phase8-phase7-runtime
+          path: docs/phase8/regression
+      - name: Read this run's actual CI job ids
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" \
+            -o /tmp/phase8-jobs.json
+          node -e '
+            const jobs = JSON.parse(require("node:fs").readFileSync("/tmp/phase8-jobs.json", "utf8")).jobs || [];
+            for (const job of jobs) console.log(`${job.id}\t${job.name}\t${job.status}\t${job.conclusion || ""}`);
+          '
+      - name: Write the registry, playability, licensing and final reports
+        env:
+          PHASE8_JOBS_FILE: /tmp/phase8-jobs.json
+        run: |
+          set -euo pipefail
+          test -f docs/phase8/real-game-validation/audit.json || echo 'the browser audit was not written; the report marks every tested candidate BLOCKED'
+          node scripts/phase8-report.mjs
+      - name: Show the result in the run summary
+        run: |
+          set -euo pipefail
+          if [ -f docs/phase8/FINAL-REPORT.md ]; then
+            head -c 6000 docs/phase8/FINAL-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Commit the Phase 8 evidence to this branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for path in docs/phase8 apps/web/runtime-bridge/games.json apps/web/runtime-bridge/integrity.json; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
+          if git diff --cached --quiet; then
+            echo 'the Phase 8 evidence is already up to date'
+            exit 0
+          fi
+          git commit -m 'docs: the Phase 8 real game validation evidence [skip ci]'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+      - name: Keep every Phase 8 report, audit, screenshot and result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase8-evidence
+          path: docs/phase8
+          if-no-files-found: warn
+          retention-days: 14
+
+  phase8-result:
+    name: Phase 8 acceptance result
+    needs: [phase8-unit, phase7-regression, phase7-runtime, phase8-runtime, phase8-evidence]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the required Phase 8 evidence exists and is honest
+        run: |
+          set -euo pipefail
+          for file in \
+            docs/phase8/README.md \
+            docs/phase8/runtime-registry.json \
+            docs/phase8/game-playability.json \
+            docs/phase8/licensing-audit.md \
+            docs/phase8/known-limitations.md \
+            docs/phase8/FINAL-REPORT.md \
+            docs/phase8/real-game-validation/audit.json \
+            docs/phase8/regression/regression-summary.json \
+            apps/web/runtime-bridge/games.json \
+            apps/web/runtime-bridge/integrity.json; do
+            if [ ! -s "$file" ]; then echo "missing or empty required Phase 8 file: $file" >&2; exit 1; fi
+          done
+          node scripts/phase8-integrity.mjs
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const root = process.cwd();
+            const play = JSON.parse(fs.readFileSync("docs/phase8/game-playability.json", "utf8"));
+            const reg = JSON.parse(fs.readFileSync("docs/phase8/regression/regression-summary.json", "utf8"));
+            const registry = JSON.parse(fs.readFileSync("docs/phase8/runtime-registry.json", "utf8"));
+            const problems = [];
+            const familyVerified = (registry.runtimes || []).filter((one) => one.verification && one.verification.status === "VERIFIED").map((one) => one.id);
+            console.log("runtime families VERIFIED: " + (familyVerified.join(", ") || "none"));
+            console.log("counts: " + JSON.stringify(play.counts || {}));
+            if ((play.passedRuntimeFamilies || []).length < 3) problems.push("fewer than 3 runtime families have a measured PLAYABLE game");
+            if (!play.counts || Number(play.counts.PASS) < 3) problems.push("fewer than 3 games are PASS");
+            if (play.overall !== "PASS") problems.push(`overall is ${play.overall || "missing"}, not PASS`);
+            if (!reg.consoles_ok) problems.push("a Phase 7 regression console did not pass");
+            if (!reg.phase7_regression_ok) problems.push("the Phase 7 regression or its runtime audit did not pass");
+            for (const game of play.games || []) {
+              if (game.status !== "PASS") {
+                console.log(`  ${game.status}\t${game.id}\t${game.runtimeId}`);
+                continue;
+              }
+              const desktop = game.viewports && game.viewports.desktop;
+              const mobile = game.viewports && game.viewports.mobile;
+              if (!desktop || desktop.status !== "PASS") problems.push(`${game.id}: PASS without a desktop PASS`);
+              if (!mobile || mobile.status !== "PASS") problems.push(`${game.id}: PASS without a mobile PASS`);
+              if (!game.evidence || !game.evidence.length) problems.push(`${game.id}: PASS without evidence files`);
+              for (const file of game.evidence || []) {
+                if (!fs.existsSync(path.join(root, file))) problems.push(`${game.id}: evidence file missing: ${file}`);
+              }
+              console.log(`  PASS\t${game.id}\t${game.runtimeId}\t${game.evidence ? game.evidence.length : 0} evidence files`);
+            }
+            for (const runtime of registry.runtimes || []) {
+              const status = runtime.verification ? runtime.verification.status : "UNKNOWN";
+              console.log(`runtime ${runtime.id}: ${status}`);
+              if (status !== "VERIFIED") console.log(`  (no measured PASS game in ${runtime.id}; reported honestly as ${status})`);
+            }
+            if (problems.length) {
+              console.error("");
+              for (const line of problems) console.error("FAIL: " + line);
+              process.exit(1);
+            }
+            console.log("Phase 8 acceptance: PASS");
+          '

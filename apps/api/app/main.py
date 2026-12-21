@@ -23,9 +23,19 @@ from .deep_search import DeepSearch
 from .diagnostics import recent as recent_diagnostics
 from .pipeline import AigameriaPipeline
 from .router import BridgeRouter
-from .schemas import AskRequest, AskResponse, SayRequest, SpeechRequest
+from .schemas import (
+    AskRequest,
+    AskResponse,
+    SayRequest,
+    SpeechRequest,
+    TranslateRequest,
+    TranslateResponse,
+    TranslateStringsRequest,
+    TranslateStringsResponse,
+)
 from .singleflight import SingleFlight
 from .speech import genre_of, speech_plan
+from .translator import detect_language, translate_line, translate_strings
 from .hear import hear
 from .say import say
 
@@ -123,6 +133,9 @@ async def root() -> Dict[str, Any]:
         "version": __version__,
         "docs": "/docs",
         "ask": "/api/v1/ask",
+        "translate": "/api/v1/translate",
+        "translate_strings": "/api/v1/translate/strings",
+        "say": "/api/v1/say",
         "health": "/health",
         "note": "Keyless gaming coach backend; no API keys required.",
     }
@@ -201,6 +214,79 @@ async def say_audio(req: SayRequest) -> Response:
             "x-aigameria-pitch": result["pitch"],
             "cache-control": "no-store",
         },
+    )
+
+
+@app.post("/api/v1/translate", response_model=TranslateResponse)
+async def translate(req: TranslateRequest) -> TranslateResponse:
+    """One Game Sub line translated into the target language, with its engine.
+
+    The source is what the OCR engine read (or what the line itself detects as),
+    never assumed to be English; the line is translated by this backend's own
+    keyless chain, so no public translation site is ever called by the page.
+    """
+    services = _services()
+    source = (req.source or detect_language(req.text) or "en").strip().lower()[:12]
+    target = req.target.strip().lower()[:12]
+    try:
+        result = await asyncio.wait_for(
+            translate_line(req.text, target, services.router, source=source),
+            timeout=services.settings.request_timeout,
+        )
+    except asyncio.TimeoutError as exc:
+        raise HTTPException(
+            status_code=504,
+            detail="The line took too long to translate; try again.",
+        ) from exc
+    if not result.get("ok"):
+        raise HTTPException(
+            status_code=502,
+            detail="The Aigameria backend could not translate that line.",
+        )
+    return TranslateResponse(
+        ok=True,
+        text=str(result["text"]),
+        engine=str(result["engine"]),
+        source=source,
+        target=target,
+    )
+
+
+@app.post("/api/v1/translate/strings", response_model=TranslateStringsResponse)
+async def translate_interface(req: TranslateStringsRequest) -> TranslateStringsResponse:
+    """The application's own words in the interface language chosen at step 1.
+
+    Game Sub offers every language at its first question; a language whose
+    interface words are not written in the page is translated here from the
+    English table and kept on the device. A failure is said plainly, and the
+    ready screen states the interface stays in English.
+    """
+    services = _services()
+    target = req.target.strip().lower()[:12]
+    try:
+        translations = await asyncio.wait_for(
+            translate_strings(req.strings, target, services.router),
+            timeout=max(services.settings.request_timeout, 60.0),
+        )
+    except asyncio.TimeoutError as exc:
+        raise HTTPException(
+            status_code=504,
+            detail="The interface words took too long to translate; try again.",
+        ) from exc
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(
+            status_code=502,
+            detail="The Aigameria backend could not translate the interface words.",
+        ) from exc
+    if len(translations) != len(req.strings):
+        raise HTTPException(
+            status_code=502,
+            detail="The Aigameria backend returned a different number of words.",
+        )
+    return TranslateStringsResponse(
+        ok=True,
+        translations=translations,
+        target=target,
     )
 
 

@@ -30,6 +30,52 @@ jobs:
       - name: every module parses
         run: python -m compileall -q app
 
+  game-sub:
+    name: the Game Sub page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Every Game Sub module parses
+        run: |
+          set -euo pipefail
+          checked=0
+          for file in site/game-sub/src/*.js site/game-sub/src/subtitle/*.js; do
+            [ -f "$file" ] || continue
+            copy=$(mktemp --suffix=.mjs)
+            cp "$file" "$copy"
+            if ! node --check "$copy"; then
+              rm -f "$copy"
+              exit 1
+            fi
+            rm -f "$copy"
+            checked=$((checked + 1))
+          done
+          node --check site/game-sub/sw.js
+          test -f site/game-sub/index.html
+          test -f site/game-sub/styles.css
+          echo "every Game Sub module parses: $checked files"
+      - name: The Game Sub game list is read, never hard-coded
+        run: node --test tests/game-sub-data.test.mjs
+      - name: Every language of the world is listed and spoken
+        run: node --test tests/game-sub-languages.test.mjs
+      - name: No hard-coded game list or public translation site is left
+        run: |
+          set -euo pipefail
+          grep -q '/api/v1/games' site/game-sub/src/data.js
+          grep -q 'aigameria-ai/api/v1' site/game-sub/src/main.js
+          if grep -qE 'lingva\.|libretranslate\.|mymemory\.translated\.net' site/game-sub/src/main.js; then
+            echo 'the Game Sub page still calls a public translation site' >&2
+            exit 1
+          fi
+          if grep -qE '^const TITLES' site/game-sub/src/data.js; then
+            echo 'the Game Sub page still holds a hard-coded game list' >&2
+            exit 1
+          fi
+          echo 'the Game Sub page reads the archive and calls the Aigameria backend only'
+
   console-sounds:
     name: the console sounds
     runs-on: ubuntu-latest

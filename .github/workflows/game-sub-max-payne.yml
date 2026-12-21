@@ -1,0 +1,124 @@
+name: Game Sub Max Payne menu
+
+on:
+  push:
+    branches: [feat/max-payne-menu]
+  pull_request:
+    paths:
+      - site/game-sub/**
+      - tests/site/**
+      - tests/game-sub/**
+      - .github/workflows/game-sub-max-payne.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  game-sub:
+    name: Game Sub ${{ matrix.project }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: game-sub
+            browser: chromium
+          - project: game-sub-pixel-7
+            browser: chromium
+          - project: game-sub-small
+            browser: chromium
+          - project: game-sub-iphone
+            browser: webkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the Game Sub scripts parse
+        run: |
+          for file in site/game-sub/src/main.js site/game-sub/src/sound.js site/game-sub/src/particles.js site/game-sub/src/i18n.js site/game-sub/src/subtitle/panel.js site/game-sub/sw.js; do
+            [ -f "$file" ] || continue
+            node --input-type=module --check < "$file"
+          done
+          node --check tests/game-sub/serve.mjs
+          node --check tests/site/game-sub.capture.mjs
+      - name: Install the test dependencies
+        working-directory: tests/site
+        run: npm install --no-audit --no-fund
+      - name: Install ${{ matrix.browser }}
+        working-directory: tests/site
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Start the branch Game Sub server
+        run: node tests/game-sub/serve.mjs > /tmp/game-sub-server.log 2>&1 &
+      - name: Wait for the local page
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/game-sub/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/game-sub-server.log || true
+          exit 1
+      - name: Run ${{ matrix.project }}
+        working-directory: tests/site
+        env:
+          SITE_BASE_URL: http://127.0.0.1:4173
+        run: >-
+          npx playwright test game-sub.live.spec.js
+          --project=${{ matrix.project }}
+          --retries=0
+          --timeout=90000
+      - name: Capture the before and after screenshots
+        if: always() && matrix.project == 'game-sub'
+        working-directory: tests/site
+        env:
+          SITE_BASE_URL: http://127.0.0.1:4173
+        run: node game-sub.capture.mjs
+      - name: Show the local server log
+        if: always()
+        run: cat /tmp/game-sub-server.log || true
+      - name: Show the result rows
+        if: always()
+        run: |
+          if [ -f tests/site/report/results.json ]; then
+            node -e '
+              const report = require("./tests/site/report/results.json");
+              const rows = [];
+              const walk = (suite, project) => {
+                for (const spec of suite.specs || []) {
+                  for (const test of spec.tests || []) {
+                    const results = test.results || [];
+                    const last = results[results.length - 1] || {};
+                    rows.push({
+                      project: test.projectName || project || "",
+                      title: spec.title,
+                      status: last.status || "unknown",
+                      error: (last.error && last.error.message) || "",
+                    });
+                  }
+                }
+                for (const child of suite.suites || []) walk(child, project);
+              };
+              for (const suite of report.suites || []) walk(suite, "");
+              for (const row of rows) {
+                console.log(`${row.status}\t${row.project}\t${row.title}${row.error ? "\n  " + row.error.split("\n").slice(0, 4).join("\n  ") : ""}`);
+                if (row.status !== "passed") {
+                  console.log(`::error title=${row.project}: ${String(row.title).replace(/:/g, " -")}::${row.error.split("\n").slice(0, 3).join(" ").replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A")}`);
+                }
+              }
+              console.log(`${rows.length} rows`);
+            '
+          else
+            echo 'the Game Sub report was not written'
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game-sub-max-payne-${{ matrix.project }}
+          path: |
+            tests/site/report
+            tests/game-sub/evidence
+          if-no-files-found: warn

@@ -1,0 +1,50 @@
+name: coach gateway verify
+
+# After the gateway recovered: its models, a text request, a real screenshot on
+# its vision models, and a container reaching it on the host network. The key is
+# never printed.
+
+on:
+  push:
+    branches: [ 'gateway-verify-run*' ]
+    paths: [ '.github/workflows/coach-gateway-verify.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Gateway healthy, vision and container reach
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+      HOST: 193.239.84.138
+      PORT: '6579'
+      SSH_USER: root
+    steps:
+      - uses: actions/checkout@v4
+      - name: sshpass
+        run: command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass
+      - name: Its process, port and health
+        run: |
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          ssh_run 'systemctl is-active aigameria-free-llm; systemctl show aigameria-free-llm -p NRestarts --value; ss -lntp | grep 18900 | head -2; curl -s -m 8 http://127.0.0.1:18900/health | head -c 240' || true
+          echo
+      - name: Its models, a text answer and a real screenshot
+        run: |
+          sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" 'base64 -d > /tmp/p.py && KEY=$(python3 -c "import json;print(json.load(open(\"/opt/dsh-our-free-model/data/settings.json\")).get(\"forwardKey\",\"\"))") && python3 /tmp/p.py --token "$KEY" --timeout 100' < <(base64 apps/api/scripts/vision_gateway_probe.py) || true
+      - name: A container reaching the gateway on the host network
+        run: |
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          echo '--- a host-network container (as the new compose runs the coach)'
+          ssh_run 'docker run --rm --network host --entrypoint curl aigameria-adk-backend -s -m 8 http://127.0.0.1:18900/health | head -c 240' || true
+          echo
+          echo '--- the current bridge-network coach container (before deploy)'
+          ssh_run 'docker exec aigameria-adk-backend sh -c "curl -s -m 6 http://127.0.0.1:18900/health; echo" 2>&1 | head -c 240' || true
+          echo

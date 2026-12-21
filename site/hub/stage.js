@@ -100,10 +100,10 @@
       title: 'Game Sub',
       kicker: 'Translation laboratory',
       lede: 'In-game dialogue becomes a readable subtitle, line by line, as it is spoken.',
-      /* Game Sub is its own app in its own repository (petrosub-web, published
-         over GitHub Pages), so the room opens that page rather than a panel
-         redrawn here. */
-      href: 'https://pedrammokarrami.github.io/petrosub-web/',
+      /* Game Sub is served by Aigameria itself at /game-sub/ (the same page
+         petrosub, built in site/game-sub) and reaches the Aigameria backend
+         over the same origin. The room opens that page. */
+      href: '/game-sub/',
       accent: '143, 243, 196',
       access: 'guest',
       weight: 1,

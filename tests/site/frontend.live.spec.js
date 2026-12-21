@@ -177,15 +177,22 @@ test.describe('the live frontend pages', () => {
     const rooms = (roomsAnswer.body && roomsAnswer.body.data && roomsAnswer.body.data.rooms) || [];
     const clubsAnswer = await getJson(request, '/api/v1/clubs');
     const clubs = (clubsAnswer.body && clubsAnswer.body.data && clubsAnswer.body.data.clubs) || [];
+    const gamesAnswer = await getJson(request, '/api/v1/games');
+    const games = (gamesAnswer.body && gamesAnswer.body.data && gamesAnswer.body.data.games) || [];
     const matchesAnswer = await getJson(request, '/api/v1/arena/matches');
     const matches =
       (matchesAnswer.body && matchesAnswer.body.data && matchesAnswer.body.data.matches) || [];
 
     await openPage(page, '/social/');
-    await expect(page).toHaveTitle('AIGAMERIA — Text-First Gaming Community & Squad Rooms');
+    await expect(page).toHaveTitle('AIGAMERIA — Social Universe');
     await expect(page.locator('#dock')).toBeVisible();
+    await expect(page.locator('#view')).toContainText('The feed');
+    await expect(page.locator('#feedCol')).toBeVisible();
+
+    // Lounges: the live rooms are the cards the API returned.
+    await page.locator('#dock button[data-tab="lounges"]').click();
     await expect(page.locator('#view')).toContainText('Lounges');
-    const cards = page.locator('#view .rooms .card');
+    const cards = page.locator('#loungeHolder .room');
     await expect(cards.first()).toBeVisible();
     expect(await cards.count(), 'every live lounge is shown').toBe(rooms.length);
     const firstRoomName = (await cards.first().locator('h3').innerText()).trim();
@@ -206,33 +213,27 @@ test.describe('the live frontend pages', () => {
     // Explore: the live game list.
     await page.locator('#dock button[data-tab="explore"]').click();
     await expect(page.locator('#view')).toContainText('Explore');
-    await expect(page.locator('#view .rooms .card').first()).toBeVisible();
-
-    // Find: the live arena list or its honest empty state.
-    await page.locator('#dock button[data-tab="find"]').click();
-    await expect(page.locator('#view')).toContainText('Find a match');
-    if (matches.length) {
-      await expect(page.locator('#view .rooms .card').first()).toBeVisible();
-      await expect(page.locator('#view')).toContainText(String(matches[0].title));
+    if (games.length) {
+      await expect(page.locator('#view .grid .card').first()).toBeVisible();
+      await expect(page.locator('#view')).toContainText(String(games[0].name));
     } else {
-      await expect(page.locator('#view')).toContainText('No match is open');
+      await expect(page.locator('#view')).toContainText('Nothing found');
     }
-    await expect(page.locator('#view')).not.toContainText('did not answer');
 
-    // Social: the clubs, or the honest sign-in state when none exist.
+    // Social: the clubs, or the honest empty state when none exist.
     await page.locator('#dock button[data-tab="social"]').click();
-    await expect(page.locator('#view')).toContainText('Clubs');
+    await expect(page.locator('#view')).toContainText('Social');
     if (clubs.length) {
-      await expect(page.locator('#view .rooms .card').first()).toBeVisible();
-      await expect(page.locator('#view .rooms .card').first()).toContainText(String(clubs[0].name));
+      await expect(page.locator('#socialHolder .grid .card').first()).toBeVisible();
+      await expect(page.locator('#view')).toContainText(String(clubs[0].name));
     } else {
-      await expect(page.locator('#view')).toContainText('No club exists yet');
+      await expect(page.locator('#view')).toContainText('No club yet');
     }
     await expect(page.locator('#view')).not.toContainText('did not answer');
 
     // Alerts: guests are told what they need, not shown invented alerts.
     await page.locator('#dock button[data-tab="alerts"]').click();
-    await expect(page.locator('#view')).toContainText('Sign in at the hub to keep your followers here.');
+    await expect(page.locator('#view')).toContainText('Sign in at the hub to keep your followers and unread lounges here.');
     assertClean(problems);
   });
 
@@ -288,8 +289,8 @@ test.describe('the live frontend pages', () => {
     const problems = watch(page);
     await openPage(page, '/social/chat/');
     await expect(page.locator('#dock')).toBeVisible();
-    await expect(page.locator('#view')).toContainText('Lounges');
-    await expect(page.locator('#view .rooms .card').first()).toBeVisible();
+    await expect(page.locator('#view')).toContainText('The feed');
+    await expect(page.locator('#feedCol')).toBeVisible();
     assertClean(problems);
   });
 });

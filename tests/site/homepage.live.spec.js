@@ -52,10 +52,7 @@ test.describe('the live homepage', () => {
     await expect(page.locator('.mod[data-app="social"]')).toHaveAttribute('href', '/social/');
     await expect(page.locator('.mod[data-app="arena"]')).toHaveAttribute('href', '/arena/');
     await expect(page.locator('.mod[data-app="coach"]')).toHaveAttribute('href', '/coach/');
-    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute(
-      'href',
-      'https://pedrammokarrami.github.io/petrosub-web/'
-    );
+    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute('href', '/game-sub/');
     await expect(page.locator('.mod[data-app="search"]')).toHaveAttribute('data-world-search', '');
     await expect(page.locator('.mod[data-app="profile"]')).toHaveAttribute('data-ag-profile', '');
     const socialBackground = await page
@@ -158,14 +155,8 @@ test.describe('the live homepage', () => {
     await page.locator('#ag-wrap .guest').click();
     await expect(page.locator('#ag-wrap')).toHaveCount(0);
 
-    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute(
-      'href',
-      'https://pedrammokarrami.github.io/petrosub-web/'
-    );
-    await expect(page.locator('footer a', { hasText: 'Game Sub' })).toHaveAttribute(
-      'href',
-      'https://pedrammokarrami.github.io/petrosub-web/'
-    );
+    await expect(page.locator('.mod[data-app="game-sub"]')).toHaveAttribute('href', '/game-sub/');
+    await expect(page.locator('footer a', { hasText: 'Game Sub' })).toHaveAttribute('href', '/game-sub/');
 
     await page.locator('.mod[data-app="search"] .cta').click();
     await expect
