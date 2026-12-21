@@ -84,6 +84,23 @@ async function openPs2Game(page, title) {
   };
 }
 
+// Opens a game directly in Steam's own PC interface (the shared console kit):
+// its library row holds the game; the first click selects it and the second
+// opens its details.
+async function openSteamGame(page, title) {
+  await openConsole(page, 'valve', 'steam');
+  const tile = page.locator('#tvOs .steam-row').filter({ hasText: title }).first();
+  await expect(tile).toBeVisible({ timeout: 30_000 });
+  await tile.click();
+  await tile.click();
+  await expect(page.locator('.ck-details')).toBeVisible({ timeout: 15_000 });
+  return {
+    kind: 'ck',
+    details: page.locator('.ck-details'),
+    play: page.locator('.ck-details [data-ck="play"]'),
+  };
+}
+
 // Chooses a game in the wall search: Console TV opens that game's console
 // with the game selected first (the same route a visitor takes).
 async function openFromWallSearch(page, title) {
@@ -367,7 +384,7 @@ test('Console TV plays a probed PC game through the shared console kit', async (
   });
   expect(pcRow, 'a probed playable PC game exists').toBeTruthy();
   const title = titleFor(pcRow);
-  const detail = await openGameDetail(page, title);
+  const detail = await openSteamGame(page, title);
   expect(detail.kind, `${title} opens the shared console kit`).toBe('ck');
   await expect(detail.details).toContainText('Playable in the browser');
   await expect(detail.play).toHaveText('Play');
