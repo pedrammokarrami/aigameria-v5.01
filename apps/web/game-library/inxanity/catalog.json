@@ -475,7 +475,7 @@
           "engine": null,
           "launch_url": "https://redcoats.io/app/",
           "launch_method": "external",
-          "iframe_supported": true,
+          "iframe_supported": null,
           "controller_support": [],
           "keyboard_support": null,
           "gamepad_support": null,
@@ -487,11 +487,10 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
+          "verification_status": "EXTERNAL_ONLY",
           "last_verified": "2026-12-21",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Frame probe: the frame loaded but rendered no game surface (canvas, video or nested game frame)."
           ],
           "test_report": "apps/web/game-library/inxanity/evidence.json",
           "web_port_release_year": null,
@@ -1770,12 +1769,9 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
+          "verification_status": "PLAYABLE",
           "last_verified": "2026-12-21",
-          "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
-          ],
+          "known_issues": [],
           "test_report": "apps/web/game-library/inxanity/evidence.json",
           "web_port_release_year": null,
           "notes": [
@@ -3434,8 +3430,9 @@
           "verification_status": "PARTIALLY_PLAYABLE",
           "last_verified": "2026-12-21",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface.",
-            "it rendered a DOM page, not a canvas/video game surface"
+            "Probe note: it rendered a DOM page, not a canvas/video game surface; a loading overlay stayed visible.",
+            "it rendered a DOM page, not a canvas/video game surface",
+            "a loading overlay stayed visible"
           ],
           "test_report": "apps/web/game-library/inxanity/evidence.json",
           "web_port_release_year": null,
@@ -3976,44 +3973,6 @@
           "engine": "petari engine",
           "launch_url": "https://hedgeplays2.github.io/SMGwebport/",
           "launch_method": "external",
-          "iframe_supported": null,
-          "controller_support": [
-            "keyboard",
-            "gamepad",
-            "touch",
-            "mouse"
-          ],
-          "keyboard_support": true,
-          "gamepad_support": true,
-          "touch_support": true,
-          "fullscreen_supported": null,
-          "mobile_support": true,
-          "desktop_support": true,
-          "requires_internet": true,
-          "license": "UNVERIFIED",
-          "legal_status": "UNVERIFIED",
-          "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
-          "web_port_release_year": null,
-          "notes": [
-            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/super-mario-galaxy)."
-          ]
-        },
-        {
-          "name": "raw.githack.com (original repo)",
-          "source_url": "https://raw.githack.com/T4ctica1YT/SMGwebport/main/index.html",
-          "source_repository": null,
-          "technology": [
-            "HTML5",
-            "JavaScript",
-            "WebAssembly"
-          ],
-          "engine": "petari engine",
-          "launch_url": "https://raw.githack.com/T4ctica1YT/SMGwebport/main/index.html",
-          "launch_method": "external",
           "iframe_supported": true,
           "controller_support": [
             "keyboard",
@@ -4035,6 +3994,44 @@
           "last_verified": "2026-12-21",
           "known_issues": [],
           "test_report": "apps/web/game-library/inxanity/evidence.json",
+          "web_port_release_year": null,
+          "notes": [
+            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/super-mario-galaxy)."
+          ]
+        },
+        {
+          "name": "raw.githack.com (original repo)",
+          "source_url": "https://raw.githack.com/T4ctica1YT/SMGwebport/main/index.html",
+          "source_repository": null,
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "WebAssembly"
+          ],
+          "engine": "petari engine",
+          "launch_url": "https://raw.githack.com/T4ctica1YT/SMGwebport/main/index.html",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "gamepad",
+            "touch",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": true,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": true,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/super-mario-galaxy)."
@@ -6444,9 +6441,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PLAYABLE",
+          "verification_status": "PARTIALLY_PLAYABLE",
           "last_verified": "2026-12-21",
-          "known_issues": [],
+          "known_issues": [
+            "Probe note: a loading overlay stayed visible.",
+            "a loading overlay stayed visible"
+          ],
           "test_report": "apps/web/game-library/inxanity/evidence.json",
           "web_port_release_year": null,
           "notes": [
@@ -7666,12 +7666,9 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
+          "verification_status": "PLAYABLE",
           "last_verified": "2026-12-21",
-          "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
-          ],
+          "known_issues": [],
           "test_report": "apps/web/game-library/inxanity/evidence.json",
           "web_port_release_year": null,
           "notes": [
@@ -12493,9 +12490,8 @@
           "verification_status": "PARTIALLY_PLAYABLE",
           "last_verified": "2026-12-21",
           "known_issues": [
-            "Probe note: a loading overlay stayed visible; real input did not change the picture in the probe; the page threw an uncaught error: Unable to decode audio data.",
+            "Probe note: a loading overlay stayed visible; the page threw an uncaught error: Unable to decode audio data.",
             "a loading overlay stayed visible",
-            "real input did not change the picture in the probe",
             "the page threw an uncaught error: Unable to decode audio data"
           ],
           "test_report": "apps/web/game-library/inxanity/evidence.json",
@@ -23058,12 +23054,9 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
+          "verification_status": "PLAYABLE",
           "last_verified": "2026-12-21",
-          "known_issues": [
-            "Probe note: the frame rendered a game surface but the picture looked blank in the probe.",
-            "the game surface looked blank"
-          ],
+          "known_issues": [],
           "test_report": "apps/web/game-library/inxanity/evidence.json",
           "web_port_release_year": null,
           "notes": [
@@ -23555,6 +23548,44 @@
           "engine": null,
           "launch_url": "https://combatskirmish.net/quickjoin",
           "launch_method": "external",
+          "iframe_supported": true,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": true,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-21",
+          "known_issues": [
+            "Probe note: the frame rendered a game surface but the picture looked blank in the probe.",
+            "the game surface looked blank"
+          ],
+          "test_report": "apps/web/game-library/inxanity/evidence.json",
+          "web_port_release_year": null,
+          "notes": [
+            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/counter-strike)."
+          ]
+        },
+        {
+          "name": "INXANITY Player: Surfd (surf)",
+          "source_url": "https://play.gamesportedtobrowser.com/p/counter-strike-surf",
+          "source_repository": null,
+          "technology": [
+            "HTML5",
+            "JavaScript"
+          ],
+          "engine": null,
+          "launch_url": "https://play.gamesportedtobrowser.com/p/counter-strike-surf",
+          "launch_method": "external",
           "iframe_supported": null,
           "controller_support": [
             "keyboard",
@@ -23574,45 +23605,6 @@
           "last_verified": null,
           "known_issues": [],
           "test_report": null,
-          "web_port_release_year": null,
-          "notes": [
-            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/counter-strike)."
-          ]
-        },
-        {
-          "name": "INXANITY Player: Surfd (surf)",
-          "source_url": "https://play.gamesportedtobrowser.com/p/counter-strike-surf",
-          "source_repository": null,
-          "technology": [
-            "HTML5",
-            "JavaScript"
-          ],
-          "engine": null,
-          "launch_url": "https://play.gamesportedtobrowser.com/p/counter-strike-surf",
-          "launch_method": "external",
-          "iframe_supported": true,
-          "controller_support": [
-            "keyboard",
-            "touch"
-          ],
-          "keyboard_support": true,
-          "gamepad_support": null,
-          "touch_support": true,
-          "fullscreen_supported": null,
-          "mobile_support": true,
-          "desktop_support": true,
-          "requires_internet": true,
-          "license": "UNVERIFIED",
-          "legal_status": "UNVERIFIED",
-          "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
-          "known_issues": [
-            "Probe note: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
-            "a loading overlay stayed visible",
-            "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy."
-          ],
-          "test_report": "apps/web/game-library/inxanity/evidence.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/counter-strike)."
@@ -23717,9 +23709,8 @@
           "verification_status": "PARTIALLY_PLAYABLE",
           "last_verified": "2026-12-21",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe; the page threw an uncaught error: Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated..",
-            "real input did not change the picture in the probe",
-            "the page threw an uncaught error: Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated."
+            "Probe note: real input did not change the picture in the probe.",
+            "real input did not change the picture in the probe"
           ],
           "test_report": "apps/web/game-library/inxanity/evidence.json",
           "web_port_release_year": null,
@@ -29544,30 +29535,30 @@
     "at": "2026-12-21",
     "run": {
       "workflow": "inxanity games acquisition",
-      "run_id": "50757383305",
-      "run_number": "3",
+      "run_id": "50760306062",
+      "run_number": "6",
       "ref": "mission/inxanity-game-acquisition",
-      "sha": "e8d6f9664e179b1965c2fdf0b860da8d38fe19d1",
+      "sha": "a42a29ee57127c23fb8c0f69c45d41658866b9c8",
       "job": "acquire"
     },
     "targets": 306,
     "tested": 290,
-    "playable": 62,
-    "partially_playable": 152,
-    "external_only": 75,
+    "playable": 64,
+    "partially_playable": 149,
+    "external_only": 76,
     "broken": 1,
     "unavailable": 16,
     "needs_assets": 0,
     "mobile_tested": 82,
     "mobile_playable": 82,
-    "with_screenshot": 201
+    "with_screenshot": 213
   },
   "statuses": {
     "BROKEN": 1,
-    "EXTERNAL_ONLY": 194,
+    "EXTERNAL_ONLY": 195,
     "NEEDS_ASSETS": 1,
-    "PARTIALLY_PLAYABLE": 152,
-    "PLAYABLE": 62,
+    "PARTIALLY_PLAYABLE": 149,
+    "PLAYABLE": 64,
     "UNAVAILABLE": 16
   },
   "runtimes": {
