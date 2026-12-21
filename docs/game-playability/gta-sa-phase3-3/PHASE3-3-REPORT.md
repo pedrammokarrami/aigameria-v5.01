@@ -57,7 +57,7 @@ Budgets are TARGET, not measured: desktop ~4 GiB RAM, 512 MiB+ wasm heap; mobile
 4. **Missing real-game readers/systems**: COL2/COL3 collision, native geometry/tristrips/BinMesh, IFP animation/skinning, player model outside `gta3.img` (`models/player/*`), vehicles/handling, NPC AI, audio, missions; `gta.dat` `COLFILE 0` index and collision paths not consumed by the runtime.
 5. **Edge white canvas** needs a visual re-check.
 6. **Physical Android/iPhone** not tested; WebKit OPFS refused in headless runner.
-7. **Phase 3.3 workflow not yet run** on a clean remote branch; commit `d7b7d9f` is local because concurrent chats keep switching the shared checkout.
+7. **Real GTA SA files still absent in CI**: the Phase 3.3 intake workflow ran (50777479054) and its four synthetic intake tests passed, but with `GTA_SA_FILES_DIR` empty it recorded MOUNT_BLOCKED; real operational evidence still needs a supplied legal folder.
 8. **Legal review** of UnityStandardAssets, NavMeshes and UGameCoreUtilities (no licence file at pinned commits) and game-derived `Assets/Resources/*.txt` before any public Unity build; MirrorLite is MIT (`Mirror/LICENSE`).
 
 ## Reproducible real-file procedure
@@ -71,7 +71,7 @@ Budgets are TARGET, not measured: desktop ~4 GiB RAM, 512 MiB+ wasm heap; mobile
 - Phase 3 runtime baseline: `e9df72f` (report bot `9f2b750`); render fixes `5ebfe37`, `888d06d`.
 - SanAndreasUnity: `f685c437f48721afc0787f27d22c85d96e8684c7`; compatibility source `5106d48`.
 - Verified CI: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50766439744 — jobs `156658215227`, `156658214860`, `156659023178`.
-- Phase 3.3 CI run ID: not yet assigned (not pushed).
+- Phase 3.3 CI: **run 50777479054** (job `156695139766`, 9 s) PASSED on commit `52d9707` — the four intake tests passed (`4 pass, 0 fail`) and the run recorded **MOUNT_BLOCKED** for the real folder because `GTA_SA_FILES_DIR` was empty. URL: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50777479054
 
 ## Screenshots
 
