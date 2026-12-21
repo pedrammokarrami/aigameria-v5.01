@@ -328,9 +328,16 @@ function isYearTag(tag) {
 function hasTag(tags, name) {
   return array(tags).some((tag) => text(tag).toLowerCase() === name.toLowerCase());
 }
+function archiveYear(value) {
+  const year = Number(value);
+  return Number.isInteger(year) && year >= 1950 && year <= 2026 ? year : null;
+}
 function parseYear(game) {
   for (const tag of array(game.tags)) {
-    if (isYearTag(tag)) return Number(tag);
+    if (isYearTag(tag)) {
+      const year = archiveYear(tag);
+      if (year) return year;
+    }
   }
   const hay = [
     game.desc,
@@ -344,7 +351,10 @@ function parseYear(game) {
   ];
   for (const pattern of patterns) {
     const match = pattern.exec(hay);
-    if (match) return Number(match[1]);
+    if (match) {
+      const year = archiveYear(match[1]);
+      if (year) return year;
+    }
   }
   return null;
 }
