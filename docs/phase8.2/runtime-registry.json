@@ -1,41 +1,431 @@
 {
   "schema": "aigameria.phase8.2.runtime-registry/1",
-  "generated_at": "2026-12-21T00:00:00.000Z",
-  "pre_run": true,
-  "note": "Written by scripts/phase8.2-report.mjs from the measured Phase 8.2 browser audit; this pre-run draft makes no new verification claim. The Phase 8.1 statuses are unchanged until the Phase 8.2 run re-measures them.",
+  "generated_at": "2026-12-21T18:15:10.498Z",
+  "commit": "39872b142fa705bc0eeb7ea75c9007b4cb4e0444",
+  "run_id": "50865712325",
+  "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50865712325",
+  "browser": "Chromium 161.0.8219.4",
   "source": "apps/web/runtime-bridge/runtimes.json (unchanged from Phase 8.1)",
+  "digests": {
+    "runtimes": "1bde941e5feb62514fddc70294ab58978405aa8d1693544beacb58a60f610f74",
+    "games": "20941606dca9322c52d1a46b998634ebe08676ff72026a75fa38318695e65296",
+    "pinned": null
+  },
+  "upstream": {
+    "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
+    "branch": "runtime/universal-gaming-v4",
+    "commit": "cc37153cf5e789d0d87ad7285f63963a4806df43",
+    "playable_games": "https://raw.githubusercontent.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/cc37153cf5e789d0d87ad7285f63963a4806df43/api/v1/playable-games.json"
+  },
+  "summary": {
+    "runtimeFamilies": 4,
+    "familiesVerified": [],
+    "familiesPartial": [
+      "melonjs",
+      "blockly-games"
+    ],
+    "familiesNotPlayable": [
+      "html5-native"
+    ],
+    "thirdRuntime": "melonjs",
+    "thirdRuntimeVerified": false,
+    "registryGames": 16,
+    "registryRuntimes": 4,
+    "regressionOk": true
+  },
   "runtimes": [
     {
       "id": "html5-native",
+      "name": "Browser-native HTML5 (DOM, Canvas, WebGL)",
+      "engine": "The browser's own HTML5, DOM, Canvas 2D and WebGL APIs running each game's custom code; no emulator core.",
+      "repository": "https://github.com/doublespeakgames/adarkroom",
+      "runtime_license": {
+        "name": "Varies by game",
+        "spdx": "MPL-2.0 (A Dark Room); BSD-3-Clause extracted code with Google art/trademark caveat (Chrome Dino)",
+        "repository": "https://github.com/doublespeakgames/adarkroom"
+      },
+      "game_formats": [
+        "HTML5",
+        "JavaScript",
+        "CSS",
+        "Canvas 2D",
+        "WebGL",
+        "DOM"
+      ],
+      "required_assets": [],
+      "bios_firmware": [],
+      "licensing_status": "OPEN_LICENSE for A Dark Room (MPL-2.0); PARTIAL_OPEN_LICENSE for Chrome Dino (extracted source BSD-3-Clause, Google art/trademark not relicensed). Nothing is bundled; official hosted pages are linked.",
+      "browser_compatibility": "Chromium desktop at 1280x800 measured by the probe; modern browsers with DOM, Canvas and WebGL.",
+      "mobile_compatibility": "Chromium mobile viewport 390x844 measured by the probe; the two integrated games declare mobile support.",
+      "controller_support": {
+        "keyboard": true,
+        "pointer": true,
+        "touch": true,
+        "gamepad_api": "The bridge normalises Gamepad API buttons to actions only where the runtime profile has a mapping (Chrome Dino: Space/ArrowUp jump). A Dark Room uses its own DOM buttons.",
+        "physical_hardware_verified": false
+      },
+      "audio_support": "WebAudio/HTMLAudio owned by the game inside its own frame; measured with an AudioContext/media-play instrumentation. Audible speaker output is not observable in headless Chromium.",
+      "save_state_support": "The game's own localStorage where the game writes it; A Dark Room was tested for save persistence across a bridge Restart. No emulator save-state API is claimed.",
+      "pause_resume_support": false,
+      "known_limitations": [
+        "The game is hosted on its own origin inside a cross-origin frame; the bridge cannot pause it, read its save slot directly, or inject trusted keys into it. Real keyboard, pointer and touch input are delivered by the browser to the focused frame.",
+        "Chrome Dino art and the Google name remain Google's; only the extracted source repository records BSD-3-Clause; the bridge bundles no game file.",
+        "A Dark Room is the fully open-licensed representative of this family (MPL-2.0); Chrome Dino is kept as a second verified game with its partial-open licence disclosed."
+      ],
+      "adapter": "runtime-bridge/bridge.js (iframe runtime adapter)",
+      "game_ids": [
+        "a-dark-room",
+        "chrome-dino"
+      ],
+      "integrated": true,
       "verification": {
-        "status": "UNKNOWN",
+        "status": "NOT_PLAYABLE",
+        "tested_games": [
+          {
+            "id": "a-dark-room",
+            "status": "NOT_PLAYABLE",
+            "passedProfiles": []
+          }
+        ],
+        "passed_games": [],
+        "partial_games": [],
         "previous_phase8_1_status": "VERIFIED",
-        "note": "Phase 8.1 VERIFIED; re-measured as the Phase 8.2 regression (A Dark Room) on Desktop 1440x900, iPhone 15 Pro Max 430x932 and iPhone SE 375x667."
+        "source": "docs/phase8.2/real-game-validation/audit.json",
+        "note": "No tested game in this family passed the real start input on this run."
       }
     },
     {
       "id": "wasm4",
+      "name": "WASM-4 (WebAssembly fantasy console)",
+      "engine": "WASM-4 web runtime executing a WebAssembly cartridge on a Canvas display.",
+      "repository": "https://github.com/aduros/wasm4",
+      "runtime_license": {
+        "name": "ISC License",
+        "spdx": "ISC",
+        "repository": "https://github.com/aduros/wasm4"
+      },
+      "game_formats": [
+        "WebAssembly (.wasm cartridge)",
+        "WASM-4",
+        "Canvas",
+        "JavaScript"
+      ],
+      "required_assets": [],
+      "bios_firmware": [],
+      "licensing_status": "Runtime ISC (aduros/wasm4). Cartridges tested: Sapper and Formula 1 (WASM-4) are MIT and OPEN_LICENSE. Nothing is bundled; the official GitHub Pages builds are linked.",
+      "browser_compatibility": "Chromium with WebAssembly and Canvas; measured at 1280x800.",
+      "mobile_compatibility": "Chromium 390x844 with touch; the pages expose on-screen WASM-4 controls; measured by the probe.",
+      "controller_support": {
+        "keyboard": true,
+        "pointer": true,
+        "touch": true,
+        "gamepad_api": "The bridge maps Gamepad API d-pad/A/X to WASM-4 actions; the hosted page's own keyboard/touch controls use arrows and Z/X.",
+        "physical_hardware_verified": false
+      },
+      "audio_support": "WASM-4 runtime can drive WebAudio for cartridges that sound; the probe instruments AudioContext/media play. A silent cartridge is recorded as such, not assumed audible.",
+      "save_state_support": "The WASM-4 web runtime exposes no persistent save-state API here; the game records no save data. No save is claimed.",
+      "pause_resume_support": false,
+      "known_limitations": [
+        "No cartridge file is bundled: the official GitHub Pages build of each MIT cartridge is linked.",
+        "The hosted WASM-4 page is cross-origin: pause/resume and save-state are not exposed to the bridge.",
+        "The runtime version is not declared by the hosted page; the upstream runtime repository is aduros/wasm4 (ISC)."
+      ],
+      "adapter": "runtime-bridge/bridge.js (iframe runtime adapter)",
+      "game_ids": [
+        "sapper-wasm4",
+        "formula-1-wasm4"
+      ],
+      "integrated": true,
       "verification": {
-        "status": "UNKNOWN",
+        "status": "UNTESTED",
+        "tested_games": [],
+        "passed_games": [],
+        "partial_games": [],
         "previous_phase8_1_status": "NOT_PLAYABLE",
-        "note": "Not tested in Phase 8.2; the Phase 8 NOT_PLAYABLE result stands."
+        "source": "docs/phase8.2/real-game-validation/audit.json",
+        "note": "No game in this family was tested in this Phase 8.2 run; the previous Phase 8.1 status stands and no new claim is made."
       }
     },
     {
       "id": "melonjs",
+      "name": "MelonJS (HTML5 game engine)",
+      "engine": "melonJS HTML5 Canvas/WebGL game engine running the game's own code.",
+      "repository": "https://github.com/melonjs/melonJS",
+      "runtime_license": {
+        "name": "MIT License",
+        "spdx": "MIT",
+        "repository": "https://github.com/melonjs/melonJS"
+      },
+      "game_formats": [
+        "HTML5",
+        "JavaScript",
+        "Canvas",
+        "MelonJS",
+        "WebGL"
+      ],
+      "required_assets": [],
+      "bios_firmware": [],
+      "licensing_status": "Engine melonJS is MIT (melonjs/melonJS). Clumsy Bird game code and its assets are GPL-3.0 (ellisonleao/clumsy-bird), a Flappy Bird-style clone; the Vault notes no original Flappy Bird assets are copied. The bridge bundles nothing.",
+      "browser_compatibility": "Chromium desktop 1280x800 (measured). MelonJS supports Canvas/WebGL in current browsers.",
+      "mobile_compatibility": "Chromium 390x844 with touch measured; Clumsy Bird declares touch and pointer support.",
+      "controller_support": {
+        "keyboard": true,
+        "pointer": true,
+        "touch": true,
+        "gamepad_api": "The bridge maps A/Start to Space and d-pad to arrow keys for the profile; Clumsy Bird itself reads Space/click/touch.",
+        "physical_hardware_verified": false
+      },
+      "audio_support": "MelonJS audio (HTMLAudio/WebAudio) inside the game's own frame; measured by the probe. Audible output is not observable in headless Chromium.",
+      "save_state_support": "The game's own storage only where it writes it (for example a local high score); the probe checks persistence when keys exist. No emulator save-state API is claimed.",
+      "pause_resume_support": false,
+      "known_limitations": [
+        "The Clumsy Bird repository is archived (GitHub API on 2026-12-21 reported archived=true) although its GitHub Pages build was still reachable for the probe; this is an external availability risk.",
+        "The hosted page is cross-origin: pause/resume is not exposed to the bridge.",
+        "Clumsy Bird is a Flappy Bird-style clone, not the original Flappy Bird; the bridge bundles no original assets."
+      ],
+      "adapter": "runtime-bridge/bridge.js (iframe runtime adapter)",
+      "game_ids": [
+        "clumsy-bird"
+      ],
+      "integrated": true,
       "verification": {
-        "status": "UNKNOWN",
+        "status": "PARTIAL",
+        "tested_games": [
+          {
+            "id": "clumsy-bird",
+            "status": "PARTIAL",
+            "passedProfiles": []
+          }
+        ],
+        "passed_games": [],
+        "partial_games": [
+          "clumsy-bird"
+        ],
         "previous_phase8_1_status": "PARTIAL",
-        "note": "The third runtime family under verification in Phase 8.2 with Clumsy Bird; the status is written from the measured rows."
+        "source": "docs/phase8.2/real-game-validation/audit.json",
+        "note": "A game in this family was measured playable on some profile but did not pass on all three profiles; the family is reported PARTIAL."
       }
     },
     {
       "id": "blockly-games",
+      "name": "Blockly Games (visual-programming runtime)",
+      "engine": "Blockly Games visual-programming runtime: blocks execute a program that drives the SVG game surface.",
+      "repository": "https://github.com/blockly-games/blockly-games",
+      "runtime_license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "repository": "https://github.com/blockly-games/blockly-games"
+      },
+      "game_formats": [
+        "HTML5",
+        "JavaScript",
+        "SVG",
+        "Blockly"
+      ],
+      "required_assets": [],
+      "bios_firmware": [],
+      "licensing_status": "Blockly Games is Apache-2.0 (blockly-games/blockly-games). Nothing is bundled; the official blockly.games page is linked.",
+      "browser_compatibility": "Chromium with JavaScript and SVG; measured at 1280x800.",
+      "mobile_compatibility": "Chromium 390x844 with touch on the Run Program button; measured by the probe.",
+      "controller_support": {
+        "keyboard": true,
+        "pointer": true,
+        "touch": true,
+        "gamepad_api": "The bridge maps the action button to the profile's run/Enter action; the hosted page's Run Program control is the real gameplay input.",
+        "physical_hardware_verified": false
+      },
+      "audio_support": "The Maze level uses no game audio in this slice; no AudioContext is expected. The bridge's own audio is still initialised on the Play gesture and measured.",
+      "save_state_support": "Blockly Games keeps its own level progress in its origin storage where it writes it; the probe records any keys and their persistence. No emulator save-state API is claimed.",
+      "pause_resume_support": false,
+      "known_limitations": [
+        "The hosted page is cross-origin: pause/resume is not exposed to the bridge.",
+        "Only the Maze level is validated in this run; the other Blockly Games levels remain untested and not labelled playable here.",
+        "The runtime version is not declared by the hosted page; the engine repository is blockly-games/blockly-games (Apache-2.0)."
+      ],
+      "adapter": "runtime-bridge/bridge.js (iframe runtime adapter)",
+      "game_ids": [
+        "blockly-games-maze"
+      ],
+      "integrated": true,
       "verification": {
-        "status": "UNKNOWN",
+        "status": "PARTIAL",
+        "tested_games": [
+          {
+            "id": "blockly-games-maze",
+            "status": "PARTIAL",
+            "passedProfiles": []
+          }
+        ],
+        "passed_games": [],
+        "partial_games": [
+          "blockly-games-maze"
+        ],
         "previous_phase8_1_status": "VERIFIED",
-        "note": "Phase 8.1 VERIFIED; re-measured as the Phase 8.2 regression (Blockly Games: Maze) on Desktop 1440x900, iPhone 15 Pro Max 430x932 and iPhone SE 375x667."
+        "source": "docs/phase8.2/real-game-validation/audit.json",
+        "note": "A game in this family was measured playable on some profile but did not pass on all three profiles; the family is reported PARTIAL."
       }
+    }
+  ],
+  "registry_games": [
+    {
+      "id": "2048",
+      "runtimeId": "wasm4",
+      "title": "2048",
+      "launchUrl": "https://peter.tilde.team/games/w4-2048/",
+      "license": "MIT",
+      "legalStatus": "OPEN_LICENSE",
+      "status": "NOT_PLAYABLE",
+      "reason": "Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe."
+    },
+    {
+      "id": "a-dark-room",
+      "runtimeId": "html5-native",
+      "title": "A Dark Room",
+      "launchUrl": "https://adarkroom.doublespeakgames.com/",
+      "license": "MPL-2.0",
+      "legalStatus": "OPEN_LICENSE",
+      "status": "PASS",
+      "reason": "desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit"
+    },
+    {
+      "id": "chrome-dino",
+      "runtimeId": "html5-native",
+      "title": "Chrome Dino (T-Rex Runner)",
+      "launchUrl": "https://chromedino.com/",
+      "license": "BSD-3-Clause (extracted source)",
+      "legalStatus": "PARTIAL_OPEN_LICENSE",
+      "status": "PARTIAL",
+      "reason": "desktop: real input changed the game, but: a second input showed no continued progression | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit"
+    },
+    {
+      "id": "sapper-wasm4",
+      "runtimeId": "wasm4",
+      "title": "Sapper (WASM-4)",
+      "launchUrl": "https://ov7a.github.io/sapper/",
+      "license": "MIT",
+      "legalStatus": "OPEN_LICENSE",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input was delivered but neither the rendered picture nor the game DOM changed"
+    },
+    {
+      "id": "formula-1-wasm4",
+      "runtimeId": "wasm4",
+      "title": "Formula 1 (WASM-4)",
+      "launchUrl": "https://joyrider3774.github.io/formula1_wasm4/",
+      "license": "MIT",
+      "legalStatus": "OPEN_LICENSE",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input changed the game, but: a second input showed no continued progression"
+    },
+    {
+      "id": "clumsy-bird",
+      "runtimeId": "melonjs",
+      "title": "Clumsy Bird",
+      "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+      "license": "GPL-3.0",
+      "legalStatus": "OPEN_LICENSE",
+      "status": "PARTIAL",
+      "reason": "desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame"
+    },
+    {
+      "id": "blockly-games-maze",
+      "runtimeId": "blockly-games",
+      "title": "Blockly Games: Maze",
+      "launchUrl": "https://blockly.games/maze?lang=en",
+      "license": "Apache-2.0",
+      "legalStatus": "OPEN_LICENSE",
+      "status": "PASS",
+      "reason": "desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit"
+    },
+    {
+      "id": "hextris",
+      "runtimeId": "html5-native",
+      "title": "Hextris",
+      "launchUrl": "https://hextris.io/",
+      "license": "NOASSERTION (see repository LICENSE)",
+      "legalStatus": "UNVERIFIED",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the hosted page refused to load in the frame (chrome-error://chromewebdata/) | mobile: the hosted page refused to load in the frame (chrome-error://chromewebdata/)"
+    },
+    {
+      "id": "hexgl",
+      "runtimeId": "html5-native",
+      "title": "HexGL",
+      "launchUrl": "https://hexgl.bkcore.com/play/",
+      "license": "MIT",
+      "legalStatus": "OPEN_LICENSE",
+      "status": "NOT_PLAYABLE",
+      "reason": "Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe."
+    },
+    {
+      "id": "astray",
+      "runtimeId": "html5-native",
+      "title": "Astray",
+      "launchUrl": "https://wwwtyro.github.io/Astray/",
+      "license": "Unlicense",
+      "legalStatus": "OPEN_LICENSE",
+      "status": "NOT_PLAYABLE",
+      "reason": "Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe."
+    },
+    {
+      "id": "floppy-bird",
+      "runtimeId": "melonjs",
+      "title": "Floppy Bird",
+      "launchUrl": "https://nebez.github.io/floppybird/",
+      "license": "Apache-2.0",
+      "legalStatus": "OPEN_LICENSE",
+      "status": "NOT_PLAYABLE",
+      "reason": "Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe."
+    },
+    {
+      "id": "battle-city",
+      "runtimeId": "html5-native",
+      "title": "Battle City",
+      "launchUrl": "https://battle-city.berrry.app/",
+      "license": "UNVERIFIED (GitHub API reports no license)",
+      "legalStatus": "UNVERIFIED",
+      "status": "NOT_PLAYABLE",
+      "reason": "Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe."
+    },
+    {
+      "id": "river-raid",
+      "runtimeId": "html5-native",
+      "title": "River Raid",
+      "launchUrl": "https://plicerin.github.io/riverraid-rom-port/",
+      "license": "UNVERIFIED (GitHub API reports no license)",
+      "legalStatus": "UNVERIFIED",
+      "status": "NOT_PLAYABLE",
+      "reason": "Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe."
+    },
+    {
+      "id": "pac-man",
+      "runtimeId": "html5-native",
+      "title": "Pac-Man",
+      "launchUrl": "https://pacman.platzh1rsch.ch/",
+      "license": "CC0-1.0",
+      "legalStatus": "PARTIAL_OPEN_LICENSE",
+      "status": "NOT_PLAYABLE",
+      "reason": "Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The Pac-Man name and characters remain Namco IP."
+    },
+    {
+      "id": "skifree-js",
+      "runtimeId": "html5-native",
+      "title": "SkiFree",
+      "launchUrl": "https://basicallydan.github.io/skifree.js/",
+      "license": "MIT (code; sprite credit noted in README)",
+      "legalStatus": "PARTIAL_OPEN_LICENSE",
+      "status": "NOT_PLAYABLE",
+      "reason": "Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The README credits the sprites to The Spriters Resource."
+    },
+    {
+      "id": "blockly-games-bird",
+      "runtimeId": "blockly-games",
+      "title": "Blockly Games: Bird",
+      "launchUrl": "https://blockly.games/bird?lang=en",
+      "license": "Apache-2.0",
+      "legalStatus": "OPEN_LICENSE",
+      "status": "NOT_PLAYABLE",
+      "reason": "Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe."
     }
   ]
 }
