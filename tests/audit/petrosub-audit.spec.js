@@ -232,12 +232,20 @@ test('settings and data: real values persist across reload and clear removes the
   await screenshot(page, test, 'settings-persisted');
 
   // WebKit's Playwright pointer click stalls on a button whose handler swaps
-  // the whole stage in the same tick; the DOM click runs the same real handler.
-  const clearTrigger = webkit ? 'dom-click' : 'pointer';
-  if (clearTrigger === 'dom-click') await page.locator('#set-clear').evaluate((node) => node.click());
-  else await page.locator('#set-clear').click();
-  await expect(page.locator('.menu-item')).toHaveCount(7);
+  // the whole stage in the same tick; focusing the real button and pressing
+  // Enter activates the same handler from a real keyboard event.
+  const clearTrigger = webkit ? 'keyboard-enter' : 'pointer';
+  if (clearTrigger === 'keyboard-enter') {
+    await page.locator('#set-clear').focus();
+    await page.keyboard.press('Enter');
+  } else {
+    await page.locator('#set-clear').click();
+  }
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('petrosub.v3')), { timeout: 5000 })
+    .toBeNull();
   const afterClear = await page.evaluate(() => localStorage.getItem('petrosub.v3'));
+  await expect(page.locator('.menu-item')).toHaveCount(7);
   const data = { before, changed, afterReload, afterClear, clearTrigger, navigationTrigger: webkit ? 'dom-click' : 'pointer' };
   evidence(test, 'settings-storage', data);
 
