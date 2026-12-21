@@ -386,6 +386,13 @@ async function clickMatchingButton(gameFrame, patternSource, waitMs) {
         const text = ((await node.innerText().catch(() => '')) || '').trim();
         if (!re.test(text)) continue;
         await node.click({ timeout: 4000, force: true });
+        await node.evaluate((element) => {
+          try {
+            element.click();
+          } catch (error) {
+            /* the pointer click above may be enough */
+          }
+        }).catch(() => {});
         return {
           id: (await node.getAttribute('id').catch(() => '')) || '',
           text: text.slice(0, 90),
@@ -424,6 +431,33 @@ async function pressRunProgram(gameFrame, patterns) {
     await sleep(250);
   }
   return null;
+}
+
+// Clicks one of the WASM-4 web runtime's on-screen controls. They live in
+// the WASM4-VIRTUAL-GAMEPAD shadow root as div#dpad, div#action1 (X) and
+// div#action2 (Z); Playwright locators pierce open shadow roots.
+async function clickWasm4Button(gameFrame, selector, waitMs) {
+  const deadline = Date.now() + (waitMs || 6000);
+  while (Date.now() <= deadline) {
+    try {
+      const button = gameFrame.locator(selector).first();
+      if ((await button.count()) > 0 && await button.isVisible().catch(() => false)) {
+        await button.click({ timeout: 4000, force: true });
+        await button.evaluate((element) => {
+          try {
+            element.click();
+          } catch (error) {
+            /* the pointer click above may be enough */
+          }
+        }).catch(() => {});
+        return { selector, clicked: true };
+      }
+    } catch (error) {
+      /* the shadow root may still be warming up; keep trying */
+    }
+    await sleep(500);
+  }
+  return { selector, clicked: false };
 }
 
 async function pressKeys(page, keys, holdMs) {
@@ -656,12 +690,10 @@ async function auditGame(context, viewport, candidate) {
         round1.clickedRun = await pressRunProgram(gameFrame, plan.runButtons || [/run program/i]);
         await sleep(plan.settleMs || 900);
       } else if (plan.kind === 'wasm4') {
-        round1.clicked = await clickMatchingButton(gameFrame, plan.buttonPattern || '^z$', 10000);
-        if (!round1.clicked) {
-          round1.focused = await clickCenterOf(gameFrame, frameEl);
-          round1.keys = await pressKeys(page, plan.round1Keys || ['KeyZ'], plan.holdMs || 120);
-        } else {
-          round1.secondClick = await clickMatchingButton(gameFrame, plan.buttonPattern || '^z$', 1200);
+        round1.clicks = [];
+        for (const selector of plan.round1Selectors || ['#action2', '#action1']) {
+          round1.clicks.push(await clickWasm4Button(gameFrame, selector, 6000));
+          await sleep(350);
         }
         await sleep(plan.settleMs || 800);
       } else {
@@ -706,8 +738,11 @@ async function auditGame(context, viewport, candidate) {
           round2.clickedRun = await pressRunProgram(gameFrame, plan.runButtons || [/reset program/i, /run program/i]);
           await sleep(plan.settleMs || 900);
         } else if (plan.kind === 'wasm4') {
-          round2.clicked = await clickMatchingButton(gameFrame, plan.secondPattern || plan.buttonPattern || '^[zx]$', 5000);
-          round2.clicked2 = await clickMatchingButton(gameFrame, plan.secondPattern || plan.buttonPattern || '^[zx]$', 1500);
+          round2.clicks = [];
+          for (const selector of plan.round2Selectors || ['#action1', '#action2']) {
+            round2.clicks.push(await clickWasm4Button(gameFrame, selector, 4000));
+            await sleep(350);
+          }
           await sleep(plan.settleMs || 800);
         } else {
           const keys = plan.keys || ['Space', 'ArrowUp'];

@@ -121,8 +121,8 @@ const CANDIDATES = [
     pauseSupported: false,
     test: {
       kind: 'wasm4',
-      buttonPattern: '^z$',
-      secondPattern: '^[zx]$',
+      round1Selectors: ['#action2', '#action1'],
+      round2Selectors: ['#action1', '#action2'],
       settleMs: 800,
     },
   },
@@ -143,8 +143,8 @@ const CANDIDATES = [
     pauseSupported: false,
     test: {
       kind: 'wasm4',
-      buttonPattern: '^z$',
-      secondPattern: '^[zx]$',
+      round1Selectors: ['#action2', '#action1'],
+      round2Selectors: ['#action1', '#action2'],
       settleMs: 800,
     },
   },
