@@ -57,6 +57,33 @@ async function openWall(page) {
   await expect(page.locator('.tv-card[data-maker="archive"]')).toBeVisible();
 }
 
+// Opens one console from the wall itself, the way a visitor selects a maker
+// and then one of that maker's consoles (the power-on film plays first).
+async function openConsole(page, maker, consoleId) {
+  await page.goto('/console-tv.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator(`.tv-card[data-maker="${maker}"]`)).toBeVisible({ timeout: 45_000 });
+  await page.locator(`.tv-card[data-maker="${maker}"]`).click();
+  await page.locator(`.tv-card[data-console="${consoleId}"]`).click();
+  await expect(page.locator('body[data-view="os"]')).toHaveCount(1, { timeout: 60_000 });
+  await expect(page.locator('#tvOs')).toBeVisible({ timeout: 30_000 });
+}
+
+// Opens a game directly in the PS2's own interface: its disc list holds the
+// game; the first click selects the disc and the second opens its details.
+async function openPs2Game(page, title) {
+  await openConsole(page, 'sony', 'ps2');
+  const tile = page.locator('#tvOs .ps2-game').filter({ hasText: title }).first();
+  await expect(tile).toBeVisible({ timeout: 30_000 });
+  await tile.click();
+  await tile.click();
+  await expect(page.locator('.ps2-details')).toBeVisible({ timeout: 15_000 });
+  return {
+    kind: 'ps2',
+    details: page.locator('.ps2-details'),
+    play: page.locator('.ps2-details [data-act="play"]'),
+  };
+}
+
 // Chooses a game in the wall search: Console TV opens that game's console
 // with the game selected first (the same route a visitor takes).
 async function openFromWallSearch(page, title) {
@@ -262,7 +289,7 @@ test('Console TV plays PES 6 inside the PS2 and returns to the console', async (
   test.setTimeout(180_000);
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
-  const detail = await openGameDetail(page, 'PES 6');
+  const detail = await openPs2Game(page, 'PES 6');
   expect(detail.kind, 'PES 6 opens the PS2 interface').toBe('ps2');
   await expect(detail.details).toContainText('Playable in the browser');
   await expect(detail.play).toHaveText('Play');
@@ -287,7 +314,7 @@ test('Console TV labels PES 2014 PARTIALLY_PLAYABLE and names the limitations in
   test.setTimeout(180_000);
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
-  const detail = await openGameDetail(page, 'PES 2014');
+  const detail = await openPs2Game(page, 'PES 2014');
   expect(detail.kind, 'PES 2014 opens the PS2 interface').toBe('ps2');
   await expect(detail.details).toContainText('Partly playable in the browser');
   await expect(detail.play).toHaveText('Play');
@@ -314,7 +341,7 @@ test('Console TV shows GTA III EXTERNAL_ONLY on its own site and never claims Pl
   test.setTimeout(150_000);
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
-  const detail = await openGameDetail(page, 'Grand Theft Auto III');
+  const detail = await openPs2Game(page, 'Grand Theft Auto III');
   expect(detail.kind, 'GTA III opens the PS2 interface').toBe('ps2');
   await expect(detail.details).toContainText('Playable on its own site');
   await expect(detail.play).toHaveText('Not playable in AIGAMERIA');
@@ -385,7 +412,7 @@ test('with every external site blocked, the catalog, statuses and runtime Back s
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
   await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/i, (route) => route.abort());
-  const detail = await openGameDetail(page, 'PES 2014');
+  const detail = await openPs2Game(page, 'PES 2014');
   expect(detail.kind, 'PES 2014 opens the PS2 interface offline').toBe('ps2');
   await expect(detail.details).toContainText('Partly playable in the browser');
   await expect(detail.play).toHaveText('Play');
