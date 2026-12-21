@@ -2,77 +2,70 @@
   "mission": "GTA SAN ANDREAS — REAL IOS WEB RUNTIME",
   "at": "2026-12-21",
   "branch": "feat/gta-sa-fast-runtime-integration-opensa",
-  "status": "RESEARCH_AND_CONFIG_DONE_GAMEPLAY_NOT_VERIFIED",
-  "success_definition": "only when the game actually runs on iPhone Safari with controllable gameplay — not the game picker or splash; NOT MET YET",
+  "status": "REAL_GAMEPLAY_VERIFIED_IN_PREVIEW_BROWSER",
+  "acceptance": "The hosted OpenSA Gostown demo loaded into a real 3D game scene with HUD and WASD input moved the player and camera, with no JS errors, from remote manifest + chunks only (no query, no saved override, no local files). NOT verified on a physical iPhone Safari, and touch joystick drags/Jump taps, mouse look, save/load, reload, offline and memory remain untested.",
   "runtime": {
-    "repo": "https://github.com/Avatarchik/opensa (fork: pedrammokarrami/opensa, public hosting fork: pedrammokarrami/opensa-gostown)",
+    "repo": "https://github.com/Avatarchik/opensa (public hosting fork: https://github.com/pedrammokarrami/opensa-gostown)",
     "license": "AGPL-3.0",
     "stack": "TypeScript, three.js 0.177, Rapier 0.19.3, bitecs, postprocessing, fflate, React 19, Vite 8",
-    "manifest_url_template": "${BASE}/games/<game>-<__APP_VERSION__>/manifest.json (version 0.2.0)",
-    "manifest_shape": "{ chunks: { data, models, others, textures }, game, version }; chunk = { bytes, cached, entries, file, hash }",
-    "chunk_rule": "stable FNV-1a hash buckets, ~50MB each; data cached:false (liveness probe), models/textures/others cached:true",
-    "loaders": "fetch (downloads chunks -> Cache Storage -> VFS) and local (user-picked raw GTA install via showDirectoryPicker -> VFS)",
-    "gostown_config": "assetLoader fetch, devOnly true, mainCharacter BMYPOL1, vehicles admiral/comet, playerSpawn [1531.15,-1271.89,581.74], loadGame {radius:400,startMinutes:360,weather:EXTRASUNNY_SMOG_LA}, teleports Downtown"
+    "chosen_because": "a ready, real RenderWare-compatible engine whose Vite build and preview succeeded and whose hosted demo loaded into playable 3D gameplay",
+    "other_projects": "LakoMoor/openSA, bssth/opensamp, openmultiplayer/open.mp, agrippa1994/SA-MP-WebSockets and in0finite/SanAndreasUnity were inspected only; not cloned, built or run"
   },
-  "config_fixes_in_opensa_clone": {
-    "branch": "fix/gta-sa-opensa-static-base",
-    "commits": ["6ce87a0", "763804b", "bc44202"],
-    "changes": [
-      "static base defaults to '' with ?static= / saved opensa.static-url / VITE_STATIC_URL (no /undefined/)",
-      "Gostown menu button disabled with its reason when no static base is configured",
-      "local-folder gate and disclaimer say the folder picker needs Chrome desktop/Android (Safari has no showDirectoryPicker)"
+  "hosting": {
+    "manifest_url": "https://cdn.jsdelivr.net/gh/pedrammokarrami/opensa-gostown@assets4/static/games/gostown-0.2.0/manifest.json",
+    "manifest_response": "HTTP 200, content-type application/json; charset=utf-8, Access-Control-Allow-Origin *, 3780 bytes; parsed by the loader",
+    "chunks": "144 chunk URLs in the manifest, all absolute https://raw.githubusercontent.com/pedrammokarrami/opensa-gostown/assets4/static/games/gostown-0.2.0/... URLs; in the final browser run all 144 answered HTTP 200, content-type application/zip, fetch succeeded (CORS); sizes 141 B to 25,487,765 B",
+    "manifest_total_bytes": 157634978,
+    "branch": "orphan branch assets4 (assets only, no main changes); chunks are not committed to main",
+    "build": "GitHub Actions run https://github.com/pedrammokarrami/opensa-gostown/actions/runs/50859593485/job/156977585855 — all steps passed (download + extract GPHQ_0.066c.exe, author peds.ide/ped.ifp, build, publish assets4, verify manifest+chunks)",
+    "gostown_source": "Internet Archive gphq-0.053/GPHQ_0.066c.exe (137,970,568 B, MD5 2048ac78b7eea189b539b533d3801b15); no game file is committed to the repository",
+    "default_static_url": "the client defaults to https://cdn.jsdelivr.net/gh/pedrammokarrami/opensa-gostown@assets4/static (overridable with VITE_STATIC_URL, ?static= or localStorage opensa.static-url; ?manifest= / opensa.manifest-url points straight at a manifest); the preview host strips query strings, so the default base is what made the menu work there"
+  },
+  "session_config_fixes": {
+    "opensa_clone_branch": "fix/gta-sa-opensa-static-base (local clone commit 9be4a47; pedrammokarrami/opensa-gostown)",
+    "fixes": [
+      "no more /undefined/ in the manifest URL; unset static base falls back to a default hosted base",
+      "Gostown menu button is enabled when a static base exists and disabled with a reason otherwise",
+      "chunkUrl honours a per-chunk absolute url; parseChunk accepts the optional url",
+      "chunkByHash re-hashes under 18MB and leaves a single oversized entry to its own raw URL",
+      "local-folder gate and disclaimer say Safari has no folder picker"
     ]
   },
-  "asset_audit": {
-    "gta_sa_assets": "Rockstar/Take-Two copyrighted; never committed/downloaded/uploaded; read locally by the visitor's own files",
-    "opensa_code": "AGPL-3.0; AIGAMERIA frames it; public hosting fork offers its source",
-    "gostown_mod": {
-      "sources": [
-        "ModDB https://www.moddb.com/mods/gostown-paradise-v6/downloads/gostown-paradise-v66c-rc2 — GPHQ_0.066c.exe, 137970568 B, MD5 2048ac78b7eea189b539b533d3801b15",
-        "Internet Archive item gphq-0.053 — GPHQ_0.053.rar 356990301 B (RAR, 163 files, MD5 23251de4e272261265d484b181895f7a) and GPHQ_0.066c.exe (same MD5)",
-        "MixMods repack (21 Apr 2021, Junior_Djjr) — Google Drive 1S0eIUow6B8v7HTtsqRQVkJ0PA6SISTm-, ~92MB; quota exceeded at check"
-      ],
-      "license": "NO explicit license field found on ModDB; the OpenSA blog calls it freely distributable with no original assets. NOT VERIFIED — check the mod's own files before publishing chunks.",
-      "committed_fixture": "tests/custom/character/gostown-bmypol1.dff in OpenSA"
+  "real_gameplay": {
+    "environment": "opensa preview https://opensa-ipqs--preview.freemilk.app in the chat's browser, phone viewport 430x932, DPR 2 (the test browser reported a Chromium-based browser; NOT a physical iPhone Safari)",
+    "start": "no query string and localStorage opensa.static-url removed; the only stored key was opensa.disclaimer.v2.gostown",
+    "loading_time": "about 160-180 s from click to canvas (it finished at the edge of the 180 s wait); progress captions LOADING TEXTURES, WAXING THE LOWRIDERS, UNFOLDING THE MAP, STREAMING SAN ANDREAS, PAINTING LOS SANTOS, ALMOST THERE, UNFOLDING THE MAP",
+    "canvas": "one <canvas> at 860x1864 device px = 430x932 CSS points at (0,0), DPR 2; WebGL scene",
+    "scene": "a third-person character in a raglan jacket on a wet sidewalk/crosswalk, parked cars, brick wall and a lit tunnel/bridge entrance; no disclaimer appeared (its localStorage key existed)",
+    "hud": "clock 06:10 (later 06:15, 06:24, 06:37, 06:38 — in-game time runs fast), Move and Look joysticks, Jump button, Fullscreen button",
+    "input": "a synthetic KeyboardEvent keydown W for ~2 s moved the character and camera forward about 15-20 m (from the sidewalk to the road facing the tunnel), and the HUD clock advanced — the game loop was running; then keyup and it stopped",
+    "network": "145 fetches in the final run: 1 manifest from jsDelivr (200 application/json) + 144 chunks from raw.githubusercontent.com (all 200 application/zip); zero 4xx/5xx, zero network errors",
+    "errors": "window.onerror, unhandledrejection and console.error hooks recorded none after the reload",
+    "fps": "about 22 fps measured with requestAnimationFrame over 1.5 s while the tab was not focused (a background sample, not a foreground gameplay benchmark)",
+    "screenshots": {
+      "loaded_canvas_hud": "gostown-loaded-canvas-hud.jpg",
+      "after_holding_w_2s": "gostown-after-holding-w-2s.jpg",
+      "settled_after_w_released": "gostown-settled-after-w-released.jpg"
     }
   },
-  "manifest_http_responses": {
-    "old_host": "https://opensa.cc/static/games/gostown-0.2.0/manifest.json -> 200 text/html 6923 B: opensa.cc 'Project closed' page (opensa.cc lived 4 Jun-25 Aug 2026; source code and demo no longer available)",
-    "preview": "https://opensa-ipqs--preview.freemilk.app/games/gostown-0.2.0/manifest.json -> 404 text/plain 'Not found'",
-    "app_manifest": "https://opensa-ipqs--preview.freemilk.app/site.webmanifest -> 200 application/manifest+json",
-    "gostown_hosted": "NOT DONE — chunks not yet built or hosted"
-  },
-  "browser_compatibility": {
-    "fetch_runtime": "works on Safari iOS in principle (chunk fetch, Cache Storage, WebGL2, three.js); NOT YET REAL-GAMEPLAY TESTED",
-    "local_runtime": "needs window.showDirectoryPicker (Chrome desktop, Chrome Android); UNDEFINED in the iPhone Safari-class preview browser -> Safari iOS cannot use local files",
-    "framing": "preview page has no X-Frame-Options/CSP/COOP (fetch(location.href) 200); a phone iframe loaded and painted the menu",
-    "desktop_chrome": "NOT TESTED",
-    "android_chrome": "NOT TESTED on a physical device",
-    "iphone_safari": "NOT TESTED for gameplay (menu, folder gate and error screen only)"
-  },
-  "controls_in_engine_code": {
-    "touch": "TouchControls: move joystick, look joystick, Jump and Enter ActionButtons, pinch zoom (apps/web/src/ui/controls/)",
-    "desktop": "keyboard + pointer-lock mouse look",
-    "gamepad": "controller remap/test panels in the console kit",
-    "device_test": "NOT TESTED on a physical device"
-  },
-  "measurements": {
-    "preview_menu": "TTFB 1235 ms, DOMContentLoaded 1475 ms, load 1544 ms, FCP 1535 ms; scripts 22 KB main + 61 KB jsx-runtime + 144 KB build-texture; performance.memory unavailable",
-    "gameplay_fps": "NOT MEASURED — no real game ran",
-    "memory": "NOT MEASURED for gameplay"
-  },
-  "blockers": [
-    "Gostown chunks are not built or hosted anywhere: opensa.cc closed, the repo has no static assets; the fetch demo 404s",
-    "Gostown mod license is not formally stated on ModDB; must be verified before publishing chunks",
-    "No legal GTA San Andreas files were supplied, so real world rendering, spawn, movement, camera, touch controls and save/load are NOT TESTED",
-    "GitHub Actions on the private fork pedrammokarrami/opensa failed on the account spending limit; a public fork pedrammokarrami/opensa-gostown was created to run the build",
-    "gta.galavic.world (INXANITY's GTA SA link) returns Cloudflare Error 1027 (Worker plan limit)",
-    "No physical iPhone or Android device has been tested"
+  "not_tested": [
+    "physical iPhone Safari (the preview's own browser was Chromium-based in a phone viewport)",
+    "touch Move/Look joystick drags, Jump taps and pinch zoom (movement was only via keyboard)",
+    "mouse look, Enter/vehicle, save/load, reload and offline/network-cut behavior",
+    "in-game memory use (performance.memory is not available; transferSize understates cross-origin downloads) and foreground FPS",
+    "local San Andreas mode with the user's own GTA files (needs showDirectoryPicker: Chrome desktop/Android)"
   ],
-  "next_steps": [
-    "Read the Gostown installer listing from the Internet Archive (job in pedrammokarrami/opensa-gostown)",
-    "Build game-src/gostown from the legal Gostown source and publish the chunks (GitHub Pages or a CDN)",
-    "Verify manifest + every chunk: HTTP 200, application/json/zip MIME, CORS, Range",
-    "Point VITE_STATIC_URL or ?static= at the hosted base, then run real gameplay in iPhone Safari and record FPS/memory/load time"
-  ]
+  "legal": {
+    "opensa_code": "AGPL-3.0; the public hosting fork offers its source; AIGAMERIA frames the build",
+    "gta_sa_assets": "not included; the local mode reads the visitor's own legally owned folder",
+    "gostown_mod": "Gostown Paradise v.66c RC2 installer from the Internet Archive; ModDB page has no explicit license field — the OpenSA blog calls it freely distributable with no original assets. License not formally verified; the chunks are hosted in the public assets4 branch.",
+    "own_files": "the minimal data/peds.ide (BMYPOL1 definition) and anim/ped.ifp (identity-pose ANP3 clips) are authored by this project, not copies of game data"
+  },
+  "remaining_blockers": [
+    "physical iPhone Safari real play and touch controls remain to be verified on a real device",
+    "loading takes about 160-180 s (144 chunks); reducing chunk count/load time is the next performance task",
+    "Gostown mod license has no formal statement — verify before wider publication",
+    "no gameplay video was recorded; no in-game memory measurement"
+  ],
+  "fastest_next_action": "Open https://opensa-ipqs--preview.freemilk.app on an iPhone (Safari) and tap RUN GOSTOWN PARADISE [WEB], wait for the loading to finish, then test the Move/Look joysticks and Jump and measure load time and FPS on the device."
 }

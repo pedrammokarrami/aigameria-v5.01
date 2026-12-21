@@ -11,14 +11,14 @@
 export const OPENSA = {
   id: 'opensa',
   name: 'OpenSA',
-  label: 'Playable in AIGAMERIA with OpenSA (your own game files)',
+  label: 'Playable in AIGAMERIA with OpenSA (Gostown demo or your own game files)',
   launchUrl: 'https://opensa-ipqs--preview.freemilk.app/',
   repo: 'https://github.com/Avatarchik/opensa',
   license: 'AGPL-3.0',
   evidence:
     'the OpenSA preview built and published in FreeMilk: its menu, local-folder gate and disclaimer rendered in a phone viewport with no script errors; the world and the player need the visitor’s own game files',
   limitations: [
-    'needs your own legally owned GTA San Andreas folder — files stay on your device and are never uploaded',
+    'the San Andreas [local only] mode needs your own legally owned GTA San Andreas folder — files stay on your device and are never uploaded; the Gostown Paradise demo runs from its hosted archives',
     'the folder picker uses the File System Access API: Chrome on desktop and Chrome on Android; iOS Safari and Brave (unless enabled) do not provide it — if the frame blocks the picker, open the runtime in a new tab with a Chromium browser',
   ],
   notice:

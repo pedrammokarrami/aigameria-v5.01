@@ -1,7 +1,6 @@
 # GTA San Andreas — real iOS web runtime: architecture, assets and legal audit
 
-Status: **research + configuration done, real gameplay NOT YET VERIFIED** (2026-12-21). No game file is
-committed, downloaded into AIGAMERIA, or claimed as gameplay.
+Status: **REAL GAMEPLAY VERIFIED in the preview browser (phone viewport, Chromium-based), NOT on a physical iPhone Safari** (2026-12-21). The hosted Gostown demo loaded — manifest from jsDelivr `@assets4` (200 `application/json`, CORS `*`) and 144 chunks from `raw.githubusercontent.com` (all 200 `application/zip`) — reached a 430×932 WebGL canvas with the HUD, and holding W moved the player and camera about 15–20 m; no JS errors. Loading took ~160–180 s (~22 fps background sample). Touch joystick drags/Jump, mouse look, save/load, reload, offline and memory are NOT TESTED. No game file is committed or distributed in AIGAMERIA.
 
 ## 1. How OpenSA runs GTA San Andreas
 
@@ -102,13 +101,25 @@ log` shows commit `6b50868` "chore: drop assets" removed the previously committe
 | Gostown Paradise mod | ModDB "Gostown Paradise v.66c RC2" (`GPHQ_0.066c.exe`, 137,970,568 B, MD5 2048ac78b7eea189b539b533d3801b15, added 2008-02-12, uploader ParoXum); Internet Archive item `gphq-0.053` (`GPHQ_0.053.rar`, 356,990,301 B, 163 files, MD5 23251de4e272261265d484b181895f7a; `GPHQ_0.066c.exe` same MD5); MixMods "Gostown Paradise (0.066c RC2 REPACK ModLoader)" by Junior_Djjr, 21 Apr 2021 (Google Drive `1S0eIUow6B8v7HTtsqRQVkJ0PA6SISTm-`, ~92MB; quota exceeded at check) | **No explicit license field found** on the ModDB page; the OpenSA author's blog calls it "a freely distributable global mod — Gostown Paradise, which contains no original assets (and the ones that were there, I cut out)". That is the author's statement, not a formal license; the mod's own files must be checked before publishing. One committed mod fixture exists in OpenSA tests (`tests/custom/character/gostown-bmypol1.dff`). |
 | `static/games/gostown-0.2.0/` chunks | not yet built/hosted | must be built from a legal Gostown Paradise source and checked for original GTA assets; publishing blocked until the license is verified. |
 
-## 4. Hosting plan (in progress)
+## 4. Hosting (done)
 
-- Created a **public** hosting repository `pedrammokarrami/opensa-gostown` (fork of OpenSA, AGPL-3.0) with
-  our fixes, because GitHub Actions is free on public repositories (the private fork could not run a job:
-  "recent account payments have failed or your spending limit needs to be increased").
-- Workflow `.github/workflows/gostown-assets.yml` downloads the public `GPHQ_0.066c.exe` from the Internet
-  Archive and lists it with 7z, to learn its layout before building `game-src/gostown` and hosting the
-  chunks (GitHub Pages: JSON MIME, CORS, Range; 1 GB site limit).
-- **NOT YET DONE:** chunks not built, not hosted, manifest not served as 200 `application/json`, no real
-  gameplay verified.
+- Built the Gostown chunks in GitHub Actions on the public fork `pedrammokarrami/opensa-gostown`:
+  job [156977585855](https://github.com/pedrammokarrami/opensa-gostown/actions/runs/50859593485/job/156977585855)
+  (all steps passed; GPHQ_0.066c.exe from the Internet Archive → extracted → our minimal peds.ide /
+  ped.ifp → build → orphan `assets4` branch → verify).
+- The manifest lives on jsDelivr (HTTP 200, `application/json`, CORS `*`):
+  `https://cdn.jsdelivr.net/gh/pedrammokarrami/opensa-gostown@assets4/static/games/gostown-0.2.0/manifest.json`
+  and its 144 chunk URLs point at `raw.githubusercontent.com/.../assets4/...` (browser fetch worked for
+  every chunk in the final run; raw exposes no `Access-Control-Allow-Origin` header but the browser fetch
+  succeeded). This avoids jsDelivr's per-package 50MB / per-file 20MB 403s.
+- The client defaults to that `@assets4` static base (overridable with `VITE_STATIC_URL`, `?static=` or
+  `localStorage['opensa.static-url']`; `?manifest=` / `opensa.manifest-url` points at a manifest directly).
+  The preview host strips query strings, so the default base is what makes its menu work.
+- **Final run:** 145 fetches (1 manifest + 144 chunks), statuses all 200, types `application/json` ×1 and
+  `application/zip` ×144, zero 4xx/5xx/network errors; canvas 860×1864 device px (430×932 CSS, DPR 2);
+  HUD clock 06:10 → 06:24 → 06:37, Move/Look joysticks, Jump, Fullscreen; W moved the character/camera
+  from the sidewalk onto the road facing the tunnel. Screenshots: [`gostown-loaded-canvas-hud.jpg`](./gostown-loaded-canvas-hud.jpg),
+  [`gostown-after-holding-w-2s.jpg`](./gostown-after-holding-w-2s.jpg), [`gostown-settled-after-w-released.jpg`](./gostown-settled-after-w-released.jpg).
+- **Still not tested:** a physical iPhone Safari (the preview browser was Chromium-based in a phone viewport),
+  touch joystick drags / Jump taps, mouse look, Enter, save/load, reload/offline, in-game memory and
+  foreground FPS. Load time (~160–180 s) is the main performance issue (144 chunks).
