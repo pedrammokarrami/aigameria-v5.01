@@ -157,7 +157,7 @@ test('the archive web ports are classified truthfully and Play follows the archi
   expect(report.tombRaider.embeddable).toBe(evidencePlayable('tomb-raider'));
   expect(report.wolfenstein.kind, 'an EXTERNAL_ONLY game keeps its own-site status card').toBe('external');
   expect(report.wolfenstein.embeddable).toBe(false);
-  expect(report.wolfenstein.launchUrl).toBe('https://silentspacemarine.com/');
+  expect(report.wolfenstein.launchUrl).toBe('https://dos.zone/wolfenstein-3d-may-05-1992/');
   expect(report.doom.kind, 'Doom follows its INXANITY evidence').toBe(
     evidencePlayable('doom') ? 'native' : 'not-playable'
   );
