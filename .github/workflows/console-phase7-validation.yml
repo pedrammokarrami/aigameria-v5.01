@@ -115,7 +115,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: phase7-regression-${{ matrix.console }}
-          path: docs/console-phase7
+          path: docs/console-phase7/${{ matrix.console }}/test-results
           if-no-files-found: warn
           retention-days: 14
 
@@ -166,12 +166,36 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Download this run's real evidence
+      - name: Download this run's real runtime evidence
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          pattern: phase7-*
+          name: phase7-runtime
           path: docs/console-phase7
-          merge-multiple: true
+      - name: Download this run's Phase 6 regression results
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: phase7-regression-*
+          path: .phase7-regression
+      - name: Put each console's Phase 6 regression results in its own folder
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const ids = ["genesis","amiga","sega32x","msx","pcengine","switch","steam","gbc","megadrive","c64"];
+            for (const id of ids) {
+              const from = path.join(".phase7-regression", `phase7-regression-${id}`);
+              if (!fs.existsSync(from)) { console.log(`${id}: no regression artifact`); continue; }
+              const to = path.join("docs/console-phase7", id, "test-results");
+              fs.mkdirSync(to, { recursive: true });
+              for (const name of fs.readdirSync(from)) {
+                fs.copyFileSync(path.join(from, name), path.join(to, name));
+              }
+              console.log(`${id}: regression results copied`);
+            }
+          '
       - name: Read this run's actual CI job ids
         env:
           GH_TOKEN: ${{ github.token }}

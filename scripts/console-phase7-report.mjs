@@ -21,6 +21,7 @@ const REPOSITORY = process.env.GITHUB_REPOSITORY || 'pedrammokarrami/aigameria-v
 const SERVER = process.env.GITHUB_SERVER_URL || 'https://github.com';
 const JOBS_FILE = process.env.PHASE7_JOBS_FILE || '';
 const STATUS = { PASS: 'PASS', PARTIAL: 'PARTIAL', FAIL: 'FAIL', NA: 'NOT_APPLICABLE' };
+const VIEWS = ['desktop', 'mobile'];
 
 async function readJSON(file) {
   try {
@@ -111,7 +112,7 @@ function claimedGames(runtime) {
 function gameRun(runtime, gameId) {
   const viewports = (runtime && runtime.viewports) || {};
   const out = {};
-  for (const view of ['desktop', 'mobile']) {
+  for (const view of VIEWS) {
     const result = (viewports[view] && (viewports[view].gameExecutions || []).find((one) => one.id === gameId)) || null;
     out[view] = result ? { status: result.status, checks: result.checks || {}, measurements: result.measurements || {}, errors: result.errors || [] } : null;
   }
@@ -126,9 +127,49 @@ function gameStatus(runs) {
   return STATUS.PARTIAL;
 }
 
+// The runtime job writes one audit per viewport as soon as that viewport
+// finishes and the grouped per-console audit after the second viewport. Read
+// the viewport files first so a run that stopped halfway still reports only
+// what really ran, never a stale copy from an earlier run.
+async function loadRuntime(cfg) {
+  const folder = path.join(OUT, cfg.id);
+  const grouped = await readJSON(path.join(folder, 'runtime-audit.json'));
+  const files = {
+    desktop: await readJSON(path.join(folder, 'runtime-audit-desktop.json')),
+    mobile: await readJSON(path.join(folder, 'runtime-audit-mobile.json')),
+  };
+  const fromGrouped = (grouped && grouped.viewports) || {};
+  const viewports = {
+    desktop: files.desktop || fromGrouped.desktop || null,
+    mobile: files.mobile || fromGrouped.mobile || null,
+  };
+  if (!viewports.desktop && !viewports.mobile) return null;
+  const first = viewports.desktop || viewports.mobile;
+  return {
+    schema: 'aigameria.console-phase7.console-runtime-audit/1',
+    phase: 7,
+    generated_at: (grouped && grouped.generated_at) || first.generated_at || '',
+    commit: (grouped && grouped.commit) || first.commit || '',
+    run_id: (grouped && grouped.run_id) || first.run_id || '',
+    job: (grouped && grouped.job) || first.job || '',
+    browser: (grouped && grouped.browser) || first.browser || '',
+    console: cfg.id,
+    name: first.name || cfg.name,
+    gamepad: (viewports.desktop && viewports.desktop.gamepad) || (viewports.mobile && viewports.mobile.gamepad) || null,
+    independent: Boolean(first.games.length === 0 || first.gameExecutions.length > 0),
+    viewports,
+    knownLimitations: [
+      ...new Set([
+        ...((viewports.desktop && viewports.desktop.knownLimitations) || []),
+        ...((viewports.mobile && viewports.mobile.knownLimitations) || []),
+      ]),
+    ],
+  };
+}
+
 async function buildConsole(cfg) {
   const folder = path.join(OUT, cfg.id);
-  const runtime = await readJSON(path.join(folder, 'runtime-audit.json'));
+  const runtime = await loadRuntime(cfg);
   const regDesktop = cfg.extra ? null : await readJSON(path.join(folder, 'test-results', 'desktop.json'));
   const regMobile = cfg.extra ? null : await readJSON(path.join(folder, 'test-results', 'mobile.json'));
   const phase6 = cfg.extra ? null : await readJSON(path.join(PHASE6, cfg.id, 'scores.json'));
@@ -138,8 +179,17 @@ async function buildConsole(cfg) {
   const regM = cfg.extra
     ? { status: STATUS.NA, note: 'This archive-only card has no Phase 6 regression suite' }
     : regressionStatus(regMobile);
-  const hasRuntime = Boolean(runtime && runtime.viewports && (runtime.viewports.desktop || runtime.viewports.mobile));
-  const runtimeCheck = (key) => (hasRuntime ? bothViewports(viewportChecks(runtime, key)) || false : false);
+  const viewports = (runtime && runtime.viewports) || {};
+  const viewPresent = (view) => Boolean(viewports[view] && viewports[view].checks);
+  const hasRuntime = viewPresent('desktop') || viewPresent('mobile');
+  const bothRuntime = viewPresent('desktop') && viewPresent('mobile');
+  const missingViews = VIEWS.filter((view) => !viewPresent(view));
+  const noAudit = 'Not measured: no runtime audit was written for this console.';
+  const notBoth = `Not measured at both viewports: the runtime audit is missing for ${missingViews.join(' and ')}.`;
+  const where = (key) =>
+    VIEWS.map((view) => `${view}=${viewPresent(view) ? (viewports[view].checks[key] ? 'PASS' : 'FAIL') : 'MISSING'}`).join(', ');
+  const errorCount = (view) => (viewPresent(view) ? (viewports[view].errors || []).length : 'missing');
+  const runtimeCheck = (key) => (hasRuntime && bothRuntime ? bothViewports(viewportChecks(runtime, key)) : false);
   const home = runtimeCheck('console_home_mounted');
   const expected = runtimeCheck('honest_expected_text');
   const counts = runtimeCheck('archive_counts_match');
@@ -172,10 +222,10 @@ async function buildConsole(cfg) {
       runs,
     };
   });
-  const gameStatusOverall = games.length === 0 ? STATUS.PASS : combine(games.map((game) => game.status));
+  const gameStatusOverall = hasRuntime ? (games.length === 0 ? STATUS.PASS : combine(games.map((game) => game.status))) : STATUS.FAIL;
   const pauseChecks = games.map((game) => {
     const runs = game.runs;
-    const states = ['desktop', 'mobile'].map((view) => {
+    const states = VIEWS.map((view) => {
       const run = runs[view];
       if (!run) return { supported: false, held: false };
       return {
@@ -187,17 +237,17 @@ async function buildConsole(cfg) {
     if (states.some((one) => one.supported)) return STATUS.PARTIAL;
     return STATUS.FAIL;
   });
-  const pauseStatus =
-    games.length === 0 ? STATUS.PASS : combine(pauseChecks);
-  const assetStatus =
-    games.length === 0
+  const pauseStatus = !hasRuntime ? STATUS.FAIL : games.length === 0 ? STATUS.PASS : combine(pauseChecks);
+  const assetStatus = !hasRuntime
+    ? STATUS.FAIL
+    : games.length === 0
       ? STATUS.PASS
       : games.every((game) => (game.assetRequirements || []).length === 0)
         ? STATUS.PASS
         : STATUS.PARTIAL;
   let noUnverifiedPlayable = true;
   if (runtime) {
-    for (const view of ['desktop', 'mobile']) {
+    for (const view of VIEWS) {
       const list = ((runtime.viewports || {})[view] && runtime.viewports[view].games) || [];
       for (const game of list) {
         if (game.embeddable && !(game.runtimeKind === 'native')) noUnverifiedPlayable = false;
@@ -221,56 +271,110 @@ async function buildConsole(cfg) {
     },
     console_home_mounted: {
       status: hasRuntime ? statusOf(home) : STATUS.FAIL,
-      note: hasRuntime ? 'Console TV opened the console home at desktop and mobile sizes.' : 'No runtime audit was written for this console.',
+      note: !hasRuntime
+        ? noAudit
+        : bothRuntime
+          ? home
+            ? 'Console TV opened the console home at desktop and mobile sizes.'
+            : `Console home mount was measured: ${where('console_home_mounted')}.`
+          : notBoth,
     },
     honest_state_and_metadata: {
-      status: hasRuntime ? statusOf(expected && counts && metadata) : STATUS.FAIL,
-      note: 'Expected system text, its real archive count and its own game titles matched in the rendered home.',
+      status: hasRuntime ? statusOf(bothRuntime && expected && counts && metadata) : STATUS.FAIL,
+      note: !hasRuntime
+        ? noAudit
+        : bothRuntime
+          ? `Rendered home checks — expected system text: ${where('honest_expected_text')}; archive count equals the console's games: ${where('archive_counts_match')}; real archive metadata: ${where('real_metadata_shown')}.`
+          : notBoth,
     },
     store_library: {
       status: cfg.extra ? STATUS.NA : hasRuntime ? statusOf(storeOpen && storeContent && storeClose) : STATUS.FAIL,
-      note: cfg.extra ? 'Archive-only console card has no environment store of its own.' : 'The console Store opened with its own content and closed again.',
+      note: cfg.extra
+        ? 'Archive-only console card has no environment store of its own.'
+        : !hasRuntime
+          ? noAudit
+          : bothRuntime
+            ? `The console Store opened with its own content and closed again (opens ${where('store_opens')}; content ${where('store_has_content')}; closes ${where('store_closes')}).`
+            : notBoth,
     },
     search: {
       status: cfg.extra ? STATUS.NA : hasRuntime ? statusOf(searchOpen && searchInput && searchClose) : STATUS.FAIL,
-      note: cfg.extra ? 'Archive-only console card has no per-console search.' : 'The shared search overlay opened, accepted input and closed.',
+      note: cfg.extra
+        ? 'Archive-only console card has no per-console search.'
+        : !hasRuntime
+          ? noAudit
+          : bothRuntime
+            ? `The shared search overlay opened, accepted input and closed (opens ${where('search_opens')}; input ${where('search_input')}; closes ${where('search_closes')}).`
+            : notBoth,
     },
     audio: {
       status: hasRuntime ? statusOf(soundReady && soundPlayed) : STATUS.FAIL,
-      note: 'The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues.',
+      note: !hasRuntime
+        ? noAudit
+        : bothRuntime
+          ? `Sound manager loaded, unlocked on a real gesture and recorded real cue activity (manager ${where('sound_manager_ready')}; cues ${where('sound_cues_played')}). Audible speaker output is not observable in headless Chromium.`
+          : notBoth,
     },
     back_and_exit: {
-      status: hasRuntime ? statusOf(backWall && games.every((game) => game.runs.desktop && game.runs.mobile && game.runs.desktop.checks.exit_returned_home && game.runs.mobile.checks.exit_returned_home)) : STATUS.FAIL,
-      note: 'Back returned to the wall and Esc returned from each launched game to the console home.',
+      status: hasRuntime
+        ? statusOf(
+            bothRuntime &&
+              backWall &&
+              games.every(
+                (game) =>
+                  game.runs.desktop &&
+                  game.runs.mobile &&
+                  game.runs.desktop.checks.exit_returned_home &&
+                  game.runs.mobile.checks.exit_returned_home,
+              ),
+          )
+        : STATUS.FAIL,
+      note: !hasRuntime
+        ? noAudit
+        : bothRuntime
+          ? games.length === 0
+            ? `Back returned to the wall at both sizes (back to wall ${where('back_returns_to_wall')}).`
+            : `Back returned to the wall and Esc returned from each launched game to its console home (back to wall ${where('back_returns_to_wall')}; game exit checks are in game_execution).`
+          : notBoth,
     },
     game_execution: {
       status: gameStatusOverall,
-      note:
-        games.length === 0
+      note: !hasRuntime
+        ? noAudit
+        : games.length === 0
           ? 'No game is claimed playable in AIGAMERIA on this console; the archive games on it are honestly shown as Not Playable.'
-          : `${games.length} claimed playable game(s) were each launched, rendered and accepted real input.`,
+          : `${games.length} claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games.`,
     },
     pause_resume: {
       status: pauseStatus,
-      note:
-        games.length === 0
+      note: !hasRuntime
+        ? noAudit
+        : games.length === 0
           ? 'No claimed playable game on this console; pause/resume is not applicable.'
           : 'The Pause control was exercised; the frame after Resume was compared with the frame before Pause for each game.',
     },
     asset_vault: {
       status: assetStatus,
-      note: games.every((game) => (game.assetRequirements || []).length === 0)
-        ? 'No external game asset is required by the claimed playable builds; no unverified build is labeled playable.'
-        : 'At least one claimed game declares asset requirements that this pass did not furnish.',
+      note: !hasRuntime
+        ? noAudit
+        : games.every((game) => (game.assetRequirements || []).length === 0)
+          ? 'No external game asset is required by the claimed playable builds; no unverified build is labeled playable.'
+          : 'At least one claimed game declares asset requirements that this pass did not furnish.',
     },
     unverified_not_labeled_playable: {
       status: statusOf(noUnverifiedPlayable),
-      note: 'Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status.',
+      note: hasRuntime
+        ? 'Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status.'
+        : noAudit,
     },
     gamepad_controller: gamepad,
     no_page_errors: {
-      status: hasRuntime ? statusOf(noErrors) : STATUS.FAIL,
-      note: 'No console or page error was recorded in the desktop and mobile audits.',
+      status: hasRuntime ? statusOf(bothRuntime && noErrors) : STATUS.FAIL,
+      note: !hasRuntime
+        ? noAudit
+        : bothRuntime
+          ? `Page-origin console/page errors recorded: desktop=${errorCount('desktop')}, mobile=${errorCount('mobile')}. Console messages logged by an embedded external game page are listed separately under known limitations.`
+          : notBoth,
     },
   };
   const limitations = [];
@@ -281,7 +385,7 @@ async function buildConsole(cfg) {
   }
   const runtimeLimitations = [];
   if (runtime) {
-    for (const view of ['desktop', 'mobile']) {
+    for (const view of VIEWS) {
       const list = ((runtime.viewports || {})[view] && runtime.viewports[view].knownLimitations) || [];
       for (const line of list) if (!runtimeLimitations.includes(line)) runtimeLimitations.push(line);
     }
@@ -335,6 +439,8 @@ async function buildConsole(cfg) {
       `docs/console-phase7/${cfg.id}/REPORT.md`,
       `docs/console-phase7/${cfg.id}/scores.json`,
       `docs/console-phase7/${cfg.id}/runtime-audit.json`,
+      `docs/console-phase7/${cfg.id}/runtime-audit-desktop.json`,
+      `docs/console-phase7/${cfg.id}/runtime-audit-mobile.json`,
       `docs/console-phase7/${cfg.id}/test-results/desktop.json`,
       `docs/console-phase7/${cfg.id}/test-results/mobile.json`,
       `docs/console-phase7/${cfg.id}/screenshots/`,
@@ -381,7 +487,7 @@ function renderReport(cfg, scores, criteria, games, runtime, jobs) {
     lines.push('| Game | Runtime | Desktop | Mobile | Pause/resume | Assets | Launch URL |');
     lines.push('| --- | --- | --- | --- | --- | --- | --- |');
     for (const game of games) {
-      const pause = ['desktop', 'mobile'].map((view) => {
+      const pause = VIEWS.map((view) => {
         const run = game.runs[view];
         if (!run) return 'missing';
         return run.checks.pause_supported ? (run.checks.pause_held_picture ? 'held' : 'supported, frame moved') : 'unsupported';
@@ -393,7 +499,7 @@ function renderReport(cfg, scores, criteria, games, runtime, jobs) {
   lines.push('## Real runtime checks');
   lines.push('');
   if (runtime) {
-    for (const view of ['desktop', 'mobile']) {
+    for (const view of VIEWS) {
       const result = (runtime.viewports || {})[view];
       if (!result) {
         lines.push(`- ${view}: no audit file`);
@@ -402,7 +508,12 @@ function renderReport(cfg, scores, criteria, games, runtime, jobs) {
       lines.push(`### ${view} (${result.viewportSize.width}×${result.viewportSize.height})`);
       lines.push('');
       lines.push(`- Status: **${result.status}**`);
+      lines.push(`- Checks: \`${JSON.stringify(result.checks)}\``);
       lines.push(`- Archive and console game counts: ${JSON.stringify(result.measurements.archive)}`);
+      if (result.measurements.store) lines.push(`- Store measurement: ${JSON.stringify(result.measurements.store)}`);
+      if (result.measurements.search) lines.push(`- Search measurement: ${JSON.stringify(result.measurements.search)}`);
+      if (result.measurements.sound) lines.push(`- Sound measurement: ${JSON.stringify(result.measurements.sound)}`);
+      if (result.gamepad) lines.push(`- Gamepad: ${JSON.stringify(result.gamepad)}`);
       for (const game of result.gameExecutions || []) {
         lines.push(`- Game ${game.id}: **${game.status}** · runtime ${game.runtimeKind} · checks ${JSON.stringify(game.checks)} · measurements ${JSON.stringify(game.measurements)}`);
         for (const file of game.evidence || []) lines.push(`  - screenshot \`${path.relative(ROOT, file)}\``);
@@ -435,16 +546,21 @@ function renderReport(cfg, scores, criteria, games, runtime, jobs) {
 }
 
 async function gamepadResult(runtime) {
-  if (!runtime || !runtime.gamepad) {
+  const viewports = (runtime && runtime.viewports) || {};
+  const measured = VIEWS.map((view) => ({ view, pad: viewports[view] && viewports[view].gamepad })).filter((one) => one.pad);
+  if (!measured.length) {
     return {
       status: STATUS.PARTIAL,
-      note: 'No physical gamepad is attached to the CI runner; pointer and keyboard input were exercised, gamepad input was not measured in this pass.',
+      note: runtime
+        ? 'Gamepad input was not measured in this pass.'
+        : 'No runtime audit was written for this console; gamepad input was not measured in this pass.',
     };
   }
-  const state = runtime.gamepad;
+  const notes = measured.map((one) => `${one.view}: ${one.pad.note || ''}`).filter((line) => line.trim());
+  const bothWorked = measured.length === 2 && measured.every((one) => one.pad.connected && one.pad.pressed);
   return {
-    status: state.pressed && state.connected ? STATUS.PASS : STATUS.PARTIAL,
-    note: state.note || 'Gamepad navigation was exercised on the page.',
+    status: bothWorked ? STATUS.PASS : STATUS.PARTIAL,
+    note: `${notes.join(' ')} Gamepad input was injected as a synthetic standard pad through navigator.getGamepads; the CI runner has no physical pad, while pointer and keyboard input were exercised directly.`,
   };
 }
 

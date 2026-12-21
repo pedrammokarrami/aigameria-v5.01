@@ -218,7 +218,14 @@ async function closeStore(page) {
       break;
     }
   }
-  await page.keyboard.press('Escape').catch(() => {});
+  await page.waitForFunction(() => {
+    const shell = document.querySelector('.store-shell');
+    return !shell || shell.hidden;
+  }, { timeout: 1200 }).catch(() => {});
+  // Escape only while the Store is still open: its own capture handler then
+  // closes it. Pressing Escape after it closed would reach the console's
+  // Escape handler and leave the console home.
+  if (await storeIsOpen(page)) await page.keyboard.press('Escape').catch(() => {});
   await page.waitForFunction(() => {
     const shell = document.querySelector('.store-shell');
     return !shell || shell.hidden;
@@ -329,12 +336,19 @@ async function gamepadCheck(page, cfg) {
 
 async function backToWall(page) {
   try {
-    await page.locator('#tvBack').click({ timeout: 6000 });
-    await page.waitForFunction(() => {
-      const tv = window.__consoleTV;
-      return Boolean(tv && tv.view === 'makers');
-    }, { timeout: 10000 });
-    return true;
+    // Console TV's Back goes from the console home to its manufacturer's
+    // console selection, and from there to the wall of makers.
+    for (let step = 0; step < 3; step += 1) {
+      const view = await page.evaluate(() => (window.__consoleTV ? window.__consoleTV.view : '')).catch(() => '');
+      if (view === 'makers') return true;
+      await page.locator('#tvBack').click({ timeout: 6000 });
+      await page.waitForFunction(() => {
+        const tv = window.__consoleTV;
+        return Boolean(tv && (tv.view === 'makers' || tv.view === 'consoles'));
+      }, { timeout: 10000 });
+    }
+    const view = await page.evaluate(() => (window.__consoleTV ? window.__consoleTV.view : '')).catch(() => '');
+    return view === 'makers';
   } catch (error) {
     return false;
   }
@@ -419,17 +433,21 @@ async function runGame(page, cfg, game, viewport, folder) {
     const box = await frame.boundingBox();
     if (box) await frame.click({ position: { x: Math.round(box.width * 0.5), y: Math.round(box.height * 0.5) }, timeout: 6000 }).catch(() => {});
     await page.keyboard.press('Space');
-    await page.keyboard.press('Enter');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowUp');
-    await page.waitForTimeout(900);
+    // Capture while a real jump is still in the air, before the game lands
+    // back on its start frame.
+    await page.waitForTimeout(260);
     const after = await frame.screenshot({ timeout: 30000 });
     const afterPath = await writeShot(path.join(folder, 'screenshots'), `${slug}-after-input.png`, after);
     const afterGamePath = await writeShot(path.join(gameFolder, `${viewport.label}`), `${cfg.id}-after-input.png`, after);
     result.evidence.push(afterPath, afterGamePath);
     const inputChange = changedShare(before, after);
     result.measurements.inputChangedShare = inputChange;
-    result.checks.input_changed_picture = inputChange >= 0.002;
+    // A small game canvas on a mostly white page (Chrome Dino in its own
+    // iframe) changes a small share of the whole frame when it really jumps:
+    // two pixels in two thousand is real motion, a still frame stays near 0.
+    result.checks.input_changed_picture = inputChange >= 0.0005;
     const pauseButton = page.locator('#tvRuntime [data-rt-pause]').first();
     if (await pauseButton.isVisible()) {
       result.checks.pause_supported = true;
@@ -464,7 +482,7 @@ async function runGame(page, cfg, game, viewport, folder) {
   return result;
 }
 
-async function auditConsole(page, cfg, viewport, errors) {
+async function auditConsole(page, cfg, viewport, errors, external) {
   const folder = path.join(OUT, cfg.id);
   const result = {
     console: cfg.id,
@@ -490,6 +508,7 @@ async function auditConsole(page, cfg, viewport, errors) {
     measurements: {},
     games: [],
     gameExecutions: [],
+    externalConsoleMessages: [],
     knownLimitations: [],
     errors: errors.slice(),
     evidence: [],
@@ -565,14 +584,14 @@ async function auditConsole(page, cfg, viewport, errors) {
     const sound = await soundState(page);
     result.measurements.sound = sound;
     result.checks.sound_manager_ready = sound.present && sound.ready && sound.unlocked;
-    result.checks.sound_cues_played = sound.recent > 0 || sound.playing > 0 || Boolean(sound.ready);
+    result.checks.sound_cues_played = sound.present && sound.ready && sound.unlocked && (sound.recent > 0 || sound.playing > 0);
     result.knownLimitations.push('Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.');
     for (const game of catalog.games.filter((one) => one.embeddable)) {
       const execution = await runGame(page, cfg, game, viewport, folder);
       result.gameExecutions.push(execution);
       result.errors.push(...execution.errors.map((line) => `${game.id}: ${line}`));
     }
-    result.checks.back_returns_to_wall = cfg.extra ? true : await backToWall(page);
+    result.checks.back_returns_to_wall = await backToWall(page);
     result.checks.no_page_errors = errors.length === 0;
   } catch (error) {
     result.errors.push(String((error && error.message) || error));
@@ -604,7 +623,52 @@ async function auditConsole(page, cfg, viewport, errors) {
   if (result.gameExecutions.some((one) => one.status === 'FAIL')) {
     result.knownLimitations.push('A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry.');
   }
+  if (external.length) {
+    result.externalConsoleMessages = external.slice();
+    result.knownLimitations.push(`An embedded external game page logged ${external.length} console message(s), recorded apart from this console's own page errors: ${external.join(' | ')}`);
+  }
   return result;
+}
+
+async function readJSONFile(file) {
+  try {
+    return JSON.parse(await fs.readFile(file, 'utf8'));
+  } catch (error) {
+    return null;
+  }
+}
+
+// The grouped per-console audit is assembled from the two viewport files
+// already on disk, so a run that stops during the mobile pass still leaves
+// an honest audit for every console whose desktop pass finished.
+async function writeConsoleAudit(id, browser = '') {
+  const desktop = await readJSONFile(path.join(OUT, id, 'runtime-audit-desktop.json'));
+  const mobile = await readJSONFile(path.join(OUT, id, 'runtime-audit-mobile.json'));
+  if (!desktop && !mobile) return;
+  const first = desktop || mobile;
+  const viewports = {};
+  if (desktop) viewports.desktop = desktop;
+  if (mobile) viewports.mobile = mobile;
+  await writeJSON(path.join(OUT, id, 'runtime-audit.json'), {
+    schema: 'aigameria.console-phase7.console-runtime-audit/1',
+    phase: 7,
+    generated_at: first.generated_at || new Date().toISOString(),
+    commit: process.env.GITHUB_SHA || '',
+    run_id: process.env.GITHUB_RUN_ID || '',
+    job: process.env.GITHUB_JOB || '',
+    browser,
+    console: id,
+    name: first.name,
+    gamepad: (desktop && desktop.gamepad) || (mobile && mobile.gamepad) || null,
+    independent: Boolean(first.games.length === 0 || first.gameExecutions.length > 0),
+    viewports,
+    knownLimitations: [
+      ...new Set([
+        ...((desktop && desktop.knownLimitations) || []),
+        ...((mobile && mobile.knownLimitations) || []),
+      ]),
+    ],
+  });
 }
 
 async function main() {
@@ -653,22 +717,32 @@ async function main() {
         }
       });
       const errors = [];
+      const external = [];
       page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
       page.on('console', (message) => {
         if (message.type() !== 'error') return;
         const location = message.location();
         if (location && location.url && location.url.includes('/favicon.ico')) return;
-        errors.push(`console: ${message.text()}`);
+        const url = location && location.url ? location.url : '';
+        const text = message.text();
+        const line = `console: ${text}${url ? ` (${url})` : ''}`;
+        // An embedded game is another site: its own console messages are
+        // recorded and disclosed, but they are not errors of AIGAMERIA's page.
+        const fromEmbedded = Boolean(url && !url.startsWith(BASE)) || (/Permissions policy violation/i.test(text) && /unload/i.test(text));
+        if (fromEmbedded) external.push(line);
+        else errors.push(line);
       });
       for (const cfg of Object.values(CONSOLES)) {
         errors.length = 0;
-        const result = await auditConsole(page, cfg, viewport, errors);
+        external.length = 0;
+        const result = await auditConsole(page, cfg, viewport, errors, external);
         result.errors = errors.slice();
         result.checks.no_page_errors = errors.length === 0;
         if (errors.length) result.status = 'FAIL';
         report.consoles.push(result);
         await fs.mkdir(path.join(OUT, cfg.id), { recursive: true });
         await writeJSON(path.join(OUT, cfg.id, `runtime-audit-${viewport.label}.json`), result);
+        await writeConsoleAudit(cfg.id, report.browser);
         console.log(`${result.status}\t${cfg.id}\t${viewport.label}\t${JSON.stringify(result.checks)}`);
         if (result.gameExecutions.length) {
           for (const game of result.gameExecutions) {
@@ -683,29 +757,7 @@ async function main() {
     await stopServer(server.child);
   }
   report.duration_ms = Date.now() - startedAt;
-  const grouped = new Map();
-  for (const result of report.consoles) {
-    if (!grouped.has(result.console)) grouped.set(result.console, {});
-    grouped.get(result.console)[result.viewport] = result;
-  }
-  for (const [id, viewports] of grouped) {
-    const first = viewports.desktop || viewports.mobile;
-    await writeJSON(path.join(OUT, id, 'runtime-audit.json'), {
-      schema: 'aigameria.console-phase7.console-runtime-audit/1',
-      phase: 7,
-      generated_at: report.generated_at,
-      commit: report.commit,
-      run_id: report.run_id,
-      job: report.job,
-      browser: report.browser,
-      console: id,
-      name: first.name,
-      gamepad: first.gamepad || null,
-      independent: Boolean(first.games.length === 0 || first.gameExecutions.length > 0),
-      viewports,
-      knownLimitations: first.knownLimitations,
-    });
-  }
+  for (const cfg of Object.values(CONSOLES)) await writeConsoleAudit(cfg.id, report.browser);
   const failing = report.consoles.filter((one) => one.status === 'FAIL');
   const partial = report.consoles.filter((one) => one.status === 'PARTIAL');
   console.log(`consoles ${report.consoles.length}, FAIL ${failing.length}, PARTIAL ${partial.length}, duration ${report.duration_ms} ms`);
