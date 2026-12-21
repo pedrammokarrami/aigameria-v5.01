@@ -456,7 +456,7 @@ export async function validateVaultFile(reader, checks) {
     try {
       const bytes = await reader.readAt(at, magic.length);
       const seen = Array.from(bytes).map((code) => String.fromCharCode(code)).join('');
-      if (seen !== magic) findings.push({ offset: at, expected: magic, seen, ok: false });
+      findings.push({ offset: at, expected: magic, seen, ok: seen === magic });
     } catch (error) {
       findings.push({ offset: at, expected: magic, seen: '', ok: false, code: codeOf(error), message: textOf(error && error.message) });
     }

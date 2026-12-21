@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GTA SA — Asset Vault Bridge probe</title>
+<link rel="icon" href="data:,">
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; padding: 24px; background: #0b0d12; color: #e6e8ee; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -304,9 +305,9 @@
         const good = await bridge.validateVaultFile(reader, [{ offset: 0, magic: 'VER2' }]);
         assert(good.ok, 'the right magic was rejected');
         const bad = await bridge.validateVaultFile(reader, [{ offset: 0, magic: 'MZ' }]);
-        assert(!bad.ok && bad.findings[0].seen === 'VER2', 'the wrong magic was accepted');
+        assert(!bad.ok && bad.findings[0].seen === 'VE', 'the wrong magic was accepted: ' + JSON.stringify(bad));
         reader.close();
-        return { detail: 'VER2 at 0 accepted, MZ at 0 rejected' };
+        return { detail: 'VER2 at 0 accepted, MZ at 0 rejected (it saw "VE" at 0)' };
       });
 
       // 3b. The Unity WebGL VFS adapter: the synchronous preloaded read a
