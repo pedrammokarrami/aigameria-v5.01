@@ -190,10 +190,15 @@ async function runProfile(profile) {
     });
     record.checks.boot = booted;
     if (booted.status !== 'BOOTED') { record.status = 'FAIL'; record.reasons.push('synthetic boot: ' + booted.status); return record; }
-    await page.waitForFunction(() => { const s = window.__gtaRuntime.state; return s.modelsLoaded > 0 && s.drawn > 0 && s.frames > 20; }, null, { timeout: 45000 });
+    try {
+      await page.waitForFunction(() => { const s = window.__gtaRuntime.state; return s.modelsLoaded > 0 && s.drawn > 0 && s.frames > 20; }, null, { timeout: 45000 });
+    } catch (error) {
+      // Keep going: the state below records what the runtime did reach, so a
+      // failed render names the real reason instead of only a timeout.
+    }
     const render = await page.evaluate(() => {
       const s = window.__gtaRuntime.state;
-      return { modelsLoaded: s.modelsLoaded, drawn: s.drawn, frames: s.frames, pixels: window.__gtaRuntime.pixelCount(), draw: s.draw, modelErrors: s.modelErrors.slice(0, 3) };
+      return { modelsLoaded: s.modelsLoaded, drawn: s.drawn, frames: s.frames, modelsFailed: s.modelsFailed, modelsPending: s.modelsPending, pixels: window.__gtaRuntime.pixelCount(), draw: s.draw, modelErrors: s.modelErrors.slice(0, 5) };
     });
     record.checks.render = render;
     await page.screenshot({ path: join(OUT, `runtime-synthetic-${profile.name}.png`) });

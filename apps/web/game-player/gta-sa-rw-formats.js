@@ -255,15 +255,19 @@ export function parseDff(bytes) {
     const geometryList = children.find((c) => c.type === RW.GEOMETRY_LIST);
     let geometryChunks = children.filter((c) => c.type === RW.GEOMETRY);
     if (geometryList) {
-      const count = readChunks(view, geometryList.body, geometryList.finish)
-        .find((c) => c.type === RW.STRUCT);
+      // RenderWare 3.4+ (the GTA SA DFFs) keep the Geometry chunks inside
+      // the Geometry List; older files nest one inside each Atomic.
+      const inside = readChunks(view, geometryList.body, geometryList.finish);
+      const count = inside.find((c) => c.type === RW.STRUCT);
       const declared = count ? view.getUint32(count.body, true) : 0;
-      geometryChunks = [];
-      for (const atomic of children.filter((c) => c.type === RW.ATOMIC)) {
-        const nested = readChunks(view, atomic.body, atomic.finish).find((c) => c.type === RW.GEOMETRY);
-        if (nested) geometryChunks.push(nested);
+      geometryChunks = inside.filter((c) => c.type === RW.GEOMETRY);
+      if (!geometryChunks.length) {
+        for (const atomic of children.filter((c) => c.type === RW.ATOMIC)) {
+          const nested = readChunks(view, atomic.body, atomic.finish).find((c) => c.type === RW.GEOMETRY);
+          if (nested) geometryChunks.push(nested);
+        }
       }
-      if (declared === 0) geometryChunks = children.filter((c) => c.type === RW.GEOMETRY);
+      if (!geometryChunks.length && declared === 0) geometryChunks = children.filter((c) => c.type === RW.GEOMETRY);
     }
     for (const one of geometryChunks) {
       try {
