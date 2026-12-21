@@ -124,6 +124,7 @@ const payload = {
   game_additions: catalog.games,
   game_merges: catalog.merges,
 };
+await mkdir(at('docs/inxanity'), { recursive: true });
 await writeFile(at('docs/inxanity/ARCHIVE-PAYLOAD.json'), `${JSON.stringify(payload, null, 2)}\n`);
 
 const baseTitle = new Map(archive.games.map((game) => [text(game.id), text(game.title)]));

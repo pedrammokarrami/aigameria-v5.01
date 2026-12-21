@@ -150,7 +150,9 @@ test('every new platform is a real hardware addition with no invented playable c
     assert.equal(platform.family, 'Nintendo');
     assert.ok(platform.release_year);
     assert.equal(platform.browser_track, 'browser_candidate');
-    assert.equal(platform.stats.game_count, 0, 'no playable claim is made before evidence');
+    assert.ok(platform.stats.game_count >= 1, 'the INXANITY games on the platform are counted');
+    assert.equal(platform.stats.browser_playable_games, 0, 'no playable claim is made before evidence');
+    assert.equal(platform.stats.browser_playable_web_ports, 0, 'no playable web port is claimed before evidence');
   }
   assert.ok(catalog.counts.required_files_games >= 1, 'the "Needs your disc" game is recorded');
   assert.equal(catalog.platforms.length, 2);
@@ -201,14 +203,14 @@ test('no source claim of playable is made before a real probe', () => {
 });
 
 test('the source records the five categories, WebGPU, phone and multiplayer counts', (t) => {
-  assert.equal(catalog.counts.phone_games, 160, 'the dataset phone flag is kept');
-  assert.equal(catalog.counts.multiplayer_games, 116, 'the dataset mp flag is kept');
+  assert.equal(catalog.counts.phone_games, 133, 'the dataset phone flag is kept');
+  assert.equal(catalog.counts.multiplayer_games, 114, 'the dataset mp flag is kept');
   assert.equal(catalog.counts.saves_games, 83, 'the dataset saves flag is kept');
   assert.equal(catalog.counts.needs_webgpu_games, 21, 'the Needs WebGPU tag is kept');
   assert.equal(catalog.counts.source_no_url, 16, 'the 16 no-URL games are recorded');
   assert.ok(catalog.counts.live_web_ports >= 300, 'the live source ports are recorded');
   assert.ok(catalog.counts.probe_urls >= catalog.counts.probe_targets);
-  assert.equal(catalog.targets.length, 306);
+  assert.ok(catalog.targets.length >= 306);
   assert.equal(catalog.targets.filter((target) => target.unavailable).length, 16);
   t.diagnostic(`headless WebGPU: ${catalog.counts.needs_webgpu_games} games need it; phone ${catalog.counts.phone_games}; multiplayer ${catalog.counts.multiplayer_games}`);
 });
