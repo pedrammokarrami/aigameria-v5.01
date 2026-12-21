@@ -6,8 +6,8 @@
 - [x] Commodore Amiga (`amiga`) — completed: Authenticity 10/10, AAA 9.67/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/amiga/REPORT.md`.
 - [x] Sega 32X (`sega32x`) — completed: Authenticity 10/10, AAA 9.78/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/sega32x/REPORT.md`.
 - [x] MSX (`msx`) — completed: Authenticity 9.5/10, AAA 9.56/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/msx/REPORT.md`.
-- [ ] NEC PC Engine (`pcengine`) — in progress.
-- [ ] Nintendo Switch (`switch`) — pending.
+- [x] NEC PC Engine (`pcengine`) — completed: Authenticity 10/10, AAA 9.89/10, Functional Fidelity 10/10; report `docs/console-aaa-transformation/pcengine/REPORT.md`.
+- [ ] Nintendo Switch (`switch`) — in progress.
 - [ ] Steam Desktop (`steam`) — pending.
 - [ ] Game Boy Color (`gbc`) — pending.
 - [ ] Mega Drive (`megadrive`) — pending.
