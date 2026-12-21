@@ -1,0 +1,229 @@
+{
+  "console": "browser-html5",
+  "name": "Browser (HTML5) Native",
+  "viewport": "desktop",
+  "viewportSize": {
+    "width": 1280,
+    "height": 800
+  },
+  "checks": {
+    "console_home_mounted": true,
+    "honest_expected_text": true,
+    "archive_counts_match": true,
+    "real_metadata_shown": true,
+    "store_opens": true,
+    "store_has_content": true,
+    "store_closes": true,
+    "search_opens": true,
+    "search_input": true,
+    "search_closes": true,
+    "sound_manager_ready": true,
+    "sound_cues_played": true,
+    "back_returns_to_wall": true,
+    "no_page_errors": false
+  },
+  "measurements": {
+    "archive": {
+      "platforms": 38,
+      "games": 48,
+      "webPorts": 52,
+      "consoleGames": 8,
+      "archiveError": "",
+      "storeError": ""
+    },
+    "store": {
+      "notApplicable": true
+    },
+    "search": {
+      "notApplicable": true
+    },
+    "sound": {
+      "present": true,
+      "ready": true,
+      "unlocked": true,
+      "events": 10,
+      "consoles": 53,
+      "playing": 0,
+      "recent": 9,
+      "error": ""
+    }
+  },
+  "games": [
+    {
+      "id": "2048",
+      "title": "2048",
+      "status": "UNVERIFIED",
+      "archivePlayable": false,
+      "runtimeKind": "not-playable",
+      "embeddable": false,
+      "launchUrl": "https://play2048.co/",
+      "reason": "no probe has verified that it runs inside AIGAMERIA",
+      "assetRequirements": [],
+      "knownIssues": [
+        "A real Playwright probe on 2026-12-17 failed because the official site no longer exposed the legacy .tile-container/.tile DOM; it now presents a tutorial/canvas flow. Not counted as playable until a new probe passes."
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "a-dark-room",
+      "title": "A Dark Room",
+      "status": "PLAYABLE",
+      "archivePlayable": true,
+      "runtimeKind": "not-playable",
+      "embeddable": false,
+      "launchUrl": "https://adarkroom.doublespeakgames.com/",
+      "reason": "it rendered inside the frame, but real input did not change the picture in the probe",
+      "assetRequirements": [],
+      "knownIssues": [],
+      "license": "MPL-2.0"
+    },
+    {
+      "id": "hextris",
+      "title": "Hextris",
+      "status": "PLAYABLE",
+      "archivePlayable": true,
+      "runtimeKind": "not-playable",
+      "embeddable": false,
+      "launchUrl": "https://hextris.io/",
+      "reason": "its site refuses framing (error page in the frame) and did not load top-level in the probe",
+      "assetRequirements": [],
+      "knownIssues": [],
+      "license": "NOASSERTION (see repository LICENSE)"
+    },
+    {
+      "id": "hexgl",
+      "title": "HexGL",
+      "status": "BROKEN",
+      "archivePlayable": false,
+      "runtimeKind": "not-playable",
+      "embeddable": false,
+      "launchUrl": "http://hexgl.bkcore.com/play/",
+      "reason": "no probe has verified that it runs inside AIGAMERIA",
+      "assetRequirements": [],
+      "knownIssues": [
+        "A real Playwright probe on 2026-12-17 saw no visible canvas after 75 seconds at http://hexgl.bkcore.com/play/; it is not counted as playable."
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "astray",
+      "title": "Astray",
+      "status": "PLAYABLE",
+      "archivePlayable": true,
+      "runtimeKind": "not-playable",
+      "embeddable": false,
+      "launchUrl": "https://wwwtyro.github.io/Astray/",
+      "reason": "it rendered inside the frame, but real input did not change the picture in the probe",
+      "assetRequirements": [],
+      "knownIssues": [],
+      "license": "Unlicense"
+    },
+    {
+      "id": "floppy-bird",
+      "title": "Floppy Bird",
+      "status": "UNAVAILABLE",
+      "archivePlayable": false,
+      "runtimeKind": "not-playable",
+      "embeddable": false,
+      "launchUrl": "https://nebezb.com/floppybird/",
+      "reason": "no probe has verified that it runs inside AIGAMERIA",
+      "assetRequirements": [],
+      "knownIssues": [
+        "A real Playwright probe on 2026-12-17 found no canvas or game surface; the launch page now serves a credits landing page only."
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "chrome-dino",
+      "title": "Chrome Dino (T-Rex Runner)",
+      "status": "PLAYABLE",
+      "archivePlayable": true,
+      "runtimeKind": "native",
+      "embeddable": true,
+      "launchUrl": "https://chromedino.com/",
+      "reason": "",
+      "assetRequirements": [],
+      "knownIssues": [],
+      "license": "BSD-3-Clause (extracted source)"
+    },
+    {
+      "id": "browserquest",
+      "title": "BrowserQuest",
+      "status": "UNVERIFIED",
+      "archivePlayable": false,
+      "runtimeKind": "not-playable",
+      "embeddable": false,
+      "launchUrl": "http://browserquest.mozilla.org/",
+      "reason": "no probe has verified that it runs inside AIGAMERIA",
+      "assetRequirements": [],
+      "knownIssues": [
+        "GitHub API on 2026-12-17 marks the repository archived and its description starts with DEPRECATED; availability of the launch URL is not assumed."
+      ],
+      "license": "NOASSERTION (see repository LICENSE)"
+    }
+  ],
+  "gameExecutions": [
+    {
+      "id": "chrome-dino",
+      "title": "Chrome Dino (T-Rex Runner)",
+      "console": "browser-html5",
+      "viewport": "desktop",
+      "runtimeKind": "native",
+      "embeddable": true,
+      "launchUrl": "https://chromedino.com/",
+      "assetRequirements": [],
+      "checks": {
+        "menu_selected": true,
+        "detail_opened": true,
+        "play_opened": true,
+        "runtime_kind": true,
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_changed_picture": false,
+        "pause_supported": true,
+        "pause_held_picture": true,
+        "exit_returned_home": true
+      },
+      "measurements": {
+        "before": {
+          "width": 1256,
+          "height": 651,
+          "bytes": 24316,
+          "nonDarkShare": 0.9999,
+          "meanLuma": 245.2,
+          "colorBuckets": 228
+        },
+        "inputChangedShare": 0.0019,
+        "pauseChangedShare": 0.0003
+      },
+      "errors": [],
+      "evidence": [
+        "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/browser-html5/screenshots/game-chrome-dino-desktop-before-input.png",
+        "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/games/chrome-dino/desktop/browser-html5-before-input.png",
+        "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/browser-html5/screenshots/game-chrome-dino-desktop-after-input.png",
+        "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/games/chrome-dino/desktop/browser-html5-after-input.png",
+        "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/browser-html5/screenshots/game-chrome-dino-desktop-after-pause.png",
+        "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/games/chrome-dino/desktop/browser-html5-after-pause.png"
+      ],
+      "status": "FAIL"
+    }
+  ],
+  "knownLimitations": [
+    "This archive-only console has no environment module of its own; its store and per-console search are not present, so those checks are not applicable.",
+    "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.",
+    "A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry."
+  ],
+  "errors": [
+    "console: Permissions policy violation: unload is not allowed in this document."
+  ],
+  "evidence": [
+    "/home/runner/work/aigameria-v5.01/aigameria-v5.01/docs/console-phase7/browser-html5/screenshots/browser-html5-desktop-home.png"
+  ],
+  "status": "FAIL",
+  "gamepad": {
+    "connected": true,
+    "pressed": true,
+    "note": "Synthetic gamepad was read through navigator.getGamepads; the archive-only card has no own Store button for RB."
+  }
+}

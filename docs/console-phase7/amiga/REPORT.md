@@ -1,0 +1,68 @@
+# Commodore Amiga — Phase 7 real console validation
+
+Generated: 2026-12-21T08:42:55.736Z · Commit: `cf564088e358e104b937d5e1f91af6d08d97b775` · Run: 50760570025 · Console status: **FAIL**
+
+Scope: this report is written from the real browser run of this branch. The Phase 6 screenshots, reports and stored references were preserved; no visual redesign was made in this pass.
+
+## Phase 7 acceptance
+
+| Criterion | Status | Measured evidence |
+| --- | --- | --- |
+| phase6_regression_desktop | PASS | Phase 6 regression test passed |
+| phase6_regression_mobile | PASS | Phase 6 regression test passed |
+| phase6_quality_preserved | PASS | Phase 6 evidence and its screenshots are preserved; both regression viewports pass. |
+| console_home_mounted | FAIL | No runtime audit was written for this console. |
+| honest_state_and_metadata | FAIL | Expected system text, its real archive count and its own game titles matched in the rendered home. |
+| store_library | FAIL | The console Store opened with its own content and closed again. |
+| search | FAIL | The shared search overlay opened, accepted input and closed. |
+| audio | FAIL | The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues. |
+| back_and_exit | FAIL | Back returned to the wall and Esc returned from each launched game to the console home. |
+| game_execution | PASS | No game is claimed playable in AIGAMERIA on this console; the archive games on it are honestly shown as Not Playable. |
+| pause_resume | PASS | No claimed playable game on this console; pause/resume is not applicable. |
+| asset_vault | PASS | No external game asset is required by the claimed playable builds; no unverified build is labeled playable. |
+| unverified_not_labeled_playable | FAIL | Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status. |
+| gamepad_controller | PARTIAL | No physical gamepad is attached to the CI runner; pointer and keyboard input were exercised, gamepad input was not measured in this pass. |
+| no_page_errors | FAIL | No console or page error was recorded in the desktop and mobile audits. |
+
+## Phase 6 baseline carried forward
+
+- Phase 6 AAA visual quality: **9.67/10**
+- Phase 6 Authenticity: **10/10**
+- Phase 6 Functional Fidelity: **10/10**
+- Phase 6 closest console similarity: **0.5906**
+- Phase 6 evidence: `docs/console-aaa-transformation/amiga/scores.json`
+
+## Claimed playable games — real execution
+
+No game is claimed playable in AIGAMERIA for this console. The archive games on it are shown as Not Playable, with the reason the archive or the inner-runtime probe recorded.
+
+## Real runtime checks
+
+- No runtime audit was written for this console.
+
+## Known limitations and remaining blockers
+
+- console_home_mounted: No runtime audit was written for this console.
+- honest_state_and_metadata: Expected system text, its real archive count and its own game titles matched in the rendered home.
+- store_library: The console Store opened with its own content and closed again.
+- search: The shared search overlay opened, accepted input and closed.
+- audio: The console sound manager loaded, unlocked on a real gesture and resolved/played its own cues.
+- back_and_exit: Back returned to the wall and Esc returned from each launched game to the console home.
+- unverified_not_labeled_playable: Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status.
+- gamepad_controller: No physical gamepad is attached to the CI runner; pointer and keyboard input were exercised, gamepad input was not measured in this pass.
+- no_page_errors: No console or page error was recorded in the desktop and mobile audits.
+
+## CI
+
+- [Phase 6 regression (amiga)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50760570025/job/156638711474) — job id **156638711474** · completed / success · commit `cf564088e358e104b937d5e1f91af6d08d97b775`
+- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50760570025/job/156645056375) — job id **156645056375** · in_progress / pending · commit `cf564088e358e104b937d5e1f91af6d08d97b775`
+
+## Evidence files
+
+- `docs/console-phase7/amiga/REPORT.md`
+- `docs/console-phase7/amiga/scores.json`
+- `docs/console-phase7/amiga/runtime-audit.json`
+- `docs/console-phase7/amiga/test-results/desktop.json`
+- `docs/console-phase7/amiga/test-results/mobile.json`
+- `docs/console-phase7/amiga/screenshots/`
+
