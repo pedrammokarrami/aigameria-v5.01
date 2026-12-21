@@ -130,6 +130,7 @@ test('the synthetic Gamepad API test maps the standard mapping to actions', () =
   pad.buttons[0].pressed = true;
   assert.deepEqual(normalizeGamepad(pad), ['up', 'action']);
   pad.buttons[12].pressed = false;
+  pad.buttons[0].pressed = false;
   pad.buttons[13].pressed = true;
   pad.buttons[1].pressed = true;
   pad.buttons[9].pressed = true;
