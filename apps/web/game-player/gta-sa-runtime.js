@@ -65,18 +65,32 @@ function mat4Model(out, inst) {
   const rx = (inst.rx || 0) * rad;
   const ry = (inst.ry || 0) * rad;
   const rz = (inst.rz || 0) * rad;
-  const s = Math.sin(rz);
-  const c = Math.cos(rz);
-  out[0] = c; out[1] = s; out[2] = 0; out[3] = 0;
-  out[4] = -s; out[5] = c; out[6] = 0; out[7] = 0;
-  out[8] = 0; out[9] = 0; out[10] = 1; out[11] = 0;
+  const sx = Math.sin(rx);
+  const cx = Math.cos(rx);
+  const sy = Math.sin(ry);
+  const cy = Math.cos(ry);
+  const sz = Math.sin(rz);
+  const cz = Math.cos(rz);
+  // GTA SA IPL placements carry three angles (around X, Y and Z). R = Rz * Ry * Rx,
+  // written column-major for gl.uniformMatrix4fv.
+  out[0] = cz * cy; out[1] = sz * cy; out[2] = -sy; out[3] = 0;
+  out[4] = cz * sy * sx - sz * cx; out[5] = sz * sy * sx + cz * cx; out[6] = cy * sx; out[7] = 0;
+  out[8] = cz * sy * cx + sz * sx; out[9] = sz * sy * cx - cz * sx; out[10] = cy * cx; out[11] = 0;
   out[12] = inst.x; out[13] = inst.y; out[14] = inst.z; out[15] = 1;
   return out;
 }
 function mat4Multiply(out, a, b) {
-  for (let i = 0; i < 4; i += 1) {
-    for (let j = 0; j < 4; j += 1) {
-      out[i * 4 + j] = a[i * 4] * b[j] + a[i * 4 + 1] * b[4 + j] + a[i * 4 + 2] * b[8 + j] + a[i * 4 + 3] * b[12 + j];
+  // Column-major matrices: out = a * b, so out[col * 4 + row] is the dot of
+  // row `row` of a with column `col` of b. (The old loop computed b * a,
+  // which sent the projection and view matrices in the wrong order and left
+  // every drawn triangle off screen.)
+  for (let col = 0; col < 4; col += 1) {
+    for (let row = 0; row < 4; row += 1) {
+      out[col * 4 + row] =
+        a[row] * b[col * 4] +
+        a[4 + row] * b[col * 4 + 1] +
+        a[8 + row] * b[col * 4 + 2] +
+        a[12 + row] * b[col * 4 + 3];
     }
   }
   return out;
