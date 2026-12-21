@@ -174,6 +174,7 @@ Real-browser evidence comes from actual Chrome and Edge runs on the CI runners (
 
 ## 5. CI workflow and evidence commits
 
+- CI: the workflow runs are listed at https://github.com/pedrammokarrami/aigameria-v5.01/actions/workflows/gta-sa-webgl-spike.yml (the run whose report and evidence are verified here is https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50707073207; the final all-jobs-green run at commit `2389a60` is listed on the same workflow page).
 - Workflow: `.github/workflows/gta-sa-webgl-spike.yml` on branch `feat/gta-sa-webgl-spike` (not in `main`), jobs:
   - `bridge`: four profiles (`desktop-chrome`, `android-chrome`, `iphone-safari`); installs Playwright 1.66.1 + Chromium/WebKit; serves `apps/web` on `127.0.0.1:4173` via Python static server; runs the probe; keeps artifact `spike-bridge-evidence`. WebKit runs under `xvfb-run` (without it the iPhone profile records itself BLOCKED).
   - `edge`: Windows runner, installed Edge channel; runs the probe; keeps `spike-edge-evidence`.
