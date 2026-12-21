@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.2.game-playability/1",
-  "generated_at": "2026-12-21T19:13:16.017Z",
-  "commit": "a3be00153dda597138ba929049a9efcbe5dc5833",
-  "run_id": "50876676216",
+  "generated_at": "2026-12-21T19:27:13.618Z",
+  "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
+  "run_id": "50879185481",
   "browser": "Chromium 161.0.8219.4",
   "upstream": {
     "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
@@ -18,21 +18,23 @@
     "note": "Clumsy Bird passed on all three profiles in this run; the melonJS family is VERIFIED."
   },
   "counts": {
-    "PASS": 6,
-    "PARTIAL": 3,
+    "PASS": 9,
+    "PARTIAL": 0,
     "BLOCKED": 0,
     "NOT_PLAYABLE": 0
   },
   "gameCounts": {
-    "PASS": 1,
-    "PARTIAL": 2,
+    "PASS": 3,
+    "PARTIAL": 0,
     "BLOCKED": 0,
     "NOT_PLAYABLE": 13
   },
   "passedRuntimeFamilies": [
-    "melonjs"
+    "melonjs",
+    "html5-native",
+    "blockly-games"
   ],
-  "overall": "PARTIAL",
+  "overall": "PASS",
   "rows": [
     {
       "id": "clumsy-bird",
@@ -106,8 +108,8 @@
         "isMobile": true,
         "hasTouch": true
       },
-      "status": "PARTIAL",
-      "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport"
+      "status": "PASS",
+      "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen"
     },
     {
       "id": "blockly-games-maze",
@@ -151,8 +153,8 @@
         "isMobile": true,
         "hasTouch": true
       },
-      "status": "PARTIAL",
-      "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport"
+      "status": "PASS",
+      "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen"
     },
     {
       "id": "blockly-games-maze",
@@ -166,8 +168,8 @@
         "isMobile": true,
         "hasTouch": true
       },
-      "status": "PARTIAL",
-      "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport"
+      "status": "PASS",
+      "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen"
     }
   ],
   "games": [
@@ -359,7 +361,7 @@
             "picture": {
               "width": 1440,
               "height": 835,
-              "bytes": 18289,
+              "bytes": 18286,
               "nonBlankRatio": 0.9743,
               "colors": 55,
               "mean": 158.1,
@@ -368,33 +370,33 @@
             "idle": {
               "samples": [
                 {
-                  "diffRatio": 0.0198,
+                  "diffRatio": 0.0202,
                   "meanDiff": 0.8,
                   "sampled": 60120,
-                  "changed": 1193
+                  "changed": 1217
                 },
                 {
-                  "diffRatio": 0.0159,
+                  "diffRatio": 0.0158,
                   "meanDiff": 0.6,
                   "sampled": 60120,
-                  "changed": 958
+                  "changed": 952
                 },
                 {
-                  "diffRatio": 0.0161,
-                  "meanDiff": 0.6,
+                  "diffRatio": 0.0163,
+                  "meanDiff": 0.7,
                   "sampled": 60120,
-                  "changed": 969
+                  "changed": 978
                 },
                 {
-                  "diffRatio": 0.0162,
-                  "meanDiff": 0.6,
+                  "diffRatio": 0.0091,
+                  "meanDiff": 0.4,
                   "sampled": 60120,
-                  "changed": 971
+                  "changed": 547
                 }
               ],
-              "max": 0.0198,
-              "mean": 0.017,
-              "threshold": 0.02376
+              "max": 0.0202,
+              "mean": 0.0154,
+              "threshold": 0.024239999999999998
             },
             "round1": {
               "diff": {
@@ -430,38 +432,38 @@
             },
             "round2": {
               "diff": {
-                "diffRatio": 0.1162,
-                "meanDiff": 9.2,
+                "diffRatio": 0.1138,
+                "meanDiff": 9.3,
                 "sampled": 60120,
-                "changed": 6985
+                "changed": 6841
               },
               "samples": {
                 "count": 78,
-                "preCount": 55,
-                "postCount": 22,
-                "maxDrop": 64.8,
+                "preCount": 56,
+                "postCount": 21,
+                "maxDrop": 64.3,
                 "preMaxDrop": 0,
                 "dropAt": {
-                  "fromY": 197.3,
-                  "toY": 132.5,
-                  "atMs": 978
+                  "fromY": 197.2,
+                  "toY": 132.9,
+                  "atMs": 995
                 },
                 "collidedBeforeInput": false,
                 "first": [
                   {
-                    "t": 916,
-                    "y": 201,
-                    "collided": false,
-                    "screen": "play"
-                  },
-                  {
-                    "t": 928,
+                    "t": 931,
                     "y": 201,
                     "collided": false,
                     "screen": "play"
                   },
                   {
                     "t": 946,
+                    "y": 201,
+                    "collided": false,
+                    "screen": "play"
+                  },
+                  {
+                    "t": 963,
                     "y": 201.4,
                     "collided": false,
                     "screen": "play"
@@ -470,19 +472,19 @@
                 "last": [
                   {
                     "t": 1245,
+                    "y": 165,
+                    "collided": false,
+                    "screen": "play"
+                  },
+                  {
+                    "t": 1262,
                     "y": 169,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 1261,
+                    "t": 1279,
                     "y": 173.2,
-                    "collided": false,
-                    "screen": "play"
-                  },
-                  {
-                    "t": 1278,
-                    "y": 177.6,
                     "collided": false,
                     "screen": "play"
                   }
@@ -566,14 +568,20 @@
               "picture": {
                 "width": 1024,
                 "height": 635,
-                "bytes": 11053,
-                "nonBlankRatio": 0.9838,
+                "bytes": 10990,
+                "nonBlankRatio": 0.9836,
                 "colors": 72,
-                "mean": 161.9,
-                "stdDev": 53.2
+                "mean": 164,
+                "stdDev": 54.1
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "scrollWidth": 1440,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 1024,
                 "innerHeight": 700,
@@ -642,7 +650,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:09:19.199Z",
+            "unlockedAt": "2026-12-21T19:22:04.412Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -682,7 +690,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/clumsy-bird/desktop-console.txt",
           "test_result": "docs/phase8.2/test-results/clumsy-bird-desktop.json",
-          "duration_ms": 9234
+          "duration_ms": 8994
         },
         "iphone15promax": {
           "status": "PASS",
@@ -832,7 +840,7 @@
             "picture": {
               "width": 1290,
               "height": 2292,
-              "bytes": 22599,
+              "bytes": 22587,
               "nonBlankRatio": 0.9926,
               "colors": 44,
               "mean": 139.8,
@@ -841,40 +849,40 @@
             "idle": {
               "samples": [
                 {
-                  "diffRatio": 0.0144,
+                  "diffRatio": 0.0145,
                   "meanDiff": 0.6,
                   "sampled": 60341,
-                  "changed": 869
+                  "changed": 873
                 },
                 {
                   "diffRatio": 0.0163,
                   "meanDiff": 0.7,
                   "sampled": 60341,
-                  "changed": 984
+                  "changed": 981
+                },
+                {
+                  "diffRatio": 0.0164,
+                  "meanDiff": 0.7,
+                  "sampled": 60341,
+                  "changed": 987
                 },
                 {
                   "diffRatio": 0.0163,
                   "meanDiff": 0.7,
                   "sampled": 60341,
-                  "changed": 982
-                },
-                {
-                  "diffRatio": 0.0162,
-                  "meanDiff": 0.6,
-                  "sampled": 60341,
-                  "changed": 978
+                  "changed": 981
                 }
               ],
-              "max": 0.0163,
-              "mean": 0.0158,
-              "threshold": 0.019559999999999998
+              "max": 0.0164,
+              "mean": 0.0159,
+              "threshold": 0.01968
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0368,
+                "diffRatio": 0.0374,
                 "meanDiff": 3,
                 "sampled": 60341,
-                "changed": 2219
+                "changed": 2255
               },
               "domChanged": false,
               "textChanged": false,
@@ -904,7 +912,7 @@
             "round2": {
               "diff": {
                 "diffRatio": 0.0482,
-                "meanDiff": 3.8,
+                "meanDiff": 4,
                 "sampled": 60341,
                 "changed": 2909
               },
@@ -912,29 +920,29 @@
                 "count": 77,
                 "preCount": 55,
                 "postCount": 21,
-                "maxDrop": 64.4,
+                "maxDrop": 64.7,
                 "preMaxDrop": 0,
                 "dropAt": {
-                  "fromY": 197.3,
+                  "fromY": 197.6,
                   "toY": 132.9,
-                  "atMs": 973
+                  "atMs": 975
                 },
                 "collidedBeforeInput": false,
                 "first": [
                   {
-                    "t": 907,
+                    "t": 909,
                     "y": 201,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 924,
+                    "t": 925,
                     "y": 201,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 942,
+                    "t": 943,
                     "y": 201.4,
                     "collided": false,
                     "screen": "play"
@@ -942,19 +950,19 @@
                 ],
                 "last": [
                   {
-                    "t": 1223,
+                    "t": 1225,
                     "y": 165,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 1240,
+                    "t": 1242,
                     "y": 169,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 1257,
+                    "t": 1258,
                     "y": 173.2,
                     "collided": false,
                     "screen": "play"
@@ -1039,14 +1047,20 @@
               "picture": {
                 "width": 2796,
                 "height": 1095,
-                "bytes": 19734,
-                "nonBlankRatio": 0.9899,
+                "bytes": 20421,
+                "nonBlankRatio": 0.99,
                 "colors": 70,
-                "mean": 147.8,
-                "stdDev": 45.8
+                "mean": 147.9,
+                "stdDev": 45.9
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 430,
+                "innerHeight": 932,
+                "scrollWidth": 430,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 932,
                 "innerHeight": 430,
@@ -1115,7 +1129,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:09:57.745Z",
+            "unlockedAt": "2026-12-21T19:22:42.427Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1155,7 +1169,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/clumsy-bird/iphone15promax-console.txt",
           "test_result": "docs/phase8.2/test-results/clumsy-bird-iphone15promax.json",
-          "duration_ms": 9851
+          "duration_ms": 9387
         },
         "iphonese": {
           "status": "PASS",
@@ -1305,49 +1319,49 @@
             "picture": {
               "width": 750,
               "height": 998,
-              "bytes": 11618,
-              "nonBlankRatio": 0.9893,
-              "colors": 45,
+              "bytes": 11714,
+              "nonBlankRatio": 0.9894,
+              "colors": 40,
               "mean": 144.8,
               "stdDev": 44.2
             },
             "idle": {
               "samples": [
                 {
-                  "diffRatio": 0.0104,
-                  "meanDiff": 0.5,
+                  "diffRatio": 0.0037,
+                  "meanDiff": 0.1,
                   "sampled": 62375,
-                  "changed": 649
-                },
-                {
-                  "diffRatio": 0.0012,
-                  "meanDiff": 0,
-                  "sampled": 62375,
-                  "changed": 75
+                  "changed": 232
                 },
                 {
                   "diffRatio": 0.005,
                   "meanDiff": 0.2,
                   "sampled": 62375,
-                  "changed": 314
+                  "changed": 312
                 },
                 {
                   "diffRatio": 0.0051,
                   "meanDiff": 0.2,
                   "sampled": 62375,
-                  "changed": 320
+                  "changed": 318
+                },
+                {
+                  "diffRatio": 0.0053,
+                  "meanDiff": 0.2,
+                  "sampled": 62375,
+                  "changed": 328
                 }
               ],
-              "max": 0.0104,
-              "mean": 0.0054,
-              "threshold": 0.01248
+              "max": 0.0053,
+              "mean": 0.0048,
+              "threshold": 0.00636
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0469,
-                "meanDiff": 3.9,
+                "diffRatio": 0.0413,
+                "meanDiff": 3.7,
                 "sampled": 62375,
-                "changed": 2924
+                "changed": 2574
               },
               "domChanged": false,
               "textChanged": false,
@@ -1376,24 +1390,30 @@
             },
             "round2": {
               "diff": {
-                "diffRatio": 0.0756,
-                "meanDiff": 5.5,
+                "diffRatio": 0.0748,
+                "meanDiff": 5.7,
                 "sampled": 62375,
-                "changed": 4714
+                "changed": 4664
               },
               "samples": {
-                "count": 85,
-                "preCount": 63,
+                "count": 84,
+                "preCount": 62,
                 "postCount": 21,
-                "maxDrop": 64.4,
+                "maxDrop": 64.6,
                 "preMaxDrop": 0,
                 "dropAt": {
-                  "fromY": 197.3,
-                  "toY": 132.9,
-                  "atMs": 1103
+                  "fromY": 197.7,
+                  "toY": 133.1,
+                  "atMs": 1087
                 },
                 "collidedBeforeInput": false,
                 "first": [
+                  {
+                    "t": 1021,
+                    "y": 201,
+                    "collided": false,
+                    "screen": "play"
+                  },
                   {
                     "t": 1037,
                     "y": 201,
@@ -1401,13 +1421,7 @@
                     "screen": "play"
                   },
                   {
-                    "t": 1053,
-                    "y": 201,
-                    "collided": false,
-                    "screen": "play"
-                  },
-                  {
-                    "t": 1071,
+                    "t": 1055,
                     "y": 201.4,
                     "collided": false,
                     "screen": "play"
@@ -1415,19 +1429,19 @@
                 ],
                 "last": [
                   {
-                    "t": 1353,
+                    "t": 1337,
                     "y": 165,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 1370,
+                    "t": 1354,
                     "y": 169,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 1386,
+                    "t": 1370,
                     "y": 173.2,
                     "collided": false,
                     "screen": "play"
@@ -1512,14 +1526,20 @@
               "picture": {
                 "width": 1334,
                 "height": 526,
-                "bytes": 9038,
-                "nonBlankRatio": 0.9912,
+                "bytes": 10405,
+                "nonBlankRatio": 0.9904,
                 "colors": 71,
                 "mean": 148.2,
-                "stdDev": 45.7
+                "stdDev": 45.9
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 375,
+                "innerHeight": 667,
+                "scrollWidth": 375,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 667,
                 "innerHeight": 375,
@@ -1588,7 +1608,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:10:38.861Z",
+            "unlockedAt": "2026-12-21T19:23:22.943Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1628,7 +1648,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/clumsy-bird/iphonese-console.txt",
           "test_result": "docs/phase8.2/test-results/clumsy-bird-iphonese.json",
-          "duration_ms": 8259
+          "duration_ms": 8212
         }
       },
       "viewports": {
@@ -1790,7 +1810,7 @@
             "picture": {
               "width": 1440,
               "height": 835,
-              "bytes": 18289,
+              "bytes": 18286,
               "nonBlankRatio": 0.9743,
               "colors": 55,
               "mean": 158.1,
@@ -1799,33 +1819,33 @@
             "idle": {
               "samples": [
                 {
-                  "diffRatio": 0.0198,
+                  "diffRatio": 0.0202,
                   "meanDiff": 0.8,
                   "sampled": 60120,
-                  "changed": 1193
+                  "changed": 1217
                 },
                 {
-                  "diffRatio": 0.0159,
+                  "diffRatio": 0.0158,
                   "meanDiff": 0.6,
                   "sampled": 60120,
-                  "changed": 958
+                  "changed": 952
                 },
                 {
-                  "diffRatio": 0.0161,
-                  "meanDiff": 0.6,
+                  "diffRatio": 0.0163,
+                  "meanDiff": 0.7,
                   "sampled": 60120,
-                  "changed": 969
+                  "changed": 978
                 },
                 {
-                  "diffRatio": 0.0162,
-                  "meanDiff": 0.6,
+                  "diffRatio": 0.0091,
+                  "meanDiff": 0.4,
                   "sampled": 60120,
-                  "changed": 971
+                  "changed": 547
                 }
               ],
-              "max": 0.0198,
-              "mean": 0.017,
-              "threshold": 0.02376
+              "max": 0.0202,
+              "mean": 0.0154,
+              "threshold": 0.024239999999999998
             },
             "round1": {
               "diff": {
@@ -1861,38 +1881,38 @@
             },
             "round2": {
               "diff": {
-                "diffRatio": 0.1162,
-                "meanDiff": 9.2,
+                "diffRatio": 0.1138,
+                "meanDiff": 9.3,
                 "sampled": 60120,
-                "changed": 6985
+                "changed": 6841
               },
               "samples": {
                 "count": 78,
-                "preCount": 55,
-                "postCount": 22,
-                "maxDrop": 64.8,
+                "preCount": 56,
+                "postCount": 21,
+                "maxDrop": 64.3,
                 "preMaxDrop": 0,
                 "dropAt": {
-                  "fromY": 197.3,
-                  "toY": 132.5,
-                  "atMs": 978
+                  "fromY": 197.2,
+                  "toY": 132.9,
+                  "atMs": 995
                 },
                 "collidedBeforeInput": false,
                 "first": [
                   {
-                    "t": 916,
-                    "y": 201,
-                    "collided": false,
-                    "screen": "play"
-                  },
-                  {
-                    "t": 928,
+                    "t": 931,
                     "y": 201,
                     "collided": false,
                     "screen": "play"
                   },
                   {
                     "t": 946,
+                    "y": 201,
+                    "collided": false,
+                    "screen": "play"
+                  },
+                  {
+                    "t": 963,
                     "y": 201.4,
                     "collided": false,
                     "screen": "play"
@@ -1901,19 +1921,19 @@
                 "last": [
                   {
                     "t": 1245,
+                    "y": 165,
+                    "collided": false,
+                    "screen": "play"
+                  },
+                  {
+                    "t": 1262,
                     "y": 169,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 1261,
+                    "t": 1279,
                     "y": 173.2,
-                    "collided": false,
-                    "screen": "play"
-                  },
-                  {
-                    "t": 1278,
-                    "y": 177.6,
                     "collided": false,
                     "screen": "play"
                   }
@@ -1997,14 +2017,20 @@
               "picture": {
                 "width": 1024,
                 "height": 635,
-                "bytes": 11053,
-                "nonBlankRatio": 0.9838,
+                "bytes": 10990,
+                "nonBlankRatio": 0.9836,
                 "colors": 72,
-                "mean": 161.9,
-                "stdDev": 53.2
+                "mean": 164,
+                "stdDev": 54.1
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "scrollWidth": 1440,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 1024,
                 "innerHeight": 700,
@@ -2073,7 +2099,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:09:19.199Z",
+            "unlockedAt": "2026-12-21T19:22:04.412Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2113,7 +2139,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/clumsy-bird/desktop-console.txt",
           "test_result": "docs/phase8.2/test-results/clumsy-bird-desktop.json",
-          "duration_ms": 9234
+          "duration_ms": 8994
         },
         "iphone15promax": {
           "status": "PASS",
@@ -2263,7 +2289,7 @@
             "picture": {
               "width": 1290,
               "height": 2292,
-              "bytes": 22599,
+              "bytes": 22587,
               "nonBlankRatio": 0.9926,
               "colors": 44,
               "mean": 139.8,
@@ -2272,40 +2298,40 @@
             "idle": {
               "samples": [
                 {
-                  "diffRatio": 0.0144,
+                  "diffRatio": 0.0145,
                   "meanDiff": 0.6,
                   "sampled": 60341,
-                  "changed": 869
+                  "changed": 873
                 },
                 {
                   "diffRatio": 0.0163,
                   "meanDiff": 0.7,
                   "sampled": 60341,
-                  "changed": 984
+                  "changed": 981
+                },
+                {
+                  "diffRatio": 0.0164,
+                  "meanDiff": 0.7,
+                  "sampled": 60341,
+                  "changed": 987
                 },
                 {
                   "diffRatio": 0.0163,
                   "meanDiff": 0.7,
                   "sampled": 60341,
-                  "changed": 982
-                },
-                {
-                  "diffRatio": 0.0162,
-                  "meanDiff": 0.6,
-                  "sampled": 60341,
-                  "changed": 978
+                  "changed": 981
                 }
               ],
-              "max": 0.0163,
-              "mean": 0.0158,
-              "threshold": 0.019559999999999998
+              "max": 0.0164,
+              "mean": 0.0159,
+              "threshold": 0.01968
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0368,
+                "diffRatio": 0.0374,
                 "meanDiff": 3,
                 "sampled": 60341,
-                "changed": 2219
+                "changed": 2255
               },
               "domChanged": false,
               "textChanged": false,
@@ -2335,7 +2361,7 @@
             "round2": {
               "diff": {
                 "diffRatio": 0.0482,
-                "meanDiff": 3.8,
+                "meanDiff": 4,
                 "sampled": 60341,
                 "changed": 2909
               },
@@ -2343,29 +2369,29 @@
                 "count": 77,
                 "preCount": 55,
                 "postCount": 21,
-                "maxDrop": 64.4,
+                "maxDrop": 64.7,
                 "preMaxDrop": 0,
                 "dropAt": {
-                  "fromY": 197.3,
+                  "fromY": 197.6,
                   "toY": 132.9,
-                  "atMs": 973
+                  "atMs": 975
                 },
                 "collidedBeforeInput": false,
                 "first": [
                   {
-                    "t": 907,
+                    "t": 909,
                     "y": 201,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 924,
+                    "t": 925,
                     "y": 201,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 942,
+                    "t": 943,
                     "y": 201.4,
                     "collided": false,
                     "screen": "play"
@@ -2373,19 +2399,19 @@
                 ],
                 "last": [
                   {
-                    "t": 1223,
+                    "t": 1225,
                     "y": 165,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 1240,
+                    "t": 1242,
                     "y": 169,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 1257,
+                    "t": 1258,
                     "y": 173.2,
                     "collided": false,
                     "screen": "play"
@@ -2470,14 +2496,20 @@
               "picture": {
                 "width": 2796,
                 "height": 1095,
-                "bytes": 19734,
-                "nonBlankRatio": 0.9899,
+                "bytes": 20421,
+                "nonBlankRatio": 0.99,
                 "colors": 70,
-                "mean": 147.8,
-                "stdDev": 45.8
+                "mean": 147.9,
+                "stdDev": 45.9
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 430,
+                "innerHeight": 932,
+                "scrollWidth": 430,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 932,
                 "innerHeight": 430,
@@ -2546,7 +2578,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:09:57.745Z",
+            "unlockedAt": "2026-12-21T19:22:42.427Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2586,7 +2618,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/clumsy-bird/iphone15promax-console.txt",
           "test_result": "docs/phase8.2/test-results/clumsy-bird-iphone15promax.json",
-          "duration_ms": 9851
+          "duration_ms": 9387
         },
         "iphonese": {
           "status": "PASS",
@@ -2736,49 +2768,49 @@
             "picture": {
               "width": 750,
               "height": 998,
-              "bytes": 11618,
-              "nonBlankRatio": 0.9893,
-              "colors": 45,
+              "bytes": 11714,
+              "nonBlankRatio": 0.9894,
+              "colors": 40,
               "mean": 144.8,
               "stdDev": 44.2
             },
             "idle": {
               "samples": [
                 {
-                  "diffRatio": 0.0104,
-                  "meanDiff": 0.5,
+                  "diffRatio": 0.0037,
+                  "meanDiff": 0.1,
                   "sampled": 62375,
-                  "changed": 649
-                },
-                {
-                  "diffRatio": 0.0012,
-                  "meanDiff": 0,
-                  "sampled": 62375,
-                  "changed": 75
+                  "changed": 232
                 },
                 {
                   "diffRatio": 0.005,
                   "meanDiff": 0.2,
                   "sampled": 62375,
-                  "changed": 314
+                  "changed": 312
                 },
                 {
                   "diffRatio": 0.0051,
                   "meanDiff": 0.2,
                   "sampled": 62375,
-                  "changed": 320
+                  "changed": 318
+                },
+                {
+                  "diffRatio": 0.0053,
+                  "meanDiff": 0.2,
+                  "sampled": 62375,
+                  "changed": 328
                 }
               ],
-              "max": 0.0104,
-              "mean": 0.0054,
-              "threshold": 0.01248
+              "max": 0.0053,
+              "mean": 0.0048,
+              "threshold": 0.00636
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0469,
-                "meanDiff": 3.9,
+                "diffRatio": 0.0413,
+                "meanDiff": 3.7,
                 "sampled": 62375,
-                "changed": 2924
+                "changed": 2574
               },
               "domChanged": false,
               "textChanged": false,
@@ -2807,24 +2839,30 @@
             },
             "round2": {
               "diff": {
-                "diffRatio": 0.0756,
-                "meanDiff": 5.5,
+                "diffRatio": 0.0748,
+                "meanDiff": 5.7,
                 "sampled": 62375,
-                "changed": 4714
+                "changed": 4664
               },
               "samples": {
-                "count": 85,
-                "preCount": 63,
+                "count": 84,
+                "preCount": 62,
                 "postCount": 21,
-                "maxDrop": 64.4,
+                "maxDrop": 64.6,
                 "preMaxDrop": 0,
                 "dropAt": {
-                  "fromY": 197.3,
-                  "toY": 132.9,
-                  "atMs": 1103
+                  "fromY": 197.7,
+                  "toY": 133.1,
+                  "atMs": 1087
                 },
                 "collidedBeforeInput": false,
                 "first": [
+                  {
+                    "t": 1021,
+                    "y": 201,
+                    "collided": false,
+                    "screen": "play"
+                  },
                   {
                     "t": 1037,
                     "y": 201,
@@ -2832,13 +2870,7 @@
                     "screen": "play"
                   },
                   {
-                    "t": 1053,
-                    "y": 201,
-                    "collided": false,
-                    "screen": "play"
-                  },
-                  {
-                    "t": 1071,
+                    "t": 1055,
                     "y": 201.4,
                     "collided": false,
                     "screen": "play"
@@ -2846,19 +2878,19 @@
                 ],
                 "last": [
                   {
-                    "t": 1353,
+                    "t": 1337,
                     "y": 165,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 1370,
+                    "t": 1354,
                     "y": 169,
                     "collided": false,
                     "screen": "play"
                   },
                   {
-                    "t": 1386,
+                    "t": 1370,
                     "y": 173.2,
                     "collided": false,
                     "screen": "play"
@@ -2943,14 +2975,20 @@
               "picture": {
                 "width": 1334,
                 "height": 526,
-                "bytes": 9038,
-                "nonBlankRatio": 0.9912,
+                "bytes": 10405,
+                "nonBlankRatio": 0.9904,
                 "colors": 71,
                 "mean": 148.2,
-                "stdDev": 45.7
+                "stdDev": 45.9
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 375,
+                "innerHeight": 667,
+                "scrollWidth": 375,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 667,
                 "innerHeight": 375,
@@ -3019,7 +3057,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:10:38.861Z",
+            "unlockedAt": "2026-12-21T19:23:22.943Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -3059,7 +3097,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/clumsy-bird/iphonese-console.txt",
           "test_result": "docs/phase8.2/test-results/clumsy-bird-iphonese.json",
-          "duration_ms": 8259
+          "duration_ms": 8212
         }
       },
       "evidenceCount": 21,
@@ -3108,10 +3146,12 @@
       "audioExpected": true,
       "saveExpected": true,
       "pauseSupported": false,
-      "status": "PARTIAL",
+      "status": "PASS",
       "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
       "passedProfiles": [
-        "desktop"
+        "desktop",
+        "iphone15promax",
+        "iphonese"
       ],
       "profiles": {
         "desktop": {
@@ -3289,22 +3329,22 @@
                   "changed": 0
                 },
                 {
-                  "diffRatio": 0.0094,
-                  "meanDiff": 1.2,
+                  "diffRatio": 0.0091,
+                  "meanDiff": 0.8,
                   "sampled": 60120,
-                  "changed": 564
+                  "changed": 547
                 }
               ],
-              "max": 0.0094,
-              "mean": 0.0031,
-              "threshold": 0.01128
+              "max": 0.0091,
+              "mean": 0.003,
+              "threshold": 0.010920000000000001
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0168,
-                "meanDiff": 1.7,
+                "diffRatio": 0.0167,
+                "meanDiff": 1.4,
                 "sampled": 60120,
-                "changed": 1011
+                "changed": 1006
               },
               "domChanged": true,
               "textChanged": true,
@@ -3397,6 +3437,12 @@
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "scrollWidth": 1440,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 1024,
                 "innerHeight": 700,
@@ -3442,7 +3488,7 @@
               "frameErrors": []
             },
             "motion": {
-              "frames": 48
+              "frames": 50
             }
           },
           "audio": {
@@ -3465,7 +3511,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:09:28.014Z",
+            "unlockedAt": "2026-12-21T19:22:13.096Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -3499,14 +3545,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 17962
+                "atMs": 17561
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 20477
+                "atMs": 20095
               }
             ],
             "badResponses": [],
@@ -3517,14 +3563,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 17962
+                "atMs": 17561
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 20477
+                "atMs": 20095
               }
             ]
           },
@@ -3542,11 +3588,11 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/a-dark-room/desktop-console.txt",
           "test_result": "docs/phase8.2/test-results/a-dark-room-desktop.json",
-          "duration_ms": 20742
+          "duration_ms": 20338
         },
         "iphone15promax": {
-          "status": "PARTIAL",
-          "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport",
+          "status": "PASS",
+          "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
           "checks": {
             "load": true,
             "scene_visible": true,
@@ -3561,7 +3607,7 @@
             "js_errors": true,
             "failed_requests": true,
             "assets": true,
-            "overflow": false,
+            "overflow": true,
             "audio_expected": true,
             "audio_observed": true,
             "save_expected": true,
@@ -3827,6 +3873,12 @@
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 430,
+                "innerHeight": 932,
+                "scrollWidth": 430,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 932,
                 "innerHeight": 430,
@@ -3895,7 +3947,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:10:07.579Z",
+            "unlockedAt": "2026-12-21T19:22:51.811Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -3929,14 +3981,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 18469
+                "atMs": 18376
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 20985
+                "atMs": 20874
               }
             ],
             "badResponses": [],
@@ -3947,14 +3999,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 18469
+                "atMs": 18376
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 20985
+                "atMs": 20874
               }
             ]
           },
@@ -3972,11 +4024,11 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-console.txt",
           "test_result": "docs/phase8.2/test-results/a-dark-room-iphone15promax.json",
-          "duration_ms": 21538
+          "duration_ms": 21410
         },
         "iphonese": {
-          "status": "PARTIAL",
-          "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport",
+          "status": "PASS",
+          "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
           "checks": {
             "load": true,
             "scene_visible": true,
@@ -3991,7 +4043,7 @@
             "js_errors": true,
             "failed_requests": true,
             "assets": true,
-            "overflow": false,
+            "overflow": true,
             "audio_expected": true,
             "audio_observed": true,
             "save_expected": true,
@@ -4149,22 +4201,22 @@
                   "changed": 0
                 },
                 {
-                  "diffRatio": 0.0353,
-                  "meanDiff": 2.1,
+                  "diffRatio": 0.036,
+                  "meanDiff": 2.5,
                   "sampled": 62375,
-                  "changed": 2203
+                  "changed": 2243
                 }
               ],
-              "max": 0.0353,
-              "mean": 0.0118,
-              "threshold": 0.042359999999999995
+              "max": 0.036,
+              "mean": 0.012,
+              "threshold": 0.043199999999999995
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0642,
-                "meanDiff": 6,
+                "diffRatio": 0.0645,
+                "meanDiff": 6.1,
                 "sampled": 62375,
-                "changed": 4005
+                "changed": 4025
               },
               "domChanged": true,
               "textChanged": true,
@@ -4257,6 +4309,12 @@
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 375,
+                "innerHeight": 667,
+                "scrollWidth": 375,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 667,
                 "innerHeight": 375,
@@ -4325,7 +4383,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:10:47.111Z",
+            "unlockedAt": "2026-12-21T19:23:31.159Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -4359,14 +4417,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 17442
+                "atMs": 17480
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 19940
+                "atMs": 19996
               }
             ],
             "badResponses": [],
@@ -4377,14 +4435,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 17442
+                "atMs": 17480
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 19940
+                "atMs": 19996
               }
             ]
           },
@@ -4402,7 +4460,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/a-dark-room/iphonese-console.txt",
           "test_result": "docs/phase8.2/test-results/a-dark-room-iphonese.json",
-          "duration_ms": 20220
+          "duration_ms": 20275
         }
       },
       "viewports": {
@@ -4581,22 +4639,22 @@
                   "changed": 0
                 },
                 {
-                  "diffRatio": 0.0094,
-                  "meanDiff": 1.2,
+                  "diffRatio": 0.0091,
+                  "meanDiff": 0.8,
                   "sampled": 60120,
-                  "changed": 564
+                  "changed": 547
                 }
               ],
-              "max": 0.0094,
-              "mean": 0.0031,
-              "threshold": 0.01128
+              "max": 0.0091,
+              "mean": 0.003,
+              "threshold": 0.010920000000000001
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0168,
-                "meanDiff": 1.7,
+                "diffRatio": 0.0167,
+                "meanDiff": 1.4,
                 "sampled": 60120,
-                "changed": 1011
+                "changed": 1006
               },
               "domChanged": true,
               "textChanged": true,
@@ -4689,6 +4747,12 @@
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "scrollWidth": 1440,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 1024,
                 "innerHeight": 700,
@@ -4734,7 +4798,7 @@
               "frameErrors": []
             },
             "motion": {
-              "frames": 48
+              "frames": 50
             }
           },
           "audio": {
@@ -4757,7 +4821,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:09:28.014Z",
+            "unlockedAt": "2026-12-21T19:22:13.096Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -4791,14 +4855,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 17962
+                "atMs": 17561
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 20477
+                "atMs": 20095
               }
             ],
             "badResponses": [],
@@ -4809,14 +4873,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 17962
+                "atMs": 17561
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 20477
+                "atMs": 20095
               }
             ]
           },
@@ -4834,11 +4898,11 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/a-dark-room/desktop-console.txt",
           "test_result": "docs/phase8.2/test-results/a-dark-room-desktop.json",
-          "duration_ms": 20742
+          "duration_ms": 20338
         },
         "iphone15promax": {
-          "status": "PARTIAL",
-          "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport",
+          "status": "PASS",
+          "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
           "checks": {
             "load": true,
             "scene_visible": true,
@@ -4853,7 +4917,7 @@
             "js_errors": true,
             "failed_requests": true,
             "assets": true,
-            "overflow": false,
+            "overflow": true,
             "audio_expected": true,
             "audio_observed": true,
             "save_expected": true,
@@ -5119,6 +5183,12 @@
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 430,
+                "innerHeight": 932,
+                "scrollWidth": 430,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 932,
                 "innerHeight": 430,
@@ -5187,7 +5257,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:10:07.579Z",
+            "unlockedAt": "2026-12-21T19:22:51.811Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -5221,14 +5291,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 18469
+                "atMs": 18376
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 20985
+                "atMs": 20874
               }
             ],
             "badResponses": [],
@@ -5239,14 +5309,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 18469
+                "atMs": 18376
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 20985
+                "atMs": 20874
               }
             ]
           },
@@ -5264,11 +5334,11 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-console.txt",
           "test_result": "docs/phase8.2/test-results/a-dark-room-iphone15promax.json",
-          "duration_ms": 21538
+          "duration_ms": 21410
         },
         "iphonese": {
-          "status": "PARTIAL",
-          "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport",
+          "status": "PASS",
+          "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
           "checks": {
             "load": true,
             "scene_visible": true,
@@ -5283,7 +5353,7 @@
             "js_errors": true,
             "failed_requests": true,
             "assets": true,
-            "overflow": false,
+            "overflow": true,
             "audio_expected": true,
             "audio_observed": true,
             "save_expected": true,
@@ -5441,22 +5511,22 @@
                   "changed": 0
                 },
                 {
-                  "diffRatio": 0.0353,
-                  "meanDiff": 2.1,
+                  "diffRatio": 0.036,
+                  "meanDiff": 2.5,
                   "sampled": 62375,
-                  "changed": 2203
+                  "changed": 2243
                 }
               ],
-              "max": 0.0353,
-              "mean": 0.0118,
-              "threshold": 0.042359999999999995
+              "max": 0.036,
+              "mean": 0.012,
+              "threshold": 0.043199999999999995
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.0642,
-                "meanDiff": 6,
+                "diffRatio": 0.0645,
+                "meanDiff": 6.1,
                 "sampled": 62375,
-                "changed": 4005
+                "changed": 4025
               },
               "domChanged": true,
               "textChanged": true,
@@ -5549,6 +5619,12 @@
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 375,
+                "innerHeight": 667,
+                "scrollWidth": 375,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 667,
                 "innerHeight": 375,
@@ -5617,7 +5693,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:10:47.111Z",
+            "unlockedAt": "2026-12-21T19:23:31.159Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -5651,14 +5727,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 17442
+                "atMs": 17480
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 19940
+                "atMs": 19996
               }
             ],
             "badResponses": [],
@@ -5669,14 +5745,14 @@
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "resize",
-                "atMs": 17442
+                "atMs": 17480
               },
               {
                 "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
                 "type": "ping",
                 "error": "net::ERR_ABORTED",
                 "phase": "exit",
-                "atMs": 19940
+                "atMs": 19996
               }
             ]
           },
@@ -5694,7 +5770,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/a-dark-room/iphonese-console.txt",
           "test_result": "docs/phase8.2/test-results/a-dark-room-iphonese.json",
-          "duration_ms": 20220
+          "duration_ms": 20275
         }
       },
       "evidenceCount": 18,
@@ -5741,11 +5817,12 @@
       "audioExpected": false,
       "saveExpected": false,
       "pauseSupported": false,
-      "status": "PARTIAL",
+      "status": "PASS",
       "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
       "passedProfiles": [
         "desktop",
-        "iphone15promax"
+        "iphone15promax",
+        "iphonese"
       ],
       "profiles": {
         "desktop": {
@@ -5901,11 +5978,11 @@
             "picture": {
               "width": 1440,
               "height": 835,
-              "bytes": 38973,
+              "bytes": 37635,
               "nonBlankRatio": 0.9999,
               "colors": 179,
               "mean": 246.1,
-              "stdDev": 22.3
+              "stdDev": 22.2
             },
             "idle": {
               "samples": [
@@ -6016,14 +6093,20 @@
               "picture": {
                 "width": 1024,
                 "height": 635,
-                "bytes": 47477,
+                "bytes": 46358,
                 "nonBlankRatio": 0.9997,
-                "colors": 438,
+                "colors": 439,
                 "mean": 241.4,
                 "stdDev": 30
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "scrollWidth": 1440,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 1024,
                 "innerHeight": 700,
@@ -6086,7 +6169,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:09:48.746Z",
+            "unlockedAt": "2026-12-21T19:22:33.478Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -6125,7 +6208,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/blockly-games-maze/desktop-console.txt",
           "test_result": "docs/phase8.2/test-results/blockly-games-maze-desktop.json",
-          "duration_ms": 8672
+          "duration_ms": 8690
         },
         "iphone15promax": {
           "status": "PASS",
@@ -6280,9 +6363,9 @@
             "picture": {
               "width": 1290,
               "height": 2292,
-              "bytes": 89217,
+              "bytes": 90561,
               "nonBlankRatio": 0.9989,
-              "colors": 221,
+              "colors": 220,
               "mean": 241.4,
               "stdDev": 27.3
             },
@@ -6326,9 +6409,9 @@
             "round2": {
               "diff": {
                 "diffRatio": 0.0823,
-                "meanDiff": 4.1,
+                "meanDiff": 4.2,
                 "sampled": 60341,
-                "changed": 4966
+                "changed": 4968
               },
               "domChanged": true,
               "textChanged": true,
@@ -6395,14 +6478,20 @@
               "picture": {
                 "width": 2796,
                 "height": 1095,
-                "bytes": 177331,
+                "bytes": 178891,
                 "nonBlankRatio": 0.9951,
-                "colors": 295,
-                "mean": 237.9,
-                "stdDev": 36.2
+                "colors": 296,
+                "mean": 237.8,
+                "stdDev": 36.3
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 430,
+                "innerHeight": 932,
+                "scrollWidth": 430,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 932,
                 "innerHeight": 430,
@@ -6465,7 +6554,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:10:29.128Z",
+            "unlockedAt": "2026-12-21T19:23:13.226Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -6504,11 +6593,11 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/blockly-games-maze/iphone15promax-console.txt",
           "test_result": "docs/phase8.2/test-results/blockly-games-maze-iphone15promax.json",
-          "duration_ms": 9934
+          "duration_ms": 9912
         },
         "iphonese": {
-          "status": "PARTIAL",
-          "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport",
+          "status": "PASS",
+          "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
           "checks": {
             "load": true,
             "scene_visible": true,
@@ -6523,7 +6612,7 @@
             "js_errors": true,
             "failed_requests": true,
             "assets": true,
-            "overflow": false,
+            "overflow": true,
             "audio_expected": false,
             "audio_observed": false,
             "save_expected": false,
@@ -6659,9 +6748,9 @@
             "picture": {
               "width": 750,
               "height": 998,
-              "bytes": 45425,
+              "bytes": 45606,
               "nonBlankRatio": 0.9988,
-              "colors": 315,
+              "colors": 316,
               "mean": 238.8,
               "stdDev": 22.4
             },
@@ -6692,10 +6781,10 @@
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.4592,
-                "meanDiff": 16.5,
+                "diffRatio": 0.4589,
+                "meanDiff": 16.4,
                 "sampled": 62375,
-                "changed": 28640
+                "changed": 28626
               },
               "domChanged": true,
               "textChanged": true,
@@ -6704,10 +6793,10 @@
             },
             "round2": {
               "diff": {
-                "diffRatio": 0.2765,
+                "diffRatio": 0.2801,
                 "meanDiff": 13.9,
                 "sampled": 62375,
-                "changed": 17248
+                "changed": 17474
               },
               "domChanged": true,
               "textChanged": true,
@@ -6774,14 +6863,20 @@
               "picture": {
                 "width": 1334,
                 "height": 526,
-                "bytes": 74074,
+                "bytes": 72526,
                 "nonBlankRatio": 0.9933,
-                "colors": 365,
+                "colors": 366,
                 "mean": 231.3,
                 "stdDev": 39.1
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 375,
+                "innerHeight": 667,
+                "scrollWidth": 375,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 667,
                 "innerHeight": 375,
@@ -6844,7 +6939,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:11:07.360Z",
+            "unlockedAt": "2026-12-21T19:23:51.442Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -6883,7 +6978,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/blockly-games-maze/iphonese-console.txt",
           "test_result": "docs/phase8.2/test-results/blockly-games-maze-iphonese.json",
-          "duration_ms": 8651
+          "duration_ms": 8618
         }
       },
       "viewports": {
@@ -7040,11 +7135,11 @@
             "picture": {
               "width": 1440,
               "height": 835,
-              "bytes": 38973,
+              "bytes": 37635,
               "nonBlankRatio": 0.9999,
               "colors": 179,
               "mean": 246.1,
-              "stdDev": 22.3
+              "stdDev": 22.2
             },
             "idle": {
               "samples": [
@@ -7155,14 +7250,20 @@
               "picture": {
                 "width": 1024,
                 "height": 635,
-                "bytes": 47477,
+                "bytes": 46358,
                 "nonBlankRatio": 0.9997,
-                "colors": 438,
+                "colors": 439,
                 "mean": 241.4,
                 "stdDev": 30
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "scrollWidth": 1440,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 1024,
                 "innerHeight": 700,
@@ -7225,7 +7326,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:09:48.746Z",
+            "unlockedAt": "2026-12-21T19:22:33.478Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -7264,7 +7365,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/blockly-games-maze/desktop-console.txt",
           "test_result": "docs/phase8.2/test-results/blockly-games-maze-desktop.json",
-          "duration_ms": 8672
+          "duration_ms": 8690
         },
         "iphone15promax": {
           "status": "PASS",
@@ -7419,9 +7520,9 @@
             "picture": {
               "width": 1290,
               "height": 2292,
-              "bytes": 89217,
+              "bytes": 90561,
               "nonBlankRatio": 0.9989,
-              "colors": 221,
+              "colors": 220,
               "mean": 241.4,
               "stdDev": 27.3
             },
@@ -7465,9 +7566,9 @@
             "round2": {
               "diff": {
                 "diffRatio": 0.0823,
-                "meanDiff": 4.1,
+                "meanDiff": 4.2,
                 "sampled": 60341,
-                "changed": 4966
+                "changed": 4968
               },
               "domChanged": true,
               "textChanged": true,
@@ -7534,14 +7635,20 @@
               "picture": {
                 "width": 2796,
                 "height": 1095,
-                "bytes": 177331,
+                "bytes": 178891,
                 "nonBlankRatio": 0.9951,
-                "colors": 295,
-                "mean": 237.9,
-                "stdDev": 36.2
+                "colors": 296,
+                "mean": 237.8,
+                "stdDev": 36.3
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 430,
+                "innerHeight": 932,
+                "scrollWidth": 430,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 932,
                 "innerHeight": 430,
@@ -7604,7 +7711,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:10:29.128Z",
+            "unlockedAt": "2026-12-21T19:23:13.226Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -7643,11 +7750,11 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/blockly-games-maze/iphone15promax-console.txt",
           "test_result": "docs/phase8.2/test-results/blockly-games-maze-iphone15promax.json",
-          "duration_ms": 9934
+          "duration_ms": 9912
         },
         "iphonese": {
-          "status": "PARTIAL",
-          "reason": "real input changed the game, but: the frame or the launcher overflowed on this viewport",
+          "status": "PASS",
+          "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
           "checks": {
             "load": true,
             "scene_visible": true,
@@ -7662,7 +7769,7 @@
             "js_errors": true,
             "failed_requests": true,
             "assets": true,
-            "overflow": false,
+            "overflow": true,
             "audio_expected": false,
             "audio_observed": false,
             "save_expected": false,
@@ -7798,9 +7905,9 @@
             "picture": {
               "width": 750,
               "height": 998,
-              "bytes": 45425,
+              "bytes": 45606,
               "nonBlankRatio": 0.9988,
-              "colors": 315,
+              "colors": 316,
               "mean": 238.8,
               "stdDev": 22.4
             },
@@ -7831,10 +7938,10 @@
             },
             "round1": {
               "diff": {
-                "diffRatio": 0.4592,
-                "meanDiff": 16.5,
+                "diffRatio": 0.4589,
+                "meanDiff": 16.4,
                 "sampled": 62375,
-                "changed": 28640
+                "changed": 28626
               },
               "domChanged": true,
               "textChanged": true,
@@ -7843,10 +7950,10 @@
             },
             "round2": {
               "diff": {
-                "diffRatio": 0.2765,
+                "diffRatio": 0.2801,
                 "meanDiff": 13.9,
                 "sampled": 62375,
-                "changed": 17248
+                "changed": 17474
               },
               "domChanged": true,
               "textChanged": true,
@@ -7913,14 +8020,20 @@
               "picture": {
                 "width": 1334,
                 "height": 526,
-                "bytes": 74074,
+                "bytes": 72526,
                 "nonBlankRatio": 0.9933,
-                "colors": 365,
+                "colors": 366,
                 "mean": 231.3,
                 "stdDev": 39.1
               }
             },
             "overflow": {
+              "baseLauncher": {
+                "innerWidth": 375,
+                "innerHeight": 667,
+                "scrollWidth": 375,
+                "overflowX": 0
+              },
               "launcher": {
                 "innerWidth": 667,
                 "innerHeight": 375,
@@ -7983,7 +8096,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:11:07.360Z",
+            "unlockedAt": "2026-12-21T19:23:51.442Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -8022,7 +8135,7 @@
           ],
           "console_log": "docs/phase8.2/real-game-validation/blockly-games-maze/iphonese-console.txt",
           "test_result": "docs/phase8.2/test-results/blockly-games-maze-iphonese.json",
-          "duration_ms": 8651
+          "duration_ms": 8618
         }
       },
       "evidenceCount": 18,
@@ -8535,21 +8648,23 @@
   ],
   "summary": {
     "counts": {
-      "PASS": 6,
-      "PARTIAL": 3,
+      "PASS": 9,
+      "PARTIAL": 0,
       "BLOCKED": 0,
       "NOT_PLAYABLE": 0
     },
     "gameCounts": {
-      "PASS": 1,
-      "PARTIAL": 2,
+      "PASS": 3,
+      "PARTIAL": 0,
       "BLOCKED": 0,
       "NOT_PLAYABLE": 13
     },
     "passedRuntimeFamilies": [
-      "melonjs"
+      "melonjs",
+      "html5-native",
+      "blockly-games"
     ],
-    "overall": "PARTIAL"
+    "overall": "PASS"
   },
   "regression": {
     "file": "docs/phase8.2/regression/regression-summary.json",

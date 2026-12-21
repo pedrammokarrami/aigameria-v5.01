@@ -31,7 +31,7 @@ These are measured facts of this run, not hedges.
 
 ## CI limits
 
-- Browser rows measured in this run: PASS 6, PARTIAL 3, NOT_PLAYABLE 0, BLOCKED 0.
+- Browser rows measured in this run: PASS 9, PARTIAL 0, NOT_PLAYABLE 0, BLOCKED 0.
 - Third runtime (melonJS) verified: yes.
 - Phase 7 regression (10 consoles + runtime audit): passed.
 - CI job list available: yes (CI job ids and conclusions were read from this run's jobs API.).
