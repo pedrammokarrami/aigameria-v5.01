@@ -122,7 +122,7 @@ const CANDIDATES = [
     test: {
       kind: 'wasm4',
       round1Keys: ['KeyX'],
-      round2Keys: ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'],
+      round2Keys: ['KeyX', 'ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'],
       settleMs: 750,
       holdMs: 140,
     },
@@ -145,7 +145,7 @@ const CANDIDATES = [
     test: {
       kind: 'wasm4',
       round1Keys: ['KeyX'],
-      round2Keys: ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'],
+      round2Keys: ['KeyX', 'ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'],
       settleMs: 750,
       holdMs: 140,
     },

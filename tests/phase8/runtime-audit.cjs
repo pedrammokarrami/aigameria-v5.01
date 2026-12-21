@@ -794,7 +794,28 @@ async function auditGame(context, viewport, candidate) {
       const text1 = normalizeText(infoR1 && infoR1.text);
       const svg1 = infoR1 && typeof infoR1.svgLength === 'number' ? infoR1.svgLength : 0;
       const domChanged1 = text1 !== baseText || svg1 !== baseSvg;
-      const pixelPass1 = Boolean(diffR1 && diffR1.diffRatio > threshold);
+
+      // The game's own motion in the state the input left behind, measured
+      // before judging that input: for a game whose boot or attract screen
+      // animates on its own, the pre-input idle says nothing about the state
+      // the input changed.
+      let playIdle = null;
+      let inputThreshold = threshold;
+      let playThreshold = threshold;
+      let lastPicture = shotR1;
+      if ((plan.kind === 'canvas-keys' || plan.kind === 'wasm4') && shotR1) {
+        await sleep(150);
+        const idleA = await frameShot();
+        await sleep(900);
+        const idleB = await frameShot();
+        if (idleA && idleB) {
+          playIdle = diffStats(idleA, idleB);
+          inputThreshold = Math.max(0.0015, playIdle.diffRatio * 1.05);
+          playThreshold = inputThreshold;
+          lastPicture = idleB;
+        }
+      }
+      const pixelPass1 = Boolean(diffR1 && diffR1.diffRatio > inputThreshold);
       const inputEffect = pixelPass1 || domChanged1;
       result.checks.input_effect = inputEffect;
       result.measurements.round1 = {
@@ -804,27 +825,9 @@ async function auditGame(context, viewport, candidate) {
         svgChanged: svg1 !== baseSvg,
         pixelPass: pixelPass1,
       };
-
-      // The game's own motion in this state, measured just before the second
-      // input: the second input must change the picture beyond it. The
-      // pre-input idle can sit in a different screen (a boot or attract
-      // screen) whose motion says nothing about the state the input changes.
-      let playIdle = null;
-      let playThreshold = threshold;
-      let lastPicture = shotR1;
-      if (inputEffect && (plan.kind === 'canvas-keys' || plan.kind === 'wasm4') && shotR1) {
-        await sleep(150);
-        const idleA = await frameShot();
-        await sleep(900);
-        const idleB = await frameShot();
-        if (idleA && idleB) {
-          playIdle = diffStats(idleA, idleB);
-          playThreshold = Math.max(0.0015, playIdle.diffRatio * 1.05);
-          lastPicture = idleB;
-        }
-      }
       result.measurements.playIdle = playIdle;
       result.measurements.playThreshold = playThreshold;
+      result.measurements.inputThreshold = inputThreshold;
 
       if (!inputEffect) {
         result.status = 'NOT_PLAYABLE';
