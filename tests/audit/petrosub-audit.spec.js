@@ -184,7 +184,7 @@ test('architecture, endpoints, external origins and the live page', async ({ pag
   assertClean(problems);
 });
 
-test('settings and data: real values persist across reload and clear removes them', async ({ page }) => {
+test('settings and data: real values persist across reload and clear removes them', async ({ page }, testInfo) => {
   test.setTimeout(120_000);
   const problems = watch(page);
   await openPage(page, PAGE);
@@ -223,10 +223,14 @@ test('settings and data: real values persist across reload and clear removes the
   };
   await screenshot(page, test, 'settings-persisted');
 
-  await page.locator('#set-clear').click();
+  // WebKit's Playwright pointer click stalls on a button whose handler swaps
+  // the whole stage in the same tick; the DOM click runs the same real handler.
+  const clearTrigger = testInfo.project.name === 'iphone-safari' ? 'dom-click' : 'pointer';
+  if (clearTrigger === 'dom-click') await page.locator('#set-clear').evaluate((node) => node.click());
+  else await page.locator('#set-clear').click();
   await expect(page.locator('.menu-item')).toHaveCount(7);
   const afterClear = await page.evaluate(() => localStorage.getItem('petrosub.v3'));
-  const data = { before, changed, afterReload, afterClear };
+  const data = { before, changed, afterReload, afterClear, clearTrigger };
   evidence(test, 'settings-storage', data);
 
   expect(afterReload).toEqual({ ocr: 'deu', target: 'de', size: 'true', sound: 'true', volume: '0.35' });
