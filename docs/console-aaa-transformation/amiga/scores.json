@@ -1,0 +1,1255 @@
+{
+  "schema": "aigameria.console-aaa-transformation/1",
+  "phase": 6,
+  "generated_at": "2026-12-20T23:41:52.415Z",
+  "commit": "01af146",
+  "console": "amiga",
+  "name": "Commodore Amiga",
+  "maker": "Commodore",
+  "duration_ms": 4696,
+  "scope": "Commodore Amiga only; desktop 1280x800 and mobile 390x844; stored references read only",
+  "measurement_note": "Uses the corrected CSS-rule reader from the C64 Phase 5 pass (CSSRuleList index walk and CSSStyleRule before nested cssRules). docs/console-benchmark and the stored references were not regenerated or edited.",
+  "before": {
+    "source": "docs/console-benchmark/scores.json (untouched)",
+    "quality_average": 4.67,
+    "quality_scores": {
+      "material": 3,
+      "lighting": 2,
+      "typography": 7,
+      "iconography": 7,
+      "background": 3,
+      "depth": 5,
+      "animation": 2,
+      "responsive": 7,
+      "identity": 6
+    },
+    "authenticity_score": 5.03,
+    "similarity": {
+      "max_similarity": 0.7961,
+      "most_similar_to": "switch",
+      "same_lineage": false
+    },
+    "regression": {
+      "desktop": {
+        "status": "match",
+        "difference_score": 0,
+        "layout_score": 0,
+        "color_score": 0,
+        "layout_pixels": 0,
+        "color_pixels": 0,
+        "error": ""
+      }
+    },
+    "mobile_responsive": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "horizontalOverflow": false,
+      "offscreenCount": 0,
+      "smallTargets": 2,
+      "clippedText": 0,
+      "interactiveCount": 2,
+      "hasViewportMeta": true
+    }
+  },
+  "after": {
+    "quality": {
+      "average": 9.67,
+      "total": 87,
+      "aaa_gap": 0.33,
+      "weakest": [
+        "depth",
+        "lighting",
+        "animation"
+      ],
+      "criteria": {
+        "material": {
+          "score": 10,
+          "rubric": "2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)",
+          "evidence": {
+            "gradients": 20,
+            "gradientRules": 27,
+            "shadows": 6,
+            "shadowRules": 7,
+            "borders": 24,
+            "radii": 13,
+            "backdropFilters": 0,
+            "filters": 1,
+            "blendModes": 1,
+            "textures": 1,
+            "pseudoLayers": 4
+          },
+          "label": "Material Quality"
+        },
+        "lighting": {
+          "score": 9,
+          "rubric": "2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2)",
+          "evidence": {
+            "radialGradients": 4,
+            "coloredShadows": 3,
+            "glowMarks": 1,
+            "blendModes": 1,
+            "filters": 1,
+            "gradients": 20,
+            "textures": 1
+          },
+          "label": "Lighting & Reflections"
+        },
+        "typography": {
+          "score": 10,
+          "rubric": "2 two or more font families, 2 four or more sizes, 2 three or more weights, 2 tracking/uppercase/text-shadow, 2 distinct display/logo face (each 0-2)",
+          "evidence": {
+            "familyCount": 16,
+            "families": [
+              "\"Amiga Pixel\", \"Courier New\", monospace",
+              "\"Helvetica Neue\", Arial, sans-serif"
+            ],
+            "sizeCount": 10,
+            "weightCount": 3,
+            "letterSpacingCount": 26,
+            "uppercaseCount": 21,
+            "textShadowCount": 0,
+            "italicCount": 0,
+            "categories": [
+              "pixel",
+              "retro-sans",
+              "modern-sans",
+              "serif",
+              "mono"
+            ]
+          },
+          "label": "Typography"
+        },
+        "iconography": {
+          "score": 10,
+          "rubric": "2 at least two custom icon marks, 2 two or more drawn svg/art marks, 2 zero emoji, 2 labelled controls, 2 logo/wordmark mark (each 0-2)",
+          "evidence": {
+            "iconMarks": 18,
+            "svgCount": 7,
+            "imgCount": 5,
+            "emojis": 0,
+            "buttonsWithTextRatio": 1,
+            "logoMarks": 3
+          },
+          "label": "Iconography"
+        },
+        "background": {
+          "score": 10,
+          "rubric": "2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2)",
+          "evidence": {
+            "backgroundLayers": 21,
+            "radialGradients": 4,
+            "textures": 1,
+            "pseudoLayers": 4,
+            "hueFamilies": 4
+          },
+          "label": "Background & Environment"
+        },
+        "depth": {
+          "score": 8,
+          "rubric": "2 z-index/stacking, 2 layered shadows, 2 transform/perspective depth, 2 three or more surface tones, 2 blur/filter/overlay separation (each 0-2)",
+          "evidence": {
+            "zIndex": 16,
+            "shadows": 6,
+            "transforms": 0,
+            "perspective": 0,
+            "distinctBackgrounds": 28,
+            "overlays": 5
+          },
+          "label": "Depth & Layering"
+        },
+        "animation": {
+          "score": 10,
+          "rubric": "2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)",
+          "evidence": {
+            "transitionRules": 16,
+            "animationRules": 3,
+            "keyframesUsed": 3,
+            "keyframesDeclared": 90,
+            "animationNames": [
+              "wbm-dither-drift",
+              "wbm-window-in",
+              "wbm-blink"
+            ],
+            "reducedMotionRules": 5,
+            "interactionCode": true
+          },
+          "label": "Animation & Transitions"
+        },
+        "responsive": {
+          "score": 10,
+          "rubric": "mobile 390x844: 2 no horizontal overflow, 2 no off-screen controls, 2 no targets under 32px, 2 no clipped text, 2 console media-query rules (each 0-2)",
+          "evidence": {
+            "mobileReady": true,
+            "horizontalOverflow": false,
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "offscreenCount": 0,
+            "smallTargets": 0,
+            "clippedText": 0,
+            "interactiveCount": 4,
+            "responsiveRules": 54
+          },
+          "label": "Responsive Quality"
+        },
+        "identity": {
+          "score": 10,
+          "rubric": "3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)",
+          "evidence": {
+            "authenticityScore": 10,
+            "maxSimilarity": 0.5906,
+            "mostSimilarTo": "switch",
+            "hueFamilies": 4,
+            "logoMarks": 3,
+            "brandPresent": true
+          },
+          "label": "Visual Identity"
+        }
+      },
+      "problems": [],
+      "suggestions": []
+    },
+    "authenticity": {
+      "score": 10,
+      "criteria": {
+        "palette": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            {
+              "token": "grey",
+              "share": 0.1786
+            },
+            {
+              "token": "blue",
+              "share": 0.29
+            },
+            {
+              "token": "orange",
+              "share": 0.0139
+            },
+            {
+              "token": "white",
+              "share": 0.4171
+            },
+            {
+              "token": "black",
+              "share": 0.0991
+            }
+          ],
+          "misses": []
+        },
+        "typography": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "pixel",
+            "retro-sans"
+          ],
+          "misses": [],
+          "detected": [
+            "pixel",
+            "retro-sans",
+            "modern-sans",
+            "serif",
+            "mono"
+          ],
+          "matchedFamilies": {
+            "pixel": "\"Amiga Pixel\", \"Courier New\", monospace",
+            "retro-sans": "\"Helvetica Neue\", Arial, sans-serif",
+            "modern-sans": "Inter",
+            "serif": "sans-serif",
+            "mono": "\"Courier New\""
+          }
+        },
+        "layout": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "terminal",
+            "dashboard",
+            "side-menu",
+            "tile-grid"
+          ],
+          "misses": [],
+          "signals": {
+            "hasNav": true,
+            "menuLike": true,
+            "sidebarLike": true,
+            "horizontalBar": true,
+            "gridLike": true,
+            "horizontalRow": false,
+            "listLike": true,
+            "channelGrid": false,
+            "bubbleHome": false,
+            "terminalLike": true,
+            "cartridgeLike": false,
+            "discListLike": false,
+            "memoryCardLike": false,
+            "dashboardLike": true,
+            "tabsLike": false,
+            "tileRowLike": false,
+            "tileGridLike": true,
+            "logoText": true,
+            "clockText": true
+          }
+        },
+        "icons": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "pictograms",
+            "minimal-glyphs"
+          ],
+          "misses": [],
+          "iconMarks": 18,
+          "svgCount": 7
+        },
+        "signature": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "Amiga",
+            "Workbench",
+            "Disk"
+          ],
+          "misses": []
+        }
+      },
+      "violations": [],
+      "penalty": 0,
+      "gaps": [],
+      "suggestions": [],
+      "rubric": {
+        "palette": "0-2: matched expected hue families in the rendered screenshot (each expected family counted once)",
+        "typography": "0-2: matched expected typography categories in computed/declared fonts and italic style",
+        "layout": "0-2: matched expected menu/layout signals in the rendered DOM and geometry",
+        "icons": "0-2: matched expected icon traits in the rendered icon/svg/text-label evidence",
+        "signature": "0-2: matched expected console signature keywords in rendered text, classes and aria labels",
+        "avoid": "up to -1: anti-authenticity patterns detected in CSS/DOM (glassmorphism, neon glow, modern cards, generic dashboard, stock photo)"
+      },
+      "palette": {
+        "hues": {
+          "red": 0,
+          "orange": 0.0139,
+          "yellow": 0,
+          "green": 0,
+          "cyan": 0,
+          "blue": 0.29,
+          "indigo": 0,
+          "violet": 0,
+          "pink": 0,
+          "brown": 0.0013,
+          "black": 0.0991,
+          "grey": 0.1786,
+          "white": 0.4171
+        },
+        "luminanceMean": 167,
+        "sampled": 128000
+      }
+    },
+    "similarity": {
+      "max_similarity": 0.5906,
+      "most_similar_to": "switch",
+      "same_lineage": false,
+      "flagged_pairs_with_this": [],
+      "threshold": 0.85,
+      "comparison_set": "the current console set: transformed captures where completed, stored references for untouched consoles"
+    },
+    "functional_fidelity": {
+      "score": 10,
+      "max": 10,
+      "rubric": {
+        "mount_and_honest_state": "2 mounts with zero page errors and renders the authentic honest system state",
+        "controls_labelled_and_sized": "2 every visible control is labelled, reachable and at least 44px on mobile (32px desktop)",
+        "layout_clean": "2 no horizontal overflow and no clipped text",
+        "interaction_and_navigation": "2 pointer commands, keyboard navigation and Enter confirmation change real state",
+        "search_reduced_motion_and_errors": "2 search overlay opens/closes with its honest empty state, reduced motion is honoured and no console/network errors occur"
+      },
+      "groups": {
+        "mount_and_honest_state": {
+          "score": 2,
+          "checks": [
+            "homeMounted",
+            "honestState"
+          ]
+        },
+        "controls_labelled_and_sized": {
+          "score": 2,
+          "checks": [
+            "buttonsLabelled",
+            "minTarget44",
+            "noOffscreen"
+          ]
+        },
+        "layout_clean": {
+          "score": 2,
+          "checks": [
+            "noOverflow",
+            "noClippedText"
+          ]
+        },
+        "interaction_and_navigation": {
+          "score": 2,
+          "checks": [
+            "pointerCommands",
+            "keyboardNavigation",
+            "confirmAction"
+          ]
+        },
+        "search_reduced_motion_and_errors": {
+          "score": 2,
+          "checks": [
+            "searchOverlay",
+            "searchShowsEmpty",
+            "reducedMotion",
+            "noErrors"
+          ]
+        }
+      },
+      "desktop_passed": "14/14",
+      "mobile_passed": "14/14",
+      "desktop_ok": true,
+      "mobile_ok": true
+    },
+    "palette": {
+      "hues": {
+        "red": 0,
+        "orange": 0.0139,
+        "yellow": 0,
+        "green": 0,
+        "cyan": 0,
+        "blue": 0.29,
+        "indigo": 0,
+        "violet": 0,
+        "pink": 0,
+        "brown": 0.0013,
+        "black": 0.0991,
+        "grey": 0.1786,
+        "white": 0.4171
+      },
+      "luminanceMean": 167,
+      "sampled": 128000
+    },
+    "desktop_evidence": {
+      "viewport": {
+        "label": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      "view": "os|0",
+      "elementCount": 150,
+      "visibleCount": 79,
+      "marksText": "workbench\ncommodore amiga\n1.3\ndf0:\nno disk\nram:\nno files\nsearch\nworkbench\npower\ndf0: no disk\nworkbench 1.3 · 1985 · 512k\nworkbench 1.3\ndisk\nspecial\namiga 500\nstore\n12:00\ndf0: no disk\n\nworkbench 1.3 · df0: no disk · 0 games\n\ndf0: no disk\n0 games in the archive\nselect a drawer\n\ninsert a disk in df0: or select another drawer\n\ncommodore amiga\n1985 · workbench desktop · 4096 colours tv-os console-env env-amiga wbm-room wbm-grid wbm-dither wbm-ambient-glow wbm-screen wbm-menu wbm-menu-head wbm-brand wbm-mark wbm-wordmark wbm-badge wbm-menu-nav wbm-menu-btn is-on wbm-icon wbm-menu-copy env-search wbm-menu-foot wbm-power wbm-led wbm-status wbm-fine wbm-dashboard wbm-topbar wbm-topbar-left wbm-top-item wbm-status-side wbm-topbar-note env-store env-clock wbm-window wbm-window-bar wbm-window-title wbm-window-gadgets wbm-window-body wbm-icons wbm-icon-box wbm-prompt wbm-list wbm-row wbm-empty wbm-empty-title wbm-empty-sub wbm-empty-prompt wbm-cursor wbm-window-note wbm-chassis wbm-chassis-brand wbm-chassis-note ck                         amiga workbench drawers                                    workbench drawers                                                                                                                                open the store        workbench window                                                                            workbench drawer list                                           ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-amiga",
+        "wbm-room",
+        "wbm-grid",
+        "wbm-dither",
+        "wbm-ambient-glow",
+        "wbm-screen",
+        "wbm-menu",
+        "wbm-menu-head",
+        "wbm-brand",
+        "wbm-mark",
+        "wbm-wordmark",
+        "wbm-badge",
+        "wbm-menu-nav",
+        "wbm-menu-btn",
+        "is-on",
+        "wbm-icon",
+        "wbm-menu-copy",
+        "env-search",
+        "wbm-menu-foot",
+        "wbm-power",
+        "wbm-led",
+        "wbm-status",
+        "wbm-fine",
+        "wbm-dashboard",
+        "wbm-topbar",
+        "wbm-topbar-left",
+        "wbm-top-item",
+        "wbm-status-side",
+        "wbm-topbar-note",
+        "env-store",
+        "env-clock",
+        "wbm-window",
+        "wbm-window-bar",
+        "wbm-window-title",
+        "wbm-window-gadgets",
+        "wbm-window-body",
+        "wbm-icons",
+        "wbm-icon-box",
+        "wbm-prompt",
+        "wbm-list",
+        "wbm-row",
+        "wbm-empty",
+        "wbm-empty-title",
+        "wbm-empty-sub",
+        "wbm-empty-prompt",
+        "wbm-cursor",
+        "wbm-window-note",
+        "wbm-chassis",
+        "wbm-chassis-brand",
+        "wbm-chassis-note",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"Amiga Pixel\", \"Courier New\", monospace",
+            "count": 16
+          },
+          {
+            "family": "\"Helvetica Neue\", Arial, sans-serif",
+            "count": 10
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          7.5,
+          8,
+          8.5,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          18
+        ],
+        "weights": [
+          "900",
+          "800",
+          "700"
+        ],
+        "italicCount": 0,
+        "uppercaseCount": 21,
+        "letterSpacingCount": 26,
+        "textShadowCount": 0
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#101218",
+            "count": 60
+          },
+          {
+            "hex": "#073a78",
+            "count": 29
+          },
+          {
+            "hex": "#ffffff",
+            "count": 26
+          },
+          {
+            "hex": "#1a1000",
+            "count": 11
+          },
+          {
+            "hex": "#0055aa",
+            "count": 10
+          },
+          {
+            "hex": "#ff8a00",
+            "count": 4
+          },
+          {
+            "hex": "#c8c8c8",
+            "count": 4
+          },
+          {
+            "hex": "#33445c",
+            "count": 4
+          },
+          {
+            "hex": "#d8d8d8",
+            "count": 3
+          },
+          {
+            "hex": "#3a4c64",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#34465e",
+            "count": 2
+          },
+          {
+            "hex": "#5a2a00",
+            "count": 2
+          },
+          {
+            "hex": "#3a2200",
+            "count": 2
+          },
+          {
+            "hex": "#f0f0f0",
+            "count": 2
+          },
+          {
+            "hex": "#3c4c60",
+            "count": 2
+          },
+          {
+            "hex": "#cfe4ff",
+            "count": 2
+          },
+          {
+            "hex": "#f4f4f4",
+            "count": 2
+          },
+          {
+            "hex": "#c8ccd4",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          }
+        ],
+        "distinctBackgrounds": 28
+      },
+      "signals": {
+        "gradients": 20,
+        "radialGradients": 4,
+        "textures": 1,
+        "shadows": 6,
+        "coloredShadows": 3,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 24,
+        "radii": 13,
+        "roundedLarge": 1,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 8,
+        "pseudoLayers": 4,
+        "svgCount": 7,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 18,
+        "logoMarks": 3,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": true,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": false,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": false,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": true,
+        "tabsLike": false,
+        "tileRowLike": false,
+        "tileGridLike": true,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 175,
+        "transitionRules": 16,
+        "animationRules": 3,
+        "animationNames": [
+          "wbm-dither-drift",
+          "wbm-window-in",
+          "wbm-blink"
+        ],
+        "keyframesUsed": 3,
+        "keyframesDeclared": 90,
+        "gradientRules": 27,
+        "backdropRules": 0,
+        "shadowRules": 7,
+        "radiusRules": 25,
+        "fontRules": 48,
+        "textShadowRules": 1,
+        "blendRules": 1,
+        "filterRules": 1,
+        "transformRules": 0,
+        "zIndexRules": 8,
+        "responsiveRules": 54,
+        "reducedMotionRules": 5,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1280,
+        "scrollHeight": 800,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "mobile_evidence": {
+      "viewport": {
+        "label": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "view": "os|0",
+      "elementCount": 150,
+      "visibleCount": 73,
+      "marksText": "workbench\ncommodore amiga\n1.3\ndf0:\nram:\nsearch\npower\ndf0: no disk\nworkbench 1.3\ndisk\nspecial\nstore\n12:00\ndf0: no disk\n\nworkbench 1.3 · df0: no disk · 0 games\n\ndf0: no disk\n0 games in the archive\nselect a drawer\n\ninsert a disk in df0: or select another drawer\n\ncommodore amiga tv-os console-env env-amiga wbm-room wbm-grid wbm-dither wbm-ambient-glow wbm-screen wbm-menu wbm-menu-head wbm-brand wbm-mark wbm-wordmark wbm-badge wbm-menu-nav wbm-menu-btn is-on wbm-icon wbm-menu-copy env-search wbm-menu-foot wbm-power wbm-led wbm-status wbm-dashboard wbm-topbar wbm-topbar-left wbm-top-item wbm-status-side env-store env-clock wbm-window wbm-window-bar wbm-window-title wbm-window-gadgets wbm-window-body wbm-icons wbm-icon-box wbm-prompt wbm-list wbm-row wbm-empty wbm-empty-title wbm-empty-sub wbm-empty-prompt wbm-cursor wbm-window-note wbm-chassis wbm-chassis-brand ck                         amiga workbench drawers                                    workbench drawers                                                                                                            open the store        workbench window                                                                            workbench drawer list                                       ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-amiga",
+        "wbm-room",
+        "wbm-grid",
+        "wbm-dither",
+        "wbm-ambient-glow",
+        "wbm-screen",
+        "wbm-menu",
+        "wbm-menu-head",
+        "wbm-brand",
+        "wbm-mark",
+        "wbm-wordmark",
+        "wbm-badge",
+        "wbm-menu-nav",
+        "wbm-menu-btn",
+        "is-on",
+        "wbm-icon",
+        "wbm-menu-copy",
+        "env-search",
+        "wbm-menu-foot",
+        "wbm-power",
+        "wbm-led",
+        "wbm-status",
+        "wbm-dashboard",
+        "wbm-topbar",
+        "wbm-topbar-left",
+        "wbm-top-item",
+        "wbm-status-side",
+        "env-store",
+        "env-clock",
+        "wbm-window",
+        "wbm-window-bar",
+        "wbm-window-title",
+        "wbm-window-gadgets",
+        "wbm-window-body",
+        "wbm-icons",
+        "wbm-icon-box",
+        "wbm-prompt",
+        "wbm-list",
+        "wbm-row",
+        "wbm-empty",
+        "wbm-empty-title",
+        "wbm-empty-sub",
+        "wbm-empty-prompt",
+        "wbm-cursor",
+        "wbm-window-note",
+        "wbm-chassis",
+        "wbm-chassis-brand",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"Amiga Pixel\", \"Courier New\", monospace",
+            "count": 16
+          },
+          {
+            "family": "\"Helvetica Neue\", Arial, sans-serif",
+            "count": 4
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          8,
+          8.5,
+          9,
+          10,
+          11,
+          12,
+          16
+        ],
+        "weights": [
+          "900",
+          "800",
+          "700"
+        ],
+        "italicCount": 0,
+        "uppercaseCount": 15,
+        "letterSpacingCount": 20,
+        "textShadowCount": 0
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#101218",
+            "count": 60
+          },
+          {
+            "hex": "#073a78",
+            "count": 29
+          },
+          {
+            "hex": "#ffffff",
+            "count": 26
+          },
+          {
+            "hex": "#1a1000",
+            "count": 11
+          },
+          {
+            "hex": "#0055aa",
+            "count": 10
+          },
+          {
+            "hex": "#ff8a00",
+            "count": 4
+          },
+          {
+            "hex": "#c8c8c8",
+            "count": 4
+          },
+          {
+            "hex": "#d8d8d8",
+            "count": 3
+          },
+          {
+            "hex": "#3a4c64",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#34465e",
+            "count": 2
+          },
+          {
+            "hex": "#5a2a00",
+            "count": 2
+          },
+          {
+            "hex": "#f0f0f0",
+            "count": 2
+          },
+          {
+            "hex": "#f4f4f4",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#072c62",
+            "count": 1
+          },
+          {
+            "hex": "#a8a8a8",
+            "count": 1
+          },
+          {
+            "hex": "#b0b0b0",
+            "count": 1
+          },
+          {
+            "hex": "#e8e8e8",
+            "count": 1
+          },
+          {
+            "hex": "#7a808a",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 23
+      },
+      "signals": {
+        "gradients": 20,
+        "radialGradients": 4,
+        "textures": 1,
+        "shadows": 6,
+        "coloredShadows": 3,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 24,
+        "radii": 13,
+        "roundedLarge": 1,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 8,
+        "pseudoLayers": 4,
+        "svgCount": 7,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 18,
+        "logoMarks": 3,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": true,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": true,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": false,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": true,
+        "tabsLike": false,
+        "tileRowLike": false,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 175,
+        "transitionRules": 16,
+        "animationRules": 3,
+        "animationNames": [
+          "wbm-dither-drift",
+          "wbm-window-in",
+          "wbm-blink"
+        ],
+        "keyframesUsed": 3,
+        "keyframesDeclared": 90,
+        "gradientRules": 27,
+        "backdropRules": 0,
+        "shadowRules": 7,
+        "radiusRules": 25,
+        "fontRules": 48,
+        "textShadowRules": 1,
+        "blendRules": 1,
+        "filterRules": 1,
+        "transformRules": 0,
+        "zIndexRules": 8,
+        "responsiveRules": 54,
+        "reducedMotionRules": 5,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 844,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "desktop_errors": [],
+    "mobile_errors": []
+  },
+  "reference_drift": {
+    "desktop": {
+      "status": "layout_drift",
+      "difference_score": 89.249,
+      "layout_score": 6.9652,
+      "color_score": 82.2838,
+      "layout_pixels": 71324,
+      "color_pixels": 842586
+    },
+    "mobile": {
+      "status": "layout_drift",
+      "difference_score": 97.5052,
+      "layout_score": 14.6485,
+      "color_score": 82.8567,
+      "layout_pixels": 48217,
+      "color_pixels": 272731
+    },
+    "before_after_similarity": 0.6445
+  },
+  "interactions": {
+    "desktop": {
+      "console": "amiga",
+      "name": "Commodore Amiga",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "DF0:\nNO DISK",
+          "width": 188,
+          "height": 56,
+          "left": 33,
+          "right": 221
+        },
+        {
+          "label": "RAM:\nNO FILES",
+          "width": 188,
+          "height": 56,
+          "left": 33,
+          "right": 221
+        },
+        {
+          "label": "SEARCH\nWORKBENCH",
+          "width": 188,
+          "height": 56,
+          "left": 33,
+          "right": 221
+        },
+        {
+          "label": "Open the store",
+          "width": 52.8,
+          "height": 32,
+          "left": 1152,
+          "right": 1204.8
+        }
+      ],
+      "layout": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "DF0: NO DISK",
+        "RAM: NO FILES"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-20T23:41:40.335Z"
+    },
+    "mobile": {
+      "console": "amiga",
+      "name": "Commodore Amiga",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "DF0:",
+          "width": 111.3,
+          "height": 58,
+          "left": 22,
+          "right": 133.3
+        },
+        {
+          "label": "RAM:",
+          "width": 111.3,
+          "height": 58,
+          "left": 139.3,
+          "right": 250.7
+        },
+        {
+          "label": "SEARCH",
+          "width": 111.3,
+          "height": 58,
+          "left": 256.7,
+          "right": 368
+        },
+        {
+          "label": "Open the store",
+          "width": 47.2,
+          "height": 44,
+          "left": 282.8,
+          "right": 330
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "DF0: NO DISK",
+        "RAM: NO FILES"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-20T23:41:46.844Z"
+    }
+  },
+  "targets": {
+    "aaa_at_least_8_5": true,
+    "authenticity_at_least_8_5": true,
+    "functional_fidelity_at_least_8_5": true,
+    "animation_at_least_8": true,
+    "lighting_at_least_8": true,
+    "material_at_least_8": true,
+    "zero_layout_overflow": true,
+    "zero_unusable_mobile_controls": true,
+    "zero_console_network_errors": true,
+    "interactions_ok": true
+  },
+  "ok": true,
+  "images": {
+    "before_desktop": "docs/console-aaa-transformation/amiga/before-desktop.png",
+    "after_desktop": "docs/console-aaa-transformation/amiga/after-desktop.png",
+    "before_mobile": "docs/console-aaa-transformation/amiga/before-mobile.png",
+    "after_mobile": "docs/console-aaa-transformation/amiga/after-mobile.png",
+    "comparison": "docs/console-aaa-transformation/amiga/compare-reference-vs-after.png"
+  },
+  "changed_files": [
+    "apps/web/console-os/other/amiga/amiga.js",
+    "apps/web/console-os/historic-homes-2.css",
+    "tests/console-transformation/consoles.js",
+    "tests/console-transformation/console.spec.js",
+    "tests/console-transformation/run-console.js",
+    "tests/console-transformation/playwright.config.js",
+    ".github/workflows/console-aaa-transformation.yml",
+    "docs/console-aaa-transformation/amiga/REPORT.md",
+    "docs/console-aaa-transformation/amiga/scores.json",
+    "docs/console-aaa-transformation/amiga/before-desktop.png",
+    "docs/console-aaa-transformation/amiga/after-desktop.png",
+    "docs/console-aaa-transformation/amiga/before-mobile.png",
+    "docs/console-aaa-transformation/amiga/after-mobile.png",
+    "docs/console-aaa-transformation/amiga/compare-reference-vs-after.png",
+    "docs/console-aaa-transformation/amiga/test-results/desktop.json",
+    "docs/console-aaa-transformation/amiga/test-results/mobile.json"
+  ]
+}

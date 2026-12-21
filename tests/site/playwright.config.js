@@ -43,6 +43,26 @@ module.exports = defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
       testMatch: /(console-tv|.*)\.live\.spec\.js/,
     },
+    // Game Sub is its own page: one Chromium project with a fake display, so the
+    // Share screen button receives a real stream from the browser, and the OCR,
+    // the translation, the voice and the second display window are all exercised
+    // as they are on a desktop.
+    {
+      name: 'game-sub',
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1440, height: 900 },
+        permissions: ['microphone'],
+        launchOptions: {
+          args: [
+            '--use-fake-ui-for-media-stream',
+            '--use-fake-device-for-media-stream',
+            '--auto-select-desktop-capture-source=Entire screen',
+          ],
+        },
+      },
+      testMatch: /game-sub\.live\.spec\.js/,
+    },
     {
       name: 'iphone-15-pro-max',
       use: { ...devices['iPhone 15 Pro Max'], browserName: 'chromium' },

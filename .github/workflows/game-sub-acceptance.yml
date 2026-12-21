@@ -1,0 +1,180 @@
+name: game sub acceptance
+
+# Game Sub at https://aigameria.com/game-sub/ in a real browser against the
+# real Aigameria backend: the six questions and the live screen, a typed line
+# translated by /aigameria-ai/api/v1/translate, a screenshot read by OCR and
+# translated by the same backend, the game list read from the site's own archive
+# (/api/v1/games), the second display window, the screen share and the
+# backend's own voice (/aigameria-ai/api/v1/say). It never deploys and never
+# touches main; the report and the screenshots are written back to the branch it
+# ran on, so the result is a real log, not a claim.
+
+on:
+  push:
+    branches:
+      - 'feat/console-aaa-transformation'
+    paths:
+      - 'site/game-sub/**'
+      - 'apps/api/**'
+      - 'tests/site/game-sub.live.spec.js'
+      - 'tests/site/playwright.config.js'
+      - 'tests/site/helpers.live.js'
+      - '.github/workflows/game-sub-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: game-sub-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  accept:
+    name: Game Sub, live
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            apps/api/requirements.txt
+            apps/api/requirements-dev.txt
+
+      - name: The backend's own tests
+        working-directory: apps/api
+        run: |
+          pip install -r requirements.txt -r requirements-dev.txt
+          pytest -q tests
+          python -m compileall -q app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright and its browser
+        working-directory: tests/site
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          node --check tests/site/game-sub.live.spec.js
+          node --check tests/site/playwright.config.js
+          node --check tests/site/helpers.live.js
+          # The page's own scripts are modules: each is checked as one, in a copy
+          # named .mjs, so a browser that cannot parse it is never a surprise.
+          for file in site/game-sub/src/*.js site/game-sub/src/subtitle/*.js; do
+            [ -f "$file" ] || continue
+            copy=$(mktemp --suffix=.mjs)
+            cp "$file" "$copy"
+            if ! node --check "$copy"; then
+              rm -f "$copy"
+              exit 1
+            fi
+            rm -f "$copy"
+          done
+          node --check site/game-sub/sw.js
+          echo 'the Game Sub page and its suite parse'
+          node --test tests/game-sub-data.test.mjs
+
+      - name: Wait for the live Game Sub page to be this branch's
+        run: |
+          node - <<'NODE'
+          const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+          (async () => {
+            for (let attempt = 0; attempt < 18; attempt += 1) {
+              let ok = true;
+              for (const [path, needle] of [
+                ['/game-sub/index.html', 'src/main.js'],
+                ['/game-sub/src/main.js', 'aigameria-ai/api/v1'],
+                ['/game-sub/src/data.js', '/api/v1/games'],
+              ]) {
+                try {
+                  const answer = await fetch('https://aigameria.com' + path + '?live=' + Date.now());
+                  const text = await answer.text();
+                  if (!answer.ok || !text.includes(needle)) {
+                    ok = false;
+                    console.log('waiting for', path, 'to carry', needle, answer.status);
+                  }
+                } catch (error) {
+                  ok = false;
+                  console.log('waiting for', path, String(error.message || error));
+                }
+              }
+              if (ok) {
+                console.log('the live Game Sub page is this branch\'s');
+                return;
+              }
+              await sleep(10_000);
+            }
+            console.log('the live Game Sub page is not this branch yet: running against what production serves');
+            require('fs').appendFileSync(
+              process.env.GITHUB_STEP_SUMMARY || '/dev/null',
+              '\n> The live Game Sub page was not this branch when the run started: a pre-deploy run, against what production serves.\n'
+            );
+          })();
+          NODE
+
+      - name: Game Sub against the live site
+        working-directory: tests/site
+        env:
+          SITE_BASE_URL: https://aigameria.com
+        run: |
+          npx playwright test game-sub.live.spec.js --retries=0 --project=game-sub
+
+      - name: Keep the report and the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-sub-acceptance
+          path: |
+            tests/site/report
+            tests/site/shots
+            tests/site/test-results
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: The result
+        if: always()
+        run: |
+          if [ -f tests/site/report/results.json ]; then
+            node -e '
+              const report = require("./tests/site/report/results.json");
+              const rows = [];
+              const walk = (suite, project) => {
+                for (const spec of suite.specs || []) {
+                  for (const test of spec.tests || []) {
+                    const results = test.results || [];
+                    const last = results[results.length - 1] || {};
+                    rows.push({
+                      project: test.projectName || project || "",
+                      title: spec.title,
+                      status: last.status || "unknown",
+                      error: (last.error && last.error.message) || "",
+                    });
+                  }
+                }
+                for (const child of suite.suites || []) walk(child, project);
+              };
+              for (const suite of report.suites || []) walk(suite, "");
+              const failed = rows.filter((row) => row.status !== "passed");
+              for (const row of rows) {
+                console.log(`${row.status}\t${row.project}\t${row.title}${row.error ? "\n  " + row.error.split("\n")[0] : ""}`);
+              }
+              console.log("");
+              console.log(`${rows.length - failed.length} passed, ${failed.length} not passed`);
+              if (failed.length) process.exitCode = 1;
+            '
+          else
+            echo 'the Game Sub report was not written' >&2
+            exit 1
+          fi

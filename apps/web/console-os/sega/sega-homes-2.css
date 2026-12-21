@@ -491,3 +491,219 @@
 
   .gg-preview-art { width: 44px; flex: 0 0 auto; }
 }
+
+
+/* ============================================================ Phase 6 Sega 32X */
+
+.env-sega32x {
+  --s32-black: #0b0c10; --s32-metal: #16171d; --s32-red: #e0242a; --s32-red-bright: #ff4136; --s32-blue: #2f6bff; --s32-blue-deep: #14337f; --s32-white: #f4f4f6; --s32-ink: #f2f2f6; --s32-muted: #9a9aa8;
+  background-color: #0b0c10;
+  background-image: radial-gradient(58% 50% at 82% 10%, rgba(255, 65, 54, 0.2) 0%, rgba(255, 65, 54, 0) 62%), radial-gradient(55% 55% at 12% 82%, rgba(47, 107, 255, 0.24) 0%, rgba(47, 107, 255, 0) 68%), linear-gradient(180deg, #17181f 0%, #0b0c10 48%, #11131c 100%);
+  color: var(--s32-ink); font-family: "Helvetica Neue", Arial, sans-serif;
+  --ck-bg: rgba(9, 10, 14, 0.96); --ck-panel: linear-gradient(170deg, #24252f, #0d0e14); --ck-line: var(--s32-red); --ck-accent: var(--s32-red); --ck-accent-ink: #ffffff; --ck-ink: var(--s32-ink); --ck-muted: var(--s32-muted); --ck-radius: 2px; --ck-font: "Helvetica Neue", Arial, sans-serif; --ck-title-font: "Arial Black", Impact, "Helvetica Neue", sans-serif; --ck-shadow: 0 24px 46px rgba(0, 0, 0, 0.7);
+}
+
+.env-sega32x, .env-sega32x *, .env-sega32x *::before, .env-sega32x *::after { box-sizing: border-box; }
+
+.env-sega32x .s32-room { position: relative; isolation: isolate; display: grid; grid-template-columns: 214px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 22px; width: 100%; height: 100%; padding: 22px 24px 30px; overflow: hidden; background-color: #101116; background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 1px, rgba(0, 0, 0, 0) 1px 5px); }
+
+.env-sega32x .s32-room::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(90% 75% at 52% 45%, rgba(4, 5, 10, 0) 42%, rgba(3, 4, 8, 0.68) 100%); }
+
+.env-sega32x .s32-grid { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; background-color: transparent; background-image: repeating-linear-gradient(0deg, rgba(224, 36, 42, 0.07) 0 1px, rgba(0, 0, 0, 0) 1px 38px), repeating-linear-gradient(90deg, rgba(47, 107, 255, 0.1) 0 1px, rgba(0, 0, 0, 0) 1px 58px); animation: s32-grid-drift 9s steps(18, end) infinite; }
+
+.env-sega32x .s32-ambient-glow { position: absolute; top: -18%; right: 14%; z-index: 0; display: block; width: 56%; height: 48%; pointer-events: none; background-image: radial-gradient(52% 54% at 54% 48%, rgba(255, 59, 48, 0.24) 0%, rgba(255, 59, 48, 0.05) 44%, rgba(255, 59, 48, 0) 72%), radial-gradient(40% 44% at 26% 70%, rgba(47, 107, 255, 0.24) 0%, rgba(47, 107, 255, 0) 70%); filter: blur(2px); mix-blend-mode: screen; }
+
+.env-sega32x .s32-menu { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 13px; width: 100%; height: 100%; min-height: 0; padding: 15px 12px 13px; overflow: hidden; border: 1px solid #3a3b46; border-top-color: #666878; border-bottom-color: #191a21; border-radius: 3px; background-color: #15161c; background-image: linear-gradient(160deg, rgba(255, 65, 54, 0.12) 0%, rgba(21, 22, 28, 0) 34%), linear-gradient(180deg, rgba(47, 107, 255, 0.12), rgba(21, 22, 28, 0) 58%); box-shadow: 0 22px 38px rgba(0, 0, 0, 0.55); }
+
+.env-sega32x .s32-menu::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 4px; pointer-events: none; background-image: linear-gradient(180deg, var(--s32-red-bright) 0%, rgba(224, 36, 42, 0.18) 34%, rgba(47, 107, 255, 0.8) 100%); }
+
+.env-sega32x .s32-menu-head { display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 11px; border-bottom: 1px solid #33343f; }
+
+.env-sega32x .s32-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--s32-white); }
+
+.env-sega32x .s32-mark { flex: none; fill: currentColor; color: var(--s32-red-bright); }
+
+.env-sega32x .s32-wordmark { display: block; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 22px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--s32-white); text-shadow: 0 0 8px rgba(255, 65, 54, 0.35); }
+
+.env-sega32x .s32-brand small { display: block; margin-top: 3px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--s32-muted); }
+
+.env-sega32x .s32-plate { align-self: flex-start; padding: 5px 12px; border: 1px solid #ff8a83; border-radius: 2px; background-color: var(--s32-red); background-image: linear-gradient(180deg, #ff6a5e, #c11d23); color: #ffffff; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 12px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.env-sega32x .s32-menu-nav { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+
+.env-sega32x .s32-menu-btn { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 58px; padding: 8px 9px; border: 1px solid #3a3c48; border-top-color: #5c6070; border-bottom-color: #1c1e26; border-radius: 2px; background-color: #1b1d25; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 44%, rgba(0, 0, 0, 0.24)); color: var(--s32-ink); font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 11px; font-weight: 700; font-style: italic; line-height: 1.25; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.12s steps(2, end), color 0.12s steps(2, end), border-color 0.12s steps(2, end), transform 0.12s steps(2, end); }
+
+.env-sega32x .s32-menu-btn:hover { border-color: var(--s32-red-bright); background-color: #262935; color: #ffffff; transform: translateX(2px); }
+
+.env-sega32x .s32-menu-btn.is-on { border-color: #ffd7d4; background-color: var(--s32-red); background-image: linear-gradient(180deg, #ff6f63, #c42026); color: #ffffff; }
+
+.env-sega32x .s32-menu-btn:focus-visible, .env-sega32x .s32-row:focus-visible { outline: 2px solid var(--s32-white); outline-offset: -3px; }
+
+.env-sega32x .s32-icon { flex: none; width: 20px; height: 20px; }
+
+.env-sega32x .s32-menu-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.env-sega32x .s32-menu-copy strong { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 11px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.03em; text-transform: uppercase; color: inherit; }
+
+.env-sega32x .s32-menu-copy em { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 700; font-style: normal; line-height: 1.25; letter-spacing: 0.1em; text-transform: uppercase; color: var(--s32-muted); }
+
+.env-sega32x .s32-menu-btn.is-on .s32-menu-copy em { color: #ffe4e1; }
+
+.env-sega32x .s32-menu-foot { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 10px; border-top: 1px solid #2f313c; }
+
+.env-sega32x .s32-power { display: inline-flex; align-items: center; gap: 6px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--s32-ink); }
+
+.env-sega32x .s32-led { display: inline-block; flex: none; width: 7px; height: 7px; border: 1px solid #5a1210; border-radius: 50%; background-color: var(--s32-red-bright); background-image: radial-gradient(circle at 35% 30%, #ffe0dc 0 18%, #ff4136 44%, #8a1512 100%); box-shadow: 0 0 9px rgba(255, 65, 54, 0.8); }
+
+.env-sega32x .s32-status { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 700; line-height: 1.35; letter-spacing: 0.05em; text-transform: uppercase; color: #ffb3ae; overflow-wrap: anywhere; }
+
+.env-sega32x .s32-fine { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8px; font-weight: 600; line-height: 1.35; letter-spacing: 0.1em; text-transform: uppercase; color: var(--s32-muted); }
+
+.env-sega32x .s32-stage { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; min-width: 0; min-height: 0; }
+
+.env-sega32x .s32-header-band { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; overflow: hidden; border: 1px solid #3f4d74; border-top-color: #6a83c2; border-bottom-color: #141a2c; border-radius: 3px; background-color: #141927; background-image: linear-gradient(105deg, #222a3d 0%, #161c2c 42%, #101522 78%, #0a0e18 100%); box-shadow: 0 18px 32px rgba(0, 0, 0, 0.5), 0 0 32px rgba(224, 36, 42, 0.18); }
+
+.env-sega32x .s32-header-band::after { content: ""; position: absolute; top: 0; left: 0; width: 9px; bottom: 0; pointer-events: none; background-image: linear-gradient(180deg, var(--s32-red-bright) 0 50%, var(--s32-blue) 50% 100%); }
+
+.env-sega32x .s32-header-title { position: relative; z-index: 2; display: flex; align-items: baseline; gap: 12px; min-width: 0; padding-left: 10px; }
+
+.env-sega32x .s32-headline { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 30px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; color: #ffffff; }
+
+.env-sega32x .s32-headline-bit { padding: 4px 9px; border: 2px solid var(--s32-red-bright); border-radius: 2px; color: var(--s32-red-bright); font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 15px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.04em; }
+
+.env-sega32x .s32-header-side { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.env-sega32x .s32-header-fine { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: #aeb8d2; text-align: right; }
+
+.env-sega32x .s32-status-side { display: inline-flex; align-items: center; gap: 8px; }
+
+.env-sega32x .s32-status-side .env-clock { color: #ffffff; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 13px; font-weight: 900; line-height: 1.2; letter-spacing: 0.04em; opacity: 1; }
+
+.env-sega32x .s32-body { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 16px; flex: 1; min-height: 0; }
+
+.env-sega32x .s32-slot-panel { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 11px; min-width: 0; min-height: 0; padding: 13px 15px 15px; overflow: hidden; border: 2px solid #2c3756; border-top-color: #5a6c9c; border-bottom-color: #0c1222; border-radius: 3px; background-color: #0f141f; background-image: radial-gradient(80% 70% at 28% 18%, rgba(47, 107, 255, 0.26) 0%, rgba(15, 20, 31, 0) 64%), linear-gradient(160deg, #182036 0%, #0f141f 52%, #0a0e18 100%); box-shadow: 0 22px 42px rgba(0, 0, 0, 0.55), 0 0 34px rgba(47, 107, 255, 0.16); animation: s32-boot-in 420ms steps(4, end) both; }
+
+.env-sega32x .s32-slot-panel::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: repeating-linear-gradient(0deg, rgba(8, 12, 28, 0.24) 0 1px, rgba(0, 0, 0, 0) 1px 4px); }
+
+.env-sega32x .s32-slot-panel > * { position: relative; z-index: 2; }
+
+.env-sega32x .s32-slot-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.env-sega32x .s32-slot-label { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 11px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: #ffffff; }
+
+.env-sega32x .s32-slot-code { padding: 3px 8px; border: 1px solid #ff8a83; border-radius: 2px; background-color: #3a1417; color: #ffd0cc; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; line-height: 1.2; letter-spacing: 0.12em; }
+
+.env-sega32x .s32-slot-frame { position: relative; display: block; height: 62px; overflow: hidden; border: 2px solid #05070d; border-top-color: #03040a; border-radius: 3px; background-color: #0a0c12; background-image: linear-gradient(180deg, #05060b 0%, #141a2b 56%, #0a0d16 100%); box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.7); }
+
+.env-sega32x .s32-slot-frame::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 13px; background-image: repeating-linear-gradient(90deg, #333a52 0 6px, #0b0e18 6px 12px); opacity: 0.85; }
+
+.env-sega32x .s32-slot-mouth { position: absolute; left: 24px; right: 24px; bottom: 13px; height: 4px; background-color: #030408; }
+
+.env-sega32x .s32-slot-tab { position: absolute; top: 17px; right: 26px; width: 70px; height: 19px; border: 1px solid #6a7088; border-radius: 1px; background-color: #c6c8d2; background-image: linear-gradient(180deg, #e2e4ee, #8c909e); box-shadow: 0 3px 5px rgba(0, 0, 0, 0.55); }
+
+.env-sega32x .s32-label { display: flex; align-items: center; gap: 11px; width: min(100%, 380px); min-height: 80px; padding: 11px 13px; border: 2px solid #ffffff; border-radius: 2px; background-color: #f4f4f6; background-image: linear-gradient(180deg, #ffffff 0%, #e4e5ea 100%); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4); color: #11131c; }
+
+.env-sega32x .s32-label-mark { flex: none; display: inline-flex; color: #e0242a; }
+
+.env-sega32x .s32-label-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+
+.env-sega32x .s32-label-copy strong { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 14px; font-weight: 900; font-style: italic; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; color: #141824; }
+
+.env-sega32x .s32-label-copy small { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; line-height: 1.35; letter-spacing: 0.1em; text-transform: uppercase; color: #3e4a6a; }
+
+.env-sega32x .s32-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; scrollbar-width: none; }
+
+.env-sega32x .s32-list::-webkit-scrollbar { display: none; }
+
+.env-sega32x .s32-list li { display: block; }
+
+.env-sega32x .s32-row { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 9px 11px; border: 1px solid #3d4c74; border-left: 4px solid var(--s32-red-bright); border-radius: 2px; background-color: rgba(8, 12, 26, 0.72); }
+
+.env-sega32x .s32-list .s32-row { display: flex; flex-direction: column; }
+
+.env-sega32x .s32-list .s32-game { flex-direction: row; align-items: center; gap: 10px; min-height: 40px; padding: 8px 11px; border-left: 4px solid var(--s32-blue); color: #ffffff; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 12px; font-weight: 800; font-style: italic; line-height: 1.25; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color 0.1s steps(2, end), color 0.1s steps(2, end), border-color 0.1s steps(2, end); }
+
+.env-sega32x .s32-list .s32-game:hover { border-color: var(--s32-red-bright); background-color: #1a2848; color: #ffffff; }
+
+.env-sega32x .s32-list .s32-game.is-selected { border-color: var(--s32-white); background-color: var(--s32-red); background-image: linear-gradient(180deg, #ff6f63, #c42026); color: #ffffff; }
+
+.env-sega32x .s32-row-num { flex: none; width: 28px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10px; font-weight: 800; font-style: normal; letter-spacing: 0.08em; opacity: 0.8; }
+
+.env-sega32x .s32-row-name { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+.env-sega32x .s32-row-ext { flex: none; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; font-style: normal; letter-spacing: 0.1em; }
+
+.env-sega32x .s32-empty-title { font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 16px; font-weight: 900; font-style: italic; line-height: 1.2; letter-spacing: 0.03em; text-transform: uppercase; color: #ffffff; }
+
+.env-sega32x .s32-empty-sub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10px; font-weight: 700; line-height: 1.35; letter-spacing: 0.1em; text-transform: uppercase; color: #b9c6e6; }
+
+.env-sega32x .s32-prompt { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 10px; font-weight: 900; font-style: italic; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: #ff8078; }
+
+.env-sega32x .s32-cursor { display: inline-block; width: 0.62em; height: 1.02em; background-color: var(--s32-red-bright); animation: s32-blink 1s steps(2, end) infinite; }
+
+.env-sega32x .s32-info-panel { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 11px; min-width: 0; padding: 14px 14px 16px; overflow: hidden; border: 1px solid #3a3b46; border-top-color: #666878; border-radius: 3px; background-color: #14161f; background-image: linear-gradient(180deg, rgba(224, 36, 42, 0.12), rgba(20, 22, 31, 0) 36%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, rgba(0, 0, 0, 0) 1px 4px); box-shadow: 0 20px 34px rgba(0, 0, 0, 0.5); }
+
+.env-sega32x .s32-info-kicker { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; line-height: 1.3; letter-spacing: 0.16em; text-transform: uppercase; color: #ff8078; }
+
+.env-sega32x .s32-info-title { margin: 0; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 26px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: #ffffff; text-shadow: 0 0 10px rgba(255, 65, 54, 0.35); }
+
+.env-sega32x .s32-info-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 10px 0; border-top: 1px solid #33343f; border-bottom: 1px solid #33343f; }
+
+.env-sega32x .s32-info-grid div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+
+.env-sega32x .s32-info-grid dt { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; font-weight: 800; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: var(--s32-muted); }
+
+.env-sega32x .s32-info-grid dd { margin: 0; font-family: "Arial Black", Impact, "Helvetica Neue", sans-serif; font-size: 10px; font-weight: 700; font-style: italic; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; text-align: right; overflow-wrap: anywhere; }
+
+.env-sega32x .s32-info-note { margin: auto 0 0; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: #ff9d96; }
+
+.env-sega32x .env-store { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 44px; margin-right: 6px; padding: 4px 10px; border: 1px solid #ff8a83; border-radius: 2px; background-color: #1b1d25; background-image: linear-gradient(180deg, #2a2d38, #1b1d25); color: #ffffff; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 800; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 0.12s steps(2, end), color 0.12s steps(2, end), border-color 0.12s steps(2, end); }
+
+.env-sega32x .env-store:hover { border-color: #ffffff; background-color: var(--s32-red); color: #ffffff; }
+
+.env-sega32x .env-hint { color: rgba(242, 242, 246, 0.6); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5px; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: none; }
+
+@keyframes s32-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes s32-grid-drift { 0% { background-position: 0 0; } 100% { background-position: 0 38px; } }
+
+@keyframes s32-boot-in { 0% { opacity: 0.25; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .env-sega32x .s32-grid, .env-sega32x .s32-cursor, .env-sega32x .s32-slot-panel { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .env-sega32x .s32-menu-btn, .env-sega32x .s32-row { transition-duration: 0.01ms !important; }
+  .env-sega32x .s32-menu-btn:hover { transform: none; }
+}
+
+@media (max-width: 700px) {
+  .env-sega32x .s32-room { align-content: start; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+  .env-sega32x .s32-menu { height: auto; gap: 8px; padding: 10px 10px; }
+  .env-sega32x .s32-menu-head { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 0 2px 8px; }
+  .env-sega32x .s32-wordmark { font-size: 16px; }
+  .env-sega32x .s32-menu-nav { flex-direction: row; gap: 6px; }
+  .env-sega32x .s32-menu-btn { flex: 1 1 0; min-width: 0; min-height: 58px; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 4px; text-align: center; }
+  .env-sega32x .s32-menu-copy { align-items: center; gap: 0; }
+  .env-sega32x .s32-menu-copy strong { font-size: 9px; letter-spacing: 0.01em; }
+  .env-sega32x .s32-menu-copy em { display: none; }
+  .env-sega32x .s32-menu-foot { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 0; padding-top: 8px; gap: 4px 8px; }
+  .env-sega32x .s32-fine { display: none; }
+  .env-sega32x .s32-status { font-size: 8.5px; }
+  .env-sega32x .s32-stage { gap: 10px; }
+  .env-sega32x .s32-header-band { padding: 10px 12px; gap: 8px; flex-wrap: wrap; }
+  .env-sega32x .s32-header-title { gap: 8px; padding-left: 8px; }
+  .env-sega32x .s32-headline { font-size: 21px; }
+  .env-sega32x .s32-headline-bit { padding: 3px 6px; font-size: 11px; }
+  .env-sega32x .s32-header-fine { display: none; }
+  .env-sega32x .s32-body { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .env-sega32x .s32-slot-panel { padding: 10px; gap: 8px; }
+  .env-sega32x .s32-slot-frame { height: 46px; }
+  .env-sega32x .s32-label { width: 100%; min-height: 66px; padding: 9px 10px; gap: 8px; }
+  .env-sega32x .s32-label-copy strong { font-size: 12px; }
+  .env-sega32x .s32-row { padding: 8px 9px; gap: 4px; }
+  .env-sega32x .s32-empty-title { font-size: 13px; }
+  .env-sega32x .s32-empty-sub { font-size: 9px; }
+  .env-sega32x .s32-list .s32-game { min-height: 44px; font-size: 11px; }
+  .env-sega32x .s32-info-panel { display: none; }
+  .env-sega32x .env-store { min-height: 44px; min-width: 44px; padding: 0 8px; font-size: 8.5px; }
+  .env-sega32x .env-hint { display: none; }
+}

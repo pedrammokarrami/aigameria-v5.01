@@ -638,6 +638,74 @@ async def translate_text(
     return unmask_terms(raw.strip(), mapping)
 
 
+async def translate_line(
+    text: str,
+    target: str,
+    router: BridgeRouter,
+    source: str = "en",
+) -> Dict[str, object]:
+    """One subtitle line in, one translated line out, with the engine's name.
+
+    The same keyless chain the coach uses, with the source language the OCR
+    engine actually read (never assumed to be English): the free keyless
+    endpoints, deep-translator, then the bridge pool. `engine` is always the
+    backend's own name — the line the Game Sub screen shows is "Aigameria
+    backend", never the name of a public site it happened to fall back to.
+    """
+    said = (text or "").strip()
+    if not said:
+        return {"ok": False, "text": "", "engine": "", "reason": "empty"}
+    src = (source or "auto").strip().lower()[:12] or "auto"
+    tgt = (target or "").strip().lower()[:12]
+    if not tgt:
+        return {"ok": False, "text": "", "engine": "", "reason": "target"}
+    if src == tgt:
+        return {"ok": True, "text": said, "engine": "aigameria"}
+
+    masked, mapping = mask_terms(said)
+    try:
+        translated = await asyncio.wait_for(
+            asyncio.to_thread(_keyless_translate_sync, masked, tgt, src),
+            timeout=8.0,
+        )
+        result = unmask_terms(translated.strip(), mapping)
+        if result:
+            return {"ok": True, "text": result, "engine": "aigameria"}
+    except Exception as exc:  # noqa: BLE001
+        log.warning("keyless line translation failed (%s); trying deep-translator", exc)
+
+    if _has_translators():
+        try:
+            translated = await _deep_translate(masked, tgt, source=src)
+            result = unmask_terms(translated.strip(), mapping)
+            if result:
+                return {"ok": True, "text": result, "engine": "aigameria"}
+        except Exception as exc:  # noqa: BLE001
+            log.warning("deep-translator line failed (%s); falling back to the bridge", exc)
+
+    prompt = (
+        f"Target language: {LANGUAGE_NAMES.get(tgt, tgt)}\n"
+        f"Source language: {LANGUAGE_NAMES.get(src, src)}\n\n"
+        f"Text to translate:\n{masked}"
+    )
+    try:
+        raw = await router.chat(
+            [
+                {"role": "system", "content": TRANSLATE_SYSTEM},
+                {"role": "user", "content": prompt},
+            ],
+            temperature=0.1,
+            max_tokens=max(400, min(4000, len(masked))),
+            timeout=12.0,
+        )
+        result = unmask_terms(raw.strip(), mapping)
+        if result:
+            return {"ok": True, "text": result, "engine": "aigameria"}
+    except Exception as exc:  # noqa: BLE001
+        log.warning("bridge line translation failed (%s)", exc)
+    return {"ok": False, "text": "", "engine": "", "reason": "translate"}
+
+
 async def normalize_question(question: str, lang: str, router: BridgeRouter) -> str:
     """Normalize the user's question to English so cache hits are shared."""
     text = collapse(question)

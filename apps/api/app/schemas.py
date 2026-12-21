@@ -68,6 +68,22 @@ class SayRequest(BaseModel):
     voice: Optional[str] = Field(default=None, max_length=120)
 
 
+class TranslateRequest(BaseModel):
+    """One subtitle line read by Game Sub, from the OCR source to the target."""
+
+    text: str = Field(..., min_length=1, max_length=2000)
+    target: str = Field(..., min_length=2, max_length=12)
+    source: Optional[str] = Field(default=None, max_length=12)
+
+
+class TranslateResponse(BaseModel):
+    ok: bool = True
+    text: str = ""
+    engine: str = "aigameria"
+    source: str = "en"
+    target: str = "fa"
+
+
 class AskResponse(BaseModel):
     ok: bool = True
     cached: bool = False

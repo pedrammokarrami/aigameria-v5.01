@@ -1,0 +1,54 @@
+name: coach gateway diag
+
+# Read-only: why the node's free model gateway exits with a channel init
+# timeout. Token-like values are masked in the log; nothing is changed.
+
+on:
+  push:
+    branches: [ 'gateway-diag-run*' ]
+    paths: [ '.github/workflows/coach-gateway-diag.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    name: Gateway channel init timeout, read only
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+      HOST: 193.239.84.138
+      PORT: '6579'
+      SSH_USER: root
+    steps:
+      - name: Its state, unit and masked logs
+        run: |
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          echo '--- status'
+          ssh_run 'systemctl status aigameria-free-llm --no-pager | head -14' || true
+          echo '--- unit'
+          ssh_run 'systemctl cat aigameria-free-llm | head -45' || true
+          echo '--- logs (masked)'
+          ssh_run 'journalctl -u aigameria-free-llm --since "-35 min" --no-pager | grep -v "Started\|Consumed\|Scheduled restart\|systemd\[1\]" | tail -50 | sed -E "s/ofm--[A-Za-z0-9_-]+/<key>/g; s/[a-f0-9]{32,}/<hex>/g"' || true
+          echo '--- port and health'
+          ssh_run 'ss -lntp | grep 18900 | head -3; curl -s -m 5 http://127.0.0.1:18900/health | head -c 200' || true
+
+      - name: Its data and where the timeout is raised
+        run: |
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          echo '--- data files'
+          ssh_run 'ls -la /opt/dsh-our-free-model/data | head -20' || true
+          echo '--- settings vs backup'
+          ssh_run "python3 -c 'import json; a=json.load(open(\"/opt/dsh-our-free-model/data/settings.json\")); b=json.load(open(\"/opt/dsh-our-free-model/data/settings.json.bak.20261205-030937\")); print(\"new keys:\", sorted(set(a)-set(b))); print(\"lost keys:\", sorted(set(b)-set(a))); print(\"changed except forwardKey:\", [k for k in a if k in b and a[k]!=b[k] and k!=\"forwardKey\"]); print(\"forwardKey lengths:\", len(str(a.get(\"forwardKey\",\"\"))), len(str(b.get(\"forwardKey\",\"\"))))' 2>&1 | head -12"
+          echo '--- timeout in source'
+          ssh_run 'grep -rln "渠道初始化超时" /opt/dsh-our-free-model/packages/standalone /opt/dsh-our-free-model/src 2>/dev/null | head -5' || true
+          echo '--- its context'
+          ssh_run 'f=$(grep -rln "渠道初始化超时" /opt/dsh-our-free-model/packages/standalone /opt/dsh-our-free-model/src 2>/dev/null | head -1); echo "file=$f"; grep -n -B10 -A6 "渠道初始化超时" "$f" 2>/dev/null | head -60' || true
+          echo '--- channel timeout settings'
+          ssh_run 'grep -rn -iE "channel.*timeout|initTimeout|startup.*timeout|CHANNEL_INIT|init.*timeout" /opt/dsh-our-free-model/packages/standalone/*.mjs /opt/dsh-our-free-model/src/*.js /opt/dsh-our-free-model/src/*.mjs 2>/dev/null | head -20' || true

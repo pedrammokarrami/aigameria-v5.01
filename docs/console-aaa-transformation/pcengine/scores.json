@@ -1,0 +1,1209 @@
+{
+  "schema": "aigameria.console-aaa-transformation/1",
+  "phase": 6,
+  "generated_at": "2026-12-21T00:13:24.401Z",
+  "commit": "bc58057",
+  "console": "pcengine",
+  "name": "NEC PC Engine",
+  "maker": "NEC",
+  "duration_ms": 5084,
+  "scope": "NEC PC Engine only; desktop 1280x800 and mobile 390x844; stored references read only",
+  "measurement_note": "Uses the corrected CSS-rule reader from the C64 Phase 5 pass (CSSRuleList index walk and CSSStyleRule before nested cssRules). docs/console-benchmark and the stored references were not regenerated or edited.",
+  "before": {
+    "source": "docs/console-benchmark/scores.json (untouched)",
+    "quality_average": 5.11,
+    "quality_scores": {
+      "material": 3,
+      "lighting": 2,
+      "typography": 10,
+      "iconography": 8,
+      "background": 3,
+      "depth": 6,
+      "animation": 2,
+      "responsive": 7,
+      "identity": 5
+    },
+    "authenticity_score": 3.34,
+    "similarity": {
+      "max_similarity": 0.7909,
+      "most_similar_to": "switch",
+      "same_lineage": false
+    },
+    "regression": {
+      "desktop": {
+        "status": "match",
+        "difference_score": 0,
+        "layout_score": 0,
+        "color_score": 0,
+        "layout_pixels": 0,
+        "color_pixels": 0,
+        "error": ""
+      }
+    },
+    "mobile_responsive": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "horizontalOverflow": false,
+      "offscreenCount": 0,
+      "smallTargets": 2,
+      "clippedText": 0,
+      "interactiveCount": 2,
+      "hasViewportMeta": true
+    }
+  },
+  "after": {
+    "quality": {
+      "average": 9.89,
+      "total": 89,
+      "aaa_gap": 0.11,
+      "weakest": [
+        "lighting",
+        "animation",
+        "background"
+      ],
+      "criteria": {
+        "material": {
+          "score": 10,
+          "rubric": "2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)",
+          "evidence": {
+            "gradients": 18,
+            "gradientRules": 28,
+            "shadows": 6,
+            "shadowRules": 16,
+            "borders": 14,
+            "radii": 12,
+            "backdropFilters": 0,
+            "filters": 1,
+            "blendModes": 2,
+            "textures": 3,
+            "pseudoLayers": 2
+          },
+          "label": "Material Quality"
+        },
+        "lighting": {
+          "score": 9,
+          "rubric": "2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2)",
+          "evidence": {
+            "radialGradients": 3,
+            "coloredShadows": 3,
+            "glowMarks": 1,
+            "blendModes": 2,
+            "filters": 1,
+            "gradients": 18,
+            "textures": 3
+          },
+          "label": "Lighting & Reflections"
+        },
+        "typography": {
+          "score": 10,
+          "rubric": "2 two or more font families, 2 four or more sizes, 2 three or more weights, 2 tracking/uppercase/text-shadow, 2 distinct display/logo face (each 0-2)",
+          "evidence": {
+            "familyCount": 16,
+            "families": [
+              "\"Helvetica Neue\", Arial, sans-serif",
+              "\"Arial Black\", Impact, \"Helvetica Neue\", Arial, sans-serif"
+            ],
+            "sizeCount": 10,
+            "weightCount": 3,
+            "letterSpacingCount": 26,
+            "uppercaseCount": 24,
+            "textShadowCount": 1,
+            "italicCount": 10,
+            "categories": [
+              "retro-sans",
+              "modern-sans",
+              "serif",
+              "mono",
+              "pixel",
+              "display-italic"
+            ]
+          },
+          "label": "Typography"
+        },
+        "iconography": {
+          "score": 10,
+          "rubric": "2 at least two custom icon marks, 2 two or more drawn svg/art marks, 2 zero emoji, 2 labelled controls, 2 logo/wordmark mark (each 0-2)",
+          "evidence": {
+            "iconMarks": 11,
+            "svgCount": 4,
+            "imgCount": 5,
+            "emojis": 0,
+            "buttonsWithTextRatio": 1,
+            "logoMarks": 2
+          },
+          "label": "Iconography"
+        },
+        "background": {
+          "score": 10,
+          "rubric": "2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2)",
+          "evidence": {
+            "backgroundLayers": 21,
+            "radialGradients": 3,
+            "textures": 3,
+            "pseudoLayers": 2,
+            "hueFamilies": 9
+          },
+          "label": "Background & Environment"
+        },
+        "depth": {
+          "score": 10,
+          "rubric": "2 z-index/stacking, 2 layered shadows, 2 transform/perspective depth, 2 three or more surface tones, 2 blur/filter/overlay separation (each 0-2)",
+          "evidence": {
+            "zIndex": 23,
+            "shadows": 6,
+            "transforms": 0,
+            "perspective": 0,
+            "distinctBackgrounds": 28,
+            "overlays": 3
+          },
+          "label": "Depth & Layering"
+        },
+        "animation": {
+          "score": 10,
+          "rubric": "2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)",
+          "evidence": {
+            "transitionRules": 17,
+            "animationRules": 2,
+            "keyframesUsed": 2,
+            "keyframesDeclared": 90,
+            "animationNames": [
+              "hu-grid-drift",
+              "hu-blink"
+            ],
+            "reducedMotionRules": 7,
+            "interactionCode": true
+          },
+          "label": "Animation & Transitions"
+        },
+        "responsive": {
+          "score": 10,
+          "rubric": "mobile 390x844: 2 no horizontal overflow, 2 no off-screen controls, 2 no targets under 32px, 2 no clipped text, 2 console media-query rules (each 0-2)",
+          "evidence": {
+            "mobileReady": true,
+            "horizontalOverflow": false,
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "offscreenCount": 0,
+            "smallTargets": 0,
+            "clippedText": 0,
+            "interactiveCount": 4,
+            "responsiveRules": 40
+          },
+          "label": "Responsive Quality"
+        },
+        "identity": {
+          "score": 10,
+          "rubric": "3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)",
+          "evidence": {
+            "authenticityScore": 10,
+            "maxSimilarity": 0.599,
+            "mostSimilarTo": "amiga",
+            "hueFamilies": 9,
+            "logoMarks": 2,
+            "brandPresent": true
+          },
+          "label": "Visual Identity"
+        }
+      },
+      "problems": [],
+      "suggestions": []
+    },
+    "authenticity": {
+      "score": 10,
+      "criteria": {
+        "palette": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            {
+              "token": "white",
+              "share": 0.1453
+            },
+            {
+              "token": "black",
+              "share": 0.3741
+            },
+            {
+              "token": "orange",
+              "share": 0.0711
+            },
+            {
+              "token": "grey",
+              "share": 0.1644
+            }
+          ],
+          "misses": []
+        },
+        "typography": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "retro-sans",
+            "display-italic"
+          ],
+          "misses": [],
+          "detected": [
+            "retro-sans",
+            "modern-sans",
+            "serif",
+            "mono",
+            "pixel",
+            "display-italic"
+          ],
+          "matchedFamilies": {
+            "retro-sans": "\"Helvetica Neue\", Arial, sans-serif",
+            "modern-sans": "Inter",
+            "serif": "sans-serif",
+            "mono": "\"Courier New\"",
+            "pixel": "\"GBC Pixel\""
+          }
+        },
+        "layout": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "tile-grid",
+            "list",
+            "cartridge"
+          ],
+          "misses": [],
+          "signals": {
+            "hasNav": true,
+            "menuLike": true,
+            "sidebarLike": true,
+            "horizontalBar": true,
+            "gridLike": true,
+            "horizontalRow": false,
+            "listLike": true,
+            "channelGrid": false,
+            "bubbleHome": false,
+            "terminalLike": true,
+            "cartridgeLike": true,
+            "discListLike": false,
+            "memoryCardLike": false,
+            "dashboardLike": true,
+            "tabsLike": true,
+            "tileRowLike": false,
+            "tileGridLike": true,
+            "logoText": true,
+            "clockText": true
+          }
+        },
+        "icons": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "pictograms",
+            "minimal-glyphs"
+          ],
+          "misses": [],
+          "iconMarks": 11,
+          "svgCount": 4
+        },
+        "signature": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "PC Engine",
+            "NEC",
+            "HuCard"
+          ],
+          "misses": []
+        }
+      },
+      "violations": [],
+      "penalty": 0,
+      "gaps": [],
+      "suggestions": [],
+      "rubric": {
+        "palette": "0-2: matched expected hue families in the rendered screenshot (each expected family counted once)",
+        "typography": "0-2: matched expected typography categories in computed/declared fonts and italic style",
+        "layout": "0-2: matched expected menu/layout signals in the rendered DOM and geometry",
+        "icons": "0-2: matched expected icon traits in the rendered icon/svg/text-label evidence",
+        "signature": "0-2: matched expected console signature keywords in rendered text, classes and aria labels",
+        "avoid": "up to -1: anti-authenticity patterns detected in CSS/DOM (glassmorphism, neon glow, modern cards, generic dashboard, stock photo)"
+      },
+      "palette": {
+        "hues": {
+          "red": 0.0449,
+          "orange": 0.0711,
+          "yellow": 0.0296,
+          "green": 0,
+          "cyan": 0,
+          "blue": 0.0276,
+          "indigo": 0.021,
+          "violet": 0.0001,
+          "pink": 0.0028,
+          "brown": 0.119,
+          "black": 0.3741,
+          "grey": 0.1644,
+          "white": 0.1453
+        },
+        "luminanceMean": 89.9,
+        "sampled": 128000
+      }
+    },
+    "similarity": {
+      "max_similarity": 0.599,
+      "most_similar_to": "amiga",
+      "same_lineage": false,
+      "flagged_pairs_with_this": [],
+      "threshold": 0.85,
+      "comparison_set": "the current console set: transformed captures where completed, stored references for untouched consoles"
+    },
+    "functional_fidelity": {
+      "score": 10,
+      "max": 10,
+      "rubric": {
+        "mount_and_honest_state": "2 mounts with zero page errors and renders the authentic honest system state",
+        "controls_labelled_and_sized": "2 every visible control is labelled, reachable and at least 44px on mobile (32px desktop)",
+        "layout_clean": "2 no horizontal overflow and no clipped text",
+        "interaction_and_navigation": "2 pointer commands, keyboard navigation and Enter confirmation change real state",
+        "search_reduced_motion_and_errors": "2 search overlay opens/closes with its honest empty state, reduced motion is honoured and no console/network errors occur"
+      },
+      "groups": {
+        "mount_and_honest_state": {
+          "score": 2,
+          "checks": [
+            "homeMounted",
+            "honestState"
+          ]
+        },
+        "controls_labelled_and_sized": {
+          "score": 2,
+          "checks": [
+            "buttonsLabelled",
+            "minTarget44",
+            "noOffscreen"
+          ]
+        },
+        "layout_clean": {
+          "score": 2,
+          "checks": [
+            "noOverflow",
+            "noClippedText"
+          ]
+        },
+        "interaction_and_navigation": {
+          "score": 2,
+          "checks": [
+            "pointerCommands",
+            "keyboardNavigation",
+            "confirmAction"
+          ]
+        },
+        "search_reduced_motion_and_errors": {
+          "score": 2,
+          "checks": [
+            "searchOverlay",
+            "searchShowsEmpty",
+            "reducedMotion",
+            "noErrors"
+          ]
+        }
+      },
+      "desktop_passed": "14/14",
+      "mobile_passed": "14/14",
+      "desktop_ok": true,
+      "mobile_ok": true
+    },
+    "palette": {
+      "hues": {
+        "red": 0.0449,
+        "orange": 0.0711,
+        "yellow": 0.0296,
+        "green": 0,
+        "cyan": 0,
+        "blue": 0.0276,
+        "indigo": 0.021,
+        "violet": 0.0001,
+        "pink": 0.0028,
+        "brown": 0.119,
+        "black": 0.3741,
+        "grey": 0.1644,
+        "white": 0.1453
+      },
+      "luminanceMean": 89.9,
+      "sampled": 128000
+    },
+    "desktop_evidence": {
+      "viewport": {
+        "label": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      "view": "os|0",
+      "elementCount": 159,
+      "visibleCount": 88,
+      "marksText": "pc engine\nnec · 1987 · hucard\ncompact console label strip\nhucard slot · no hucard inserted\nstore\n12:00\nhucard\nslot\nsystem\n1987\nsearch\ndirectory\n\npc engine\n\nno hucard inserted\n\n0 games in the archive\n\ninsert a hucard in the slot\n\nready.\n\nhucard slot\nnec-87\nhucard\nno hucard inserted\nno hucard inserted\n0 games in the archive\ninsert hucard\n\n1987 · nec home electronics · japan\n\nf1 hucard · f2 system · f3 search · arrows select · enter open · esc back tv-os console-env env-pcengine hu-room hu-grid hu-ambient-glow hu-shell hu-top-strip hu-brand hu-mark hu-wordmark hu-strip-right hu-strip-note hu-status hu-status-side env-store env-clock hu-menu hu-menu-btn is-on hu-icon hu-menu-copy env-search hu-main hu-screen hu-boot hu-line hu-ready hu-cursor hu-scanline hu-panel hu-panel-top hu-panel-label hu-panel-code hu-hucard-door hu-hucard-mouth hu-hucard-tab hu-orange-plate hu-orange-title hu-orange-note hu-list hu-row hu-empty hu-empty-title hu-empty-sub hu-prompt hu-panel-note env-hint ck                                                                                                             open the store        pc engine system controls                                                                                                                                pc engine dark screen                                pc engine hucard slot                                        pc engine hucard list                                   ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-pcengine",
+        "hu-room",
+        "hu-grid",
+        "hu-ambient-glow",
+        "hu-shell",
+        "hu-top-strip",
+        "hu-brand",
+        "hu-mark",
+        "hu-wordmark",
+        "hu-strip-right",
+        "hu-strip-note",
+        "hu-status",
+        "hu-status-side",
+        "env-store",
+        "env-clock",
+        "hu-menu",
+        "hu-menu-btn",
+        "is-on",
+        "hu-icon",
+        "hu-menu-copy",
+        "env-search",
+        "hu-main",
+        "hu-screen",
+        "hu-boot",
+        "hu-line",
+        "hu-ready",
+        "hu-cursor",
+        "hu-scanline",
+        "hu-panel",
+        "hu-panel-top",
+        "hu-panel-label",
+        "hu-panel-code",
+        "hu-hucard-door",
+        "hu-hucard-mouth",
+        "hu-hucard-tab",
+        "hu-orange-plate",
+        "hu-orange-title",
+        "hu-orange-note",
+        "hu-list",
+        "hu-row",
+        "hu-empty",
+        "hu-empty-title",
+        "hu-empty-sub",
+        "hu-prompt",
+        "hu-panel-note",
+        "env-hint",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"Helvetica Neue\", Arial, sans-serif",
+            "count": 15
+          },
+          {
+            "family": "\"Arial Black\", Impact, \"Helvetica Neue\", Arial, sans-serif",
+            "count": 11
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          7.5,
+          8,
+          8.5,
+          9,
+          9.5,
+          11,
+          12,
+          13,
+          17,
+          22
+        ],
+        "weights": [
+          "900",
+          "800",
+          "400"
+        ],
+        "italicCount": 10,
+        "uppercaseCount": 24,
+        "letterSpacingCount": 26,
+        "textShadowCount": 1
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#141418",
+            "count": 89
+          },
+          {
+            "hex": "#ff7a00",
+            "count": 28
+          },
+          {
+            "hex": "#1a1000",
+            "count": 21
+          },
+          {
+            "hex": "#d8d4cc",
+            "count": 6
+          },
+          {
+            "hex": "#ff9a2e",
+            "count": 5
+          },
+          {
+            "hex": "#6a5a48",
+            "count": 4
+          },
+          {
+            "hex": "#5a4a38",
+            "count": 4
+          },
+          {
+            "hex": "#b34e00",
+            "count": 4
+          },
+          {
+            "hex": "#f2efe8",
+            "count": 3
+          },
+          {
+            "hex": "#5a5650",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#ffffff",
+            "count": 2
+          },
+          {
+            "hex": "#5a2a00",
+            "count": 2
+          },
+          {
+            "hex": "#3a2200",
+            "count": 2
+          },
+          {
+            "hex": "#f4f1ea",
+            "count": 2
+          },
+          {
+            "hex": "#3a1a00",
+            "count": 2
+          },
+          {
+            "hex": "#b8b4aa",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#17161a",
+            "count": 1
+          },
+          {
+            "hex": "#e8e8e8",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 28
+      },
+      "signals": {
+        "gradients": 18,
+        "radialGradients": 3,
+        "textures": 3,
+        "shadows": 6,
+        "coloredShadows": 3,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 2,
+        "borders": 14,
+        "radii": 12,
+        "roundedLarge": 0,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 13,
+        "pseudoLayers": 2,
+        "svgCount": 4,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 11,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": true,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": false,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": true,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": true,
+        "tabsLike": true,
+        "tileRowLike": false,
+        "tileGridLike": true,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 196,
+        "transitionRules": 17,
+        "animationRules": 2,
+        "animationNames": [
+          "hu-grid-drift",
+          "hu-blink"
+        ],
+        "keyframesUsed": 2,
+        "keyframesDeclared": 90,
+        "gradientRules": 28,
+        "backdropRules": 0,
+        "shadowRules": 16,
+        "radiusRules": 23,
+        "fontRules": 57,
+        "textShadowRules": 2,
+        "blendRules": 2,
+        "filterRules": 1,
+        "transformRules": 1,
+        "zIndexRules": 10,
+        "responsiveRules": 51,
+        "reducedMotionRules": 7,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1280,
+        "scrollHeight": 800,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "mobile_evidence": {
+      "viewport": {
+        "label": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "view": "os|0",
+      "elementCount": 159,
+      "visibleCount": 66,
+      "marksText": "pc engine\nnec · 1987 · hucard\nhucard slot · no hucard inserted\nstore\n12:00\nhucard\nsystem\nsearch\n\npc engine\n\nno hucard inserted\n\n0 games in the archive\n\ninsert a hucard in the slot\n\nready. tv-os console-env env-pcengine hu-room hu-grid hu-ambient-glow hu-shell hu-top-strip hu-brand hu-mark hu-wordmark hu-strip-right hu-status hu-status-side env-store env-clock hu-menu hu-menu-btn is-on hu-icon hu-menu-copy env-search hu-main hu-screen hu-boot hu-line hu-ready hu-cursor hu-scanline ck                                                                                                         open the store        pc engine system controls                                                                                                                    pc engine dark screen                                   ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-pcengine",
+        "hu-room",
+        "hu-grid",
+        "hu-ambient-glow",
+        "hu-shell",
+        "hu-top-strip",
+        "hu-brand",
+        "hu-mark",
+        "hu-wordmark",
+        "hu-strip-right",
+        "hu-status",
+        "hu-status-side",
+        "env-store",
+        "env-clock",
+        "hu-menu",
+        "hu-menu-btn",
+        "is-on",
+        "hu-icon",
+        "hu-menu-copy",
+        "env-search",
+        "hu-main",
+        "hu-screen",
+        "hu-boot",
+        "hu-line",
+        "hu-ready",
+        "hu-cursor",
+        "hu-scanline",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "\"Arial Black\", Impact, \"Helvetica Neue\", Arial, sans-serif",
+            "count": 7
+          },
+          {
+            "family": "\"Helvetica Neue\", Arial, sans-serif",
+            "count": 6
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          7.5,
+          8.5,
+          9,
+          9.5,
+          11,
+          12,
+          16,
+          17
+        ],
+        "weights": [
+          "900",
+          "800"
+        ],
+        "italicCount": 6,
+        "uppercaseCount": 12,
+        "letterSpacingCount": 13,
+        "textShadowCount": 1
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#141418",
+            "count": 70
+          },
+          {
+            "hex": "#ff7a00",
+            "count": 26
+          },
+          {
+            "hex": "#1a1000",
+            "count": 18
+          },
+          {
+            "hex": "#d8d4cc",
+            "count": 6
+          },
+          {
+            "hex": "#ff9a2e",
+            "count": 5
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#ffffff",
+            "count": 2
+          },
+          {
+            "hex": "#6a5a48",
+            "count": 2
+          },
+          {
+            "hex": "#f4f1ea",
+            "count": 2
+          },
+          {
+            "hex": "#f2efe8",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#17161a",
+            "count": 1
+          },
+          {
+            "hex": "#e8e8e8",
+            "count": 1
+          },
+          {
+            "hex": "#5a2a00",
+            "count": 1
+          },
+          {
+            "hex": "#0a0a0c",
+            "count": 1
+          },
+          {
+            "hex": "#4a4a52",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 15
+      },
+      "signals": {
+        "gradients": 13,
+        "radialGradients": 3,
+        "textures": 3,
+        "shadows": 3,
+        "coloredShadows": 2,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 2,
+        "borders": 7,
+        "radii": 6,
+        "roundedLarge": 0,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 12,
+        "pseudoLayers": 1,
+        "svgCount": 4,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 9,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": false,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": true,
+        "listLike": false,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": false,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": false,
+        "tabsLike": false,
+        "tileRowLike": false,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 158,
+        "transitionRules": 17,
+        "animationRules": 2,
+        "animationNames": [
+          "hu-grid-drift",
+          "hu-blink"
+        ],
+        "keyframesUsed": 2,
+        "keyframesDeclared": 90,
+        "gradientRules": 28,
+        "backdropRules": 0,
+        "shadowRules": 7,
+        "radiusRules": 23,
+        "fontRules": 48,
+        "textShadowRules": 1,
+        "blendRules": 2,
+        "filterRules": 1,
+        "transformRules": 1,
+        "zIndexRules": 8,
+        "responsiveRules": 40,
+        "reducedMotionRules": 7,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 844,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "desktop_errors": [],
+    "mobile_errors": []
+  },
+  "reference_drift": {
+    "desktop": {
+      "status": "layout_drift",
+      "difference_score": 81.493,
+      "layout_score": 5.835,
+      "color_score": 75.658,
+      "layout_pixels": 59750,
+      "color_pixels": 774738
+    },
+    "mobile": {
+      "status": "layout_drift",
+      "difference_score": 92.1175,
+      "layout_score": 7.7339,
+      "color_score": 84.3836,
+      "layout_pixels": 25457,
+      "color_pixels": 277757
+    },
+    "before_after_similarity": 0.1894
+  },
+  "interactions": {
+    "desktop": {
+      "console": "pcengine",
+      "name": "NEC PC Engine",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "Open the store",
+          "width": 55.5,
+          "height": 32,
+          "left": 1135.4,
+          "right": 1190.9
+        },
+        {
+          "label": "HUCARD\nSLOT",
+          "width": 204,
+          "height": 58,
+          "left": 36,
+          "right": 240
+        },
+        {
+          "label": "SYSTEM\n1987",
+          "width": 204,
+          "height": 58,
+          "left": 36,
+          "right": 240
+        },
+        {
+          "label": "SEARCH\nDIRECTORY",
+          "width": 204,
+          "height": 58,
+          "left": 36,
+          "right": 240
+        }
+      ],
+      "layout": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "HUCARD SLOT · NO HUCARD INSERTED",
+        "PC ENGINE · NEC · 1987"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-21T00:13:11.253Z"
+    },
+    "mobile": {
+      "console": "pcengine",
+      "name": "NEC PC Engine",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "Open the store",
+          "width": 51.7,
+          "height": 44,
+          "left": 195.7,
+          "right": 247.4
+        },
+        {
+          "label": "HUCARD",
+          "width": 112.7,
+          "height": 56,
+          "left": 21,
+          "right": 133.7
+        },
+        {
+          "label": "SYSTEM",
+          "width": 112.7,
+          "height": 56,
+          "left": 138.7,
+          "right": 251.3
+        },
+        {
+          "label": "SEARCH",
+          "width": 112.7,
+          "height": 56,
+          "left": 256.3,
+          "right": 369
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "HUCARD SLOT · NO HUCARD INSERTED",
+        "PC ENGINE · NEC · 1987"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-21T00:13:18.374Z"
+    }
+  },
+  "targets": {
+    "aaa_at_least_8_5": true,
+    "authenticity_at_least_8_5": true,
+    "functional_fidelity_at_least_8_5": true,
+    "animation_at_least_8": true,
+    "lighting_at_least_8": true,
+    "material_at_least_8": true,
+    "zero_layout_overflow": true,
+    "zero_unusable_mobile_controls": true,
+    "zero_console_network_errors": true,
+    "interactions_ok": true
+  },
+  "ok": true,
+  "images": {
+    "before_desktop": "docs/console-aaa-transformation/pcengine/before-desktop.png",
+    "after_desktop": "docs/console-aaa-transformation/pcengine/after-desktop.png",
+    "before_mobile": "docs/console-aaa-transformation/pcengine/before-mobile.png",
+    "after_mobile": "docs/console-aaa-transformation/pcengine/after-mobile.png",
+    "comparison": "docs/console-aaa-transformation/pcengine/compare-reference-vs-after.png"
+  },
+  "changed_files": [
+    "apps/web/console-os/other/pcengine/pcengine.js",
+    "apps/web/console-os/historic-homes-1.css",
+    "tests/console-transformation/consoles.js",
+    "tests/console-transformation/console.spec.js",
+    "tests/console-transformation/run-console.js",
+    "tests/console-transformation/playwright.config.js",
+    ".github/workflows/console-aaa-transformation.yml",
+    "docs/console-aaa-transformation/pcengine/REPORT.md",
+    "docs/console-aaa-transformation/pcengine/scores.json",
+    "docs/console-aaa-transformation/pcengine/before-desktop.png",
+    "docs/console-aaa-transformation/pcengine/after-desktop.png",
+    "docs/console-aaa-transformation/pcengine/before-mobile.png",
+    "docs/console-aaa-transformation/pcengine/after-mobile.png",
+    "docs/console-aaa-transformation/pcengine/compare-reference-vs-after.png",
+    "docs/console-aaa-transformation/pcengine/test-results/desktop.json",
+    "docs/console-aaa-transformation/pcengine/test-results/mobile.json"
+  ]
+}

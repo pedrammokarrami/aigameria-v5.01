@@ -1,0 +1,1225 @@
+{
+  "schema": "aigameria.console-aaa-transformation/1",
+  "phase": 6,
+  "generated_at": "2026-12-21T00:23:23.533Z",
+  "commit": "d546641",
+  "console": "switch",
+  "name": "Nintendo Switch",
+  "maker": "Nintendo",
+  "duration_ms": 4871,
+  "scope": "Nintendo Switch only; desktop 1280x800 and mobile 390x844; stored references read only",
+  "measurement_note": "Uses the corrected CSS-rule reader from the C64 Phase 5 pass (CSSRuleList index walk and CSSStyleRule before nested cssRules). docs/console-benchmark and the stored references were not regenerated or edited.",
+  "before": {
+    "source": "docs/console-benchmark/scores.json (untouched)",
+    "quality_average": 5.11,
+    "quality_scores": {
+      "material": 3,
+      "lighting": 2,
+      "typography": 9,
+      "iconography": 9,
+      "background": 3,
+      "depth": 6,
+      "animation": 2,
+      "responsive": 7,
+      "identity": 5
+    },
+    "authenticity_score": 3.34,
+    "similarity": {
+      "max_similarity": 0.8126,
+      "most_similar_to": "atari5200",
+      "same_lineage": false
+    },
+    "regression": {
+      "desktop": {
+        "status": "match",
+        "difference_score": 0,
+        "layout_score": 0,
+        "color_score": 0,
+        "layout_pixels": 0,
+        "color_pixels": 0,
+        "error": ""
+      }
+    },
+    "mobile_responsive": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "horizontalOverflow": false,
+      "offscreenCount": 0,
+      "smallTargets": 2,
+      "clippedText": 0,
+      "interactiveCount": 2,
+      "hasViewportMeta": true
+    }
+  },
+  "after": {
+    "quality": {
+      "average": 9.78,
+      "total": 88,
+      "aaa_gap": 0.22,
+      "weakest": [
+        "background",
+        "lighting",
+        "animation"
+      ],
+      "criteria": {
+        "material": {
+          "score": 10,
+          "rubric": "2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)",
+          "evidence": {
+            "gradients": 12,
+            "gradientRules": 21,
+            "shadows": 3,
+            "shadowRules": 14,
+            "borders": 7,
+            "radii": 8,
+            "backdropFilters": 0,
+            "filters": 1,
+            "blendModes": 1,
+            "textures": 1,
+            "pseudoLayers": 0
+          },
+          "label": "Material Quality"
+        },
+        "lighting": {
+          "score": 9,
+          "rubric": "2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2)",
+          "evidence": {
+            "radialGradients": 3,
+            "coloredShadows": 0,
+            "glowMarks": 1,
+            "blendModes": 1,
+            "filters": 1,
+            "gradients": 12,
+            "textures": 1
+          },
+          "label": "Lighting & Reflections"
+        },
+        "typography": {
+          "score": 10,
+          "rubric": "2 two or more font families, 2 four or more sizes, 2 three or more weights, 2 tracking/uppercase/text-shadow, 2 distinct display/logo face (each 0-2)",
+          "evidence": {
+            "familyCount": 18,
+            "families": [
+              "Inter, \"Segoe UI\", system-ui, sans-serif",
+              "Inter, \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", Arial, sans-serif"
+            ],
+            "sizeCount": 8,
+            "weightCount": 4,
+            "letterSpacingCount": 19,
+            "uppercaseCount": 17,
+            "textShadowCount": 0,
+            "italicCount": 0,
+            "categories": [
+              "modern-sans",
+              "retro-sans",
+              "serif",
+              "mono",
+              "pixel"
+            ]
+          },
+          "label": "Typography"
+        },
+        "iconography": {
+          "score": 10,
+          "rubric": "2 at least two custom icon marks, 2 two or more drawn svg/art marks, 2 zero emoji, 2 labelled controls, 2 logo/wordmark mark (each 0-2)",
+          "evidence": {
+            "iconMarks": 9,
+            "svgCount": 4,
+            "imgCount": 5,
+            "emojis": 0,
+            "buttonsWithTextRatio": 1,
+            "logoMarks": 2
+          },
+          "label": "Iconography"
+        },
+        "background": {
+          "score": 9,
+          "rubric": "2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2)",
+          "evidence": {
+            "backgroundLayers": 13,
+            "radialGradients": 3,
+            "textures": 1,
+            "pseudoLayers": 0,
+            "hueFamilies": 3
+          },
+          "label": "Background & Environment"
+        },
+        "depth": {
+          "score": 10,
+          "rubric": "2 z-index/stacking, 2 layered shadows, 2 transform/perspective depth, 2 three or more surface tones, 2 blur/filter/overlay separation (each 0-2)",
+          "evidence": {
+            "zIndex": 18,
+            "shadows": 3,
+            "transforms": 0,
+            "perspective": 0,
+            "distinctBackgrounds": 22,
+            "overlays": 1
+          },
+          "label": "Depth & Layering"
+        },
+        "animation": {
+          "score": 10,
+          "rubric": "2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)",
+          "evidence": {
+            "transitionRules": 16,
+            "animationRules": 2,
+            "keyframesUsed": 2,
+            "keyframesDeclared": 90,
+            "animationNames": [
+              "swh-tile-in",
+              "swh-blink"
+            ],
+            "reducedMotionRules": 5,
+            "interactionCode": true
+          },
+          "label": "Animation & Transitions"
+        },
+        "responsive": {
+          "score": 10,
+          "rubric": "mobile 390x844: 2 no horizontal overflow, 2 no off-screen controls, 2 no targets under 32px, 2 no clipped text, 2 console media-query rules (each 0-2)",
+          "evidence": {
+            "mobileReady": true,
+            "horizontalOverflow": false,
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "offscreenCount": 0,
+            "smallTargets": 0,
+            "clippedText": 0,
+            "interactiveCount": 4,
+            "responsiveRules": 43
+          },
+          "label": "Responsive Quality"
+        },
+        "identity": {
+          "score": 10,
+          "rubric": "3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)",
+          "evidence": {
+            "authenticityScore": 10,
+            "maxSimilarity": 0.6209,
+            "mostSimilarTo": "turbografx16",
+            "hueFamilies": 3,
+            "logoMarks": 2,
+            "brandPresent": true
+          },
+          "label": "Visual Identity"
+        }
+      },
+      "problems": [],
+      "suggestions": []
+    },
+    "authenticity": {
+      "score": 10,
+      "criteria": {
+        "palette": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            {
+              "token": "black",
+              "share": 0.7337
+            },
+            {
+              "token": "white",
+              "share": 0.0033
+            },
+            {
+              "token": "red",
+              "share": 0.0376
+            },
+            {
+              "token": "blue",
+              "share": 0.0141
+            }
+          ],
+          "misses": []
+        },
+        "typography": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "modern-sans"
+          ],
+          "misses": [],
+          "detected": [
+            "modern-sans",
+            "retro-sans",
+            "serif",
+            "mono",
+            "pixel"
+          ],
+          "matchedFamilies": {
+            "modern-sans": "Inter, \"Segoe UI\", system-ui, sans-serif",
+            "retro-sans": "\"Trebuchet MS\"",
+            "serif": "sans-serif",
+            "mono": "\"Courier New\"",
+            "pixel": "\"GBC Pixel\""
+          }
+        },
+        "layout": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "tile-row",
+            "tile-grid",
+            "list"
+          ],
+          "misses": [],
+          "signals": {
+            "hasNav": true,
+            "menuLike": true,
+            "sidebarLike": true,
+            "horizontalBar": true,
+            "gridLike": true,
+            "horizontalRow": true,
+            "listLike": true,
+            "channelGrid": true,
+            "bubbleHome": false,
+            "terminalLike": true,
+            "cartridgeLike": false,
+            "discListLike": false,
+            "memoryCardLike": false,
+            "dashboardLike": false,
+            "tabsLike": false,
+            "tileRowLike": true,
+            "tileGridLike": false,
+            "logoText": true,
+            "clockText": true
+          }
+        },
+        "icons": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "minimal-glyphs",
+            "pictograms"
+          ],
+          "misses": [],
+          "iconMarks": 9,
+          "svgCount": 4
+        },
+        "signature": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "Switch",
+            "Nintendo",
+            "HOME"
+          ],
+          "misses": []
+        }
+      },
+      "violations": [],
+      "penalty": 0,
+      "gaps": [],
+      "suggestions": [],
+      "rubric": {
+        "palette": "0-2: matched expected hue families in the rendered screenshot (each expected family counted once)",
+        "typography": "0-2: matched expected typography categories in computed/declared fonts and italic style",
+        "layout": "0-2: matched expected menu/layout signals in the rendered DOM and geometry",
+        "icons": "0-2: matched expected icon traits in the rendered icon/svg/text-label evidence",
+        "signature": "0-2: matched expected console signature keywords in rendered text, classes and aria labels",
+        "avoid": "up to -1: anti-authenticity patterns detected in CSS/DOM (glassmorphism, neon glow, modern cards, generic dashboard, stock photo)"
+      },
+      "palette": {
+        "hues": {
+          "red": 0.0376,
+          "orange": 0,
+          "yellow": 0,
+          "green": 0,
+          "cyan": 0.015,
+          "blue": 0.0141,
+          "indigo": 0,
+          "violet": 0,
+          "pink": 0,
+          "brown": 0,
+          "black": 0.7337,
+          "grey": 0.1963,
+          "white": 0.0033
+        },
+        "luminanceMean": 42.9,
+        "sampled": 128000
+      }
+    },
+    "similarity": {
+      "max_similarity": 0.6209,
+      "most_similar_to": "turbografx16",
+      "same_lineage": false,
+      "flagged_pairs_with_this": [],
+      "threshold": 0.85,
+      "comparison_set": "the current console set: transformed captures where completed, stored references for untouched consoles"
+    },
+    "functional_fidelity": {
+      "score": 10,
+      "max": 10,
+      "rubric": {
+        "mount_and_honest_state": "2 mounts with zero page errors and renders the authentic honest system state",
+        "controls_labelled_and_sized": "2 every visible control is labelled, reachable and at least 44px on mobile (32px desktop)",
+        "layout_clean": "2 no horizontal overflow and no clipped text",
+        "interaction_and_navigation": "2 pointer commands, keyboard navigation and Enter confirmation change real state",
+        "search_reduced_motion_and_errors": "2 search overlay opens/closes with its honest empty state, reduced motion is honoured and no console/network errors occur"
+      },
+      "groups": {
+        "mount_and_honest_state": {
+          "score": 2,
+          "checks": [
+            "homeMounted",
+            "honestState"
+          ]
+        },
+        "controls_labelled_and_sized": {
+          "score": 2,
+          "checks": [
+            "buttonsLabelled",
+            "minTarget44",
+            "noOffscreen"
+          ]
+        },
+        "layout_clean": {
+          "score": 2,
+          "checks": [
+            "noOverflow",
+            "noClippedText"
+          ]
+        },
+        "interaction_and_navigation": {
+          "score": 2,
+          "checks": [
+            "pointerCommands",
+            "keyboardNavigation",
+            "confirmAction"
+          ]
+        },
+        "search_reduced_motion_and_errors": {
+          "score": 2,
+          "checks": [
+            "searchOverlay",
+            "searchShowsEmpty",
+            "reducedMotion",
+            "noErrors"
+          ]
+        }
+      },
+      "desktop_passed": "14/14",
+      "mobile_passed": "14/14",
+      "desktop_ok": true,
+      "mobile_ok": true
+    },
+    "palette": {
+      "hues": {
+        "red": 0.0376,
+        "orange": 0,
+        "yellow": 0,
+        "green": 0,
+        "cyan": 0.015,
+        "blue": 0.0141,
+        "indigo": 0,
+        "violet": 0,
+        "pink": 0,
+        "brown": 0,
+        "black": 0.7337,
+        "grey": 0.1963,
+        "white": 0.0033
+      },
+      "luminanceMean": 42.9,
+      "sampled": 128000
+    },
+    "desktop_evidence": {
+      "viewport": {
+        "label": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      "view": "os|0",
+      "elementCount": 128,
+      "visibleCount": 57,
+      "marksText": "nintendo switch\nhome · 2017\nnintendo switch · home\nstore\n12:00\nhome\nsoftware · system · 2017\nno games on this console yet\n0 games in the archive\nreturn to home\nnintendo switch home\nno games on this console yet\nhome\ngame list\ncontrollers\njoy-con\nsearch\nhome\n\nf1 home · f2 controllers · f3 search · arrows select · enter open · esc back tv-os console-env env-switch swh-room swh-rail-red swh-rail-blue swh-ambient-glow swh-top swh-brand swh-mark swh-wordmark swh-top-side swh-status swh-clock-side env-store env-clock swh-home swh-status-bar swh-status-bar-title swh-status-bar-note swh-channel-row swh-empty-tile swh-empty-title swh-empty-sub swh-prompt swh-cursor swh-list swh-row swh-row-title swh-row-sub swh-menu swh-menu-btn is-on swh-icon swh-menu-copy env-search env-hint ck                                                                     open the store                        switch game tiles                        switch game list                nintendo switch system bar                                                                                               ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-switch",
+        "swh-room",
+        "swh-rail-red",
+        "swh-rail-blue",
+        "swh-ambient-glow",
+        "swh-top",
+        "swh-brand",
+        "swh-mark",
+        "swh-wordmark",
+        "swh-top-side",
+        "swh-status",
+        "swh-clock-side",
+        "env-store",
+        "env-clock",
+        "swh-home",
+        "swh-status-bar",
+        "swh-status-bar-title",
+        "swh-status-bar-note",
+        "swh-channel-row",
+        "swh-empty-tile",
+        "swh-empty-title",
+        "swh-empty-sub",
+        "swh-prompt",
+        "swh-cursor",
+        "swh-list",
+        "swh-row",
+        "swh-row-title",
+        "swh-row-sub",
+        "swh-menu",
+        "swh-menu-btn",
+        "is-on",
+        "swh-icon",
+        "swh-menu-copy",
+        "env-search",
+        "env-hint",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "Inter, \"Segoe UI\", system-ui, sans-serif",
+            "count": 18
+          },
+          {
+            "family": "Inter, \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", Arial, sans-serif",
+            "count": 1
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "\"Trebuchet MS\"",
+          "Arial",
+          "sans-serif",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "-apple-system",
+          "\"Helvetica Neue\"",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          8,
+          8.5,
+          9,
+          10,
+          12,
+          13,
+          21,
+          22
+        ],
+        "weights": [
+          "800",
+          "600",
+          "700",
+          "400"
+        ],
+        "italicCount": 0,
+        "uppercaseCount": 17,
+        "letterSpacingCount": 19,
+        "textShadowCount": 0
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#eef0f2",
+            "count": 55
+          },
+          {
+            "hex": "#ffffff",
+            "count": 15
+          },
+          {
+            "hex": "#f2f4f6",
+            "count": 14
+          },
+          {
+            "hex": "#a2a6aa",
+            "count": 6
+          },
+          {
+            "hex": "#3a3c40",
+            "count": 5
+          },
+          {
+            "hex": "#dfe2e5",
+            "count": 4
+          },
+          {
+            "hex": "#c2c5c8",
+            "count": 4
+          },
+          {
+            "hex": "#6a6e74",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#e60012",
+            "count": 2
+          },
+          {
+            "hex": "#cfd2d5",
+            "count": 2
+          },
+          {
+            "hex": "#b6babd",
+            "count": 2
+          },
+          {
+            "hex": "#ffe0e3",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#1b1c1e",
+            "count": 1
+          },
+          {
+            "hex": "#2a2c2f",
+            "count": 1
+          },
+          {
+            "hex": "#0ab9e6",
+            "count": 1
+          },
+          {
+            "hex": "#4a4d52",
+            "count": 1
+          },
+          {
+            "hex": "#242628",
+            "count": 1
+          },
+          {
+            "hex": "#e8eaec",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 22
+      },
+      "signals": {
+        "gradients": 12,
+        "radialGradients": 3,
+        "textures": 1,
+        "shadows": 3,
+        "coloredShadows": 0,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 7,
+        "radii": 8,
+        "roundedLarge": 0,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 9,
+        "pseudoLayers": 0,
+        "svgCount": 4,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 9,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": true,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": true,
+        "listLike": true,
+        "channelGrid": true,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": false,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": false,
+        "tabsLike": false,
+        "tileRowLike": true,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 182,
+        "transitionRules": 16,
+        "animationRules": 2,
+        "animationNames": [
+          "swh-tile-in",
+          "swh-blink"
+        ],
+        "keyframesUsed": 2,
+        "keyframesDeclared": 90,
+        "gradientRules": 21,
+        "backdropRules": 0,
+        "shadowRules": 14,
+        "radiusRules": 20,
+        "fontRules": 50,
+        "textShadowRules": 1,
+        "blendRules": 1,
+        "filterRules": 1,
+        "transformRules": 1,
+        "zIndexRules": 9,
+        "responsiveRules": 54,
+        "reducedMotionRules": 5,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "\"Trebuchet MS\"",
+          "Arial",
+          "sans-serif",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "-apple-system",
+          "\"Helvetica Neue\"",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1280,
+        "scrollHeight": 800,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "mobile_evidence": {
+      "viewport": {
+        "label": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "view": "os|0",
+      "elementCount": 128,
+      "visibleCount": 53,
+      "marksText": "nintendo switch\nhome · 2017\nnintendo switch · home\nstore\n12:00\nhome\nsoftware · system · 2017\nno games on this console yet\n0 games in the archive\nreturn to home\nnintendo switch home\nno games on this console yet\nhome\ncontrollers\nsearch tv-os console-env env-switch swh-room swh-rail-red swh-rail-blue swh-ambient-glow swh-top swh-brand swh-mark swh-wordmark swh-top-side swh-status swh-clock-side env-store env-clock swh-home swh-status-bar swh-status-bar-title swh-status-bar-note swh-channel-row swh-empty-tile swh-empty-title swh-empty-sub swh-prompt swh-cursor swh-list swh-row swh-row-title swh-row-sub swh-menu swh-menu-btn is-on swh-icon swh-menu-copy env-search ck                                                                     open the store                        switch game tiles                        switch game list                nintendo switch system bar                                                                               ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-switch",
+        "swh-room",
+        "swh-rail-red",
+        "swh-rail-blue",
+        "swh-ambient-glow",
+        "swh-top",
+        "swh-brand",
+        "swh-mark",
+        "swh-wordmark",
+        "swh-top-side",
+        "swh-status",
+        "swh-clock-side",
+        "env-store",
+        "env-clock",
+        "swh-home",
+        "swh-status-bar",
+        "swh-status-bar-title",
+        "swh-status-bar-note",
+        "swh-channel-row",
+        "swh-empty-tile",
+        "swh-empty-title",
+        "swh-empty-sub",
+        "swh-prompt",
+        "swh-cursor",
+        "swh-list",
+        "swh-row",
+        "swh-row-title",
+        "swh-row-sub",
+        "swh-menu",
+        "swh-menu-btn",
+        "is-on",
+        "swh-icon",
+        "swh-menu-copy",
+        "env-search",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "Inter, \"Segoe UI\", system-ui, sans-serif",
+            "count": 14
+          },
+          {
+            "family": "Inter, \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", Arial, sans-serif",
+            "count": 1
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "\"Trebuchet MS\"",
+          "Arial",
+          "sans-serif",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "-apple-system",
+          "\"Helvetica Neue\"",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ],
+        "sizes": [
+          7.5,
+          8,
+          8.5,
+          9,
+          11,
+          15,
+          16
+        ],
+        "weights": [
+          "800",
+          "600",
+          "700"
+        ],
+        "italicCount": 0,
+        "uppercaseCount": 13,
+        "letterSpacingCount": 15,
+        "textShadowCount": 0
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#eef0f2",
+            "count": 53
+          },
+          {
+            "hex": "#ffffff",
+            "count": 15
+          },
+          {
+            "hex": "#f2f4f6",
+            "count": 14
+          },
+          {
+            "hex": "#a2a6aa",
+            "count": 6
+          },
+          {
+            "hex": "#3a3c40",
+            "count": 5
+          },
+          {
+            "hex": "#dfe2e5",
+            "count": 4
+          },
+          {
+            "hex": "#6a6e74",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#e60012",
+            "count": 2
+          },
+          {
+            "hex": "#cfd2d5",
+            "count": 2
+          },
+          {
+            "hex": "#b6babd",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#1b1c1e",
+            "count": 1
+          },
+          {
+            "hex": "#2a2c2f",
+            "count": 1
+          },
+          {
+            "hex": "#0ab9e6",
+            "count": 1
+          },
+          {
+            "hex": "#4a4d52",
+            "count": 1
+          },
+          {
+            "hex": "#242628",
+            "count": 1
+          },
+          {
+            "hex": "#e8eaec",
+            "count": 1
+          },
+          {
+            "hex": "#2c2e31",
+            "count": 1
+          },
+          {
+            "hex": "#45484d",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 20
+      },
+      "signals": {
+        "gradients": 12,
+        "radialGradients": 3,
+        "textures": 1,
+        "shadows": 3,
+        "coloredShadows": 0,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 7,
+        "radii": 8,
+        "roundedLarge": 0,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 8,
+        "pseudoLayers": 0,
+        "svgCount": 4,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 9,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 4,
+        "withText": 4,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": true,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": true,
+        "listLike": true,
+        "channelGrid": true,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": false,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": false,
+        "tabsLike": false,
+        "tileRowLike": true,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 144,
+        "transitionRules": 16,
+        "animationRules": 2,
+        "animationNames": [
+          "swh-tile-in",
+          "swh-blink"
+        ],
+        "keyframesUsed": 2,
+        "keyframesDeclared": 90,
+        "gradientRules": 21,
+        "backdropRules": 0,
+        "shadowRules": 5,
+        "radiusRules": 20,
+        "fontRules": 41,
+        "textShadowRules": 0,
+        "blendRules": 1,
+        "filterRules": 1,
+        "transformRules": 1,
+        "zIndexRules": 7,
+        "responsiveRules": 43,
+        "reducedMotionRules": 5,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "\"Trebuchet MS\"",
+          "Arial",
+          "sans-serif",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "-apple-system",
+          "\"Helvetica Neue\"",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\""
+        ]
+      },
+      "responsive": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 844,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 4,
+        "hasViewportMeta": true
+      }
+    },
+    "desktop_errors": [],
+    "mobile_errors": []
+  },
+  "reference_drift": {
+    "desktop": {
+      "status": "layout_drift",
+      "difference_score": 89.8151,
+      "layout_score": 4.7035,
+      "color_score": 85.1116,
+      "layout_pixels": 48164,
+      "color_pixels": 871543
+    },
+    "mobile": {
+      "status": "layout_drift",
+      "difference_score": 99.1639,
+      "layout_score": 9.757,
+      "color_score": 89.407,
+      "layout_pixels": 32116,
+      "color_pixels": 294292
+    },
+    "before_after_similarity": 0.4538
+  },
+  "interactions": {
+    "desktop": {
+      "console": "switch",
+      "name": "Nintendo Switch",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "Open the store",
+          "width": 56.1,
+          "height": 32,
+          "left": 1123.3,
+          "right": 1179.3
+        },
+        {
+          "label": "HOME\nGAME LIST",
+          "width": 397.3,
+          "height": 54,
+          "left": 36,
+          "right": 433.3
+        },
+        {
+          "label": "CONTROLLERS\nJOY-CON",
+          "width": 397.3,
+          "height": 54,
+          "left": 441.3,
+          "right": 838.7
+        },
+        {
+          "label": "SEARCH\nHOME",
+          "width": 397.3,
+          "height": 54,
+          "left": 846.7,
+          "right": 1244
+        }
+      ],
+      "layout": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "NINTENDO SWITCH · HOME",
+        "CONTROLLERS · NO JOY-CON PAIR"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-21T00:22:56.088Z"
+    },
+    "mobile": {
+      "console": "switch",
+      "name": "Nintendo Switch",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "Open the store",
+          "width": 52.1,
+          "height": 44,
+          "left": 265.8,
+          "right": 317.9
+        },
+        {
+          "label": "HOME",
+          "width": 114,
+          "height": 52,
+          "left": 18,
+          "right": 132
+        },
+        {
+          "label": "CONTROLLERS",
+          "width": 114,
+          "height": 52,
+          "left": 138,
+          "right": 252
+        },
+        {
+          "label": "SEARCH",
+          "width": 114,
+          "height": 52,
+          "left": 258,
+          "right": 372
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "NINTENDO SWITCH · HOME",
+        "CONTROLLERS · NO JOY-CON PAIR"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-21T00:23:17.696Z"
+    }
+  },
+  "targets": {
+    "aaa_at_least_8_5": true,
+    "authenticity_at_least_8_5": true,
+    "functional_fidelity_at_least_8_5": true,
+    "animation_at_least_8": true,
+    "lighting_at_least_8": true,
+    "material_at_least_8": true,
+    "zero_layout_overflow": true,
+    "zero_unusable_mobile_controls": true,
+    "zero_console_network_errors": true,
+    "interactions_ok": true
+  },
+  "ok": true,
+  "images": {
+    "before_desktop": "docs/console-aaa-transformation/switch/before-desktop.png",
+    "after_desktop": "docs/console-aaa-transformation/switch/after-desktop.png",
+    "before_mobile": "docs/console-aaa-transformation/switch/before-mobile.png",
+    "after_mobile": "docs/console-aaa-transformation/switch/after-mobile.png",
+    "comparison": "docs/console-aaa-transformation/switch/compare-reference-vs-after.png"
+  },
+  "changed_files": [
+    "apps/web/console-os/nintendo/switch/switch.js",
+    "apps/web/console-os/nintendo/nintendo-homes-1.css",
+    "tests/console-transformation/consoles.js",
+    "tests/console-transformation/console.spec.js",
+    "tests/console-transformation/run-console.js",
+    "tests/console-transformation/playwright.config.js",
+    ".github/workflows/console-aaa-transformation.yml",
+    "docs/console-aaa-transformation/switch/REPORT.md",
+    "docs/console-aaa-transformation/switch/scores.json",
+    "docs/console-aaa-transformation/switch/before-desktop.png",
+    "docs/console-aaa-transformation/switch/after-desktop.png",
+    "docs/console-aaa-transformation/switch/before-mobile.png",
+    "docs/console-aaa-transformation/switch/after-mobile.png",
+    "docs/console-aaa-transformation/switch/compare-reference-vs-after.png",
+    "docs/console-aaa-transformation/switch/test-results/desktop.json",
+    "docs/console-aaa-transformation/switch/test-results/mobile.json"
+  ]
+}

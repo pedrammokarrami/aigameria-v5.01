@@ -60,10 +60,15 @@ class Settings(BaseSettings):
 
     # Keyless bridge pool. No API keys, no signups, no credit cards.
     #
-    # AIFreeForever (aifreeforever.com): the first bridge, no key at all. Its
-    # model list is read live (GET /api/chat-models) and the best model answers
-    # first — GPT-6.3 Astra — and reads a photo sent with the question.
-    aifree_enabled: bool = True
+    # The node's own free model gateway (an OpenAI-compatible router on the
+    # same server, 127.0.0.1:18900) is the first bridge for a photo: its live
+    # /v1/models list names the vision models it serves, and its own local key
+    # is passed with each request. Nothing on another site has to change.
+    #
+    # AIFreeForever (aifreeforever.com) is optional and off by default: its
+    # email gate and human check held the photo, so the pool no longer waits
+    # on that site. Turn it on with AIFREE_ENABLED=true when wanted.
+    aifree_enabled: bool = False
     aifree_base: str = "https://aifreeforever.com"
     aifree_model: str = "gpt-6-3-astra"
     pollinations_base: str = "https://text.pollinations.ai"

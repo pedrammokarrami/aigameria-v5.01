@@ -1,0 +1,1615 @@
+{
+  "schema": "aigameria.console-aaa-transformation/1",
+  "phase": 6,
+  "generated_at": "2026-12-21T00:43:37.967Z",
+  "commit": "494d8f2",
+  "console": "steam",
+  "name": "Steam Desktop",
+  "maker": "Valve",
+  "duration_ms": 3461,
+  "scope": "Steam Desktop only; desktop 1280x800 and mobile 390x844; stored references read only",
+  "measurement_note": "Uses the corrected CSS-rule reader from the C64 Phase 5 pass (CSSRuleList index walk and CSSStyleRule before nested cssRules). docs/console-benchmark and the stored references were not regenerated or edited.",
+  "before": {
+    "source": "docs/console-benchmark/scores.json (untouched)",
+    "quality_average": 5.22,
+    "quality_scores": {
+      "material": 4,
+      "lighting": 3,
+      "typography": 10,
+      "iconography": 8,
+      "background": 4,
+      "depth": 4,
+      "animation": 2,
+      "responsive": 6,
+      "identity": 6
+    },
+    "authenticity_score": 4.13,
+    "similarity": {
+      "max_similarity": 0.571,
+      "most_similar_to": "segacd",
+      "same_lineage": false
+    },
+    "regression": {
+      "desktop": {
+        "status": "match",
+        "difference_score": 0,
+        "layout_score": 0,
+        "color_score": 0,
+        "layout_pixels": 0,
+        "color_pixels": 0,
+        "error": ""
+      }
+    },
+    "mobile_responsive": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "horizontalOverflow": false,
+      "offscreenCount": 0,
+      "smallTargets": 2,
+      "clippedText": 1,
+      "interactiveCount": 26,
+      "hasViewportMeta": true
+    }
+  },
+  "after": {
+    "quality": {
+      "average": 9.67,
+      "total": 87,
+      "aaa_gap": 0.33,
+      "weakest": [
+        "depth",
+        "lighting",
+        "animation"
+      ],
+      "criteria": {
+        "material": {
+          "score": 10,
+          "rubric": "2 gradients on surfaces, 2 box-shadow layers, 2 border+radius hierarchy, 2 backdrop/filter or blend material, 2 texture/pseudo-element material (each 0-2)",
+          "evidence": {
+            "gradients": 38,
+            "gradientRules": 24,
+            "shadows": 4,
+            "shadowRules": 14,
+            "borders": 36,
+            "radii": 39,
+            "backdropFilters": 0,
+            "filters": 1,
+            "blendModes": 1,
+            "textures": 2,
+            "pseudoLayers": 1
+          },
+          "label": "Material Quality"
+        },
+        "lighting": {
+          "score": 9,
+          "rubric": "2 radial/conic light or glow, 2 coloured shadow light, 2 highlight/reflection markers, 2 filter/blend lighting, 2 layered ambient background (each 0-2)",
+          "evidence": {
+            "radialGradients": 3,
+            "coloredShadows": 1,
+            "glowMarks": 1,
+            "blendModes": 1,
+            "filters": 1,
+            "gradients": 38,
+            "textures": 2
+          },
+          "label": "Lighting & Reflections"
+        },
+        "typography": {
+          "score": 10,
+          "rubric": "2 two or more font families, 2 four or more sizes, 2 three or more weights, 2 tracking/uppercase/text-shadow, 2 distinct display/logo face (each 0-2)",
+          "evidence": {
+            "familyCount": 19,
+            "families": [
+              "Inter, \"Segoe UI\", system-ui, sans-serif",
+              "Inter, \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", Arial, sans-serif"
+            ],
+            "sizeCount": 8,
+            "weightCount": 4,
+            "letterSpacingCount": 53,
+            "uppercaseCount": 76,
+            "textShadowCount": 0,
+            "italicCount": 0,
+            "categories": [
+              "modern-sans",
+              "serif",
+              "mono",
+              "pixel",
+              "retro-sans"
+            ]
+          },
+          "label": "Typography"
+        },
+        "iconography": {
+          "score": 10,
+          "rubric": "2 at least two custom icon marks, 2 two or more drawn svg/art marks, 2 zero emoji, 2 labelled controls, 2 logo/wordmark mark (each 0-2)",
+          "evidence": {
+            "iconMarks": 57,
+            "svgCount": 29,
+            "imgCount": 5,
+            "emojis": 0,
+            "buttonsWithTextRatio": 1,
+            "logoMarks": 2
+          },
+          "label": "Iconography"
+        },
+        "background": {
+          "score": 10,
+          "rubric": "2 layered background (gradient/texture), 2 radial glow/ambient light, 2 pattern/noise/wave, 2 decorative layer/scene elements, 2 non-flat colour variety (each 0-2)",
+          "evidence": {
+            "backgroundLayers": 40,
+            "radialGradients": 3,
+            "textures": 2,
+            "pseudoLayers": 1,
+            "hueFamilies": 5
+          },
+          "label": "Background & Environment"
+        },
+        "depth": {
+          "score": 8,
+          "rubric": "2 z-index/stacking, 2 layered shadows, 2 transform/perspective depth, 2 three or more surface tones, 2 blur/filter/overlay separation (each 0-2)",
+          "evidence": {
+            "zIndex": 17,
+            "shadows": 4,
+            "transforms": 0,
+            "perspective": 0,
+            "distinctBackgrounds": 25,
+            "overlays": 2
+          },
+          "label": "Depth & Layering"
+        },
+        "animation": {
+          "score": 10,
+          "rubric": "2 three or more transition rules, 2 animation rules, 2 keyframes used, 2 reduced-motion support, 2 keyboard/pointer/gamepad interaction code (each 0-2)",
+          "evidence": {
+            "transitionRules": 17,
+            "animationRules": 3,
+            "keyframesUsed": 3,
+            "keyframesDeclared": 90,
+            "animationNames": [
+              "stm-grid-drift",
+              "stm-boot-in",
+              "stm-blink"
+            ],
+            "reducedMotionRules": 6,
+            "interactionCode": true
+          },
+          "label": "Animation & Transitions"
+        },
+        "responsive": {
+          "score": 10,
+          "rubric": "mobile 390x844: 2 no horizontal overflow, 2 no off-screen controls, 2 no targets under 32px, 2 no clipped text, 2 console media-query rules (each 0-2)",
+          "evidence": {
+            "mobileReady": true,
+            "horizontalOverflow": false,
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "offscreenCount": 0,
+            "smallTargets": 0,
+            "clippedText": 0,
+            "interactiveCount": 29,
+            "responsiveRules": 51
+          },
+          "label": "Responsive Quality"
+        },
+        "identity": {
+          "score": 10,
+          "rubric": "3 authenticity score, 3 distinctiveness from other consoles, 2 palette hue richness, 2 logo/brand mark and maker name (all from measured evidence)",
+          "evidence": {
+            "authenticityScore": 10,
+            "maxSimilarity": 0.6247,
+            "mostSimilarTo": "steamdeck",
+            "hueFamilies": 5,
+            "logoMarks": 2,
+            "brandPresent": true
+          },
+          "label": "Visual Identity"
+        }
+      },
+      "problems": [],
+      "suggestions": []
+    },
+    "authenticity": {
+      "score": 10,
+      "criteria": {
+        "palette": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            {
+              "token": "dark",
+              "share": 0.1809
+            },
+            {
+              "token": "blue",
+              "share": 0.7356
+            },
+            {
+              "token": "cyan",
+              "share": 0.0298
+            },
+            {
+              "token": "white",
+              "share": 0.0325
+            },
+            {
+              "token": "grey",
+              "share": 0.0212
+            }
+          ],
+          "misses": []
+        },
+        "typography": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "modern-sans"
+          ],
+          "misses": [],
+          "detected": [
+            "modern-sans",
+            "serif",
+            "mono",
+            "pixel",
+            "retro-sans"
+          ],
+          "matchedFamilies": {
+            "modern-sans": "Inter, \"Segoe UI\", system-ui, sans-serif",
+            "serif": "sans-serif",
+            "mono": "\"Courier New\"",
+            "pixel": "\"GBC Pixel\"",
+            "retro-sans": "\"Arial Black\""
+          }
+        },
+        "layout": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "side-menu",
+            "tile-row",
+            "list"
+          ],
+          "misses": [],
+          "signals": {
+            "hasNav": true,
+            "menuLike": true,
+            "sidebarLike": true,
+            "horizontalBar": true,
+            "gridLike": true,
+            "horizontalRow": true,
+            "listLike": true,
+            "channelGrid": false,
+            "bubbleHome": false,
+            "terminalLike": true,
+            "cartridgeLike": false,
+            "discListLike": false,
+            "memoryCardLike": false,
+            "dashboardLike": true,
+            "tabsLike": false,
+            "tileRowLike": true,
+            "tileGridLike": false,
+            "logoText": true,
+            "clockText": true
+          }
+        },
+        "icons": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "pictograms",
+            "minimal-glyphs"
+          ],
+          "misses": [],
+          "iconMarks": 57,
+          "svgCount": 29
+        },
+        "signature": {
+          "score": 2,
+          "max": 2,
+          "hits": [
+            "Steam",
+            "Library",
+            "Store"
+          ],
+          "misses": []
+        }
+      },
+      "violations": [],
+      "penalty": 0,
+      "gaps": [],
+      "suggestions": [],
+      "rubric": {
+        "palette": "0-2: matched expected hue families in the rendered screenshot (each expected family counted once)",
+        "typography": "0-2: matched expected typography categories in computed/declared fonts and italic style",
+        "layout": "0-2: matched expected menu/layout signals in the rendered DOM and geometry",
+        "icons": "0-2: matched expected icon traits in the rendered icon/svg/text-label evidence",
+        "signature": "0-2: matched expected console signature keywords in rendered text, classes and aria labels",
+        "avoid": "up to -1: anti-authenticity patterns detected in CSS/DOM (glassmorphism, neon glow, modern cards, generic dashboard, stock photo)"
+      },
+      "palette": {
+        "hues": {
+          "red": 0,
+          "orange": 0,
+          "yellow": 0,
+          "green": 0,
+          "cyan": 0.0298,
+          "blue": 0.7356,
+          "indigo": 0,
+          "violet": 0,
+          "pink": 0,
+          "brown": 0,
+          "black": 0.1809,
+          "grey": 0.0212,
+          "white": 0.0325
+        },
+        "luminanceMean": 51,
+        "sampled": 128000
+      }
+    },
+    "similarity": {
+      "max_similarity": 0.6247,
+      "most_similar_to": "steamdeck",
+      "same_lineage": true,
+      "flagged_pairs_with_this": [],
+      "threshold": 0.85,
+      "comparison_set": "the current console set: transformed captures where completed, stored references for untouched consoles"
+    },
+    "functional_fidelity": {
+      "score": 10,
+      "max": 10,
+      "rubric": {
+        "mount_and_honest_state": "2 mounts with zero page errors and renders the authentic honest system state",
+        "controls_labelled_and_sized": "2 every visible control is labelled, reachable and at least 44px on mobile (32px desktop)",
+        "layout_clean": "2 no horizontal overflow and no clipped text",
+        "interaction_and_navigation": "2 pointer commands, keyboard navigation and Enter confirmation change real state",
+        "search_reduced_motion_and_errors": "2 search overlay opens/closes with its honest empty state, reduced motion is honoured and no console/network errors occur"
+      },
+      "groups": {
+        "mount_and_honest_state": {
+          "score": 2,
+          "checks": [
+            "homeMounted",
+            "honestState"
+          ]
+        },
+        "controls_labelled_and_sized": {
+          "score": 2,
+          "checks": [
+            "buttonsLabelled",
+            "minTarget44",
+            "noOffscreen"
+          ]
+        },
+        "layout_clean": {
+          "score": 2,
+          "checks": [
+            "noOverflow",
+            "noClippedText"
+          ]
+        },
+        "interaction_and_navigation": {
+          "score": 2,
+          "checks": [
+            "pointerCommands",
+            "keyboardNavigation",
+            "confirmAction"
+          ]
+        },
+        "search_reduced_motion_and_errors": {
+          "score": 2,
+          "checks": [
+            "searchOverlay",
+            "searchShowsEmpty",
+            "reducedMotion",
+            "noErrors"
+          ]
+        }
+      },
+      "desktop_passed": "14/14",
+      "mobile_passed": "14/14",
+      "desktop_ok": true,
+      "mobile_ok": true
+    },
+    "palette": {
+      "hues": {
+        "red": 0,
+        "orange": 0,
+        "yellow": 0,
+        "green": 0,
+        "cyan": 0.0298,
+        "blue": 0.7356,
+        "indigo": 0,
+        "violet": 0,
+        "pink": 0,
+        "brown": 0,
+        "black": 0.1809,
+        "grey": 0.0212,
+        "white": 0.0325
+      },
+      "luminanceMean": 51,
+      "sampled": 128000
+    },
+    "desktop_evidence": {
+      "viewport": {
+        "label": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      "view": "os|24",
+      "elementCount": 329,
+      "visibleCount": 245,
+      "marksText": "steam\nvalve · desktop client · 2003\n24 games in the archive\nstore\n12:00\nlibrary\n24 games\nall games\n24\nready to play\n0\nsoundtracks\n0\ncyan accent\n24 games in the archive\ncharcoal-blue client · 2003\nstore\nvalve\nlibrary\ngames\ncommunity\nhub\nsearch\nlibrary\nlibrary\nall games · 24\nfreeciv\npc\nwolfenstein 3d\npc\ndoom\npc\nprince of persia\npc\ndune ii: the building\npc\nthe secret of monkey i\npc\nday of the tentacle\npc\nduke nukem 3d\npc\nwarcraft ii: tides of\npc\nhalf-life\npc\ncounter-strike 1.6\npc\nquake\npc\nquake ii\npc\nquake iii arena\npc\nreturn to castle wolfe\npc\ncommand & conquer: red\npc\ngrand theft auto iii\npc\nthe simpsons: hit & ru\npc\nneed for speed: most w\npc\nlego island\npc\ndiablo\npc\nminecraft 1.8.8\npc\nmarble blast gold\npc\nthe binding of isaac:\npc\nstore · library · community\n24 games\n\nf1 store · f2 library · f3 community · f4 search · arrows select · enter open · esc back tv-os console-env env-steam stm-room stm-grid stm-ambient-glow stm-frame stm-top stm-brand stm-mark stm-wordmark stm-top-side stm-status stm-clock-side env-store env-clock stm-body stm-menu stm-menu-head stm-menu-title stm-menu-count stm-side-list stm-side-row stm-cyan-panel stm-cyan-title stm-cyan-note stm-menu-foot stm-fine stm-main stm-tile-row stm-menu-btn stm-top-btn is-on stm-icon stm-menu-copy env-search stm-library stm-library-head stm-library-title stm-library-sort stm-list stm-row stm-game is-selected stm-row-icon stm-row-name stm-row-ext stm-library-foot stm-library-note stm-library-count stm-cursor env-hint ck                                                                         open the store            steam library sidebar                steam library filters                                                    steam desktop navigation                                                                                                                steam library                steam game list        freeciv                            wolfenstein 3d                            doom                            prince of persia                            dune ii: the building of a dynasty                            the secret of monkey island                            day of the tentacle                            duke nukem 3d                            warcraft ii: tides of darkness                            half-life                            counter-strike 1.6                            quake                            quake ii                            quake iii arena                            return to castle wolfenstein                            command & conquer: red alert 2                            grand theft auto iii                            the simpsons: hit & run                            need for speed: most wanted                            lego island                            diablo                            minecraft 1.8.8                            marble blast gold                            the binding of isaac: repentance+                                               ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-steam",
+        "stm-room",
+        "stm-grid",
+        "stm-ambient-glow",
+        "stm-frame",
+        "stm-top",
+        "stm-brand",
+        "stm-mark",
+        "stm-wordmark",
+        "stm-top-side",
+        "stm-status",
+        "stm-clock-side",
+        "env-store",
+        "env-clock",
+        "stm-body",
+        "stm-menu",
+        "stm-menu-head",
+        "stm-menu-title",
+        "stm-menu-count",
+        "stm-side-list",
+        "stm-side-row",
+        "stm-cyan-panel",
+        "stm-cyan-title",
+        "stm-cyan-note",
+        "stm-menu-foot",
+        "stm-fine",
+        "stm-main",
+        "stm-tile-row",
+        "stm-menu-btn",
+        "stm-top-btn",
+        "is-on",
+        "stm-icon",
+        "stm-menu-copy",
+        "env-search",
+        "stm-library",
+        "stm-library-head",
+        "stm-library-title",
+        "stm-library-sort",
+        "stm-list",
+        "stm-row",
+        "stm-game",
+        "is-selected",
+        "stm-row-icon",
+        "stm-row-name",
+        "stm-row-ext",
+        "stm-library-foot",
+        "stm-library-note",
+        "stm-library-count",
+        "stm-cursor",
+        "env-hint",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "Inter, \"Segoe UI\", system-ui, sans-serif",
+            "count": 76
+          },
+          {
+            "family": "Inter, \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", Arial, sans-serif",
+            "count": 1
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\"",
+          "\"Motiva Sans\"",
+          "-apple-system",
+          "Roboto"
+        ],
+        "sizes": [
+          8,
+          8.5,
+          9,
+          10,
+          11,
+          12,
+          16,
+          22
+        ],
+        "weights": [
+          "800",
+          "600",
+          "700",
+          "400"
+        ],
+        "italicCount": 0,
+        "uppercaseCount": 76,
+        "letterSpacingCount": 53,
+        "textShadowCount": 0
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#f2f5f8",
+            "count": 247
+          },
+          {
+            "hex": "#c7d5e0",
+            "count": 84
+          },
+          {
+            "hex": "#3ad8e8",
+            "count": 68
+          },
+          {
+            "hex": "#2a475e",
+            "count": 28
+          },
+          {
+            "hex": "#1e2c3e",
+            "count": 23
+          },
+          {
+            "hex": "#06222a",
+            "count": 12
+          },
+          {
+            "hex": "#0b1622",
+            "count": 11
+          },
+          {
+            "hex": "#8f98a0",
+            "count": 10
+          },
+          {
+            "hex": "#ffffff",
+            "count": 9
+          },
+          {
+            "hex": "#9ff4fb",
+            "count": 6
+          },
+          {
+            "hex": "#243447",
+            "count": 5
+          },
+          {
+            "hex": "#3d6a8a",
+            "count": 4
+          },
+          {
+            "hex": "#3a3d42",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#07090c",
+            "count": 2
+          },
+          {
+            "hex": "#e4eef6",
+            "count": 2
+          },
+          {
+            "hex": "#c8f8fc",
+            "count": 2
+          },
+          {
+            "hex": "#0a3540",
+            "count": 2
+          },
+          {
+            "hex": "#12324a",
+            "count": 2
+          },
+          {
+            "hex": "#0e4c5a",
+            "count": 2
+          }
+        ],
+        "distinctBackgrounds": 25
+      },
+      "signals": {
+        "gradients": 38,
+        "radialGradients": 3,
+        "textures": 2,
+        "shadows": 4,
+        "coloredShadows": 1,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 36,
+        "radii": 39,
+        "roundedLarge": 0,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 8,
+        "pseudoLayers": 1,
+        "svgCount": 29,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 57,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 29,
+        "withText": 29,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": true,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": true,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": false,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": true,
+        "tabsLike": false,
+        "tileRowLike": true,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 208,
+        "transitionRules": 17,
+        "animationRules": 3,
+        "animationNames": [
+          "stm-grid-drift",
+          "stm-boot-in",
+          "stm-blink"
+        ],
+        "keyframesUsed": 3,
+        "keyframesDeclared": 90,
+        "gradientRules": 24,
+        "backdropRules": 0,
+        "shadowRules": 14,
+        "radiusRules": 23,
+        "fontRules": 57,
+        "textShadowRules": 1,
+        "blendRules": 1,
+        "filterRules": 1,
+        "transformRules": 0,
+        "zIndexRules": 9,
+        "responsiveRules": 62,
+        "reducedMotionRules": 6,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\"",
+          "\"Motiva Sans\"",
+          "-apple-system",
+          "Roboto"
+        ]
+      },
+      "responsive": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "scrollWidth": 1280,
+        "scrollHeight": 800,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 29,
+        "hasViewportMeta": true
+      }
+    },
+    "mobile_evidence": {
+      "viewport": {
+        "label": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "view": "os|24",
+      "elementCount": 329,
+      "visibleCount": 235,
+      "marksText": "steam\nvalve · desktop client · 2003\n24 games in the archive\nstore\n12:00\nlibrary\n24 games\nall games\n24\nready to play\n0\nsoundtracks\n0\nstore\nlibrary\ncommunity\nsearch\nlibrary\nall games · 24\nfreeciv\npc\nwolfenstein 3d\npc\ndoom\npc\nprince of persia\npc\ndune ii: the building\npc\nthe secret of monkey i\npc\nday of the tentacle\npc\nduke nukem 3d\npc\nwarcraft ii: tides of\npc\nhalf-life\npc\ncounter-strike 1.6\npc\nquake\npc\nquake ii\npc\nquake iii arena\npc\nreturn to castle wolfe\npc\ncommand & conquer: red\npc\ngrand theft auto iii\npc\nthe simpsons: hit & ru\npc\nneed for speed: most w\npc\nlego island\npc\ndiablo\npc\nminecraft 1.8.8\npc\nmarble blast gold\npc\nthe binding of isaac:\npc\nstore · library · community\n24 games tv-os console-env env-steam stm-room stm-grid stm-ambient-glow stm-frame stm-top stm-brand stm-mark stm-wordmark stm-top-side stm-status stm-clock-side env-store env-clock stm-body stm-menu stm-menu-head stm-menu-title stm-menu-count stm-side-list stm-side-row stm-main stm-tile-row stm-menu-btn stm-top-btn is-on stm-icon stm-menu-copy env-search stm-library stm-library-head stm-library-title stm-library-sort stm-list stm-row stm-game is-selected stm-row-icon stm-row-name stm-row-ext stm-library-foot stm-library-note stm-library-count stm-cursor ck                                                                         open the store            steam library sidebar                steam library filters                                steam desktop navigation                                                                                                steam library                steam game list        freeciv                            wolfenstein 3d                            doom                            prince of persia                            dune ii: the building of a dynasty                            the secret of monkey island                            day of the tentacle                            duke nukem 3d                            warcraft ii: tides of darkness                            half-life                            counter-strike 1.6                            quake                            quake ii                            quake iii arena                            return to castle wolfenstein                            command & conquer: red alert 2                            grand theft auto iii                            the simpsons: hit & run                            need for speed: most wanted                            lego island                            diablo                            minecraft 1.8.8                            marble blast gold                            the binding of isaac: repentance+                                           ",
+      "classes": [
+        "tv-os",
+        "console-env",
+        "env-steam",
+        "stm-room",
+        "stm-grid",
+        "stm-ambient-glow",
+        "stm-frame",
+        "stm-top",
+        "stm-brand",
+        "stm-mark",
+        "stm-wordmark",
+        "stm-top-side",
+        "stm-status",
+        "stm-clock-side",
+        "env-store",
+        "env-clock",
+        "stm-body",
+        "stm-menu",
+        "stm-menu-head",
+        "stm-menu-title",
+        "stm-menu-count",
+        "stm-side-list",
+        "stm-side-row",
+        "stm-main",
+        "stm-tile-row",
+        "stm-menu-btn",
+        "stm-top-btn",
+        "is-on",
+        "stm-icon",
+        "stm-menu-copy",
+        "env-search",
+        "stm-library",
+        "stm-library-head",
+        "stm-library-title",
+        "stm-library-sort",
+        "stm-list",
+        "stm-row",
+        "stm-game",
+        "is-selected",
+        "stm-row-icon",
+        "stm-row-name",
+        "stm-row-ext",
+        "stm-library-foot",
+        "stm-library-note",
+        "stm-library-count",
+        "stm-cursor",
+        "ck"
+      ],
+      "fonts": {
+        "families": [
+          {
+            "family": "Inter, \"Segoe UI\", system-ui, sans-serif",
+            "count": 68
+          },
+          {
+            "family": "Inter, \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", Arial, sans-serif",
+            "count": 1
+          }
+        ],
+        "declaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\"",
+          "\"Motiva Sans\"",
+          "-apple-system",
+          "Roboto"
+        ],
+        "sizes": [
+          7,
+          7.5,
+          8,
+          8.5,
+          9,
+          11,
+          12,
+          13,
+          17
+        ],
+        "weights": [
+          "800",
+          "600",
+          "700"
+        ],
+        "italicCount": 0,
+        "uppercaseCount": 68,
+        "letterSpacingCount": 45,
+        "textShadowCount": 0
+      },
+      "colors": {
+        "palette": [
+          {
+            "hex": "#f2f5f8",
+            "count": 247
+          },
+          {
+            "hex": "#c7d5e0",
+            "count": 81
+          },
+          {
+            "hex": "#3ad8e8",
+            "count": 67
+          },
+          {
+            "hex": "#2a475e",
+            "count": 27
+          },
+          {
+            "hex": "#1e2c3e",
+            "count": 23
+          },
+          {
+            "hex": "#0b1622",
+            "count": 11
+          },
+          {
+            "hex": "#ffffff",
+            "count": 9
+          },
+          {
+            "hex": "#06222a",
+            "count": 9
+          },
+          {
+            "hex": "#9ff4fb",
+            "count": 6
+          },
+          {
+            "hex": "#243447",
+            "count": 5
+          },
+          {
+            "hex": "#3d6a8a",
+            "count": 4
+          },
+          {
+            "hex": "#3a3d42",
+            "count": 3
+          },
+          {
+            "hex": "#eef3fb",
+            "count": 2
+          },
+          {
+            "hex": "#07090c",
+            "count": 2
+          },
+          {
+            "hex": "#8f98a0",
+            "count": 2
+          },
+          {
+            "hex": "#e4eef6",
+            "count": 2
+          },
+          {
+            "hex": "#0e4c5a",
+            "count": 2
+          },
+          {
+            "hex": "#d0d8e0",
+            "count": 2
+          },
+          {
+            "hex": "#eef7ff",
+            "count": 2
+          },
+          {
+            "hex": "#1b2838",
+            "count": 1
+          }
+        ],
+        "distinctBackgrounds": 23
+      },
+      "signals": {
+        "gradients": 37,
+        "radialGradients": 3,
+        "textures": 2,
+        "shadows": 3,
+        "coloredShadows": 0,
+        "backdropFilters": 0,
+        "filters": 1,
+        "blendModes": 1,
+        "borders": 34,
+        "radii": 38,
+        "roundedLarge": 0,
+        "transforms": 0,
+        "perspective": 0,
+        "zIndex": 7,
+        "pseudoLayers": 1,
+        "svgCount": 29,
+        "imgCount": 5,
+        "canvasCount": 0,
+        "iconMarks": 57,
+        "logoMarks": 2,
+        "emojis": 0,
+        "glowMarks": 1
+      },
+      "buttons": {
+        "total": 29,
+        "withText": 29,
+        "ratio": 1
+      },
+      "layout": {
+        "hasNav": true,
+        "menuLike": true,
+        "sidebarLike": false,
+        "horizontalBar": true,
+        "gridLike": true,
+        "horizontalRow": true,
+        "listLike": true,
+        "channelGrid": false,
+        "bubbleHome": false,
+        "terminalLike": true,
+        "cartridgeLike": false,
+        "discListLike": false,
+        "memoryCardLike": false,
+        "dashboardLike": false,
+        "tabsLike": false,
+        "tileRowLike": true,
+        "tileGridLike": false,
+        "logoText": true,
+        "clockText": true
+      },
+      "css": {
+        "rulesMatched": 170,
+        "transitionRules": 17,
+        "animationRules": 3,
+        "animationNames": [
+          "stm-grid-drift",
+          "stm-boot-in",
+          "stm-blink"
+        ],
+        "keyframesUsed": 3,
+        "keyframesDeclared": 90,
+        "gradientRules": 24,
+        "backdropRules": 0,
+        "shadowRules": 5,
+        "radiusRules": 23,
+        "fontRules": 48,
+        "textShadowRules": 0,
+        "blendRules": 1,
+        "filterRules": 1,
+        "transformRules": 0,
+        "zIndexRules": 7,
+        "responsiveRules": 51,
+        "reducedMotionRules": 6,
+        "fontDeclaredFamilies": [
+          "inherit",
+          "Inter",
+          "\"Segoe UI\"",
+          "system-ui",
+          "sans-serif",
+          "\"Courier New\"",
+          "monospace",
+          "\"GBC Pixel\"",
+          "\"Arial Black\"",
+          "Impact",
+          "\"Helvetica Neue\"",
+          "Arial",
+          "\"Amiga Pixel\"",
+          "\"MSX Pixel\"",
+          "\"Motiva Sans\"",
+          "-apple-system",
+          "Roboto"
+        ]
+      },
+      "responsive": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 844,
+        "horizontalOverflow": false,
+        "offscreenCount": 0,
+        "smallTargets": 0,
+        "clippedText": 0,
+        "interactiveCount": 29,
+        "hasViewportMeta": true
+      }
+    },
+    "desktop_errors": [],
+    "mobile_errors": []
+  },
+  "reference_drift": {
+    "desktop": {
+      "status": "layout_drift",
+      "difference_score": 68.6243,
+      "layout_score": 9.3297,
+      "color_score": 59.2946,
+      "layout_pixels": 95536,
+      "color_pixels": 607177
+    },
+    "mobile": {
+      "status": "layout_drift",
+      "difference_score": 79.7524,
+      "layout_score": 20.6763,
+      "color_score": 59.0761,
+      "layout_pixels": 68058,
+      "color_pixels": 194455
+    },
+    "before_after_similarity": 0.6051
+  },
+  "interactions": {
+    "desktop": {
+      "console": "steam",
+      "name": "Steam Desktop",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "Open the store",
+          "width": 56.1,
+          "height": 32,
+          "left": 1134.5,
+          "right": 1190.6
+        },
+        {
+          "label": "STORE\nVALVE",
+          "width": 240,
+          "height": 52,
+          "left": 266,
+          "right": 506
+        },
+        {
+          "label": "LIBRARY\nGAMES",
+          "width": 240,
+          "height": 52,
+          "left": 514,
+          "right": 754
+        },
+        {
+          "label": "COMMUNITY\nHUB",
+          "width": 240,
+          "height": 52,
+          "left": 762,
+          "right": 1002
+        },
+        {
+          "label": "SEARCH\nLIBRARY",
+          "width": 240,
+          "height": 52,
+          "left": 1010,
+          "right": 1250
+        },
+        {
+          "label": "Freeciv",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Wolfenstein 3D",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Doom",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Prince of Persia",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Dune II: The Building of a Dynasty",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "The Secret of Monkey Island",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Day of the Tentacle",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Duke Nukem 3D",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Warcraft II: Tides of Darkness",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Half-Life",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Counter-Strike 1.6",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Quake",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Quake II",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Quake III Arena",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Return to Castle Wolfenstein",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Command & Conquer: Red Alert 2",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Grand Theft Auto III",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "The Simpsons: Hit & Run",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Need for Speed: Most Wanted",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "LEGO Island",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Diablo",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Minecraft 1.8.8",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "Marble Blast Gold",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        },
+        {
+          "label": "The Binding of Isaac: Repentance+",
+          "width": 958,
+          "height": 40,
+          "left": 279,
+          "right": 1237
+        }
+      ],
+      "layout": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "STEAM · STORE",
+        "STEAM · LIBRARY",
+        "STEAM · COMMUNITY"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-21T00:43:27.459Z"
+    },
+    "mobile": {
+      "console": "steam",
+      "name": "Steam Desktop",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "checks": {
+        "homeMounted": true,
+        "honestState": true,
+        "buttonsLabelled": true,
+        "minTarget44": true,
+        "noOverflow": true,
+        "noOffscreen": true,
+        "noClippedText": true,
+        "pointerCommands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true,
+        "noErrors": true
+      },
+      "buttons": [
+        {
+          "label": "Open the store",
+          "width": 52.1,
+          "height": 44,
+          "left": 159.8,
+          "right": 211.8
+        },
+        {
+          "label": "STORE",
+          "width": 85.5,
+          "height": 48,
+          "left": 18,
+          "right": 103.5
+        },
+        {
+          "label": "LIBRARY",
+          "width": 85.5,
+          "height": 48,
+          "left": 107.5,
+          "right": 193
+        },
+        {
+          "label": "COMMUNITY",
+          "width": 85.5,
+          "height": 48,
+          "left": 197,
+          "right": 282.5
+        },
+        {
+          "label": "SEARCH",
+          "width": 85.5,
+          "height": 48,
+          "left": 286.5,
+          "right": 372
+        },
+        {
+          "label": "Freeciv",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Wolfenstein 3D",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Doom",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Prince of Persia",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Dune II: The Building of a Dynasty",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "The Secret of Monkey Island",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Day of the Tentacle",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Duke Nukem 3D",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Warcraft II: Tides of Darkness",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Half-Life",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Counter-Strike 1.6",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Quake",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Quake II",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Quake III Arena",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Return to Castle Wolfenstein",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Command & Conquer: Red Alert 2",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Grand Theft Auto III",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "The Simpsons: Hit & Run",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Need for Speed: Most Wanted",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "LEGO Island",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Diablo",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Minecraft 1.8.8",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "Marble Blast Gold",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        },
+        {
+          "label": "The Binding of Isaac: Repentance+",
+          "width": 334,
+          "height": 44,
+          "left": 28,
+          "right": 362
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false,
+        "clipped": []
+      },
+      "statuses": [
+        "STEAM · STORE",
+        "STEAM · LIBRARY",
+        "STEAM · COMMUNITY"
+      ],
+      "activeSequence": [
+        0,
+        1,
+        0
+      ],
+      "errors": [],
+      "failures": [],
+      "interactions": {
+        "commands": true,
+        "keyboardNavigation": true,
+        "confirmAction": true,
+        "searchOverlay": true,
+        "searchShowsEmpty": true,
+        "reducedMotion": true
+      },
+      "checked_at": "2026-12-21T00:43:33.820Z"
+    }
+  },
+  "targets": {
+    "aaa_at_least_8_5": true,
+    "authenticity_at_least_8_5": true,
+    "functional_fidelity_at_least_8_5": true,
+    "animation_at_least_8": true,
+    "lighting_at_least_8": true,
+    "material_at_least_8": true,
+    "zero_layout_overflow": true,
+    "zero_unusable_mobile_controls": true,
+    "zero_console_network_errors": true,
+    "interactions_ok": true
+  },
+  "ok": true,
+  "images": {
+    "before_desktop": "docs/console-aaa-transformation/steam/before-desktop.png",
+    "after_desktop": "docs/console-aaa-transformation/steam/after-desktop.png",
+    "before_mobile": "docs/console-aaa-transformation/steam/before-mobile.png",
+    "after_mobile": "docs/console-aaa-transformation/steam/after-mobile.png",
+    "comparison": "docs/console-aaa-transformation/steam/compare-reference-vs-after.png"
+  },
+  "changed_files": [
+    "apps/web/console-os/pc/steam/steam.js",
+    "apps/web/console-os/pc-homes-1.css",
+    "tests/console-transformation/consoles.js",
+    "tests/console-transformation/console.spec.js",
+    "tests/console-transformation/run-console.js",
+    "tests/console-transformation/playwright.config.js",
+    ".github/workflows/console-aaa-transformation.yml",
+    "docs/console-aaa-transformation/steam/REPORT.md",
+    "docs/console-aaa-transformation/steam/scores.json",
+    "docs/console-aaa-transformation/steam/before-desktop.png",
+    "docs/console-aaa-transformation/steam/after-desktop.png",
+    "docs/console-aaa-transformation/steam/before-mobile.png",
+    "docs/console-aaa-transformation/steam/after-mobile.png",
+    "docs/console-aaa-transformation/steam/compare-reference-vs-after.png",
+    "docs/console-aaa-transformation/steam/test-results/desktop.json",
+    "docs/console-aaa-transformation/steam/test-results/mobile.json"
+  ]
+}
