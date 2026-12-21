@@ -1,0 +1,51 @@
+name: gta sa fast runtime integration
+
+# GTA San Andreas in AIGAMERIA's Game Player through the OpenSA runtime.
+# No game files are committed and none are downloaded: the visitor supplies
+# their own folder, which OpenSA reads locally in the browser.
+on:
+  push:
+    branches: ['feat/gta-sa-fast-runtime-integration']
+    paths:
+      - 'apps/web/game-player/gta-sa-opensa.js'
+      - 'apps/web/game-player/runtime.js'
+      - 'tests/playability/gta-sa-opensa-runtime.test.mjs'
+      - '.github/workflows/gta-sa-fast-runtime-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gta-sa-fast-runtime-integration
+  cancel-in-progress: false
+jobs:
+  runtime:
+    name: OpenSA runtime wiring and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-fast-runtime-integration
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          mkdir -p docs/game-playability/gta-sa-fast-runtime
+          node --check apps/web/game-player/gta-sa-opensa.js
+          node --check apps/web/game-player/runtime.js
+          node --check tests/playability/gta-sa-opensa-runtime.test.mjs
+          echo 'the OpenSA runtime files parse' | tee docs/game-playability/gta-sa-fast-runtime/parse.log
+      - name: OpenSA runtime tests
+        run: |
+          set -euo pipefail
+          node --test tests/playability/gta-sa-opensa-runtime.test.mjs | tee docs/game-playability/gta-sa-fast-runtime/opensa-runtime-test.log
+      - name: Keep the test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-sa-fast-runtime-evidence
+          path: docs/game-playability/gta-sa-fast-runtime
+          if-no-files-found: warn
+          retention-days: 14

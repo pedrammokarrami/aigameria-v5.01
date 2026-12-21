@@ -17,6 +17,7 @@
 // verified that it really plays inside a frame of AIGAMERIA.
 
 import { innerStatus } from '../game-library/inner-verified.js';
+import { OPENSA, opensaRuntimeFor, rememberOpensaSession } from './gta-sa-opensa.js';
 
 const PLAYABLE = ['PLAYABLE', 'PARTIALLY_PLAYABLE'];const EMULATOR_TECH = /WebAssembly|Emscripten/i;
 const EMULATOR_ENGINE = /emulator|js-dos|dosbox|mame|recomp/i;
@@ -59,6 +60,8 @@ export function gameRuntime(game) {
   const port = (game && game.port) || ports[0] || null;
   const info = classifyPort(port);
   const launchUrl = String((game && game.launchUrl) || (port && (port.launchUrl || port.launch_url)) || '').trim();
+  const opensa = opensaRuntimeFor(game);
+  if (opensa) return opensa;
   const inner = innerStatus(game && game.id, launchUrl);
   if (inner.playable) {
     return {
@@ -197,6 +200,9 @@ export function openRuntime({ root, entry, game, onExit }) {
       '<div class="rt-body">' +
       '<iframe class="rt-frame" title="' + esc(game.title || game.id) + '" src="' + esc(info.launchUrl) + '" allow="' + FRAME_ALLOW + '" allowfullscreen referrerpolicy="no-referrer"></iframe>' +
       '<p class="rt-loading" data-rt-loading>Loading ' + esc(game.title || game.id) + '…</p>' +
+      (info.runtime === OPENSA.id
+        ? '<p class="rt-note" data-rt-opensa>' + esc(OPENSA.notice) + '</p>'
+        : '') +
       '<p class="rt-slow" data-rt-slow hidden>Still loading — if nothing appears, open it in a new tab' +
       (info.launchUrl ? ' (<a href="' + esc(info.launchUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(info.launchUrl) + '</a>)' : '') +
       '.</p>' +
@@ -241,6 +247,8 @@ export function openRuntime({ root, entry, game, onExit }) {
   root.hidden = false;
   root.dataset.kind = info.kind;
   root.dataset.framed = info.embeddable ? 'yes' : 'no';
+  root.dataset.runtime = info.runtime || '';
+  if (info.runtime === OPENSA.id && info.embeddable) rememberOpensaSession();
   root.querySelectorAll('[data-rt-exit]').forEach((button) => button.addEventListener('click', leave));
   root.querySelectorAll('[data-rt-full]').forEach((button) => button.addEventListener('click', fullscreen));
   root.querySelectorAll('[data-rt-pause]').forEach((button) => button.addEventListener('click', () => setPaused(!paused)));
@@ -273,5 +281,6 @@ export function openRuntime({ root, entry, game, onExit }) {
     kind: info.kind,
     label: info.label,
     launchUrl: info.launchUrl,
+    runtime: info.runtime || '',
   };
 }

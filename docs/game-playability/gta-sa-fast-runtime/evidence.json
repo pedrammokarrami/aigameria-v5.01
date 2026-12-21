@@ -1,0 +1,62 @@
+{
+  "mission": "GTA SAN ANDREAS — FAST-TRACK REAL RUNTIME INTEGRATION",
+  "at": "2026-12-21",
+  "status": "PARTIALLY_VERIFIED",
+  "runtime_chosen": {
+    "id": "opensa",
+    "name": "OpenSA",
+    "repo": "https://github.com/Avatarchik/opensa",
+    "license": "AGPL-3.0",
+    "stack": "TypeScript, three.js, Rapier, Vite",
+    "why": "a ready, real, from-scratch RenderWare-compatible game engine that runs GTA San Andreas in the browser; its dependencies installed and its Vite production build succeeded in FreeMilk, and its menu and local-folder gate rendered in the phone viewport with no script errors",
+    "projects_inspected_but_not_built": [
+      "LakoMoor/openSA (C++/librw) — not cloned or built",
+      "bssth/opensamp (C++) — not cloned or built",
+      "openmultiplayer/open.mp (server/network) — not a renderer",
+      "agrippa1994/SA-MP-WebSockets (network only) — not a renderer",
+      "in0finite/SanAndreasUnity (Unity WebGL) — no UNITY_LICENSE"
+    ]
+  },
+  "preview": {
+    "url": "https://opensa-ipqs--preview.freemilk.app",
+    "published_by": "publish_preview on the opensa repository (FreeMilk build with npm install and the package.json build script)",
+    "published": true
+  },
+  "browser_inspection": {
+    "viewport": "phone 430x932",
+    "page_rendered": true,
+    "menu": "OpenSA logo and wordmark rendered; RUN GOSTOWN PARADISE [WEB] and RUN SAN ANDREAS [LOCAL ONLY] menu items, GITHUB, BLOG, VIDEOS links and the disclaimer footer painted",
+    "local_only_gate": "RUN SAN ANDREAS [LOCAL ONLY] opens the local-folder gate: the disclaimer and the CHOOSE GAME FOLDER button rendered",
+    "folder_picker_tapped": false,
+    "script_errors": 0,
+    "canvas_created": false,
+    "gostown_failure": "after OK on the BEFORE YOU PLAY disclaimer the fetch demo fails: Error: manifest fetch failed: 404; the request went to /undefined/games/gostown-0.2.0/manifest.json because VITE_STATIC_URL is not set in this build",
+    "limitation": "no real world, player, vehicles, collision or audio was verified: the visitor's own GTA San Andreas folder was not supplied, and the browser was in background (static) mode"
+  },
+  "screenshots": {
+    "menu": "opensa-menu-phone.jpg",
+    "local_folder_gate": "opensa-folder-gate-phone.jpg",
+    "gostown_manifest_404": "opensa-gostown-manifest-404.jpg"
+  },
+  "integrated_in_aigameria": {
+    "files": [
+      "apps/web/game-player/gta-sa-opensa.js",
+      "apps/web/game-player/runtime.js"
+    ],
+    "behaviour": "gameRuntime() returns the OpenSA runtime for GTA San Andreas before the inner-runtime probe; Console TV frames the OpenSA build in its own frame, shows the folder hint, keeps Open in a new tab, Pause, Fullscreen and Back, and records the runtime that last ran in localStorage (aigameria.gta-sa.opensa.v1)"
+  },
+  "game_files": {
+    "committed": false,
+    "downloaded": false,
+    "synthetic_fixtures_counted_as_gameplay": false,
+    "needed": "the visitor's own legally owned GTA San Andreas folder, inside OpenSA via Choose game folder"
+  },
+  "remaining_blockers": [
+    "no legally owned GTA San Andreas files were supplied, so the real world, player spawn and movement, camera and touch controls and saving inside the world stay unverified",
+    "the fetch demo (GosTown Paradise) has no static archives hosted for this build: VITE_STATIC_URL is undefined, so its manifest URL becomes /undefined/games/gostown-0.2.0/manifest.json and 404s",
+    "the folder picker needs the File System Access API (Chromium and Chrome on Android); it was not exercised headlessly",
+    "no physical Android or iPhone device was tested",
+    "OpenSA is AGPL-3.0: AIGAMERIA frames its build rather than copying its code; a network service that runs a modified OpenSA must offer its source",
+    "no video was recorded"
+  ]
+}
