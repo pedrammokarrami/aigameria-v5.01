@@ -96,7 +96,7 @@ function rowSummary(row) {
     notes: row.notes || [],
     trace: row.trace || '',
     evidence: existingEvidence(row.evidence),
-    console_log: `docs/phase8.2/real-game-validation/${row.id}/${row.viewport}-console.log`,
+    console_log: `docs/phase8.2/real-game-validation/${row.id}/${row.viewport}-console.txt`,
     test_result: `docs/phase8.2/test-results/${row.id}-${row.viewport}.json`,
     duration_ms: row.duration_ms || 0,
   };

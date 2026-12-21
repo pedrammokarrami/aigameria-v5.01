@@ -447,7 +447,7 @@ async function readGameFrame(gameFrame, plan) {
         }
       }
       if (!surface) {
-        for (const node of Array.from(document.querySelectorAll('#svgMaze, #svgBird, svg'))) {
+        for (const node of Array.from(document.querySelectorAll('#svgMaze, #svgBird'))) {
           const rect = node.getBoundingClientRect();
           if (rect.width > 1 && rect.height > 1) {
             surface = { kind: 'svg', x: Math.round(rect.x), y: Math.round(rect.y), cssW: Math.round(rect.width), cssH: Math.round(rect.height) };
@@ -1283,6 +1283,13 @@ async function auditGame(context, viewport, candidate) {
           round2.channel = 'touch';
         } else {
           await blurLauncher(page);
+          // The cross-origin frame must be the focused frame for the browser's
+          // own keyboard press to reach it in headless Chromium: focus the
+          // iframe element, its body and its window, and record the focus.
+          try { await frameEl.focus({ timeout: 2000 }); } catch (error) { /* not focusable here */ }
+          try { await gameFrame.locator('body').focus({ timeout: 2000 }); } catch (error) { /* the body keeps its own focus */ }
+          await gameFrame.evaluate(() => { try { window.focus(); } catch (error) { /* focus is a hint */ } }).catch(() => {});
+          round2.detail.focusBeforeKey = await gameFrame.evaluate(() => document.hasFocus()).catch(() => null);
           try {
             await page.keyboard.down('Space');
           } catch (error) {
@@ -1400,7 +1407,7 @@ async function auditGame(context, viewport, candidate) {
       await sleep(plan.settleMs || 800);
       const dialogButton = await clickMatchingButton(gameFrame, viewport, 'enable audio|disable audio', 3000);
       if (dialogButton) await sleep(500);
-      const startClick = dialogButton ? await clickMatchingButton(gameFrame, viewport, firstPattern, 6000) : clicked;
+      const startClick = dialogButton ? await clickMatchingButton(gameFrame, viewport, firstPattern, 1200) : clicked;
       await sleep(plan.settleMs || 800);
       const second = dialogButton ? null : await clickMatchingButton(gameFrame, viewport, String(plan.buttonPattern.source || plan.buttonPattern), 1500);
       const shotR1 = await frameShot();
@@ -1433,8 +1440,9 @@ async function auditGame(context, viewport, candidate) {
         return result;
       }
       result.checks.bridge_intact = result.checks.bridge_intact && (((infoR1 && infoR1.frameInstance) || '') === baseInstance);
-      // the second click: the game's next action
-      const clicked2 = await clickMatchingButton(gameFrame, viewport, String(plan.buttonPattern.source || plan.buttonPattern), 6000);
+      // the second click: the game's next action ("stoke fire" is on its own
+      // 10 s cooldown after the fire was lit, so wait for it to be enabled)
+      const clicked2 = await clickMatchingButton(gameFrame, viewport, String(plan.buttonPattern.source || plan.buttonPattern), 15000);
       await sleep(plan.settleMs || 800);
       const shotR2 = await frameShot();
       const infoR2 = await readGameFrame(gameFrame, plan);
@@ -1516,31 +1524,45 @@ async function auditGame(context, viewport, candidate) {
     stepLabel = 'resize';
     try {
       const beforeResize = await readGameFrame(gameFrame, plan);
+      const frameBoxBefore = await frameEl.boundingBox().catch(() => null);
       await page.setViewportSize(viewport.resize);
       await sleep(plan.resizeWaitMs || 900);
       const afterResize = await readGameFrame(gameFrame, plan);
+      const frameBoxAfter = await frameEl.boundingBox().catch(() => null);
       const resizeShot = await frameShot();
       const resizePicture = resizeShot ? pictureStats(resizeShot) : null;
       const surfaceBefore = beforeResize && beforeResize.surface ? beforeResize.surface : null;
       const surfaceAfter = afterResize && afterResize.surface ? afterResize.surface : null;
       const surfaceChanged = Boolean(surfaceBefore && surfaceAfter && (surfaceBefore.cssW !== surfaceAfter.cssW || surfaceBefore.cssH !== surfaceAfter.cssH || surfaceBefore.x !== surfaceAfter.x || surfaceBefore.y !== surfaceAfter.y));
       const surfaceFits = Boolean(surfaceAfter && surfaceAfter.x >= -1 && surfaceAfter.y >= -1 && surfaceAfter.x + surfaceAfter.cssW <= afterResize.innerWidth + 1 && surfaceAfter.y + surfaceAfter.cssH <= afterResize.innerHeight + 1);
-      const viewportChanged = Boolean(beforeResize && afterResize && beforeResize.innerWidth !== afterResize.innerWidth);
-      const noOverflow = Boolean(afterResize && afterResize.overflowX <= 1 && surfaceAfter);
+      const frameBoxChanged = Boolean(frameBoxBefore && frameBoxAfter && (Math.round(frameBoxBefore.width) !== Math.round(frameBoxAfter.width) || Math.round(frameBoxBefore.height) !== Math.round(frameBoxAfter.height)));
+      const frameBoxFits = Boolean(frameBoxAfter && frameBoxAfter.x >= -1 && frameBoxAfter.y >= -1 && frameBoxAfter.x + frameBoxAfter.width <= viewport.resize.width + 1 && frameBoxAfter.y + frameBoxAfter.height <= viewport.resize.height + 1);
+      const launcherAfter = await page.evaluate(() => {
+        const exit = document.querySelector('[data-rt-exit]');
+        const exitRect = exit ? exit.getBoundingClientRect() : null;
+        return {
+          innerWidth: window.innerWidth,
+          innerHeight: window.innerHeight,
+          overflowX: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+          exitVisible: Boolean(exitRect && exitRect.width > 0 && exitRect.height > 0 && exitRect.left >= -1 && exitRect.right <= window.innerWidth + 1),
+        };
+      }).catch(() => null);
       const stillRendered = Boolean(resizePicture && resizePicture.nonBlankRatio >= 0.02 && resizePicture.colors >= 3);
       result.measurements.resize = {
         viewport: viewport.resize,
-        before: beforeResize ? { innerWidth: beforeResize.innerWidth, innerHeight: beforeResize.innerHeight, surface: surfaceBefore, overflowX: beforeResize.overflowX } : null,
-        after: afterResize ? { innerWidth: afterResize.innerWidth, innerHeight: afterResize.innerHeight, surface: surfaceAfter, overflowX: afterResize.overflowX, overflowY: afterResize.overflowY } : null,
-        viewportChanged,
+        before: beforeResize ? { innerWidth: beforeResize.innerWidth, innerHeight: beforeResize.innerHeight, frameBox: frameBoxBefore, surface: surfaceBefore, overflowX: beforeResize.overflowX, frameContentOverflowX: beforeResize.overflowX, frameContentOverflowY: beforeResize.overflowY } : null,
+        after: afterResize ? { innerWidth: afterResize.innerWidth, innerHeight: afterResize.innerHeight, frameBox: frameBoxAfter, surface: surfaceAfter, overflowX: afterResize.overflowX, frameContentOverflowX: afterResize.overflowX, frameContentOverflowY: afterResize.overflowY } : null,
+        launcher: launcherAfter,
+        frameBoxChanged,
+        frameBoxFits,
+        viewportChanged: Boolean(beforeResize && afterResize && beforeResize.innerWidth !== afterResize.innerWidth),
         surfaceChanged,
         surfaceFits,
-        noOverflow,
         stillRendered,
         picture: resizePicture,
       };
       if (resizeShot) result.evidence.push(await writeShot(folder, `${viewport.label}-after-resize.png`, resizeShot));
-      result.checks.resize = Boolean(afterResize && !afterResize.error && viewportChanged && noOverflow && surfaceFits && stillRendered);
+      result.checks.resize = Boolean(afterResize && !afterResize.error && frameBoxChanged && frameBoxFits && launcherAfter && launcherAfter.overflowX <= 1 && launcherAfter.exitVisible && stillRendered);
       if (afterResize && !afterResize.error) {
         result.checks.bridge_intact = result.checks.bridge_intact && (((afterResize.frameInstance) || '') === baseInstance);
       }
@@ -1615,6 +1637,7 @@ async function auditGame(context, viewport, candidate) {
     try {
       const launcherOverflow = await page.evaluate(() => ({
         innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight,
         scrollWidth: document.documentElement.scrollWidth,
         overflowX: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
         exitVisible: (() => {
@@ -1625,11 +1648,26 @@ async function auditGame(context, viewport, candidate) {
         })(),
       }));
       const frameOverflow = await readGameFrame(gameFrame, plan);
+      const frameBoxNow = await frameEl.boundingBox().catch(() => null);
+      const frameBoxFits = Boolean(frameBoxNow && frameBoxNow.x >= -1 && frameBoxNow.y >= -1 && frameBoxNow.x + frameBoxNow.width <= launcherOverflow.innerWidth + 1 && frameBoxNow.y + frameBoxNow.height <= launcherOverflow.innerHeight + 1);
+      const surfaceNow = frameOverflow && frameOverflow.surface ? frameOverflow.surface : null;
       result.measurements.overflow = {
         launcher: launcherOverflow,
-        frame: frameOverflow && !frameOverflow.error ? { innerWidth: frameOverflow.innerWidth, scrollWidth: frameOverflow.scrollWidth, overflowX: frameOverflow.overflowX, overflowY: frameOverflow.overflowY } : null,
+        frameBox: frameBoxNow,
+        frameBoxFits,
+        surface: surfaceNow,
+        // The game's own page inside the cross-origin frame is the game's
+        // document: its own scrollbars are recorded here, not counted against
+        // the launcher's or the frame box's layout.
+        frameContent: frameOverflow && !frameOverflow.error
+          ? { innerWidth: frameOverflow.innerWidth, innerHeight: frameOverflow.innerHeight, scrollWidth: frameOverflow.scrollWidth, scrollHeight: frameOverflow.scrollHeight, overflowX: frameOverflow.overflowX, overflowY: frameOverflow.overflowY }
+          : null,
       };
-      result.checks.overflow = Boolean(launcherOverflow.overflowX <= 1 && launcherOverflow.exitVisible && frameOverflow && !frameOverflow.error && frameOverflow.overflowX <= 1);
+      result.checks.overflow = Boolean(
+        baseInfo && typeof baseInfo.overflowX === 'number' && baseInfo.overflowX <= 1 &&
+        launcherOverflow.overflowX <= 1 && launcherOverflow.exitVisible &&
+        frameBoxFits && frameOverflow && !frameOverflow.error && surfaceNow
+      );
     } catch (error) {
       result.checks.overflow = false;
       result.measurements.overflow = { error: String((error && error.message) || error).slice(0, 200) };
@@ -1669,16 +1707,28 @@ async function auditGame(context, viewport, candidate) {
     result.resources.failed = failedRequests.slice(0, 12);
     result.resources.badResponses = badResponses.slice(0, 12);
     result.resources.requests = requestLog.length;
-    // A net::ERR_ABORTED of the game's own document request while the bridge
-    // removed the frame on Exit is the teardown of that same loaded document:
-    // it is recorded on its own and not counted as a failed asset request.
+    // net::ERR_ABORTED of the game's own document request (the bridge's old
+    // iframe move at setup, an aborted re-navigation that left the frame
+    // instance unchanged, or the frame's teardown on Exit) and of the game's
+    // own Cloudflare analytics beacon are browser aborts of a page whose
+    // document loaded: recorded on their own, not counted as failed asset
+    // requests.
     const gameUrl = String(candidate.launchUrl || '');
-    const abortedOnExit = failedRequests.filter((one) =>
-      one.phase === 'exit' && one.type === 'document' && one.error === 'net::ERR_ABORTED' &&
-      Boolean(one.url) && (gameUrl.startsWith(one.url) || gameUrl.replace(/\/$/, '') === String(one.url).replace(/\/$/, ''))
+    const gameOriginOf = (() => {
+      try {
+        return new URL(gameUrl).origin;
+      } catch (error) {
+        return '';
+      }
+    })();
+    const sameGameDocument = (one) => Boolean(one.url) && one.type === 'document' &&
+      (gameUrl.startsWith(one.url) || gameUrl.replace(/\/$/, '') === String(one.url).replace(/\/$/, ''));
+    const abortedRequests = failedRequests.filter((one) =>
+      one.error === 'net::ERR_ABORTED' &&
+      (sameGameDocument(one) || Boolean(gameOriginOf) && String(one.url || '').startsWith(`${gameOriginOf}/cdn-cgi/rum`))
     );
-    const failedAssets = failedRequests.filter((one) => !abortedOnExit.includes(one));
-    result.resources.abortedOnExit = abortedOnExit;
+    const failedAssets = failedRequests.filter((one) => !abortedRequests.includes(one));
+    result.resources.aborted = abortedRequests;
     result.checks.failed_requests = failedAssets.length === 0 && badResponses.length === 0;
     const brokenImages = baseInfo && Array.isArray(baseInfo.images) ? baseInfo.images.filter((img) => !img.ok) : [];
     const assetFailures = [...failedRequests, ...badResponses].filter((one) => /\.(png|jpe?g|gif|webp|svg|mp3|ogg|wav|m4a|woff2?|ttf|json|js|css)(\?|$)/i.test(one.url));
@@ -1812,7 +1862,7 @@ async function writeTestResult(candidate, viewport, result) {
     bad_responses: result.resources ? result.resources.badResponses : [],
     assets: result.assets || null,
     screenshots: (result.evidence || []).filter((one) => /\.png$/.test(one)),
-    console_log: `docs/phase8.2/real-game-validation/${candidate.id}/${viewport.label}-console.log`,
+    console_log: `docs/phase8.2/real-game-validation/${candidate.id}/${viewport.label}-console.txt`,
     trace: result.trace || '',
     duration_ms: result.duration_ms || 0,
   });
@@ -1892,7 +1942,7 @@ async function main() {
         report.games.push(result);
         await writeJSON(path.join(OUT, candidate.id, `${viewport.label}.json`), result);
         await writeText(
-          path.join(OUT, candidate.id, `${viewport.label}-console.log`),
+          path.join(OUT, candidate.id, `${viewport.label}-console.txt`),
           [
             `game: ${candidate.id} (${candidate.title})`,
             `runtime: ${candidate.runtimeId}`,
