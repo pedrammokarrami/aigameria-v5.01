@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.phase8.game-playability/1",
   "phase": 8,
-  "generated_at": "2026-12-21T10:50:17.113Z",
-  "commit": "b466fbbd2a05494d7feebf00a6c89a75036b2d9a",
-  "run_id": "50782990400",
+  "generated_at": "2026-12-21T11:02:14.577Z",
+  "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+  "run_id": "50784991106",
   "upstream": {
     "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
     "branch": "runtime/universal-gaming-v4",
@@ -12,8 +12,32 @@
   },
   "audit": {
     "file": "docs/phase8/real-game-validation/audit.json",
-    "present": false,
-    "note": "the Phase 8 browser run did not write its audit"
+    "present": true,
+    "run_id": "50784991106",
+    "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+    "generated_at": "2026-12-21T10:56:47.240Z",
+    "browser": "Chromium 161.0.8219.4",
+    "duration_ms": 216162,
+    "summary": {
+      "rows": 14,
+      "counts": {
+        "PASS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 14,
+        "NOT_PLAYABLE": 0
+      },
+      "combined": {
+        "a-dark-room": "BLOCKED",
+        "chrome-dino": "BLOCKED",
+        "sapper-wasm4": "BLOCKED",
+        "formula-1-wasm4": "BLOCKED",
+        "clumsy-bird": "BLOCKED",
+        "blockly-games-maze": "BLOCKED",
+        "hextris": "BLOCKED"
+      },
+      "passedRuntimeFamilies": []
+    },
+    "fatal": ""
   },
   "counts": {
     "total": 16,
@@ -24,7 +48,7 @@
     "NOT_PLAYABLE": 9
   },
   "passedRuntimeFamilies": [],
-  "overall": "BLOCKED",
+  "overall": "PARTIAL",
   "phase7VerifiedInAigameria": [
     "chrome-dino",
     "battle-city",
@@ -34,7 +58,7 @@
     "file": "docs/phase8/regression/regression-summary.json",
     "consoles_ok": true,
     "phase7_regression_ok": true,
-    "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50782990400"
+    "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50784991106"
   },
   "games": [
     {
@@ -57,10 +81,10 @@
       "verification": {
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -75,19 +99,138 @@
       "tested": true,
       "control": false,
       "status": "BLOCKED",
-      "reason": "The Phase 8 browser run did not write its audit.",
-      "evidence": [],
+      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "evidence": [
+        "docs/phase8/real-game-validation/a-dark-room/desktop-launcher.png",
+        "docs/phase8/real-game-validation/a-dark-room/mobile-launcher.png"
+      ],
       "viewports": {
-        "desktop": null,
-        "mobile": null
+        "desktop": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "duration_ms": 15703,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": true,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": true,
+            "audio_observed": false,
+            "save_expected": true,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/a-dark-room/desktop-launcher.png"
+          ]
+        },
+        "mobile": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "duration_ms": 15439,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": true,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": true,
+            "audio_observed": false,
+            "save_expected": true,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/a-dark-room/mobile-launcher.png"
+          ]
+        }
       },
       "verification": {
         "status": "BLOCKED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -102,19 +245,138 @@
       "tested": true,
       "control": false,
       "status": "BLOCKED",
-      "reason": "The Phase 8 browser run did not write its audit.",
-      "evidence": [],
+      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "evidence": [
+        "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png",
+        "docs/phase8/real-game-validation/chrome-dino/mobile-launcher.png"
+      ],
       "viewports": {
-        "desktop": null,
-        "mobile": null
+        "desktop": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "duration_ms": 15346,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": false,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": false,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png"
+          ]
+        },
+        "mobile": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "duration_ms": 15478,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": false,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": false,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/chrome-dino/mobile-launcher.png"
+          ]
+        }
       },
       "verification": {
         "status": "BLOCKED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -129,19 +391,138 @@
       "tested": true,
       "control": false,
       "status": "BLOCKED",
-      "reason": "The Phase 8 browser run did not write its audit.",
-      "evidence": [],
+      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "evidence": [
+        "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png"
+      ],
       "viewports": {
-        "desktop": null,
-        "mobile": null
+        "desktop": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "duration_ms": 15314,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": false,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": false,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png"
+          ]
+        },
+        "mobile": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "duration_ms": 15426,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": false,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": false,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png"
+          ]
+        }
       },
       "verification": {
         "status": "BLOCKED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -156,19 +537,138 @@
       "tested": true,
       "control": false,
       "status": "BLOCKED",
-      "reason": "The Phase 8 browser run did not write its audit.",
-      "evidence": [],
+      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "evidence": [
+        "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
+        "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png"
+      ],
       "viewports": {
-        "desktop": null,
-        "mobile": null
+        "desktop": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "duration_ms": 15314,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": false,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": false,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png"
+          ]
+        },
+        "mobile": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "duration_ms": 15415,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": false,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": false,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png"
+          ]
+        }
       },
       "verification": {
         "status": "BLOCKED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -183,19 +683,138 @@
       "tested": true,
       "control": false,
       "status": "BLOCKED",
-      "reason": "The Phase 8 browser run did not write its audit.",
-      "evidence": [],
+      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "evidence": [
+        "docs/phase8/real-game-validation/clumsy-bird/desktop-launcher.png",
+        "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png"
+      ],
       "viewports": {
-        "desktop": null,
-        "mobile": null
+        "desktop": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "duration_ms": 15344,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": true,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": true,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/clumsy-bird/desktop-launcher.png"
+          ]
+        },
+        "mobile": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "duration_ms": 15412,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": true,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": true,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png"
+          ]
+        }
       },
       "verification": {
         "status": "BLOCKED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -210,19 +829,138 @@
       "tested": true,
       "control": false,
       "status": "BLOCKED",
-      "reason": "The Phase 8 browser run did not write its audit.",
-      "evidence": [],
+      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "evidence": [
+        "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png",
+        "docs/phase8/real-game-validation/blockly-games-maze/mobile-launcher.png"
+      ],
       "viewports": {
-        "desktop": null,
-        "mobile": null
+        "desktop": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "duration_ms": 15312,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": false,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": false,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png"
+          ]
+        },
+        "mobile": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "duration_ms": 15414,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": false,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": false,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/blockly-games-maze/mobile-launcher.png"
+          ]
+        }
       },
       "verification": {
         "status": "BLOCKED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -237,19 +975,138 @@
       "tested": true,
       "control": true,
       "status": "BLOCKED",
-      "reason": "The Phase 8 browser run did not write its audit.",
-      "evidence": [],
+      "reason": "desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+      "evidence": [
+        "docs/phase8/real-game-validation/hextris/desktop-launcher.png",
+        "docs/phase8/real-game-validation/hextris/mobile-launcher.png"
+      ],
       "viewports": {
-        "desktop": null,
-        "mobile": null
+        "desktop": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "duration_ms": 15330,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": false,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": false,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/hextris/desktop-launcher.png"
+          ]
+        },
+        "mobile": {
+          "status": "BLOCKED",
+          "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "duration_ms": 15412,
+          "frame_url": "",
+          "rendered": false,
+          "input_effect": false,
+          "progression_observed": false,
+          "motion": false,
+          "audio": {
+            "expected": false,
+            "observed": false,
+            "measurement": null
+          },
+          "save": null,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+          },
+          "exit_returned_to_console_tv": false,
+          "frame": null,
+          "checks": {
+            "launcher_ready": true,
+            "manifest_integrity": "PASS",
+            "upstream": "PASS",
+            "frame_mounted": false,
+            "frame_loaded": false,
+            "rendered_picture": false,
+            "input_effect": false,
+            "progression_observed": false,
+            "motion": false,
+            "audio_expected": false,
+            "audio_observed": false,
+            "save_expected": false,
+            "save_measured": false,
+            "save_persisted": null,
+            "exit_returned_to_console_tv": false
+          },
+          "measurements": {
+            "picture": null,
+            "idle": null,
+            "round1": null,
+            "round2": null,
+            "motion": null
+          },
+          "bridge": null,
+          "bridge_audio": null,
+          "errors": [
+            "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+          ],
+          "evidence": [
+            "docs/phase8/real-game-validation/hextris/mobile-launcher.png"
+          ]
+        }
       },
       "verification": {
         "status": "BLOCKED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Only the measured desktop and mobile rows from the Phase 8 browser audit decide this status."
       }
     },
@@ -273,10 +1130,10 @@
       "verification": {
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -300,10 +1157,10 @@
       "verification": {
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -327,10 +1184,10 @@
       "verification": {
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -354,10 +1211,10 @@
       "verification": {
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -381,10 +1238,10 @@
       "verification": {
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -408,10 +1265,10 @@
       "verification": {
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -435,10 +1292,10 @@
       "verification": {
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     },
@@ -462,10 +1319,10 @@
       "verification": {
         "status": "NOT_TESTED",
         "audit_file": "docs/phase8/real-game-validation/audit.json",
-        "audit_present": false,
-        "run_id": "",
-        "commit": "",
-        "measured_at": "",
+        "audit_present": true,
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "measured_at": "2026-12-21T10:56:47.240Z",
         "note": "Not opened in the Phase 8 browser run; no playable claim is made."
       }
     }
