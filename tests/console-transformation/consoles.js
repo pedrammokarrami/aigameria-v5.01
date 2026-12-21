@@ -100,7 +100,7 @@ module.exports = {
     buttonSelector: '.stm-menu-btn',
     statusSelector: '.stm-status',
     cursorSelector: '.stm-cursor',
-    expectedTexts: ['STEAM', 'LIBRARY', 'NO GAMES IN YOUR LIBRARY YET'],
+    expectedTexts: ['STEAM', 'LIBRARY', 'GAMES IN THE ARCHIVE'],
     emptyToast: 'NO GAMES IN YOUR LIBRARY YET',
   },
   gbc: {

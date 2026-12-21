@@ -1,6 +1,6 @@
 // Steam Desktop environment: the 2003 charcoal-blue client — top Store,
-// Library and Community navigation, a left library sidebar and a wide
-// library area that honestly has no games in the archive yet.
+// Library and Community navigation, a left library sidebar and the wide
+// library area that lists the archive's games for this console.
 
 import { coverFor } from '../../../game-library/cover-art.js';
 import { esc } from '../../../console-themes/console-kit.js';
@@ -22,9 +22,11 @@ const SEARCH_INDEX = 3;
 
 export function mountSteam({ root, entry, games, onLaunch, onExit }) {
   const covers = new Map(games.map((game) => [game.id, coverFor(game, entry)]));
+  const count = games.length;
+  const gameWord = count === 1 ? 'GAME' : 'GAMES';
   const gameRows = games
     .map(
-      (game, i) => `<li><button class="stm-row stm-game" type="button" data-index="${i}" aria-label="${esc(game.title || game.id)}"><span class="stm-row-icon">${ICON_LIBRARY}</span><span class="stm-row-name">${esc(String(game.title || game.id).toUpperCase().slice(0, 22))}</span><span class="stm-row-ext">READY</span></button></li>`
+      (game, i) => `<li><button class="stm-row stm-game" type="button" data-index="${i}" aria-label="${esc(game.title || game.id)}"><span class="stm-row-icon">${ICON_LIBRARY}</span><span class="stm-row-name">${esc(String(game.title || game.id).toUpperCase().slice(0, 22))}</span><span class="stm-row-ext">PC</span></button></li>`
     )
     .join('');
   const listRows =
@@ -43,13 +45,13 @@ export function mountSteam({ root, entry, games, onLaunch, onExit }) {
           </header>
           <div class="stm-body">
             <aside class="stm-menu" aria-label="Steam library sidebar">
-              <div class="stm-menu-head"><span class="stm-menu-title">LIBRARY</span><span class="stm-menu-count">0 GAMES</span></div>
+              <div class="stm-menu-head"><span class="stm-menu-title">LIBRARY</span><span class="stm-menu-count">${count} ${gameWord}</span></div>
               <div class="stm-side-list" role="group" aria-label="Steam library filters">
-                <span class="stm-side-row">ALL GAMES <b>0</b></span>
+                <span class="stm-side-row">ALL GAMES <b>${count}</b></span>
                 <span class="stm-side-row">READY TO PLAY <b>0</b></span>
                 <span class="stm-side-row">SOUNDTRACKS <b>0</b></span>
               </div>
-              <div class="stm-cyan-panel"><span class="stm-cyan-title">CYAN ACCENT</span><span class="stm-cyan-note">0 GAMES \u00b7 0 READY \u00b7 0 FAVOURITES</span></div>
+              <div class="stm-cyan-panel"><span class="stm-cyan-title">CYAN ACCENT</span><span class="stm-cyan-note">${count} ${gameWord} IN THE ARCHIVE</span></div>
               <div class="stm-menu-foot"><span class="stm-fine">CHARCOAL-BLUE CLIENT \u00b7 2003</span></div>
             </aside>
             <main class="stm-main">
@@ -57,9 +59,9 @@ export function mountSteam({ root, entry, games, onLaunch, onExit }) {
                 ${COMMANDS.map((command, i) => `<button class="stm-menu-btn stm-top-btn${i === 0 ? ' is-on' : ''}${i === SEARCH_INDEX ? ' env-search' : ''}" type="button" data-menu="${i}"${i === SEARCH_INDEX ? ' data-kit="search"' : ''} aria-pressed="${i === 0 ? 'true' : 'false'}">${command.icon}<span class="stm-menu-copy"><strong>${esc(command.title)}</strong><em>${esc(command.hint)}</em></span></button>`).join('')}
               </nav>
               <section class="stm-library" aria-label="Steam library">
-                <div class="stm-library-head"><span class="stm-library-title">LIBRARY</span><span class="stm-library-sort">ALL GAMES \u00b7 0</span></div>
+                <div class="stm-library-head"><span class="stm-library-title">LIBRARY</span><span class="stm-library-sort">ALL GAMES \u00b7 ${count}</span></div>
                 <ul class="stm-list" role="list" aria-label="Steam game list">${listRows}</ul>
-                <div class="stm-library-foot"><span class="stm-library-note">STORE \u00b7 LIBRARY \u00b7 COMMUNITY</span><span class="stm-library-count">0 GAMES</span></div>
+                <div class="stm-library-foot"><span class="stm-library-note">STORE \u00b7 LIBRARY \u00b7 COMMUNITY</span><span class="stm-library-count">${count} ${gameWord}<span class="stm-cursor" aria-hidden="true"></span></span></div>
               </section>
             </main>
           </div>

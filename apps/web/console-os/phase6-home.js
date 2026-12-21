@@ -73,7 +73,7 @@ export function wireConsoleHome({
       kit.openSearch();
       return;
     }
-    zone = games.length && which === 0 ? 'games' : 'menu';
+    zone = 'menu';
     apply();
     updateStatus();
     if (focus) focusActive();
