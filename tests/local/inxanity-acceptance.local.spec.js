@@ -98,6 +98,24 @@ async function openPs2Game(page, title) {
   };
 }
 
+// Opens a game directly in the PSP's own interface: its Game column holds the
+// game; a click on the selected item opens its details, an unselected one is
+// selected first and opened with the second click.
+async function openPspGame(page, title) {
+  await openConsole(page, 'sony', 'psp');
+  const tile = page
+    .locator('#tvOs .psp-item--game')
+    .filter({ has: page.locator('strong', { hasText: exactText(title) }) })
+    .first();
+  await expect(tile).toBeVisible({ timeout: 30_000 });
+  await openTileDetails(page, tile, '.psp-details');
+  return {
+    kind: 'psp',
+    details: page.locator('.psp-details'),
+    play: page.locator('.psp-details [data-act="play"]'),
+  };
+}
+
 // Opens a game directly in Steam's own PC interface (the shared console kit):
 // its library row holds the game; the selected row opens its details and an
 // unselected row is selected first.
@@ -317,12 +335,12 @@ test('every INXANITY game is in Console TV and every probed playable game embeds
   expect(errors, 'no page error').toEqual([]);
 });
 
-test('Console TV plays PES 6 inside the PS2 and returns to the console', async ({ page }) => {
+test('Console TV plays PES 6 inside the PSP and returns to the console', async ({ page }) => {
   test.setTimeout(180_000);
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
-  const detail = await openPs2Game(page, 'PES 6');
-  expect(detail.kind, 'PES 6 opens the PS2 interface').toBe('ps2');
+  const detail = await openPspGame(page, 'PES 6');
+  expect(detail.kind, 'PES 6 opens the PSP interface').toBe('psp');
   await expect(detail.details).toContainText('Playable in the browser');
   await expect(detail.play).toHaveText('Play');
   await detail.play.click();
