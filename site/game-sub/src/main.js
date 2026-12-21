@@ -47,7 +47,7 @@ import {
 import { displaySupport, imageSupport } from './subtitle/capture.js';
 import { describeCapabilities } from './subtitle/capabilities.js';
 import { mountLive, mountDisplay, TEXT_LANGUAGES } from './subtitle/panel.js';
-import { createAmbient } from './sound.js';
+import { createMusic } from './sound.js';
 
 const KEY = 'petrosub.v3';
 const LEGACY_KEY = 'petrosub.v2';
@@ -69,6 +69,21 @@ const HINT = {
   subtitle: 'hintSubtitle',
   voice: 'hintVoice'
 };
+/** The Max Payne 1 style main menu: seven items, every one a real door. */
+const MENU = [
+  { action: 'start', key: 'menuStart', note: 'menuNoteStart' },
+  { action: 'share', key: 'menuShare', note: 'menuNoteShare' },
+  { action: 'shot', key: 'menuShot', note: 'menuNoteShot' },
+  { action: 'type', key: 'menuType', note: 'menuNoteType' },
+  { action: 'history', key: 'menuHistory', note: 'menuNoteHistory' },
+  { action: 'options', key: 'menuOptions', note: 'menuNoteOptions' },
+  { action: 'exit', key: 'menuExit', note: 'menuNoteExit' }
+];
+const OPTIONS_MENU = [
+  { action: 'display', key: 'optionsDisplay', note: 'optionsNoteDisplay' },
+  { action: 'settings', key: 'optionsSettings', note: 'optionsNoteSettings' },
+  { action: 'menu', key: 'optionsBack', note: 'optionsNoteBack' }
+];
 const OCR_KEY = {
   eng: 'ocrEng',
   jpn: 'ocrJpn',
@@ -93,7 +108,7 @@ const PREF_DEFAULTS = {
   size: 'm',
   game: '',
   volume: 0.5,
-  sound: false
+  sound: true
 };
 /* The games the server's own archive holds; filled by loadGameList(), never
    written in this file. `ready` is false until the server has answered. */
@@ -184,13 +199,14 @@ if (stored) {
 }
 
 const ui = {
-  stage: 'language',
+  stage: 'menu',
   query: '',
   run: 0,
   ending: false,
-  focus: null
+  focus: null,
+  pending: null
 };
-const ambient = createAmbient();
+const music = createMusic();
 let live = null;
 
 function persist() {
@@ -297,6 +313,8 @@ function optionsHtml(stage) {
 }
 
 function stageHtml(stage) {
+  if (stage === 'menu') return menuHtml();
+  if (stage === 'options') return optionsMenuHtml();
   if (stage === 'ready') return readyHtml();
   const index = QUESTIONS.indexOf(stage) + 1;
   const search =
@@ -307,7 +325,7 @@ function stageHtml(stage) {
     stage === 'language' ? `${t('hintLanguage')} ${t('languageNote')}` : t(HINT[stage]);
   const back =
     stage === 'language'
-      ? ''
+      ? `<button type="button" id="stage-menu" class="btn ghost">${esc(t('mainMenu'))}</button>`
       : `<button type="button" id="stage-back" class="btn ghost">${esc(t('back'))}</button>`;
   const ahead = valueOf(stage, state.setup)
     ? `<button type="button" id="stage-continue" class="btn primary">${esc(t('continue'))}</button>`
@@ -367,6 +385,10 @@ function readyHtml() {
 }
 
 function paintRail() {
+  if (!QUESTIONS.includes(ui.stage) && ui.stage !== 'ready') {
+    $('stage-rail').innerHTML = '';
+    return;
+  }
   const done = answered(state.setup, env());
   const current = QUESTIONS.indexOf(ui.stage);
   $('stage-rail').innerHTML = QUESTIONS.map(
@@ -379,9 +401,110 @@ function paintRail() {
 
 function paintSound() {
   const on = state.prefs.sound;
-  $('sound').setAttribute('aria-pressed', on ? 'true' : 'false');
-  $('sound').setAttribute('aria-label', t(on ? 'soundOn' : 'soundOff'));
-  $('sound').querySelector('.icon').innerHTML = ICONS[on ? 'sound' : 'mute'];
+  const button = $('sound');
+  if (!button) return;
+  button.setAttribute('aria-pressed', on ? 'true' : 'false');
+  button.setAttribute('aria-label', t(on ? 'soundOn' : 'soundOff'));
+  button.querySelector('.icon').innerHTML = ICONS[on ? 'sound' : 'mute'];
+  const name = button.querySelector('.music-name');
+  if (name) name.textContent = t(on ? 'soundOn' : 'soundOff');
+  const volume = $('volume');
+  if (volume && Number(volume.value) !== state.prefs.volume) volume.value = String(state.prefs.volume);
+}
+
+/** One menu item is selected at a time: hover, focus and the arrow keys. */
+function selectMenuItem(item, { cue = true } = {}) {
+  const menu = item && item.closest ? item.closest('.menu') : null;
+  if (!menu) return;
+  const items = Array.from(menu.querySelectorAll('.menu-item'));
+  const changed = !item.classList.contains('is-selected');
+  items.forEach((one) => {
+    const on = one === item;
+    one.classList.toggle('is-selected', on);
+    one.setAttribute('aria-current', on ? 'true' : 'false');
+  });
+  const note = $('menu-note');
+  if (note) note.textContent = t(item.dataset.noteKey || '');
+  if (changed && cue) music.cue('move');
+}
+
+function menuButton(item) {
+  return `<button type="button" class="menu-item" role="menuitem" data-action="${item.action}" data-note-key="${item.note}">${esc(t(item.key))}</button>`;
+}
+
+function menuHtml() {
+  const first = MENU[0];
+  return `<div class="menu-screen">
+      <nav class="menu" id="menu" role="menu" aria-label="PETROSUB">
+        ${MENU.map((item, index) => menuButton(item).replace('class="menu-item"', index === 0 ? 'class="menu-item is-selected" aria-current="true"' : 'class="menu-item"')).join('\n        ')}
+      </nav>
+      <p class="menu-note" id="menu-note" aria-live="polite">${esc(t(first.note))}</p>
+    </div>`;
+}
+
+function optionsMenuHtml() {
+  return `<div class="menu-screen">
+      <nav class="menu" id="options-menu" role="menu" aria-label="${esc(t('menuOptions'))}">
+        ${OPTIONS_MENU.map((item) => menuButton(item)).join('\n        ')}
+      </nav>
+      <p class="menu-note" id="menu-note" aria-live="polite">${esc(t('optionsNoteBack'))}</p>
+    </div>`;
+}
+
+/** Every menu item is a real door: nothing here is decoration. */
+function menuAction(action) {
+  if (action === 'start') {
+    music.cue('select');
+    if (isReady(state.setup, env())) {
+      ui.pending = null;
+      startLive();
+    } else {
+      ui.pending = null;
+      go(resumeStage());
+    }
+    return;
+  }
+  if (action === 'share' || action === 'shot' || action === 'history' || action === 'display') {
+    music.cue('select');
+    if (!isReady(state.setup, env())) {
+      ui.pending = action;
+      go(resumeStage());
+      return;
+    }
+    ui.pending = null;
+    startLive(action);
+    return;
+  }
+  if (action === 'type') {
+    music.cue('select');
+    if (!isReady(state.setup, env())) {
+      ui.pending = 'type';
+      go(resumeStage());
+      return;
+    }
+    ui.pending = null;
+    startLive('type');
+    return;
+  }
+  if (action === 'options') {
+    music.cue('select');
+    go('options');
+    return;
+  }
+  if (action === 'settings') {
+    music.cue('select');
+    openSettings();
+    return;
+  }
+  if (action === 'menu') {
+    music.cue('back');
+    go('menu');
+    return;
+  }
+  if (action === 'exit') {
+    music.cue('back');
+    window.location.href = '/';
+  }
 }
 
 function applyLogos(root = document) {
@@ -393,6 +516,8 @@ function applyLogos(root = document) {
 function paint() {
   const root = $('stage');
   setLang(state.setup.lang);
+  const wizard = QUESTIONS.includes(ui.stage) || ui.stage === 'ready';
+  document.body.dataset.screen = wizard ? 'setup' : ui.stage;
   root.dataset.anim = 'in';
   root.innerHTML = stageHtml(ui.stage);
   document.documentElement.lang = state.setup.lang;
@@ -405,8 +530,9 @@ function paint() {
 
 /** One stage leaves upward, the next arrives from below; reduced motion skips it. */
 function go(stage) {
-  if (stage !== 'ready' && !QUESTIONS.includes(stage)) return;
-  if (stage === ui.stage && stage !== 'ready') {
+  if (!['menu', 'options', 'ready'].includes(stage) && !QUESTIONS.includes(stage)) return;
+  if (stage === 'menu') ui.pending = null;
+  if (stage === ui.stage && !['menu', 'ready'].includes(stage)) {
     paint();
     return;
   }
@@ -469,8 +595,7 @@ function resumeStage() {
 
 /* ---------- live ---------- */
 
-function startLive() {
-  ambient.stop();
+function startLive(action = null) {
   $('app').hidden = true;
   $('live').hidden = false;
   document.body.classList.add('live-open');
@@ -495,6 +620,16 @@ function startLive() {
     onSettings: () => openSettings(),
     onExit: () => endLive()
   });
+  // The menu's own door: the live screen opens first, then the panel it asked
+  // for opens from this same gesture (a browser requires one for capture).
+  const handle = live;
+  if (handle && ['share', 'shot', 'history', 'display', 'type'].includes(action)) {
+    if (action === 'share' && typeof handle.startShare === 'function') handle.startShare();
+    if (action === 'shot' && typeof handle.pickShot === 'function') handle.pickShot();
+    if (action === 'history' && typeof handle.openHistory === 'function') handle.openHistory();
+    if (action === 'display' && typeof handle.openDisplay === 'function') handle.openDisplay();
+    if (action === 'type' && typeof handle.openTyped === 'function') handle.openTyped();
+  }
 }
 
 function endLive() {
@@ -507,9 +642,8 @@ function endLive() {
   $('app').hidden = false;
   document.body.classList.remove('live-open');
   ui.ending = false;
-  // The live screen was started from "You're ready.", so it goes back there.
-  go('ready');
-  if (state.prefs.sound) ambient.start(ambient.volume());
+  // The live screen goes back to the main menu; the music never stops for it.
+  go('menu');
 }
 
 /* ---------- the sheet: settings ---------- */
@@ -660,16 +794,18 @@ function openSettings() {
         state.setup = normalizeSetup({ target: 'fa' }, env());
         state.prefs = { ...PREF_DEFAULTS };
         setLang(state.setup.lang);
-        ambient.stop();
+        music.stop();
         if (live) live.stop();
         sheet.close();
-        go('language');
+        go('menu');
         say(t('setCleared'));
+        if (state.prefs.sound) music.start(state.prefs.volume);
       });
       root.querySelector('[data-set="volume"]')?.addEventListener('input', (event) => {
         state.prefs.volume = Number(event.target.value) || 0;
         persist();
-        ambient.setVolume(state.prefs.volume);
+        music.setVolume(state.prefs.volume);
+        paintSound();
       });
     }
   });
