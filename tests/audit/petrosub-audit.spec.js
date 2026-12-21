@@ -184,6 +184,7 @@ test('architecture, endpoints, external origins and the live page', async ({ pag
 test('settings and data: real values persist across reload and clear removes them', async ({ page }) => {
   test.setTimeout(120_000);
   const problems = watch(page);
+  await stored(page);
   await openPage(page, PAGE);
 
   await page.locator('[data-action="options"]').click();
