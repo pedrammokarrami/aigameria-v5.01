@@ -108,6 +108,53 @@ async function typeLine(page, text = 'Reload before the wave hits.') {
 }
 
 test.describe('the Game Sub page, live', () => {
+  test('the first question lists every language of the world and translates its words', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const problems = watch(page);
+    const log = record(page);
+    await openPage(page, PAGE);
+    await expect(page.locator('#stage-title')).toHaveText('Choose your language');
+
+    const options = page.locator('[data-choice^="language:"]');
+    expect(await options.count(), 'every language of the world is listed').toBeGreaterThanOrEqual(
+      180
+    );
+
+    await page.locator('#stage-search').fill('日本語');
+    await expect(page.locator('[data-choice^="language:"]')).toHaveCount(1);
+    await expect(page.locator('[data-choice="language:ja"] .name')).toHaveText('日本語');
+
+    const answered = page.waitForResponse(
+      (response) =>
+        response.url().includes('/aigameria-ai/api/v1/translate/strings') &&
+        response.request().method() === 'POST',
+      { timeout: 150_000 }
+    );
+    await page.locator('[data-choice="language:ja"]').click();
+    const response = await answered;
+    expect(response.status(), 'the backend translates the interface words').toBe(200);
+    const body = await response.json();
+    expect(body.ok).toBe(true);
+    const sent = response.request().postDataJSON();
+    expect(sent.target).toBe('ja');
+    expect(
+      body.translations.length,
+      'one word for every interface string'
+    ).toBe(sent.strings.length);
+
+    // The next question's title is the backend's own Japanese word for it.
+    const index = sent.strings.indexOf('Where do you play?');
+    expect(index, 'the English table holds the next question').toBeGreaterThan(-1);
+    await expect(page.locator('#stage-title')).toHaveText(body.translations[index]);
+    await expect(page.locator('#stage-hint')).not.toHaveText(
+      'Translating the application words…'
+    );
+    assertClean(problems);
+    expect(log.publicTranslators, 'no public translation site is called').toEqual([]);
+  });
+
   test('the hub Game Sub room opens Aigameria\'s own page at /game-sub/', async ({ page }) => {
     const problems = watch(page);
     await openPage(page, '/');

@@ -59,6 +59,8 @@ jobs:
           echo "every Game Sub module parses: $checked files"
       - name: The Game Sub game list is read, never hard-coded
         run: node --test tests/game-sub-data.test.mjs
+      - name: Every language of the world is listed and spoken
+        run: node --test tests/game-sub-languages.test.mjs
       - name: No hard-coded game list or public translation site is left
         run: |
           set -euo pipefail

@@ -109,10 +109,54 @@ def test_the_bridge_answers_when_the_keyless_chain_fails(monkeypatch) -> None:
     assert len(router.calls) == 1
 
 
+class FakeStringsRouter:
+    """The bridge pool answering each chunk with one JSON array of strings."""
+
+    def __init__(self, answers) -> None:
+        self.answers = list(answers)
+        self.calls = []
+
+    async def chat(self, messages, **kwargs):
+        self.calls.append(messages)
+        return self.answers.pop(0)
+
+
+def test_interface_words_are_translated_in_order(monkeypatch) -> None:
+    monkeypatch.setattr(translator, "mask_terms", lambda text: (text, {}))
+    monkeypatch.setattr(translator, "unmask_terms", lambda text, mapping: text)
+    router = FakeStringsRouter(['["سلام", "جهان"]'])
+    result = asyncio.run(translator.translate_strings(["Hello", "World"], "fa", router))
+    assert result == ["سلام", "جهان"]
+    assert len(router.calls) == 1
+    prompt = router.calls[0][1]["content"]
+    assert "Target language: Persian (Farsi)" in prompt
+    assert '["Hello", "World"]' in prompt
+
+
+def test_interface_words_in_english_ask_nothing() -> None:
+    router = FakeStringsRouter([])
+    result = asyncio.run(translator.translate_strings(["Hello"], "en", router))
+    assert result == ["Hello"]
+    assert router.calls == []
+
+
+def test_a_shorter_interface_answer_is_refused(monkeypatch) -> None:
+    monkeypatch.setattr(translator, "mask_terms", lambda text: (text, {}))
+    monkeypatch.setattr(translator, "unmask_terms", lambda text, mapping: text)
+    router = FakeStringsRouter(['["سلام"]'])
+    try:
+        asyncio.run(translator.translate_strings(["Hello", "World"], "fa", router))
+    except ValueError as error:
+        assert "length" in str(error)
+    else:
+        raise AssertionError("a shorter answer was accepted")
+
+
 def test_the_translate_route_is_registered() -> None:
     from app.main import app
 
     paths = {getattr(route, "path", "") for route in app.routes}
     assert "/api/v1/translate" in paths
+    assert "/api/v1/translate/strings" in paths
     assert "/api/v1/say" in paths
     assert "/api/v1/voice" in paths

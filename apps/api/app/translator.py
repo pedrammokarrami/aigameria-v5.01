@@ -638,6 +638,67 @@ async def translate_text(
     return unmask_terms(raw.strip(), mapping)
 
 
+INTERFACE_SYSTEM = (
+    "You translate a game subtitle application's interface words into the target "
+    "language. You receive a JSON array of English strings and return one JSON "
+    "array with the same number of strings in the same order. Keep placeholders "
+    "such as {n}, {total}, {name} and {ms} unchanged and in that form. Output "
+    "only the JSON array."
+)
+
+
+async def translate_strings(
+    strings: List[str],
+    target: str,
+    router: BridgeRouter,
+) -> List[str]:
+    """One interface language's words, in the order the English table holds them.
+
+    Chunks of forty strings each go through the bridge pool as one JSON array;
+    every chunk must answer with the same number of strings, otherwise the whole
+    answer is refused and the page stays in English and says so on its ready
+    screen.
+    """
+    values = [str(item or "") for item in strings]
+    if not values:
+        return []
+    tgt = (target or "").strip().lower()[:12]
+    if not tgt:
+        raise ValueError("target")
+    if tgt == "en":
+        return values
+
+    out: List[str] = []
+    for start in range(0, len(values), 40):
+        chunk = values[start : start + 40]
+        masked: List[Tuple[str, Dict[str, str]]] = [mask_terms(item) for item in chunk]
+        prompt = (
+            f"Target language: {LANGUAGE_NAMES.get(tgt, tgt)}\n"
+            f"This JSON array contains {len(chunk)} interface strings. Translate "
+            f"every string into the target language and return ONE JSON array "
+            f"with exactly {len(chunk)} strings in the same order. Keep "
+            "placeholders like {n}, {total}, {name} and {ms} unchanged. Output "
+            "only the JSON array.\n\n"
+            + json.dumps([text for text, _ in masked], ensure_ascii=False)
+        )
+        raw = await router.chat(
+            [
+                {"role": "system", "content": INTERFACE_SYSTEM},
+                {"role": "user", "content": prompt},
+            ],
+            temperature=0.1,
+            max_tokens=2400,
+            timeout=20.0,
+        )
+        parsed = extract_json(raw)
+        if not isinstance(parsed, list) or len(parsed) != len(chunk):
+            raise ValueError("length")
+        for (text, mapping), translated in zip(masked, parsed):
+            word = unmask_terms(collapse(str(translated)), mapping)
+            out.append(word or text)
+    return out
+
+
 async def translate_line(
     text: str,
     target: str,

@@ -84,7 +84,7 @@ jobs:
           done
           node --check site/game-sub/sw.js
           echo 'the Game Sub page and its suite parse'
-          node --test tests/game-sub-data.test.mjs
+          node --test tests/game-sub-data.test.mjs tests/game-sub-languages.test.mjs
 
       - name: Wait for the live Game Sub page to be this branch's
         run: |

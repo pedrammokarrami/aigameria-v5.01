@@ -17,7 +17,16 @@
 import { loadGames } from './data.js';
 import { startField } from './particles.js';
 import { ICONS } from './icons.js';
-import { setLang, t, applyTranslations, langDir } from './i18n.js';
+import {
+  setLang,
+  t,
+  applyTranslations,
+  langDir,
+  hasWords,
+  englishWords,
+  adoptWords,
+  restoreWords
+} from './i18n.js';
 import { installHint } from './device.js';
 import {
   QUESTIONS,
@@ -345,6 +354,11 @@ function readyHtml() {
         ${game ? `<div><dt>${esc(t('setGame'))}</dt><dd>${esc(game.title)}</dd></div>` : ''}
       </dl>
       ${install ? `<p class="install" id="install-note">${esc(t(install))}</p>` : ''}
+      ${
+        state.setup.lang !== 'en' && !hasWords(state.setup.lang)
+          ? `<p class="note" id="ui-fallback">${esc(t('langFallback'))}</p>`
+          : ''
+      }
     </div>
     <div class="stage__foot">
       <button type="button" id="stage-edit" class="btn ghost">${esc(t('editSetup'))}</button>
@@ -410,7 +424,7 @@ function go(stage) {
   }, 150);
 }
 
-function choose(stage, id) {
+async function choose(stage, id) {
   const option = stageOptions(stage, state.setup, env()).find((row) => row.id === id);
   if (!option || !option.selectable) return;
   state.setup = applyChoice(state.setup, stage, id, env());
@@ -432,6 +446,15 @@ function choose(stage, id) {
   }
   // The sound label follows the interface language, so it is painted last.
   paintSound();
+  // A language whose interface words are not written here is translated from
+  // English by the Aigameria backend before the next question arrives; when
+  // the backend does not answer, the ready screen says the interface is English.
+  if (stage === 'language' && !hasWords(state.setup.lang)) {
+    const wanted = state.setup.lang;
+    $('stage-hint').textContent = t('langBusy');
+    await loadInterface(wanted);
+    if (state.setup.lang !== wanted) return;
+  }
   setTimeout(() => {
     if (ui.stage === stage) go(nextStage(stage));
   }, reduceMotion() ? 0 : 280);
@@ -703,6 +726,24 @@ async function fetchTranslation(text) {
   return { text: translated, engine: String(body.engine || 'aigameria') };
 }
 
+/** Reads the interface words for a language the backend must translate. */
+async function loadInterface(language) {
+  if (hasWords(language)) return true;
+  let response;
+  try {
+    response = await fetch(subtitleUrl('/translate/strings'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ target: language, source: 'en', strings: englishWords() })
+    });
+  } catch (error) {
+    return false;
+  }
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || !body.ok || !Array.isArray(body.translations)) return false;
+  return adoptWords(language, body.translations);
+}
+
 /**
  * Plays the line with the backend's own voice: `POST /aigameria-ai/api/v1/say`
  * answers audio/mpeg in the target language. The device's own voice is the
@@ -966,6 +1007,7 @@ function init() {
 
   startField($('field'), { reduceMotion: reduceMotion() });
   setLang(state.setup.lang);
+  restoreWords(state.setup.lang);
   bindEvents();
   bindTvRemote();
   registerShell();
