@@ -1,0 +1,186 @@
+{
+  "id": "sapper-wasm4",
+  "title": "Sapper (WASM-4)",
+  "runtimeId": "wasm4",
+  "control": false,
+  "viewport": "mobile",
+  "viewportSize": {
+    "width": 390,
+    "height": 844
+  },
+  "launchUrl": "https://ov7a.github.io/sapper/",
+  "license": "MIT",
+  "legalStatus": "OPEN_LICENSE",
+  "runtime": {
+    "id": "wasm4",
+    "requires": {
+      "iframe": true,
+      "canvas": true,
+      "webAssembly": true
+    },
+    "game_ids": [
+      "sapper-wasm4",
+      "formula-1-wasm4"
+    ]
+  },
+  "status": "BLOCKED",
+  "reason": "the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n",
+  "checks": {
+    "launcher_ready": true,
+    "manifest_integrity": "PASS",
+    "upstream": "PASS",
+    "frame_mounted": false,
+    "frame_loaded": false,
+    "rendered_picture": false,
+    "input_effect": false,
+    "progression_observed": false,
+    "motion": false,
+    "audio_expected": false,
+    "audio_observed": false,
+    "save_expected": false,
+    "save_measured": false,
+    "save_persisted": null,
+    "exit_returned_to_console_tv": false
+  },
+  "pause": {
+    "supported": false,
+    "tested": false,
+    "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+  },
+  "measurements": {
+    "launcher": {
+      "registry": {
+        "ok": true,
+        "runtimeCount": 4,
+        "gameCount": 16,
+        "digests": {
+          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+          "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+        },
+        "errors": []
+      },
+      "integrity": {
+        "status": "PASS",
+        "matched": true,
+        "digests": {
+          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+          "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+        },
+        "pinned": {
+          "schema": "aigameria.phase8.integrity/1",
+          "algorithm": "SHA-256",
+          "canonical": "JSON.stringify(JSON.parse(text))",
+          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+          "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
+          "run_id": "50784991106",
+          "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+          "generated_at": "2026-12-21T10:56:46.779Z"
+        },
+        "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+      },
+      "upstream": {
+        "status": "PASS",
+        "note": "Every manifest game matches the pinned Vault playable-games.json record.",
+        "mismatches": []
+      }
+    }
+  },
+  "steps": [
+    {
+      "step": "play-clicked",
+      "at": "2026-12-21T10:59:06.704Z"
+    }
+  ],
+  "audio": null,
+  "bridgeAudio": null,
+  "save": null,
+  "frame": null,
+  "errors": [
+    "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible\n"
+  ],
+  "evidence": [
+    "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png"
+  ],
+  "duration_ms": 15426,
+  "launcher": {
+    "ready": true,
+    "errors": [],
+    "integrity": {
+      "status": "PASS",
+      "matched": true,
+      "digests": {
+        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+        "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+      },
+      "pinned": {
+        "schema": "aigameria.phase8.integrity/1",
+        "algorithm": "SHA-256",
+        "canonical": "JSON.stringify(JSON.parse(text))",
+        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+        "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18",
+        "run_id": "50784991106",
+        "commit": "b1241d4b166aaf4b6c591141279e08915815494d",
+        "generated_at": "2026-12-21T10:56:46.779Z"
+      },
+      "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+    },
+    "upstream": {
+      "status": "PASS",
+      "checked": 16,
+      "matched": 16,
+      "mismatches": [],
+      "note": "Every manifest game matches the pinned Vault playable-games.json record."
+    },
+    "registry": {
+      "ok": true,
+      "runtimeCount": 4,
+      "gameCount": 16,
+      "digests": {
+        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+        "games": "446e00b2fbee820bea2e4c2bb82f6452a7ae7e8eb93c20edf3a4c1f25d6d9b18"
+      },
+      "errors": []
+    },
+    "capabilities": {
+      "at": "2026-12-21T10:59:06.355Z",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+      "platform": "Linux x86_64",
+      "language": "en-US",
+      "deviceMemoryGb": 16,
+      "hardwareConcurrency": 4,
+      "webAssembly": true,
+      "webGL": true,
+      "webGL2": true,
+      "webAudio": true,
+      "gamepadApi": true,
+      "connectedGamepads": 1,
+      "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+      "fullscreen": true,
+      "localStorage": true,
+      "touch": true,
+      "touchPoints": 1,
+      "pointer": true,
+      "canvas": true,
+      "iframe": true,
+      "secureContext": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "audio": {
+      "supported": true,
+      "state": "idle",
+      "running": false,
+      "contexts": 0,
+      "unlockedAt": "",
+      "gesture": "",
+      "audibleOutputObservable": false,
+      "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+    }
+  },
+  "launcherCard": {
+    "manifestStatus": "BLOCKED",
+    "badge": "BLOCKED"
+  }
+}

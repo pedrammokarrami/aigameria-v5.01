@@ -13,13 +13,55 @@
 ## Per-candidate limits
 
 - **2048** (`2048`, wasm4, NOT_PLAYABLE): Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. No cartridge file is bundled: the official GitHub Pages build of each MIT cartridge is linked.
-- **A Dark Room** (`a-dark-room`, html5-native, BLOCKED): Game audio initialisation is expected; audible output is not observable in headless Chromium. The game's own localStorage save is verified only as surviving a bridge Restart, inside its own origin. The Phase 8 browser run did not write its audit.
-- **Chrome Dino (T-Rex Runner)** (`chrome-dino`, html5-native, BLOCKED): The Phase 8 browser run did not write its audit.
-- **Sapper (WASM-4)** (`sapper-wasm4`, wasm4, BLOCKED): The Phase 8 browser run did not write its audit.
-- **Formula 1 (WASM-4)** (`formula-1-wasm4`, wasm4, BLOCKED): The Phase 8 browser run did not write its audit.
-- **Clumsy Bird** (`clumsy-bird`, melonjs, BLOCKED): Game audio initialisation is expected; audible output is not observable in headless Chromium. The Phase 8 browser run did not write its audit.
-- **Blockly Games: Maze** (`blockly-games-maze`, blockly-games, BLOCKED): The Phase 8 browser run did not write its audit.
-- **Hextris** (`hextris`, html5-native, BLOCKED): Hextris is kept as a framing-block control: the Vault recorded its site refusing framing; if it renders and plays here it is measured, otherwise it is Not Playable. The Phase 8 browser run did not write its audit.
+- **A Dark Room** (`a-dark-room`, html5-native, BLOCKED): Game audio initialisation is expected; audible output is not observable in headless Chromium. The game's own localStorage save is verified only as surviving a bridge Restart, inside its own origin. desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+ | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+
+- **Chrome Dino (T-Rex Runner)** (`chrome-dino`, html5-native, BLOCKED): desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+ | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+
+- **Sapper (WASM-4)** (`sapper-wasm4`, wasm4, BLOCKED): desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+ | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+
+- **Formula 1 (WASM-4)** (`formula-1-wasm4`, wasm4, BLOCKED): desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+ | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+
+- **Clumsy Bird** (`clumsy-bird`, melonjs, BLOCKED): Game audio initialisation is expected; audible output is not observable in headless Chromium. desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+ | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+
+- **Blockly Games: Maze** (`blockly-games-maze`, blockly-games, BLOCKED): desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+ | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+
+- **Hextris** (`hextris`, html5-native, BLOCKED): Hextris is kept as a framing-block control: the Vault recorded its site refusing framing; if it renders and plays here it is measured, otherwise it is Not Playable. desktop: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+ | mobile: the Phase 8 probe could not complete: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#universalRuntime iframe.rt-frame').first() to be visible
+
 - **HexGL** (`hexgl`, html5-native, NOT_PLAYABLE): Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The game is hosted on its own origin inside a cross-origin frame; the bridge cannot pause it, read its save slot directly, or inject trusted keys into it. Real keyboard, pointer and touch input are delivered by the browser to the focused frame.
 - **Astray** (`astray`, html5-native, NOT_PLAYABLE): Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The game is hosted on its own origin inside a cross-origin frame; the bridge cannot pause it, read its save slot directly, or inject trusted keys into it. Real keyboard, pointer and touch input are delivered by the browser to the focused frame.
 - **Floppy Bird** (`floppy-bird`, melonjs, NOT_PLAYABLE): Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The Clumsy Bird repository is archived (GitHub API on 2026-12-21 reported archived=true) although its GitHub Pages build was still reachable for the probe; this is an external availability risk.
@@ -31,7 +73,7 @@
 
 ## Measured run state
 
-- No browser audit was written in this run; every tested candidate is BLOCKED. No playable claim is made.
+- The browser run wrote its audit (run 50784991106, commit b1241d4b166aaf4b6c591141279e08915815494d, browser Chromium 161.0.8219.4).
 - Phase 7 regression: all 10 consoles and the runtime audit passed.
 - CI job list: read from this run.
 
