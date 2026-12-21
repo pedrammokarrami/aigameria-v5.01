@@ -19,6 +19,7 @@ const bridgeApi = {
   integrity: null,
   upstream: null,
   registry: null,
+  registryData: null,
   errors: [],
   launched: [],
   audio: null,
@@ -220,7 +221,7 @@ function renderIntegrity(manifest, upstream) {
 }
 
 async function launchGame(id) {
-  const registry = bridgeApi.registry;
+  const registry = bridgeApi.registryData || bridgeApi.registry;
   if (!registry) return null;
   const game = gameById(registry, id);
   if (!game) {
@@ -277,6 +278,7 @@ async function main() {
   padPoller.start();
 
   const registry = await loadRegistry();
+  bridgeApi.registryData = registry;
   const manifest = verifyManifestIntegrity(registry);
   const upstream = await verifyUpstream(registry);
   bridgeApi.integrity = manifest;

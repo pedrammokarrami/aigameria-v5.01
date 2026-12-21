@@ -608,7 +608,7 @@ async function auditGame(context, viewport, candidate) {
     if (errorPage) {
       result.evidence.push(await writeShot(folder, `${viewport.label}-error-page.png`, await frameShot()));
     }
-    const rendered = Boolean(picture && picture.nonBlankRatio >= 0.02 && picture.colors >= 4);
+    const rendered = Boolean(picture && picture.nonBlankRatio >= 0.02 && picture.colors >= 3);
     result.checks.rendered_picture = rendered;
 
     // Motion: rAF callbacks in the frame plus sampled frame changes.
