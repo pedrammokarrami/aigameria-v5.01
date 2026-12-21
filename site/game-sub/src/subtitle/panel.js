@@ -811,12 +811,12 @@ export function mountDisplay() {
   // The display is the same product in the same language as the screen it mirrors.
   setLang(params.get('ui') || 'en');
 
-  document.title = `petrosub · ${code}`;
+  document.title = `${t('docTitle')} · ${code}`;
   const main = document.createElement('main');
   main.className = 'display';
   main.innerHTML = `
     <div class="display__top">
-      <span>petrosub</span>
+      <span>${esc(t('brand'))}</span>
       <span id="display-code">${esc(code)}</span>
       <a class="display__back" id="display-back" href="./index.html">${esc(t('back'))}</a>
     </div>

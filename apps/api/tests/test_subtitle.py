@@ -121,16 +121,18 @@ class FakeStringsRouter:
         return self.answers.pop(0)
 
 
-def test_interface_words_are_translated_in_order(monkeypatch) -> None:
+def test_interface_words_go_through_the_keyless_chain(monkeypatch) -> None:
     monkeypatch.setattr(translator, "mask_terms", lambda text: (text, {}))
     monkeypatch.setattr(translator, "unmask_terms", lambda text, mapping: text)
-    router = FakeStringsRouter(['["سلام", "جهان"]'])
+    monkeypatch.setattr(
+        translator,
+        "_keyless_translate_sync",
+        lambda text, target, source: {"Hello": "سلام", "World": "جهان"}[text],
+    )
+    router = FakeStringsRouter([])
     result = asyncio.run(translator.translate_strings(["Hello", "World"], "fa", router))
     assert result == ["سلام", "جهان"]
-    assert len(router.calls) == 1
-    prompt = router.calls[0][1]["content"]
-    assert "Target language: Persian (Farsi)" in prompt
-    assert '["Hello", "World"]' in prompt
+    assert router.calls == []
 
 
 def test_interface_words_in_english_ask_nothing() -> None:
@@ -140,9 +142,31 @@ def test_interface_words_in_english_ask_nothing() -> None:
     assert router.calls == []
 
 
+def test_a_word_the_keyless_chain_cannot_translate_asks_the_bridge(monkeypatch) -> None:
+    monkeypatch.setattr(translator, "mask_terms", lambda text: (text, {}))
+    monkeypatch.setattr(translator, "unmask_terms", lambda text, mapping: text)
+
+    def keyless(text, target, source):
+        if text == "World":
+            raise RuntimeError("no keyless")
+        return {"Hello": "سلام"}[text]
+
+    monkeypatch.setattr(translator, "_keyless_translate_sync", keyless)
+    router = FakeStringsRouter(['["جهان"]'])
+    result = asyncio.run(translator.translate_strings(["Hello", "World"], "fa", router))
+    assert result == ["سلام", "جهان"]
+    assert len(router.calls) == 1
+    assert '["World"]' in router.calls[0][1]["content"]
+
+
 def test_a_shorter_interface_answer_is_refused(monkeypatch) -> None:
     monkeypatch.setattr(translator, "mask_terms", lambda text: (text, {}))
     monkeypatch.setattr(translator, "unmask_terms", lambda text, mapping: text)
+
+    def keyless(text, target, source):
+        raise RuntimeError("no keyless")
+
+    monkeypatch.setattr(translator, "_keyless_translate_sync", keyless)
     router = FakeStringsRouter(['["سلام"]'])
     try:
         asyncio.run(translator.translate_strings(["Hello", "World"], "fa", router))

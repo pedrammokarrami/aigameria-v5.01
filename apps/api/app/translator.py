@@ -654,10 +654,13 @@ async def translate_strings(
 ) -> List[str]:
     """One interface language's words, in the order the English table holds them.
 
-    Chunks of forty strings each go through the bridge pool as one JSON array;
-    every chunk must answer with the same number of strings, otherwise the whole
-    answer is refused and the page stays in English and says so on its ready
-    screen.
+    Every string goes through the same keyless chain the single line uses
+    (LibreTranslate, the keyless Google endpoint, SimplyTranslate, Argos, Lingva
+    and Pollinations), eight at a time, so a whole interface is translated in
+    seconds rather than one string after another. A string the chain could not
+    translate is asked of the bridge model in a small JSON batch; when that also
+    answers short, the whole answer is refused so the page keeps English and
+    says so on its ready screen.
     """
     values = [str(item or "") for item in strings]
     if not values:
@@ -668,18 +671,40 @@ async def translate_strings(
     if tgt == "en":
         return values
 
-    out: List[str] = []
-    for start in range(0, len(values), 40):
-        chunk = values[start : start + 40]
-        masked: List[Tuple[str, Dict[str, str]]] = [mask_terms(item) for item in chunk]
+    masked = [mask_terms(item) for item in values]
+    gate = asyncio.Semaphore(8)
+
+    async def one(text: str, mapping: Dict[str, str]) -> Optional[str]:
+        if not text.strip():
+            return ""
+        async with gate:
+            try:
+                translated = await asyncio.wait_for(
+                    asyncio.to_thread(_keyless_translate_sync, text, tgt, "en"),
+                    timeout=12.0,
+                )
+            except Exception as exc:  # noqa: BLE001
+                log.warning("keyless interface word failed (%s); asking the bridge", exc)
+                return None
+        word = unmask_terms(collapse(translated), mapping)
+        return word or None
+
+    out: List[Optional[str]] = list(
+        await asyncio.gather(*(one(text, mapping) for text, mapping in masked))
+    )
+
+    missing = [index for index, word in enumerate(out) if word is None]
+    for start in range(0, len(missing), 20):
+        group = missing[start : start + 20]
+        batch = [masked[index][0] for index in group]
         prompt = (
             f"Target language: {LANGUAGE_NAMES.get(tgt, tgt)}\n"
-            f"This JSON array contains {len(chunk)} interface strings. Translate "
+            f"This JSON array contains {len(batch)} interface strings. Translate "
             f"every string into the target language and return ONE JSON array "
-            f"with exactly {len(chunk)} strings in the same order. Keep "
+            f"with exactly {len(batch)} strings in the same order. Keep "
             "placeholders like {n}, {total}, {name} and {ms} unchanged. Output "
             "only the JSON array.\n\n"
-            + json.dumps([text for text, _ in masked], ensure_ascii=False)
+            + json.dumps(batch, ensure_ascii=False)
         )
         raw = await router.chat(
             [
@@ -687,16 +712,20 @@ async def translate_strings(
                 {"role": "user", "content": prompt},
             ],
             temperature=0.1,
-            max_tokens=2400,
+            max_tokens=1200,
             timeout=20.0,
         )
         parsed = extract_json(raw)
-        if not isinstance(parsed, list) or len(parsed) != len(chunk):
+        if not isinstance(parsed, list) or len(parsed) != len(group):
             raise ValueError("length")
-        for (text, mapping), translated in zip(masked, parsed):
+        for index, translated in zip(group, parsed):
+            mapping = masked[index][1]
             word = unmask_terms(collapse(str(translated)), mapping)
-            out.append(word or text)
-    return out
+            out[index] = word or None
+
+    if any(word is None for word in out):
+        raise ValueError("length")
+    return [str(word) for word in out]
 
 
 async def translate_line(

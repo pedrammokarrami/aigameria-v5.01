@@ -3,17 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>petrosub</title>
+    <title data-i18n="docTitle">petrosub</title>
     <meta
       name="description"
       content="petrosub reads the game picture and shows the translated line: subtitles on this screen, in the language you chose."
+      data-i18n-content="docDescription"
     />
     <meta name="theme-color" content="#08090b" />
     <!-- Installed from the home screen, it opens on its own, without browser chrome. -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="petrosub" />
+    <meta
+      name="apple-mobile-web-app-title"
+      content="petrosub"
+      data-i18n-content="docTitle"
+    />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" type="image/png" href="favicon.png" />
@@ -24,7 +29,7 @@
 
     <div class="app" id="app">
       <header class="bar">
-        <p class="wordmark">PETROSUB</p>
+        <p class="wordmark" data-i18n="brand">PETROSUB</p>
         <ol class="rail" id="stage-rail" aria-hidden="true"></ol>
         <button type="button" id="sound" class="icon-btn" aria-pressed="false" data-i18n-label="soundOn">
           <span class="icon" data-logo="mute"></span>
@@ -34,7 +39,7 @@
       <main class="stage" id="stage" aria-live="polite"></main>
     </div>
 
-    <section class="live" id="live" hidden aria-label="Live translation">
+    <section class="live" id="live" hidden aria-label="Live translation" data-i18n-label="liveSection">
       <div class="live__top">
         <span class="pill" id="live-status" data-state="ready">READY</span>
         <span class="live__meta" id="live-meta"></span>

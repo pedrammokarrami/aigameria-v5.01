@@ -12,6 +12,11 @@
 const STRINGS = {
   en: {
     tagline: 'Universal game translator',
+    docTitle: 'petrosub',
+    docDescription:
+      'petrosub reads the game picture and shows the translated line: subtitles on this screen, in the language you chose.',
+    liveSection: 'Live translation',
+    brand: 'PETROSUB',
     stepOf: 'Step {n} of {total}',
     askLanguage: 'Choose your language',
     hintLanguage: 'The application speaks this language. What the game says is chosen later.',
@@ -232,6 +237,11 @@ const STRINGS = {
   },
   fa: {
     tagline: 'مترجم همه‌کارهٔ بازی',
+    docTitle: 'پتروساب',
+    docDescription:
+      'پتروساب تصویر بازی را می‌خواند و خط ترجمه‌شده را نشان می‌دهد: زیرنویس روی همین صفحه، به زبانی که انتخاب کردید.',
+    liveSection: 'ترجمهٔ زنده',
+    brand: 'پتروساب',
     stepOf: 'گام {n} از {total}',
     askLanguage: 'زبان خود را انتخاب کنید',
     hintLanguage: 'برنامه با این زبان حرف می‌زند. زبان خود بازی در گام بعدی انتخاب می‌شود.',
@@ -549,5 +559,8 @@ export function applyTranslations(root) {
   });
   root.querySelectorAll('[data-i18n-label]').forEach((node) => {
     node.setAttribute('aria-label', t(node.dataset.i18nLabel));
+  });
+  root.querySelectorAll('[data-i18n-content]').forEach((node) => {
+    node.setAttribute('content', t(node.dataset.i18nContent));
   });
 }
