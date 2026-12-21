@@ -184,7 +184,6 @@ test('architecture, endpoints, external origins and the live page', async ({ pag
 test('settings and data: real values persist across reload and clear removes them', async ({ page }) => {
   test.setTimeout(120_000);
   const problems = watch(page);
-  await stored(page);
   await openPage(page, PAGE);
 
   await page.locator('[data-action="options"]').click();
@@ -204,7 +203,7 @@ test('settings and data: real values persist across reload and clear removes the
   await expect
     .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('petrosub.v3') || '{}')))
     .toMatchObject({
-      setup: { platform: 'ps5', connection: 'shot', target: 'de', subtitle: 'screen' },
+      setup: { lang: 'en', target: 'de', voice: 'off' },
       prefs: { ocr: 'deu', size: 'l', sound: false, volume: 0.35 },
     });
   const changed = await page.evaluate(() => JSON.parse(localStorage.getItem('petrosub.v3') || '{}'));
