@@ -39,11 +39,11 @@ const EVIDENCE_URL =
 const rows = Object.values(evidence.games || {}).filter(Boolean);
 const expectedStatus = (verdict) => (verdict === 'FAILED' ? 'BROKEN' : verdict);
 
-test('the real Archive main holds all 306 INXANITY titles and exact probed paths', async ({
-  request,
-}) => {
-  test.skip(!LIVE, 'live Archive test: set ARCHIVE_LIVE=1');
-  test.setTimeout(120_000);
+if (LIVE) {
+  test('the real Archive main holds all 306 INXANITY titles and exact probed paths', async ({
+    request,
+  }) => {
+    test.setTimeout(120_000);
 
   const response = await request.get('/api/catalog/archive');
   expect(response.ok(), 'GET /api/catalog/archive answers').toBe(true);
@@ -136,7 +136,6 @@ test('the real Archive main holds all 306 INXANITY titles and exact probed paths
 test('Console TV reads the real Archive snapshot and every game is reachable', async ({
   page,
 }) => {
-  test.skip(!LIVE, 'live Archive test: set ARCHIVE_LIVE=1');
   test.setTimeout(180_000);
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
@@ -186,3 +185,6 @@ test('Console TV reads the real Archive snapshot and every game is reachable', a
   expect(report.gtaVPlayable, 'GTA V keeps its measured PLAYABLE status').toBe(true);
   expect(errors, 'no page error').toEqual([]);
 });
+
+
+}
