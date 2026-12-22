@@ -222,7 +222,7 @@ lines.push('- No real Chromium probe of it has run yet, so it is not called play
 lines.push('');
 lines.push('## Agent 2 — Phaser collection discovery');
 lines.push('');
-lines.push(`- channingbreeze/games: ${collection ? collection.reason : 'not recorded'}`);
+lines.push(`- channingbreeze/games: ${collection ? (collection.why_candidate || collection.notes || 'recorded') : 'not recorded'}`);
 lines.push('- Enumerated actual games: 0. The collection is not one game; its homepage is a plain http:// site and GitHub Pages is off, so each game needs its own hosted URL and its own licence check before import. Templates, demos and incomplete projects are rejected.');
 lines.push('');
 lines.push('## Agent 3 — Licence verification');
@@ -231,6 +231,7 @@ lines.push(`- Games audited: ${licenceSummary.games}; web port records: ${licenc
 lines.push(`- Games with a catalogue licence record: ${licenceSummary.games_with_licence_record}; with a source repository: ${licenceSummary.games_with_source_repository}; without a catalogue record: ${licenceSummary.games_without_catalog_record}.`);
 lines.push(`- Licence values: ${JSON.stringify(licenceSummary.licence_values)}; licence statuses: ${JSON.stringify(licenceSummary.licence_statuses)}.`);
 lines.push(`- Audit file on record: status ${licenceSummary.audit.status}, values ${JSON.stringify(licenceSummary.audit.license_values)}, requirements ${JSON.stringify(licenceSummary.audit.requirement_counts)}.`);
+lines.push(`- The licence audit counts ${JSON.stringify(licenceSummary.audit.license_values)} licence values; the INXANITY catalog read here holds ${licenceSummary.port_records} web port records for ${licenceSummary.catalogue_games} games. The rest of the audit's values are not among those INXANITY catalog web ports (they are in the archive's own game records, including the ${licenceSummary.games_without_catalog_record} merge games that have no INXANITY catalog record here).`);
 lines.push('- Every licence value is UNVERIFIED: no game is claimed under an open distribution licence, and a public URL is never licence evidence. The engine licence is kept separate from the game licence.');
 lines.push('');
 lines.push('## Agent 4 — Existing game recovery');
