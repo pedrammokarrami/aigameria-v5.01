@@ -1,0 +1,322 @@
+{
+  "id": "2048",
+  "title": "2048",
+  "runtimeId": "wasm4",
+  "control": false,
+  "viewport": "desktop",
+  "viewportSize": {
+    "width": 1280,
+    "height": 800
+  },
+  "launchUrl": "https://peter.tilde.team/games/w4-2048/",
+  "license": "MIT",
+  "legalStatus": "OPEN_LICENSE",
+  "runtime": {
+    "id": "wasm4",
+    "requires": {
+      "iframe": true,
+      "canvas": true,
+      "webAssembly": true
+    },
+    "game_ids": [
+      "2048",
+      "sapper-wasm4",
+      "formula-1-wasm4"
+    ]
+  },
+  "status": "NOT_PLAYABLE",
+  "reason": "real input was delivered but neither the rendered picture nor the game DOM changed",
+  "checks": {
+    "launcher_ready": true,
+    "manifest_integrity": "PASS",
+    "upstream": "PASS",
+    "frame_mounted": true,
+    "frame_loaded": true,
+    "rendered_picture": true,
+    "input_effect": false,
+    "progression_observed": false,
+    "motion": false,
+    "audio_expected": false,
+    "audio_observed": false,
+    "save_expected": false,
+    "save_measured": false,
+    "save_persisted": null,
+    "exit_returned_to_console_tv": false
+  },
+  "pause": {
+    "supported": false,
+    "tested": false,
+    "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+  },
+  "measurements": {
+    "launcher": {
+      "registry": {
+        "ok": true,
+        "runtimeCount": 4,
+        "gameCount": 17,
+        "digests": {
+          "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+          "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
+        },
+        "errors": []
+      },
+      "integrity": {
+        "status": "PASS",
+        "matched": true,
+        "digests": {
+          "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+          "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
+        },
+        "pinned": {
+          "schema": "aigameria.phase8.integrity/1",
+          "algorithm": "SHA-256",
+          "canonical": "JSON.stringify(JSON.parse(text))",
+          "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+          "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312",
+          "run_id": "51114395022",
+          "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+          "generated_at": "2026-12-22T16:49:46.379Z"
+        },
+        "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+      },
+      "upstream": {
+        "status": "PASS",
+        "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+        "mismatches": []
+      }
+    },
+    "bridge": {
+      "phase": "loaded",
+      "gameId": "2048",
+      "gameTitle": "2048",
+      "runtimeId": "wasm4",
+      "launchUrl": "https://peter.tilde.team/games/w4-2048/",
+      "launchedAt": "2026-12-22T16:49:47.776Z",
+      "loadedAt": "2026-12-22T16:49:48.228Z",
+      "closedAt": "",
+      "restarts": 0,
+      "launches": 1,
+      "errors": [],
+      "slow": false,
+      "exitRequested": false,
+      "exitedTo": "",
+      "padEvents": [],
+      "requires": {
+        "iframe": true,
+        "canvas": true,
+        "webAssembly": true
+      },
+      "profile": {
+        "keyboard": {
+          "left": "ArrowLeft",
+          "right": "ArrowRight",
+          "up": "ArrowUp",
+          "down": "ArrowDown",
+          "action": "KeyZ",
+          "secondary": "KeyX",
+          "start": "KeyZ",
+          "pause": "KeyP",
+          "back": "Escape"
+        },
+        "gamepad": {
+          "action": "KeyZ",
+          "secondary": "KeyX",
+          "start": "KeyZ",
+          "up": "ArrowUp",
+          "down": "ArrowDown",
+          "left": "ArrowLeft",
+          "right": "ArrowRight"
+        },
+        "pointer": "the page exposes on-screen WASM-4 buttons where present",
+        "touch": "tap the on-screen X/Z buttons (real touch input)",
+        "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+      },
+      "pauseSupported": false,
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+      },
+      "framePresent": true,
+      "audio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T16:49:47.774Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "gamepad": {
+        "polling": true,
+        "physicalHardwareVerified": false
+      }
+    },
+    "picture": {
+      "width": 1280,
+      "height": 735,
+      "bytes": 6029,
+      "nonBlankRatio": 1,
+      "colors": 5,
+      "mean": 132.6,
+      "stdDev": 98.3
+    },
+    "idle": {
+      "diffRatio": 0,
+      "meanDiff": 0,
+      "sampled": 62720,
+      "changed": 0
+    },
+    "base": {
+      "title": "WASM-4 Game",
+      "readyState": "complete",
+      "textLength": 0,
+      "svgLength": 0,
+      "canvases": [
+        {
+          "w": 160,
+          "h": 160
+        }
+      ],
+      "storageKeys": []
+    },
+    "motion": {
+      "frames": 49,
+      "changedSamples": 0
+    },
+    "round1": {
+      "diff": {
+        "diffRatio": 0,
+        "meanDiff": 0,
+        "sampled": 62720,
+        "changed": 0
+      },
+      "domChanged": false,
+      "textChanged": false,
+      "svgChanged": false,
+      "pixelPass": false
+    },
+    "playIdle": {
+      "diffRatio": 0,
+      "meanDiff": 0,
+      "sampled": 62720,
+      "changed": 0
+    },
+    "playThreshold": 0.0015,
+    "inputThreshold": 0.0015
+  },
+  "steps": [
+    {
+      "step": "play-clicked",
+      "at": "2026-12-22T16:49:47.796Z"
+    },
+    {
+      "step": "input-round-1",
+      "clicked": null,
+      "keys": [
+        "KeyX"
+      ],
+      "clickedRun": null,
+      "clicks": []
+    }
+  ],
+  "audio": null,
+  "bridgeAudio": null,
+  "save": null,
+  "frame": {
+    "url": "https://peter.tilde.team/games/w4-2048/",
+    "errorPage": false
+  },
+  "errors": [],
+  "evidence": [
+    "docs/phase8/real-game-validation/2048/desktop-launcher.png",
+    "docs/phase8/real-game-validation/2048/desktop-before-input.png",
+    "docs/phase8/real-game-validation/2048/desktop-after-input.png"
+  ],
+  "duration_ms": 9778,
+  "launcher": {
+    "ready": true,
+    "errors": [],
+    "integrity": {
+      "status": "PASS",
+      "matched": true,
+      "digests": {
+        "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+        "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
+      },
+      "pinned": {
+        "schema": "aigameria.phase8.integrity/1",
+        "algorithm": "SHA-256",
+        "canonical": "JSON.stringify(JSON.parse(text))",
+        "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+        "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312",
+        "run_id": "51114395022",
+        "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+        "generated_at": "2026-12-22T16:49:46.379Z"
+      },
+      "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+    },
+    "upstream": {
+      "status": "PASS",
+      "checked": 16,
+      "matched": 16,
+      "additions": [
+        "catch-the-cat"
+      ],
+      "mismatches": [],
+      "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
+    },
+    "registry": {
+      "ok": true,
+      "runtimeCount": 4,
+      "gameCount": 17,
+      "digests": {
+        "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+        "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
+      },
+      "errors": []
+    },
+    "capabilities": {
+      "at": "2026-12-22T16:49:47.320Z",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+      "platform": "Linux x86_64",
+      "language": "en-US",
+      "deviceMemoryGb": 16,
+      "hardwareConcurrency": 4,
+      "webAssembly": true,
+      "webGL": true,
+      "webGL2": true,
+      "webAudio": true,
+      "gamepadApi": true,
+      "connectedGamepads": 1,
+      "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+      "fullscreen": true,
+      "localStorage": true,
+      "touch": false,
+      "touchPoints": 0,
+      "pointer": true,
+      "canvas": true,
+      "iframe": true,
+      "secureContext": true,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    "audio": {
+      "supported": true,
+      "state": "idle",
+      "running": false,
+      "contexts": 0,
+      "unlockedAt": "",
+      "gesture": "",
+      "audibleOutputObservable": false,
+      "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+    }
+  },
+  "launcherCard": {
+    "manifestStatus": "PASS",
+    "badge": "PASS"
+  }
+}

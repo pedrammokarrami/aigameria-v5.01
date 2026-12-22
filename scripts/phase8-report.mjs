@@ -296,7 +296,7 @@ function licensingMarkdown(gamesReport) {
   lines.push('## What is not claimed');
   lines.push('');
   lines.push('- Nothing is relicensed by this repository; each game stays on its own origin under its own licence.');
-  lines.push('- Pac-Man name and characters remain Namco intellectual property; the Pac-Man candidate is not tested in this run and stays Not Playable.');
+  lines.push('- Pac-Man name and characters remain Namco intellectual property; its status comes only from the measured browser result in this run.');
   lines.push('- Chrome Dino art and the Google name remain Google\'s; only the extracted source is under BSD-3-Clause, so its legal status is PARTIAL_OPEN_LICENSE.');
   lines.push('- Hextris, Battle City and River Raid have UNVERIFIED legal status in the Vault; they are recorded as such and never described as fully open.');
   lines.push('- SkiFree sprites are credited to The Spriters Resource; separate sprite rights were not established, so its legal status is PARTIAL_OPEN_LICENSE.');

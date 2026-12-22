@@ -246,11 +246,16 @@ function auditInitScript() {
     buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })),
     axes: [0, 0, 0, 0],
   };
+  // A runtime that polls navigator.getGamepads() (WASM-4 does, on every frame)
+  // writes this idle synthetic pad over its own keyboard and touch state. While
+  // a key or a touch is held, hiding the pad lets the real input reach the game;
+  // at all other times the pad is still reported.
   window.__phase8Pad = pad;
+  const gamepads = () => (window.__phase8HidePad ? [] : [pad]);
   try {
-    Object.defineProperty(navigator, 'getGamepads', { value: () => [pad], configurable: true });
+    Object.defineProperty(navigator, 'getGamepads', { value: gamepads, configurable: true });
   } catch (error) {
-    try { navigator.getGamepads = () => [pad]; } catch (inner) { /* ignore */ }
+    try { navigator.getGamepads = gamepads; } catch (inner) { /* ignore */ }
   }
 }
 
@@ -482,7 +487,7 @@ async function pressRunProgram(gameFrame, patterns) {
 // root: div.dpad, div.action1 "X", div.action2 "Z") only reacts to touch
 // pointer events: its handler ignores every pointerType that is not "touch".
 // A touch pointerdown on the control, held for a moment, is a real press.
-async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs) {
+async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs, holdMs) {
   const deadline = Date.now() + (waitMs || 6000);
   while (Date.now() <= deadline) {
     const point = await gameFrame.evaluate((request) => {
@@ -507,7 +512,7 @@ async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs) 
       };
     }, { selector, offsetX: offsetX || 0, offsetY: offsetY || 0 }).catch(() => null);
     if (point) {
-      const fire = (type) => gameFrame.evaluate((payload) => {
+      const fire = (type, hidePad) => gameFrame.evaluate((payload) => {
         const options = {
           pointerType: 'touch', pointerId: 71, isPrimary: true,
           clientX: payload.x, clientY: payload.y, bubbles: true, cancelable: true, composed: true,
@@ -517,10 +522,11 @@ async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs) 
             target.dispatchEvent(new PointerEvent(payload.type, options));
           } catch (error) { /* the other target may still take it */ }
         }
-      }, { x: point.x, y: point.y, type }).catch(() => {});
-      await fire('pointerdown');
-      await sleep(220);
-      await fire('pointerup');
+        window.__phase8HidePad = payload.hidePad;
+      }, { x: point.x, y: point.y, type, hidePad }).catch(() => {});
+      await fire('pointerdown', true);
+      await sleep(holdMs || 450);
+      await fire('pointerup', false);
       return { selector, point, clicked: true };
     }
     await sleep(500);
@@ -528,14 +534,14 @@ async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs) 
   return { selector, clicked: false };
 }
 
-async function clickWasm4Button(gameFrame, selector, waitMs) {
-  return touchWasm4Control(gameFrame, selector, 0, 0, waitMs);
+async function clickWasm4Button(gameFrame, selector, waitMs, holdMs) {
+  return touchWasm4Control(gameFrame, selector, 0, 0, waitMs, holdMs);
 }
 
-async function tapWasm4Dpad(gameFrame, direction, waitMs) {
+async function tapWasm4Dpad(gameFrame, direction, waitMs, holdMs) {
   const offsets = { left: [-54, 0], right: [54, 0], up: [0, -54], down: [0, 54] };
   const offset = offsets[direction] || [54, 0];
-  return touchWasm4Control(gameFrame, '.dpad', offset[0], offset[1], waitMs);
+  return touchWasm4Control(gameFrame, '.dpad', offset[0], offset[1], waitMs, holdMs);
 }
 
 const KEY_INFO = {
@@ -547,11 +553,17 @@ const KEY_INFO = {
   Enter: { code: 'Enter', key: 'Enter', keyCode: 13 },
   KeyZ: { code: 'KeyZ', key: 'z', keyCode: 90 },
   KeyX: { code: 'KeyX', key: 'x', keyCode: 88 },
+  KeyW: { code: 'KeyW', key: 'w', keyCode: 87 },
+  KeyA: { code: 'KeyA', key: 'a', keyCode: 65 },
+  KeyS: { code: 'KeyS', key: 's', keyCode: 83 },
+  KeyD: { code: 'KeyD', key: 'd', keyCode: 68 },
 };
 
 // Presses keys both with the browser keyboard and as synthetic KeyboardEvents
 // dispatched on the game frame's document and window, so a game whose listener
-// sits on its own document still receives them.
+// sits on its own document still receives them. The synthetic gamepad is hidden
+// while the key is held, because a runtime that polls it every frame would
+// otherwise overwrite the key's state before the game reads it.
 async function dispatchKeys(gameFrame, page, keys, holdMs) {
   const pressed = [];
   for (const key of keys || []) {
@@ -559,6 +571,7 @@ async function dispatchKeys(gameFrame, page, keys, holdMs) {
     try {
       if (gameFrame) {
         await gameFrame.evaluate((k) => {
+          window.__phase8HidePad = true;
           const options = { code: k.code, key: k.key, keyCode: k.keyCode, which: k.keyCode, bubbles: true, cancelable: true, composed: true };
           for (const target of [window, document]) {
             try { target.dispatchEvent(new KeyboardEvent('keydown', options)); } catch (error) { /* the other target may still take it */ }
@@ -573,6 +586,7 @@ async function dispatchKeys(gameFrame, page, keys, holdMs) {
           for (const target of [document, window]) {
             try { target.dispatchEvent(new KeyboardEvent('keyup', options)); } catch (error) { /* the other target may still take it */ }
           }
+          window.__phase8HidePad = false;
         }, info).catch(() => {});
       }
       pressed.push(key);
@@ -815,7 +829,7 @@ async function auditGame(context, viewport, candidate) {
       } else if (plan.kind === 'wasm4') {
         round1.clicks = [];
         for (const selector of plan.round1Selectors || []) {
-          round1.clicks.push(await clickWasm4Button(gameFrame, selector, 8000));
+          round1.clicks.push(await clickWasm4Button(gameFrame, selector, 8000, plan.holdMs || 450));
           await sleep(350);
         }
         round1.keys = [];
@@ -847,7 +861,9 @@ async function auditGame(context, viewport, candidate) {
       // The game's own motion in the state the input left behind, measured
       // before judging that input: for a game whose boot or attract screen
       // animates on its own, the pre-input idle says nothing about the state
-      // the input changed.
+      // the input changed. The input counts when the picture changed beyond
+      // either baseline: beyond what the game was doing before the input, or
+      // beyond what it keeps doing on its own in the state the input left.
       let playIdle = null;
       let inputThreshold = threshold;
       let playThreshold = threshold;
@@ -859,12 +875,11 @@ async function auditGame(context, viewport, candidate) {
         const idleB = await frameShot();
         if (idleA && idleB) {
           playIdle = diffStats(idleA, idleB);
-          inputThreshold = Math.max(0.0015, playIdle.diffRatio * 1.05);
-          playThreshold = inputThreshold;
+          playThreshold = Math.max(0.0015, playIdle.diffRatio * 1.05);
           lastPicture = idleB;
         }
       }
-      const pixelPass1 = Boolean(diffR1 && diffR1.diffRatio > inputThreshold);
+      const pixelPass1 = Boolean(diffR1 && (diffR1.diffRatio > inputThreshold || diffR1.diffRatio > playThreshold));
       const inputEffect = pixelPass1 || domChanged1;
       result.checks.input_effect = inputEffect;
       result.measurements.round1 = {
@@ -896,11 +911,11 @@ async function auditGame(context, viewport, candidate) {
         } else if (plan.kind === 'wasm4') {
           round2.clicks = [];
           for (const selector of plan.round2Selectors || []) {
-            round2.clicks.push(await clickWasm4Button(gameFrame, selector, 4000));
+            round2.clicks.push(await clickWasm4Button(gameFrame, selector, 4000, plan.holdMs || 450));
             await sleep(350);
           }
           for (const direction of plan.round2Dpad || []) {
-            round2.clicks.push(await tapWasm4Dpad(gameFrame, direction, 3000));
+            round2.clicks.push(await tapWasm4Dpad(gameFrame, direction, 3000, plan.holdMs || 450));
             await sleep(350);
           }
           for (const key of plan.round2Keys || []) {

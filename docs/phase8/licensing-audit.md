@@ -9,23 +9,23 @@ Every game below is opened at its own official hosted page inside a frame. No RO
 
 | game | runtime | licence | legal status | Phase 8 status | notes |
 | --- | --- | --- | --- | --- | --- |
-| 2048 (`2048`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
+| 2048 (`2048`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
 | A Dark Room (`a-dark-room`) | html5-native | MPL-2.0 | OPEN_LICENSE | PASS |  |
-| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | BSD-3-Clause (extracted source) | PARTIAL_OPEN_LICENSE | PARTIAL |  |
-| Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
-| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
+| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | BSD-3-Clause (extracted source) | PARTIAL_OPEN_LICENSE | PASS |  |
+| Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | MIT | OPEN_LICENSE | PASS |  |
+| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | MIT | OPEN_LICENSE | PARTIAL |  |
 | Clumsy Bird (`clumsy-bird`) | melonjs | GPL-3.0 | OPEN_LICENSE | PARTIAL |  |
 | Blockly Games: Maze (`blockly-games-maze`) | blockly-games | Apache-2.0 | OPEN_LICENSE | PASS |  |
 | Hextris (`hextris`) | html5-native | NOASSERTION (see repository LICENSE) | UNVERIFIED | NOT_PLAYABLE |  |
-| HexGL (`hexgl`) | html5-native | MIT | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
-| Astray (`astray`) | html5-native | Unlicense | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
+| HexGL (`hexgl`) | html5-native | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
+| Astray (`astray`) | html5-native | Unlicense | OPEN_LICENSE | PASS |  |
 | Catch The Cat (`catch-the-cat`) | html5-native | MIT | OPEN_LICENSE | PASS |  |
 | Floppy Bird (`floppy-bird`) | html5-native | Apache-2.0 | OPEN_LICENSE | PASS |  |
-| Battle City (`battle-city`) | html5-native | UNVERIFIED (GitHub API reports no license) | UNVERIFIED | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
-| River Raid (`river-raid`) | html5-native | UNVERIFIED (GitHub API reports no license) | UNVERIFIED | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
-| Pac-Man (`pac-man`) | html5-native | CC0-1.0 | PARTIAL_OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The Pac-Man name and characters remain Namco IP. |
-| SkiFree (`skifree-js`) | html5-native | MIT (code; sprite credit noted in README) | PARTIAL_OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The README credits the sprites to The Spriters Resource. |
-| Blockly Games: Bird (`blockly-games-bird`) | blockly-games | Apache-2.0 | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
+| Battle City (`battle-city`) | html5-native | UNVERIFIED (GitHub API reports no license) | UNVERIFIED | PASS |  |
+| River Raid (`river-raid`) | html5-native | UNVERIFIED (GitHub API reports no license) | UNVERIFIED | PASS |  |
+| Pac-Man (`pac-man`) | html5-native | CC0-1.0 | PARTIAL_OPEN_LICENSE | PASS |  |
+| SkiFree (`skifree-js`) | html5-native | MIT (code; sprite credit noted in README) | PARTIAL_OPEN_LICENSE | PASS |  |
+| Blockly Games: Bird (`blockly-games-bird`) | blockly-games | Apache-2.0 | OPEN_LICENSE | PASS |  |
 
 ## Runtime engines
 
@@ -37,7 +37,7 @@ Every game below is opened at its own official hosted page inside a frame. No RO
 ## What is not claimed
 
 - Nothing is relicensed by this repository; each game stays on its own origin under its own licence.
-- Pac-Man name and characters remain Namco intellectual property; the Pac-Man candidate is not tested in this run and stays Not Playable.
+- Pac-Man name and characters remain Namco intellectual property; its status comes only from the measured browser result in this run.
 - Chrome Dino art and the Google name remain Google's; only the extracted source is under BSD-3-Clause, so its legal status is PARTIAL_OPEN_LICENSE.
 - Hextris, Battle City and River Raid have UNVERIFIED legal status in the Vault; they are recorded as such and never described as fully open.
 - SkiFree sprites are credited to The Spriters Resource; separate sprite rights were not established, so its legal status is PARTIAL_OPEN_LICENSE.
