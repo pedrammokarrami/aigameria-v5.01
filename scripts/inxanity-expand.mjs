@@ -367,7 +367,10 @@ if (collectionProbe) {
     ? (host.ok ? `HTTP ${host.status}` : `no answer (${host.error || `HTTP ${host.status}`})`)
     : 'not checked';
   lines.push(`- Real Chromium probe (${collectionProbe.at}, ${probeBrowserName(collectionProbe.browser)}): ${collectionGames.length} games enumerated from the repository README (${collectionSummary ? collectionSummary.readme_listed : '?'} listed) and its master tree; ${collectionPlayable.length} PLAYABLE, ${collectionSummary ? collectionSummary.partial : '?'} PARTIAL, ${collectionSummary ? collectionSummary.not_playable : '?'} NOT_PLAYABLE, ${collectionSummary ? collectionSummary.blocked : '?'} BLOCKED. Evidence: \`${COLLECTION_PROBE_FILE}\`.`);
-  lines.push(`- The README official host at ${host ? host.url : 'game.webxinxin.com'} gave ${hostLine}; each game was therefore opened from its own repository file through htmlpreview.github.io, the same existing source under the repository MIT licence.`);
+  const serving = collectionProbe.source && collectionProbe.source.serving
+    ? collectionProbe.source.serving
+    : 'each game was opened from its own repository file';
+  lines.push(`- The README official host at ${host ? host.url : 'game.webxinxin.com'} gave ${hostLine}; ${serving}`);
   if (collectionPlayable.length) lines.push(`- PLAYABLE games: ${collectionPlayable.map((one) => one.title || one.id).join(', ')}.`);
   lines.push('- None is yet a row of the 306-game INXANITY catalog: catalog.json, its evidence.json and docs/archive/verified-games.json are unchanged until they are registered in the INXANITY catalog snapshot.');
 } else {
