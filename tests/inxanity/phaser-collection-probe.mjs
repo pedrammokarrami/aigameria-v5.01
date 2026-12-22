@@ -3,52 +3,88 @@
 // Real Chromium probe of the channingbreeze/games Phaser collection (MIT).
 //
 // The collection is enumerated from the repository itself at run time: its
-// README game list and its master tree (every folder with an index.html or
-// index.htm, except the server-side partials, services and tools folders).
-// Every game is opened from its own file in that repository, rendered by the
-// public htmlpreview.github.io blob renderer, because the README's official
-// host http://game.webxinxin.com did not answer (its own reachability check is
-// recorded below).
+// master tarball is downloaded and extracted, its README game list and every
+// folder with an index.html or index.htm (except the server-side partials,
+// services and tools folders) are read from those extracted files, and each
+// game is served from them by a local static HTTP server at its own repository
+// path — the way the official host served them — so every relative asset path
+// resolves. The README's official host http://game.webxinxin.com is checked
+// too; it did not answer.
 //
-// Desktop 1440x900 (real mouse) and phone 390x844 (real touch, DPR 1): the
-// game page must present its own canvas and a rendered picture, and real
-// trusted input (taps, drags, and arrow/space keys on desktop) must change
-// that picture above the game's own idle motion, twice (repeatability).
-// Screenshots, JS errors and failed requests are kept. A game is PLAYABLE
-// only when every check passes; nothing is typed by hand and no game is
-// authored.
+// Desktop 1440x900 (real mouse) and phone 390x844 (real touch): the game page
+// must present its own canvas and a rendered picture that has settled, and
+// real trusted input (a tap grid and a drag, plus arrow/space keys on
+// desktop) must change that picture above the game's own idle motion, twice
+// (repeatability). Screenshots, JS errors and failed requests are kept. A
+// game is PLAYABLE only when every check passes; nothing is typed by hand
+// and no game is authored.
 
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
-import { mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { createServer } from 'node:http';
+import { createReadStream } from 'node:fs';
+import { mkdir, mkdtemp, readFile, readdir, stat, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { extname, join, resolve, sep } from 'node:path';
+import { x as extractTar } from 'tar';
 
 const REPO = 'channingbreeze/games';
 const BRANCH = 'master';
-const README_URL = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/README.md`;
-const TREE_URL = `https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`;
-const OFFICIAL_HOST = 'http://game.webxinxin.com';
-const OFFICIAL_CHECK_URL = `${OFFICIAL_HOST}/2048/`;
-const RENDERER_BASE = `https://htmlpreview.github.io/?https://github.com/${REPO}/blob/${BRANCH}/`;
+const TARBALL_URL = `https://codeload.github.com/${REPO}/tar.gz/refs/heads/${BRANCH}`;
+const OFFICIAL_CHECK_URL = 'http://game.webxinxin.com/2048/';
 const OUT = join(process.cwd(), 'docs/inxanity/agents/phaser-collection');
 const NON_GAMES = new Set(['partials', 'services', 'tools']);
-const CONCURRENCY = Math.max(1, Number(process.env.INXANITY_COLLECTION_CONCURRENCY || 3));
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const CONCURRENCY = Math.max(1, Number(process.env.INXANITY_COLLECTION_CONCURRENCY || 4));
+const sleep = (ms) => new Promise((resolveSleep) => setTimeout(resolveSleep, ms));
 const HEADERS = { 'user-agent': 'aigameria-inxanity-phaser-collection-probe' };
 if (process.env.GITHUB_TOKEN) HEADERS.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-
-async function readText(url, timeoutMs = 30000) {
-  const response = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(timeoutMs) });
-  if (!response.ok) throw new Error(`HTTP ${response.status} from ${url}`);
-  return response.text();
-}
 
 function sanitize(value) {
   return String(value).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'game';
 }
 
-// ---------- Enumerate the collection from the repository itself ----------
-const readme = await readText(README_URL);
+// ---------- The repository's own files, downloaded and extracted ----------
+const tarballResponse = await fetch(TARBALL_URL, {
+  headers: HEADERS,
+  redirect: 'follow',
+  signal: AbortSignal.timeout(300000),
+});
+if (!tarballResponse.ok) throw new Error(`HTTP ${tarballResponse.status} from ${TARBALL_URL}`);
+const tarballBytes = Buffer.from(await tarballResponse.arrayBuffer());
+const tarball = {
+  url: TARBALL_URL,
+  bytes: tarballBytes.length,
+  etag: tarballResponse.headers.get('etag'),
+  last_modified: tarballResponse.headers.get('last-modified'),
+};
+const workDir = await mkdtemp(join(tmpdir(), 'aigameria-phaser-collection-'));
+const tarPath = join(workDir, 'games.tar.gz');
+await writeFile(tarPath, tarballBytes);
+const extractDir = join(workDir, 'files');
+await mkdir(extractDir, { recursive: true });
+await extractTar({ file: tarPath, cwd: extractDir });
+const extractedFolders = (await readdir(extractDir, { withFileTypes: true })).filter((one) => one.isDirectory());
+const rootName = extractedFolders.length ? extractedFolders[0].name : '';
+if (!rootName) throw new Error('the tarball had no root folder');
+const ROOT = join(extractDir, rootName);
+
+async function walk(dir, prefix = '') {
+  const out = [];
+  const items = await readdir(dir, { withFileTypes: true });
+  for (const item of items) {
+    const path = prefix ? `${prefix}/${item.name}` : item.name;
+    if (item.isDirectory()) {
+      out.push(...(await walk(join(dir, item.name), path)));
+    } else if (item.isFile()) {
+      out.push(path);
+    }
+  }
+  return out;
+}
+
+const blobPaths = await walk(ROOT);
+const pathSet = new Set(blobPaths);
+const readme = await readFile(join(ROOT, 'README.md'), 'utf8');
 const readmeEntries = [];
 for (const match of readme.matchAll(/^\s*\*\s*\[([^\]]+?)\]\s*\((https?:\/\/[^)]+)\)/gm)) {
   const label = match[1].trim();
@@ -58,12 +94,6 @@ for (const match of readme.matchAll(/^\s*\*\s*\[([^\]]+?)\]\s*\((https?:\/\/[^)]
   const title = (parts[1] || parts[0] || '').trim();
   if (id) readmeEntries.push({ id, title, official_url: url });
 }
-
-const tree = JSON.parse(await readText(TREE_URL));
-const blobPaths = (Array.isArray(tree.tree) ? tree.tree : [])
-  .filter((one) => one && one.type === 'blob' && typeof one.path === 'string')
-  .map((one) => one.path);
-const pathSet = new Set(blobPaths);
 
 function repoPathFor(id) {
   for (const path of [`${id}/index.html`, `${id}/index.htm`]) {
@@ -85,38 +115,7 @@ function repoPathFor(id) {
   return html.find((one) => one.endsWith('exam8.html')) || html[0] || null;
 }
 
-const candidates = [];
-const listed = new Set();
-for (const entry of readmeEntries) {
-  const path = repoPathFor(entry.id);
-  candidates.push({
-    id: entry.id,
-    file: sanitize(entry.id),
-    title: entry.title,
-    readme_listed: true,
-    official_url: entry.official_url,
-    repo_path: path,
-    url: path ? `${RENDERER_BASE}${path}` : null,
-  });
-  listed.add(entry.id);
-}
-for (const path of blobPaths) {
-  if (!/\/index\.html?$/.test(path)) continue;
-  const folder = path.split('/')[0];
-  if (NON_GAMES.has(folder) || listed.has(folder)) continue;
-  listed.add(folder);
-  candidates.push({
-    id: folder,
-    file: sanitize(folder),
-    title: null,
-    readme_listed: false,
-    official_url: null,
-    repo_path: path,
-    url: `${RENDERER_BASE}${path}`,
-  });
-}
-
-// ---------- The official host's own reachability ----------
+// ---------- The README's official host, checked on its own ----------
 const officialHost = {
   url: OFFICIAL_CHECK_URL,
   checked: false,
@@ -137,6 +136,100 @@ try {
 } catch (error) {
   officialHost.checked = true;
   officialHost.error = String((error && error.message) || error).slice(0, 200);
+}
+
+// ---------- A local static HTTP server for the extracted files ----------
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.htm': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg',
+  '.ogg': 'audio/ogg',
+  '.wav': 'audio/wav',
+  '.m4a': 'audio/mp4',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
+  '.otf': 'font/otf',
+  '.fnt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.atlas': 'text/plain; charset=utf-8',
+};
+const ROOT_RESOLVED = resolve(ROOT);
+const server = createServer(async (request, response) => {
+  try {
+    const url = new URL(request.url || '/', 'http://127.0.0.1');
+    let path = decodeURIComponent(url.pathname);
+    if (path.endsWith('/')) path += 'index.html';
+    const target = resolve(ROOT_RESOLVED, `.${path}`);
+    if (target !== ROOT_RESOLVED && !target.startsWith(`${ROOT_RESOLVED}${sep}`)) {
+      response.writeHead(403, { 'content-type': 'text/plain' });
+      response.end('forbidden');
+      return;
+    }
+    const info = await stat(target).catch(() => null);
+    if (!info || !info.isFile()) {
+      response.writeHead(404, { 'content-type': 'text/plain' });
+      response.end('not found');
+      return;
+    }
+    response.writeHead(200, {
+      'content-type': MIME[extname(target).toLowerCase()] || 'application/octet-stream',
+      'content-length': info.size,
+      'cache-control': 'no-store',
+    });
+    createReadStream(target).pipe(response);
+  } catch (error) {
+    response.writeHead(500, { 'content-type': 'text/plain' });
+    response.end('error');
+  }
+});
+await new Promise((resolveListen) => server.listen(0, '127.0.0.1', resolveListen));
+const port = server.address().port;
+const BASE = `http://127.0.0.1:${port}`;
+
+// ---------- Candidates, from the extracted README and tree ----------
+const candidates = [];
+const listed = new Set();
+for (const entry of readmeEntries) {
+  const path = repoPathFor(entry.id);
+  candidates.push({
+    id: entry.id,
+    file: sanitize(entry.id),
+    title: entry.title,
+    readme_listed: true,
+    official_url: entry.official_url,
+    repo_path: path,
+    url: path ? `${BASE}/${path}` : null,
+  });
+  listed.add(entry.id);
+}
+for (const path of blobPaths) {
+  if (!/\/index\.html?$/.test(path)) continue;
+  const folder = path.split('/')[0];
+  if (NON_GAMES.has(folder) || listed.has(folder)) continue;
+  listed.add(folder);
+  candidates.push({
+    id: folder,
+    file: sanitize(folder),
+    title: null,
+    readme_listed: false,
+    official_url: null,
+    repo_path: path,
+    url: `${BASE}/${path}`,
+  });
 }
 
 // ---------- Picture measurements ----------
@@ -260,18 +353,35 @@ async function shot(page, clip) {
   return page.screenshot({ clip, timeout: 25000 });
 }
 
+async function settle(page, clip) {
+  let previous = await shot(page, clip);
+  let stable = 0;
+  let waited = 0;
+  const deadline = Date.now() + 15000;
+  while (Date.now() < deadline && stable < 2) {
+    await sleep(600);
+    waited += 600;
+    const next = await shot(page, clip);
+    const diff = diffStats(previous, next);
+    if (diff.diffRatio < 0.0012) stable += 1;
+    else stable = 0;
+    previous = next;
+  }
+  return { buffer: previous, waited, settled: stable >= 2 };
+}
+
 async function press(page, cdp, profile, x, y) {
   if (profile.hasTouch) {
     await cdp.send('Input.dispatchTouchEvent', {
       type: 'touchStart',
       touchPoints: [{ x, y, id: 1, radiusX: 3, radiusY: 3, force: 1 }],
     });
-    await sleep(70);
+    await sleep(60);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   } else {
     await page.mouse.move(x, y);
     await page.mouse.down();
-    await sleep(60);
+    await sleep(50);
     await page.mouse.up();
   }
 }
@@ -317,6 +427,14 @@ function spotAt(surface, clip, fx, fy) {
   };
 }
 
+function tapGrid(surface, clip, cols, rows) {
+  const spots = [];
+  for (const fy of rows) {
+    for (const fx of cols) spots.push(spotAt(surface, clip, fx, fy));
+  }
+  return spots;
+}
+
 function combine(statuses) {
   if (statuses.some((one) => one === 'BLOCKED')) return 'BLOCKED';
   if (statuses.some((one) => one === 'NOT_PLAYABLE')) return 'NOT_PLAYABLE';
@@ -342,6 +460,7 @@ async function probe(browser, candidate, profile) {
     checks: {
       loaded: false,
       rendered: false,
+      settled: false,
       input_effect: false,
       second_input_effect: false,
       repeatable: false,
@@ -411,14 +530,16 @@ async function probe(browser, candidate, profile) {
       result.reason = `the game page did not present its own canvas: ${JSON.stringify(info && (info.error || { title: info.title, canvases: info.canvases }))}`.slice(0, 300);
       return result;
     }
-    await sleep(2200);
     const clip = clipFor(surface, { width: profile.width, height: profile.height });
     result.measurements.surface = surface;
     result.measurements.clip = clip;
-    const before = await shot(page, clip);
-    await sleep(450);
+    const settled = await settle(page, clip);
+    result.measurements.settle = { waited: settled.waited, settled: settled.settled };
+    result.checks.settled = settled.settled;
+    const before = settled.buffer;
+    await sleep(400);
     const idle1 = await shot(page, clip);
-    await sleep(450);
+    await sleep(400);
     const idle2 = await shot(page, clip);
     const idleDiff1 = diffStats(before, idle1);
     const idleDiff2 = diffStats(idle1, idle2);
@@ -433,46 +554,47 @@ async function probe(browser, candidate, profile) {
       result.reason = `the game surface produced no rendered picture (blank or flat: ${JSON.stringify(picture)})`;
       return result;
     }
-    // Round 1: real pointer/touch taps and a horizontal drag.
-    const spots1 = [
-      spotAt(surface, clip, 0.5, 0.5),
-      spotAt(surface, clip, 0.5, 0.62),
-      spotAt(surface, clip, 0.3, 0.5),
-      spotAt(surface, clip, 0.7, 0.5),
-    ];
+    // Round 1: a real tap grid over the whole surface and a horizontal drag.
+    const spots1 = tapGrid(surface, clip, [0.2, 0.5, 0.8], [0.2, 0.35, 0.5, 0.65, 0.8]);
     for (const spot of spots1) {
       await press(page, cdp, profile, spot.x, spot.y);
-      await sleep(220);
+      await sleep(170);
     }
     await drag(page, cdp, profile, spotAt(surface, clip, 0.3, 0.55), spotAt(surface, clip, 0.7, 0.55));
-    await sleep(300);
+    await sleep(350);
     const afterA = await shot(page, clip);
     const diffA = diffStats(idle2, afterA);
-    result.measurements.firstInput = { diff: diffA, spots: spots1, drag: 'horizontal 0.3,0.55 -> 0.7,0.55' };
+    result.measurements.firstInput = {
+      diff: diffA,
+      taps: spots1.length,
+      grid: { cols: [0.2, 0.5, 0.8], rows: [0.2, 0.35, 0.5, 0.65, 0.8] },
+      drag: 'horizontal 0.3,0.55 -> 0.7,0.55',
+    };
     result.checks.input_effect = diffA.diffRatio > threshold;
-    // Round 2: other real taps, a vertical drag and (desktop) arrow/space keys.
-    const spots2 = [
-      spotAt(surface, clip, 0.5, 0.3),
-      spotAt(surface, clip, 0.5, 0.72),
-      spotAt(surface, clip, 0.4, 0.4),
-      spotAt(surface, clip, 0.6, 0.6),
-    ];
+    // Round 2: another real tap grid, a vertical drag and (desktop) keys.
+    const spots2 = tapGrid(surface, clip, [0.25, 0.5, 0.75], [0.25, 0.45, 0.65, 0.8]);
     for (const spot of spots2) {
       await press(page, cdp, profile, spot.x, spot.y);
-      await sleep(220);
+      await sleep(170);
     }
-    await drag(page, cdp, profile, spotAt(surface, clip, 0.5, 0.35), spotAt(surface, clip, 0.5, 0.75));
+    await drag(page, cdp, profile, spotAt(surface, clip, 0.5, 0.3), spotAt(surface, clip, 0.5, 0.7));
     await sleep(200);
     if (!profile.hasTouch) {
       for (const key of ['Space', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown']) {
         await page.keyboard.press(key);
-        await sleep(160);
+        await sleep(150);
       }
     }
-    await sleep(300);
+    await sleep(350);
     const afterB = await shot(page, clip);
     const diffB = diffStats(afterA, afterB);
-    result.measurements.secondInput = { diff: diffB, spots: spots2, drag: 'vertical 0.5,0.35 -> 0.5,0.75', keys: profile.hasTouch ? [] : ['Space', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'] };
+    result.measurements.secondInput = {
+      diff: diffB,
+      taps: spots2.length,
+      grid: { cols: [0.25, 0.5, 0.75], rows: [0.25, 0.45, 0.65, 0.8] },
+      drag: 'vertical 0.5,0.3 -> 0.5,0.7',
+      keys: profile.hasTouch ? [] : ['Space', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'],
+    };
     result.checks.second_input_effect = diffB.diffRatio > threshold;
     result.checks.repeatable = result.checks.input_effect && result.checks.second_input_effect;
     result.checks.js_errors = errors.length === 0;
@@ -481,12 +603,9 @@ async function probe(browser, candidate, profile) {
     result.failed = failed.slice(0, 8);
     result.ignored_requests = ignored.slice(0, 8);
     await mkdir(OUT, { recursive: true });
-    await writeFile(join(OUT, `${candidate.file}-${profile.label}-before.png`), before);
-    await writeFile(join(OUT, `${candidate.file}-${profile.label}-after.png`), afterB);
-    result.evidence = [
-      `docs/inxanity/agents/phaser-collection/${candidate.file}-${profile.label}-before.png`,
-      `docs/inxanity/agents/phaser-collection/${candidate.file}-${profile.label}-after.png`,
-    ];
+    const name = `${candidate.file}-${profile.label}-after.png`;
+    await writeFile(join(OUT, name), afterB);
+    result.evidence = [`docs/inxanity/agents/phaser-collection/${name}`];
     result.checks.screenshots = true;
     const missing = [];
     if (!result.checks.input_effect) missing.push('real input did not change the picture above the idle motion');
@@ -557,6 +676,7 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: Math.min(CONCURRENCY, tasks.length) }, () => worker()));
 await browser.close().catch(() => {});
+server.close();
 
 const games = candidates.map((candidate) => {
   const profilesRun = (resultsByFile.get(candidate.file) || []).sort((a, b) => (a.profile < b.profile ? -1 : 1));
@@ -590,7 +710,7 @@ await mkdir(OUT, { recursive: true });
 await writeFile(
   join(OUT, 'evidence.json'),
   `${JSON.stringify({
-    schema: 'aigameria.inxanity.phaser-collection-probe/1',
+    schema: 'aigameria.inxanity.phaser-collection-probe/2',
     at: new Date().toISOString(),
     repository: `https://github.com/${REPO}`,
     license: 'MIT',
@@ -598,13 +718,13 @@ await writeFile(
     runtime: 'phaser',
     browser: version,
     source: {
-      readme: README_URL,
-      tree: TREE_URL,
-      renderer: 'https://htmlpreview.github.io/ (the public GitHub blob renderer opens the repository file itself)',
+      tarball,
+      extracted_root: rootName,
       official_host: officialHost,
-      note: 'The collection is enumerated from the repository README and master tree at run time. Each game is opened from its own index file in the repository through htmlpreview.github.io; the README official host is checked separately above. No game is authored.',
+      serving: 'Each game is served from the repository\'s own extracted tarball files by a local static HTTP server at its repository path, so every relative asset path resolves. Nothing is authored.',
+      note: 'The collection is enumerated from the repository README and its files at run time. The README official host is checked separately above.',
     },
-    checks_note: 'A PLAYABLE verdict needs: the game page loads with its own canvas, renders, and real pointer/touch input (taps and drags, plus arrow/space keys on desktop) changes the picture above the idle motion twice. Every number is measured by this run.',
+    checks_note: 'A PLAYABLE verdict needs: the game page loads with its own canvas, the rendered picture settles, and real pointer/touch input (a tap grid and a drag, plus arrow/space keys on desktop) changes the picture above the idle motion twice. Every number is measured by this run.',
     summary,
     games,
   }, null, 2)}\n`,

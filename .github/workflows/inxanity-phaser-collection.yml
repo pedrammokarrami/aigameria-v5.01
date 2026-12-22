@@ -1,11 +1,12 @@
 name: inxanity phaser collection probe
 
-# Enumerates channingbreeze/games (MIT) from its README and master tree at
-# run time, opens every game in real Chromium from its own repository file
-# through htmlpreview.github.io at the desktop 1440x900 (mouse) and phone
-# 390x844 (touch) profiles, and commits the measured evidence to this
-# branch. The README's official host is checked too. No game is authored
-# and no verdict is changed.
+# Enumerates channingbreeze/games (MIT) from its master tarball at run time,
+# serves every game from the repository's own extracted files at its
+# repository path through a local static HTTP server, opens it in real
+# Chromium at the desktop 1440x900 (mouse) and phone 390x844 (touch)
+# profiles, and commits the measured evidence to this branch. The README's
+# official host is checked too. No game is authored and no verdict is
+# changed.
 
 on:
   push:
@@ -45,9 +46,12 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Run the real Chromium probe of the Phaser collection
         env:
-          INXANITY_COLLECTION_CONCURRENCY: '3'
+          INXANITY_COLLECTION_CONCURRENCY: '4'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node tests/inxanity/phaser-collection-probe.mjs
+        run: |
+          set -euo pipefail
+          rm -rf docs/inxanity/agents/phaser-collection
+          node tests/inxanity/phaser-collection-probe.mjs
       - name: Keep the probe evidence
         if: always()
         uses: actions/upload-artifact@v4
