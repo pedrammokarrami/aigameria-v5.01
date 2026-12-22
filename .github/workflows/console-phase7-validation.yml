@@ -12,6 +12,7 @@ on:
   push:
     branches:
       - 'feat/console-phase7-validation'
+      - 'mission/phase7-regression-completion'
     paths:
       - 'apps/web/**'
       - 'tests/console-phase7/**'
@@ -226,8 +227,14 @@ jobs:
             exit 0
           fi
           git commit -m "docs: the Phase 7 real console validation evidence [skip ci]"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'the Phase 7 evidence could not be pushed after retries' >&2
+          exit 1
       - name: Keep every Phase 7 report, score, audit, test result and screenshot
         if: always()
         uses: actions/upload-artifact@v4
