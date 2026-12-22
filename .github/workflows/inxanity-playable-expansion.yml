@@ -90,6 +90,16 @@ jobs:
             git push --force-with-lease origin "agent/${agent}"
             git checkout "${base}"
           done
+          git checkout "${base}"
+          for pair in \
+            "catch-the-cat:catch-the-cat.json" \
+            "phaser-collection:phaser-collection.json" \
+            "licence-verification:licence-verification.json" \
+            "game-recovery:game-recovery.json"; do
+            agent="${pair%%:*}"
+            file="${pair##*:}"
+            git checkout "agent/${agent}" -- "docs/inxanity/agents/${file}"
+          done
           git add docs/inxanity/agents
           if git diff --cached --quiet; then
             echo 'the expansion reports are already integrated'

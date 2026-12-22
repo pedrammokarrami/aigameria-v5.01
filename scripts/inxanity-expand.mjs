@@ -105,6 +105,11 @@ const catProbeProfile = (one) => ({
   errors: Array.isArray(one.errors) ? one.errors : [],
   failed_requests: Array.isArray(one.failed) ? one.failed : [],
 });
+const probeBrowserName = (value) => {
+  if (!value) return 'Chromium';
+  if (typeof value === 'string') return value;
+  return [value.name, value.version].filter(Boolean).join(' ') || 'Chromium';
+};
 const catProbeScreenshots = [
   'docs/inxanity/agents/catch-the-cat/desktop-before-input.png',
   'docs/inxanity/agents/catch-the-cat/desktop-idle-1.png',
@@ -294,7 +299,7 @@ lines.push(`- Candidate: ${cat ? cat.title : 'missing'} (${cat ? cat.repository 
 lines.push(`- Hosted build: ${cat ? cat.hosted_build : 'none'}.`);
 lines.push(`- Status: ${catProbePlayable ? 'PLAYABLE' : cat ? cat.status : 'MISSING'} — in the INXANITY catalog: ${Boolean(catCatalog)}; in the probe evidence: ${Boolean(catRow)}; playable: ${catPlayable}.`);
 if (catProbePlayable) {
-  lines.push(`- Real Chromium probe (${catProbe.at}, ${catProbe.browser ? `${catProbe.browser.name} ${catProbe.browser.version}` : 'Chromium'}): the hosted build passed on desktop ${catProbeDesktop.viewport.width}x${catProbeDesktop.viewport.height} (mouse) and phone ${catProbePhone.viewport.width}x${catProbePhone.viewport.height} (touch). The game loaded and rendered, real input changed its picture above the idle motion twice (desktop diffRatio ${catProbeDesktop.measurements.firstInput.diff.diffRatio} then ${catProbeDesktop.measurements.secondInput.diff.diffRatio}, phone ${catProbePhone.measurements.firstInput.diff.diffRatio} then ${catProbePhone.measurements.secondInput.diff.diffRatio}; threshold ${catProbeDesktop.measurements.idle.threshold}; idle motion ${catProbeDesktop.measurements.idle.idleMax} and ${catProbePhone.measurements.idle.idleMax}), and no JS error or failed request was seen. Evidence: \`${CAT_PROBE_FILE}\` and ${catProbeEvidence.screenshots.length} screenshots; probe commit ${catProbeEvidence.probe_commit}, run ${catProbeEvidence.run_id}, job ${catProbeEvidence.run_job}.`);
+  lines.push(`- Real Chromium probe (${catProbe.at}, ${probeBrowserName(catProbe.browser)}): the hosted build passed on desktop ${catProbeDesktop.viewport.width}x${catProbeDesktop.viewport.height} (mouse) and phone ${catProbePhone.viewport.width}x${catProbePhone.viewport.height} (touch). The game loaded and rendered, real input changed its picture above the idle motion twice (desktop diffRatio ${catProbeDesktop.measurements.firstInput.diff.diffRatio} then ${catProbeDesktop.measurements.secondInput.diff.diffRatio}, phone ${catProbePhone.measurements.firstInput.diff.diffRatio} then ${catProbePhone.measurements.secondInput.diff.diffRatio}; threshold ${catProbeDesktop.measurements.idle.threshold}; idle motion ${catProbeDesktop.measurements.idle.idleMax} and ${catProbePhone.measurements.idle.idleMax}), and no JS error or failed request was seen. Evidence: \`${CAT_PROBE_FILE}\` and ${catProbeEvidence.screenshots.length} screenshots; probe commit ${catProbeEvidence.probe_commit}, run ${catProbeEvidence.run_id}, job ${catProbeEvidence.run_job}.`);
   lines.push('- It is not yet a row of the 306-game INXANITY catalog: catalog.json, its evidence.json and docs/archive/verified-games.json are unchanged until it is registered in the INXANITY catalog snapshot.');
 } else {
   lines.push('- No real Chromium probe of it has run yet, so it is not called playable. It is ready to be registered in the catalog and probed.');
