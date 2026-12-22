@@ -1,0 +1,3643 @@
+{
+  "schema": "aigameria.inxanity.expansion-agent/4",
+  "agent": "game-recovery",
+  "at": "2026-12-22T11:16:02.753Z",
+  "mission": "Investigate the PARTIALLY_PLAYABLE, EXTERNAL_ONLY, BROKEN and UNAVAILABLE games and find a valid alternative recorded URL for a re-probe.",
+  "summary": {
+    "non_playable": 237,
+    "verdicts": {
+      "PARTIALLY_PLAYABLE": 145,
+      "EXTERNAL_ONLY": 74,
+      "UNAVAILABLE": 16,
+      "BROKEN": 2
+    },
+    "re_probe_candidates": 0,
+    "without_alternative": 237,
+    "rule": "A game is re-probed only when a valid alternative recorded URL exists. A blank surface, loading screen, blocking overlay or attract screen is never classified as playable."
+  },
+  "games": [
+    {
+      "id": "counter-strike-1-6",
+      "title": "Counter-Strike 1.6",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the frame rendered a game surface but the picture looked blank in the probe.",
+      "tried_urls": [
+        "https://combatskirmish.net/quickjoin",
+        "https://play.gamesportedtobrowser.com/p/counter-strike-surf"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "lego-island",
+      "title": "LEGO Island",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "tried_urls": [
+        "https://isle.pizza/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "taipei-rush",
+      "title": "Taipei Rush",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://www.taipei-rush.app/"
+      ],
+      "catalog_urls": [
+        "https://www.taipei-rush.app/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "redcoats",
+      "title": "Redcoats",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://redcoats.io/app/"
+      ],
+      "catalog_urls": [
+        "https://redcoats.io/app/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "park-baron",
+      "title": "Park Baron",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://parkbaron.com/play"
+      ],
+      "catalog_urls": [
+        "https://parkbaron.com/play"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "seedbed",
+      "title": "Seedbed",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://www.playseedbed.com/"
+      ],
+      "catalog_urls": [
+        "https://www.playseedbed.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "grand-theft-auto-iii",
+      "title": "GTA III",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://wasmarcade.com/gta3",
+        "https://quenq.com/apps/iii-online/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "halo-combat-evolved",
+      "title": "Halo: Combat Evolved",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://halo.exenu.co.uk/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "cyberpunk-2077",
+      "title": "Cyberpunk 2077",
+      "verdict": "UNAVAILABLE",
+      "reason": "Host offline. The fan site that ran this port is paused, so Cyberpunk 2077 can't be played here right now.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "wwe-here-comes-the-pain",
+      "title": "WWE SmackDown! Here Comes the Pain",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://wwepain.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://wwepain.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "mk-shaolin-monks",
+      "title": "Mortal Kombat: Shaolin Monks",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://mortalkombatsm.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://mortalkombatsm.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "burnout-3",
+      "title": "Burnout 3: Takedown",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/burnout-3",
+        "https://ps2.playtab.fun/b3td/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/burnout-3",
+        "https://ps2.playtab.fun/b3td/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "hollow-knight",
+      "title": "Hollow Knight",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/hollow-knight",
+        "https://justplayweb.com/play/hollow-knight/",
+        "https://fnaffree.io/hollow-knight",
+        "https://hollowknight.io/hollow-knight-unblocked"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/hollow-knight",
+        "https://justplayweb.com/play/hollow-knight/",
+        "https://fnaffree.io/hollow-knight",
+        "https://hollowknight.io/hollow-knight-unblocked"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "worms-open-warfare-2",
+      "title": "Worms: Open Warfare 2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://justplayweb.com/play/worms-ow2/"
+      ],
+      "catalog_urls": [
+        "https://justplayweb.com/play/worms-ow2/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "guitar-hero-3",
+      "title": "Guitar Hero III",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://lasvegasherogame.com/gh3/",
+        "https://gh3.thediaryofchris.net/index.html"
+      ],
+      "catalog_urls": [
+        "https://lasvegasherogame.com/gh3/",
+        "https://gh3.thediaryofchris.net/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "midnight-club-3",
+      "title": "Midnight Club 3: DUB Edition",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://midnighhtclub3.online/"
+      ],
+      "catalog_urls": [
+        "https://midnighhtclub3.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "wwe-svr-2011",
+      "title": "WWE SmackDown vs. Raw 2011",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://wwe2011.online/"
+      ],
+      "catalog_urls": [
+        "https://wwe2011.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "pes-2014",
+      "title": "PES 2014",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/pes-2014",
+        "https://pes14.online/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/pes-2014",
+        "https://pes14.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fifa-14",
+      "title": "FIFA 14",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://fifa14.online/"
+      ],
+      "catalog_urls": [
+        "https://fifa14.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "need-for-speed-underground-2",
+      "title": "Need for Speed: Underground 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/need-for-speed-underground-2",
+        "https://nfsunderground2.site/",
+        "https://nfsunderground2.gamingretro.online/",
+        "https://nfsu2.xyz/",
+        "https://nfsu2mod.xyz/",
+        "https://ps2.playtab.fun/nfsu2online/",
+        "https://play.gamesportedtobrowser.com/p/need-for-speed-underground-2-gba"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/need-for-speed-underground-2",
+        "https://nfsunderground2.site/",
+        "https://nfsunderground2.gamingretro.online/",
+        "https://nfsu2.xyz/",
+        "https://nfsu2mod.xyz/",
+        "https://ps2.playtab.fun/nfsu2online/",
+        "https://play.gamesportedtobrowser.com/p/need-for-speed-underground-2-gba"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "cod-waw-zombies",
+      "title": "World at War Zombies",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://opengame.io/g/wi7irsfm6k",
+        "https://zombies.concentric.live/"
+      ],
+      "catalog_urls": [
+        "https://opengame.io/g/wi7irsfm6k",
+        "https://zombies.concentric.live/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "pokemon-red-to-black",
+      "title": "Pokémon (18 games)",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://pokeweb.morisoba.moe/"
+      ],
+      "catalog_urls": [
+        "https://pokeweb.morisoba.moe/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "majesty-gold-hd",
+      "title": "Majesty Gold HD",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "the frame loaded but rendered no game surface (canvas, video or nested game frame).",
+      "tried_urls": [
+        "https://majesty.boland.co/"
+      ],
+      "catalog_urls": [
+        "https://majesty.boland.co/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "morrowind",
+      "title": "The Elder Scrolls III: Morrowind",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://morrowind.app/"
+      ],
+      "catalog_urls": [
+        "https://morrowind.app/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "dragon-ball-bt3",
+      "title": "Dragon Ball Z: Budokai Tenkaichi 3",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/dragon-ball-bt3",
+        "https://dragonballbt3.online/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/dragon-ball-bt3",
+        "https://dragonballbt3.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "gta-chinatown-wars",
+      "title": "GTA: Chinatown Wars",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/gta-chinatown-wars",
+        "https://gta-chinatown-wars.pages.dev/",
+        "https://ps2.playtab.fun/cnw/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/gta-chinatown-wars",
+        "https://gta-chinatown-wars.pages.dev/",
+        "https://ps2.playtab.fun/cnw/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "city-chase",
+      "title": "City Chase: Escape Police",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the game surface was visible but it disappeared or stopped changing after input.",
+      "tried_urls": [
+        "https://playgama.com/export/game/city-chase-escape-police?clid=p_a1e62e06-8452-4b40-8f90-5af6adddadc6"
+      ],
+      "catalog_urls": [
+        "https://playgama.com/export/game/city-chase-escape-police?clid=p_a1e62e06-8452-4b40-8f90-5af6adddadc6"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "mario-kart-8",
+      "title": "Mario Kart 8 Deluxe",
+      "verdict": "UNAVAILABLE",
+      "reason": "The fan site that hosted this rebuild was taken down, so Mario Kart 8 Deluxe can't be played here right now.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "super-mario-galaxy",
+      "title": "Super Mario Galaxy",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://hedgeplays2.github.io/SMGwebport/",
+        "https://raw.githack.com/T4ctica1YT/SMGwebport/main/index.html"
+      ],
+      "catalog_urls": [
+        "https://hedgeplays2.github.io/SMGwebport/",
+        "https://raw.githack.com/T4ctica1YT/SMGwebport/main/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "team-fortress-2",
+      "title": "Team Fortress 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/team-fortress-2",
+        "https://tf2.riddy.workers.dev/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/team-fortress-2",
+        "https://tf2.riddy.workers.dev/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "the-binding-of-isaac-repentance-plus",
+      "title": "The Binding of Isaac: Repentance+",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://tboi.online/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fortnite-og",
+      "title": "Fortnite OG",
+      "verdict": "UNAVAILABLE",
+      "reason": "Epic Games had the fan site taken down, so Fortnite OG can't be played anywhere right now.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "halo-ce-mobile",
+      "title": "Halo CE Mobile",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "tried_urls": [
+        "https://www.hcemobile.com/",
+        "https://halo.exenu.co.uk/"
+      ],
+      "catalog_urls": [
+        "https://www.hcemobile.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "super-mario-zombies",
+      "title": "Super Mario Zombies",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://opengame.io/g/bh89zk4brm"
+      ],
+      "catalog_urls": [
+        "https://opengame.io/g/bh89zk4brm"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "doom-ii-multiplayer",
+      "title": "DOOM II Multiplayer",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://doom.pieter.com/"
+      ],
+      "catalog_urls": [
+        "https://doom.pieter.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "quake-iii-arena",
+      "title": "Quake III Arena",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "tried_urls": [
+        "https://q3.pieter.com/",
+        "https://q3js.com/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "quake-ii",
+      "title": "Quake II",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://q2.pieter.com/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "quakeworld",
+      "title": "QuakeWorld",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://q1.pieter.com/"
+      ],
+      "catalog_urls": [
+        "https://q1.pieter.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "return-to-castle-wolfenstein",
+      "title": "Return to Castle Wolfenstein",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://rtcw.pieter.com/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "urban-terror",
+      "title": "Urban Terror",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://ut.pieter.com/"
+      ],
+      "catalog_urls": [
+        "https://ut.pieter.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "moon-zombies",
+      "title": "Moon (Zombies)",
+      "verdict": "UNAVAILABLE",
+      "reason": "The site that hosted this remake was taken down after a DMCA notice, and its old address now sends visitors to an unrelated site, so we removed the link.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "kino-der-toten",
+      "title": "Kino der Toten",
+      "verdict": "UNAVAILABLE",
+      "reason": "The site that hosted this remake was taken down after a DMCA notice, and its old address now sends visitors to an unrelated site, so we removed the link.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "cheese-cube",
+      "title": "Cheese Cube (Zombies)",
+      "verdict": "UNAVAILABLE",
+      "reason": "The site that hosted this remake was taken down after a DMCA notice, and its old address now sends visitors to an unrelated site, so we removed the link.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "black-ops-2",
+      "title": "Black Ops II (Vibe Slops II)",
+      "verdict": "UNAVAILABLE",
+      "reason": "Vibe Slops II was taken down after a DMCA notice, so its site is offline.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "modern-warfare-2",
+      "title": "Modern Warfare 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the game surface was visible but it disappeared or stopped changing after input.",
+      "tried_urls": [
+        "https://iw4browse.iw4b.workers.dev/"
+      ],
+      "catalog_urls": [
+        "https://iw4browse.iw4b.workers.dev/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "bo1-zombies",
+      "title": "Black Ops Zombies",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://vel.gg/bsz"
+      ],
+      "catalog_urls": [
+        "https://vel.gg/bsz"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "minecraft-1-8-8",
+      "title": "Minecraft 1.8.8",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://wasmarcade.com/minecraft",
+        "https://play.gamesportedtobrowser.com/p/minecraft-pocket-edition",
+        "https://play.gamesportedtobrowser.com/p/minecraft-1-5-2",
+        "https://play.gamesportedtobrowser.com/p/minecraft-beta-1-7-3",
+        "https://play.gamesportedtobrowser.com/p/minecraft-beta-1-3",
+        "https://play.gamesportedtobrowser.com/p/minecraft-alpha-1-2-6",
+        "https://play.gamesportedtobrowser.com/p/minecraft-indev",
+        "https://www.lemon-web.net/applications/lemon-web-games#minecraft"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "crash-bash",
+      "title": "Crash Bash Online",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://crashbash.app/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "runescape-classic",
+      "title": "RuneScape Classic",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://rsc.vet/client/"
+      ],
+      "catalog_urls": [
+        "https://rsc.vet/client/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "hotline-miami",
+      "title": "Hotline Miami",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/hotline-miami",
+        "https://mdecombax.github.io/hotline-miami/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/hotline-miami",
+        "https://mdecombax.github.io/hotline-miami/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "stardew-valley",
+      "title": "Stardew Valley",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/stardew-valley",
+        "https://degloved.net/games/public/gms/stardew-valley/index.html"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/stardew-valley",
+        "https://degloved.net/games/public/gms/stardew-valley/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "among-us",
+      "title": "Among Us",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "tried_urls": [
+        "https://wasm.rip/files/amongus/index.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/amongus/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "lethal-company",
+      "title": "Lethal Company",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/lethal-company",
+        "https://wasm.rip/files/lethal/index.html"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/lethal-company",
+        "https://wasm.rip/files/lethal/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "peak",
+      "title": "PEAK",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://wasm.rip/files/peak/PEAK.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/peak/PEAK.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "rimworld",
+      "title": "RimWorld",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to register a ServiceWorker: The origin of the provided scriptURL ('https://cdn.jsdelivr.net') does not match the current origin ('https://wasm.rip')..",
+      "tried_urls": [
+        "https://wasm.rip/files/rimworld/index.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/rimworld/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "inscryption",
+      "title": "Inscryption",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/inscryption",
+        "https://wasm.rip/files/inscryption/index.html"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/inscryption",
+        "https://wasm.rip/files/inscryption/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "miside",
+      "title": "MiSide",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the frame rendered a game surface but the picture looked blank in the probe.",
+      "tried_urls": [
+        "https://wasm.rip/files/miside/miside.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/miside/miside.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "helltaker",
+      "title": "Helltaker",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/helltaker",
+        "https://wasm.rip/files/Helltaker/helltaker.html"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/helltaker",
+        "https://wasm.rip/files/Helltaker/helltaker.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "ravenfield",
+      "title": "Ravenfield",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/ravenfield"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/ravenfield"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "clustertruck",
+      "title": "Clustertruck",
+      "verdict": "UNAVAILABLE",
+      "reason": "The game files were removed from GitHub, so wasm.rip can no longer start Clustertruck. We will bring it back if it returns.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "lobotomy-corporation",
+      "title": "Lobotomy Corporation",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/lobotomy-corporation",
+        "https://wasm.rip/files/lob-corp/index.html"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/lobotomy-corporation",
+        "https://wasm.rip/files/lob-corp/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "trombone-champ",
+      "title": "Trombone Champ",
+      "verdict": "UNAVAILABLE",
+      "reason": "This port was removed from wasm.rip, so Trombone Champ can't be played here right now.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "granny-3",
+      "title": "Granny 3",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the frame rendered a game surface but the picture looked blank in the probe.",
+      "tried_urls": [
+        "https://wasm.rip/files/granny/granny3.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/granny/granny3.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "how-to-fish",
+      "title": "How to Fish",
+      "verdict": "UNAVAILABLE",
+      "reason": "The porter's GitHub repository with the game files was removed, so wasm.rip can no longer start How to Fish. We will bring it back if it returns.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "scp-containment-breach",
+      "title": "SCP: Containment Breach",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the frame rendered a game surface but the picture looked blank in the probe.",
+      "tried_urls": [
+        "https://wasm.rip/files/scp/index.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/scp/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "baldis-birthday-bash",
+      "title": "Baldi's Basics Birthday Bash",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Unable to decode audio data.",
+      "tried_urls": [
+        "https://wasm.rip/files/birthdaybash/index.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/birthdaybash/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "boil-noodles-at-night",
+      "title": "Boil Noodles at Night",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Unable to decode audio data.",
+      "tried_urls": [
+        "https://wasm.rip/files/boilnoodles/index.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/boilnoodles/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "cheese-rolling",
+      "title": "Cheese Rolling",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "the frame loaded but rendered no game surface (canvas, video or nested game frame).",
+      "tried_urls": [
+        "https://wasm.rip/files/cheese-rolling/index.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/cheese-rolling/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "dice-a-million",
+      "title": "Dice A Million",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/dice-a-million",
+        "https://ubghyper.github.io/games/Dice-a-Million.html"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/dice-a-million",
+        "https://ubghyper.github.io/games/Dice-a-Million.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "man-from-the-window-2",
+      "title": "The Man From The Window 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://wasm.rip/files/MFDW2/index.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/MFDW2/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "ages-of-conflict",
+      "title": "Ages of Conflict",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/ages-of-conflict",
+        "https://wasm.rip/files/aoc/index.html"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/ages-of-conflict",
+        "https://wasm.rip/files/aoc/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "crashout-crew",
+      "title": "Crashout Crew",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the frame rendered a game surface but the picture looked blank in the probe.",
+      "tried_urls": [
+        "https://wasm.rip/files/cc/index.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/cc/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "message-from-deep-space",
+      "title": "The Message From Deep Space",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://dashiellbenton.github.io/ports/tmfds/"
+      ],
+      "catalog_urls": [
+        "https://dashiellbenton.github.io/ports/tmfds/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "hill-climb-racing",
+      "title": "Hill Climb Racing",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://wasm.rip/files/hcr/index.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/hcr/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "toasterball",
+      "title": "Toasterball",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://wasm.rip/files/toasterball/index.html"
+      ],
+      "catalog_urls": [
+        "https://wasm.rip/files/toasterball/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "flash-games",
+      "title": "Flash Games (878)",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://wasmarcade.com/flash-games"
+      ],
+      "catalog_urls": [
+        "https://wasmarcade.com/flash-games"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "arcade-classics",
+      "title": "Arcade Classics (227)",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://wasmarcade.com/retro-games"
+      ],
+      "catalog_urls": [
+        "https://wasmarcade.com/retro-games"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "tony-hawks-pro-skater-3",
+      "title": "Tony Hawk's Pro Skater 3",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://tonyhawkpro3.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://tonyhawkpro3.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "spider-man-2",
+      "title": "Spider-Man 2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://spiderman2.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://spiderman2.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "pes-2012",
+      "title": "PES 2012",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://pes12.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://pes12.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "crash-nitro-kart",
+      "title": "Crash Nitro Kart",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://crashnitrokart.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://crashnitrokart.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "ufc-throwdown",
+      "title": "UFC Throwdown",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://ufc2.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://ufc2.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "naruto-shippuden-ultimate-ninja-5",
+      "title": "Naruto Shippuden: Ultimate Ninja 5",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://narutoshippuden5.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://narutoshippuden5.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "wwe-smackdown-vs-raw-2010",
+      "title": "WWE SmackDown vs. Raw 2010",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://wwe2010.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://wwe2010.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "wwe-smackdown-vs-raw",
+      "title": "WWE SmackDown! vs. RAW",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://smackdownvsraw.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://smackdownvsraw.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "nba-street-v3",
+      "title": "NBA Street V3",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://nbastreet3.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://nbastreet3.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "virtua-tennis-2",
+      "title": "Virtua Tennis 2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://virtuatennis2.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://virtuatennis2.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "resident-evil-4",
+      "title": "Resident Evil 4",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/resident-evil-4",
+        "https://residentevil4.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/resident-evil-4",
+        "https://residentevil4.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "tekken-4",
+      "title": "Tekken 4",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://tekken4.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://tekken4.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "street-fighter-iii-3rd-strike",
+      "title": "Street Fighter III: 3rd Strike",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://streetfighter3.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://streetfighter3.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "nfl-street",
+      "title": "NFL Street",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://nflstreet.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://nflstreet.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "ssx-3",
+      "title": "SSX 3",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://ssx3.gamingretro.online/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "formula-one-06",
+      "title": "F1 06",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://f12006.gamingretro.online/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "tony-hawks-underground-2",
+      "title": "Tony Hawk's Underground 2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://tonyhawksunderground2.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://tonyhawksunderground2.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "downhill-domination",
+      "title": "Downhill Domination",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/downhill-domination",
+        "https://ps2.playtab.fun/dhd/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/downhill-domination",
+        "https://ps2.playtab.fun/dhd/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "dragon-ball-z-budokai-tenkaichi-2",
+      "title": "Dragon Ball Z Budokai Tenkaichi 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/dragon-ball-z-budokai-tenkaichi-2",
+        "https://dragonballbt2.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/dragon-ball-z-budokai-tenkaichi-2",
+        "https://dragonballbt2.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "dragon-ball-z-budokai-3",
+      "title": "Dragon Ball Z Budokai 3",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://dragonballbudokai3.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://dragonballbudokai3.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "marvel-vs-capcom-2",
+      "title": "Marvel vs. Capcom 2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://marvelvscapcom2.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://marvelvscapcom2.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "street-fighter-anniversary-collection",
+      "title": "Street Fighter Anniversary Collection",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://streetfighteranniversary.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://streetfighteranniversary.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fifa-street",
+      "title": "FIFA Street",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fifa-street",
+        "https://ps2.playtab.fun/ffstreet/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fifa-street",
+        "https://ps2.playtab.fun/ffstreet/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fifa-11",
+      "title": "FIFA 11",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fifa-11",
+        "https://fifa11.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fifa-11",
+        "https://fifa11.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fifa-12",
+      "title": "FIFA 12",
+      "verdict": "UNAVAILABLE",
+      "reason": "Slayoner moved his ports to a new domain and FIFA 12 has not come back there yet, so its old address is offline for now.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fifa-13",
+      "title": "FIFA 13",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fifa-13",
+        "https://fifa13.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fifa-13",
+        "https://fifa13.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "battle-stadium-don",
+      "title": "Battle Stadium D.O.N",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://battlestadium.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://battlestadium.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "gran-turismo-4",
+      "title": "Gran Turismo 4",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://granturismo4.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://granturismo4.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fifa-street-2",
+      "title": "FIFA Street 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fifa-street-2",
+        "https://fifastreet2.fun/",
+        "https://ps2.playtab.fun/ffstreet2/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fifa-street-2",
+        "https://fifastreet2.fun/",
+        "https://ps2.playtab.fun/ffstreet2/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "crisis-core-final-fantasy-vii",
+      "title": "Crisis Core: Final Fantasy VII",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/crisis-core-final-fantasy-vii",
+        "https://ps2.playtab.fun/cc7/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/crisis-core-final-fantasy-vii",
+        "https://ps2.playtab.fun/cc7/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "god-of-war-ghost-of-sparta",
+      "title": "God of War: Ghost of Sparta",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/god-of-war-ghost-of-sparta",
+        "https://ps2.playtab.fun/gowpsp2/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/god-of-war-ghost-of-sparta",
+        "https://ps2.playtab.fun/gowpsp2/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "terraria",
+      "title": "Terraria",
+      "verdict": "UNAVAILABLE",
+      "reason": "The fan site that ran this port is offline, so Terraria can't be played here right now.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "resident-evil-outbreak",
+      "title": "Resident Evil Outbreak: File #1 + #2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://outbreakweb.com/"
+      ],
+      "catalog_urls": [
+        "https://outbreakweb.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "mortal-kombat-armageddon",
+      "title": "Mortal Kombat: Armageddon (Mortal Kombardo)",
+      "verdict": "UNAVAILABLE",
+      "reason": "Host offline. Lauta's site no longer runs this game, so it can't be played here right now.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "postal-2",
+      "title": "POSTAL 2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://kahn.lol/gopostal"
+      ],
+      "catalog_urls": [
+        "https://kahn.lol/gopostal"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "gta-paris-online",
+      "title": "GTA Paris Online (beta)",
+      "verdict": "UNAVAILABLE",
+      "reason": "The GTA Paris Online beta site is not responding right now. We will bring it back if it returns.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "gta-2",
+      "title": "GTA 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "tried_urls": [
+        "https://m1stermo.github.io/gta2/"
+      ],
+      "catalog_urls": [
+        "https://m1stermo.github.io/gta2/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "meat-boy",
+      "title": "Meat Boy",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/meat-boy",
+        "https://justplayweb.com/play/flash/?game=meat-boy"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/meat-boy",
+        "https://justplayweb.com/play/flash/?game=meat-boy"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "super-mario-kart",
+      "title": "Super Mario Kart (fan remake)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the frame rendered a game surface but the picture looked blank in the probe.",
+      "tried_urls": [
+        "https://burnedpopcorn.github.io/SM-Kart-ZX-Web-Port/index.html"
+      ],
+      "catalog_urls": [
+        "https://burnedpopcorn.github.io/SM-Kart-ZX-Web-Port/index.html"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "lego-racers",
+      "title": "LEGO Racers (Step On It)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible.",
+      "tried_urls": [
+        "https://steponit.online/"
+      ],
+      "catalog_urls": [
+        "https://steponit.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "mortal-kombat-9",
+      "title": "Mortal Kombat 9 (Mortal Kombardo 9)",
+      "verdict": "UNAVAILABLE",
+      "reason": "Host offline. Lauta's site no longer runs this game, so it can't be played here right now.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "dragon-ball-z-budokai",
+      "title": "Dragon Ball Z Budokai",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.",
+      "tried_urls": [
+        "https://budokai1online.win/"
+      ],
+      "catalog_urls": [
+        "https://budokai1online.win/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "dragon-ball-z-budokai-2",
+      "title": "Dragon Ball Z Budokai 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.",
+      "tried_urls": [
+        "https://budokai2onlline.cc/"
+      ],
+      "catalog_urls": [
+        "https://budokai2onlline.cc/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "nfl-street-2",
+      "title": "NFL Street 2 (NIL Street)",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://nilstreet.playthecombine.com/"
+      ],
+      "catalog_urls": [
+        "https://nilstreet.playthecombine.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "sonic-mania-plus",
+      "title": "Sonic Mania Plus",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/sonic-mania-plus",
+        "https://ugbontop.github.io/Sonic-Mania-InYourBrowser/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/sonic-mania-plus",
+        "https://ugbontop.github.io/Sonic-Mania-InYourBrowser/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "spore-origins",
+      "title": "Spore Origins (fan remake)",
+      "verdict": "BROKEN",
+      "reason": "the page answered HTTP 429; no game surface rendered in the frame.",
+      "tried_urls": [
+        "https://nomadic-ua.itch.io/spore-origins"
+      ],
+      "catalog_urls": [
+        "https://nomadic-ua.itch.io/spore-origins"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "super-mario-bros",
+      "title": "Super Mario Bros.",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://supermarioplay.com/"
+      ],
+      "catalog_urls": [
+        "https://supermarioplay.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "unreal",
+      "title": "Unreal",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://unrealcollection.games/u1/"
+      ],
+      "catalog_urls": [
+        "https://unrealcollection.games/u1/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "unreal-tournament",
+      "title": "Unreal Tournament",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://unrealcollection.games/ut99/"
+      ],
+      "catalog_urls": [
+        "https://unrealcollection.games/ut99/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "unreal-championship-2",
+      "title": "Unreal Championship 2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://unrealcollection.games/uc2/"
+      ],
+      "catalog_urls": [
+        "https://unrealcollection.games/uc2/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "clover-pit",
+      "title": "CloverPit",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Unable to decode audio data.",
+      "tried_urls": [
+        "https://genizymath.github.io/games/clover-pit/"
+      ],
+      "catalog_urls": [
+        "https://genizymath.github.io/games/clover-pit/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "flatout-2",
+      "title": "FlatOut 2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://justplayweb.com/play/flatout-2/"
+      ],
+      "catalog_urls": [
+        "https://justplayweb.com/play/flatout-2/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "star-wars-jedi-outcast",
+      "title": "Star Wars Jedi Knight II: Jedi Outcast (demo)",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://jk2.virtastic.app/"
+      ],
+      "catalog_urls": [
+        "https://jk2.virtastic.app/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "warcraft-ii",
+      "title": "Warcraft II: Tides of Darkness",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://dos.games/warcraft-ii-tides-of-darkness"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "pokemon-red-blue-online",
+      "title": "Pokémon Red & Blue Online",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://redblueonline.com/"
+      ],
+      "catalog_urls": [
+        "https://redblueonline.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "wow-classic-keldurn",
+      "title": "World of Warcraft Classic (Keldurn)",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://keldurn.com/"
+      ],
+      "catalog_urls": [
+        "https://keldurn.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "naruto-shippuden-ultimate-ninja-impact",
+      "title": "Naruto Shippuden: Ultimate Ninja Impact",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://narutoimpact.online/"
+      ],
+      "catalog_urls": [
+        "https://narutoimpact.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "tomb-raider-legend",
+      "title": "Tomb Raider: Legend",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/tomb-raider-legend",
+        "https://ps2.playtab.fun/trl/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/tomb-raider-legend",
+        "https://ps2.playtab.fun/trl/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "gran-turismo-psp",
+      "title": "Gran Turismo (PSP)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/gran-turismo-psp",
+        "https://ps2.playtab.fun/gtpsp/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/gran-turismo-psp",
+        "https://ps2.playtab.fun/gtpsp/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "devil-may-cry-3",
+      "title": "Devil May Cry 3: Dante's Awakening",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/devil-may-cry-3",
+        "https://ps2.playtab.fun/dmc3da/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/devil-may-cry-3",
+        "https://ps2.playtab.fun/dmc3da/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "vexx",
+      "title": "Vexx",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/vexx",
+        "https://ps2.playtab.fun/vxx/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/vexx",
+        "https://ps2.playtab.fun/vxx/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "daxter",
+      "title": "Daxter",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/daxter",
+        "https://ps2.playtab.fun/daxte/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/daxter",
+        "https://ps2.playtab.fun/daxte/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "god-of-war-chains-of-olympus",
+      "title": "God of War: Chains of Olympus",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/god-of-war-chains-of-olympus",
+        "https://ps2.playtab.fun/gowpsp1/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "resident-evil-code-veronica-x",
+      "title": "Resident Evil Code: Veronica X",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/resident-evil-code-veronica-x",
+        "https://ps2.playtab.fun/recv/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/resident-evil-code-veronica-x",
+        "https://ps2.playtab.fun/recv/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "bully-canis-canem-edit",
+      "title": "Bully (Canis Canem Edit)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/bully-canis-canem-edit",
+        "https://ps2.playtab.fun/cne/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/bully-canis-canem-edit",
+        "https://ps2.playtab.fun/cne/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "driv3r",
+      "title": "DRIV3R",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/driv3r",
+        "https://ps2.playtab.fun/dvr3/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/driv3r",
+        "https://ps2.playtab.fun/dvr3/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "def-jam-fight-for-ny",
+      "title": "Def Jam: Fight for NY",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/def-jam-fight-for-ny",
+        "https://ps2.playtab.fun/djffny/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/def-jam-fight-for-ny",
+        "https://ps2.playtab.fun/djffny/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "lord-of-the-rings-return-of-the-king",
+      "title": "The Lord of the Rings: The Return of the King",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://bigpicture.playtab.fun/game/the-lord-of-the-ring-trotk"
+      ],
+      "catalog_urls": [
+        "https://bigpicture.playtab.fun/game/the-lord-of-the-ring-trotk"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "pursuit-force",
+      "title": "Pursuit Force",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/pursuit-force",
+        "https://ps2.playtab.fun/pfp/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/pursuit-force",
+        "https://ps2.playtab.fun/pfp/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "kingdom-hearts-birth-by-sleep",
+      "title": "Kingdom Hearts: Birth by Sleep",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/kingdom-hearts-birth-by-sleep",
+        "https://ps2.playtab.fun/bbs/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/kingdom-hearts-birth-by-sleep",
+        "https://ps2.playtab.fun/bbs/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "metal-gear-solid-peace-walker",
+      "title": "Metal Gear Solid: Peace Walker",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/metal-gear-solid-peace-walker",
+        "https://ps2.playtab.fun/mgpw/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/metal-gear-solid-peace-walker",
+        "https://ps2.playtab.fun/mgpw/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "metal-gear-solid-portable-ops",
+      "title": "Metal Gear Solid: Portable Ops",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/metal-gear-solid-portable-ops",
+        "https://ps2.playtab.fun/mpo1/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/metal-gear-solid-portable-ops",
+        "https://ps2.playtab.fun/mpo1/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "metal-gear-solid-portable-ops-plus",
+      "title": "Metal Gear Solid: Portable Ops Plus",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/metal-gear-solid-portable-ops-plus",
+        "https://ps2.playtab.fun/mpo2/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/metal-gear-solid-portable-ops-plus",
+        "https://ps2.playtab.fun/mpo2/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "enter-the-matrix",
+      "title": "Enter the Matrix",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/enter-the-matrix",
+        "https://ps2.playtab.fun/etm/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/enter-the-matrix",
+        "https://ps2.playtab.fun/etm/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "grand-theft-auto-iv",
+      "title": "GTA IV",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/grand-theft-auto-iv",
+        "https://ps2.playtab.fun/gtfor/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/grand-theft-auto-iv",
+        "https://ps2.playtab.fun/gtfor/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "gta-vice-city-stories",
+      "title": "GTA: Vice City Stories",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/gta-vice-city-stories",
+        "https://ps2.playtab.fun/vcs/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/gta-vice-city-stories",
+        "https://ps2.playtab.fun/vcs/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "assassins-creed-bloodlines",
+      "title": "Assassin's Creed: Bloodlines",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/assassins-creed-bloodlines",
+        "https://ps2.playtab.fun/acbp/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/assassins-creed-bloodlines",
+        "https://ps2.playtab.fun/acbp/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "true-crime-new-york-city",
+      "title": "True Crime: New York City",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/true-crime-new-york-city",
+        "https://ps2.playtab.fun/tcnyc/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/true-crime-new-york-city",
+        "https://ps2.playtab.fun/tcnyc/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "star-wars-battlefront-2",
+      "title": "Star Wars: Battlefront 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/star-wars-battlefront-2",
+        "https://ps2.playtab.fun/swbf2/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/star-wars-battlefront-2",
+        "https://ps2.playtab.fun/swbf2/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "prince-of-persia-the-sands-of-time",
+      "title": "Prince of Persia: The Sands of Time",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://ps2.playtab.fun/pop1/"
+      ],
+      "catalog_urls": [
+        "https://ps2.playtab.fun/pop1/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "killzone",
+      "title": "Killzone",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/killzone",
+        "https://ps2.playtab.fun/kz/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/killzone",
+        "https://ps2.playtab.fun/kz/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "metal-gear-acid",
+      "title": "Metal Gear Acid",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/metal-gear-acid",
+        "https://ps2.playtab.fun/mgacid/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/metal-gear-acid",
+        "https://ps2.playtab.fun/mgacid/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "medal-of-honor-heroes",
+      "title": "Medal of Honor: Heroes",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/medal-of-honor-heroes",
+        "https://ps2.playtab.fun/mohhP/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/medal-of-honor-heroes",
+        "https://ps2.playtab.fun/mohhP/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "socom-fireteam-bravo",
+      "title": "SOCOM: U.S. Navy SEALs Fireteam Bravo 3",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/socom-fireteam-bravo",
+        "https://ps2.playtab.fun/sftb/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/socom-fireteam-bravo",
+        "https://ps2.playtab.fun/sftb/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "ratchet-clank-size-matters",
+      "title": "Ratchet & Clank: Size Matters",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/ratchet-clank-size-matters",
+        "https://ps2.playtab.fun/racsm/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/ratchet-clank-size-matters",
+        "https://ps2.playtab.fun/racsm/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "shadow-of-the-colossus",
+      "title": "Shadow of the Colossus",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/shadow-of-the-colossus",
+        "https://ps2.playtab.fun/sotc/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/shadow-of-the-colossus",
+        "https://ps2.playtab.fun/sotc/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "spyro-enter-the-dragonfly",
+      "title": "Spyro: Enter the Dragonfly",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/spyro-enter-the-dragonfly",
+        "https://ps2.playtab.fun/spyr1/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/spyro-enter-the-dragonfly",
+        "https://ps2.playtab.fun/spyr1/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "hitman-blood-money",
+      "title": "Hitman: Blood Money",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/hitman-blood-money",
+        "https://ps2.playtab.fun/hitbm/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/hitman-blood-money",
+        "https://ps2.playtab.fun/hitbm/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "black",
+      "title": "BLACK",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/black",
+        "https://ps2.playtab.fun/noir/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/black",
+        "https://ps2.playtab.fun/noir/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "tony-hawks-american-wasteland",
+      "title": "Tony Hawk's American Wasteland",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/tony-hawks-american-wasteland",
+        "https://ps2.playtab.fun/thaw/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/tony-hawks-american-wasteland",
+        "https://ps2.playtab.fun/thaw/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "dantes-inferno",
+      "title": "Dante's Inferno",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/dantes-inferno",
+        "https://ps2.playtab.fun/dinfern/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/dantes-inferno",
+        "https://ps2.playtab.fun/dinfern/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "conkers-bad-fur-day-multiplayer",
+      "title": "Conker's Bad Fur Day: Multiplayer",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "tried_urls": [
+        "https://conker.wtf/"
+      ],
+      "catalog_urls": [
+        "https://conker.wtf/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "cave-story",
+      "title": "Cave Story",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/cave-story",
+        "https://midzer.de/wasm/cavestory/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/cave-story",
+        "https://midzer.de/wasm/cavestory/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "gta-san-andreas-ps2-version",
+      "title": "GTA San Andreas PS2 Version",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/gta-san-andreas-ps2-version",
+        "https://pixr.dev/gta/gtasa/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/gta-san-andreas-ps2-version",
+        "https://pixr.dev/gta/gtasa/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "need-for-speed-hot-pursuit-2",
+      "title": "Need for Speed: Hot Pursuit 2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://nfshp2.fyi/"
+      ],
+      "catalog_urls": [
+        "https://nfshp2.fyi/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "forza-horizon-2",
+      "title": "Forza Horizon 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://forzahorizon2.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://forzahorizon2.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "wangan-midnight-maximum-tune-3dx",
+      "title": "Wangan Midnight Maximum Tune 3DX",
+      "verdict": "UNAVAILABLE",
+      "reason": "The Wangan Minimum Tune site is not responding right now. We will bring it back if it returns.",
+      "tried_urls": [],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "grand-theft-auto-1997",
+      "title": "Grand Theft Auto (1997)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://lanparty.lnq.to/gta"
+      ],
+      "catalog_urls": [
+        "https://lanparty.lnq.to/gta"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "dr-driving",
+      "title": "Dr. Driving",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: register_plugin is not defined.",
+      "tried_urls": [
+        "https://krishnassh.github.io/DrDriving-PC/"
+      ],
+      "catalog_urls": [
+        "https://krishnassh.github.io/DrDriving-PC/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "battlefield-1942",
+      "title": "Battlefield 1942",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://bf1942.pieter.com/"
+      ],
+      "catalog_urls": [
+        "https://bf1942.pieter.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "rugby-08",
+      "title": "Rugby 08",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://mitchivin.github.io/rugby08/"
+      ],
+      "catalog_urls": [
+        "https://mitchivin.github.io/rugby08/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "pes-2013",
+      "title": "PES 2013",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/pes-2013",
+        "https://pes13.optijuegos.net/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/pes-2013",
+        "https://pes13.optijuegos.net/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "road-rash",
+      "title": "Road Rash (fan recreation)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "tried_urls": [
+        "https://roadrash.fun/"
+      ],
+      "catalog_urls": [
+        "https://roadrash.fun/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "midnight-club-ii",
+      "title": "Midnight Club II",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "tried_urls": [
+        "https://mcii.online/"
+      ],
+      "catalog_urls": [
+        "https://mcii.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "midnight-club-los-angeles",
+      "title": "Midnight Club: Los Angeles",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://midnightclub.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://midnightclub.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "the-warriors",
+      "title": "The Warriors",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://thewarriors.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://thewarriors.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "monster-hunter-freedom-unite",
+      "title": "Monster Hunter Freedom Unite",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://mhfu.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://mhfu.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "jak-and-daxter-the-lost-frontier",
+      "title": "Jak and Daxter: The Lost Frontier",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://jakdaxterlostfrontier.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://jakdaxterlostfrontier.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fifa-10",
+      "title": "FIFA 10",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fifa-10",
+        "https://fifa10.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fifa-10",
+        "https://fifa10.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "madden-nfl-08",
+      "title": "Madden NFL 08",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://maddennfl08.gamingretro.online/"
+      ],
+      "catalog_urls": [
+        "https://maddennfl08.gamingretro.online/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "need-for-speed-underground",
+      "title": "Need for Speed: Underground",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://nfsu.cc/"
+      ],
+      "catalog_urls": [
+        "https://nfsu.cc/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "tekken-5",
+      "title": "Tekken 5",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://tekken5.gamingretro.online/"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "wolfenstein-enemy-territory",
+      "title": "Wolfenstein: Enemy Territory",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://et.pieter.com/"
+      ],
+      "catalog_urls": [
+        "https://et.pieter.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "age-of-empires-2-hd-trial",
+      "title": "Age of Empires II HD (Conquerors Trial)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible.",
+      "tried_urls": [
+        "https://shellbear.me/aoe2/"
+      ],
+      "catalog_urls": [
+        "https://shellbear.me/aoe2/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "gta-san-andreas",
+      "title": "GTA San Andreas",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "tried_urls": [
+        "https://gta.galavic.world/",
+        "https://quenq.com/apps/san-andreas/"
+      ],
+      "catalog_urls": [
+        "https://gta.galavic.world/",
+        "https://quenq.com/apps/san-andreas/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "skyrim-special-edition",
+      "title": "Skyrim Special Edition",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://ps2.playtab.fun/R_SKR/"
+      ],
+      "catalog_urls": [
+        "https://ps2.playtab.fun/R_SKR/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "super-smash-bros-melee-online",
+      "title": "Super Smash Bros. Melee Online",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://ps2.playtab.fun/R_MELEE/"
+      ],
+      "catalog_urls": [
+        "https://ps2.playtab.fun/R_MELEE/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "rayman-revolution",
+      "title": "Rayman Revolution",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://ps2.playtab.fun/R_RR/"
+      ],
+      "catalog_urls": [
+        "https://ps2.playtab.fun/R_RR/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "jak-and-daxter-the-precursor-legacy",
+      "title": "Jak and Daxter: The Precursor Legacy",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://ps2.playtab.fun/R_JAD/index.html?game=jak1/"
+      ],
+      "catalog_urls": [
+        "https://ps2.playtab.fun/R_JAD/index.html?game=jak1/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "jak-ii",
+      "title": "Jak II",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://ps2.playtab.fun/R_JAD/index.html?game=jak2"
+      ],
+      "catalog_urls": [
+        "https://ps2.playtab.fun/R_JAD/index.html?game=jak2"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "jak-iii",
+      "title": "Jak III",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://ps2.playtab.fun/R_JAD/index.html?game=jak3/"
+      ],
+      "catalog_urls": [
+        "https://ps2.playtab.fun/R_JAD/index.html?game=jak3/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "spider-man-2002",
+      "title": "Spider-Man (2002)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://ps2.playtab.fun/R_SM1/"
+      ],
+      "catalog_urls": [
+        "https://ps2.playtab.fun/R_SM1/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "spider-man-3-xbox",
+      "title": "Spider-Man 3 (Xbox)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://ps2.playtab.fun/R_SM3/"
+      ],
+      "catalog_urls": [
+        "https://ps2.playtab.fun/R_SM3/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "the-getaway-black-monday",
+      "title": "The Getaway: Black Monday",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/the-getaway-black-monday",
+        "https://ps2.playtab.fun/gbm/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/the-getaway-black-monday",
+        "https://ps2.playtab.fun/gbm/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "spore",
+      "title": "Spore",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://sp0re.site/"
+      ],
+      "catalog_urls": [
+        "https://sp0re.site/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "dead-cells",
+      "title": "Dead Cells",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; real input did not change the picture in the probe; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.",
+      "tried_urls": [
+        "https://dead-cells-webport.pages.dev/"
+      ],
+      "catalog_urls": [
+        "https://dead-cells-webport.pages.dev/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "hello-neighbor",
+      "title": "Hello Neighbor",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://hellowebassembly.pages.dev/"
+      ],
+      "catalog_urls": [
+        "https://hellowebassembly.pages.dev/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "octodad-dadliest-catch",
+      "title": "Octodad: Dadliest Catch",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; real input did not change the picture in the probe; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.",
+      "tried_urls": [
+        "https://octodad.zaddy.space/"
+      ],
+      "catalog_urls": [
+        "https://octodad.zaddy.space/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "darkwood",
+      "title": "Darkwood",
+      "verdict": "BROKEN",
+      "reason": "the page answered HTTP 404.",
+      "tried_urls": [
+        "https://prismarinecomplexity.github.io/Darkwood-Port/"
+      ],
+      "catalog_urls": [
+        "https://prismarinecomplexity.github.io/Darkwood-Port/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "haste",
+      "title": "Haste",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible.",
+      "tried_urls": [
+        "https://hastewebport.pages.dev/"
+      ],
+      "catalog_urls": [
+        "https://hastewebport.pages.dev/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "dispatch",
+      "title": "Dispatch",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.",
+      "tried_urls": [
+        "https://dispatch.zaddy.space/"
+      ],
+      "catalog_urls": [
+        "https://dispatch.zaddy.space/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "the-baby-in-yellow",
+      "title": "The Baby In Yellow",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/the-baby-in-yellow",
+        "https://tbiy.zaddy.space/"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/the-baby-in-yellow",
+        "https://tbiy.zaddy.space/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "a-game-about-digging-a-hole",
+      "title": "A Game About Digging A Hole",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://gameaboutdigging.pages.dev/"
+      ],
+      "catalog_urls": [
+        "https://gameaboutdigging.pages.dev/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "machine-party",
+      "title": "Machine Party",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://ps2.playtab.fun/mparty/"
+      ],
+      "catalog_urls": [
+        "https://ps2.playtab.fun/mparty/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "project-igi",
+      "title": "Project I.G.I.",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://quenq.com/apps/project-igi/"
+      ],
+      "catalog_urls": [
+        "https://quenq.com/apps/project-igi/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "crash-team-racing",
+      "title": "Crash Team Racing",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; a loading overlay stayed visible.",
+      "tried_urls": [
+        "https://ghostgames.app/ghostgames/g/crash-team-racing/"
+      ],
+      "catalog_urls": [
+        "https://ghostgames.app/ghostgames/g/crash-team-racing/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "gta-san-andreas-multiplayer",
+      "title": "GTA San Andreas Multiplayer",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible.",
+      "tried_urls": [
+        "https://play.samp.directory/"
+      ],
+      "catalog_urls": [
+        "https://play.samp.directory/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fnaf-2",
+      "title": "Five Nights at Freddy's 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-2"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-2"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fnaf-3",
+      "title": "Five Nights at Freddy's 3",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-3"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-3"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fnaf-4",
+      "title": "Five Nights at Freddy's 4",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-4"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-4"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fnaf-4-halloween",
+      "title": "Five Nights at Freddy's 4: Halloween Edition",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-4-halloween"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-4-halloween"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fnaf-sister-location",
+      "title": "Five Nights at Freddy's: Sister Location",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-sister-location"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-sister-location"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fnaf-ultimate-custom-night",
+      "title": "Ultimate Custom Night",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-ultimate-custom-night"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-ultimate-custom-night"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fnaf-pizza-simulator",
+      "title": "Freddy Fazbear's Pizzeria Simulator (Minigame)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-pizza-simulator"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-pizza-simulator"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "fnaf-frickbears-3",
+      "title": "Five Nights at Frickbear's 3",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-frickbears-3"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/fnaf-frickbears-3"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "a-bite-at-freddys",
+      "title": "A Bite at Freddy's",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/a-bite-at-freddys"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/a-bite-at-freddys"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "doom",
+      "title": "Doom",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/doom-classic"
+      ],
+      "catalog_urls": [],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "doom-ii",
+      "title": "Doom II",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/doom-ii"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/doom-ii"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "cluster-rush",
+      "title": "Cluster Rush",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/cluster-rush"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/cluster-rush"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "half-life-opposing-force",
+      "title": "Half-Life: Opposing Force",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "tried_urls": [
+        "https://play.gamesportedtobrowser.com/p/half-life-opposing-force"
+      ],
+      "catalog_urls": [
+        "https://play.gamesportedtobrowser.com/p/half-life-opposing-force"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "total-overdose",
+      "title": "Total Overdose",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://tod-game.pages.dev/"
+      ],
+      "catalog_urls": [
+        "https://tod-game.pages.dev/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "resident-evil-2",
+      "title": "Resident Evil 2",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://www.lemon-web.net/applications/lemon-web-games#residentevil2"
+      ],
+      "catalog_urls": [
+        "https://www.lemon-web.net/applications/lemon-web-games#residentevil2"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "resident-evil-3-nemesis",
+      "title": "Resident Evil 3: Nemesis",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://www.lemon-web.net/applications/lemon-web-games#residentevil3"
+      ],
+      "catalog_urls": [
+        "https://www.lemon-web.net/applications/lemon-web-games#residentevil3"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "nazi-zombies-portable",
+      "title": "Nazi Zombies: Portable",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface; a loading overlay stayed visible.",
+      "tried_urls": [
+        "https://nzp.gay/"
+      ],
+      "catalog_urls": [
+        "https://nzp.gay/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "max-payne",
+      "title": "Max Payne",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://maxpayne.cc/"
+      ],
+      "catalog_urls": [
+        "https://maxpayne.cc/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "f1-championship-edition",
+      "title": "F1 Championship Edition",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://f1champs.cc/"
+      ],
+      "catalog_urls": [
+        "https://f1champs.cc/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "half-life-2",
+      "title": "Half-Life 2",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "tried_urls": [
+        "https://lucasigel.com/hl2"
+      ],
+      "catalog_urls": [
+        "https://lucasigel.com/hl2"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "wow-wotlk-menethil",
+      "title": "World of Warcraft: Wrath of the Lich King (Menethil)",
+      "verdict": "EXTERNAL_ONLY",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "tried_urls": [
+        "https://menethil.stream/play/"
+      ],
+      "catalog_urls": [
+        "https://menethil.stream/play/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "need-for-speed-porsche-unleashed",
+      "title": "Need for Speed: Porsche Unleashed",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "real input did not change the picture in the probe.",
+      "tried_urls": [
+        "https://nfspu.com/"
+      ],
+      "catalog_urls": [
+        "https://nfspu.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    },
+    {
+      "id": "prince-of-persia-1989",
+      "title": "Prince of Persia (1989)",
+      "verdict": "PARTIALLY_PLAYABLE",
+      "reason": "the frame rendered a game surface but the picture looked blank in the probe.",
+      "tried_urls": [
+        "https://princejs.com/"
+      ],
+      "catalog_urls": [
+        "https://princejs.com/"
+      ],
+      "untried_catalog_urls": [],
+      "re_probe_candidate": false,
+      "note": "No untried recorded URL exists for this game; an alternative official hosted version would have to be found first."
+    }
+  ]
+}

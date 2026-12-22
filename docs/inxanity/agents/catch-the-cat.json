@@ -1,0 +1,192 @@
+{
+  "schema": "aigameria.inxanity.expansion-agent/1",
+  "agent": "catch-the-cat",
+  "at": "2026-12-22T11:16:02.753Z",
+  "mission": "Import Catch The Cat (ganlvtech/phaser-catch-the-cat) and verify it with real Chromium input-effect tests.",
+  "candidate": {
+    "id": "catch-the-cat",
+    "title": "Catch The Cat",
+    "status": "LICENSE_CHECKED",
+    "repository": "https://github.com/ganlvtech/phaser-catch-the-cat",
+    "author": "ganlvtech",
+    "runtime": "phaser",
+    "engine": "Phaser 3 (MIT)",
+    "technology": [
+      "HTML5",
+      "JavaScript",
+      "Canvas",
+      "TypeScript",
+      "Phaser 3"
+    ],
+    "hosted_build": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+    "has_github_pages": true,
+    "license": "MIT",
+    "license_source": "GitHub API repository license on 2026-12-22: MIT License",
+    "legal_status": "OPEN_LICENSE",
+    "size_kb": 850,
+    "stars": 764,
+    "default_branch": "master",
+    "pushed_at": "2022-12-25",
+    "archived": false,
+    "requires_account": false,
+    "notes": "An HTML5 game 'Catch The Cat' powered by Phaser 3 with a GitHub Pages build. Real existing game, not a new one; it is a candidate for a real Chromium probe, not a playable claim.",
+    "why_candidate": "It is a complete game (not an example, engine, starter or tool), its licence is MIT and its hosted GitHub Pages build can be opened in the existing console frame.",
+    "probe": {
+      "status": "PLAYABLE",
+      "at": "2026-12-22T10:50:00.968Z",
+      "evidence": "docs/inxanity/agents/catch-the-cat/evidence.json",
+      "profiles": [
+        "desktop",
+        "phone"
+      ],
+      "run_id": 51038142578,
+      "job": 157579136343,
+      "commit": "4597bd9",
+      "note": "Measured by the real Chromium probe on desktop 1440x900 (mouse) and phone 390x844 (touch); the game loaded, rendered and real input changed its picture above the idle motion twice. It is not yet a row of the INXANITY catalog."
+    }
+  },
+  "status": "PLAYABLE",
+  "in_inxanity_catalog": false,
+  "in_probe_evidence": false,
+  "playable": true,
+  "probe_required": false,
+  "probe": {
+    "url": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+    "runtime": "phaser",
+    "profiles": [
+      "desktop",
+      "phone"
+    ],
+    "status": "PLAYABLE",
+    "evidence": {
+      "ran": true,
+      "at": "2026-12-22T10:50:00.968Z",
+      "browser": "Chromium 161.0.8219.4",
+      "status": "PLAYABLE",
+      "evidence_file": "docs/inxanity/agents/catch-the-cat/evidence.json",
+      "screenshots": [
+        "docs/inxanity/agents/catch-the-cat/desktop-before-input.png",
+        "docs/inxanity/agents/catch-the-cat/desktop-idle-1.png",
+        "docs/inxanity/agents/catch-the-cat/desktop-idle-2.png",
+        "docs/inxanity/agents/catch-the-cat/desktop-after-input.png",
+        "docs/inxanity/agents/catch-the-cat/desktop-after-second-input.png",
+        "docs/inxanity/agents/catch-the-cat/desktop-after-keys.png",
+        "docs/inxanity/agents/catch-the-cat/phone-before-input.png",
+        "docs/inxanity/agents/catch-the-cat/phone-idle-1.png",
+        "docs/inxanity/agents/catch-the-cat/phone-idle-2.png",
+        "docs/inxanity/agents/catch-the-cat/phone-after-input.png",
+        "docs/inxanity/agents/catch-the-cat/phone-after-second-input.png"
+      ],
+      "profiles": [
+        {
+          "profile": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false
+          },
+          "status": "PLAYABLE",
+          "reason": "the game loaded and rendered, real input changed its picture above the idle motion twice (repeatable), and no JS error or failed request was seen",
+          "checks": {
+            "loaded": true,
+            "rendered": true,
+            "input_effect": true,
+            "second_input_effect": true,
+            "repeatable": true,
+            "js_errors": true,
+            "failed_requests": true,
+            "screenshots": true
+          },
+          "frame": {
+            "url": "",
+            "errorPage": false
+          },
+          "measured": {
+            "first_input": {
+              "diffRatio": 0.0041,
+              "meanDiff": 0.6,
+              "sampled": 61715,
+              "changed": 250
+            },
+            "second_input": {
+              "diffRatio": 0.0041,
+              "meanDiff": 0.7,
+              "sampled": 61715,
+              "changed": 250
+            },
+            "idle_max": 0,
+            "threshold": 0.0015
+          },
+          "errors": [],
+          "failed_requests": []
+        },
+        {
+          "profile": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "deviceScaleFactor": 2,
+            "isMobile": true,
+            "hasTouch": true
+          },
+          "status": "PLAYABLE",
+          "reason": "the game loaded and rendered, real input changed its picture above the idle motion twice (repeatable), and no JS error or failed request was seen",
+          "checks": {
+            "loaded": true,
+            "rendered": true,
+            "input_effect": true,
+            "second_input_effect": true,
+            "repeatable": true,
+            "js_errors": true,
+            "failed_requests": true,
+            "screenshots": true
+          },
+          "frame": {
+            "url": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+            "errorPage": false
+          },
+          "measured": {
+            "first_input": {
+              "diffRatio": 0.0019,
+              "meanDiff": 0.4,
+              "sampled": 60249,
+              "changed": 116
+            },
+            "second_input": {
+              "diffRatio": 0.0023,
+              "meanDiff": 0.4,
+              "sampled": 60249,
+              "changed": 136
+            },
+            "idle_max": 0,
+            "threshold": 0.0015
+          },
+          "errors": [],
+          "failed_requests": []
+        }
+      ],
+      "workflow": ".github/workflows/inxanity-catch-the-cat.yml",
+      "probe_script": "tests/inxanity/catch-the-cat-probe.mjs",
+      "probe_commit": "4597bd9",
+      "run_id": 51038142578,
+      "run_job": 157579136343,
+      "note": "The real Chromium probe of the hosted build passed on the desktop (mouse) and phone (touch) profiles: the game loaded and rendered, real input changed its picture above the idle motion twice, and no JS error or failed request was seen. The 306-game INXANITY catalog and its evidence.json do not yet list it."
+    },
+    "note": "The real Chromium probe of the hosted build passed on the desktop (mouse) and phone (touch) profiles: the game loaded and rendered, real input changed its picture above the idle motion twice, and no JS error or failed request was seen. The 306-game INXANITY catalog and its evidence.json do not yet list it."
+  },
+  "acceptance_criteria": [
+    "Load the actual hosted game in Chromium.",
+    "Wait for game initialization.",
+    "Detect the actual game surface.",
+    "Perform real user input (mouse, keyboard, touch).",
+    "Verify observable gameplay state change.",
+    "Reject self-playing attract screens.",
+    "Reject blocking overlays.",
+    "Test desktop and phone viewport profiles.",
+    "Record screenshots, console errors and network failures.",
+    "Record exact URL, runtime and evidence."
+  ],
+  "next_step": "Register Catch The Cat in the INXANITY catalog snapshot with its Phaser runtime and this probe evidence so it enters catalog.json, evidence.json and verified-games.json."
+}

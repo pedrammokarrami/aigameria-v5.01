@@ -1,6 +1,6 @@
 # INXANITY playable expansion — four agent reports
 
-Generated 2026-12-22T11:09:07.376Z by `scripts/inxanity-expand.mjs` from the measured data already in this repository. Nothing is typed by hand; no network call is made by the script.
+Generated 2026-12-22T11:16:02.753Z by `scripts/inxanity-expand.mjs` from the measured data already in this repository. Nothing is typed by hand; no network call is made by the script.
 
 ## Audit baseline (unchanged)
 
@@ -11,7 +11,7 @@ Generated 2026-12-22T11:09:07.376Z by `scripts/inxanity-expand.mjs` from the mea
 - Candidate: Catch The Cat (https://github.com/ganlvtech/phaser-catch-the-cat), runtime phaser, licence MIT.
 - Hosted build: https://ganlvtech.github.io/phaser-catch-the-cat/.
 - Status: PLAYABLE — in the INXANITY catalog: false; in the probe evidence: false; playable: true.
-- Real Chromium probe (2026-12-22T10:50:00.968Z, undefined undefined): the hosted build passed on desktop 1440x900 (mouse) and phone 390x844 (touch). The game loaded and rendered, real input changed its picture above the idle motion twice (desktop diffRatio 0.0041 then 0.0041, phone 0.0019 then 0.0023; threshold 0.0015; idle motion 0 and 0), and no JS error or failed request was seen. Evidence: `docs/inxanity/agents/catch-the-cat/evidence.json` and 11 screenshots; probe commit 4597bd9, run 51038142578, job 157579136343.
+- Real Chromium probe (2026-12-22T10:50:00.968Z, Chromium 161.0.8219.4): the hosted build passed on desktop 1440x900 (mouse) and phone 390x844 (touch). The game loaded and rendered, real input changed its picture above the idle motion twice (desktop diffRatio 0.0041 then 0.0041, phone 0.0019 then 0.0023; threshold 0.0015; idle motion 0 and 0), and no JS error or failed request was seen. Evidence: `docs/inxanity/agents/catch-the-cat/evidence.json` and 11 screenshots; probe commit 4597bd9, run 51038142578, job 157579136343.
 - It is not yet a row of the 306-game INXANITY catalog: catalog.json, its evidence.json and docs/archive/verified-games.json are unchanged until it is registered in the INXANITY catalog snapshot.
 
 ## Agent 2 — Phaser collection discovery
