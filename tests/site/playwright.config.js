@@ -14,6 +14,11 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 const BASE_URL = (process.env.SITE_BASE_URL || 'https://aigameria.com').replace(/\/+$/, '');
+const CAPTURE_ARGS = [
+  '--use-fake-ui-for-media-stream',
+  '--use-fake-device-for-media-stream',
+  '--auto-select-desktop-capture-source=Entire screen',
+];
 
 module.exports = defineConfig({
   testDir: '.',
@@ -53,13 +58,34 @@ module.exports = defineConfig({
         ...devices['Desktop Chrome'],
         viewport: { width: 1440, height: 900 },
         permissions: ['microphone'],
-        launchOptions: {
-          args: [
-            '--use-fake-ui-for-media-stream',
-            '--use-fake-device-for-media-stream',
-            '--auto-select-desktop-capture-source=Entire screen',
-          ],
-        },
+        launchOptions: { args: CAPTURE_ARGS },
+      },
+      testMatch: /game-sub\.live\.spec\.js/,
+    },
+    {
+      name: 'game-sub-pixel-7',
+      use: {
+        ...devices['Pixel 7'],
+        permissions: ['microphone'],
+        launchOptions: { args: CAPTURE_ARGS },
+      },
+      testMatch: /game-sub\.live\.spec\.js/,
+    },
+    {
+      name: 'game-sub-iphone',
+      use: {
+        ...devices['iPhone 15 Pro Max'],
+        browserName: 'webkit',
+      },
+      testMatch: /game-sub\.live\.spec\.js/,
+    },
+    {
+      name: 'game-sub-small',
+      use: {
+        ...devices['Pixel 7'],
+        viewport: { width: 320, height: 568 },
+        permissions: ['microphone'],
+        launchOptions: { args: CAPTURE_ARGS },
       },
       testMatch: /game-sub\.live\.spec\.js/,
     },

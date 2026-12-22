@@ -1,0 +1,54 @@
+{
+  "phase": "3.1",
+  "desktopChrome": {
+    "status": "PASS",
+    "realBrowser": true,
+    "channel": "chrome",
+    "browserVersion": "159.0.8154.58",
+    "evidence": ["../gta-sa-phase3/runtime-evidence.json", "../gta-sa-phase3/vfs-probe-desktop-chrome.json"],
+    "runtimeSynthetic": "PASS: WebGL2, BOOTED, 1 model drawn, pixels 61338, keyboard 6.6, pointer yaw 0.448, save/load OK",
+    "vfsBridge": "PASS"
+  },
+  "desktopEdge": {
+    "status": "PASS",
+    "realBrowser": true,
+    "channel": "msedge",
+    "browserVersion": "159.0.4402.55",
+    "evidence": ["CI job 156658214860 (GTA SA runtime, desktop Edge, passed)", "../gta-sa-phase3/runtime-evidence-edge.json (merged into runtime-evidence.json by the workflow)", "../gta-sa-phase3/vfs-probe-desktop-edge.json"],
+    "runtimeSynthetic": "PASS (desktop-edge profile, 41 s job)",
+    "runtimeSyntheticVisual": "NOT_PROVEN: screenshot runtime-synthetic-desktop-edge.png is a white canvas with HUD 'models 0 loaded, 1 pending, drawn 0, 1 fps'; pixels 1024000 equals every pixel of the 1280x800 canvas, so the automated pixel count passed on a white canvas. Re-check Edge WebGL rendering before accepting it.",
+    "vfsBridge": "PASS"
+  },
+  "androidChrome": {
+    "device": "Pixel 7 profile, Playwright Chromium device profile",
+    "physicalDevice": false,
+    "emulated": true,
+    "status": "PASS (profile only)",
+    "emulatedProfile": true,
+    "profileStatus": "PASS",
+    "browserVersion": "161.0.8219.4",
+    "evidence": ["../gta-sa-phase3/runtime-evidence.json", "../gta-sa-phase3/vfs-probe-android-chrome.json"],
+    "runtimeSynthetic": "PASS: pixels 57519, keyboard 6.3, pointer 0.144, save/load OK"
+  },
+  "iphoneSafari": {
+    "device": "iPhone 13 profile, Playwright WebKit device profile",
+    "physicalDevice": false,
+    "emulated": true,
+    "status": "PASS (profile only)",
+    "emulatedProfile": true,
+    "profileStatus": "PASS",
+    "browserVersion": "27.2",
+    "evidence": ["../gta-sa-phase3/runtime-evidence.json", "../gta-sa-phase3/vfs-probe-iphone-safari.json"],
+    "runtimeSynthetic": "PASS: pixels 50462, keyboard 6.34, pointer 0.136, save/load OK",
+    "vfsBridge": "BLOCKED for the OPFS file check in the headless runner (WebKit OPFS refused its directory); IndexedDB checks PASS"
+  },
+  "physicalDevices": {
+    "status": "BLOCKED",
+    "reason": "no physical Android phone and no physical iPhone were available; Pixel 7 and iPhone 13 are Playwright device profiles, not hardware"
+  },
+  "opfsOnIOS": {
+    "finding": "WebKit 27.2 in this runner launched with xvfb and WebGL2 with an Apple GPU, but navigator.storage.getDirectory().getDirectoryHandle refused with 'The operation failed for an unknown transient reason (e.g. out of memory)'",
+    "effect": "the OPFS large-file check and the OPFS save are recorded BLOCKED for the iPhone profile; IndexedDB still works and is the fallback path",
+    "alternative": "IndexedDB is used for the whole Asset Vault and for the camera save; OPFS is optional for reads and saves. A physical iPhone and Safari private-mode OPS storage must be tested separately before claiming it."
+  }
+}

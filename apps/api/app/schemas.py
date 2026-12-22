@@ -84,6 +84,21 @@ class TranslateResponse(BaseModel):
     target: str = "fa"
 
 
+class TranslateStringsRequest(BaseModel):
+    """Game Sub's interface words, in the order the English table holds them."""
+
+    strings: List[str] = Field(..., min_length=1, max_length=400)
+    target: str = Field(..., min_length=2, max_length=12)
+    source: Optional[str] = Field(default=None, max_length=12)
+
+
+class TranslateStringsResponse(BaseModel):
+    ok: bool = True
+    translations: List[str] = Field(default_factory=list)
+    engine: str = "aigameria"
+    target: str = "fa"
+
+
 class AskResponse(BaseModel):
     ok: bool = True
     cached: bool = False

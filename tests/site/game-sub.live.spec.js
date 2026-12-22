@@ -82,8 +82,8 @@ async function openLive(page, setup, prefs) {
   await stored(page, setup, prefs);
   await openPage(page, PAGE);
   await expect(page.locator('.wordmark')).toHaveText('PETROSUB');
-  await expect(page.locator('#stage-start')).toBeVisible();
-  await page.locator('#stage-start').click();
+  await expect(page.locator('.menu-item')).toHaveCount(7);
+  await page.locator('[data-action="start"]').click();
   await expect(page.locator('#live')).toBeVisible();
   await expect(page.locator('#live-status')).toHaveText('READY');
   return { problems, log };
@@ -108,6 +108,316 @@ async function typeLine(page, text = 'Reload before the wave hits.') {
 }
 
 test.describe('the Game Sub page, live', () => {
+  test('the Max Payne menu offers seven real doors with a note, mouse, arrow keys and touch', async ({
+    page,
+  }, testInfo) => {
+    const problems = watch(page);
+    await openPage(page, PAGE);
+    await expect(page.locator('.wordmark')).toHaveText('PETROSUB');
+    const items = page.locator('.menu-item');
+    await expect(items).toHaveCount(7);
+    for (const [index, label] of [
+      [0, 'START SESSION'],
+      [1, 'SHARE SCREEN'],
+      [2, 'READ SCREENSHOT'],
+      [3, 'TYPE A LINE'],
+      [4, 'HISTORY'],
+      [5, 'DISPLAY & OPTIONS'],
+      [6, 'EXIT'],
+    ]) {
+      await expect(items.nth(index)).toHaveText(label);
+    }
+    await expect(items.nth(0)).toHaveClass(/is-selected/);
+    await expect(page.locator('#menu-note')).toHaveText(/Continue where you left off/);
+    const red = await items.nth(0).evaluate((node) => getComputedStyle(node).color);
+    expect(red, 'the selected item is red').toBe('rgb(217, 35, 45)');
+
+    // Hover selects the item and says what it does, in the same red.
+    await items.nth(3).hover();
+    await expect(items.nth(3)).toHaveClass(/is-selected/);
+    await expect(items.nth(0)).not.toHaveClass(/is-selected/);
+    await expect(page.locator('#menu-note')).toHaveText(/Type one line from the game/);
+
+    // Arrow keys move the selection without a pointer; Enter opens the door.
+    await page.keyboard.press('ArrowDown');
+    await expect(items.nth(4)).toHaveClass(/is-selected/);
+    await expect(page.locator('#menu-note')).toHaveText(/Every line translated in this session/);
+    await page.keyboard.press('ArrowUp');
+    await expect(items.nth(3)).toHaveClass(/is-selected/);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#stage-title')).toHaveText('Choose your language');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.menu-item')).toHaveCount(7);
+    // The menu opens on START SESSION; point at it again in case the pointer
+    // still rests where the old menu item was.
+    await page.locator('.menu-item').nth(0).hover();
+    await expect(page.locator('.menu-item').nth(0)).toHaveClass(/is-selected/);
+
+    // Touch opens a door too on a touch screen: SHARE SCREEN asks for the setup it still needs.
+    if (testInfo.project.use.hasTouch) await page.locator('.menu-item').nth(1).tap();
+    else await page.locator('.menu-item').nth(1).click();
+    await expect(page.locator('#stage-title')).toHaveText('Choose your language');
+    assertClean(problems);
+  });
+
+  test('DISPLAY & OPTIONS keeps the identity and opens the real settings', async ({ page }) => {
+    const problems = watch(page);
+    await openPage(page, PAGE);
+    await page.locator('[data-action="options"]').click();
+    await expect(page.locator('#options-menu')).toBeVisible();
+    const rows = page.locator('#options-menu .menu-item');
+    await expect(rows).toHaveCount(3);
+    await expect(rows.nth(0)).toHaveText('DISPLAY WINDOW');
+    await expect(rows.nth(1)).toHaveText('SETTINGS');
+    await expect(rows.nth(2)).toHaveText('BACK TO MENU');
+    await expect(page.locator('#menu-note')).toHaveText(/Return to the main menu/);
+    await rows.nth(1).hover();
+    await expect(page.locator('#menu-note')).toHaveText(/Language, voice, game and music/);
+    await rows.nth(1).click();
+    await expect(page.locator('#sheet-title')).toHaveText('Settings');
+    await expect(page.locator('#sheet [data-set="ocr"]')).toBeVisible();
+    await expect(page.locator('#sheet [data-sound="off"]')).toHaveText('Music off');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#options-menu')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.menu-item')).toHaveCount(7);
+    assertClean(problems);
+  });
+
+  test('the DISPLAY WINDOW door opens the pairing code on the live screen', async ({ page }) => {
+    const problems = watch(page);
+    await stored(page);
+    await openPage(page, PAGE);
+    await page.locator('[data-action="options"]').click();
+    await page.locator('#options-menu .menu-item').nth(0).click();
+    await expect(page.locator('#live')).toBeVisible();
+    await expect(page.locator('#sheet-code')).toBeVisible();
+    await expect(page.locator('#sheet-address')).toContainText('?sub=');
+    assertClean(problems);
+  });
+
+  test('SHARE SCREEN and READ SCREENSHOT open the live screen from the menu', async ({
+    page,
+  }) => {
+    const problems = watch(page);
+    await stored(page);
+    await openPage(page, PAGE);
+    const [chooser] = await Promise.all([
+      page.waitForEvent('filechooser', { timeout: 10_000 }),
+      page.locator('[data-action="shot"]').click(),
+    ]);
+    expect(chooser, 'READ SCREENSHOT opens the picture picker').toBeTruthy();
+    await chooser.setFiles([]);
+    await expect(page.locator('#live')).toBeVisible();
+    await expect(page.locator('#live-shot')).toBeVisible();
+
+    await page.locator('#live-exit').click();
+    await expect(page.locator('.menu-item')).toHaveCount(7);
+    await page.locator('[data-action="share"]').click();
+    await expect(page.locator('#live')).toBeVisible();
+    await expect(page.locator('#live-share')).toBeEnabled();
+    // The browser's own capture either starts (the frame shows the picture) or
+    // is refused, and the page says so; both are the real capture, never faked.
+    await expect
+      .poll(
+        async () => {
+          const picture = await page.locator('#live-frame').getAttribute('data-picture');
+          if (picture === 'true') return 'picture';
+          const notice = (await page.locator('#live-meter').innerText()).trim();
+          if (/refused|closed/i.test(notice)) return 'refused';
+          return 'waiting';
+        },
+        { timeout: 20_000 }
+      )
+      .toMatch(/^(picture|refused)$/);
+    assertClean(problems);
+  });
+
+  test('TYPE A LINE and HISTORY open their own sheets from the menu', async ({ page }) => {
+    const problems = watch(page);
+    await stored(page);
+    await openPage(page, PAGE);
+    await page.locator('[data-action="type"]').click();
+    await expect(page.locator('#live')).toBeVisible();
+    await expect(page.locator('#type-input')).toBeVisible();
+    await expect(page.locator('#type-run')).toHaveText('Translate');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#live')).toBeVisible();
+    await page.locator('#live-exit').click();
+    await expect(page.locator('.menu-item')).toHaveCount(7);
+
+    await page.locator('[data-action="history"]').click();
+    await expect(page.locator('#live')).toBeVisible();
+    await expect(page.locator('#hist')).toBeVisible();
+    await expect(page.locator('#hist .hist')).toHaveCount(0);
+    await expect(page.locator('#hist')).toContainText('Nothing translated yet.');
+    assertClean(problems);
+  });
+
+  test('music starts only after a person\'s own gesture and its switch and volume are remembered', async ({
+    page,
+  }) => {
+    const problems = watch(page);
+    await page.addInitScript(() => {
+      window.__tracks = [];
+      const OriginalAudio = window.Audio;
+      if (typeof OriginalAudio === 'function') {
+        const WrappedAudio = function (...args) {
+          const track = new OriginalAudio(...args);
+          window.__tracks.push(track);
+          return track;
+        };
+        WrappedAudio.prototype = OriginalAudio.prototype;
+        window.Audio = WrappedAudio;
+      }
+      const Original = window.AudioContext || window.webkitAudioContext;
+      if (!Original) return;
+      window.__audio = { contexts: 0, closed: 0 };
+      const Wrapped = function (...args) {
+        const context = new Original(...args);
+        window.__audio.contexts += 1;
+        const close = context.close.bind(context);
+        context.close = () => {
+          window.__audio.closed += 1;
+          return close();
+        };
+        return context;
+      };
+      Wrapped.prototype = Original.prototype;
+      window.AudioContext = Wrapped;
+      window.webkitAudioContext = Wrapped;
+    });
+    await openPage(page, PAGE);
+    // No sound is started before a person has touched the page.
+    expect(await page.evaluate(() => window.__audio.contexts), 'no score before a gesture').toBe(0);
+    expect(await page.evaluate(() => window.__tracks.length), 'no track before a gesture').toBe(0);
+    await page.locator('.menu-item').nth(5).hover();
+    expect(
+      await page.evaluate(() => window.__audio.contexts),
+      'hovering alone does not start the browser\'s audio'
+    ).toBe(0);
+    expect(
+      await page.evaluate(() => window.__tracks.length),
+      'hovering alone does not load the track'
+    ).toBe(0);
+    await page.locator('.menu-item').nth(5).click();
+
+    // The first real gesture starts the score, and the switch says it is on.
+    await expect
+      .poll(() => page.evaluate(() => window.__audio.contexts), { timeout: 10_000 })
+      .toBeGreaterThan(0);
+    const sound = page.locator('#sound');
+    await expect(sound).toHaveAttribute('aria-pressed', 'true');
+    await expect(sound.locator('.music-name')).toHaveText('Music on');
+
+    // The score is the Max Payne theme, looped from its soundtrack page.
+    await expect
+      .poll(() => page.evaluate(() => window.__tracks.length), { timeout: 10_000 })
+      .toBe(1);
+    const theme = await page.evaluate(() => {
+      const audio = window.__tracks[0];
+      const url = new URL(audio.src);
+      return {
+        host: url.hostname,
+        path: decodeURIComponent(url.pathname),
+        loop: audio.loop
+      };
+    });
+    expect(theme.host, 'the theme comes from its soundtrack page').toBe('nu.vgmtreasurechest.com');
+    expect(theme.path, 'the score is Max Payne\'s Max Theme Short').toContain('Max Theme Short.mp3');
+    expect(theme.loop, 'the theme loops').toBe(true);
+    await expect
+      .poll(() => page.evaluate(() => !window.__tracks[0].paused), { timeout: 10_000 })
+      .toBe(true);
+
+    // The switch turns it off, and the choice is kept in the page's storage.
+    await sound.click();
+    await expect(sound).toHaveAttribute('aria-pressed', 'false');
+    await expect(sound.locator('.music-name')).toHaveText('Music off');
+    await page.locator('#volume').fill('0.2');
+    await expect
+      .poll(() =>
+        page.evaluate(() => JSON.parse(localStorage.getItem('petrosub.v3') || '{}').prefs || {})
+      )
+      .toMatchObject({ sound: false, volume: 0.2 });
+
+    await stored(page, {}, { sound: false, volume: 0.2 });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#sound .music-name')).toHaveText('Music off');
+    await expect(page.locator('#volume')).toHaveValue('0.2');
+
+    // The score never stops for a live session: it stays on across the door.
+    await page.locator('#sound').click();
+    await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true');
+    const beforeLive = await page.evaluate(() => window.__audio.closed);
+    // The keyboard opens the same door while the theme is playing.
+    await page.locator('[data-action="start"]').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#live')).toBeVisible();
+    await page.locator('#live-exit').click();
+    await expect(page.locator('.menu-item')).toHaveCount(7);
+    expect(
+      await page.evaluate(() => window.__audio.closed),
+      'the music was not stopped for the live session'
+    ).toBe(beforeLive);
+    assertClean(problems);
+  });
+
+  test('EXIT leaves PETROSUB and returns to Aigameria', async ({ page }) => {
+    await openPage(page, PAGE);
+    await page.locator('[data-action="exit"]').click();
+    await expect.poll(() => new URL(page.url()).pathname, { timeout: 20_000 }).toBe('/');
+  });
+
+  test('the first question lists every language of the world and translates its words', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const problems = watch(page);
+    const log = record(page);
+    await openPage(page, PAGE);
+    await page.locator('[data-action="start"]').click();
+    await expect(page.locator('#stage-title')).toHaveText('Choose your language');
+
+    const options = page.locator('[data-choice^="language:"]');
+    expect(await options.count(), 'every language of the world is listed').toBeGreaterThanOrEqual(
+      180
+    );
+
+    await page.locator('#stage-search').fill('日本語');
+    await expect(page.locator('[data-choice^="language:"]')).toHaveCount(1);
+    await expect(page.locator('[data-choice="language:ja"] .name')).toHaveText('日本語');
+
+    const answered = page.waitForResponse(
+      (response) =>
+        response.url().includes('/aigameria-ai/api/v1/translate/strings') &&
+        response.request().method() === 'POST',
+      { timeout: 150_000 }
+    );
+    await page.locator('[data-choice="language:ja"]').click();
+    const response = await answered;
+    expect(response.status(), 'the backend translates the interface words').toBe(200);
+    const body = await response.json();
+    expect(body.ok).toBe(true);
+    const sent = response.request().postDataJSON();
+    expect(sent.target).toBe('ja');
+    expect(
+      body.translations.length,
+      'one word for every interface string'
+    ).toBe(sent.strings.length);
+
+    // The next question's title is the backend's own Japanese word for it.
+    const index = sent.strings.indexOf('Where do you play?');
+    expect(index, 'the English table holds the next question').toBeGreaterThan(-1);
+    await expect(page.locator('#stage-title')).toHaveText(body.translations[index]);
+    await expect(page.locator('#stage-hint')).not.toHaveText(
+      'Translating the application words…'
+    );
+    assertClean(problems);
+    expect(log.publicTranslators, 'no public translation site is called').toEqual([]);
+  });
+
   test('the hub Game Sub room opens Aigameria\'s own page at /game-sub/', async ({ page }) => {
     const problems = watch(page);
     await openPage(page, '/');
@@ -122,7 +432,7 @@ test.describe('the Game Sub page, live', () => {
 
     await room.click();
     await expect.poll(() => new URL(page.url()).pathname, { timeout: 20_000 }).toBe('/game-sub/');
-    await expect(page.locator('#stage-title')).toHaveText('Choose your language');
+    await expect(page.locator('.menu-item')).toHaveCount(7);
     await expect(page.locator('.wordmark')).toHaveText('PETROSUB');
     assertClean(problems);
   });
@@ -140,6 +450,8 @@ test.describe('the Game Sub page, live', () => {
     });
     await page.reload({ waitUntil: 'domcontentloaded' });
 
+    // The main menu comes first; START SESSION enters the first question.
+    await page.locator('[data-action="start"]').click();
     // Step 1: the interface language, English already chosen.
     await expect(page.locator('#stage-title')).toHaveText('Choose your language');
     await expect(page.locator('.eyebrow')).toHaveText('Step 1 of 6');

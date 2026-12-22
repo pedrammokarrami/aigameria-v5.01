@@ -9,6 +9,7 @@ import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
+import { playLabelFor, statusTextFor, requirementTextFor, notesTextFor } from '../../../game-library/play-status.js';
 
 const SAVES = ['Turbo Circuit \u2014 1 block', 'Lunar Keep \u2014 2 blocks', 'Castle Mist \u2014 1 block'];
 
@@ -161,13 +162,19 @@ export function mountPs1({ root, entry, games, onLaunch, onExit }) {
     el.detailsMeta.textContent = `${game.developer} \u00b7 ${game.year}`;
     el.detailsBody.textContent = game.description;
     el.detailsGrid.innerHTML = [
+      ['Status', statusTextFor(game)],
       ['Publisher', game.publisher],
       ['Players', game.players],
       ['Disc', game.size],
       ['System', entry.name],
+      ['Needs', requirementTextFor(game)],
+      ['Notes', notesTextFor(game)],
     ]
+      .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
+    const playButton = el.details.querySelector('[data-act="play"]');
+    if (playButton) playButton.textContent = playLabelFor(game);
     el.details.hidden = false;
   }
 

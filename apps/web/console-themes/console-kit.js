@@ -13,6 +13,14 @@ import { createGenreFilter } from './console-genres.js';
 import { createStats } from './console-stats.js';
 import { createConsoleStore } from '../console-store/console-store.js';
 import { playEvent as playConsoleSound, loadConsoleSounds, preload as preloadConsoleSound } from '../console-boot/console-audio.js';
+import {
+  playLabelFor,
+  statusTextFor,
+  requirementTextFor,
+  notesTextFor,
+} from '../game-library/play-status.js';
+
+export { playLabelFor, statusTextFor, requirementTextFor, notesTextFor };
 
 // Every console environment plays its own sounds through the one manager:
 // console -> its brand -> the common set, never another console's sound.
@@ -85,6 +93,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
 
   const el = {
     details: wrap.querySelector('.ck-details'),
+    go: wrap.querySelector('[data-ck="play"]'),
     art: wrap.querySelector('.ck-art-img'),
     kicker: wrap.querySelector('.ck-kicker'),
     title: wrap.querySelector('.ck-title'),
@@ -202,14 +211,19 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     el.title.textContent = game.title;
     el.meta.textContent = `${game.developer} \u00b7 ${game.year}`;
     el.body.textContent = game.description;
-    el.grid.innerHTML = [
+    const rows = [
+      ['Status', statusTextFor(game)],
       ['Publisher', game.publisher],
       ['Players', game.players],
       ['Size', game.size],
       ['Platform', entry.name],
-    ]
+      ['Needs', requirementTextFor(game)],
+      ['Notes', notesTextFor(game)],
+    ].filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '');
+    el.grid.innerHTML = rows
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
+    if (el.go) el.go.textContent = playLabelFor(game);
     el.details.hidden = false;
     paintFavourite(el.details, entry.id, game.id);
   }

@@ -1,0 +1,187 @@
+name: inxanity games acquisition
+
+# The INXANITY Games acquisition: builds the catalog and the report from the
+# saved INXANITY snapshot (apps/web/game-library/inxanity/source), merges the
+# 22 existing archive games, adds the 284 new games and the two new platforms,
+# then runs a real Chromium (Playwright) probe of every live INXANITY source in
+# a same-origin frame — the way Console TV opens a game — and commits the real
+# evidence, screenshots and report to this branch.
+#
+# It never runs on main, never merges and never deploys. The archive repository
+# payload is written to docs/inxanity/ARCHIVE-PAYLOAD.json.
+
+on:
+  push:
+    branches:
+      - 'mission/inxanity-game-acquisition'
+    paths:
+      - 'apps/web/game-library/inxanity/**'
+      - 'apps/web/game-library/inxanity-source.js'
+      - 'apps/web/game-library/archive-source.js'
+      - 'apps/web/game-library/inner-verified.js'
+      - 'apps/web/game-library/platforms.js'
+      - 'apps/web/game-library/play-status.js'
+      - 'apps/web/console-store/**'
+      - 'apps/web/console-os/**'
+      - 'apps/web/console-themes/console-kit.js'
+      - 'apps/web/game-player/runtime.js'
+      - 'apps/web/console-tv.html'
+      - 'scripts/inxanity-*.mjs'
+      - 'tests/inxanity/**'
+      - 'tests/inxanity.test.mjs'
+      - 'tests/local/**'
+      - '.github/workflows/inxanity-acquisition.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: inxanity-acquisition
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    name: INXANITY catalog, real Chromium probes and report
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The acquisition modules parse
+        run: |
+          set -euo pipefail
+          node --check scripts/inxanity-import.mjs
+          node --check tests/inxanity.test.mjs
+          node --check tests/inxanity/probe.mjs
+          node --check scripts/inxanity-archive-validate.mjs
+          node --check scripts/inxanity-audit.mjs
+          node --check scripts/inxanity-acceptance-report.mjs
+          node --check tests/local/inxanity-acceptance.local.spec.js
+          cp apps/web/game-library/play-status.js /tmp/play-status.mjs
+          node --check /tmp/play-status.mjs
+          cp apps/web/console-themes/console-kit.js /tmp/console-kit.mjs
+          node --check /tmp/console-kit.mjs
+          cp apps/web/game-library/inner-verified.js /tmp/inner-verified.mjs
+          node --check /tmp/inner-verified.mjs
+          cp apps/web/game-player/runtime.js /tmp/game-runtime.mjs
+          node --check /tmp/game-runtime.mjs
+          for file in apps/web/console-os/playstation/ps2/ps2.js apps/web/console-os/playstation/psp/psp.js apps/web/console-os/playstation/ps1/ps1.js apps/web/console-os/nintendo/wii/wii.js apps/web/console-os/xbox/xbox360/xbox360.js; do
+            cp "$file" "/tmp/$(basename "$file" .js).mjs"
+            node --check "/tmp/$(basename "$file" .js).mjs"
+          done
+          cp apps/web/game-library/inxanity/catalog-core.js /tmp/inxanity-catalog-core.mjs
+          node --check /tmp/inxanity-catalog-core.mjs
+          cp apps/web/game-library/inxanity-source.js /tmp/inxanity-source.mjs
+          node --check /tmp/inxanity-source.mjs
+          cp apps/web/game-library/inner-verified.js /tmp/inner-verified.mjs
+          node --check /tmp/inner-verified.mjs
+          echo 'every INXANITY acquisition module parses'
+
+      - name: Build the catalog, the archive payload and the report
+        run: node scripts/inxanity-import.mjs
+
+      - name: The catalog rules, before any probe
+        run: |
+          set +e
+          node --test tests/console-catalog.test.mjs tests/inxanity.test.mjs > /tmp/catalog-before.tap 2>&1
+          status=$?
+          cat /tmp/catalog-before.tap
+          echo '--- failing assertions ---'
+          grep -n -A 16 '^not ok' /tmp/catalog-before.tap || true
+          exit $status
+
+      - name: Install Playwright for the INXANITY probe
+        working-directory: tests/inxanity
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Decide whether the live probe must run again
+        id: gate
+        run: |
+          node -e "const fs=require('node:fs');const e=JSON.parse(fs.readFileSync('apps/web/game-library/inxanity/evidence.json','utf8'));const s=e.summary||{};const ok=Number(s.tested)>0&&Number(s.with_screenshot)>=Number(s.tested)&&Number(s.mobile_tested)>0&&Number(s.with_mobile_screenshot)>=Number(s.mobile_tested)&&Boolean(e.run&&e.run.sha);console.log('skip='+(ok?'true':'false'));" >> "$GITHUB_OUTPUT"
+          echo "the committed evidence is checked after this step; a complete real probe is not thrown away"
+
+      - name: Probe every live INXANITY source in a real Chromium frame
+        if: steps.gate.outputs.skip != 'true'
+        env:
+          INXANITY_CONCURRENCY: '6'
+        run: node tests/inxanity/probe.mjs
+
+      - name: Rebuild the catalog with the real probe evidence and the report
+        run: node scripts/inxanity-import.mjs
+
+      - name: Validate the payload against the live Archive
+        run: node scripts/inxanity-archive-validate.mjs
+
+      - name: Audit every licence, URL and iframe policy
+        run: node scripts/inxanity-audit.mjs
+
+      - name: The catalog rules, after the probe
+        run: |
+          set +e
+          node --test tests/console-catalog.test.mjs tests/inxanity.test.mjs > /tmp/catalog-after.tap 2>&1
+          status=$?
+          cat /tmp/catalog-after.tap
+          echo '--- failing assertions ---'
+          grep -n -A 16 '^not ok' /tmp/catalog-after.tap || true
+          exit $status
+
+      - name: Install Playwright for the Console TV integration check
+        working-directory: tests/local
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Console TV integration in a real browser (desktop)
+        working-directory: tests/local
+        run: npx playwright test console-runtime.local.spec.js --project=desktop --retries=0
+
+      - name: INXANITY acceptance in a real browser (desktop, Pixel 7, iPhone 13)
+        working-directory: tests/local
+        run: npx playwright test inxanity-acceptance.local.spec.js --project=desktop --project=pixel-7 --project=iphone-13 --retries=0
+
+      - name: Write the acceptance report from the real test results
+        if: always()
+        working-directory: tests/local
+        run: |
+          set +e
+          node ../../scripts/inxanity-acceptance-report.mjs
+          status=$?
+          exit $status
+
+      - name: Keep the evidence, screenshots, report and Playwright output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inxanity-acquisition
+          path: |
+            apps/web/game-library/inxanity
+            docs/inxanity
+            tests/local/report
+            tests/local/test-results
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit the real acquisition results to this branch
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/game-library/inxanity docs/inxanity
+          if git diff --cached --quiet; then
+            echo 'the acquisition wrote no change this run'
+          else
+            git commit -m "docs: the INXANITY Games acquisition — catalog, real Chromium probe evidence and report [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "committed the acquisition results to ${GITHUB_REF_NAME}"
+          fi

@@ -36,7 +36,8 @@ function watch(page, origin = ORIGIN) {
     const reason = (request.failure() && request.failure().errorText) || '';
     // A closed panel, a navigated page or a paused film cancels its own
     // requests; that is the browser abandoning them, not a failed server.
-    if (/ERR_ABORTED/.test(reason)) return;
+    // Chromium says ERR_ABORTED, WebKit says "Load request cancelled".
+    if (/ERR_ABORTED|Load request cancelled/i.test(reason)) return;
     problems.failed.push(`${request.method()} ${url} ${reason}`.trim());
   });
 

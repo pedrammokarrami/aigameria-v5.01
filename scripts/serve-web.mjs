@@ -1,8 +1,11 @@
 // A static server for apps/web with the catalog snapshot API on the same
 // origin, for the local Console TV tests: the page and its modules are served
 // as the site serves them, and the page reads the catalog snapshot from
-// /api/catalog/archive exactly as it will in production. The snapshot is
-// seeded from tests/fixtures/archive, so nothing is read from GitHub here.
+// /api/catalog/archive exactly as it will in production. By default the
+// snapshot is seeded from tests/fixtures/archive; with ARCHIVE_LIVE=1 the
+// snapshot is synced from the real Archive main api/v1 through the server's
+// own snapshot store, so Console TV reads the real Archive exactly as in
+// production.
 //
 // Run with: node scripts/serve-web.mjs [port]
 
@@ -13,11 +16,12 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createCatalogApi } from '../server/catalog/api.js';
 import { buildIdentities, loadIdentityMap } from '../server/catalog/identity.js';
-import { createSnapshotStore } from '../server/catalog/snapshot-store.js';
+import { ARCHIVE_BASE, createSnapshotStore } from '../server/catalog/snapshot-store.js';
 
 const project = fileURLToPath(new URL('..', import.meta.url));
 const webRoot = join(project, 'apps/web');
 const port = Number(process.argv[2] || 4173);
+const liveArchive = ['1', 'true', 'yes'].includes(String(process.env.ARCHIVE_LIVE || '').toLowerCase());
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -39,17 +43,29 @@ const fixture = async (file) =>
   JSON.parse(await readFile(join(project, 'tests/fixtures', file), 'utf8'));
 
 const cacheDir = await mkdtemp(join(tmpdir(), 'serve-web-catalog-'));
-const datasets = {
+const fixtureDatasets = {
   platforms: await fixture('archive/platforms.json'),
   games: await fixture('archive/games.json'),
   playable: await fixture('archive/playable-games.json'),
   genres: await fixture('archive/genres.json'),
 };
-const store = createSnapshotStore({ dir: cacheDir, log: () => {} });
-await store.putSnapshot(datasets, {
-  source: 'tests/fixtures/archive',
-  fetchedAt: new Date().toISOString(),
-});
+const store = createSnapshotStore({ dir: cacheDir, log: (line) => console.log(`snapshot: ${line}`) });
+let datasets = fixtureDatasets;
+if (liveArchive) {
+  const synced = await store.sync();
+  if (!synced.ok || !synced.snapshot) {
+    throw new Error(`the real Archive could not be read (${synced.error || 'no snapshot'}); ARCHIVE_LIVE=1 needs ${ARCHIVE_BASE}`);
+  }
+  datasets = synced.snapshot.datasets;
+  console.log(
+    `live Archive snapshot: ${synced.snapshot.counts.games} games, ${synced.snapshot.counts.platforms} platforms, ${synced.snapshot.counts.genres} genres, source ${synced.snapshot.source}`
+  );
+} else {
+  await store.putSnapshot(fixtureDatasets, {
+    source: 'tests/fixtures/archive',
+    fetchedAt: new Date().toISOString(),
+  });
+}
 const identities = buildIdentities({
   archiveGames: datasets.games.games,
   legacyGames: await fixture('games-api.json'),

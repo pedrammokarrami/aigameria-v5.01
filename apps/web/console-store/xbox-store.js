@@ -2,7 +2,7 @@
 // on the left, one wide spotlight card with a small also-featured column
 // beside it, its search field in the header and a grid of square game tiles.
 
-import { esc } from '../console-themes/console-kit.js';
+import { esc, playLabelFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
 import { isFavourite, toggleFavourite } from '../game-library/favourites.js';
 
 export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
@@ -138,7 +138,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
 
   function detailMarkup(game) {
     const cover = catalog.covers.get(game.id) || '';
-    const rows = detailRows(game);
+    const rows = [['Status', statusTextFor(game)], ['Needs', requirementTextFor(game)], ...detailRows(game)];
     const shots = Array.isArray(game.screenshots) ? game.screenshots.filter((shot) => typeof shot === 'string' && shot) : [];
     const fav = isFavourite(entry.id, game.id);
     const platform = [entry.name, game.year].filter(Boolean).join(' \u00b7 ');
@@ -155,7 +155,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
         </div>
       </div>
       <div class="xbs-detail-actions">
-        <button class="xbs-detail-play" type="button" data-xbs-play>Play</button>
+        <button class="xbs-detail-play" type="button" data-xbs-play>${esc(playLabelFor(game))}</button>
         <button class="xbs-detail-fav${fav ? ' is-fav' : ''}" type="button" data-xbs-fav aria-pressed="${fav}">Favourite</button>
         <button class="xbs-detail-back" type="button" data-xbs-back>Back</button>
       </div>`;

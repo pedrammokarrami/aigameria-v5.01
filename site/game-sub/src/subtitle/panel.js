@@ -184,7 +184,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.video.srcObject = stream;
     el.video.hidden = false;
     el.frame.dataset.picture = 'true';
-    el.placeholder.hidden = true;
+    el.title.hidden = true;
     el.hint.hidden = true;
   }
 
@@ -208,7 +208,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.frame.style.backgroundImage = `url("${url}")`;
     el.frame.dataset.picture = 'true';
     el.video.hidden = true;
-    el.placeholder.hidden = true;
+    el.title.hidden = true;
     el.hint.hidden = true;
   }
 
@@ -795,7 +795,16 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     refresh: () => {
       paintMeta();
       paintStatus();
-    }
+    },
+    // The main menu's doors open the same live screen and then its own panel
+    // from the one click, so a browser's user gesture still counts for capture.
+    startShare: () => {
+      if (!ui.capture) startReading();
+    },
+    pickShot: () => el.file.click(),
+    openHistory,
+    openDisplay,
+    openTyped
   };
 }
 
@@ -811,12 +820,12 @@ export function mountDisplay() {
   // The display is the same product in the same language as the screen it mirrors.
   setLang(params.get('ui') || 'en');
 
-  document.title = `petrosub · ${code}`;
+  document.title = `${t('docTitle')} · ${code}`;
   const main = document.createElement('main');
   main.className = 'display';
   main.innerHTML = `
     <div class="display__top">
-      <span>petrosub</span>
+      <span>${esc(t('brand'))}</span>
       <span id="display-code">${esc(code)}</span>
       <a class="display__back" id="display-back" href="./index.html">${esc(t('back'))}</a>
     </div>

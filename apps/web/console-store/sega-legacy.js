@@ -2,7 +2,7 @@
 // row of marquee cards with a double border, boxed category tabs across
 // and a grid of chunky cartridge tiles.
 
-import { esc } from '../console-themes/console-kit.js';
+import { esc, playLabelFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
 import { isFavourite, toggleFavourite } from '../game-library/favourites.js';
 
 export function createSegaLegacy({ root, entry, catalog, brandTitle, onClose, onPlay }) {
@@ -126,7 +126,7 @@ export function createSegaLegacy({ root, entry, catalog, brandTitle, onClose, on
 
   function detailMarkup(game) {
     const cover = catalog.covers.get(game.id) || '';
-    const rows = detailRows(game);
+    const rows = [['Status', statusTextFor(game)], ['Needs', requirementTextFor(game)], ...detailRows(game)];
     const shots = Array.isArray(game.screenshots) ? game.screenshots.filter((shot) => typeof shot === 'string' && shot) : [];
     const fav = isFavourite(entry.id, game.id);
     const platform = [entry.name, game.year].filter(Boolean).join(' // ');
@@ -142,7 +142,7 @@ export function createSegaLegacy({ root, entry, catalog, brandTitle, onClose, on
         </div>
       </div>
       <div class="slc-detail-actions">
-        <button class="slc-detail-play" type="button" data-slc-play>PLAY</button>
+        <button class="slc-detail-play" type="button" data-slc-play>${esc(playLabelFor(game, true))}</button>
         <button class="slc-detail-fav${fav ? ' is-fav' : ''}" type="button" data-slc-fav aria-pressed="${fav}">FAVOURITE</button>
         <button class="slc-detail-back" type="button" data-slc-back>BACK</button>
       </div>`;

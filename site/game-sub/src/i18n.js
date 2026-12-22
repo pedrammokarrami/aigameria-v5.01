@@ -1,18 +1,51 @@
 /**
- * petrosub strings, English and Persian.
+ * Game Sub interface strings: English, Persian and every other language.
  *
  * English is the chrome and the default; the Persian table is the same product
- * spoken in Persian, so the interface language switches words, punctuation and
- * digits together. Keys are used by src/main.js, src/subtitle/live.js and by
- * data-i18n attributes in index.html.
+ * spoken in Persian. Any language in ./flow.js's UI_LANGUAGES can be chosen: a
+ * language whose words are not written here is translated from the English
+ * table by the Aigameria backend the first time it is chosen, and its words
+ * are kept on this device; a language the backend cannot translate stays in
+ * English and the ready screen says so. Keys are used by src/main.js,
+ * src/subtitle/live.js and by data-i18n attributes in index.html.
  */
 const STRINGS = {
   en: {
     tagline: 'Universal game translator',
+    docTitle: 'petrosub',
+    docDescription:
+      'petrosub reads the game picture and shows the translated line: subtitles on this screen, in the language you chose.',
+    liveSection: 'Live translation',
+    brand: 'PETROSUB',
+    mainMenu: 'Main menu',
+    menuStart: 'START SESSION',
+    menuShare: 'SHARE SCREEN',
+    menuShot: 'READ SCREENSHOT',
+    menuType: 'TYPE A LINE',
+    menuHistory: 'HISTORY',
+    menuOptions: 'DISPLAY & OPTIONS',
+    menuExit: 'EXIT',
+    menuNoteStart: 'Continue where you left off: your setup, then the live subtitle screen.',
+    menuNoteShare: 'Share the game screen: the picture is read here and the line is translated.',
+    menuNoteShot: 'Pick a screenshot of the game; its line is read and translated.',
+    menuNoteType: 'Type one line from the game and translate it into your language.',
+    menuNoteHistory: 'Every line translated in this session, with the backend that answered.',
+    menuNoteOptions: 'The display window and the settings of PETROSUB.',
+    menuNoteExit: 'Leave PETROSUB and return to Aigameria.',
+    optionsDisplay: 'DISPLAY WINDOW',
+    optionsSettings: 'SETTINGS',
+    optionsBack: 'BACK TO MENU',
+    optionsNoteDisplay: 'The pairing code and the second window that shows the lines.',
+    optionsNoteSettings: 'Language, voice, game and music of PETROSUB.',
+    optionsNoteBack: 'Return to the main menu.',
+    musicLabel: 'Music',
     stepOf: 'Step {n} of {total}',
     askLanguage: 'Choose your language',
     hintLanguage: 'The application speaks this language. What the game says is chosen later.',
-    languageNote: 'This build writes English and Persian.',
+    languageNote: 'Any language can be chosen; a language the backend cannot translate reads English.',
+    langBusy: 'Translating the application words…',
+    langFallback:
+      'The backend did not translate the application words for this language: the interface is in English.',
     askPlatform: 'Where do you play?',
     hintPlatform: 'The platform decides which connections this build can offer next.',
     askConnection: 'How do we see the game?',
@@ -144,14 +177,14 @@ const STRINGS = {
     setTarget: 'Translation language',
     setSize: 'Subtitle size',
     setVoice: 'Spoken translation',
-    setSound: 'Ambient sound',
+    setSound: 'Music',
     setGame: 'Game',
     setClear: 'Clear local data',
     setCleared: 'Cleared. Setup and preferences are gone; reload to start again.',
     setWorks: 'What works here',
-    soundOn: 'Sound on',
-    soundOff: 'Sound off',
-    volume: 'Volume',
+    soundOn: 'Music on',
+    soundOff: 'Music off',
+    volume: 'Music volume',
     gameSearch: 'Search all games',
     gameSearchPh: 'Type a game title',
     gameCount: '{n} of {total} games',
@@ -226,10 +259,40 @@ const STRINGS = {
   },
   fa: {
     tagline: 'مترجم همه‌کارهٔ بازی',
+    docTitle: 'پتروساب',
+    docDescription:
+      'پتروساب تصویر بازی را می‌خواند و خط ترجمه‌شده را نشان می‌دهد: زیرنویس روی همین صفحه، به زبانی که انتخاب کردید.',
+    liveSection: 'ترجمهٔ زنده',
+    brand: 'پتروساب',
+    mainMenu: 'منوی اصلی',
+    menuStart: 'شروع جلسه',
+    menuShare: 'اشتراک صفحه',
+    menuShot: 'خواندن تصویر',
+    menuType: 'تایپ یک جمله',
+    menuHistory: 'تاریخچه',
+    menuOptions: 'نمایشگر و تنظیمات',
+    menuExit: 'خروج',
+    menuNoteStart: 'از همان‌جا که بودید ادامه دهید: راه‌اندازی شما، بعد صفحهٔ زیرنویس زنده.',
+    menuNoteShare: 'صفحهٔ بازی را به اشتراک بگذارید: تصویر اینجا خوانده و خط ترجمه می‌شود.',
+    menuNoteShot: 'یک تصویر از بازی انتخاب کنید؛ خطش خوانده و ترجمه می‌شود.',
+    menuNoteType: 'یک جمله از بازی را تایپ کنید و به زبانتان ترجمه کنید.',
+    menuNoteHistory: 'هر خطی که در این جلسه ترجمه شد، با بکی که پاسخ داد.',
+    menuNoteOptions: 'پنجرهٔ نمایشگر و تنظیمات پتروساب.',
+    menuNoteExit: 'از پتروساب بیرون بروید و به Aigameria برگردید.',
+    optionsDisplay: 'پنجرهٔ نمایشگر',
+    optionsSettings: 'تنظیمات',
+    optionsBack: 'بازگشت به منو',
+    optionsNoteDisplay: 'کد جفت‌سازی و پنجرهٔ دومی که خطوط را نشان می‌دهد.',
+    optionsNoteSettings: 'زبان، صدا، بازی و موسیقی پتروساب.',
+    optionsNoteBack: 'بازگشت به منوی اصلی.',
+    musicLabel: 'موسیقی',
     stepOf: 'گام {n} از {total}',
     askLanguage: 'زبان خود را انتخاب کنید',
     hintLanguage: 'برنامه با این زبان حرف می‌زند. زبان خود بازی در گام بعدی انتخاب می‌شود.',
-    languageNote: 'این نسخه انگلیسی و فارسی را می‌نویسد.',
+    languageNote: 'هر زبانی را می‌شود انتخاب کرد؛ زبانی را که بک ترجمه نکند، انگلیسی می‌خواند.',
+    langBusy: 'واژه‌های برنامه در حال ترجمه…',
+    langFallback:
+      'بک واژه‌های برنامه را برای این زبان ترجمه نکرد: رابط کاربری انگلیسی است.',
     askPlatform: 'کجا بازی می‌کنید؟',
     hintPlatform: 'پلتفرم تعیین می‌کند که کدام روش‌های اتصال پیشنهاد شوند.',
     askConnection: 'تصویر بازی را چطور ببینیم؟',
@@ -360,14 +423,14 @@ const STRINGS = {
     setTarget: 'زبان ترجمه',
     setSize: 'اندازهٔ زیرنویس',
     setVoice: 'ترجمهٔ صوتی',
-    setSound: 'صدای پس‌زمینه',
+    setSound: 'موسیقی',
     setGame: 'بازی',
     setClear: 'پاک کردن داده‌های محلی',
     setCleared: 'پاک شد. راه‌اندازی و ترجیح‌ها رفت؛ برای شروع دوباره صفحه را نو کنید.',
     setWorks: 'چه چیزی اینجا کار می‌کند',
-    soundOn: 'صدا روشن',
-    soundOff: 'صدا خاموش',
-    volume: 'بلندی صدا',
+    soundOn: 'موسیقی روشن',
+    soundOff: 'موسیقی خاموش',
+    volume: 'بلندی موسیقی',
     gameSearch: 'جست‌وجو در همهٔ بازی‌ها',
     gameSearchPh: 'نام بازی را تایپ کنید',
     gameCount: '{n} از {total} بازی',
@@ -442,10 +505,14 @@ const STRINGS = {
 };
 
 const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+/* Right-to-left scripts: the interface and the subtitle lines in these. */
+const RTL = new Set(['ar', 'dv', 'fa', 'he', 'ku', 'ps', 'sd', 'ug', 'ur', 'yi']);
+const WORDS_KEY = 'petrosub.words.';
 let current = 'en';
 
+/** Accepts any language code; its table, when one is written, is used. */
 export function setLang(lang) {
-  current = lang === 'fa' ? 'fa' : 'en';
+  current = String(lang || 'en').toLowerCase() || 'en';
 }
 
 /** The interface language in use, which decides the direction of the page. */
@@ -453,14 +520,72 @@ export function lang() {
   return current;
 }
 
-/** The direction of the interface: Persian is written right to left. */
+/** The direction of the interface: an RTL language is written right to left. */
 export function langDir(language = current) {
-  return language === 'fa' ? 'rtl' : 'ltr';
+  return RTL.has(String(language || '').toLowerCase()) ? 'rtl' : 'ltr';
+}
+
+/** True when this language's interface words are written on this device. */
+export function hasWords(language) {
+  return Object.prototype.hasOwnProperty.call(STRINGS, String(language || '').toLowerCase());
+}
+
+/** The English table's keys and words, in order, for the backend to translate. */
+export function englishKeys() {
+  return Object.keys(STRINGS.en);
+}
+
+export function englishWords() {
+  return Object.keys(STRINGS.en).map((key) => STRINGS.en[key]);
+}
+
+/**
+ * Keeps the backend's translated words for one language: the array is in the
+ * same order as `englishKeys()`. A shorter or longer answer, or one with an
+ * empty string where English has words, is refused rather than filled in.
+ */
+export function adoptWords(language, translated) {
+  const code = String(language || '').toLowerCase();
+  const keys = Object.keys(STRINGS.en);
+  if (!code || !Array.isArray(translated) || translated.length !== keys.length) return false;
+  if (translated.some((word) => typeof word !== 'string' || !word.trim())) return false;
+  const table = {};
+  keys.forEach((key, index) => {
+    table[key] = translated[index].trim();
+  });
+  STRINGS[code] = table;
+  try {
+    localStorage.setItem(WORDS_KEY + code, JSON.stringify(table));
+  } catch (error) {
+    /* storage off: the words stay for this visit only */
+  }
+  return true;
+}
+
+/** Reads the words kept for one language from an earlier visit. */
+export function restoreWords(language) {
+  const code = String(language || '').toLowerCase();
+  if (!code || code === 'en' || hasWords(code)) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem(WORDS_KEY + code) || 'null');
+    if (!saved || typeof saved !== 'object') return;
+    const table = {};
+    let found = 0;
+    Object.keys(STRINGS.en).forEach((key) => {
+      const word = typeof saved[key] === 'string' ? saved[key].trim() : '';
+      if (word) found += 1;
+      table[key] = word || STRINGS.en[key];
+    });
+    if (found) STRINGS[code] = table;
+  } catch (error) {
+    /* nothing readable was kept on this device */
+  }
 }
 
 /** Looks up a string in the current language; {name} placeholders take vars. */
 export function t(key, vars = {}) {
-  let text = STRINGS[current][key] ?? STRINGS.en[key] ?? key;
+  const table = STRINGS[current] || STRINGS.en;
+  let text = table[key] ?? STRINGS.en[key] ?? key;
   for (const [name, value] of Object.entries(vars)) {
     const shown = current === 'fa' ? String(value).replace(/\d/g, (d) => FA_DIGITS[d]) : String(value);
     text = text.split(`{${name}}`).join(shown);
@@ -478,5 +603,8 @@ export function applyTranslations(root) {
   });
   root.querySelectorAll('[data-i18n-label]').forEach((node) => {
     node.setAttribute('aria-label', t(node.dataset.i18nLabel));
+  });
+  root.querySelectorAll('[data-i18n-content]').forEach((node) => {
+    node.setAttribute('content', t(node.dataset.i18nContent));
   });
 }

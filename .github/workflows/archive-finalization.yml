@@ -1,0 +1,88 @@
+name: archive finalization
+
+# Builds the seven zero-authoring archive deliverables under docs/archive from
+# the measured INXANITY catalog, its real Chromium probe evidence and the
+# licence, security and archive validation audits already in this repository.
+# It runs no browser and makes no new playability claim; a game is VERIFIED
+# only when its own evidence row is PLAYABLE.
+
+on:
+  push:
+    branches:
+      - 'mission/inxanity-archive-finalization'
+    paths:
+      - 'scripts/archive-finalize.mjs'
+      - '.github/workflows/archive-finalization.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-finalization-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  finalize:
+    name: Archive finalization report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the script and the source data parse
+        run: |
+          set -euo pipefail
+          node --check scripts/archive-finalize.mjs
+          node -e '
+            const fs = require("node:fs");
+            for (const file of [
+              "apps/web/game-library/inxanity/catalog.json",
+              "apps/web/game-library/inxanity/evidence.json",
+              "docs/inxanity/LICENSE-AUDIT.json"
+            ]) {
+              JSON.parse(fs.readFileSync(file, "utf8"));
+              console.log("read " + file);
+            }
+          '
+      - name: Build the archive deliverables from the measured data
+        run: |
+          set -euo pipefail
+          node scripts/archive-finalize.mjs
+          for file in \
+            docs/archive/discovered-games.json \
+            docs/archive/imported-games.json \
+            docs/archive/runtime-compatibility.json \
+            docs/archive/licensing-audit.json \
+            docs/archive/verified-games.json \
+            docs/archive/failed-games.json \
+            docs/archive/IMPORT-REPORT.md; do
+            test -s "$file" || { echo "missing deliverable: $file" >&2; exit 1; }
+            echo "written: $file ($(wc -c < "$file") bytes)"
+          done
+      - name: Keep the archive deliverables
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-finalization
+          path: docs/archive
+          if-no-files-found: error
+          retention-days: 14
+      - name: Commit the archive deliverables to this branch
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/archive
+          if git diff --cached --quiet; then
+            echo 'the archive deliverables are already up to date'
+            exit 0
+          fi
+          git commit -m 'docs: the zero-authoring archive deliverables [skip ci]'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"

@@ -63,12 +63,37 @@ export function gameRuntime(game) {
   if (inner.playable) {
     return {
       kind: 'native',
-      label: 'Playable in AIGAMERIA',
+      label: inner.partial ? 'Playable in AIGAMERIA (with limitations)' : 'Playable in AIGAMERIA',
       status: info.status,
       launchUrl: inner.url,
       embeddable: true,
       reason: '',
       evidence: inner.evidence,
+      limitations: inner.limitations || [],
+    };
+  }
+  if (info.kind === 'external' && !inner.playable) {
+    return {
+      kind: 'external',
+      label: 'Playable on its own site',
+      status: info.status,
+      launchUrl,
+      embeddable: false,
+      reason: inner.reason,
+      evidence: '',
+      limitations: [],
+    };
+  }
+  if (info.kind === 'external' && !inner.playable) {
+    return {
+      kind: 'external',
+      label: 'Playable on its own site',
+      status: info.status,
+      launchUrl,
+      embeddable: false,
+      reason: inner.reason,
+      evidence: '',
+      limitations: [],
     };
   }
   return {

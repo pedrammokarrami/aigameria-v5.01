@@ -488,6 +488,7 @@ import { logoHtml } from './console-catalog/logos.js';
 import { loadConsoleCatalog, loadEveryConsole } from './game-library/catalog-source.js';
 import { loadArchive, archiveOnlyConsoles, ARCHIVE_MAKER } from './game-library/archive-source.js';
 import { openRuntime, gameRuntime } from './game-player/runtime.js';
+import { playLabelFor } from './game-library/play-status.js';
 import { coverFor } from './game-library/cover-art.js';
 import { rememberPlayed } from './game-library/library.js';
 import { ENVIRONMENTS } from './console-os/environments.js';
@@ -1161,8 +1162,11 @@ function openDetail(game) {
   if (game.assetRequirements && game.assetRequirements.length) {
     rows.push('<p class="tv-note">Needs: ' + esc(game.assetRequirements.join(', ')) + '</p>');
   }
+  if (game.knownIssues && game.knownIssues.length) {
+    rows.push('<p class="tv-note">Notes: ' + esc(game.knownIssues.join(' · ')) + '</p>');
+  }
   const runtime = gameRuntime(game);
-  const playLabel = runtime.embeddable ? 'Play' : 'Not playable in AIGAMERIA';
+  const playLabel = playLabelFor(game);
   const actions =
     '<div class="tv-detail-actions">' +
     (runtime.embeddable

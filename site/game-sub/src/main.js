@@ -17,7 +17,16 @@
 import { loadGames } from './data.js';
 import { startField } from './particles.js';
 import { ICONS } from './icons.js';
-import { setLang, t, applyTranslations, langDir } from './i18n.js';
+import {
+  setLang,
+  t,
+  applyTranslations,
+  langDir,
+  hasWords,
+  englishWords,
+  adoptWords,
+  restoreWords
+} from './i18n.js';
 import { installHint } from './device.js';
 import {
   QUESTIONS,
@@ -38,7 +47,7 @@ import {
 import { displaySupport, imageSupport } from './subtitle/capture.js';
 import { describeCapabilities } from './subtitle/capabilities.js';
 import { mountLive, mountDisplay, TEXT_LANGUAGES } from './subtitle/panel.js';
-import { createAmbient } from './sound.js';
+import { createMusic } from './sound.js';
 
 const KEY = 'petrosub.v3';
 const LEGACY_KEY = 'petrosub.v2';
@@ -60,6 +69,21 @@ const HINT = {
   subtitle: 'hintSubtitle',
   voice: 'hintVoice'
 };
+/** The Max Payne 1 style main menu: seven items, every one a real door. */
+const MENU = [
+  { action: 'start', key: 'menuStart', note: 'menuNoteStart' },
+  { action: 'share', key: 'menuShare', note: 'menuNoteShare' },
+  { action: 'shot', key: 'menuShot', note: 'menuNoteShot' },
+  { action: 'type', key: 'menuType', note: 'menuNoteType' },
+  { action: 'history', key: 'menuHistory', note: 'menuNoteHistory' },
+  { action: 'options', key: 'menuOptions', note: 'menuNoteOptions' },
+  { action: 'exit', key: 'menuExit', note: 'menuNoteExit' }
+];
+const OPTIONS_MENU = [
+  { action: 'display', key: 'optionsDisplay', note: 'optionsNoteDisplay' },
+  { action: 'settings', key: 'optionsSettings', note: 'optionsNoteSettings' },
+  { action: 'menu', key: 'optionsBack', note: 'optionsNoteBack' }
+];
 const OCR_KEY = {
   eng: 'ocrEng',
   jpn: 'ocrJpn',
@@ -84,7 +108,7 @@ const PREF_DEFAULTS = {
   size: 'm',
   game: '',
   volume: 0.5,
-  sound: false
+  sound: true
 };
 /* The games the server's own archive holds; filled by loadGameList(), never
    written in this file. `ready` is false until the server has answered. */
@@ -175,13 +199,14 @@ if (stored) {
 }
 
 const ui = {
-  stage: 'language',
+  stage: 'menu',
   query: '',
   run: 0,
   ending: false,
-  focus: null
+  focus: null,
+  pending: null
 };
-const ambient = createAmbient();
+const music = createMusic();
 let live = null;
 
 function persist() {
@@ -288,6 +313,8 @@ function optionsHtml(stage) {
 }
 
 function stageHtml(stage) {
+  if (stage === 'menu') return menuHtml();
+  if (stage === 'options') return optionsMenuHtml();
   if (stage === 'ready') return readyHtml();
   const index = QUESTIONS.indexOf(stage) + 1;
   const search =
@@ -298,7 +325,7 @@ function stageHtml(stage) {
     stage === 'language' ? `${t('hintLanguage')} ${t('languageNote')}` : t(HINT[stage]);
   const back =
     stage === 'language'
-      ? ''
+      ? `<button type="button" id="stage-menu" class="btn ghost">${esc(t('mainMenu'))}</button>`
       : `<button type="button" id="stage-back" class="btn ghost">${esc(t('back'))}</button>`;
   const ahead = valueOf(stage, state.setup)
     ? `<button type="button" id="stage-continue" class="btn primary">${esc(t('continue'))}</button>`
@@ -345,6 +372,11 @@ function readyHtml() {
         ${game ? `<div><dt>${esc(t('setGame'))}</dt><dd>${esc(game.title)}</dd></div>` : ''}
       </dl>
       ${install ? `<p class="install" id="install-note">${esc(t(install))}</p>` : ''}
+      ${
+        state.setup.lang !== 'en' && !hasWords(state.setup.lang)
+          ? `<p class="note" id="ui-fallback">${esc(t('langFallback'))}</p>`
+          : ''
+      }
     </div>
     <div class="stage__foot">
       <button type="button" id="stage-edit" class="btn ghost">${esc(t('editSetup'))}</button>
@@ -353,6 +385,10 @@ function readyHtml() {
 }
 
 function paintRail() {
+  if (!QUESTIONS.includes(ui.stage) && ui.stage !== 'ready') {
+    $('stage-rail').innerHTML = '';
+    return;
+  }
   const done = answered(state.setup, env());
   const current = QUESTIONS.indexOf(ui.stage);
   $('stage-rail').innerHTML = QUESTIONS.map(
@@ -365,9 +401,110 @@ function paintRail() {
 
 function paintSound() {
   const on = state.prefs.sound;
-  $('sound').setAttribute('aria-pressed', on ? 'true' : 'false');
-  $('sound').setAttribute('aria-label', t(on ? 'soundOn' : 'soundOff'));
-  $('sound').querySelector('.icon').innerHTML = ICONS[on ? 'sound' : 'mute'];
+  const button = $('sound');
+  if (!button) return;
+  button.setAttribute('aria-pressed', on ? 'true' : 'false');
+  button.setAttribute('aria-label', t(on ? 'soundOn' : 'soundOff'));
+  button.querySelector('.icon').innerHTML = ICONS[on ? 'sound' : 'mute'];
+  const name = button.querySelector('.music-name');
+  if (name) name.textContent = t(on ? 'soundOn' : 'soundOff');
+  const volume = $('volume');
+  if (volume && Number(volume.value) !== state.prefs.volume) volume.value = String(state.prefs.volume);
+}
+
+/** One menu item is selected at a time: hover, focus and the arrow keys. */
+function selectMenuItem(item, { cue = true } = {}) {
+  const menu = item && item.closest ? item.closest('.menu') : null;
+  if (!menu) return;
+  const items = Array.from(menu.querySelectorAll('.menu-item'));
+  const changed = !item.classList.contains('is-selected');
+  items.forEach((one) => {
+    const on = one === item;
+    one.classList.toggle('is-selected', on);
+    one.setAttribute('aria-current', on ? 'true' : 'false');
+  });
+  const note = $('menu-note');
+  if (note) note.textContent = t(item.dataset.noteKey || '');
+  if (changed && cue) music.cue('move');
+}
+
+function menuButton(item) {
+  return `<button type="button" class="menu-item" role="menuitem" data-action="${item.action}" data-note-key="${item.note}">${esc(t(item.key))}</button>`;
+}
+
+function menuHtml() {
+  const first = MENU[0];
+  return `<div class="menu-screen">
+      <nav class="menu" id="menu" role="menu" aria-label="PETROSUB">
+        ${MENU.map((item, index) => menuButton(item).replace('class="menu-item"', index === 0 ? 'class="menu-item is-selected" aria-current="true"' : 'class="menu-item"')).join('\n        ')}
+      </nav>
+      <p class="menu-note" id="menu-note" aria-live="polite">${esc(t(first.note))}</p>
+    </div>`;
+}
+
+function optionsMenuHtml() {
+  return `<div class="menu-screen">
+      <nav class="menu" id="options-menu" role="menu" aria-label="${esc(t('menuOptions'))}">
+        ${OPTIONS_MENU.map((item) => menuButton(item)).join('\n        ')}
+      </nav>
+      <p class="menu-note" id="menu-note" aria-live="polite">${esc(t('optionsNoteBack'))}</p>
+    </div>`;
+}
+
+/** Every menu item is a real door: nothing here is decoration. */
+function menuAction(action) {
+  if (action === 'start') {
+    music.cue('select');
+    if (isReady(state.setup, env())) {
+      ui.pending = null;
+      startLive();
+    } else {
+      ui.pending = null;
+      go(resumeStage());
+    }
+    return;
+  }
+  if (action === 'share' || action === 'shot' || action === 'history' || action === 'display') {
+    music.cue('select');
+    if (!isReady(state.setup, env())) {
+      ui.pending = action;
+      go(resumeStage());
+      return;
+    }
+    ui.pending = null;
+    startLive(action);
+    return;
+  }
+  if (action === 'type') {
+    music.cue('select');
+    if (!isReady(state.setup, env())) {
+      ui.pending = 'type';
+      go(resumeStage());
+      return;
+    }
+    ui.pending = null;
+    startLive('type');
+    return;
+  }
+  if (action === 'options') {
+    music.cue('select');
+    go('options');
+    return;
+  }
+  if (action === 'settings') {
+    music.cue('select');
+    openSettings();
+    return;
+  }
+  if (action === 'menu') {
+    music.cue('back');
+    go('menu');
+    return;
+  }
+  if (action === 'exit') {
+    music.cue('back');
+    window.location.href = '/';
+  }
 }
 
 function applyLogos(root = document) {
@@ -379,6 +516,8 @@ function applyLogos(root = document) {
 function paint() {
   const root = $('stage');
   setLang(state.setup.lang);
+  const wizard = QUESTIONS.includes(ui.stage) || ui.stage === 'ready';
+  document.body.dataset.screen = wizard ? 'setup' : ui.stage;
   root.dataset.anim = 'in';
   root.innerHTML = stageHtml(ui.stage);
   document.documentElement.lang = state.setup.lang;
@@ -391,8 +530,9 @@ function paint() {
 
 /** One stage leaves upward, the next arrives from below; reduced motion skips it. */
 function go(stage) {
-  if (stage !== 'ready' && !QUESTIONS.includes(stage)) return;
-  if (stage === ui.stage && stage !== 'ready') {
+  if (!['menu', 'options', 'ready'].includes(stage) && !QUESTIONS.includes(stage)) return;
+  if (stage === 'menu') ui.pending = null;
+  if (stage === ui.stage && !['menu', 'ready'].includes(stage)) {
     paint();
     return;
   }
@@ -410,7 +550,7 @@ function go(stage) {
   }, 150);
 }
 
-function choose(stage, id) {
+async function choose(stage, id) {
   const option = stageOptions(stage, state.setup, env()).find((row) => row.id === id);
   if (!option || !option.selectable) return;
   state.setup = applyChoice(state.setup, stage, id, env());
@@ -432,6 +572,15 @@ function choose(stage, id) {
   }
   // The sound label follows the interface language, so it is painted last.
   paintSound();
+  // A language whose interface words are not written here is translated from
+  // English by the Aigameria backend before the next question arrives; when
+  // the backend does not answer, the ready screen says the interface is English.
+  if (stage === 'language' && !hasWords(state.setup.lang)) {
+    const wanted = state.setup.lang;
+    $('stage-hint').textContent = t('langBusy');
+    await loadInterface(wanted);
+    if (state.setup.lang !== wanted) return;
+  }
   setTimeout(() => {
     if (ui.stage === stage) go(nextStage(stage));
   }, reduceMotion() ? 0 : 280);
@@ -446,8 +595,7 @@ function resumeStage() {
 
 /* ---------- live ---------- */
 
-function startLive() {
-  ambient.stop();
+function startLive(action = null) {
   $('app').hidden = true;
   $('live').hidden = false;
   document.body.classList.add('live-open');
@@ -472,6 +620,16 @@ function startLive() {
     onSettings: () => openSettings(),
     onExit: () => endLive()
   });
+  // The menu's own door: the live screen opens first, then the panel it asked
+  // for opens from this same gesture (a browser requires one for capture).
+  const handle = live;
+  if (handle && ['share', 'shot', 'history', 'display', 'type'].includes(action)) {
+    if (action === 'share' && typeof handle.startShare === 'function') handle.startShare();
+    if (action === 'shot' && typeof handle.pickShot === 'function') handle.pickShot();
+    if (action === 'history' && typeof handle.openHistory === 'function') handle.openHistory();
+    if (action === 'display' && typeof handle.openDisplay === 'function') handle.openDisplay();
+    if (action === 'type' && typeof handle.openTyped === 'function') handle.openTyped();
+  }
 }
 
 function endLive() {
@@ -484,9 +642,8 @@ function endLive() {
   $('app').hidden = false;
   document.body.classList.remove('live-open');
   ui.ending = false;
-  // The live screen was started from "You're ready.", so it goes back there.
-  go('ready');
-  if (state.prefs.sound) ambient.start(ambient.volume());
+  // The live screen goes back to the main menu; the music never stops for it.
+  go('menu');
 }
 
 /* ---------- the sheet: settings ---------- */
@@ -637,16 +794,18 @@ function openSettings() {
         state.setup = normalizeSetup({ target: 'fa' }, env());
         state.prefs = { ...PREF_DEFAULTS };
         setLang(state.setup.lang);
-        ambient.stop();
+        music.stop();
         if (live) live.stop();
         sheet.close();
-        go('language');
+        go('menu');
         say(t('setCleared'));
+        if (state.prefs.sound) music.start(state.prefs.volume);
       });
       root.querySelector('[data-set="volume"]')?.addEventListener('input', (event) => {
         state.prefs.volume = Number(event.target.value) || 0;
         persist();
-        ambient.setVolume(state.prefs.volume);
+        music.setVolume(state.prefs.volume);
+        paintSound();
       });
     }
   });
@@ -701,6 +860,24 @@ async function fetchTranslation(text) {
   const translated = String((body && body.text) || '').trim();
   if (!translated) throw new Error('service');
   return { text: translated, engine: String(body.engine || 'aigameria') };
+}
+
+/** Reads the interface words for a language the backend must translate. */
+async function loadInterface(language) {
+  if (hasWords(language)) return true;
+  let response;
+  try {
+    response = await fetch(subtitleUrl('/translate/strings'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ target: language, source: 'en', strings: englishWords() })
+    });
+  } catch (error) {
+    return false;
+  }
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || !body.ok || !Array.isArray(body.translations)) return false;
+  return adoptWords(language, body.translations);
 }
 
 /**
@@ -763,6 +940,12 @@ function bindStage() {
   const root = $('stage');
 
   root.addEventListener('click', (event) => {
+    const menuItem = event.target.closest('.menu-item');
+    if (menuItem) {
+      selectMenuItem(menuItem, { cue: false });
+      menuAction(menuItem.dataset.action);
+      return;
+    }
     const choice = event.target.closest('[data-choice]');
     if (choice) {
       const [stage, id] = choice.dataset.choice.split(':');
@@ -770,10 +953,16 @@ function bindStage() {
       return;
     }
     if (event.target.closest('#stage-back')) return go(previousStage(ui.stage));
+    if (event.target.closest('#stage-menu')) return go('menu');
     if (event.target.closest('#stage-continue')) return go(nextStage(ui.stage));
     if (event.target.closest('#stage-guide')) return openGuide();
     if (event.target.closest('#stage-edit')) return go('language');
-    if (event.target.closest('#stage-start')) return startLive();
+    if (event.target.closest('#stage-start')) {
+      const pending = ui.pending;
+      ui.pending = null;
+      startLive(pending);
+      return;
+    }
   });
 
   root.addEventListener('input', (event) => {
@@ -787,12 +976,49 @@ function bindStage() {
 function bindEvents() {
   bindStage();
 
+  // A browser gives no sound before a person's own first gesture: the score
+  // starts there, and only when the preference is on.
+  let armed = false;
+  const armMusic = () => {
+    if (armed) return;
+    armed = true;
+    music.gesture();
+    if (state.prefs.sound) music.start(state.prefs.volume);
+  };
+  document.addEventListener('pointerdown', armMusic, { once: true, capture: true });
+  document.addEventListener('keydown', armMusic, { once: true, capture: true });
+  document.addEventListener('touchstart', armMusic, { once: true, capture: true, passive: true });
+
   $('sound').addEventListener('click', () => {
     state.prefs.sound = !state.prefs.sound;
     persist();
     paintSound();
-    if (state.prefs.sound) ambient.start(state.prefs.volume);
-    else ambient.stop();
+    if (state.prefs.sound) {
+      music.start(state.prefs.volume);
+      music.cue('select');
+    } else {
+      music.cue('back');
+      music.stop();
+    }
+  });
+
+  $('volume')?.addEventListener('input', (event) => {
+    state.prefs.volume = Math.min(1, Math.max(0, Number(event.target.value) || 0));
+    persist();
+    music.setVolume(state.prefs.volume);
+    paintSound();
+  });
+
+  // The menu answers the pointer: hovering selects the item and says what it does.
+  document.addEventListener('pointerover', (event) => {
+    if (!event.target || !event.target.closest) return;
+    const item = event.target.closest('.menu-item');
+    if (item) selectMenuItem(item);
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!event.target || !event.target.closest) return;
+    const item = event.target.closest('.menu-item');
+    if (item) selectMenuItem(item);
   });
 
   $('sheet-close').addEventListener('click', () => sheet.close());
@@ -804,6 +1030,9 @@ function bindEvents() {
     if (!sheet.isOpen()) return;
     if ($('sheet').contains(event.target)) return;
     if (event.target.closest('[data-sheet-keep]')) return;
+    // A menu door opens its own sheet from this same click; it must not be
+    // closed again as the click bubbles up to the page.
+    if (event.target.closest('.menu-item')) return;
     sheet.close();
   });
 
@@ -851,8 +1080,8 @@ function bindEvents() {
       state.prefs.sound = sound.dataset.sound === 'on';
       persist();
       paintSound();
-      if (state.prefs.sound) ambient.start(state.prefs.volume);
-      else ambient.stop();
+      if (state.prefs.sound) music.start(state.prefs.volume);
+      else music.stop();
       body.querySelectorAll('[data-sound]').forEach((button) => {
         button.setAttribute('aria-pressed', String(button.dataset.sound === (state.prefs.sound ? 'on' : 'off')));
       });
@@ -870,8 +1099,28 @@ function bindEvents() {
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (sheet.isOpen()) sheet.close();
-    else if (live) live.stop();
+    if (sheet.isOpen()) {
+      sheet.close();
+      return;
+    }
+    if (live) {
+      live.stop();
+      return;
+    }
+    if (ui.stage === 'options') {
+      music.cue('back');
+      go('menu');
+      return;
+    }
+    if (ui.stage === 'language' || ui.stage === 'ready') {
+      music.cue('back');
+      go('menu');
+      return;
+    }
+    if (QUESTIONS.includes(ui.stage)) {
+      music.cue('back');
+      go(previousStage(ui.stage));
+    }
   });
 
   window.addEventListener('online', () => {
@@ -899,6 +1148,22 @@ function bindTvRemote() {
     const forward = event.key === 'ArrowDown' || event.key === 'ArrowRight';
     const backward = event.key === 'ArrowUp' || event.key === 'ArrowLeft';
     if (!forward && !backward) return;
+    if (!sheet.isOpen() && !live) {
+      const menu = document.querySelector('#stage .menu');
+      if (menu) {
+        const items = Array.from(menu.querySelectorAll('.menu-item'));
+        if (!items.length) return;
+        event.preventDefault();
+        const focused = items.indexOf(document.activeElement);
+        const chosen = items.findIndex((item) => item.classList.contains('is-selected'));
+        const current = focused === -1 ? chosen : focused;
+        const step = forward ? 1 : -1;
+        const next = current === -1 ? 0 : (current + step + items.length) % items.length;
+        items[next].focus();
+        selectMenuItem(items[next]);
+        return;
+      }
+    }
     if (!sheet.isOpen() && typing(document.activeElement)) return;
 
     const scope = sheet.isOpen() ? $('sheet') : live ? $('live') : $('app');
@@ -966,6 +1231,7 @@ function init() {
 
   startField($('field'), { reduceMotion: reduceMotion() });
   setLang(state.setup.lang);
+  restoreWords(state.setup.lang);
   bindEvents();
   bindTvRemote();
   registerShell();
@@ -973,7 +1239,8 @@ function init() {
   // The game list is the server's own archive: it is read now, and the list
   // says it is being read until the answer arrives.
   loadGameList();
-  go(resumeStage());
+  // PETROSUB opens on the Max Payne 1 style main menu.
+  paint();
 }
 
 init();

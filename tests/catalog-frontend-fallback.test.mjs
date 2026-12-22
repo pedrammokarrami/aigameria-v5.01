@@ -80,11 +80,11 @@ test('the snapshot endpoint is read first and kept on the device', async () => {
   assert.equal(archive.error, '');
   assert.equal(archive.source, 'snapshot');
   assert.equal(archive.stale, false);
-  assert.equal(archive.games.length, 48);
-  assert.equal(archive.totalGames, 48);
+  assert.equal(archive.games.length, 332, 'the 48 archive games plus the 284 INXANITY games');
+  assert.equal(archive.totalGames, 332);
   assert.deepEqual(calls, ['/api/catalog/archive']);
   const saved = JSON.parse(globalThis.localStorage.getItem(KEY));
-  assert.equal(saved.datasets.games.games.length, 48);
+  assert.equal(saved.datasets.games.games.length, 48, 'the saved snapshot keeps the archive answer');
   assert.equal(saved.sha256, 'a'.repeat(64));
 });
 
@@ -103,7 +103,7 @@ test('a failed endpoint is answered from the last-known-good snapshot on the dev
   assert.equal(archive.error, '');
   assert.equal(archive.source, 'local-snapshot');
   assert.equal(archive.stale, true);
-  assert.equal(archive.games.length, 48);
+  assert.equal(archive.games.length, 332);
   assert.equal(archive.snapshotError, 'snapshot HTTP 503');
   assert.deepEqual(calls, ['/api/catalog/archive'], 'GitHub is not called when the device snapshot answers');
 });
@@ -120,7 +120,7 @@ test('with no device snapshot the archive on GitHub is the last resort, and it i
   assert.equal(archive.error, '');
   assert.equal(archive.source, 'archive-live');
   assert.equal(archive.stale, false);
-  assert.equal(archive.games.length, 48);
+  assert.equal(archive.games.length, 332);
   assert.ok(calls[0] === '/api/catalog/archive');
   assert.equal(calls.filter((url) => url.includes('raw.githubusercontent.com')).length, 4);
   const saved = JSON.parse(globalThis.localStorage.getItem(KEY));
@@ -141,7 +141,7 @@ test('a corrupt snapshot response falls back to the good device snapshot', async
   const archive = await loadArchive();
   assert.equal(archive.source, 'local-snapshot');
   assert.equal(archive.stale, true);
-  assert.equal(archive.games.length, 48);
+  assert.equal(archive.games.length, 332);
   assert.equal(globalThis.localStorage.getItem(KEY), good, 'the corrupt answer did not overwrite the good snapshot');
 });
 
@@ -168,7 +168,7 @@ test('when everything fails the catalog is an honest empty screen with the error
 test('Retry forgets the cached answer and reads the snapshot again', async () => {
   globalThis.fetch = async () => snapshotResponse();
   const first = await loadArchive();
-  assert.equal(first.games.length, 48);
+  assert.equal(first.games.length, 332);
 
   const smaller = structuredClone(datasets);
   smaller.games.games = smaller.games.games.slice(0, 47);
@@ -178,13 +178,13 @@ test('Retry forgets the cached answer and reads the snapshot again', async () =>
     return snapshotResponse(smaller, 'b'.repeat(64));
   };
   const cached = await loadArchive();
-  assert.equal(cached.games.length, 48, 'the answer is cached for a few minutes');
+  assert.equal(cached.games.length, 332, 'the answer is cached for a few minutes');
   assert.equal(calls, 0);
 
   retryArchive();
   const fresh = await loadArchive();
   assert.equal(calls, 1);
-  assert.equal(fresh.games.length, 47);
+  assert.equal(fresh.games.length, 331, '47 archive games plus the 284 INXANITY games');
   assert.equal(fresh.sha256, undefined);
   assert.equal(fresh.snapshotSha256, 'b'.repeat(64));
 });

@@ -1,0 +1,20 @@
+{
+  "phase": "3.2",
+  "at": "2026-12-21",
+  "status": "MOUNT_BLOCKED",
+  "supplied": {
+    "GTA_SA_FILES_DIR": null,
+    "GTA_SA_RUNTIME_FILES_DIR": null
+  },
+  "searchedFor": ["**/gta_sa.exe", "**/gta3.img", "**/gta.dat"],
+  "searchResult": "nothing was found on this device; no legally owned GTA SA folder was supplied to CI",
+  "game": { "exe": null, "img": {}, "data": {}, "ide": 0, "ipl": 0, "dff": 0, "txd": 0, "other": 0 },
+  "files": [],
+  "copiedIntoRepo": false,
+  "uploaded": false,
+  "realFilesRead": [],
+  "reason": "No actual GTA SA game files were available; the synthetic fixture is not mount evidence",
+  "procedure": "GTA_SA_FILES_DIR=/path/to/GTA San Andreas node scripts/playability/gta-sa-real-inventory.mjs; then open apps/web/game-player/gta-sa-runtime.html, choose the folder, Store my files, Play.",
+  "syntheticFixture": { "label": "SYNTHETIC RenderWare fixture, not GTA SA game data", "imgBytes": 6144, "dffBytes": 388, "txdBytes": 208 },
+  "codeCommit": "2872a06"
+}
