@@ -11,6 +11,7 @@ import { toggleFavourite, paintFavourite } from '../game-library/favourites.js';
 import { createGallery } from './console-gallery.js';
 import { createGenreFilter } from './console-genres.js';
 import { createStats } from './console-stats.js';
+import { createConsoleSystem } from './console-system.js';
 import { createConsoleStore } from '../console-store/console-store.js';
 import { playEvent as playConsoleSound, loadConsoleSounds, preload as preloadConsoleSound } from '../console-boot/console-audio.js';
 import {
@@ -66,6 +67,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
             <button type="button" class="ck-btn ck-btn--go" data-ck="play">Play</button>
             <button type="button" class="ck-btn ck-btn--gallery" data-ck="gallery">Gallery</button>
             <button type="button" class="ck-btn ck-btn--stats" data-ck="stats">Stats</button>
+            <button type="button" class="ck-btn ck-btn--system" data-ck="system">System</button>
             <button type="button" class="ck-btn ck-btn--fav" data-ck="fav" aria-pressed="false">Favourite</button>
             <button type="button" class="ck-btn" data-ck="back">Back</button>
           </div>
@@ -155,6 +157,22 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
       }
     },
   });
+  const system = createConsoleSystem({
+    host, entry, games, covers, canOpen: () => !state.overlay, openOnPad: false,
+    onOpen: () => {
+      if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur();
+      el.details.hidden = true;
+      el.search.hidden = true;
+      state.overlay = 'system';
+      soundFor(entry, 'menu_open');
+    },
+    onClose: () => {
+      if (state.overlay === 'system') {
+        state.overlay = null;
+        soundFor(entry, 'menu_close');
+      }
+    },
+  });
   const store = createConsoleStore({
     host, entry, games, covers,
     onOpen: () => {
@@ -192,6 +210,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   function closeOverlay() {
     gallery.close({ notify: false });
     stats.close({ notify: false });
+    system.close({ notify: false });
     store.close(false);
     if (document.activeElement && el.search.contains(document.activeElement)) document.activeElement.blur();
     state.overlay = null;
@@ -301,6 +320,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
 
   function handleKey(event) {
     if (!state.overlay) return false;
+    if (state.overlay === 'system') return true;
     if (state.overlay === 'search') {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -339,14 +359,22 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     stats.open();
   }
 
+  function openSystem() {
+    if (state.destroyed || state.launching || !games.length) return;
+    closeOverlay();
+    system.open();
+  }
+
   function handlePad(name) {
     if (state.overlay === 'store') { store.handlePad(name); return true; }
     if (!state.overlay && !state.launching && store.handlePad(name)) return true;
     if (state.overlay === 'stats') { stats.handlePad(name); return true; }
+    if (state.overlay === 'system') { system.handlePad(name); return true; }
     if (state.overlay === 'gallery') { gallery.handlePad(name); return true; }
     if (!state.overlay) {
       if (name === 'y' && games.length && !state.launching) { openGallery(); return true; }
       if (name === 'lb' && games.length && !state.launching) { openStats(); return true; }
+      if (name === 'rb' && games.length && !state.launching) { openSystem(); return true; }
       return false;
     }
     if (state.overlay === 'search') {
@@ -381,6 +409,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
       else if (action.dataset.ck === 'back') { soundFor(entry, 'back'); closeOverlay(); }
       else if (action.dataset.ck === 'gallery') openGallery();
       else if (action.dataset.ck === 'stats') openStats();
+      else if (action.dataset.ck === 'system') openSystem();
       else if (action.dataset.ck === 'fav' && state.detailsGame) {
         soundFor(entry, 'select');
         toggleFavourite(entry.id, state.detailsGame.id);
@@ -419,6 +448,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     consoleId: entry && entry.id ? entry.id : null,
     openDetails,
     openSearch,
+    openSystem,
     toast,
     handleKey,
     handlePad,
@@ -438,6 +468,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
       clearTimeout(toastTimer);
       gallery.destroy();
       stats.destroy();
+      system.destroy();
       store.destroy();
       host.removeEventListener('click', onHostClick);
       wrap.remove();
@@ -480,6 +511,9 @@ export function attachConsole({ host, kit, onExit, clockEl, move, confirm }) {
     } else if (event.key === '/' || event.key === 's') {
       event.preventDefault();
       kit.openSearch();
+    } else if (event.key === 'F4') {
+      event.preventDefault();
+      kit.openSystem();
     } else if (event.key === 'Escape' || event.key === 'Backspace') {
       event.preventDefault();
       playConsoleSound(kit.consoleId, 'back');

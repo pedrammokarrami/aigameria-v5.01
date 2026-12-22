@@ -95,7 +95,9 @@ jobs:
             apps/web/console-themes/wall-settings.js \
             apps/web/console-themes/wall.js \
             apps/web/console-themes/console-kit.js \
+            apps/web/console-themes/console-system.js \
             apps/web/console-themes/app.js \
+            apps/web/console-os/environments.js \
             apps/web/console-store/console-store.js \
             apps/web/game-player/player.js; do
             node --check "$file"
@@ -111,6 +113,8 @@ jobs:
           echo 'every console sound module parses'
       - name: The sound library manifest, files and fallbacks
         run: node --test tests/console-sound-library.test.mjs
+      - name: The console system rows, profiles and save slots
+        run: node --test tests/console-system.test.mjs
 
   console-catalog:
     name: the console and games catalog

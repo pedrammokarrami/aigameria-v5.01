@@ -57,6 +57,7 @@ import { mountGog } from './pc/gog/gog.js';
 import { mountEpicGames } from './pc/epicgames/epicgames.js';
 import { mountPcDesktop } from './pc/pcdesktop/pcdesktop.js';
 import { attachConsoleSounds } from '../console-boot/console-audio.js';
+import { createConsoleSystem } from '../console-themes/console-system.js';
 
 // The consoles whose own home modules do not use the shared console kit get the
 // same console sounds through a delegated listener on their root.
@@ -66,7 +67,31 @@ function withSounds(id, mount) {
   return (args) => {
     const handle = mount(args);
     if (args && args.root) attachConsoleSounds(args.root, id);
-    return handle;
+    if (!args || !args.root || !args.entry) return handle;
+    const system = createConsoleSystem({
+      host: args.root,
+      entry: args.entry,
+      games: args.games || [],
+      covers: args.covers || new Map(),
+      canOpen: () => Boolean(args.root && args.root.isConnected),
+    });
+    const onKey = (event) => {
+      if (event.key !== 'F4' || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      system.open();
+    };
+    window.addEventListener('keydown', onKey, true);
+    const destroy = handle && typeof handle.destroy === 'function' ? handle.destroy.bind(handle) : null;
+    return {
+      ...(handle || {}),
+      openSystem: () => system.open(),
+      destroy() {
+        window.removeEventListener('keydown', onKey, true);
+        system.destroy();
+        if (destroy) destroy();
+      },
+    };
   };
 }
 
