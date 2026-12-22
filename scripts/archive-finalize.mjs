@@ -85,14 +85,18 @@ const requirementOf = (id) => ({
 //   VERIFIED        the verdict is PLAYABLE (desktop and phone where tested)
 const STAGE_ORDER = ['DISCOVERED', 'LICENSE_CHECKED', 'IMPORTED', 'BUILT', 'RUNNING', 'TESTED', 'VERIFIED'];
 
-function recordOf(game) {
-  const row = rows[game.id] || null;
+function recordOf(id, found, foundRow) {
+  // Every game in the probe evidence file (all 306 INXANITY targets, new and
+  // merge alike) plus every catalog game. A merge game's archive record is an
+  // existing archive game, so its catalog record is looked up by id when there.
+  const game = found || { id };
+  const row = foundRow || rows[id] || null;
   const ports = Array.isArray(game.web_ports) ? game.web_ports : [];
   const platforms = uniq([
     ...(Array.isArray(game.platform_releases) ? game.platform_releases.map((one) => one.platform) : []),
     game.original_platform || null,
   ]);
-  const launchUrls = uniq(ports.map((one) => one.launch_url));
+  const launchUrls = uniq([...ports.map((one) => one.launch_url), row && row.url ? row.url : null]);
   const licenses = uniq(ports.map((one) => one.license));
   const legalStatuses = uniq(ports.map((one) => one.legal_status));
   const technologies = uniq(ports.flatMap((one) => (Array.isArray(one.technology) ? one.technology : [])));
@@ -114,8 +118,8 @@ function recordOf(game) {
     if (stages[one]) stage = one;
   }
   return {
-    id: game.id,
-    title: game.title || game.id,
+    id,
+    title: (row && row.title) || game.title || id,
     platforms,
     launchUrls,
     sources,
@@ -134,13 +138,15 @@ function recordOf(game) {
     limitations: row && Array.isArray(row.limitations) ? row.limitations : [],
     mobile: row && row.mobile ? { verdict: row.mobile.verdict || null, playable: Boolean(row.mobile.playable) } : null,
     screenshot: row && row.screenshot ? row.screenshot : null,
-    sourcePage: row && row.source_page ? row.source_page : `https://www.inxanitylabs.com/games/${game.id}`,
+    sourcePage: row && row.source_page ? row.source_page : `https://www.inxanitylabs.com/games/${id}`,
     url: row && row.url ? row.url : launchUrls[0] || null,
-    requirements: requirementOf(game.id),
+    requirements: requirementOf(id),
   };
 }
 
-const records = games.map(recordOf);
+const catalogById = new Map(games.map((one) => [one.id, one]));
+const recordIds = uniq([...Object.keys(rows), ...games.map((one) => one.id)]);
+const records = recordIds.map((id) => recordOf(id, catalogById.get(id) || null, rows[id] || null));
 const generatedAt = new Date().toISOString();
 const summaryCounts = {
   games: records.length,
