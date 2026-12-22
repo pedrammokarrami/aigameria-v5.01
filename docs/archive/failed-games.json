@@ -1,6 +1,6 @@
 {
   "schema": "aigameria.zero-authoring.failed-games/1",
-  "generated_at": "2026-12-22T08:47:27.558Z",
+  "generated_at": "2026-12-22T08:52:11.474Z",
   "source": {
     "name": "INXANITY Games",
     "url": "https://www.inxanitylabs.com/games",
@@ -9,8 +9,36 @@
     "legal": "INXANITY Games links to fan ports and web builds made and hosted by their creators. AIGAMERIA records the links only: it bundles no ROM, ISO, BIOS or game asset and no port license is stated by INXANITY, so every port is legal_status UNVERIFIED."
   },
   "note": "Every game whose real Chromium probe row is not PLAYABLE: BROKEN, UNAVAILABLE (no live source URL), EXTERNAL_ONLY (plays on its own site, not inside the frame) and PARTIALLY_PLAYABLE (runs inside the frame but the probe recorded a limitation). The reason is the probe's own recorded reason.",
-  "count": 221,
+  "count": 237,
   "games": [
+    {
+      "id": "counter-strike-1-6",
+      "title": "Counter-Strike 1.6",
+      "status": "PARTIALLY_PLAYABLE",
+      "url": "https://combatskirmish.net/quickjoin",
+      "reason": "the frame rendered a game surface but the picture looked blank in the probe.",
+      "evidence": "frame rendered (dom, 800×450 picture, 1 colours); limitation: the frame rendered a game surface but the picture looked blank in the probe.",
+      "limitations": [
+        "the game surface looked blank"
+      ],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/counter-strike-1-6.png"
+    },
+    {
+      "id": "lego-island",
+      "title": "LEGO Island",
+      "status": "PARTIALLY_PLAYABLE",
+      "url": "https://isle.pizza/",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "evidence": "frame rendered (dom, 800×450 picture, 3375 colours); limitation: it rendered a DOM page, not a canvas/video game surface.",
+      "limitations": [
+        "it rendered a DOM page, not a canvas/video game surface"
+      ],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/lego-island.png"
+    },
     {
       "id": "taipei-rush",
       "title": "Taipei Rush",
@@ -68,6 +96,32 @@
       ],
       "runtime": [],
       "screenshot": "apps/web/game-library/inxanity/screenshots/seedbed.png"
+    },
+    {
+      "id": "grand-theft-auto-iii",
+      "title": "GTA III",
+      "status": "EXTERNAL_ONLY",
+      "url": "https://wasmarcade.com/gta3",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "evidence": "",
+      "limitations": [],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/grand-theft-auto-iii.png"
+    },
+    {
+      "id": "halo-combat-evolved",
+      "title": "Halo: Combat Evolved",
+      "status": "PARTIALLY_PLAYABLE",
+      "url": "https://halo.exenu.co.uk/",
+      "reason": "real input did not change the picture in the probe.",
+      "evidence": "frame rendered (canvas, 800×450 picture, 281 colours); limitation: real input did not change the picture in the probe.",
+      "limitations": [
+        "real input did not change the picture in the probe"
+      ],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/halo-combat-evolved.png"
     },
     {
       "id": "cyberpunk-2077",
@@ -415,6 +469,20 @@
       "screenshot": "apps/web/game-library/inxanity/screenshots/team-fortress-2.png"
     },
     {
+      "id": "the-binding-of-isaac-repentance-plus",
+      "title": "The Binding of Isaac: Repentance+",
+      "status": "PARTIALLY_PLAYABLE",
+      "url": "https://tboi.online/",
+      "reason": "real input did not change the picture in the probe.",
+      "evidence": "frame rendered (canvas, 800×450 picture, 411 colours); limitation: real input did not change the picture in the probe.",
+      "limitations": [
+        "real input did not change the picture in the probe"
+      ],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/the-binding-of-isaac-repentance-plus.png"
+    },
+    {
       "id": "fortnite-og",
       "title": "Fortnite OG",
       "status": "UNAVAILABLE",
@@ -478,6 +546,32 @@
       "screenshot": "apps/web/game-library/inxanity/screenshots/doom-ii-multiplayer.png"
     },
     {
+      "id": "quake-iii-arena",
+      "title": "Quake III Arena",
+      "status": "PARTIALLY_PLAYABLE",
+      "url": "https://q3js.com/",
+      "reason": "it rendered a DOM page, not a canvas/video game surface.",
+      "evidence": "frame rendered (dom, 800×450 picture, 310 colours); limitation: it rendered a DOM page, not a canvas/video game surface.",
+      "limitations": [
+        "it rendered a DOM page, not a canvas/video game surface"
+      ],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/quake-iii-arena.png"
+    },
+    {
+      "id": "quake-ii",
+      "title": "Quake II",
+      "status": "EXTERNAL_ONLY",
+      "url": "https://q2.pieter.com/",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "evidence": "",
+      "limitations": [],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/quake-ii.png"
+    },
+    {
       "id": "quakeworld",
       "title": "QuakeWorld",
       "status": "EXTERNAL_ONLY",
@@ -490,6 +584,18 @@
       ],
       "runtime": [],
       "screenshot": "apps/web/game-library/inxanity/screenshots/quakeworld.png"
+    },
+    {
+      "id": "return-to-castle-wolfenstein",
+      "title": "Return to Castle Wolfenstein",
+      "status": "EXTERNAL_ONLY",
+      "url": "https://rtcw.pieter.com/",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "evidence": "",
+      "limitations": [],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/return-to-castle-wolfenstein.png"
     },
     {
       "id": "urban-terror",
@@ -595,6 +701,33 @@
       ],
       "runtime": [],
       "screenshot": "apps/web/game-library/inxanity/screenshots/bo1-zombies.png"
+    },
+    {
+      "id": "minecraft-1-8-8",
+      "title": "Minecraft 1.8.8",
+      "status": "PARTIALLY_PLAYABLE",
+      "url": "https://play.gamesportedtobrowser.com/p/minecraft-pocket-edition",
+      "reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "evidence": "frame rendered (iframe, 800×450 picture, 722 colours); limitation: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "limitations": [
+        "a loading overlay stayed visible",
+        "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy."
+      ],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/minecraft-1-8-8.png"
+    },
+    {
+      "id": "crash-bash",
+      "title": "Crash Bash Online",
+      "status": "EXTERNAL_ONLY",
+      "url": "https://crashbash.app/",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "evidence": "",
+      "limitations": [],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/crash-bash.png"
     },
     {
       "id": "runescape-classic",
@@ -1259,6 +1392,30 @@
       "screenshot": "apps/web/game-library/inxanity/screenshots/nfl-street.png"
     },
     {
+      "id": "ssx-3",
+      "title": "SSX 3",
+      "status": "EXTERNAL_ONLY",
+      "url": "https://ssx3.gamingretro.online/",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "evidence": "",
+      "limitations": [],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/ssx-3.png"
+    },
+    {
+      "id": "formula-one-06",
+      "title": "F1 06",
+      "status": "EXTERNAL_ONLY",
+      "url": "https://f12006.gamingretro.online/",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "evidence": "",
+      "limitations": [],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/formula-one-06.png"
+    },
+    {
       "id": "tony-hawks-underground-2",
       "title": "Tony Hawk's Underground 2",
       "status": "EXTERNAL_ONLY",
@@ -1837,6 +1994,18 @@
       "screenshot": "apps/web/game-library/inxanity/screenshots/star-wars-jedi-outcast.png"
     },
     {
+      "id": "warcraft-ii",
+      "title": "Warcraft II: Tides of Darkness",
+      "status": "EXTERNAL_ONLY",
+      "url": "https://dos.games/warcraft-ii-tides-of-darkness",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "evidence": "",
+      "limitations": [],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/warcraft-ii.png"
+    },
+    {
       "id": "pokemon-red-blue-online",
       "title": "Pokémon Red & Blue Online",
       "status": "EXTERNAL_ONLY",
@@ -1968,6 +2137,20 @@
         "browser emulator"
       ],
       "screenshot": "apps/web/game-library/inxanity/screenshots/daxter.png"
+    },
+    {
+      "id": "god-of-war-chains-of-olympus",
+      "title": "God of War: Chains of Olympus",
+      "status": "PARTIALLY_PLAYABLE",
+      "url": "https://play.gamesportedtobrowser.com/p/god-of-war-chains-of-olympus",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "evidence": "frame rendered (iframe, 800×450 picture, 1544 colours); limitation: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "limitations": [
+        "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy."
+      ],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/god-of-war-chains-of-olympus.png"
     },
     {
       "id": "resident-evil-code-veronica-x",
@@ -2803,6 +2986,18 @@
       "screenshot": "apps/web/game-library/inxanity/screenshots/need-for-speed-underground.png"
     },
     {
+      "id": "tekken-5",
+      "title": "Tekken 5",
+      "status": "EXTERNAL_ONLY",
+      "url": "https://tekken5.gamingretro.online/",
+      "reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
+      "evidence": "",
+      "limitations": [],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/tekken-5.png"
+    },
+    {
       "id": "wolfenstein-enemy-territory",
       "title": "Wolfenstein: Enemy Territory",
       "status": "EXTERNAL_ONLY",
@@ -3387,6 +3582,20 @@
       ],
       "runtime": [],
       "screenshot": "apps/web/game-library/inxanity/screenshots/a-bite-at-freddys.png"
+    },
+    {
+      "id": "doom",
+      "title": "Doom",
+      "status": "PARTIALLY_PLAYABLE",
+      "url": "https://play.gamesportedtobrowser.com/p/doom-classic",
+      "reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "evidence": "frame rendered (iframe, 800×450 picture, 2148 colours); limitation: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+      "limitations": [
+        "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy."
+      ],
+      "platforms": [],
+      "runtime": [],
+      "screenshot": "apps/web/game-library/inxanity/screenshots/doom.png"
     },
     {
       "id": "doom-ii",
