@@ -1,0 +1,80 @@
+name: console home reference refresh (INXANITY finalization)
+
+# Controlled refresh of the Console TV home reference images after the
+# INXANITY Archive import. It captures every console home of this project's
+# own /console-tv.html with tests/console-home/run.js --update, immediately
+# compares the fresh captures against the new references, and commits only
+# tests/console-home/references. It never deploys and never merges.
+
+on:
+  push:
+    branches:
+      - 'mission/inxanity-archive-finalization'
+    paths:
+      - '.github/workflows/inxanity-reference-refresh.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inxanity-reference-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh-references:
+    name: Capture, compare and commit every console home reference
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright, Chromium and pngjs for console home captures
+        working-directory: tests/console-home
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Capture fresh reference images (controlled update)
+        run: node tests/console-home/run.js --update
+
+      - name: Compare every console home against its fresh reference
+        run: node tests/console-home/run.js --compare
+
+      - name: Commit the updated reference images
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/console-home/references
+          if git diff --cached --quiet; then
+            echo 'the console home reference images are already up to date'
+            exit 0
+          fi
+          git commit -m 'test: refresh the console home reference images after the INXANITY import [skip ci]'
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'the refreshed reference images could not be pushed after retries' >&2
+          exit 1
+
+      - name: Keep the comparison report and diff images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inxanity-console-home-references
+          path: tests/console-home/report
+          if-no-files-found: warn
+          retention-days: 14
