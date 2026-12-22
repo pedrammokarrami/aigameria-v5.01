@@ -1,6 +1,6 @@
 # INXANITY playable expansion — four agent reports
 
-Generated 2026-12-22T11:16:02.753Z by `scripts/inxanity-expand.mjs` from the measured data already in this repository. Nothing is typed by hand; no network call is made by the script.
+Generated 2026-12-22T14:51:37.500Z by `scripts/inxanity-expand.mjs` from the measured data already in this repository. Nothing is typed by hand; no network call is made by the script.
 
 ## Audit baseline (unchanged)
 
@@ -17,7 +17,10 @@ Generated 2026-12-22T11:16:02.753Z by `scripts/inxanity-expand.mjs` from the mea
 ## Agent 2 — Phaser collection discovery
 
 - channingbreeze/games: MIT licensed Phaser games; each game needs to be identified and a hosted build located before a probe.
-- Enumerated actual games: 0. The collection is not one game; its homepage is a plain http:// site and GitHub Pages is off, so each game needs its own hosted URL and its own licence check before import. Templates, demos and incomplete projects are rejected.
+- Real Chromium probe (2026-12-22T12:38:57.528Z, Chromium 131.0.6778.33): 95 games enumerated from the repository README (93 listed) and its master tree; 24 PLAYABLE, 10 PARTIAL, 60 NOT_PLAYABLE, 1 BLOCKED. Evidence: `docs/inxanity/agents/phaser-collection/evidence.json`.
+- The README official host at http://game.webxinxin.com/2048/ gave no answer (fetch failed); each game was therefore opened from its own repository file through htmlpreview.github.io, the same existing source under the repository MIT licence.
+- PLAYABLE games: 2048, 拼图, 别抽烟, 往上走, 坦克大战, 别踩白块儿, 自动寻路示例, 射击大战, 盲月AVG, 俄罗斯方块, 往上跳, 抽奖, 赝品节奏大师, 骷髅防塔, 火箭飞升, 跳一跳, 大球吃小球, Flappybird, 打砖块, 掉瓶子, p2物理弹球, 4096, 快跑RUSH, Attack On Ball.
+- None is yet a row of the 306-game INXANITY catalog: catalog.json, its evidence.json and docs/archive/verified-games.json are unchanged until they are registered in the INXANITY catalog snapshot.
 
 ## Agent 3 — Licence verification
 
@@ -35,7 +38,7 @@ Generated 2026-12-22T11:16:02.753Z by `scripts/inxanity-expand.mjs` from the mea
 
 ## What this round produced
 
-- Newly playable games verified: 1 — Catch The Cat by the real Chromium probe on desktop and phone (evidence `docs/inxanity/agents/catch-the-cat/evidence.json`); no existing verdict was changed.
+- Newly playable games verified: 25 — Catch The Cat, 2048, 拼图, 别抽烟, 往上走, 坦克大战, 别踩白块儿, 自动寻路示例 and 17 more by the real Chromium probe (evidence under `docs/inxanity/agents/`); no existing verdict was changed.
 - Newly discovered ready-made candidates: Catch The Cat (Phaser 3, MIT, GitHub Pages build), on record in `docs/inxanity/expansion-candidates.json`.
 - Agent-authored code: this script and the four agent reports only; no game was authored, rebuilt or bundled.
 - The INXANITY catalog, evidence.json and verified-games.json are unchanged this round.

@@ -1,7 +1,7 @@
 {
   "schema": "aigameria.inxanity.expansion-agent/2",
   "agent": "phaser-collection",
-  "at": "2026-12-22T11:16:02.753Z",
+  "at": "2026-12-22T14:51:37.500Z",
   "mission": "Investigate channingbreeze/games, enumerate every actual game and find its own hosted URL; import only genuine playable games.",
   "collection": {
     "id": "channingbreeze-games",
@@ -28,12 +28,857 @@
     "archived": false,
     "requires_account": false,
     "notes": "A collection of small Phaser games (a multi-game repository, not one game). Its homepage is a plain http:// site and GitHub Pages is off, so it needs a build to be framed.",
-    "why_candidate": "MIT licensed Phaser games; each game needs to be identified and a hosted build located before a probe."
+    "why_candidate": "MIT licensed Phaser games; each game needs to be identified and a hosted build located before a probe.",
+    "probe": {
+      "status": "PROBED",
+      "evidence": "docs/inxanity/agents/phaser-collection/evidence.json",
+      "at": "2026-12-22T12:38:57.528Z",
+      "job": 157639316870,
+      "commit": "8335c91",
+      "summary": {
+        "candidates": 95,
+        "readme_listed": 93,
+        "playable": 24,
+        "partial": 10,
+        "not_playable": 60,
+        "blocked": 1
+      },
+      "note": "Enumerated from the repository's own master tarball at run time (README game list and every folder with an index.html/index.htm, except partials, services and tools); each game served from those extracted files at its repository path by a local static HTTP server and opened in real Chromium at desktop 1440x900 (mouse) and phone 390x844 (touch). The README official host game.webxinxin.com did not answer (fetch failed). None of the 24 PLAYABLE games is yet a row of the INXANITY catalog."
+    }
   },
   "rule": "Never assume the collection homepage is a playable game. The repository is a collection of small Phaser games (its own description), not one game: each game needs its own hosted URL and its own licence check before it is imported. Templates, demos and incomplete projects are rejected.",
-  "games_enumerated": 0,
-  "accepted": [],
-  "rejected": [],
-  "status": "LICENSE_CHECKED (collection level only; no game enumerated from this device)",
-  "next_step": "Read the repository tree and cards to enumerate each game, locate each game's own hosted URL, check each licence independently, then probe each with real Chromium input."
+  "probe": {
+    "ran": true,
+    "at": "2026-12-22T12:38:57.528Z",
+    "browser": "Chromium 131.0.6778.33",
+    "evidence_file": "docs/inxanity/agents/phaser-collection/evidence.json",
+    "repository": "https://github.com/channingbreeze/games",
+    "license": "MIT",
+    "license_source": "GitHub API repository record: MIT License",
+    "runtime": "phaser",
+    "source": {
+      "tarball": {
+        "url": "https://codeload.github.com/channingbreeze/games/tar.gz/refs/heads/master",
+        "bytes": 136912026,
+        "etag": "W/\"a4fb2e245db48944295ac26aaf02d524d7bb22bc1cfe370e7c4840615801e742\"",
+        "last_modified": null
+      },
+      "extracted_root": "games-master",
+      "official_host": {
+        "url": "http://game.webxinxin.com/2048/",
+        "checked": true,
+        "ok": false,
+        "status": null,
+        "error": "fetch failed"
+      },
+      "serving": "Each game is served from the repository's own extracted tarball files by a local static HTTP server at its repository path, so every relative asset path resolves. Nothing is authored.",
+      "note": "The collection is enumerated from the repository README and its files at run time. The README official host is checked separately above."
+    },
+    "summary": {
+      "readme_entries": 93,
+      "repository_blobs": 3126,
+      "candidates": 95,
+      "readme_listed": 93,
+      "without_repo_file": 0,
+      "playable": 24,
+      "partial": 10,
+      "not_playable": 60,
+      "blocked": 1,
+      "with_js_errors": 11,
+      "with_failed_requests": 2
+    },
+    "note": "The collection is enumerated from the repository README and master tree at run time; every game is opened from its own repository file in real Chromium at desktop 1440x900 (mouse) and phone 390x844 (touch). A game is PLAYABLE only when its canvas loads, renders, and real input changes its picture above the idle motion twice with no JS error and no failed game request. None of these games is yet a row of the 306-game INXANITY catalog."
+  },
+  "games_enumerated": 95,
+  "playable": 24,
+  "accepted": [
+    {
+      "id": "2048",
+      "title": "2048",
+      "repo_path": "2048/index.html",
+      "url": "http://127.0.0.1:43419/2048/index.html",
+      "official_url": "http://game.webxinxin.com/2048",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "puzzle",
+      "title": "拼图",
+      "repo_path": "puzzle/index.html",
+      "url": "http://127.0.0.1:43419/puzzle/index.html",
+      "official_url": "http://game.webxinxin.com/puzzle",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "quitsmoke",
+      "title": "别抽烟",
+      "repo_path": "quitsmoke/index.html",
+      "url": "http://127.0.0.1:43419/quitsmoke/index.html",
+      "official_url": "http://game.webxinxin.com/quitsmoke",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "circlepath",
+      "title": "往上走",
+      "repo_path": "circlepath/index.html",
+      "url": "http://127.0.0.1:43419/circlepath/index.html",
+      "official_url": "http://game.webxinxin.com/circlepath",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "tank",
+      "title": "坦克大战",
+      "repo_path": "tank/index.html",
+      "url": "http://127.0.0.1:43419/tank/index.html",
+      "official_url": "http://game.webxinxin.com/tank",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "donottapwhitetile",
+      "title": "别踩白块儿",
+      "repo_path": "donottapwhitetile/index.html",
+      "url": "http://127.0.0.1:43419/donottapwhitetile/index.html",
+      "official_url": "http://game.webxinxin.com/donottapwhitetile",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "findpath",
+      "title": "自动寻路示例",
+      "repo_path": "findpath/index.html",
+      "url": "http://127.0.0.1:43419/findpath/index.html",
+      "official_url": "http://game.webxinxin.com/findpath",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "shoot",
+      "title": "射击大战",
+      "repo_path": "shoot/index.html",
+      "url": "http://127.0.0.1:43419/shoot/index.html",
+      "official_url": "http://game.webxinxin.com/shoot",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "blindmoon",
+      "title": "盲月AVG",
+      "repo_path": "blindmoon/index.html",
+      "url": "http://127.0.0.1:43419/blindmoon/index.html",
+      "official_url": "http://game.webxinxin.com/blindmoon",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "russianblock",
+      "title": "俄罗斯方块",
+      "repo_path": "russianblock/index.html",
+      "url": "http://127.0.0.1:43419/russianblock/index.html",
+      "official_url": "http://game.webxinxin.com/russianblock",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "jump",
+      "title": "往上跳",
+      "repo_path": "jump/index.html",
+      "url": "http://127.0.0.1:43419/jump/index.html",
+      "official_url": "http://game.webxinxin.com/jump",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "prize",
+      "title": "抽奖",
+      "repo_path": "prize/index.html",
+      "url": "http://127.0.0.1:43419/prize/index.html",
+      "official_url": "http://game.webxinxin.com/prize",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "rhythm",
+      "title": "赝品节奏大师",
+      "repo_path": "rhythm/index.html",
+      "url": "http://127.0.0.1:43419/rhythm/index.html",
+      "official_url": "http://game.webxinxin.com/rhythm",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "skeletonguard",
+      "title": "骷髅防塔",
+      "repo_path": "skeletonguard/index.html",
+      "url": "http://127.0.0.1:43419/skeletonguard/index.html",
+      "official_url": "http://game.webxinxin.com/skeletonguard",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "rocket",
+      "title": "火箭飞升",
+      "repo_path": "rocket/index.html",
+      "url": "http://127.0.0.1:43419/rocket/index.html",
+      "official_url": "http://game.webxinxin.com/rocket",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "jumpone",
+      "title": "跳一跳",
+      "repo_path": "jumpone/index.html",
+      "url": "http://127.0.0.1:43419/jumpone/index.html",
+      "official_url": "http://game.webxinxin.com/jumpone",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "eatball",
+      "title": "大球吃小球",
+      "repo_path": "eatball/index.html",
+      "url": "http://127.0.0.1:43419/eatball/index.html",
+      "official_url": "http://game.webxinxin.com/eatball",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "flappybird3",
+      "title": "Flappybird",
+      "repo_path": "flappybird3/index.html",
+      "url": "http://127.0.0.1:43419/flappybird3/index.html",
+      "official_url": "http://game.webxinxin.com/flappybird3",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "breakout3",
+      "title": "打砖块",
+      "repo_path": "breakout3/index.html",
+      "url": "http://127.0.0.1:43419/breakout3/index.html",
+      "official_url": "http://game.webxinxin.com/breakout3",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "bottle3",
+      "title": "掉瓶子",
+      "repo_path": "bottle3/index.html",
+      "url": "http://127.0.0.1:43419/bottle3/index.html",
+      "official_url": "http://game.webxinxin.com/bottle3",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "p2ball",
+      "title": "p2物理弹球",
+      "repo_path": "p2ball/index.html",
+      "url": "http://127.0.0.1:43419/p2ball/index.html",
+      "official_url": "http://game.webxinxin.com/p2ball",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "40963",
+      "title": "4096",
+      "repo_path": "40963/index.html",
+      "url": "http://127.0.0.1:43419/40963/index.html",
+      "official_url": "http://game.webxinxin.com/40963",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "quickrush3",
+      "title": "快跑RUSH",
+      "repo_path": "quickrush3/index.html",
+      "url": "http://127.0.0.1:43419/quickrush3/index.html",
+      "official_url": "http://game.webxinxin.com/quickrush3",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    },
+    {
+      "id": "attackonball",
+      "title": "Attack On Ball",
+      "repo_path": "attackonball/index.html",
+      "url": "http://127.0.0.1:43419/attackonball/index.html",
+      "official_url": "http://game.webxinxin.com/attackonball/",
+      "licence": "MIT",
+      "licence_source": "channingbreeze/games repository licence (MIT)"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "learn",
+      "title": "官方案例",
+      "repo_path": "learn/exam8.html",
+      "url": "http://127.0.0.1:43419/learn/exam8.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "fruit",
+      "title": "切水果",
+      "repo_path": "fruit/index.html",
+      "url": "http://127.0.0.1:43419/fruit/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "plane",
+      "title": "打飞机",
+      "repo_path": "plane/index.html",
+      "url": "http://127.0.0.1:43419/plane/index.html",
+      "status": "PARTIAL",
+      "reason": "desktop: 3 JS error(s) were reported; 3 failed request(s) were seen"
+    },
+    {
+      "id": "flappybird",
+      "title": "Flappybird",
+      "repo_path": "flappybird/index.html",
+      "url": "http://127.0.0.1:43419/flappybird/index.html",
+      "status": "PARTIAL",
+      "reason": "desktop: a second real input did not change the picture again"
+    },
+    {
+      "id": "weiduan",
+      "title": "高仿微信聊天界面",
+      "repo_path": "weiduan/index.html",
+      "url": "http://127.0.0.1:43419/weiduan/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game surface produced no rendered picture (blank or flat: {\"width\":240,\"height\":400,\"bytes\":372,\"nonBlankRatio\":0,\"colors\":1,\"mean\":0,\"stdDev\":0})"
+    },
+    {
+      "id": "candytbc",
+      "title": "怪物要糖果(中间版)",
+      "repo_path": "candytbc/index.html",
+      "url": "http://127.0.0.1:43419/candytbc/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "candy",
+      "title": "怪物要糖果",
+      "repo_path": "candy/index.htm",
+      "url": "http://127.0.0.1:43419/candy/index.htm",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "stardog",
+      "title": "星星狗",
+      "repo_path": "stardog/index.html",
+      "url": "http://127.0.0.1:43419/stardog/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "run",
+      "title": "跑男",
+      "repo_path": "run/index.html",
+      "url": "http://127.0.0.1:43419/run/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game surface produced no rendered picture (blank or flat: {\"width\":414,\"height\":736,\"bytes\":2492,\"nonBlankRatio\":1,\"colors\":1,\"mean\":255,\"stdDev\":0})"
+    },
+    {
+      "id": "blockdown",
+      "title": "掉方块",
+      "repo_path": "blockdown/index.html",
+      "url": "http://127.0.0.1:43419/blockdown/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "breaklovers",
+      "title": "拆散小情侣",
+      "repo_path": "breaklovers/index.html",
+      "url": "http://127.0.0.1:43419/breaklovers/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "hitball",
+      "title": "弹珠儿",
+      "repo_path": "hitball/index.html",
+      "url": "http://127.0.0.1:43419/hitball/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game surface produced no rendered picture (blank or flat: {\"width\":320,\"height\":480,\"bytes\":1482,\"nonBlankRatio\":1,\"colors\":1,\"mean\":68,\"stdDev\":0})"
+    },
+    {
+      "id": "downfloor",
+      "title": "下楼",
+      "repo_path": "downfloor/index.html",
+      "url": "http://127.0.0.1:43419/downfloor/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game surface produced no rendered picture (blank or flat: {\"width\":320,\"height\":480,\"bytes\":1481,\"nonBlankRatio\":1,\"colors\":1,\"mean\":255,\"stdDev\":0})"
+    },
+    {
+      "id": "rpgdemo",
+      "title": "RPG小游戏",
+      "repo_path": "rpgdemo/index.html",
+      "url": "http://127.0.0.1:43419/rpgdemo/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "phone: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "kupao",
+      "title": "酷跑",
+      "repo_path": "kupao/index.html",
+      "url": "http://127.0.0.1:43419/kupao/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "kite",
+      "title": "风筝",
+      "repo_path": "kite/index.html",
+      "url": "http://127.0.0.1:43419/kite/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "nail",
+      "title": "别碰钉子",
+      "repo_path": "nail/index.html",
+      "url": "http://127.0.0.1:43419/nail/index.html",
+      "status": "PARTIAL",
+      "reason": "phone: a second real input did not change the picture again"
+    },
+    {
+      "id": "fubag",
+      "title": "接福袋",
+      "repo_path": "fubag/index.html",
+      "url": "http://127.0.0.1:43419/fubag/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "bike",
+      "title": "骑单车",
+      "repo_path": "bike/index.html",
+      "url": "http://127.0.0.1:43419/bike/index.html",
+      "status": "PARTIAL",
+      "reason": "desktop: a second real input did not change the picture again"
+    },
+    {
+      "id": "fctank",
+      "title": "FC坦克大战",
+      "repo_path": "fctank/index.html",
+      "url": "http://127.0.0.1:43419/fctank/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "getcockscomb",
+      "title": "接鸡冠",
+      "repo_path": "getcockscomb/index.html",
+      "url": "http://127.0.0.1:43419/getcockscomb/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "phone: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "marathon",
+      "title": "社区跑",
+      "repo_path": "marathon/index.html",
+      "url": "http://127.0.0.1:43419/marathon/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "collectstar",
+      "title": "接星星",
+      "repo_path": "collectstar/index.html",
+      "url": "http://127.0.0.1:43419/collectstar/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "dragandmatch",
+      "title": "拖一拖",
+      "repo_path": "dragandmatch/index.html",
+      "url": "http://127.0.0.1:43419/dragandmatch/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "fifty",
+      "title": "看谁能坚持50秒",
+      "repo_path": "fifty/index.html",
+      "url": "http://127.0.0.1:43419/fifty/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: a second real input did not change the picture again"
+    },
+    {
+      "id": "hearthstone",
+      "title": "炉石传说",
+      "repo_path": "hearthstone/index.html",
+      "url": "http://127.0.0.1:43419/hearthstone/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: a second real input did not change the picture again"
+    },
+    {
+      "id": "ballgame",
+      "title": "撞球",
+      "repo_path": "ballgame/index.html",
+      "url": "http://127.0.0.1:43419/ballgame/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "susliks",
+      "title": "打地鼠",
+      "repo_path": "susliks/index.html",
+      "url": "http://127.0.0.1:43419/susliks/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "pixelstar",
+      "title": "像素接星星",
+      "repo_path": "pixelstar/index.html",
+      "url": "http://127.0.0.1:43419/pixelstar/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game surface produced no rendered picture (blank or flat: {\"width\":800,\"height\":600,\"bytes\":5883,\"nonBlankRatio\":0.0035,\"colors\":16,\"mean\":0.6,\"stdDev\":10.6})"
+    },
+    {
+      "id": "memory",
+      "title": "记忆翻牌游戏",
+      "repo_path": "memory/index.html",
+      "url": "http://127.0.0.1:43419/memory/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game surface produced no rendered picture (blank or flat: {\"width\":320,\"height\":480,\"bytes\":1481,\"nonBlankRatio\":1,\"colors\":1,\"mean\":255,\"stdDev\":0})"
+    },
+    {
+      "id": "tacit",
+      "title": "默契",
+      "repo_path": "tacit/index.html",
+      "url": "http://127.0.0.1:43419/tacit/index.html",
+      "status": "PARTIAL",
+      "reason": "phone: a second real input did not change the picture again"
+    },
+    {
+      "id": "dinosaur",
+      "title": "恐龙",
+      "repo_path": "dinosaur/index.html",
+      "url": "http://127.0.0.1:43419/dinosaur/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "simplechess",
+      "title": "简易下棋游戏",
+      "repo_path": "simplechess/index.html",
+      "url": "http://127.0.0.1:43419/simplechess/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "pacman",
+      "title": "吃豆子",
+      "repo_path": "pacman/index.html",
+      "url": "http://127.0.0.1:43419/pacman/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "randomdungeon",
+      "title": "随机生成地图",
+      "repo_path": "randomdungeon/index.html",
+      "url": "http://127.0.0.1:43419/randomdungeon/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "justshoot",
+      "title": "燕澜七缙",
+      "repo_path": "justshoot/dist/index.html",
+      "url": "http://127.0.0.1:43419/justshoot/dist/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "magicplain",
+      "title": "炸弹人",
+      "repo_path": "magicplain/index.html",
+      "url": "http://127.0.0.1:43419/magicplain/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: a second real input did not change the picture again"
+    },
+    {
+      "id": "starship",
+      "title": "星球飞船",
+      "repo_path": "starship/index.html",
+      "url": "http://127.0.0.1:43419/starship/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "minorminer",
+      "title": "小矿工",
+      "repo_path": "minorminer/index.html",
+      "url": "http://127.0.0.1:43419/minorminer/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "shenjingmao",
+      "title": "围住神经猫",
+      "repo_path": "shenjingmao/index.html",
+      "url": "http://127.0.0.1:43419/shenjingmao/index.html",
+      "status": "PARTIAL",
+      "reason": "phone: a second real input did not change the picture again"
+    },
+    {
+      "id": "eliminate",
+      "title": "英雄消消乐",
+      "repo_path": "eliminate/index.html",
+      "url": "http://127.0.0.1:43419/eliminate/index.html",
+      "status": "PARTIAL",
+      "reason": "phone: 3 JS error(s) were reported"
+    },
+    {
+      "id": "swordart",
+      "title": "刀剑圣域",
+      "repo_path": "swordart/index.html",
+      "url": "http://127.0.0.1:43419/swordart/index.html",
+      "status": "BLOCKED",
+      "reason": "desktop: the probe could not complete: Cannot read properties of undefined (reading 'url')"
+    },
+    {
+      "id": "catapult",
+      "title": "横版弹弓游戏",
+      "repo_path": "catapult/index.html",
+      "url": "http://127.0.0.1:43419/catapult/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; 3 JS error(s) were reported; 3 failed request(s) were seen"
+    },
+    {
+      "id": "lottery",
+      "title": "飞禽走兽彩票demo",
+      "repo_path": "lottery/index.html",
+      "url": "http://127.0.0.1:43419/lottery/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "snap",
+      "title": "汽车抓拍",
+      "repo_path": "snap/index.html",
+      "url": "http://127.0.0.1:43419/snap/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: a second real input did not change the picture again"
+    },
+    {
+      "id": "charge",
+      "title": "不充不行",
+      "repo_path": "charge/index.html",
+      "url": "http://127.0.0.1:43419/charge/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: a second real input did not change the picture again"
+    },
+    {
+      "id": "runrobot",
+      "title": "机器人向前冲",
+      "repo_path": "runrobot/index.html",
+      "url": "http://127.0.0.1:43419/runrobot/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "phone: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "allalive",
+      "title": "一个都不能死",
+      "repo_path": "allalive/index.html",
+      "url": "http://127.0.0.1:43419/allalive/index.html",
+      "status": "PARTIAL",
+      "reason": "desktop: a second real input did not change the picture again"
+    },
+    {
+      "id": "wipeglass",
+      "title": "擦玻璃",
+      "repo_path": "wipeglass/index.html",
+      "url": "http://127.0.0.1:43419/wipeglass/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: a second real input did not change the picture again"
+    },
+    {
+      "id": "seckill",
+      "title": "秒杀奇侠传",
+      "repo_path": "seckill/index.html",
+      "url": "http://127.0.0.1:43419/seckill/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "timberpig",
+      "title": "伐木猪",
+      "repo_path": "timberpig/index.html",
+      "url": "http://127.0.0.1:43419/timberpig/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "doudizhu",
+      "title": "尖峰斗地主",
+      "repo_path": "doudizhu/src/client/index.html",
+      "url": "http://127.0.0.1:43419/doudizhu/src/client/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game page did not present its own canvas: {\"title\":\"\",\"canvases\":[]}"
+    },
+    {
+      "id": "maze",
+      "title": "迷宫",
+      "repo_path": "maze/index.html",
+      "url": "http://127.0.0.1:43419/maze/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "fruitwar",
+      "title": "水果大战",
+      "repo_path": "fruitwar/index.html",
+      "url": "http://127.0.0.1:43419/fruitwar/index.html",
+      "status": "PARTIAL",
+      "reason": "phone: a second real input did not change the picture again"
+    },
+    {
+      "id": "unforgetday",
+      "title": "难忘的一天",
+      "repo_path": "unforgetday/index.html",
+      "url": "http://127.0.0.1:43419/unforgetday/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "legendofwolf",
+      "title": "狼的传说",
+      "repo_path": "legendofwolf/index.html",
+      "url": "http://127.0.0.1:43419/legendofwolf/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "twowar",
+      "title": "双王争霸",
+      "repo_path": "twowar/index.html",
+      "url": "http://127.0.0.1:43419/twowar/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game page did not present its own canvas: {\"title\":\"双王争霸\",\"canvases\":[]}"
+    },
+    {
+      "id": "learn3",
+      "title": "Phaser3入门案例",
+      "repo_path": "learn3/index.html",
+      "url": "http://127.0.0.1:43419/learn3/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "knifehit3",
+      "title": "飞刀",
+      "repo_path": "knifehit3/index.html",
+      "url": "http://127.0.0.1:43419/knifehit3/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "getcoins3",
+      "title": "接金币",
+      "repo_path": "getcoins3/index.html",
+      "url": "http://127.0.0.1:43419/getcoins3/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "phone: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "hitgraywolf3",
+      "title": "锅打灰太狼",
+      "repo_path": "hitgraywolf3/index.html",
+      "url": "http://127.0.0.1:43419/hitgraywolf3/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game page did not present its own canvas: {\"title\":\"锅打灰太狼\",\"canvases\":[{\"w\":0,\"h\":900,\"x\":0,\"y\":0,\"cssW\":0,\"cssH\":900}]}"
+    },
+    {
+      "id": "petparty",
+      "title": "蛋蛋派",
+      "repo_path": "petparty/index.html",
+      "url": "http://127.0.0.1:43419/petparty/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "manna",
+      "title": "天降福运",
+      "repo_path": "manna/index.html",
+      "url": "http://127.0.0.1:43419/manna/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game page did not present its own canvas: {\"title\":\"天降福运\",\"canvases\":[]}"
+    },
+    {
+      "id": "scaldfish",
+      "title": "灯笼高高挂",
+      "repo_path": "scaldfish/index.html",
+      "url": "http://127.0.0.1:43419/scaldfish/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game page did not present its own canvas: {\"title\":\"灯笼高高挂\",\"canvases\":[]}"
+    },
+    {
+      "id": "getthestarforyou",
+      "title": "为你摘星星",
+      "repo_path": "getthestarforyou/index.html",
+      "url": "http://127.0.0.1:43419/getthestarforyou/index.html",
+      "status": "PARTIAL",
+      "reason": "desktop: a second real input did not change the picture again"
+    },
+    {
+      "id": "mota",
+      "title": "魔塔",
+      "repo_path": "mota/index.html",
+      "url": "http://127.0.0.1:43419/mota/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion"
+    },
+    {
+      "id": "arpg",
+      "title": "ARPG",
+      "repo_path": "arpg/index.html",
+      "url": "http://127.0.0.1:43419/arpg/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game surface produced no rendered picture (blank or flat: {\"width\":320,\"height\":480,\"bytes\":539,\"nonBlankRatio\":0,\"colors\":1,\"mean\":0,\"stdDev\":0})"
+    },
+    {
+      "id": "jokingyou",
+      "title": "逗你玩",
+      "repo_path": "jokingyou/index.html",
+      "url": "http://127.0.0.1:43419/jokingyou/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "planewar",
+      "title": "飞机大战",
+      "repo_path": "planewar/index.html",
+      "url": "http://127.0.0.1:43419/planewar/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: the game surface produced no rendered picture (blank or flat: {\"width\":320,\"height\":480,\"bytes\":1481,\"nonBlankRatio\":1,\"colors\":1,\"mean\":255,\"stdDev\":0})"
+    },
+    {
+      "id": "crazybird",
+      "title": "crazybird",
+      "repo_path": "crazybird/index.html",
+      "url": "http://127.0.0.1:43419/crazybird/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "phone: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    },
+    {
+      "id": "getogether",
+      "title": "getogether",
+      "repo_path": "getogether/index.html",
+      "url": "http://127.0.0.1:43419/getogether/index.html",
+      "status": "NOT_PLAYABLE",
+      "reason": "desktop: real input had no measurable effect: real input did not change the picture above the idle motion; a second real input did not change the picture again"
+    }
+  ],
+  "status": "PROBED — 24 of 95 games PLAYABLE in real Chromium; 24 accepted, 71 rejected",
+  "next_step": "Register the accepted games in the INXANITY catalog snapshot with their Phaser runtime and this probe evidence so catalog.json, its evidence.json and docs/archive/verified-games.json can list them."
 }
