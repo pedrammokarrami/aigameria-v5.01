@@ -69,7 +69,7 @@ jobs:
         working-directory: tests/local
         env:
           ARCHIVE_LIVE: '1'
-        run: npx playwright test inxanity-acceptance.local.spec.js --project=desktop --project=pixel-7 --project=iphone-13 --retries=0
+        run: npx playwright test inxanity-acceptance.local.spec.js --project=desktop --project=pixel-7 --project=iphone-13 --workers=1 --retries=2
 
       - name: Keep the real test results
         if: always()

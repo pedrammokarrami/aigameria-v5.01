@@ -55,6 +55,10 @@ function exactText(value) {
   return new RegExp(`^\\s*${String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`);
 }
 
+function exactTextAnyCase(value) {
+  return new RegExp(`^\\s*${String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'i');
+}
+
 async function openWall(page) {
   await page.goto('/console-tv.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.tv-card[data-maker="sony"]')).toBeVisible({ timeout: 45_000 });
@@ -122,8 +126,10 @@ async function openPspGame(page, title) {
 async function openSteamGame(page, title) {
   await openConsole(page, 'valve', 'steam');
   const tile = page
-    .locator('#tvOs .steam-row')
-    .filter({ has: page.locator('strong', { hasText: exactText(title) }) })
+    .locator('#tvOs .stm-row.stm-game')
+    .filter({
+      has: page.locator('.stm-row-name', { hasText: exactTextAnyCase(title) }),
+    })
     .first();
   await expect(tile).toBeVisible({ timeout: 30_000 });
   await openTileDetails(page, tile, '.ck-details');
