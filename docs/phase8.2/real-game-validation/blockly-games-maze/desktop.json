@@ -1,0 +1,802 @@
+{
+  "schema": "aigameria.phase8.2.real-game-validation/1",
+  "id": "blockly-games-maze",
+  "title": "Blockly Games: Maze",
+  "runtimeId": "blockly-games",
+  "role": "regression",
+  "viewport": "desktop",
+  "viewportName": "Desktop Chromium",
+  "viewportProfile": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1,
+    "isMobile": false,
+    "hasTouch": false
+  },
+  "launchUrl": "https://blockly.games/maze?lang=en",
+  "sourceRepository": "https://github.com/blockly-games/blockly-games",
+  "license": "Apache-2.0",
+  "legalStatus": "OPEN_LICENSE",
+  "runtime": {
+    "id": "blockly-games",
+    "requires": {
+      "iframe": true
+    },
+    "game_ids": [
+      "blockly-games-maze"
+    ]
+  },
+  "status": "PASS",
+  "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
+  "checks": {
+    "load": true,
+    "scene_visible": true,
+    "game_start": true,
+    "input_effect": true,
+    "second_input_effect": true,
+    "progress_observed": true,
+    "touch_control": "NOT_APPLICABLE",
+    "keyboard_control": "NOT_APPLICABLE",
+    "resize": true,
+    "exit_to_console_tv": true,
+    "js_errors": true,
+    "failed_requests": true,
+    "assets": true,
+    "overflow": true,
+    "audio_expected": false,
+    "audio_observed": false,
+    "save_expected": false,
+    "save_persisted": null,
+    "bridge_intact": true,
+    "manifest": "PASS"
+  },
+  "pause": {
+    "supported": false,
+    "tested": false,
+    "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+  },
+  "measurements": {
+    "launcher": {
+      "registry": {
+        "ok": true,
+        "runtimeCount": 4,
+        "gameCount": 16,
+        "digests": {
+          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+          "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+        },
+        "errors": []
+      },
+      "integrity": {
+        "status": "PASS",
+        "matched": true,
+        "digests": {
+          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+          "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+        },
+        "pinned": {
+          "schema": "aigameria.phase8.integrity/1",
+          "algorithm": "SHA-256",
+          "canonical": "JSON.stringify(JSON.parse(text))",
+          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+          "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
+          "run_id": "51007785083",
+          "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+          "generated_at": "2026-12-22T08:12:50.949Z"
+        },
+        "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+      },
+      "upstream": {
+        "status": "PASS",
+        "note": "Every manifest game matches the pinned Vault playable-games.json record.",
+        "mismatches": []
+      }
+    },
+    "bridge": {
+      "phase": "loaded",
+      "gameId": "blockly-games-maze",
+      "gameTitle": "Blockly Games: Maze",
+      "runtimeId": "blockly-games",
+      "launchUrl": "https://blockly.games/maze?lang=en",
+      "launchedAt": "2026-12-22T08:13:22.376Z",
+      "loadedAt": "2026-12-22T08:13:23.813Z",
+      "closedAt": "",
+      "restarts": 0,
+      "launches": 1,
+      "errors": [],
+      "slow": false,
+      "exitRequested": false,
+      "exitedTo": "",
+      "padEvents": [],
+      "requires": {
+        "iframe": true
+      },
+      "profile": {
+        "keyboard": {
+          "left": "ArrowLeft",
+          "right": "ArrowRight",
+          "up": "ArrowUp",
+          "down": "ArrowDown",
+          "action": "Enter",
+          "secondary": "Enter",
+          "start": "Enter",
+          "pause": "KeyP",
+          "back": "Escape"
+        },
+        "gamepad": {
+          "action": "Enter",
+          "secondary": "Enter",
+          "start": "Enter",
+          "up": "ArrowUp",
+          "down": "ArrowDown",
+          "left": "ArrowLeft",
+          "right": "ArrowRight"
+        },
+        "pointer": "click the Run Program button",
+        "touch": "tap the Run Program button",
+        "note": "Blockly Maze runs the block program with its Run Program control."
+      },
+      "pauseSupported": false,
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+      },
+      "framePresent": true,
+      "audio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T08:13:22.374Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "gamepad": {
+        "polling": true,
+        "physicalHardwareVerified": false
+      }
+    },
+    "baseLauncher": {
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1440,
+      "overflowX": 0
+    },
+    "picture": {
+      "width": 1440,
+      "height": 835,
+      "bytes": 39096,
+      "nonBlankRatio": 0.9999,
+      "colors": 179,
+      "mean": 246.1,
+      "stdDev": 22.3
+    },
+    "base": {
+      "title": "Blockly Games : Maze",
+      "readyState": "complete",
+      "innerWidth": 1440,
+      "innerHeight": 835,
+      "overflowX": 0,
+      "overflowY": 0,
+      "textLength": 680,
+      "svgLength": 11272,
+      "canvases": [
+        {
+          "w": 300,
+          "h": 150,
+          "cssW": 0,
+          "cssH": 0,
+          "x": 8,
+          "y": 518
+        }
+      ],
+      "images": [
+        {
+          "src": "https://blockly.games/common/1x1.gif",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/1x1.gif",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/1x1.gif",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/1x1.gif",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/1x1.gif",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/1x1.gif",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/1x1.gif",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/maze/help_stack.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/maze/help_run.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/maze/help_run.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/maze/help_up.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/maze/help_up.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/maze/help_up.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/maze/help_up.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/maze/help_up.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/maze/help_down.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        },
+        {
+          "src": "https://blockly.games/common/help.png",
+          "ok": true
+        }
+      ],
+      "storageKeys": [],
+      "state": null,
+      "frameInstance": "mxyffoef-j1cvb7p8",
+      "auditPresent": true
+    },
+    "motion": {
+      "frames": 49
+    },
+    "idle": {
+      "samples": [
+        {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 60120,
+          "changed": 0
+        },
+        {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 60120,
+          "changed": 0
+        },
+        {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 60120,
+          "changed": 0
+        }
+      ],
+      "max": 0,
+      "mean": 0,
+      "threshold": 0.0015
+    },
+    "round1": {
+      "diff": {
+        "diffRatio": 0.0063,
+        "meanDiff": 0.4,
+        "sampled": 60120,
+        "changed": 379
+      },
+      "domChanged": true,
+      "textChanged": true,
+      "svgChanged": false,
+      "pictureChanged": true
+    },
+    "round2": {
+      "diff": {
+        "diffRatio": 0.0469,
+        "meanDiff": 2.4,
+        "sampled": 60120,
+        "changed": 2819
+      },
+      "domChanged": true,
+      "textChanged": true,
+      "svgChanged": false,
+      "pictureChanged": true
+    },
+    "resize": {
+      "viewport": {
+        "width": 1024,
+        "height": 700
+      },
+      "before": {
+        "innerWidth": 1440,
+        "innerHeight": 835,
+        "frameBox": {
+          "x": 0,
+          "y": 65,
+          "width": 1440,
+          "height": 835
+        },
+        "surface": {
+          "kind": "svg",
+          "x": 8,
+          "y": 60,
+          "cssW": 400,
+          "cssH": 400
+        },
+        "overflowX": 0,
+        "frameContentOverflowX": 0,
+        "frameContentOverflowY": 0
+      },
+      "after": {
+        "innerWidth": 1024,
+        "innerHeight": 635,
+        "frameBox": {
+          "x": 0,
+          "y": 65,
+          "width": 1024,
+          "height": 635
+        },
+        "surface": {
+          "kind": "svg",
+          "x": 8,
+          "y": 60,
+          "cssW": 400,
+          "cssH": 400
+        },
+        "overflowX": 0,
+        "frameContentOverflowX": 0,
+        "frameContentOverflowY": 0
+      },
+      "launcher": {
+        "innerWidth": 1024,
+        "innerHeight": 700,
+        "overflowX": 0,
+        "exitVisible": true
+      },
+      "frameBoxChanged": true,
+      "frameBoxFits": true,
+      "viewportChanged": true,
+      "surfaceChanged": false,
+      "surfaceFits": true,
+      "stillRendered": true,
+      "picture": {
+        "width": 1024,
+        "height": 635,
+        "bytes": 47582,
+        "nonBlankRatio": 0.9997,
+        "colors": 439,
+        "mean": 241.4,
+        "stdDev": 30
+      }
+    },
+    "audio": {
+      "contexts": 0,
+      "running": 0,
+      "states": [],
+      "sourcesStarted": 0,
+      "mediaPlayCalls": 5,
+      "mediaPlayResolved": 5,
+      "mediaPlayRejected": 0,
+      "errors": [],
+      "frameErrors": []
+    },
+    "overflow": {
+      "baseLauncher": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "overflowX": 0
+      },
+      "launcher": {
+        "innerWidth": 1024,
+        "innerHeight": 700,
+        "scrollWidth": 1024,
+        "overflowX": 0,
+        "exitVisible": true
+      },
+      "frameBox": {
+        "x": 0,
+        "y": 65,
+        "width": 1024,
+        "height": 635
+      },
+      "frameBoxFits": true,
+      "surface": {
+        "kind": "svg",
+        "x": 8,
+        "y": 60,
+        "cssW": 400,
+        "cssH": 400
+      },
+      "frameContent": {
+        "innerWidth": 1024,
+        "innerHeight": 635,
+        "scrollWidth": 1024,
+        "scrollHeight": 635,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    }
+  },
+  "inputs": {
+    "base": {
+      "trustedKeydowns": 0,
+      "trustedKeyups": 0,
+      "trustedPointers": 0,
+      "trustedTouches": 0,
+      "syntheticKeydowns": 0,
+      "syntheticPointers": 0,
+      "touchPointers": 0,
+      "pointerTypes": [],
+      "lastKeydown": null,
+      "lastPointer": null,
+      "audioSourcesStarted": 0,
+      "mediaPlayCalls": 0
+    },
+    "round1": {
+      "before": {
+        "trustedKeydowns": 0,
+        "trustedKeyups": 0,
+        "trustedPointers": 0,
+        "trustedTouches": 0,
+        "syntheticKeydowns": 0,
+        "syntheticPointers": 0,
+        "touchPointers": 0,
+        "pointerTypes": [],
+        "lastKeydown": null,
+        "lastPointer": null,
+        "audioSourcesStarted": 0,
+        "mediaPlayCalls": 0
+      },
+      "after": {
+        "trustedKeydowns": 0,
+        "trustedKeyups": 0,
+        "trustedPointers": 1,
+        "trustedTouches": 0,
+        "syntheticKeydowns": 0,
+        "syntheticPointers": 0,
+        "touchPointers": 0,
+        "pointerTypes": [
+          "mouse"
+        ],
+        "lastKeydown": null,
+        "lastPointer": {
+          "type": "pointerup",
+          "pointerType": "mouse",
+          "isTrusted": true
+        },
+        "audioSourcesStarted": 0,
+        "mediaPlayCalls": 5
+      },
+      "delta": {
+        "trustedKeydowns": 0,
+        "trustedKeyups": 0,
+        "trustedPointers": 1,
+        "trustedTouches": 0,
+        "syntheticKeydowns": 0,
+        "syntheticPointers": 0,
+        "touchPointers": 0,
+        "lastKeydown": null,
+        "lastPointer": {
+          "type": "pointerup",
+          "pointerType": "mouse",
+          "isTrusted": true
+        }
+      }
+    },
+    "round2": {
+      "before": {
+        "trustedKeydowns": 0,
+        "trustedKeyups": 0,
+        "trustedPointers": 1,
+        "trustedTouches": 0,
+        "syntheticKeydowns": 0,
+        "syntheticPointers": 0,
+        "touchPointers": 0,
+        "pointerTypes": [
+          "mouse"
+        ],
+        "lastKeydown": null,
+        "lastPointer": {
+          "type": "pointerup",
+          "pointerType": "mouse",
+          "isTrusted": true
+        },
+        "audioSourcesStarted": 0,
+        "mediaPlayCalls": 5
+      },
+      "after": {
+        "trustedKeydowns": 0,
+        "trustedKeyups": 0,
+        "trustedPointers": 2,
+        "trustedTouches": 0,
+        "syntheticKeydowns": 0,
+        "syntheticPointers": 0,
+        "touchPointers": 0,
+        "pointerTypes": [
+          "mouse"
+        ],
+        "lastKeydown": null,
+        "lastPointer": {
+          "type": "pointerup",
+          "pointerType": "mouse",
+          "isTrusted": true
+        },
+        "audioSourcesStarted": 0,
+        "mediaPlayCalls": 5
+      },
+      "delta": {
+        "trustedKeydowns": 0,
+        "trustedKeyups": 0,
+        "trustedPointers": 1,
+        "trustedTouches": 0,
+        "syntheticKeydowns": 0,
+        "syntheticPointers": 0,
+        "touchPointers": 0,
+        "lastKeydown": null,
+        "lastPointer": {
+          "type": "pointerup",
+          "pointerType": "mouse",
+          "isTrusted": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "step": "play-clicked",
+      "at": "2026-12-22T08:13:22.382Z"
+    },
+    {
+      "step": "input-round-1",
+      "channel": "click",
+      "detail": {
+        "point": {
+          "x": 208,
+          "y": 325
+        },
+        "run": {
+          "text": "Run Program",
+          "id": "runButton",
+          "channel": "click"
+        }
+      }
+    },
+    {
+      "step": "input-round-2",
+      "channel": "click",
+      "detail": {
+        "run": {
+          "text": "Reset",
+          "id": "resetButton",
+          "channel": "click"
+        },
+        "input": {
+          "trustedKeydowns": 0,
+          "trustedKeyups": 0,
+          "trustedPointers": 1,
+          "trustedTouches": 0,
+          "syntheticKeydowns": 0,
+          "syntheticPointers": 0,
+          "touchPointers": 0,
+          "lastKeydown": null,
+          "lastPointer": {
+            "type": "pointerup",
+            "pointerType": "mouse",
+            "isTrusted": true
+          }
+        }
+      }
+    }
+  ],
+  "audio": {
+    "contexts": 0,
+    "running": 0,
+    "states": [],
+    "sourcesStarted": 0,
+    "mediaPlayCalls": 5,
+    "mediaPlayResolved": 5,
+    "mediaPlayRejected": 0,
+    "errors": [],
+    "audibleOutputObservable": false,
+    "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+  },
+  "bridgeAudio": {
+    "supported": true,
+    "state": "running",
+    "running": true,
+    "contexts": 1,
+    "unlockedAt": "2026-12-22T08:13:22.374Z",
+    "gesture": "pointerdown",
+    "audibleOutputObservable": false,
+    "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+  },
+  "save": {
+    "expected": false,
+    "keysBefore": [],
+    "keysAfter": [],
+    "measured": false,
+    "persisted": null,
+    "note": "no save data expected and no localStorage keys written"
+  },
+  "frame": {
+    "url": "https://blockly.games/maze?lang=en",
+    "origin": "https://blockly.games",
+    "errorPage": false
+  },
+  "resources": {
+    "requests": 176,
+    "failed": [],
+    "badResponses": [],
+    "gameOrigin": "https://blockly.games",
+    "aborted": []
+  },
+  "errors": [],
+  "consoleLog": [
+    "[warning] Allow attribute will take precedence over 'allowfullscreen'. (http://127.0.0.1:4199/runtime-bridge/bridge.js)",
+    "[warning] The key \"target-densitydpi\" is not supported. (https://blockly.games/maze?lang=en)"
+  ],
+  "notes": [],
+  "evidence": [
+    "docs/phase8.2/real-game-validation/blockly-games-maze/desktop-launcher.png",
+    "docs/phase8.2/real-game-validation/blockly-games-maze/desktop-before-input.png",
+    "docs/phase8.2/real-game-validation/blockly-games-maze/desktop-after-start-input.png",
+    "docs/phase8.2/real-game-validation/blockly-games-maze/desktop-after-second-input.png",
+    "docs/phase8.2/real-game-validation/blockly-games-maze/desktop-after-resize.png",
+    "docs/phase8.2/real-game-validation/blockly-games-maze/desktop-exit-console-tv.png"
+  ],
+  "trace": "docs/phase8.2/traces/blockly-games-maze-desktop.zip",
+  "duration_ms": 8741,
+  "launcher": {
+    "ready": true,
+    "errors": [],
+    "integrity": {
+      "status": "PASS",
+      "matched": true,
+      "digests": {
+        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+        "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+      },
+      "pinned": {
+        "schema": "aigameria.phase8.integrity/1",
+        "algorithm": "SHA-256",
+        "canonical": "JSON.stringify(JSON.parse(text))",
+        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+        "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
+        "run_id": "51007785083",
+        "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+        "generated_at": "2026-12-22T08:12:50.949Z"
+      },
+      "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+    },
+    "upstream": {
+      "status": "PASS",
+      "checked": 16,
+      "matched": 16,
+      "mismatches": [],
+      "note": "Every manifest game matches the pinned Vault playable-games.json record."
+    },
+    "registry": {
+      "ok": true,
+      "runtimeCount": 4,
+      "gameCount": 16,
+      "digests": {
+        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+        "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+      },
+      "errors": []
+    },
+    "capabilities": {
+      "at": "2026-12-22T08:13:22.134Z",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+      "platform": "Linux x86_64",
+      "language": "en-US",
+      "deviceMemoryGb": 16,
+      "hardwareConcurrency": 4,
+      "webAssembly": true,
+      "webGL": true,
+      "webGL2": true,
+      "webAudio": true,
+      "gamepadApi": true,
+      "connectedGamepads": 1,
+      "gamepadId": "Phase 8.2 Synthetic Gamepad (Standard Game",
+      "fullscreen": true,
+      "localStorage": true,
+      "touch": false,
+      "touchPoints": 0,
+      "pointer": true,
+      "canvas": true,
+      "iframe": true,
+      "secureContext": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "audio": {
+      "supported": true,
+      "state": "idle",
+      "running": false,
+      "contexts": 0,
+      "unlockedAt": "",
+      "gesture": "",
+      "audibleOutputObservable": false,
+      "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+    }
+  },
+  "launcherCard": {
+    "manifestStatus": "PASS",
+    "badge": "PASS"
+  },
+  "exit": {
+    "url": "http://127.0.0.1:4199/console-tv.html",
+    "view": "makers",
+    "makerCards": 16
+  },
+  "jsErrorList": [],
+  "assets": {
+    "brokenImages": [],
+    "assetFailures": []
+  }
+}

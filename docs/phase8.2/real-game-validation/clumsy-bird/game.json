@@ -1,0 +1,2812 @@
+{
+  "schema": "aigameria.phase8.2.game-validation/1",
+  "generated_at": "2026-12-22T08:14:21.594Z",
+  "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+  "run_id": "51007785083",
+  "browser": "Chromium 161.0.8219.4",
+  "id": "clumsy-bird",
+  "title": "Clumsy Bird",
+  "runtimeId": "melonjs",
+  "role": "third-runtime",
+  "control": false,
+  "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+  "license": "GPL-3.0",
+  "legalStatus": "OPEN_LICENSE",
+  "status": "PASS",
+  "viewports": {
+    "desktop": {
+      "schema": "aigameria.phase8.2.real-game-validation/1",
+      "id": "clumsy-bird",
+      "title": "Clumsy Bird",
+      "runtimeId": "melonjs",
+      "role": "third-runtime",
+      "viewport": "desktop",
+      "viewportName": "Desktop Chromium",
+      "viewportProfile": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false
+      },
+      "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+      "sourceRepository": "https://github.com/ellisonleao/clumsy-bird",
+      "license": "GPL-3.0",
+      "legalStatus": "OPEN_LICENSE",
+      "runtime": {
+        "id": "melonjs",
+        "requires": {
+          "iframe": true,
+          "canvas": true
+        },
+        "game_ids": [
+          "clumsy-bird"
+        ]
+      },
+      "status": "PASS",
+      "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
+      "checks": {
+        "load": true,
+        "scene_visible": true,
+        "game_start": true,
+        "input_effect": true,
+        "second_input_effect": true,
+        "progress_observed": true,
+        "touch_control": "NOT_APPLICABLE",
+        "keyboard_control": "PASS",
+        "resize": true,
+        "exit_to_console_tv": true,
+        "js_errors": true,
+        "failed_requests": true,
+        "assets": true,
+        "overflow": true,
+        "audio_expected": true,
+        "audio_observed": true,
+        "save_expected": false,
+        "save_persisted": null,
+        "bridge_intact": true,
+        "manifest": "PASS"
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 16,
+            "digests": {
+              "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+              "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+              "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+              "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "PASS",
+            "note": "Every manifest game matches the pinned Vault playable-games.json record.",
+            "mismatches": []
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "clumsy-bird",
+          "gameTitle": "Clumsy Bird",
+          "runtimeId": "melonjs",
+          "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+          "launchedAt": "2026-12-22T08:12:52.479Z",
+          "loadedAt": "2026-12-22T08:12:53.341Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "ArrowUp",
+              "start": "Space",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "ArrowUp",
+              "start": "Space",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "click/tap the canvas to flap",
+            "touch": "tap the canvas to flap",
+            "note": "Clumsy Bird reads Space and pointer/touch input."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T08:12:52.477Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "baseLauncher": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "scrollWidth": 1440,
+          "overflowX": 0
+        },
+        "picture": {
+          "width": 1440,
+          "height": 835,
+          "bytes": 18289,
+          "nonBlankRatio": 0.9743,
+          "colors": 55,
+          "mean": 158.1,
+          "stdDev": 54.3
+        },
+        "base": {
+          "title": "Clumsy Bird",
+          "readyState": "complete",
+          "innerWidth": 1440,
+          "innerHeight": 835,
+          "overflowX": 0,
+          "overflowY": 0,
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [
+            {
+              "w": 1252,
+              "h": 835,
+              "cssW": 1252,
+              "cssH": 835,
+              "x": 94,
+              "y": 0
+            }
+          ],
+          "images": [],
+          "storageKeys": [],
+          "state": {
+            "kind": "melonjs",
+            "screen": "menu",
+            "started": false,
+            "score": 0,
+            "steps": 0,
+            "bird": null
+          },
+          "frameInstance": "mxyff163-nvi795p4",
+          "auditPresent": true
+        },
+        "motion": {
+          "frames": 49
+        },
+        "idle": {
+          "samples": [
+            {
+              "diffRatio": 0.0268,
+              "meanDiff": 1.1,
+              "sampled": 60120,
+              "changed": 1614
+            },
+            {
+              "diffRatio": 0.0229,
+              "meanDiff": 0.9,
+              "sampled": 60120,
+              "changed": 1374
+            },
+            {
+              "diffRatio": 0.016,
+              "meanDiff": 0.6,
+              "sampled": 60120,
+              "changed": 963
+            },
+            {
+              "diffRatio": 0.0159,
+              "meanDiff": 0.6,
+              "sampled": 60120,
+              "changed": 957
+            }
+          ],
+          "max": 0.0268,
+          "mean": 0.0204,
+          "threshold": 0.03216
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.1031,
+            "meanDiff": 9.3,
+            "sampled": 60120,
+            "changed": 6201
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "stateChanged": true,
+          "pictureChanged": true,
+          "stateBefore": {
+            "kind": "melonjs",
+            "screen": "menu",
+            "started": false,
+            "score": 0,
+            "steps": 0,
+            "bird": null
+          },
+          "stateAfter": {
+            "kind": "melonjs",
+            "screen": "play",
+            "started": false,
+            "score": 0,
+            "steps": 0,
+            "bird": {
+              "x": 60,
+              "y": 200,
+              "collided": false
+            }
+          }
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.1162,
+            "meanDiff": 8.9,
+            "sampled": 60120,
+            "changed": 6985
+          },
+          "samples": {
+            "count": 78,
+            "preCount": 55,
+            "postCount": 22,
+            "maxDrop": 64.6,
+            "preMaxDrop": 0,
+            "dropAt": {
+              "fromY": 197.8,
+              "toY": 133.2,
+              "atMs": 979
+            },
+            "collidedBeforeInput": false,
+            "first": [
+              {
+                "t": 919,
+                "y": 201,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 929,
+                "y": 201,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 947,
+                "y": 201.4,
+                "collided": false,
+                "screen": "play"
+              }
+            ],
+            "last": [
+              {
+                "t": 1246,
+                "y": 169,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 1262,
+                "y": 173.2,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 1279,
+                "y": 177.6,
+                "collided": false,
+                "screen": "play"
+              }
+            ]
+          },
+          "birdMovedUp": true,
+          "stateChanged": false,
+          "audioStarted": true,
+          "pictureChanged": true,
+          "readyForSecondInput": true,
+          "stateAfter": {
+            "kind": "melonjs",
+            "screen": "play",
+            "started": true,
+            "score": 0,
+            "steps": 0,
+            "bird": {
+              "x": 60,
+              "y": 177.6,
+              "collided": false
+            }
+          }
+        },
+        "resize": {
+          "viewport": {
+            "width": 1024,
+            "height": 700
+          },
+          "before": {
+            "innerWidth": 1440,
+            "innerHeight": 835,
+            "frameBox": {
+              "x": 0,
+              "y": 65,
+              "width": 1440,
+              "height": 835
+            },
+            "surface": {
+              "kind": "canvas",
+              "x": 94,
+              "y": 0,
+              "cssW": 1252,
+              "cssH": 835
+            },
+            "overflowX": 0,
+            "frameContentOverflowX": 0,
+            "frameContentOverflowY": 0
+          },
+          "after": {
+            "innerWidth": 1024,
+            "innerHeight": 635,
+            "frameBox": {
+              "x": 0,
+              "y": 65,
+              "width": 1024,
+              "height": 635
+            },
+            "surface": {
+              "kind": "canvas",
+              "x": 36,
+              "y": 0,
+              "cssW": 952,
+              "cssH": 635
+            },
+            "overflowX": 0,
+            "frameContentOverflowX": 0,
+            "frameContentOverflowY": 0
+          },
+          "launcher": {
+            "innerWidth": 1024,
+            "innerHeight": 700,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frameBoxChanged": true,
+          "frameBoxFits": true,
+          "viewportChanged": true,
+          "surfaceChanged": true,
+          "surfaceFits": true,
+          "stillRendered": true,
+          "picture": {
+            "width": 1024,
+            "height": 635,
+            "bytes": 10416,
+            "nonBlankRatio": 0.9838,
+            "colors": 72,
+            "mean": 161.5,
+            "stdDev": 52.9
+          }
+        },
+        "audio": {
+          "contexts": 1,
+          "running": 2,
+          "states": [
+            "running",
+            "running"
+          ],
+          "sourcesStarted": 4,
+          "mediaPlayCalls": 0,
+          "mediaPlayResolved": 0,
+          "mediaPlayRejected": 0,
+          "errors": [],
+          "frameErrors": []
+        },
+        "overflow": {
+          "baseLauncher": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "overflowX": 0
+          },
+          "launcher": {
+            "innerWidth": 1024,
+            "innerHeight": 700,
+            "scrollWidth": 1024,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frameBox": {
+            "x": 0,
+            "y": 65,
+            "width": 1024,
+            "height": 635
+          },
+          "frameBoxFits": true,
+          "surface": {
+            "kind": "canvas",
+            "x": 36,
+            "y": 0,
+            "cssW": 952,
+            "cssH": 635
+          },
+          "frameContent": {
+            "innerWidth": 1024,
+            "innerHeight": 635,
+            "scrollWidth": 1024,
+            "scrollHeight": 635,
+            "overflowX": 0,
+            "overflowY": 0
+          }
+        }
+      },
+      "inputs": {
+        "base": {
+          "trustedKeydowns": 0,
+          "trustedKeyups": 0,
+          "trustedPointers": 0,
+          "trustedTouches": 0,
+          "syntheticKeydowns": 0,
+          "syntheticPointers": 0,
+          "touchPointers": 0,
+          "pointerTypes": [],
+          "lastKeydown": null,
+          "lastPointer": null,
+          "audioSourcesStarted": 1,
+          "mediaPlayCalls": 0
+        },
+        "round1": {
+          "before": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 0,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
+            "pointerTypes": [],
+            "lastKeydown": null,
+            "lastPointer": null,
+            "audioSourcesStarted": 1,
+            "mediaPlayCalls": 0
+          },
+          "after": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 1,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
+            "pointerTypes": [
+              "mouse"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 2,
+            "mediaPlayCalls": 0
+          },
+          "delta": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 1,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "isTrusted": true
+            }
+          }
+        },
+        "round2": {
+          "before": {
+            "trustedKeydowns": 0,
+            "trustedPointers": 1,
+            "trustedKeys": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 2,
+            "mediaPlayCalls": 0
+          },
+          "after": {
+            "trustedKeydowns": 1,
+            "trustedKeyups": 1,
+            "trustedPointers": 1,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
+            "pointerTypes": [
+              "mouse"
+            ],
+            "lastKeydown": {
+              "code": "Space",
+              "key": " ",
+              "keyCode": 32,
+              "isTrusted": true
+            },
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 3,
+            "mediaPlayCalls": 0
+          },
+          "delta": {
+            "trustedKeydowns": 1,
+            "trustedKeyups": 1,
+            "trustedPointers": 0,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
+            "lastKeydown": {
+              "code": "Space",
+              "key": " ",
+              "keyCode": 32,
+              "isTrusted": true
+            },
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "isTrusted": true
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T08:12:52.502Z"
+        },
+        {
+          "step": "input-round-1",
+          "channel": "pointer(mouse)",
+          "detail": {
+            "point": {
+              "x": 720,
+              "y": 483,
+              "inner": {
+                "x": 720,
+                "y": 417.5,
+                "w": 1252,
+                "h": 835,
+                "kind": "canvas"
+              }
+            },
+            "pointer": "mouse",
+            "input": {
+              "trustedKeydowns": 0,
+              "trustedKeyups": 0,
+              "trustedPointers": 1,
+              "trustedTouches": 0,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 0,
+              "lastKeydown": null,
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "mouse",
+                "isTrusted": true
+              }
+            }
+          }
+        },
+        {
+          "step": "input-round-2",
+          "channel": "keyboard",
+          "detail": {
+            "readyForSecondInput": true,
+            "focusBeforeKey": true,
+            "deliveredBy": {
+              "trustedKeydowns": 1,
+              "trustedKeyups": 0,
+              "trustedPointers": 0,
+              "trustedTouches": 0,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 0,
+              "lastKeydown": {
+                "code": "Space",
+                "key": " ",
+                "keyCode": 32,
+                "isTrusted": true
+              },
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "mouse",
+                "isTrusted": true
+              }
+            },
+            "input": {
+              "trustedKeydowns": 1,
+              "trustedKeyups": 1,
+              "trustedPointers": 0,
+              "trustedTouches": 0,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 0,
+              "lastKeydown": {
+                "code": "Space",
+                "key": " ",
+                "keyCode": 32,
+                "isTrusted": true
+              },
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "mouse",
+                "isTrusted": true
+              }
+            },
+            "samples": {
+              "count": 78,
+              "preCount": 55,
+              "postCount": 22,
+              "maxDrop": 64.6,
+              "preMaxDrop": 0,
+              "dropAt": {
+                "fromY": 197.8,
+                "toY": 133.2,
+                "atMs": 979
+              },
+              "collidedBeforeInput": false,
+              "first": [
+                {
+                  "t": 919,
+                  "y": 201,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 929,
+                  "y": 201,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 947,
+                  "y": 201.4,
+                  "collided": false,
+                  "screen": "play"
+                }
+              ],
+              "last": [
+                {
+                  "t": 1246,
+                  "y": 169,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 1262,
+                  "y": 173.2,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 1279,
+                  "y": 177.6,
+                  "collided": false,
+                  "screen": "play"
+                }
+              ]
+            },
+            "after": {
+              "kind": "melonjs",
+              "screen": "play",
+              "started": true,
+              "score": 0,
+              "steps": 0,
+              "bird": {
+                "x": 60,
+                "y": 177.6,
+                "collided": false
+              }
+            },
+            "flap": {
+              "birdMovedUp": true,
+              "stateChanged": false,
+              "audioStarted": true,
+              "pictureChanged": true
+            }
+          }
+        }
+      ],
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 4,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T08:12:52.477Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://ellisonleao.github.io/clumsy-bird/",
+        "origin": "https://ellisonleao.github.io",
+        "errorPage": false
+      },
+      "resources": {
+        "requests": 172,
+        "failed": [],
+        "badResponses": [],
+        "gameOrigin": "https://ellisonleao.github.io",
+        "aborted": []
+      },
+      "errors": [],
+      "consoleLog": [
+        "[warning] Allow attribute will take precedence over 'allowfullscreen'. (http://127.0.0.1:4199/runtime-bridge/bridge.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)"
+      ],
+      "notes": [],
+      "evidence": [
+        "docs/phase8.2/real-game-validation/clumsy-bird/desktop-launcher.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/desktop-before-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/desktop-after-start-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/desktop-before-second-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/desktop-after-second-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/desktop-after-resize.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/desktop-exit-console-tv.png"
+      ],
+      "trace": "docs/phase8.2/traces/clumsy-bird-desktop.zip",
+      "duration_ms": 9738,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+            "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+            "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "PASS",
+          "checked": 16,
+          "matched": 16,
+          "mismatches": [],
+          "note": "Every manifest game matches the pinned Vault playable-games.json record."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 16,
+          "digests": {
+            "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+            "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T08:12:51.770Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8.2 Synthetic Gamepad (Standard Game",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": false,
+          "touchPoints": 0,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "PARTIAL",
+        "badge": "PARTIAL"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4199/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      },
+      "jsErrorList": [],
+      "assets": {
+        "brokenImages": [],
+        "assetFailures": []
+      }
+    },
+    "iphone15promax": {
+      "schema": "aigameria.phase8.2.real-game-validation/1",
+      "id": "clumsy-bird",
+      "title": "Clumsy Bird",
+      "runtimeId": "melonjs",
+      "role": "third-runtime",
+      "viewport": "iphone15promax",
+      "viewportName": "iPhone 15 Pro Max",
+      "viewportProfile": {
+        "width": 430,
+        "height": 932,
+        "deviceScaleFactor": 3,
+        "isMobile": true,
+        "hasTouch": true
+      },
+      "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+      "sourceRepository": "https://github.com/ellisonleao/clumsy-bird",
+      "license": "GPL-3.0",
+      "legalStatus": "OPEN_LICENSE",
+      "runtime": {
+        "id": "melonjs",
+        "requires": {
+          "iframe": true,
+          "canvas": true
+        },
+        "game_ids": [
+          "clumsy-bird"
+        ]
+      },
+      "status": "PASS",
+      "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
+      "checks": {
+        "load": true,
+        "scene_visible": true,
+        "game_start": true,
+        "input_effect": true,
+        "second_input_effect": true,
+        "progress_observed": true,
+        "touch_control": "PASS",
+        "keyboard_control": "NOT_APPLICABLE",
+        "resize": true,
+        "exit_to_console_tv": true,
+        "js_errors": true,
+        "failed_requests": true,
+        "assets": true,
+        "overflow": true,
+        "audio_expected": true,
+        "audio_observed": true,
+        "save_expected": false,
+        "save_persisted": null,
+        "bridge_intact": true,
+        "manifest": "PASS"
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 16,
+            "digests": {
+              "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+              "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+              "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+              "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "PASS",
+            "note": "Every manifest game matches the pinned Vault playable-games.json record.",
+            "mismatches": []
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "clumsy-bird",
+          "gameTitle": "Clumsy Bird",
+          "runtimeId": "melonjs",
+          "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+          "launchedAt": "2026-12-22T08:13:31.525Z",
+          "loadedAt": "2026-12-22T08:13:31.891Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "ArrowUp",
+              "start": "Space",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "ArrowUp",
+              "start": "Space",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "click/tap the canvas to flap",
+            "touch": "tap the canvas to flap",
+            "note": "Clumsy Bird reads Space and pointer/touch input."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T08:13:31.523Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "baseLauncher": {
+          "innerWidth": 430,
+          "innerHeight": 932,
+          "scrollWidth": 430,
+          "overflowX": 0
+        },
+        "picture": {
+          "width": 1290,
+          "height": 2292,
+          "bytes": 22677,
+          "nonBlankRatio": 0.9929,
+          "colors": 42,
+          "mean": 139.6,
+          "stdDev": 39
+        },
+        "base": {
+          "title": "Clumsy Bird",
+          "readyState": "complete",
+          "innerWidth": 430,
+          "innerHeight": 764,
+          "overflowX": 0,
+          "overflowY": 0,
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [
+            {
+              "w": 1290,
+              "h": 860,
+              "cssW": 430,
+              "cssH": 287,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "images": [],
+          "storageKeys": [],
+          "state": {
+            "kind": "melonjs",
+            "screen": "menu",
+            "started": false,
+            "score": 0,
+            "steps": 0,
+            "bird": null
+          },
+          "frameInstance": "mxyffv5j-e73agvk7",
+          "auditPresent": true
+        },
+        "motion": {
+          "frames": 49
+        },
+        "idle": {
+          "samples": [
+            {
+              "diffRatio": 0.034,
+              "meanDiff": 2.9,
+              "sampled": 60341,
+              "changed": 2051
+            },
+            {
+              "diffRatio": 0.0133,
+              "meanDiff": 0.5,
+              "sampled": 60341,
+              "changed": 803
+            },
+            {
+              "diffRatio": 0.0104,
+              "meanDiff": 0.4,
+              "sampled": 60341,
+              "changed": 627
+            },
+            {
+              "diffRatio": 0.0134,
+              "meanDiff": 0.5,
+              "sampled": 60341,
+              "changed": 809
+            }
+          ],
+          "max": 0.034,
+          "mean": 0.0178,
+          "threshold": 0.0408
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0388,
+            "meanDiff": 3.1,
+            "sampled": 60341,
+            "changed": 2342
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "stateChanged": true,
+          "pictureChanged": false,
+          "stateBefore": {
+            "kind": "melonjs",
+            "screen": "menu",
+            "started": false,
+            "score": 0,
+            "steps": 0,
+            "bird": null
+          },
+          "stateAfter": {
+            "kind": "melonjs",
+            "screen": "play",
+            "started": false,
+            "score": 0,
+            "steps": 0,
+            "bird": {
+              "x": 60,
+              "y": 200,
+              "collided": false
+            }
+          }
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0489,
+            "meanDiff": 4,
+            "sampled": 60341,
+            "changed": 2953
+          },
+          "samples": {
+            "count": 76,
+            "preCount": 54,
+            "postCount": 21,
+            "maxDrop": 64.6,
+            "preMaxDrop": 0,
+            "dropAt": {
+              "fromY": 197.7,
+              "toY": 133.1,
+              "atMs": 952
+            },
+            "collidedBeforeInput": false,
+            "first": [
+              {
+                "t": 886,
+                "y": 201,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 902,
+                "y": 201,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 920,
+                "y": 201.4,
+                "collided": false,
+                "screen": "play"
+              }
+            ],
+            "last": [
+              {
+                "t": 1202,
+                "y": 165,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 1219,
+                "y": 169,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 1235,
+                "y": 173.2,
+                "collided": false,
+                "screen": "play"
+              }
+            ]
+          },
+          "birdMovedUp": true,
+          "stateChanged": false,
+          "audioStarted": true,
+          "pictureChanged": true,
+          "readyForSecondInput": true,
+          "stateAfter": {
+            "kind": "melonjs",
+            "screen": "play",
+            "started": true,
+            "score": 0,
+            "steps": 0,
+            "bird": {
+              "x": 60,
+              "y": 173.2,
+              "collided": false
+            }
+          }
+        },
+        "resize": {
+          "viewport": {
+            "width": 932,
+            "height": 430
+          },
+          "before": {
+            "innerWidth": 430,
+            "innerHeight": 764,
+            "frameBox": {
+              "x": 0,
+              "y": 168.1875,
+              "width": 430,
+              "height": 763.8125
+            },
+            "surface": {
+              "kind": "canvas",
+              "x": 0,
+              "y": 0,
+              "cssW": 430,
+              "cssH": 287
+            },
+            "overflowX": 0,
+            "frameContentOverflowX": 0,
+            "frameContentOverflowY": 0
+          },
+          "after": {
+            "innerWidth": 932,
+            "innerHeight": 365,
+            "frameBox": {
+              "x": 0,
+              "y": 65,
+              "width": 932,
+              "height": 365
+            },
+            "surface": {
+              "kind": "canvas",
+              "x": 192,
+              "y": 0,
+              "cssW": 547,
+              "cssH": 365
+            },
+            "overflowX": 0,
+            "frameContentOverflowX": 0,
+            "frameContentOverflowY": 0
+          },
+          "launcher": {
+            "innerWidth": 932,
+            "innerHeight": 430,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frameBoxChanged": true,
+          "frameBoxFits": true,
+          "viewportChanged": true,
+          "surfaceChanged": true,
+          "surfaceFits": true,
+          "stillRendered": true,
+          "picture": {
+            "width": 2796,
+            "height": 1095,
+            "bytes": 20657,
+            "nonBlankRatio": 0.9899,
+            "colors": 70,
+            "mean": 148.8,
+            "stdDev": 46.8
+          }
+        },
+        "audio": {
+          "contexts": 1,
+          "running": 2,
+          "states": [
+            "running",
+            "running"
+          ],
+          "sourcesStarted": 8,
+          "mediaPlayCalls": 0,
+          "mediaPlayResolved": 0,
+          "mediaPlayRejected": 0,
+          "errors": [],
+          "frameErrors": []
+        },
+        "overflow": {
+          "baseLauncher": {
+            "innerWidth": 430,
+            "innerHeight": 932,
+            "scrollWidth": 430,
+            "overflowX": 0
+          },
+          "launcher": {
+            "innerWidth": 932,
+            "innerHeight": 430,
+            "scrollWidth": 932,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frameBox": {
+            "x": 0,
+            "y": 65,
+            "width": 932,
+            "height": 365
+          },
+          "frameBoxFits": true,
+          "surface": {
+            "kind": "canvas",
+            "x": 192,
+            "y": 0,
+            "cssW": 547,
+            "cssH": 365
+          },
+          "frameContent": {
+            "innerWidth": 932,
+            "innerHeight": 365,
+            "scrollWidth": 932,
+            "scrollHeight": 365,
+            "overflowX": 0,
+            "overflowY": 0
+          }
+        }
+      },
+      "inputs": {
+        "base": {
+          "trustedKeydowns": 0,
+          "trustedKeyups": 0,
+          "trustedPointers": 0,
+          "trustedTouches": 0,
+          "syntheticKeydowns": 0,
+          "syntheticPointers": 0,
+          "touchPointers": 0,
+          "pointerTypes": [],
+          "lastKeydown": null,
+          "lastPointer": null,
+          "audioSourcesStarted": 1,
+          "mediaPlayCalls": 0
+        },
+        "round1": {
+          "before": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 0,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
+            "pointerTypes": [],
+            "lastKeydown": null,
+            "lastPointer": null,
+            "audioSourcesStarted": 1,
+            "mediaPlayCalls": 0
+          },
+          "after": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 1,
+            "trustedTouches": 1,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 1,
+            "pointerTypes": [
+              "touch"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 6,
+            "mediaPlayCalls": 0
+          },
+          "delta": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 1,
+            "trustedTouches": 1,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 1,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            }
+          }
+        },
+        "round2": {
+          "before": {
+            "trustedKeydowns": 0,
+            "trustedPointers": 1,
+            "trustedKeys": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 6,
+            "mediaPlayCalls": 0
+          },
+          "after": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 2,
+            "trustedTouches": 2,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 2,
+            "pointerTypes": [
+              "touch"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 7,
+            "mediaPlayCalls": 0
+          },
+          "delta": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 1,
+            "trustedTouches": 2,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 2,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T08:13:31.531Z"
+        },
+        {
+          "step": "input-round-1",
+          "channel": "pointer(touch)",
+          "detail": {
+            "point": {
+              "x": 215,
+              "y": 312,
+              "inner": {
+                "x": 215,
+                "y": 143.328125,
+                "w": 430,
+                "h": 287,
+                "kind": "canvas"
+              }
+            },
+            "pointer": "touch",
+            "input": {
+              "trustedKeydowns": 0,
+              "trustedKeyups": 0,
+              "trustedPointers": 1,
+              "trustedTouches": 1,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 1,
+              "lastKeydown": null,
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "touch",
+                "isTrusted": true
+              }
+            }
+          }
+        },
+        {
+          "step": "input-round-2",
+          "channel": "touch",
+          "detail": {
+            "readyForSecondInput": true,
+            "deliveredBy": {
+              "trustedKeydowns": 0,
+              "trustedKeyups": 0,
+              "trustedPointers": 1,
+              "trustedTouches": 0,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 0,
+              "lastKeydown": null,
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "touch",
+                "isTrusted": true
+              }
+            },
+            "input": {
+              "trustedKeydowns": 0,
+              "trustedKeyups": 0,
+              "trustedPointers": 1,
+              "trustedTouches": 2,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 2,
+              "lastKeydown": null,
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "touch",
+                "isTrusted": true
+              }
+            },
+            "samples": {
+              "count": 76,
+              "preCount": 54,
+              "postCount": 21,
+              "maxDrop": 64.6,
+              "preMaxDrop": 0,
+              "dropAt": {
+                "fromY": 197.7,
+                "toY": 133.1,
+                "atMs": 952
+              },
+              "collidedBeforeInput": false,
+              "first": [
+                {
+                  "t": 886,
+                  "y": 201,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 902,
+                  "y": 201,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 920,
+                  "y": 201.4,
+                  "collided": false,
+                  "screen": "play"
+                }
+              ],
+              "last": [
+                {
+                  "t": 1202,
+                  "y": 165,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 1219,
+                  "y": 169,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 1235,
+                  "y": 173.2,
+                  "collided": false,
+                  "screen": "play"
+                }
+              ]
+            },
+            "after": {
+              "kind": "melonjs",
+              "screen": "play",
+              "started": true,
+              "score": 0,
+              "steps": 0,
+              "bird": {
+                "x": 60,
+                "y": 173.2,
+                "collided": false
+              }
+            },
+            "flap": {
+              "birdMovedUp": true,
+              "stateChanged": false,
+              "audioStarted": true,
+              "pictureChanged": true
+            }
+          }
+        }
+      ],
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 8,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T08:13:31.523Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://ellisonleao.github.io/clumsy-bird/",
+        "origin": "https://ellisonleao.github.io",
+        "errorPage": false
+      },
+      "resources": {
+        "requests": 172,
+        "failed": [],
+        "badResponses": [],
+        "gameOrigin": "https://ellisonleao.github.io",
+        "aborted": []
+      },
+      "errors": [],
+      "consoleLog": [
+        "[warning] Allow attribute will take precedence over 'allowfullscreen'. (http://127.0.0.1:4199/runtime-bridge/bridge.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)"
+      ],
+      "notes": [],
+      "evidence": [
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphone15promax-launcher.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphone15promax-before-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphone15promax-after-start-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphone15promax-before-second-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphone15promax-after-second-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphone15promax-after-resize.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphone15promax-exit-console-tv.png"
+      ],
+      "trace": "docs/phase8.2/traces/clumsy-bird-iphone15promax.zip",
+      "duration_ms": 9694,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+            "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+            "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "PASS",
+          "checked": 16,
+          "matched": 16,
+          "mismatches": [],
+          "note": "Every manifest game matches the pinned Vault playable-games.json record."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 16,
+          "digests": {
+            "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+            "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T08:13:30.922Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8.2 Synthetic Gamepad (Standard Game",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": true,
+          "touchPoints": 1,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 430,
+            "height": 932
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "PARTIAL",
+        "badge": "PARTIAL"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4199/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      },
+      "jsErrorList": [],
+      "assets": {
+        "brokenImages": [],
+        "assetFailures": []
+      }
+    },
+    "iphonese": {
+      "schema": "aigameria.phase8.2.real-game-validation/1",
+      "id": "clumsy-bird",
+      "title": "Clumsy Bird",
+      "runtimeId": "melonjs",
+      "role": "third-runtime",
+      "viewport": "iphonese",
+      "viewportName": "iPhone SE (2nd/3rd generation)",
+      "viewportProfile": {
+        "width": 375,
+        "height": 667,
+        "deviceScaleFactor": 2,
+        "isMobile": true,
+        "hasTouch": true
+      },
+      "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+      "sourceRepository": "https://github.com/ellisonleao/clumsy-bird",
+      "license": "GPL-3.0",
+      "legalStatus": "OPEN_LICENSE",
+      "runtime": {
+        "id": "melonjs",
+        "requires": {
+          "iframe": true,
+          "canvas": true
+        },
+        "game_ids": [
+          "clumsy-bird"
+        ]
+      },
+      "status": "PASS",
+      "reason": "measured on this viewport: the game loaded, started from real input, a second real input had its own effect, the controls, resize and exit worked, and no error, failed request, missing asset or overflow was seen",
+      "checks": {
+        "load": true,
+        "scene_visible": true,
+        "game_start": true,
+        "input_effect": true,
+        "second_input_effect": true,
+        "progress_observed": true,
+        "touch_control": "PASS",
+        "keyboard_control": "NOT_APPLICABLE",
+        "resize": true,
+        "exit_to_console_tv": true,
+        "js_errors": true,
+        "failed_requests": true,
+        "assets": true,
+        "overflow": true,
+        "audio_expected": true,
+        "audio_observed": true,
+        "save_expected": false,
+        "save_persisted": null,
+        "bridge_intact": true,
+        "manifest": "PASS"
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 16,
+            "digests": {
+              "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+              "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+              "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+              "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "PASS",
+            "note": "Every manifest game matches the pinned Vault playable-games.json record.",
+            "mismatches": []
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "clumsy-bird",
+          "gameTitle": "Clumsy Bird",
+          "runtimeId": "melonjs",
+          "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+          "launchedAt": "2026-12-22T08:14:13.223Z",
+          "loadedAt": "2026-12-22T08:14:13.765Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "ArrowUp",
+              "start": "Space",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "ArrowUp",
+              "start": "Space",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "click/tap the canvas to flap",
+            "touch": "tap the canvas to flap",
+            "note": "Clumsy Bird reads Space and pointer/touch input."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T08:14:13.221Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "baseLauncher": {
+          "innerWidth": 375,
+          "innerHeight": 667,
+          "scrollWidth": 375,
+          "overflowX": 0
+        },
+        "picture": {
+          "width": 750,
+          "height": 998,
+          "bytes": 11627,
+          "nonBlankRatio": 0.9893,
+          "colors": 41,
+          "mean": 144.8,
+          "stdDev": 44.2
+        },
+        "base": {
+          "title": "Clumsy Bird",
+          "readyState": "complete",
+          "innerWidth": 375,
+          "innerHeight": 499,
+          "overflowX": 0,
+          "overflowY": 0,
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [
+            {
+              "w": 750,
+              "h": 500,
+              "cssW": 375,
+              "cssH": 250,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "images": [],
+          "storageKeys": [],
+          "state": {
+            "kind": "melonjs",
+            "screen": "menu",
+            "started": false,
+            "score": 0,
+            "steps": 0,
+            "bird": null
+          },
+          "frameInstance": "mxyfgrbh-4c9hx6pa",
+          "auditPresent": true
+        },
+        "motion": {
+          "frames": 49
+        },
+        "idle": {
+          "samples": [
+            {
+              "diffRatio": 0.0161,
+              "meanDiff": 1.2,
+              "sampled": 62375,
+              "changed": 1003
+            },
+            {
+              "diffRatio": 0.0053,
+              "meanDiff": 0.2,
+              "sampled": 62375,
+              "changed": 328
+            },
+            {
+              "diffRatio": 0.005,
+              "meanDiff": 0.2,
+              "sampled": 62375,
+              "changed": 309
+            },
+            {
+              "diffRatio": 0.0013,
+              "meanDiff": 0.1,
+              "sampled": 62375,
+              "changed": 81
+            }
+          ],
+          "max": 0.0161,
+          "mean": 0.0069,
+          "threshold": 0.01932
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0418,
+            "meanDiff": 3.7,
+            "sampled": 62375,
+            "changed": 2607
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "stateChanged": true,
+          "pictureChanged": true,
+          "stateBefore": {
+            "kind": "melonjs",
+            "screen": "menu",
+            "started": false,
+            "score": 0,
+            "steps": 0,
+            "bird": null
+          },
+          "stateAfter": {
+            "kind": "melonjs",
+            "screen": "play",
+            "started": false,
+            "score": 0,
+            "steps": 0,
+            "bird": {
+              "x": 60,
+              "y": 200,
+              "collided": false
+            }
+          }
+        },
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0747,
+            "meanDiff": 6.5,
+            "sampled": 62375,
+            "changed": 4661
+          },
+          "samples": {
+            "count": 84,
+            "preCount": 62,
+            "postCount": 21,
+            "maxDrop": 64.6,
+            "preMaxDrop": 0,
+            "dropAt": {
+              "fromY": 197.6,
+              "toY": 133,
+              "atMs": 1085
+            },
+            "collidedBeforeInput": false,
+            "first": [
+              {
+                "t": 1019,
+                "y": 201,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 1036,
+                "y": 201,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 1053,
+                "y": 201.4,
+                "collided": false,
+                "screen": "play"
+              }
+            ],
+            "last": [
+              {
+                "t": 1335,
+                "y": 165,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 1352,
+                "y": 169,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 1369,
+                "y": 173.2,
+                "collided": false,
+                "screen": "play"
+              }
+            ]
+          },
+          "birdMovedUp": true,
+          "stateChanged": false,
+          "audioStarted": true,
+          "pictureChanged": true,
+          "readyForSecondInput": true,
+          "stateAfter": {
+            "kind": "melonjs",
+            "screen": "play",
+            "started": true,
+            "score": 0,
+            "steps": 0,
+            "bird": {
+              "x": 60,
+              "y": 173.2,
+              "collided": false
+            }
+          }
+        },
+        "resize": {
+          "viewport": {
+            "width": 667,
+            "height": 375
+          },
+          "before": {
+            "innerWidth": 375,
+            "innerHeight": 499,
+            "frameBox": {
+              "x": 0,
+              "y": 168.1875,
+              "width": 375,
+              "height": 498.8125
+            },
+            "surface": {
+              "kind": "canvas",
+              "x": 0,
+              "y": 0,
+              "cssW": 375,
+              "cssH": 250
+            },
+            "overflowX": 0,
+            "frameContentOverflowX": 0,
+            "frameContentOverflowY": 0
+          },
+          "after": {
+            "innerWidth": 667,
+            "innerHeight": 263,
+            "frameBox": {
+              "x": 0,
+              "y": 112.1875,
+              "width": 667,
+              "height": 262.8125
+            },
+            "surface": {
+              "kind": "canvas",
+              "x": 136,
+              "y": 0,
+              "cssW": 395,
+              "cssH": 263
+            },
+            "overflowX": 0,
+            "frameContentOverflowX": 0,
+            "frameContentOverflowY": 0
+          },
+          "launcher": {
+            "innerWidth": 667,
+            "innerHeight": 375,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frameBoxChanged": true,
+          "frameBoxFits": true,
+          "viewportChanged": true,
+          "surfaceChanged": true,
+          "surfaceFits": true,
+          "stillRendered": true,
+          "picture": {
+            "width": 1334,
+            "height": 526,
+            "bytes": 9111,
+            "nonBlankRatio": 0.9914,
+            "colors": 70,
+            "mean": 150.8,
+            "stdDev": 47.3
+          }
+        },
+        "audio": {
+          "contexts": 1,
+          "running": 2,
+          "states": [
+            "running",
+            "running"
+          ],
+          "sourcesStarted": 8,
+          "mediaPlayCalls": 0,
+          "mediaPlayResolved": 0,
+          "mediaPlayRejected": 0,
+          "errors": [],
+          "frameErrors": []
+        },
+        "overflow": {
+          "baseLauncher": {
+            "innerWidth": 375,
+            "innerHeight": 667,
+            "scrollWidth": 375,
+            "overflowX": 0
+          },
+          "launcher": {
+            "innerWidth": 667,
+            "innerHeight": 375,
+            "scrollWidth": 667,
+            "overflowX": 0,
+            "exitVisible": true
+          },
+          "frameBox": {
+            "x": 0,
+            "y": 112.1875,
+            "width": 667,
+            "height": 262.8125
+          },
+          "frameBoxFits": true,
+          "surface": {
+            "kind": "canvas",
+            "x": 136,
+            "y": 0,
+            "cssW": 395,
+            "cssH": 263
+          },
+          "frameContent": {
+            "innerWidth": 667,
+            "innerHeight": 263,
+            "scrollWidth": 667,
+            "scrollHeight": 263,
+            "overflowX": 0,
+            "overflowY": 0
+          }
+        }
+      },
+      "inputs": {
+        "base": {
+          "trustedKeydowns": 0,
+          "trustedKeyups": 0,
+          "trustedPointers": 0,
+          "trustedTouches": 0,
+          "syntheticKeydowns": 0,
+          "syntheticPointers": 0,
+          "touchPointers": 0,
+          "pointerTypes": [],
+          "lastKeydown": null,
+          "lastPointer": null,
+          "audioSourcesStarted": 1,
+          "mediaPlayCalls": 0
+        },
+        "round1": {
+          "before": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 0,
+            "trustedTouches": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 0,
+            "pointerTypes": [],
+            "lastKeydown": null,
+            "lastPointer": null,
+            "audioSourcesStarted": 1,
+            "mediaPlayCalls": 0
+          },
+          "after": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 1,
+            "trustedTouches": 1,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 1,
+            "pointerTypes": [
+              "touch"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 6,
+            "mediaPlayCalls": 0
+          },
+          "delta": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 1,
+            "trustedTouches": 1,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 1,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            }
+          }
+        },
+        "round2": {
+          "before": {
+            "trustedKeydowns": 0,
+            "trustedPointers": 1,
+            "trustedKeys": 0,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 6,
+            "mediaPlayCalls": 0
+          },
+          "after": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 2,
+            "trustedTouches": 2,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 2,
+            "pointerTypes": [
+              "touch"
+            ],
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            },
+            "audioSourcesStarted": 7,
+            "mediaPlayCalls": 0
+          },
+          "delta": {
+            "trustedKeydowns": 0,
+            "trustedKeyups": 0,
+            "trustedPointers": 1,
+            "trustedTouches": 2,
+            "syntheticKeydowns": 0,
+            "syntheticPointers": 0,
+            "touchPointers": 2,
+            "lastKeydown": null,
+            "lastPointer": {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "isTrusted": true
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T08:14:13.228Z"
+        },
+        {
+          "step": "input-round-1",
+          "channel": "pointer(touch)",
+          "detail": {
+            "point": {
+              "x": 188,
+              "y": 293,
+              "inner": {
+                "x": 187.5,
+                "y": 125,
+                "w": 375,
+                "h": 250,
+                "kind": "canvas"
+              }
+            },
+            "pointer": "touch",
+            "input": {
+              "trustedKeydowns": 0,
+              "trustedKeyups": 0,
+              "trustedPointers": 1,
+              "trustedTouches": 1,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 1,
+              "lastKeydown": null,
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "touch",
+                "isTrusted": true
+              }
+            }
+          }
+        },
+        {
+          "step": "input-round-2",
+          "channel": "touch",
+          "detail": {
+            "readyForSecondInput": true,
+            "deliveredBy": {
+              "trustedKeydowns": 0,
+              "trustedKeyups": 0,
+              "trustedPointers": 1,
+              "trustedTouches": 0,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 0,
+              "lastKeydown": null,
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "touch",
+                "isTrusted": true
+              }
+            },
+            "input": {
+              "trustedKeydowns": 0,
+              "trustedKeyups": 0,
+              "trustedPointers": 1,
+              "trustedTouches": 2,
+              "syntheticKeydowns": 0,
+              "syntheticPointers": 0,
+              "touchPointers": 2,
+              "lastKeydown": null,
+              "lastPointer": {
+                "type": "pointerup",
+                "pointerType": "touch",
+                "isTrusted": true
+              }
+            },
+            "samples": {
+              "count": 84,
+              "preCount": 62,
+              "postCount": 21,
+              "maxDrop": 64.6,
+              "preMaxDrop": 0,
+              "dropAt": {
+                "fromY": 197.6,
+                "toY": 133,
+                "atMs": 1085
+              },
+              "collidedBeforeInput": false,
+              "first": [
+                {
+                  "t": 1019,
+                  "y": 201,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 1036,
+                  "y": 201,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 1053,
+                  "y": 201.4,
+                  "collided": false,
+                  "screen": "play"
+                }
+              ],
+              "last": [
+                {
+                  "t": 1335,
+                  "y": 165,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 1352,
+                  "y": 169,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 1369,
+                  "y": 173.2,
+                  "collided": false,
+                  "screen": "play"
+                }
+              ]
+            },
+            "after": {
+              "kind": "melonjs",
+              "screen": "play",
+              "started": true,
+              "score": 0,
+              "steps": 0,
+              "bird": {
+                "x": 60,
+                "y": 173.2,
+                "collided": false
+              }
+            },
+            "flap": {
+              "birdMovedUp": true,
+              "stateChanged": false,
+              "audioStarted": true,
+              "pictureChanged": true
+            }
+          }
+        }
+      ],
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 8,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T08:14:13.221Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://ellisonleao.github.io/clumsy-bird/",
+        "origin": "https://ellisonleao.github.io",
+        "errorPage": false
+      },
+      "resources": {
+        "requests": 172,
+        "failed": [],
+        "badResponses": [],
+        "gameOrigin": "https://ellisonleao.github.io",
+        "aborted": []
+      },
+      "errors": [],
+      "consoleLog": [
+        "[warning] Allow attribute will take precedence over 'allowfullscreen'. (http://127.0.0.1:4199/runtime-bridge/bridge.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)"
+      ],
+      "notes": [],
+      "evidence": [
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphonese-launcher.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphonese-before-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphonese-after-start-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphonese-before-second-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphonese-after-second-input.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphonese-after-resize.png",
+        "docs/phase8.2/real-game-validation/clumsy-bird/iphonese-exit-console-tv.png"
+      ],
+      "trace": "docs/phase8.2/traces/clumsy-bird-iphonese.zip",
+      "duration_ms": 8760,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+            "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+            "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "PASS",
+          "checked": 16,
+          "matched": 16,
+          "mismatches": [],
+          "note": "Every manifest game matches the pinned Vault playable-games.json record."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 16,
+          "digests": {
+            "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
+            "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T08:14:12.891Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8.2 Synthetic Gamepad (Standard Game",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": true,
+          "touchPoints": 1,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 375,
+            "height": 667
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "PARTIAL",
+        "badge": "PARTIAL"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4199/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      },
+      "jsErrorList": [],
+      "assets": {
+        "brokenImages": [],
+        "assetFailures": []
+      }
+    }
+  }
+}

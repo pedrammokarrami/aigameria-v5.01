@@ -40,6 +40,7 @@ export function createBridge({ root, onExit, audio } = {}) {
   let iframe = null;
   let slowTimer = 0;
   let shell = null;
+  let stageHost = null;
   let poller = null;
   let cleanupListeners = [];
 
@@ -104,7 +105,11 @@ export function createBridge({ root, onExit, audio } = {}) {
       markLoaded();
     });
     iframe = frame;
-    host.appendChild(frame);
+    // The frame is created inside the stage from the start. Moving an iframe
+    // to another parent re-creates its browsing context and reloads the game;
+    // Phase 8.2 measured that extra, aborted request to the game's document.
+    const target = stageHost || host;
+    target.insertBefore(frame, target.firstChild);
     slowTimer = setTimeout(() => {
       if (state.phase !== 'loading' || iframe !== frame) return;
       state.slow = true;
@@ -165,6 +170,7 @@ export function createBridge({ root, onExit, audio } = {}) {
     loading.appendChild(el('p', 'rt-note', 'Opening the hosted game page…'));
     stage.appendChild(loading);
     shell.appendChild(stage);
+    stageHost = stage;
 
     host.appendChild(shell);
   }
@@ -336,6 +342,7 @@ export function createBridge({ root, onExit, audio } = {}) {
     cleanupListeners = [];
     if (shell && shell.parentNode) shell.parentNode.removeChild(shell);
     shell = null;
+    stageHost = null;
     state.phase = 'idle';
   }
 

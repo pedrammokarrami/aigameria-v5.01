@@ -1,0 +1,543 @@
+{
+  "schema": "aigameria.phase8.2.game-catalog/1",
+  "generated_at": "2026-12-22T08:17:57.143Z",
+  "target_runtime": "melonjs",
+  "note": "Existing melonJS games found on GitHub on 2026-12-21 (GitHub search API: topic:melonjs, 36 repositories). Repository data (licence, pages, size, latest commit, default branch) was read from the GitHub API per entry on 2026-12-21; where the API rate limit stopped the call, the entry says so. Only Clumsy Bird is connected to the Universal Runtime Bridge; it is already in the pinned Universal Gaming Source Vault record. No other game here is bundled, copied or distributed by AIGAMERIA, and a game whose licence is unclear is kept out of public distribution. `connected` never means playable: `measured` is filled by scripts/phase8.2-report.mjs only from docs/phase8.2/real-game-validation/audit.json.",
+  "runtime": {
+    "id": "melonjs",
+    "name": "melonJS",
+    "engine": "melonJS HTML5 game engine (2D Canvas/WebGL, WebAudio)",
+    "repository": "https://github.com/melonjs/melonJS",
+    "license": "MIT",
+    "compatibility": "Modern browsers with Canvas or WebGL and WebAudio; older melonJS 1.x games run in current Chromium.",
+    "mobile_support": "Touch and pointer events where the game binds them; checked per game.",
+    "desktop_support": "Keyboard, mouse and pointer events; checked per game.",
+    "audio": "WebAudio/HTMLAudio through the game's own engine (Clumsy Bird vendors howler.js MIT inside js/melonJS-min.js).",
+    "save": "The game's own localStorage or engine save; no runtime save-state API.",
+    "iframe": "A melonJS game is a plain HTML5 page and runs in a frame when its host does not forbid framing.",
+    "hosting": "Each game's own hosted page (GitHub Pages or a project site); nothing is copied into this archive."
+  },
+  "games": [
+    {
+      "id": "clumsy-bird",
+      "name": "Clumsy Bird",
+      "original_repository": "https://github.com/ellisonleao/clumsy-bird",
+      "version_commit_used": "fae3d487d5 (2017-06-16, master; GitHub API archived=true)",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "Canvas",
+        "MelonJS",
+        "howler.js"
+      ],
+      "build_method": "Already built in the repository: js/melonJS-min.js (engine + howler) and build/clumsy-min.js (game); no build step needed (Gruntfile exists).",
+      "local_run_method": "Serve index.html, index.css, js/, build/ and data/ with any static server; the published GitHub Pages build is linked directly.",
+      "hosted_url": "https://ellisonleao.github.io/clumsy-bird/",
+      "license": "GPL-3.0",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "None beyond the game's own data/img, data/sfx, data/bgm and data/css folders loaded from its own origin (12 images, 4 mp3 files, one woff font, two scripts, one stylesheet).",
+      "asset_rights_note": "A MelonJS Flappy Bird-style clone, not the original Flappy Bird; the Vault notes no original Flappy Bird assets are copied. Its own art and audio are part of the GPL-3.0 repository.",
+      "controls": [
+        "Space (flap)",
+        "Left mouse click / touch (flap)",
+        "M (mute)",
+        "Enter (menu)"
+      ],
+      "mobile_status": "Declares touch and pointer support; the title screen says 'Tap to Start' on touch devices. Measured in Phase 8.2 on the iPhone 15 Pro Max and iPhone SE emulated profiles.",
+      "desktop_status": "Measured in Phase 8.2 on Desktop Chromium 1440x900; the title screen says 'Press Space or click left mouse button to start'.",
+      "build_size": "Repository 4475 KB (GitHub API); theme.mp3 is 1.4 MB; the page loads about 20 requests.",
+      "likely_issues": [
+        "The repository is archived and hosted only on GitHub Pages; if that page stops being served the game cannot be played without copying its files.",
+        "An old melonJS 1.x game: its keyboard and pointer listeners live on the frame's window and canvas.",
+        "No pause support in the cross-origin frame."
+      ],
+      "iframe_supported": "Yes: GitHub Pages serves it framed; Phase 8 and Phase 8.2 loaded it inside the bridge frame.",
+      "connected": true,
+      "connected_note": "In apps/web/runtime-bridge/games.json and the pinned Vault record; the only connected game in this catalog.",
+      "measured": {
+        "status": "PASS",
+        "passedProfiles": [
+          "desktop",
+          "iphone15promax",
+          "iphonese"
+        ],
+        "tested": true,
+        "source": "docs/phase8.2/real-game-validation/audit.json"
+      }
+    },
+    {
+      "id": "bounce-tales",
+      "name": "Bounce Tales (Nokia game clone)",
+      "original_repository": "https://github.com/abdellatifAhammad/bounce_tales",
+      "version_commit_used": "f0ac54dfca (2023-10-19, main)",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "Vite"
+      ],
+      "build_method": "Vite project (index.html, src/, vite.config.js): `npm install` then `npm run build`; the repository publishes its built site on GitHub Pages.",
+      "local_run_method": "`npm install` then `npm run dev` (Vite dev server) or serve the built output.",
+      "hosted_url": "https://abdellatifahammad.github.io/bounce_tales/",
+      "license": "MIT",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Its own public/ and src/ assets; no external ROM or BIOS.",
+      "controls": [
+        "Keyboard (arrow keys); mobile support not established in this research"
+      ],
+      "mobile_status": "Not established in this research (no live touch probe).",
+      "desktop_status": "Hosted GitHub Pages build listed by the repository homepage; not measured in Phase 8.2.",
+      "build_size": "Repository 15449 KB (GitHub API).",
+      "likely_issues": [
+        "A clone of a Nokia game: the Nokia name and Bounce Tales art remain Nokia's and are not relicensed by the MIT repository licence.",
+        "A Vite build is needed locally; the GitHub Pages build is prebuilt."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "bawo-zone",
+      "name": "Bawo (Malawi mancala)",
+      "original_repository": "https://github.com/fumba/bawo.zone",
+      "version_commit_used": "ac422ae8ee (2022-08-13, main)",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "TypeScript",
+        "Yarn",
+        "melonJS"
+      ],
+      "build_method": "Yarn project with build/, website/ and src/: `yarn install` then `yarn build`.",
+      "local_run_method": "`yarn install` then `yarn start` (or serve the built site); online play may need a server.",
+      "hosted_url": "http://bawo.zone/",
+      "license": "Apache-2.0",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Its own resources/ folder; no ROM or BIOS.",
+      "controls": [
+        "Keyboard and mouse (board game); touch not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "The hosted site is plain http://; embedded in an https page it would be mixed content. Not measured in Phase 8.2.",
+      "build_size": "Repository 9907 KB (GitHub API).",
+      "likely_issues": [
+        "Hosted at http://bawo.zone/, not https, so a frame inside an https page needs mixed content to be allowed.",
+        "A multiplayer game may depend on a server."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "spaceinvader",
+      "name": "Space Invaders-like space shooter",
+      "original_repository": "https://github.com/FranciscoKnebel/spaceinvader",
+      "version_commit_used": "f7510fe610 (2018-03-17, master)",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "Canvas",
+        "Grunt"
+      ],
+      "build_method": "Grunt project with index.html, lib/, sprites/ and docs/; GitHub Pages serves docs/; rebuild with `npm install` then `grunt`.",
+      "local_run_method": "Serve the repository root or docs/ with any static server.",
+      "hosted_url": "https://franciscoknebel.github.io/spaceinvader/",
+      "license": "MIT",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Its own sprites/, fonts.css and data/; README and CREDITS.md list the sources.",
+      "controls": [
+        "Keyboard; touch not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "Hosted GitHub Pages build listed; not measured in Phase 8.2.",
+      "build_size": "Repository 44269 KB (GitHub API), the largest in this catalog; the hosted page's own weight was not measured.",
+      "likely_issues": [
+        "CREDITS.md lists third-party sources for some art/music; the repository MIT licence covers its code.",
+        "The repository is archived (GitHub API archived=true)."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "platformer-example",
+      "name": "Platformer example",
+      "original_repository": "https://github.com/FranciscoKnebel/platformerExample",
+      "version_commit_used": "849feace09 (2017-04-22, master)",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "Canvas",
+        "Grunt"
+      ],
+      "build_method": "Grunt project with index.html, lib/ and a prebuilt docs/ folder.",
+      "local_run_method": "Serve the repository root or docs/ with any static server.",
+      "hosted_url": "https://franciscoknebel.github.io/platformerExample",
+      "license": "MIT",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Its own data/ and icons/; no ROM or BIOS.",
+      "controls": [
+        "Keyboard; touch not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "Hosted GitHub Pages build listed; not measured in Phase 8.2.",
+      "build_size": "Repository 5683 KB (GitHub API).",
+      "likely_issues": [
+        "The repository is archived (GitHub API) and described as an example: a small platformer, not a full game."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "mario-2d-jumps-box2dwasm-melonjs",
+      "name": "Mario 2D jumps (box2dwasm + melonJS)",
+      "original_repository": "https://github.com/obiot/mario-2d-jumps-box2dwasm-melonjs",
+      "version_commit_used": "9d94bf9a65 (2023-08-03, main)",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "WebAssembly",
+        "box2dwasm",
+        "Webpack"
+      ],
+      "build_method": "Webpack project with src/, docs/ and webpack.config.js: `npm install` then `npm run build`; GitHub Pages serves docs/.",
+      "local_run_method": "Serve docs/ after a build, or `npm start` (webpack dev server).",
+      "hosted_url": "https://obiot.github.io/mario-2d-jumps-box2dwasm-melonjs/",
+      "license": "MIT",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "A WebAssembly box2dwasm module and its own assets in docs/; no ROM or BIOS.",
+      "controls": [
+        "Keyboard; touch not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "Hosted GitHub Pages build listed; not measured in Phase 8.2.",
+      "build_size": "Repository 3149 KB (GitHub API); a WebAssembly binary is loaded by the page.",
+      "likely_issues": [
+        "A port of the mario-2d-jumps demo by 8observer8; Mario's name and characters remain Nintendo's.",
+        "Needs WebAssembly; no WebAssembly fallback is claimed."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "mario-2d-jumps-box2dcore-melonjs",
+      "name": "Mario 2D jumps (box2dcore + melonJS)",
+      "original_repository": "https://github.com/obiot/mario-2d-jumps-box2dcore-melonjs",
+      "version_commit_used": "ff580cd61f (2023-08-03, main)",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "box2dcore",
+        "Webpack"
+      ],
+      "build_method": "Webpack project with src/ and docs/: `npm install` then `npm run build`; GitHub Pages serves docs/.",
+      "local_run_method": "Serve docs/ after a build, or `npm start`.",
+      "hosted_url": "https://obiot.github.io/mario-2d-jumps-box2dcore-melonjs/",
+      "license": "MIT",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Its own JS assets in docs/; no ROM or BIOS.",
+      "controls": [
+        "Keyboard; touch not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "Hosted GitHub Pages build listed; not measured in Phase 8.2.",
+      "build_size": "Repository 3735 KB (GitHub API).",
+      "likely_issues": [
+        "A port of the mario-2d-jumps demo by 8observer8; Mario's name and characters remain Nintendo's."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "affan-flappy-bird",
+      "name": "Flappy Bird (melonJS)",
+      "original_repository": "https://github.com/Affan-Asif/flappy-bird",
+      "version_commit_used": "9ba62d006b (2026-07-14, main)",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "Canvas",
+        "melonJS"
+      ],
+      "build_method": "Not established: the GitHub API root listing call did not answer in this research (rate limited). Check its index.html or build output before use.",
+      "local_run_method": "Not established in this research.",
+      "hosted_url": "https://affan-asif.github.io/flappy-bird/",
+      "license": "GPL-3.0",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Not established in this research.",
+      "controls": [
+        "Keyboard (Flappy Bird controls); touch not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "Hosted GitHub Pages build listed by the repository homepage; not measured in Phase 8.2.",
+      "build_size": "Repository 3584 KB (GitHub API).",
+      "likely_issues": [
+        "A Flappy Bird clone; any original Flappy Bird assets or name remain with their owners.",
+        "Repository root and build method not verified in this research."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "the-manoeuvre",
+      "name": "The Manoeuvre",
+      "original_repository": "https://github.com/knightburton/the-manoeuvre",
+      "version_commit_used": "Not read: the GitHub API commits call did not answer in this research (rate limited); default branch master.",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "melonJS"
+      ],
+      "build_method": "Not established in this research; no GitHub Pages build (has_pages false).",
+      "local_run_method": "Not established in this research.",
+      "hosted_url": "",
+      "license": "Apache-2.0",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Not established in this research.",
+      "controls": [
+        "Not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "No hosted build; desktop run not established in this research.",
+      "build_size": "Repository 3144 KB (GitHub API).",
+      "likely_issues": [
+        "No hosted build (GitHub Pages disabled): a local build and static hosting would be needed to connect it.",
+        "Described as a first melonJS platformer game."
+      ],
+      "iframe_supported": "No hosted page to frame.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "sarath-space-invader",
+      "name": "Space Invader (WIP)",
+      "original_repository": "https://github.com/SarathSantoshDamaraju/spaceInvader",
+      "version_commit_used": "Not read: the GitHub API commits call did not answer in this research (rate limited); default branch master.",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "melonJS"
+      ],
+      "build_method": "Not established in this research; no GitHub Pages build (has_pages false).",
+      "local_run_method": "Not established in this research.",
+      "hosted_url": "",
+      "license": "MIT",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Not established in this research.",
+      "controls": [
+        "Not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "No hosted build; desktop run not established in this research.",
+      "build_size": "Repository 3070 KB (GitHub API).",
+      "likely_issues": [
+        "Described as work in progress (WIP); no hosted build."
+      ],
+      "iframe_supported": "No hosted page to frame.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "melon-boiler",
+      "name": "Melon Boiler",
+      "original_repository": "https://github.com/Veikkosuhonen/melon-boiler",
+      "version_commit_used": "Not read in this research (rate limited); default branch main.",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "TypeScript",
+        "React",
+        "MUI",
+        "Vite",
+        "melonJS"
+      ],
+      "build_method": "Vite project (TypeScript, React, MUI): `npm install` then `npm run build`; GitHub Pages serves the built site.",
+      "local_run_method": "`npm install` then `npm run dev`.",
+      "hosted_url": "https://veikkosuhonen.github.io/melon-boiler/",
+      "license": "MIT",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "None beyond its own bundle; no ROM or BIOS.",
+      "controls": [
+        "Not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "Hosted GitHub Pages build listed; not measured in Phase 8.2.",
+      "build_size": "Repository 303 KB (GitHub API).",
+      "likely_issues": [
+        "Described as a boilerplate to create games: a starter kit rather than a complete game; listed as a reference, not a test candidate."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "dam-rpg-js",
+      "name": "dam-rpg-js",
+      "original_repository": "https://github.com/alexaib2002/dam-rpg-js",
+      "version_commit_used": "Not read in this research (rate limited); default branch master.",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "melonJS"
+      ],
+      "build_method": "Not established in this research; GitHub Pages enabled (has_pages true).",
+      "local_run_method": "Not established in this research.",
+      "hosted_url": "https://alexaib2002.github.io/dam-rpg-js/ (inferred from the repository's GitHub Pages setting and name; not opened in this research)",
+      "license": "Not detected by the GitHub API (no repository licence)",
+      "legal_status": "UNVERIFIED",
+      "asset_requirements": "Not established in this research.",
+      "controls": [
+        "Not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "A GitHub Pages build is listed; not measured in Phase 8.2.",
+      "build_size": "Repository 333 KB (GitHub API).",
+      "likely_issues": [
+        "No repository licence was detected: the licence is unclear, so it is kept out of public distribution."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "quarkus-grumpycat",
+      "name": "Quarkus Grumpy Cat (fat-cat / pacman-like multiplayer)",
+      "original_repository": "https://github.com/wpernath/quarkus-grumpycat",
+      "version_commit_used": "Not read in this research (rate limited); default branch main.",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "melonJS",
+        "Java (Quarkus logic server)"
+      ],
+      "build_method": "GitHub Pages build listed (has_pages true); the game also has a Java logic server for multiplayer.",
+      "local_run_method": "Not established in this research; the multiplayer mode needs its Java logic server.",
+      "hosted_url": "https://wpernath.github.io/quarkus-grumpycat/ (inferred from the GitHub Pages setting; not opened in this research)",
+      "license": "GPL-3.0",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Not established in this research.",
+      "controls": [
+        "Keyboard and pointer (not established in this research)"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "A GitHub Pages build is listed; not measured in Phase 8.2.",
+      "build_size": "Repository 120296 KB (GitHub API): a Java/Quarkus server plus the game.",
+      "likely_issues": [
+        "A multiplayer game whose logic server is Java: the GitHub Pages front end alone may not provide a full game.",
+        "A clone-style fat-cat / pac-man game; any original names or characters remain their owners'."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "melonjs-town-sample",
+      "name": "melonjs-town-sample",
+      "original_repository": "https://github.com/mqtsuo02/melonjs-town-sample",
+      "version_commit_used": "Not read in this research (rate limited); default branch master.",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "melonJS"
+      ],
+      "build_method": "Not established; no GitHub Pages build (has_pages false).",
+      "local_run_method": "Not established.",
+      "hosted_url": "",
+      "license": "Not detected by the GitHub API (no repository licence)",
+      "legal_status": "UNVERIFIED",
+      "asset_requirements": "Not established in this research.",
+      "controls": [
+        "Not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "No hosted build; not measured in Phase 8.2.",
+      "build_size": "Repository 510 KB (GitHub API).",
+      "likely_issues": [
+        "A sample project, not a complete game; no licence detected so its licence is unclear."
+      ],
+      "iframe_supported": "No hosted page to frame.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "melonjs-experiments",
+      "name": "MelonJS Experiments",
+      "original_repository": "https://github.com/RevolutionMath/MelonJSExperiments",
+      "version_commit_used": "Not read in this research (rate limited); default branch master.",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "melonJS"
+      ],
+      "build_method": "Not established; no GitHub Pages build (has_pages false).",
+      "local_run_method": "Not established.",
+      "hosted_url": "",
+      "license": "MIT",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Not established in this research.",
+      "controls": [
+        "Not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "No hosted build; not measured in Phase 8.2.",
+      "build_size": "Repository 303 KB (GitHub API).",
+      "likely_issues": [
+        "Described as experiments using MelonJS, not a complete game; no hosted build."
+      ],
+      "iframe_supported": "No hosted page to frame.",
+      "connected": false,
+      "measured": null
+    },
+    {
+      "id": "js-game-rendering-benchmark",
+      "name": "JS game rendering benchmark",
+      "original_repository": "https://github.com/Shirajuki/js-game-rendering-benchmark",
+      "version_commit_used": "Not read in this research (rate limited); default branch master.",
+      "runtime": "melonjs",
+      "language_technology": [
+        "HTML5",
+        "JavaScript",
+        "Three.js",
+        "Pixi.js",
+        "Phaser",
+        "melonJS"
+      ],
+      "build_method": "Not established in this research; GitHub Pages build listed (has_pages true).",
+      "local_run_method": "Not established in this research.",
+      "hosted_url": "https://shirajuki.js.org/js-game-rendering-benchmark/",
+      "license": "MIT",
+      "legal_status": "OPEN_LICENSE",
+      "asset_requirements": "Not established in this research.",
+      "controls": [
+        "Not established in this research"
+      ],
+      "mobile_status": "Not established in this research.",
+      "desktop_status": "Hosted build listed; not measured in Phase 8.2.",
+      "build_size": "Repository 2679 KB (GitHub API).",
+      "likely_issues": [
+        "A performance comparison of rendering engines, not a game: a reference for melonJS usage, not a playable candidate."
+      ],
+      "iframe_supported": "Not checked in this research.",
+      "connected": false,
+      "measured": null
+    }
+  ],
+  "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1"
+}
