@@ -400,10 +400,22 @@ async function runGame(page, cfg, game, viewport, folder) {
     return result;
   }
   try {
+    // The archive-only collection keeps the game's detail card open over the
+    // tiles after a game exits: Esc closes it before the next tile is clicked.
+    const leftover = page.locator('#tvDetail').first();
+    if (await leftover.isVisible().catch(() => false)) {
+      await page.keyboard.press('Escape').catch(() => {});
+      await leftover.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
+    }
     const menu = page.getByRole('button', { name: new RegExp(escapeRegex(game.title || game.id).slice(0, 40), 'i') }).first();
     await menu.waitFor({ state: 'visible', timeout: 8000 });
+    // A console home with a library selects a game on the first click and
+    // opens its details on the next one, as the keyboard and gamepad do; the
+    // archive-only collection opens the details on the first click.
+    const current = await menu.getAttribute('aria-current').catch(() => null);
     await menu.click({ timeout: 8000 });
     result.checks.menu_selected = true;
+    if (current === 'false') await menu.click({ timeout: 8000 });
     const play = page.getByRole('button', { name: 'Play', exact: true }).first();
     await play.waitFor({ state: 'visible', timeout: 8000 });
     result.checks.detail_opened = true;
