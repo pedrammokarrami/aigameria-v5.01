@@ -1,10 +1,10 @@
 {
   "schema": "aigameria.phase8.2.real-game-audit/1",
   "phase": "8.2",
-  "generated_at": "2026-12-21T19:22:03.368Z",
-  "started_at": "2026-12-21T19:22:03.368Z",
-  "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-  "run_id": "50879185481",
+  "generated_at": "2026-12-22T08:12:51.285Z",
+  "started_at": "2026-12-22T08:12:51.285Z",
+  "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+  "run_id": "51007785083",
   "job": "phase82-runtime",
   "node": "v22.24.0",
   "platform": "linux x64",
@@ -141,9 +141,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50879185481",
-              "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-              "generated_at": "2026-12-21T19:22:03.093Z"
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -159,8 +159,8 @@
           "gameTitle": "Clumsy Bird",
           "runtimeId": "melonjs",
           "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
-          "launchedAt": "2026-12-21T19:22:04.414Z",
-          "loadedAt": "2026-12-21T19:22:04.900Z",
+          "launchedAt": "2026-12-22T08:12:52.479Z",
+          "loadedAt": "2026-12-22T08:12:53.341Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -210,7 +210,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:22:04.412Z",
+            "unlockedAt": "2026-12-22T08:12:52.477Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -229,7 +229,7 @@
         "picture": {
           "width": 1440,
           "height": 835,
-          "bytes": 18286,
+          "bytes": 18289,
           "nonBlankRatio": 0.9743,
           "colors": 55,
           "mean": 158.1,
@@ -264,7 +264,7 @@
             "steps": 0,
             "bird": null
           },
-          "frameInstance": "mxxnvrt9-dffkrn9h",
+          "frameInstance": "mxyff163-nvi795p4",
           "auditPresent": true
         },
         "motion": {
@@ -273,40 +273,40 @@
         "idle": {
           "samples": [
             {
-              "diffRatio": 0.0202,
-              "meanDiff": 0.8,
+              "diffRatio": 0.0268,
+              "meanDiff": 1.1,
               "sampled": 60120,
-              "changed": 1217
+              "changed": 1614
             },
             {
-              "diffRatio": 0.0158,
+              "diffRatio": 0.0229,
+              "meanDiff": 0.9,
+              "sampled": 60120,
+              "changed": 1374
+            },
+            {
+              "diffRatio": 0.016,
               "meanDiff": 0.6,
               "sampled": 60120,
-              "changed": 952
+              "changed": 963
             },
             {
-              "diffRatio": 0.0163,
-              "meanDiff": 0.7,
+              "diffRatio": 0.0159,
+              "meanDiff": 0.6,
               "sampled": 60120,
-              "changed": 978
-            },
-            {
-              "diffRatio": 0.0091,
-              "meanDiff": 0.4,
-              "sampled": 60120,
-              "changed": 547
+              "changed": 957
             }
           ],
-          "max": 0.0202,
-          "mean": 0.0154,
-          "threshold": 0.024239999999999998
+          "max": 0.0268,
+          "mean": 0.0204,
+          "threshold": 0.03216
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.1073,
-            "meanDiff": 9.5,
+            "diffRatio": 0.1031,
+            "meanDiff": 9.3,
             "sampled": 60120,
-            "changed": 6452
+            "changed": 6201
           },
           "domChanged": false,
           "textChanged": false,
@@ -335,38 +335,38 @@
         },
         "round2": {
           "diff": {
-            "diffRatio": 0.1138,
-            "meanDiff": 9.3,
+            "diffRatio": 0.1162,
+            "meanDiff": 8.9,
             "sampled": 60120,
-            "changed": 6841
+            "changed": 6985
           },
           "samples": {
             "count": 78,
-            "preCount": 56,
-            "postCount": 21,
-            "maxDrop": 64.3,
+            "preCount": 55,
+            "postCount": 22,
+            "maxDrop": 64.6,
             "preMaxDrop": 0,
             "dropAt": {
-              "fromY": 197.2,
-              "toY": 132.9,
-              "atMs": 995
+              "fromY": 197.8,
+              "toY": 133.2,
+              "atMs": 979
             },
             "collidedBeforeInput": false,
             "first": [
               {
-                "t": 931,
+                "t": 919,
                 "y": 201,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 946,
+                "t": 929,
                 "y": 201,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 963,
+                "t": 947,
                 "y": 201.4,
                 "collided": false,
                 "screen": "play"
@@ -374,20 +374,20 @@
             ],
             "last": [
               {
-                "t": 1245,
-                "y": 165,
-                "collided": false,
-                "screen": "play"
-              },
-              {
-                "t": 1262,
+                "t": 1246,
                 "y": 169,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 1279,
+                "t": 1262,
                 "y": 173.2,
+                "collided": false,
+                "screen": "play"
+              },
+              {
+                "t": 1279,
+                "y": 177.6,
                 "collided": false,
                 "screen": "play"
               }
@@ -471,11 +471,11 @@
           "picture": {
             "width": 1024,
             "height": 635,
-            "bytes": 10990,
-            "nonBlankRatio": 0.9836,
+            "bytes": 10416,
+            "nonBlankRatio": 0.9838,
             "colors": 72,
-            "mean": 164,
-            "stdDev": 54.1
+            "mean": 161.5,
+            "stdDev": 52.9
           }
         },
         "audio": {
@@ -662,7 +662,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T19:22:04.430Z"
+          "at": "2026-12-22T08:12:52.502Z"
         },
         {
           "step": "input-round-1",
@@ -745,31 +745,31 @@
             },
             "samples": {
               "count": 78,
-              "preCount": 56,
-              "postCount": 21,
-              "maxDrop": 64.3,
+              "preCount": 55,
+              "postCount": 22,
+              "maxDrop": 64.6,
               "preMaxDrop": 0,
               "dropAt": {
-                "fromY": 197.2,
-                "toY": 132.9,
-                "atMs": 995
+                "fromY": 197.8,
+                "toY": 133.2,
+                "atMs": 979
               },
               "collidedBeforeInput": false,
               "first": [
                 {
-                  "t": 931,
+                  "t": 919,
                   "y": 201,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 946,
+                  "t": 929,
                   "y": 201,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 963,
+                  "t": 947,
                   "y": 201.4,
                   "collided": false,
                   "screen": "play"
@@ -777,20 +777,20 @@
               ],
               "last": [
                 {
-                  "t": 1245,
-                  "y": 165,
-                  "collided": false,
-                  "screen": "play"
-                },
-                {
-                  "t": 1262,
+                  "t": 1246,
                   "y": 169,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 1279,
+                  "t": 1262,
                   "y": 173.2,
+                  "collided": false,
+                  "screen": "play"
+                },
+                {
+                  "t": 1279,
+                  "y": 177.6,
                   "collided": false,
                   "screen": "play"
                 }
@@ -837,7 +837,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T19:22:04.412Z",
+        "unlockedAt": "2026-12-22T08:12:52.477Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -889,6 +889,11 @@
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)"
       ],
       "notes": [],
@@ -902,7 +907,7 @@
         "docs/phase8.2/real-game-validation/clumsy-bird/desktop-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/clumsy-bird-desktop.zip",
-      "duration_ms": 8994,
+      "duration_ms": 9738,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -919,9 +924,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50879185481",
-            "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-            "generated_at": "2026-12-21T19:22:03.093Z"
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -943,7 +948,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T19:22:03.969Z",
+          "at": "2026-12-22T08:12:51.770Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -1079,9 +1084,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50879185481",
-              "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-              "generated_at": "2026-12-21T19:22:03.093Z"
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -1097,8 +1102,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-21T19:22:13.097Z",
-          "loadedAt": "2026-12-21T19:22:13.536Z",
+          "launchedAt": "2026-12-22T08:13:01.726Z",
+          "loadedAt": "2026-12-22T08:13:02.060Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -1146,7 +1151,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:22:13.096Z",
+            "unlockedAt": "2026-12-22T08:13:01.725Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1186,7 +1191,7 @@
             "gameState"
           ],
           "state": null,
-          "frameInstance": "mxxnvyje-4sinx9x3",
+          "frameInstance": "mxyff861-37mz7aid",
           "auditPresent": true
         },
         "motion": {
@@ -1207,22 +1212,22 @@
               "changed": 0
             },
             {
-              "diffRatio": 0.0091,
-              "meanDiff": 0.8,
+              "diffRatio": 0.0094,
+              "meanDiff": 1.1,
               "sampled": 60120,
-              "changed": 547
+              "changed": 564
             }
           ],
-          "max": 0.0091,
-          "mean": 0.003,
-          "threshold": 0.010920000000000001
+          "max": 0.0094,
+          "mean": 0.0031,
+          "threshold": 0.01128
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0167,
-            "meanDiff": 1.4,
+            "diffRatio": 0.0168,
+            "meanDiff": 1.6,
             "sampled": 60120,
-            "changed": 1006
+            "changed": 1012
           },
           "domChanged": true,
           "textChanged": true,
@@ -1307,7 +1312,7 @@
           "picture": {
             "width": 1024,
             "height": 635,
-            "bytes": 27538,
+            "bytes": 27548,
             "nonBlankRatio": 0.9995,
             "colors": 236,
             "mean": 253.3,
@@ -1493,7 +1498,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T19:22:13.102Z"
+          "at": "2026-12-22T08:13:01.732Z"
         },
         {
           "step": "input-round-1",
@@ -1568,7 +1573,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T19:22:13.096Z",
+        "unlockedAt": "2026-12-22T08:13:01.725Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1602,14 +1607,14 @@
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "resize",
-            "atMs": 17561
+            "atMs": 17785
           },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "exit",
-            "atMs": 20095
+            "atMs": 20316
           }
         ],
         "badResponses": [],
@@ -1620,14 +1625,14 @@
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "resize",
-            "atMs": 17561
+            "atMs": 17785
           },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "exit",
-            "atMs": 20095
+            "atMs": 20316
           }
         ]
       },
@@ -1645,7 +1650,7 @@
         "docs/phase8.2/real-game-validation/a-dark-room/desktop-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/a-dark-room-desktop.zip",
-      "duration_ms": 20338,
+      "duration_ms": 20632,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -1662,9 +1667,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50879185481",
-            "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-            "generated_at": "2026-12-21T19:22:03.093Z"
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -1686,7 +1691,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T19:22:12.875Z",
+          "at": "2026-12-22T08:13:01.489Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -1820,9 +1825,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50879185481",
-              "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-              "generated_at": "2026-12-21T19:22:03.093Z"
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -1838,8 +1843,8 @@
           "gameTitle": "Blockly Games: Maze",
           "runtimeId": "blockly-games",
           "launchUrl": "https://blockly.games/maze?lang=en",
-          "launchedAt": "2026-12-21T19:22:33.479Z",
-          "loadedAt": "2026-12-21T19:22:34.970Z",
+          "launchedAt": "2026-12-22T08:13:22.376Z",
+          "loadedAt": "2026-12-22T08:13:23.813Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -1888,7 +1893,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:22:33.478Z",
+            "unlockedAt": "2026-12-22T08:13:22.374Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -1907,11 +1912,11 @@
         "picture": {
           "width": 1440,
           "height": 835,
-          "bytes": 37635,
+          "bytes": 39096,
           "nonBlankRatio": 0.9999,
           "colors": 179,
           "mean": 246.1,
-          "stdDev": 22.2
+          "stdDev": 22.3
         },
         "base": {
           "title": "Blockly Games : Maze",
@@ -2048,7 +2053,7 @@
           ],
           "storageKeys": [],
           "state": null,
-          "frameInstance": "mxxnweih-snxja4qt",
+          "frameInstance": "mxyffoef-j1cvb7p8",
           "auditPresent": true
         },
         "motion": {
@@ -2096,7 +2101,7 @@
             "diffRatio": 0.0469,
             "meanDiff": 2.4,
             "sampled": 60120,
-            "changed": 2820
+            "changed": 2819
           },
           "domChanged": true,
           "textChanged": true,
@@ -2163,7 +2168,7 @@
           "picture": {
             "width": 1024,
             "height": 635,
-            "bytes": 46358,
+            "bytes": 47582,
             "nonBlankRatio": 0.9997,
             "colors": 439,
             "mean": 241.4,
@@ -2346,7 +2351,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T19:22:33.484Z"
+          "at": "2026-12-22T08:13:22.382Z"
         },
         {
           "step": "input-round-1",
@@ -2407,7 +2412,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T19:22:33.478Z",
+        "unlockedAt": "2026-12-22T08:13:22.374Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2447,7 +2452,7 @@
         "docs/phase8.2/real-game-validation/blockly-games-maze/desktop-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/blockly-games-maze-desktop.zip",
-      "duration_ms": 8690,
+      "duration_ms": 8741,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -2464,9 +2469,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50879185481",
-            "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-            "generated_at": "2026-12-21T19:22:03.093Z"
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -2488,7 +2493,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T19:22:33.227Z",
+          "at": "2026-12-22T08:13:22.134Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -2623,9 +2628,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50879185481",
-              "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-              "generated_at": "2026-12-21T19:22:03.093Z"
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -2641,8 +2646,8 @@
           "gameTitle": "Clumsy Bird",
           "runtimeId": "melonjs",
           "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
-          "launchedAt": "2026-12-21T19:22:42.429Z",
-          "loadedAt": "2026-12-21T19:22:42.605Z",
+          "launchedAt": "2026-12-22T08:13:31.525Z",
+          "loadedAt": "2026-12-22T08:13:31.891Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -2692,7 +2697,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:22:42.427Z",
+            "unlockedAt": "2026-12-22T08:13:31.523Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -2711,11 +2716,11 @@
         "picture": {
           "width": 1290,
           "height": 2292,
-          "bytes": 22587,
-          "nonBlankRatio": 0.9926,
-          "colors": 44,
-          "mean": 139.8,
-          "stdDev": 39.3
+          "bytes": 22677,
+          "nonBlankRatio": 0.9929,
+          "colors": 42,
+          "mean": 139.6,
+          "stdDev": 39
         },
         "base": {
           "title": "Clumsy Bird",
@@ -2746,7 +2751,7 @@
             "steps": 0,
             "bird": null
           },
-          "frameInstance": "mxxnwl29-u6ccmj2j",
+          "frameInstance": "mxyffv5j-e73agvk7",
           "auditPresent": true
         },
         "motion": {
@@ -2755,45 +2760,45 @@
         "idle": {
           "samples": [
             {
-              "diffRatio": 0.0145,
-              "meanDiff": 0.6,
+              "diffRatio": 0.034,
+              "meanDiff": 2.9,
               "sampled": 60341,
-              "changed": 873
+              "changed": 2051
             },
             {
-              "diffRatio": 0.0163,
-              "meanDiff": 0.7,
+              "diffRatio": 0.0133,
+              "meanDiff": 0.5,
               "sampled": 60341,
-              "changed": 981
+              "changed": 803
             },
             {
-              "diffRatio": 0.0164,
-              "meanDiff": 0.7,
+              "diffRatio": 0.0104,
+              "meanDiff": 0.4,
               "sampled": 60341,
-              "changed": 987
+              "changed": 627
             },
             {
-              "diffRatio": 0.0163,
-              "meanDiff": 0.7,
+              "diffRatio": 0.0134,
+              "meanDiff": 0.5,
               "sampled": 60341,
-              "changed": 981
+              "changed": 809
             }
           ],
-          "max": 0.0164,
-          "mean": 0.0159,
-          "threshold": 0.01968
+          "max": 0.034,
+          "mean": 0.0178,
+          "threshold": 0.0408
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0374,
-            "meanDiff": 3,
+            "diffRatio": 0.0388,
+            "meanDiff": 3.1,
             "sampled": 60341,
-            "changed": 2255
+            "changed": 2342
           },
           "domChanged": false,
           "textChanged": false,
           "stateChanged": true,
-          "pictureChanged": true,
+          "pictureChanged": false,
           "stateBefore": {
             "kind": "melonjs",
             "screen": "menu",
@@ -2817,38 +2822,38 @@
         },
         "round2": {
           "diff": {
-            "diffRatio": 0.0482,
+            "diffRatio": 0.0489,
             "meanDiff": 4,
             "sampled": 60341,
-            "changed": 2909
+            "changed": 2953
           },
           "samples": {
-            "count": 77,
-            "preCount": 55,
+            "count": 76,
+            "preCount": 54,
             "postCount": 21,
-            "maxDrop": 64.7,
+            "maxDrop": 64.6,
             "preMaxDrop": 0,
             "dropAt": {
-              "fromY": 197.6,
-              "toY": 132.9,
-              "atMs": 975
+              "fromY": 197.7,
+              "toY": 133.1,
+              "atMs": 952
             },
             "collidedBeforeInput": false,
             "first": [
               {
-                "t": 909,
+                "t": 886,
                 "y": 201,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 925,
+                "t": 902,
                 "y": 201,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 943,
+                "t": 920,
                 "y": 201.4,
                 "collided": false,
                 "screen": "play"
@@ -2856,19 +2861,19 @@
             ],
             "last": [
               {
-                "t": 1225,
+                "t": 1202,
                 "y": 165,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 1242,
+                "t": 1219,
                 "y": 169,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 1258,
+                "t": 1235,
                 "y": 173.2,
                 "collided": false,
                 "screen": "play"
@@ -2953,11 +2958,11 @@
           "picture": {
             "width": 2796,
             "height": 1095,
-            "bytes": 20421,
-            "nonBlankRatio": 0.99,
+            "bytes": 20657,
+            "nonBlankRatio": 0.9899,
             "colors": 70,
-            "mean": 147.9,
-            "stdDev": 45.9
+            "mean": 148.8,
+            "stdDev": 46.8
           }
         },
         "audio": {
@@ -3134,7 +3139,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T19:22:42.435Z"
+          "at": "2026-12-22T08:13:31.531Z"
         },
         {
           "step": "input-round-1",
@@ -3205,32 +3210,32 @@
               }
             },
             "samples": {
-              "count": 77,
-              "preCount": 55,
+              "count": 76,
+              "preCount": 54,
               "postCount": 21,
-              "maxDrop": 64.7,
+              "maxDrop": 64.6,
               "preMaxDrop": 0,
               "dropAt": {
-                "fromY": 197.6,
-                "toY": 132.9,
-                "atMs": 975
+                "fromY": 197.7,
+                "toY": 133.1,
+                "atMs": 952
               },
               "collidedBeforeInput": false,
               "first": [
                 {
-                  "t": 909,
+                  "t": 886,
                   "y": 201,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 925,
+                  "t": 902,
                   "y": 201,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 943,
+                  "t": 920,
                   "y": 201.4,
                   "collided": false,
                   "screen": "play"
@@ -3238,19 +3243,19 @@
               ],
               "last": [
                 {
-                  "t": 1225,
+                  "t": 1202,
                   "y": 165,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 1242,
+                  "t": 1219,
                   "y": 169,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 1258,
+                  "t": 1235,
                   "y": 173.2,
                   "collided": false,
                   "screen": "play"
@@ -3298,7 +3303,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T19:22:42.427Z",
+        "unlockedAt": "2026-12-22T08:13:31.523Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -3345,6 +3350,16 @@
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)"
       ],
       "notes": [],
@@ -3358,7 +3373,7 @@
         "docs/phase8.2/real-game-validation/clumsy-bird/iphone15promax-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/clumsy-bird-iphone15promax.zip",
-      "duration_ms": 9387,
+      "duration_ms": 9694,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -3375,9 +3390,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50879185481",
-            "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-            "generated_at": "2026-12-21T19:22:03.093Z"
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -3399,7 +3414,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T19:22:41.934Z",
+          "at": "2026-12-22T08:13:30.922Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -3535,9 +3550,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50879185481",
-              "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-              "generated_at": "2026-12-21T19:22:03.093Z"
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -3553,8 +3568,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-21T19:22:51.812Z",
-          "loadedAt": "2026-12-21T19:22:52.058Z",
+          "launchedAt": "2026-12-22T08:13:41.175Z",
+          "loadedAt": "2026-12-22T08:13:41.411Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -3602,7 +3617,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:22:51.811Z",
+            "unlockedAt": "2026-12-22T08:13:41.173Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -3642,7 +3657,7 @@
             "gameState"
           ],
           "state": null,
-          "frameInstance": "mxxnwsax-fx64czq2",
+          "frameInstance": "mxyfg2kc-bh1wsrr0",
           "auditPresent": true
         },
         "motion": {
@@ -3763,7 +3778,7 @@
           "picture": {
             "width": 2796,
             "height": 1095,
-            "bytes": 94283,
+            "bytes": 94294,
             "nonBlankRatio": 0.9979,
             "colors": 16,
             "mean": 252.2,
@@ -3949,7 +3964,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T19:22:51.817Z"
+          "at": "2026-12-22T08:13:41.181Z"
         },
         {
           "step": "input-round-1",
@@ -4024,7 +4039,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T19:22:51.811Z",
+        "unlockedAt": "2026-12-22T08:13:41.173Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -4058,14 +4073,14 @@
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "resize",
-            "atMs": 18376
+            "atMs": 18662
           },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "exit",
-            "atMs": 20874
+            "atMs": 21176
           }
         ],
         "badResponses": [],
@@ -4076,14 +4091,14 @@
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "resize",
-            "atMs": 18376
+            "atMs": 18662
           },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "exit",
-            "atMs": 20874
+            "atMs": 21176
           }
         ]
       },
@@ -4101,7 +4116,7 @@
         "docs/phase8.2/real-game-validation/a-dark-room/iphone15promax-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/a-dark-room-iphone15promax.zip",
-      "duration_ms": 21410,
+      "duration_ms": 21816,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -4118,9 +4133,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50879185481",
-            "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-            "generated_at": "2026-12-21T19:22:03.093Z"
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -4142,7 +4157,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T19:22:51.333Z",
+          "at": "2026-12-22T08:13:40.621Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -4276,9 +4291,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50879185481",
-              "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-              "generated_at": "2026-12-21T19:22:03.093Z"
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -4294,8 +4309,8 @@
           "gameTitle": "Blockly Games: Maze",
           "runtimeId": "blockly-games",
           "launchUrl": "https://blockly.games/maze?lang=en",
-          "launchedAt": "2026-12-21T19:23:13.228Z",
-          "loadedAt": "2026-12-21T19:23:14.653Z",
+          "launchedAt": "2026-12-22T08:14:03.024Z",
+          "loadedAt": "2026-12-22T08:14:04.402Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -4344,7 +4359,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:23:13.226Z",
+            "unlockedAt": "2026-12-22T08:14:03.022Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -4363,9 +4378,9 @@
         "picture": {
           "width": 1290,
           "height": 2292,
-          "bytes": 90561,
+          "bytes": 90275,
           "nonBlankRatio": 0.9989,
-          "colors": 220,
+          "colors": 221,
           "mean": 241.4,
           "stdDev": 27.3
         },
@@ -4377,7 +4392,7 @@
           "overflowX": 0,
           "overflowY": 0,
           "textLength": 680,
-          "svgLength": 11272,
+          "svgLength": 11266,
           "canvases": [
             {
               "w": 300,
@@ -4504,7 +4519,7 @@
           ],
           "storageKeys": [],
           "state": null,
-          "frameInstance": "mxxnx95q-8plta29a",
+          "frameInstance": "mxyfgjpk-7yijlyii",
           "auditPresent": true
         },
         "motion": {
@@ -4549,10 +4564,10 @@
         },
         "round2": {
           "diff": {
-            "diffRatio": 0.0823,
+            "diffRatio": 0.0824,
             "meanDiff": 4.2,
             "sampled": 60341,
-            "changed": 4968
+            "changed": 4970
           },
           "domChanged": true,
           "textChanged": true,
@@ -4619,11 +4634,11 @@
           "picture": {
             "width": 2796,
             "height": 1095,
-            "bytes": 178891,
+            "bytes": 175823,
             "nonBlankRatio": 0.9951,
-            "colors": 296,
-            "mean": 237.8,
-            "stdDev": 36.3
+            "colors": 297,
+            "mean": 237.9,
+            "stdDev": 36.2
           }
         },
         "audio": {
@@ -4802,7 +4817,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T19:23:13.232Z"
+          "at": "2026-12-22T08:14:03.029Z"
         },
         {
           "step": "input-round-1",
@@ -4863,7 +4878,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T19:23:13.226Z",
+        "unlockedAt": "2026-12-22T08:14:03.022Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -4903,7 +4918,7 @@
         "docs/phase8.2/real-game-validation/blockly-games-maze/iphone15promax-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/blockly-games-maze-iphone15promax.zip",
-      "duration_ms": 9912,
+      "duration_ms": 10410,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -4920,9 +4935,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50879185481",
-            "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-            "generated_at": "2026-12-21T19:22:03.093Z"
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -4944,7 +4959,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T19:23:12.752Z",
+          "at": "2026-12-22T08:14:02.455Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -5079,9 +5094,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50879185481",
-              "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-              "generated_at": "2026-12-21T19:22:03.093Z"
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -5097,8 +5112,8 @@
           "gameTitle": "Clumsy Bird",
           "runtimeId": "melonjs",
           "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
-          "launchedAt": "2026-12-21T19:23:22.944Z",
-          "loadedAt": "2026-12-21T19:23:23.061Z",
+          "launchedAt": "2026-12-22T08:14:13.223Z",
+          "loadedAt": "2026-12-22T08:14:13.765Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -5148,7 +5163,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:23:22.943Z",
+            "unlockedAt": "2026-12-22T08:14:13.221Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -5167,9 +5182,9 @@
         "picture": {
           "width": 750,
           "height": 998,
-          "bytes": 11714,
-          "nonBlankRatio": 0.9894,
-          "colors": 40,
+          "bytes": 11627,
+          "nonBlankRatio": 0.9893,
+          "colors": 41,
           "mean": 144.8,
           "stdDev": 44.2
         },
@@ -5202,7 +5217,7 @@
             "steps": 0,
             "bird": null
           },
-          "frameInstance": "mxxnxgbm-x0x825ob",
+          "frameInstance": "mxyfgrbh-4c9hx6pa",
           "auditPresent": true
         },
         "motion": {
@@ -5211,40 +5226,40 @@
         "idle": {
           "samples": [
             {
-              "diffRatio": 0.0037,
-              "meanDiff": 0.1,
+              "diffRatio": 0.0161,
+              "meanDiff": 1.2,
               "sampled": 62375,
-              "changed": 232
-            },
-            {
-              "diffRatio": 0.005,
-              "meanDiff": 0.2,
-              "sampled": 62375,
-              "changed": 312
-            },
-            {
-              "diffRatio": 0.0051,
-              "meanDiff": 0.2,
-              "sampled": 62375,
-              "changed": 318
+              "changed": 1003
             },
             {
               "diffRatio": 0.0053,
               "meanDiff": 0.2,
               "sampled": 62375,
               "changed": 328
+            },
+            {
+              "diffRatio": 0.005,
+              "meanDiff": 0.2,
+              "sampled": 62375,
+              "changed": 309
+            },
+            {
+              "diffRatio": 0.0013,
+              "meanDiff": 0.1,
+              "sampled": 62375,
+              "changed": 81
             }
           ],
-          "max": 0.0053,
-          "mean": 0.0048,
-          "threshold": 0.00636
+          "max": 0.0161,
+          "mean": 0.0069,
+          "threshold": 0.01932
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0413,
+            "diffRatio": 0.0418,
             "meanDiff": 3.7,
             "sampled": 62375,
-            "changed": 2574
+            "changed": 2607
           },
           "domChanged": false,
           "textChanged": false,
@@ -5273,10 +5288,10 @@
         },
         "round2": {
           "diff": {
-            "diffRatio": 0.0748,
-            "meanDiff": 5.7,
+            "diffRatio": 0.0747,
+            "meanDiff": 6.5,
             "sampled": 62375,
-            "changed": 4664
+            "changed": 4661
           },
           "samples": {
             "count": 84,
@@ -5285,26 +5300,26 @@
             "maxDrop": 64.6,
             "preMaxDrop": 0,
             "dropAt": {
-              "fromY": 197.7,
-              "toY": 133.1,
-              "atMs": 1087
+              "fromY": 197.6,
+              "toY": 133,
+              "atMs": 1085
             },
             "collidedBeforeInput": false,
             "first": [
               {
-                "t": 1021,
+                "t": 1019,
                 "y": 201,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 1037,
+                "t": 1036,
                 "y": 201,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 1055,
+                "t": 1053,
                 "y": 201.4,
                 "collided": false,
                 "screen": "play"
@@ -5312,19 +5327,19 @@
             ],
             "last": [
               {
-                "t": 1337,
+                "t": 1335,
                 "y": 165,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 1354,
+                "t": 1352,
                 "y": 169,
                 "collided": false,
                 "screen": "play"
               },
               {
-                "t": 1370,
+                "t": 1369,
                 "y": 173.2,
                 "collided": false,
                 "screen": "play"
@@ -5409,11 +5424,11 @@
           "picture": {
             "width": 1334,
             "height": 526,
-            "bytes": 10405,
-            "nonBlankRatio": 0.9904,
-            "colors": 71,
-            "mean": 148.2,
-            "stdDev": 45.9
+            "bytes": 9111,
+            "nonBlankRatio": 0.9914,
+            "colors": 70,
+            "mean": 150.8,
+            "stdDev": 47.3
           }
         },
         "audio": {
@@ -5590,7 +5605,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T19:23:22.949Z"
+          "at": "2026-12-22T08:14:13.228Z"
         },
         {
           "step": "input-round-1",
@@ -5667,26 +5682,26 @@
               "maxDrop": 64.6,
               "preMaxDrop": 0,
               "dropAt": {
-                "fromY": 197.7,
-                "toY": 133.1,
-                "atMs": 1087
+                "fromY": 197.6,
+                "toY": 133,
+                "atMs": 1085
               },
               "collidedBeforeInput": false,
               "first": [
                 {
-                  "t": 1021,
+                  "t": 1019,
                   "y": 201,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 1037,
+                  "t": 1036,
                   "y": 201,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 1055,
+                  "t": 1053,
                   "y": 201.4,
                   "collided": false,
                   "screen": "play"
@@ -5694,19 +5709,19 @@
               ],
               "last": [
                 {
-                  "t": 1337,
+                  "t": 1335,
                   "y": 165,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 1354,
+                  "t": 1352,
                   "y": 169,
                   "collided": false,
                   "screen": "play"
                 },
                 {
-                  "t": 1370,
+                  "t": 1369,
                   "y": 173.2,
                   "collided": false,
                   "screen": "play"
@@ -5754,7 +5769,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T19:23:22.943Z",
+        "unlockedAt": "2026-12-22T08:14:13.221Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -5796,6 +5811,31 @@
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
+        "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)",
         "[warning] The provided value 'middle' is not a valid enum value of type CanvasTextAlign. (https://ellisonleao.github.io/clumsy-bird/js/melonJS-min.js)"
       ],
       "notes": [],
@@ -5809,7 +5849,7 @@
         "docs/phase8.2/real-game-validation/clumsy-bird/iphonese-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/clumsy-bird-iphonese.zip",
-      "duration_ms": 8212,
+      "duration_ms": 8760,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -5826,9 +5866,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50879185481",
-            "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-            "generated_at": "2026-12-21T19:22:03.093Z"
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -5850,7 +5890,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T19:23:22.681Z",
+          "at": "2026-12-22T08:14:12.891Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -5986,9 +6026,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50879185481",
-              "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-              "generated_at": "2026-12-21T19:22:03.093Z"
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -6004,8 +6044,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-21T19:23:31.160Z",
-          "loadedAt": "2026-12-21T19:23:31.601Z",
+          "launchedAt": "2026-12-22T08:14:21.956Z",
+          "loadedAt": "2026-12-22T08:14:22.169Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -6053,7 +6093,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:23:31.159Z",
+            "unlockedAt": "2026-12-22T08:14:21.955Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -6093,11 +6133,11 @@
             "gameState"
           ],
           "state": null,
-          "frameInstance": "mxxnxmrx-nuzhmgbr",
+          "frameInstance": "mxyfgy0q-9gy1z41q",
           "auditPresent": true
         },
         "motion": {
-          "frames": 50
+          "frames": 49
         },
         "idle": {
           "samples": [
@@ -6114,22 +6154,22 @@
               "changed": 0
             },
             {
-              "diffRatio": 0.036,
-              "meanDiff": 2.5,
+              "diffRatio": 0.0375,
+              "meanDiff": 4.8,
               "sampled": 62375,
-              "changed": 2243
+              "changed": 2336
             }
           ],
-          "max": 0.036,
-          "mean": 0.012,
-          "threshold": 0.043199999999999995
+          "max": 0.0375,
+          "mean": 0.0125,
+          "threshold": 0.045
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0645,
-            "meanDiff": 6.1,
+            "diffRatio": 0.0649,
+            "meanDiff": 7.5,
             "sampled": 62375,
-            "changed": 4025
+            "changed": 4051
           },
           "domChanged": true,
           "textChanged": true,
@@ -6400,7 +6440,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T19:23:31.165Z"
+          "at": "2026-12-22T08:14:21.962Z"
         },
         {
           "step": "input-round-1",
@@ -6475,7 +6515,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T19:23:31.159Z",
+        "unlockedAt": "2026-12-22T08:14:21.955Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -6509,14 +6549,14 @@
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "resize",
-            "atMs": 17480
+            "atMs": 17578
           },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "exit",
-            "atMs": 19996
+            "atMs": 20093
           }
         ],
         "badResponses": [],
@@ -6527,14 +6567,14 @@
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "resize",
-            "atMs": 17480
+            "atMs": 17578
           },
           {
             "url": "https://adarkroom.doublespeakgames.com/cdn-cgi/rum?",
             "type": "ping",
             "error": "net::ERR_ABORTED",
             "phase": "exit",
-            "atMs": 19996
+            "atMs": 20093
           }
         ]
       },
@@ -6552,7 +6592,7 @@
         "docs/phase8.2/real-game-validation/a-dark-room/iphonese-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/a-dark-room-iphonese.zip",
-      "duration_ms": 20275,
+      "duration_ms": 20397,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -6569,9 +6609,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50879185481",
-            "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-            "generated_at": "2026-12-21T19:22:03.093Z"
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -6593,7 +6633,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T19:23:30.906Z",
+          "at": "2026-12-22T08:14:21.659Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -6727,9 +6767,9 @@
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
               "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-              "run_id": "50879185481",
-              "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-              "generated_at": "2026-12-21T19:22:03.093Z"
+              "run_id": "51007785083",
+              "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+              "generated_at": "2026-12-22T08:12:50.949Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -6745,8 +6785,8 @@
           "gameTitle": "Blockly Games: Maze",
           "runtimeId": "blockly-games",
           "launchUrl": "https://blockly.games/maze?lang=en",
-          "launchedAt": "2026-12-21T19:23:51.443Z",
-          "loadedAt": "2026-12-21T19:23:52.863Z",
+          "launchedAt": "2026-12-22T08:14:42.355Z",
+          "loadedAt": "2026-12-22T08:14:43.728Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -6795,7 +6835,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-21T19:23:51.442Z",
+            "unlockedAt": "2026-12-22T08:14:42.354Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -6814,9 +6854,9 @@
         "picture": {
           "width": 750,
           "height": 998,
-          "bytes": 45606,
+          "bytes": 45277,
           "nonBlankRatio": 0.9988,
-          "colors": 316,
+          "colors": 315,
           "mean": 238.8,
           "stdDev": 22.4
         },
@@ -6828,7 +6868,7 @@
           "overflowX": 33,
           "overflowY": 112,
           "textLength": 680,
-          "svgLength": 11277,
+          "svgLength": 11273,
           "canvases": [
             {
               "w": 300,
@@ -6955,7 +6995,7 @@
           ],
           "storageKeys": [],
           "state": null,
-          "frameInstance": "mxxny2n7-fk6n0evz",
+          "frameInstance": "mxyfhe25-6wwqrja7",
           "auditPresent": true
         },
         "motion": {
@@ -6988,10 +7028,10 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.4589,
+            "diffRatio": 0.4556,
             "meanDiff": 16.4,
             "sampled": 62375,
-            "changed": 28626
+            "changed": 28421
           },
           "domChanged": true,
           "textChanged": true,
@@ -7000,10 +7040,10 @@
         },
         "round2": {
           "diff": {
-            "diffRatio": 0.2801,
-            "meanDiff": 13.9,
+            "diffRatio": 0.2723,
+            "meanDiff": 13.8,
             "sampled": 62375,
-            "changed": 17474
+            "changed": 16985
           },
           "domChanged": true,
           "textChanged": true,
@@ -7070,7 +7110,7 @@
           "picture": {
             "width": 1334,
             "height": 526,
-            "bytes": 72526,
+            "bytes": 72172,
             "nonBlankRatio": 0.9933,
             "colors": 366,
             "mean": 231.3,
@@ -7253,7 +7293,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-21T19:23:51.448Z"
+          "at": "2026-12-22T08:14:42.360Z"
         },
         {
           "step": "input-round-1",
@@ -7314,7 +7354,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T19:23:51.442Z",
+        "unlockedAt": "2026-12-22T08:14:42.354Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -7354,7 +7394,7 @@
         "docs/phase8.2/real-game-validation/blockly-games-maze/iphonese-exit-console-tv.png"
       ],
       "trace": "docs/phase8.2/traces/blockly-games-maze-iphonese.zip",
-      "duration_ms": 8618,
+      "duration_ms": 8713,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -7371,9 +7411,9 @@
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
             "games": "ddabbfda7ae2ef47b26d18e65ee8ac72e60188bcec4ccd564bfa443a19195bf1",
-            "run_id": "50879185481",
-            "commit": "908dc49e418a31824950f12a3593a9befa4e24f8",
-            "generated_at": "2026-12-21T19:22:03.093Z"
+            "run_id": "51007785083",
+            "commit": "082a047ce6d0f558089c3d0fbf66c13d1b70b2d1",
+            "generated_at": "2026-12-22T08:12:50.949Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -7395,7 +7435,7 @@
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-21T19:23:51.191Z",
+          "at": "2026-12-22T08:14:42.081Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -7449,8 +7489,8 @@
     }
   ],
   "fatal": "",
-  "duration_ms": 116420,
-  "finished_at": "2026-12-21T19:23:59.788Z",
+  "duration_ms": 119478,
+  "finished_at": "2026-12-22T08:14:50.763Z",
   "summary": {
     "rows": 9,
     "counts": {

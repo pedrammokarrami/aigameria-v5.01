@@ -13,6 +13,8 @@ These are measured facts of this run, not hedges.
 - The game frame is cross-origin: the bridge cannot pause it, read its save slot directly or inject trusted input into it. Pause is reported as not supported, never faked.
 - A canvas game's visible state is measured from screenshots inside the frame plus the game's own exposed state where the game exposes one (Clumsy Bird: melonJS screen state, game.data.start/score/steps and the bird sprite position sampled every animation frame).
 - Idle motion of a game is sampled before any input, so an animation that runs on its own is not counted as an input effect; the second input is measured against the game's own frame-rate samples with a pre-input control.
+- Failed requests record their phase and time: a net::ERR_ABORTED of the game's own document request or of its own Cloudflare analytics beacon (the document loaded and kept its frame instance) is recorded on its own, not counted as a failed asset request.
+- The overflow test judges the launcher's own page, the exit button, the frame box fitting the viewport and the game surface; the game's own page inside the cross-origin frame may scroll (recorded as frameContent).
 - Failed requests, HTTP 4xx/5xx responses, broken images and uncaught JS errors are recorded from the browser and from the frame instrumentation; nothing is filtered except `/favicon.ico`.
 
 ## Runtime and game limits
