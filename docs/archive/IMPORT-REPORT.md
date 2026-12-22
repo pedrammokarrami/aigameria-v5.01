@@ -1,6 +1,6 @@
 # IMPORT-REPORT — zero-authoring universal game archive
 
-Generated 2026-12-22T08:52:11.474Z by `scripts/archive-finalize.mjs` from the measured data already in this repository. Nothing is typed by hand.
+Generated 2026-12-22T08:58:26.159Z by `scripts/archive-finalize.mjs` from the measured data already in this repository. Nothing is typed by hand.
 
 ## Sources
 
@@ -15,8 +15,8 @@ Generated 2026-12-22T08:52:11.474Z by `scripts/archive-finalize.mjs` from the me
 | --- | --- |
 | games discovered and imported | 306 |
 | VERIFIED (PLAYABLE) | 69 |
-| TESTED but not PLAYABLE | 237 |
-| FAILED (BROKEN or UNAVAILABLE) | 0 |
+| TESTED but not PLAYABLE | 219 |
+| FAILED (BROKEN or UNAVAILABLE) | 18 |
 | real Chromium probes recorded | 290 |
 | archive base games after merge | 332 |
 
