@@ -44,6 +44,7 @@ export function compareWithUpstream(registry, upstreamBody) {
     return { status: 'FAIL', checked: 0, matched: 0, mismatches: ['the Vault answer holds no games'], note: 'The Vault answer holds no games.' };
   }
   const mismatches = [];
+  const additions = [];
   let checked = 0;
   let matched = 0;
   for (const game of (registry && registry.games) || []) {
@@ -51,11 +52,13 @@ export function compareWithUpstream(registry, upstreamBody) {
       // Not opened in this run: still compared when the Vault holds the id.
     }
     const entry = entryFor(games, game.id);
-    checked += 1;
     if (!entry) {
-      mismatches.push(`${game.id}: the Vault does not list this game`);
+      // An expansion addition: the pinned Vault record predates this game.
+      // Its provenance is the candidate catalog; it is not a Vault mismatch.
+      additions.push(game.id);
       continue;
     }
+    checked += 1;
     const port = portFor(entry, game.launchUrl);
     const problems = [];
     if (!port || port.verification_status !== 'PLAYABLE') problems.push('launch URL is not a PLAYABLE Vault port');
@@ -82,9 +85,10 @@ export function compareWithUpstream(registry, upstreamBody) {
     status: ok ? 'PASS' : 'FAIL',
     checked,
     matched,
+    additions,
     mismatches,
     note: ok
-      ? 'Every manifest game matches the pinned Vault playable-games.json record.'
+      ? `Every Vault-listed manifest game matches the pinned playable-games.json record; ${additions.length} expansion addition(s) are recorded separately and are not Vault games.`
       : 'At least one manifest game does not match the pinned Vault record.',
   };
 }

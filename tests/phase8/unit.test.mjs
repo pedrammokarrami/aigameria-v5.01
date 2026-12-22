@@ -203,3 +203,50 @@ if (existsSync(playabilityFile)) {
     }
   });
 }
+
+
+test('an expansion addition is recorded separately, never called a Vault mismatch', () => {
+  const registry = {
+    runtimes: runtimesBody.runtimes,
+    games: [
+      {
+        id: 'a-dark-room',
+        runtimeId: 'html5-native',
+        launchUrl: 'https://adarkroom.doublespeakgames.com/',
+        license: 'MPL-2.0',
+        legalStatus: 'OPEN_LICENSE',
+      },
+      {
+        id: 'catch-the-cat',
+        runtimeId: 'html5-native',
+        launchUrl: 'https://ganlvtech.github.io/phaser-catch-the-cat/',
+        license: 'MIT',
+        legalStatus: 'OPEN_LICENSE',
+      },
+    ],
+    runtimeMap: Object.fromEntries(runtimesBody.runtimes.map((runtime) => [runtime.id, runtime])),
+  };
+  const upstream = {
+    games: [
+      {
+        id: 'a-dark-room',
+        legal_status: 'OPEN_LICENSE',
+        web_ports: [
+          {
+            launch_url: 'https://adarkroom.doublespeakgames.com/',
+            verification_status: 'PLAYABLE',
+            license: 'MPL-2.0',
+            legal_status: 'OPEN_LICENSE',
+            technology: ['HTML5'],
+            asset_requirements: [],
+          },
+        ],
+      },
+    ],
+  };
+  const result = compareWithUpstream(registry, upstream);
+  assert.equal(result.status, 'PASS', result.mismatches.join(' | '));
+  assert.deepEqual(result.additions, ['catch-the-cat']);
+  assert.equal(result.checked, 1);
+  assert.equal(result.matched, 1);
+});
