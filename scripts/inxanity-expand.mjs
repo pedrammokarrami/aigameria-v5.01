@@ -179,6 +179,35 @@ await writeJSON(join(OUT, 'catch-the-cat.json'), {
 
 // ---------- Agent 2: Phaser collection discovery ----------
 const collection = (candidates.candidates || []).find((one) => one.id === 'channingbreeze-games') || null;
+const COLLECTION_PROBE_FILE = 'docs/inxanity/agents/phaser-collection/evidence.json';
+const collectionProbe = (await readJSON(join(ROOT, COLLECTION_PROBE_FILE))) || null;
+const collectionGames = collectionProbe && Array.isArray(collectionProbe.games) ? collectionProbe.games : [];
+const collectionSummary = collectionProbe && collectionProbe.summary ? collectionProbe.summary : null;
+const collectionPlayable = collectionGames.filter((one) => one.status === 'PLAYABLE');
+const collectionOther = collectionGames.filter((one) => one.status !== 'PLAYABLE');
+const collectionReason = (one) => {
+  const row = Array.isArray(one.profiles)
+    ? one.profiles.find((profile) => profile.status !== 'PLAYABLE') || one.profiles[0]
+    : null;
+  return row ? `${row.profile}: ${row.reason}` : 'not probed';
+};
+const collectionAccepted = collectionPlayable.map((one) => ({
+  id: one.id,
+  title: one.title || one.id,
+  repo_path: one.repo_path,
+  url: one.url,
+  official_url: one.official_url || null,
+  licence: 'MIT',
+  licence_source: 'channingbreeze/games repository licence (MIT)',
+}));
+const collectionRejected = collectionOther.map((one) => ({
+  id: one.id,
+  title: one.title || one.id,
+  repo_path: one.repo_path,
+  url: one.url,
+  status: one.status,
+  reason: collectionReason(one),
+}));
 await writeJSON(join(OUT, 'phaser-collection.json'), {
   schema: 'aigameria.inxanity.expansion-agent/2',
   agent: 'phaser-collection',
@@ -186,11 +215,35 @@ await writeJSON(join(OUT, 'phaser-collection.json'), {
   mission: 'Investigate channingbreeze/games, enumerate every actual game and find its own hosted URL; import only genuine playable games.',
   collection,
   rule: 'Never assume the collection homepage is a playable game. The repository is a collection of small Phaser games (its own description), not one game: each game needs its own hosted URL and its own licence check before it is imported. Templates, demos and incomplete projects are rejected.',
-  games_enumerated: 0,
-  accepted: [],
-  rejected: [],
-  status: 'LICENSE_CHECKED (collection level only; no game enumerated from this device)',
-  next_step: 'Read the repository tree and cards to enumerate each game, locate each game\'s own hosted URL, check each licence independently, then probe each with real Chromium input.',
+  probe: collectionProbe
+    ? {
+        ran: true,
+        at: collectionProbe.at,
+        browser: collectionProbe.browser,
+        evidence_file: COLLECTION_PROBE_FILE,
+        repository: collectionProbe.repository,
+        license: collectionProbe.license,
+        license_source: collectionProbe.license_source,
+        runtime: collectionProbe.runtime,
+        source: collectionProbe.source,
+        summary: collectionSummary,
+        note: 'The collection is enumerated from the repository README and master tree at run time; every game is opened from its own repository file in real Chromium at desktop 1440x900 (mouse) and phone 390x844 (touch). A game is PLAYABLE only when its canvas loads, renders, and real input changes its picture above the idle motion twice with no JS error and no failed game request. None of these games is yet a row of the 306-game INXANITY catalog.',
+      }
+    : {
+        ran: false,
+        evidence_file: COLLECTION_PROBE_FILE,
+        note: 'No real Chromium probe of channingbreeze/games has run yet; no countable game claim is made.',
+      },
+  games_enumerated: collectionGames.length,
+  playable: collectionPlayable.length,
+  accepted: collectionAccepted,
+  rejected: collectionRejected,
+  status: collectionProbe
+    ? `PROBED — ${collectionPlayable.length} of ${collectionGames.length} games PLAYABLE in real Chromium; ${collectionAccepted.length} accepted, ${collectionRejected.length} rejected`
+    : 'LICENSE_CHECKED (collection level only; no game enumerated from this device)',
+  next_step: collectionProbe
+    ? 'Register the accepted games in the INXANITY catalog snapshot with their Phaser runtime and this probe evidence so catalog.json, its evidence.json and docs/archive/verified-games.json can list them.'
+    : 'Read the repository tree and cards to enumerate each game, locate each game\'s own hosted URL, check each licence independently, then probe each with real Chromium input.',
 });
 
 // ---------- Agent 3: licence verification ----------
@@ -308,7 +361,18 @@ lines.push('');
 lines.push('## Agent 2 — Phaser collection discovery');
 lines.push('');
 lines.push(`- channingbreeze/games: ${collection ? (collection.why_candidate || collection.notes || 'recorded') : 'not recorded'}`);
-lines.push('- Enumerated actual games: 0. The collection is not one game; its homepage is a plain http:// site and GitHub Pages is off, so each game needs its own hosted URL and its own licence check before import. Templates, demos and incomplete projects are rejected.');
+if (collectionProbe) {
+  const host = collectionProbe.source && collectionProbe.source.official_host ? collectionProbe.source.official_host : null;
+  const hostLine = host
+    ? (host.ok ? `HTTP ${host.status}` : `no answer (${host.error || `HTTP ${host.status}`})`)
+    : 'not checked';
+  lines.push(`- Real Chromium probe (${collectionProbe.at}, ${probeBrowserName(collectionProbe.browser)}): ${collectionGames.length} games enumerated from the repository README (${collectionSummary ? collectionSummary.readme_listed : '?'} listed) and its master tree; ${collectionPlayable.length} PLAYABLE, ${collectionSummary ? collectionSummary.partial : '?'} PARTIAL, ${collectionSummary ? collectionSummary.not_playable : '?'} NOT_PLAYABLE, ${collectionSummary ? collectionSummary.blocked : '?'} BLOCKED. Evidence: \`${COLLECTION_PROBE_FILE}\`.`);
+  lines.push(`- The README official host at ${host ? host.url : 'game.webxinxin.com'} gave ${hostLine}; each game was therefore opened from its own repository file through htmlpreview.github.io, the same existing source under the repository MIT licence.`);
+  if (collectionPlayable.length) lines.push(`- PLAYABLE games: ${collectionPlayable.map((one) => one.title || one.id).join(', ')}.`);
+  lines.push('- None is yet a row of the 306-game INXANITY catalog: catalog.json, its evidence.json and docs/archive/verified-games.json are unchanged until they are registered in the INXANITY catalog snapshot.');
+} else {
+  lines.push('- Enumerated actual games: 0. The collection is not one game; its homepage is a plain http:// site and GitHub Pages is off, so each game needs its own hosted URL and its own licence check before import. Templates, demos and incomplete projects are rejected.');
+}
 lines.push('');
 lines.push('## Agent 3 — Licence verification');
 lines.push('');
@@ -326,7 +390,11 @@ lines.push('- A re-probe only runs when a valid alternative recorded URL exists;
 lines.push('');
 lines.push('## What this round produced');
 lines.push('');
-lines.push(`- Newly playable games verified: ${catProbePlayable ? 1 : 0}${catProbePlayable ? ` — ${cat ? cat.title : 'Catch The Cat'} by the real Chromium probe on desktop and phone (evidence \`${CAT_PROBE_FILE}\`); no existing verdict was changed.` : ' — the new candidate needs a real Chromium probe, and no existing verdict was changed.'}`);
+const newlyPlayable = [];
+if (catProbePlayable) newlyPlayable.push({ title: cat ? cat.title : 'Catch The Cat', evidence: CAT_PROBE_FILE });
+for (const one of collectionPlayable) newlyPlayable.push({ title: one.title || one.id, evidence: COLLECTION_PROBE_FILE });
+const newlyPlayableTitles = newlyPlayable.map((one) => one.title);
+lines.push(`- Newly playable games verified: ${newlyPlayable.length}${newlyPlayable.length ? ` — ${newlyPlayableTitles.slice(0, 8).join(', ')}${newlyPlayableTitles.length > 8 ? ` and ${newlyPlayableTitles.length - 8} more` : ''} by the real Chromium probe (evidence under \`docs/inxanity/agents/\`); no existing verdict was changed.` : ' — the new candidate needs a real Chromium probe, and no existing verdict was changed.'}`);
 lines.push('- Newly discovered ready-made candidates: Catch The Cat (Phaser 3, MIT, GitHub Pages build), on record in `docs/inxanity/expansion-candidates.json`.');
 lines.push('- Agent-authored code: this script and the four agent reports only; no game was authored, rebuilt or bundled.');
 lines.push('- The INXANITY catalog, evidence.json and verified-games.json are unchanged this round.');
