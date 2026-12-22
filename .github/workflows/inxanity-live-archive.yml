@@ -1,0 +1,83 @@
+name: INXANITY live Archive acceptance
+
+# Console TV reads the real AIGAMERIA HTML5 & WASM Game Archive main api/v1
+# through its own snapshot store (ARCHIVE_LIVE=1), and the same real journeys
+# run on desktop, Pixel 7 (Android) and iPhone 13. This workflow never deploys
+# and never merges.
+
+on:
+  push:
+    branches:
+      - 'mission/inxanity-archive-finalization'
+    paths:
+      - 'tests/local/inxanity-live-archive.local.spec.js'
+      - 'tests/local/inxanity-acceptance.local.spec.js'
+      - 'scripts/serve-web.mjs'
+      - 'server/catalog/snapshot-store.js'
+      - '.github/workflows/inxanity-live-archive.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: inxanity-live-archive-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  live-archive:
+    name: Console TV against the real Archive (desktop, Pixel 7, iPhone 13)
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      ARCHIVE_LIVE: '1'
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The live server and the INXANITY tests parse
+        run: |
+          set -euo pipefail
+          node --check scripts/serve-web.mjs
+          node --check tests/local/inxanity-live-archive.local.spec.js
+          node --check tests/local/inxanity-acceptance.local.spec.js
+          cp apps/web/game-library/inxanity-source.js /tmp/inxanity-source.mjs
+          node --check /tmp/inxanity-source.mjs
+          echo 'the live Archive server and the INXANITY tests parse'
+
+      - name: Install Playwright and Chromium for the Console TV tests
+        working-directory: tests/local
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Console TV reads the real Archive main in a real browser
+        working-directory: tests/local
+        env:
+          ARCHIVE_LIVE: '1'
+        run: npx playwright test inxanity-live-archive.local.spec.js --project=desktop --project=pixel-7 --project=iphone-13 --retries=0
+
+      - name: The INXANITY Console TV acceptance against the real Archive
+        working-directory: tests/local
+        env:
+          ARCHIVE_LIVE: '1'
+        run: npx playwright test inxanity-acceptance.local.spec.js --project=desktop --project=pixel-7 --project=iphone-13 --retries=0
+
+      - name: Keep the real test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inxanity-live-archive-acceptance
+          path: |
+            tests/local/report
+            tests/local/test-results
+          if-no-files-found: warn
+          retention-days: 30
