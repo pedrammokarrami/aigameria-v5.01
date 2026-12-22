@@ -1,0 +1,761 @@
+{
+  "schema": "aigameria.phase8.game-validation/1",
+  "generated_at": "2026-12-22T10:51:06.978Z",
+  "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
+  "run_id": "51037742757",
+  "browser": "Chromium 161.0.8219.4",
+  "id": "floppy-bird",
+  "title": "Floppy Bird",
+  "runtimeId": "html5-native",
+  "control": false,
+  "launchUrl": "https://nebez.github.io/floppybird/",
+  "license": "Apache-2.0",
+  "legalStatus": "OPEN_LICENSE",
+  "status": "PARTIAL",
+  "viewports": {
+    "desktop": {
+      "id": "floppy-bird",
+      "title": "Floppy Bird",
+      "runtimeId": "html5-native",
+      "control": false,
+      "viewport": "desktop",
+      "viewportSize": {
+        "width": 1280,
+        "height": 800
+      },
+      "launchUrl": "https://nebez.github.io/floppybird/",
+      "license": "Apache-2.0",
+      "legalStatus": "OPEN_LICENSE",
+      "runtime": {
+        "id": "html5-native",
+        "requires": {
+          "iframe": true
+        },
+        "game_ids": [
+          "a-dark-room",
+          "chrome-dino",
+          "catch-the-cat",
+          "floppy-bird"
+        ]
+      },
+      "status": "PARTIAL",
+      "reason": "real input changed the game, but: the manifest does not match the pinned Vault record",
+      "checks": {
+        "launcher_ready": true,
+        "manifest_integrity": "PASS",
+        "upstream": "FAIL",
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": true,
+        "audio_expected": false,
+        "audio_observed": true,
+        "save_expected": false,
+        "save_measured": false,
+        "save_persisted": null,
+        "exit_returned_to_console_tv": true
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 17,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
+              "run_id": "51037742757",
+              "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
+              "generated_at": "2026-12-22T10:47:42.238Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "FAIL",
+            "note": "At least one manifest game does not match the pinned Vault record.",
+            "mismatches": [
+              "catch-the-cat: the Vault does not list this game"
+            ]
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "floppy-bird",
+          "gameTitle": "Floppy Bird",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://nebez.github.io/floppybird/",
+          "launchedAt": "2026-12-22T10:49:14.805Z",
+          "loadedAt": "2026-12-22T10:49:15.188Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T10:49:14.803Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 22858,
+          "nonBlankRatio": 0.9946,
+          "colors": 91,
+          "mean": 180,
+          "stdDev": 29.8
+        },
+        "idle": {
+          "diffRatio": 0.0724,
+          "meanDiff": 2.7,
+          "sampled": 62720,
+          "changed": 4541
+        },
+        "base": {
+          "title": "Floppy Bird",
+          "readyState": "complete",
+          "textLength": 89,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 3
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0728,
+            "meanDiff": 4,
+            "sampled": 62720,
+            "changed": 4568
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "playIdle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62720,
+          "changed": 0
+        },
+        "playThreshold": 0.0015,
+        "inputThreshold": 0.0015,
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0377,
+            "meanDiff": 0.5,
+            "sampled": 62720,
+            "changed": 2365
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        }
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T10:49:14.812Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "Space",
+            "ArrowUp",
+            "Space"
+          ],
+          "clickedRun": null,
+          "focused": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [
+            "Space",
+            "ArrowUp",
+            "Space"
+          ],
+          "clickedRun": null
+        }
+      ],
+      "audio": {
+        "contexts": 0,
+        "running": 0,
+        "states": [],
+        "sourcesStarted": 0,
+        "mediaPlayCalls": 11,
+        "mediaPlayResolved": 9,
+        "mediaPlayRejected": 2,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T10:49:14.803Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://nebez.github.io/floppybird/",
+        "errorPage": false
+      },
+      "errors": [],
+      "evidence": [
+        "docs/phase8/real-game-validation/floppy-bird/desktop-launcher.png",
+        "docs/phase8/real-game-validation/floppy-bird/desktop-before-input.png",
+        "docs/phase8/real-game-validation/floppy-bird/desktop-after-input.png",
+        "docs/phase8/real-game-validation/floppy-bird/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/floppy-bird/desktop-exit-console-tv.png"
+      ],
+      "duration_ms": 10433,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
+            "run_id": "51037742757",
+            "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
+            "generated_at": "2026-12-22T10:47:42.238Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "FAIL",
+          "checked": 17,
+          "matched": 16,
+          "mismatches": [
+            "catch-the-cat: the Vault does not list this game"
+          ],
+          "note": "At least one manifest game does not match the pinned Vault record."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 17,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T10:49:14.539Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": false,
+          "touchPoints": 0,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "BLOCKED",
+        "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      }
+    },
+    "mobile": {
+      "id": "floppy-bird",
+      "title": "Floppy Bird",
+      "runtimeId": "html5-native",
+      "control": false,
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "launchUrl": "https://nebez.github.io/floppybird/",
+      "license": "Apache-2.0",
+      "legalStatus": "OPEN_LICENSE",
+      "runtime": {
+        "id": "html5-native",
+        "requires": {
+          "iframe": true
+        },
+        "game_ids": [
+          "a-dark-room",
+          "chrome-dino",
+          "catch-the-cat",
+          "floppy-bird"
+        ]
+      },
+      "status": "PARTIAL",
+      "reason": "real input changed the game, but: the manifest does not match the pinned Vault record",
+      "checks": {
+        "launcher_ready": true,
+        "manifest_integrity": "PASS",
+        "upstream": "FAIL",
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": true,
+        "audio_expected": false,
+        "audio_observed": true,
+        "save_expected": false,
+        "save_measured": false,
+        "save_persisted": null,
+        "exit_returned_to_console_tv": true
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 17,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
+              "run_id": "51037742757",
+              "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
+              "generated_at": "2026-12-22T10:47:42.238Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "FAIL",
+            "note": "At least one manifest game does not match the pinned Vault record.",
+            "mismatches": [
+              "catch-the-cat: the Vault does not list this game"
+            ]
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "floppy-bird",
+          "gameTitle": "Floppy Bird",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://nebez.github.io/floppybird/",
+          "launchedAt": "2026-12-22T10:50:56.700Z",
+          "loadedAt": "2026-12-22T10:50:56.984Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T10:50:56.699Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 61634,
+          "nonBlankRatio": 0.9989,
+          "colors": 210,
+          "mean": 180.4,
+          "stdDev": 31.8
+        },
+        "idle": {
+          "diffRatio": 0.0745,
+          "meanDiff": 2.5,
+          "sampled": 62033,
+          "changed": 4622
+        },
+        "base": {
+          "title": "Floppy Bird",
+          "readyState": "complete",
+          "textLength": 89,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 3
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0912,
+            "meanDiff": 5,
+            "sampled": 62033,
+            "changed": 5656
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "playIdle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62033,
+          "changed": 0
+        },
+        "playThreshold": 0.0015,
+        "inputThreshold": 0.0015,
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0436,
+            "meanDiff": 1.6,
+            "sampled": 62033,
+            "changed": 2704
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        }
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T10:50:56.707Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "Space",
+            "ArrowUp",
+            "Space"
+          ],
+          "clickedRun": null,
+          "focused": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [
+            "Space",
+            "ArrowUp",
+            "Space"
+          ],
+          "clickedRun": null
+        }
+      ],
+      "audio": {
+        "contexts": 0,
+        "running": 0,
+        "states": [],
+        "sourcesStarted": 0,
+        "mediaPlayCalls": 10,
+        "mediaPlayResolved": 8,
+        "mediaPlayRejected": 2,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T10:50:56.699Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://nebez.github.io/floppybird/",
+        "errorPage": false
+      },
+      "errors": [],
+      "evidence": [
+        "docs/phase8/real-game-validation/floppy-bird/mobile-launcher.png",
+        "docs/phase8/real-game-validation/floppy-bird/mobile-before-input.png",
+        "docs/phase8/real-game-validation/floppy-bird/mobile-after-input.png",
+        "docs/phase8/real-game-validation/floppy-bird/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/floppy-bird/mobile-exit-console-tv.png"
+      ],
+      "duration_ms": 10631,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
+            "run_id": "51037742757",
+            "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
+            "generated_at": "2026-12-22T10:47:42.238Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "FAIL",
+          "checked": 17,
+          "matched": 16,
+          "mismatches": [
+            "catch-the-cat: the Vault does not list this game"
+          ],
+          "note": "At least one manifest game does not match the pinned Vault record."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 17,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T10:50:56.421Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": true,
+          "touchPoints": 1,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "BLOCKED",
+        "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      }
+    }
+  }
+}

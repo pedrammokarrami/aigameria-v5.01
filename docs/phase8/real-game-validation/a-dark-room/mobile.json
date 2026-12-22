@@ -18,21 +18,23 @@
     },
     "game_ids": [
       "a-dark-room",
-      "chrome-dino"
+      "chrome-dino",
+      "catch-the-cat",
+      "floppy-bird"
     ]
   },
-  "status": "PASS",
-  "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
+  "status": "PARTIAL",
+  "reason": "real input changed the game, but: the manifest does not match the pinned Vault record",
   "checks": {
     "launcher_ready": true,
     "manifest_integrity": "PASS",
-    "upstream": "PASS",
+    "upstream": "FAIL",
     "frame_mounted": true,
     "frame_loaded": true,
     "rendered_picture": true,
     "input_effect": true,
     "progression_observed": true,
-    "motion": false,
+    "motion": true,
     "audio_expected": true,
     "audio_observed": true,
     "save_expected": true,
@@ -50,10 +52,10 @@
       "registry": {
         "ok": true,
         "runtimeCount": 4,
-        "gameCount": 16,
+        "gameCount": 17,
         "digests": {
-          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-          "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2"
+          "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
         },
         "errors": []
       },
@@ -61,25 +63,27 @@
         "status": "PASS",
         "matched": true,
         "digests": {
-          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-          "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2"
+          "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
         },
         "pinned": {
           "schema": "aigameria.phase8.integrity/1",
           "algorithm": "SHA-256",
           "canonical": "JSON.stringify(JSON.parse(text))",
-          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-          "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2",
-          "run_id": "50846255615",
-          "commit": "eca329321b353a0ae984d8e5439ccafd7ca13931",
-          "generated_at": "2026-12-21T16:29:38.604Z"
+          "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
+          "run_id": "51037742757",
+          "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
+          "generated_at": "2026-12-22T10:47:42.238Z"
         },
         "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
       },
       "upstream": {
-        "status": "PASS",
-        "note": "Every manifest game matches the pinned Vault playable-games.json record.",
-        "mismatches": []
+        "status": "FAIL",
+        "note": "At least one manifest game does not match the pinned Vault record.",
+        "mismatches": [
+          "catch-the-cat: the Vault does not list this game"
+        ]
       }
     },
     "bridge": {
@@ -88,8 +92,8 @@
       "gameTitle": "A Dark Room",
       "runtimeId": "html5-native",
       "launchUrl": "https://adarkroom.doublespeakgames.com/",
-      "launchedAt": "2026-12-21T16:30:57.672Z",
-      "loadedAt": "2026-12-21T16:30:58.082Z",
+      "launchedAt": "2026-12-22T10:49:25.353Z",
+      "loadedAt": "2026-12-22T10:49:25.641Z",
       "closedAt": "",
       "restarts": 0,
       "launches": 1,
@@ -137,7 +141,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T16:30:57.671Z",
+        "unlockedAt": "2026-12-22T10:49:25.352Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -150,17 +154,17 @@
     "picture": {
       "width": 780,
       "height": 1352,
-      "bytes": 45800,
-      "nonBlankRatio": 0.9932,
-      "colors": 16,
-      "mean": 251.5,
-      "stdDev": 24.8
+      "bytes": 55370,
+      "nonBlankRatio": 1,
+      "colors": 12,
+      "mean": 251.8,
+      "stdDev": 19.9
     },
     "idle": {
-      "diffRatio": 0.0295,
-      "meanDiff": 4,
+      "diffRatio": 0.0287,
+      "meanDiff": 2.6,
       "sampled": 62033,
-      "changed": 1827
+      "changed": 1780
     },
     "base": {
       "title": "A Dark Room",
@@ -173,30 +177,30 @@
       ]
     },
     "motion": {
-      "frames": 50,
-      "changedSamples": 0
+      "frames": 49,
+      "changedSamples": 1
     },
     "round1": {
       "diff": {
-        "diffRatio": 0.0226,
-        "meanDiff": 1.2,
+        "diffRatio": 0.0451,
+        "meanDiff": 2.6,
         "sampled": 62033,
-        "changed": 1405
+        "changed": 2795
       },
       "domChanged": true,
       "textChanged": true,
       "svgChanged": false,
-      "pixelPass": false
+      "pixelPass": true
     },
     "playIdle": null,
-    "playThreshold": 0.030975,
-    "inputThreshold": 0.030975,
+    "playThreshold": 0.030135000000000002,
+    "inputThreshold": 0.030135000000000002,
     "round2": {
       "diff": {
         "diffRatio": 0.0182,
         "meanDiff": 1.1,
         "sampled": 62033,
-        "changed": 1132
+        "changed": 1126
       },
       "domChanged": true,
       "textChanged": true,
@@ -207,7 +211,7 @@
   "steps": [
     {
       "step": "play-clicked",
-      "at": "2026-12-21T16:30:57.679Z"
+      "at": "2026-12-22T10:49:25.360Z"
     },
     {
       "step": "input-round-1",
@@ -250,7 +254,7 @@
     "state": "running",
     "running": true,
     "contexts": 1,
-    "unlockedAt": "2026-12-21T16:30:57.671Z",
+    "unlockedAt": "2026-12-22T10:49:25.352Z",
     "gesture": "pointerdown",
     "audibleOutputObservable": false,
     "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -283,7 +287,7 @@
     "docs/phase8/real-game-validation/a-dark-room/mobile-after-round2.png",
     "docs/phase8/real-game-validation/a-dark-room/mobile-exit-console-tv.png"
   ],
-  "duration_ms": 20037,
+  "duration_ms": 20103,
   "launcher": {
     "ready": true,
     "errors": [],
@@ -291,40 +295,42 @@
       "status": "PASS",
       "matched": true,
       "digests": {
-        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-        "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2"
+        "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
       },
       "pinned": {
         "schema": "aigameria.phase8.integrity/1",
         "algorithm": "SHA-256",
         "canonical": "JSON.stringify(JSON.parse(text))",
-        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-        "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2",
-        "run_id": "50846255615",
-        "commit": "eca329321b353a0ae984d8e5439ccafd7ca13931",
-        "generated_at": "2026-12-21T16:29:38.604Z"
+        "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
+        "run_id": "51037742757",
+        "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
+        "generated_at": "2026-12-22T10:47:42.238Z"
       },
       "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
     },
     "upstream": {
-      "status": "PASS",
-      "checked": 16,
+      "status": "FAIL",
+      "checked": 17,
       "matched": 16,
-      "mismatches": [],
-      "note": "Every manifest game matches the pinned Vault playable-games.json record."
+      "mismatches": [
+        "catch-the-cat: the Vault does not list this game"
+      ],
+      "note": "At least one manifest game does not match the pinned Vault record."
     },
     "registry": {
       "ok": true,
       "runtimeCount": 4,
-      "gameCount": 16,
+      "gameCount": 17,
       "digests": {
-        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-        "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2"
+        "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
       },
       "errors": []
     },
     "capabilities": {
-      "at": "2026-12-21T16:30:57.337Z",
+      "at": "2026-12-22T10:49:25.016Z",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
       "platform": "Linux x86_64",
       "language": "en-US",

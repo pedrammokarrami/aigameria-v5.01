@@ -28,7 +28,7 @@
   "checks": {
     "launcher_ready": true,
     "manifest_integrity": "PASS",
-    "upstream": "PASS",
+    "upstream": "FAIL",
     "frame_mounted": true,
     "frame_loaded": true,
     "rendered_picture": true,
@@ -52,10 +52,10 @@
       "registry": {
         "ok": true,
         "runtimeCount": 4,
-        "gameCount": 16,
+        "gameCount": 17,
         "digests": {
-          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-          "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2"
+          "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
         },
         "errors": []
       },
@@ -63,25 +63,27 @@
         "status": "PASS",
         "matched": true,
         "digests": {
-          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-          "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2"
+          "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
         },
         "pinned": {
           "schema": "aigameria.phase8.integrity/1",
           "algorithm": "SHA-256",
           "canonical": "JSON.stringify(JSON.parse(text))",
-          "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-          "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2",
-          "run_id": "50846255615",
-          "commit": "eca329321b353a0ae984d8e5439ccafd7ca13931",
-          "generated_at": "2026-12-21T16:29:38.604Z"
+          "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
+          "run_id": "51037742757",
+          "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
+          "generated_at": "2026-12-22T10:47:42.238Z"
         },
         "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
       },
       "upstream": {
-        "status": "PASS",
-        "note": "Every manifest game matches the pinned Vault playable-games.json record.",
-        "mismatches": []
+        "status": "FAIL",
+        "note": "At least one manifest game does not match the pinned Vault record.",
+        "mismatches": [
+          "catch-the-cat: the Vault does not list this game"
+        ]
       }
     },
     "bridge": {
@@ -90,8 +92,8 @@
       "gameTitle": "Formula 1 (WASM-4)",
       "runtimeId": "wasm4",
       "launchUrl": "https://joyrider3774.github.io/formula1_wasm4/",
-      "launchedAt": "2026-12-21T16:30:23.990Z",
-      "loadedAt": "2026-12-21T16:30:24.134Z",
+      "launchedAt": "2026-12-22T10:48:28.740Z",
+      "loadedAt": "2026-12-22T10:48:28.886Z",
       "closedAt": "",
       "restarts": 0,
       "launches": 1,
@@ -142,7 +144,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-21T16:30:23.989Z",
+        "unlockedAt": "2026-12-22T10:48:28.738Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -203,7 +205,7 @@
   "steps": [
     {
       "step": "play-clicked",
-      "at": "2026-12-21T16:30:23.996Z"
+      "at": "2026-12-22T10:48:28.747Z"
     },
     {
       "step": "input-round-1",
@@ -228,7 +230,7 @@
     "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
     "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png"
   ],
-  "duration_ms": 8162,
+  "duration_ms": 8199,
   "launcher": {
     "ready": true,
     "errors": [],
@@ -236,40 +238,42 @@
       "status": "PASS",
       "matched": true,
       "digests": {
-        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-        "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2"
+        "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
       },
       "pinned": {
         "schema": "aigameria.phase8.integrity/1",
         "algorithm": "SHA-256",
         "canonical": "JSON.stringify(JSON.parse(text))",
-        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-        "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2",
-        "run_id": "50846255615",
-        "commit": "eca329321b353a0ae984d8e5439ccafd7ca13931",
-        "generated_at": "2026-12-21T16:29:38.604Z"
+        "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
+        "run_id": "51037742757",
+        "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
+        "generated_at": "2026-12-22T10:47:42.238Z"
       },
       "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
     },
     "upstream": {
-      "status": "PASS",
-      "checked": 16,
+      "status": "FAIL",
+      "checked": 17,
       "matched": 16,
-      "mismatches": [],
-      "note": "Every manifest game matches the pinned Vault playable-games.json record."
+      "mismatches": [
+        "catch-the-cat: the Vault does not list this game"
+      ],
+      "note": "At least one manifest game does not match the pinned Vault record."
     },
     "registry": {
       "ok": true,
       "runtimeCount": 4,
-      "gameCount": 16,
+      "gameCount": 17,
       "digests": {
-        "runtimes": "473ba6468ea1cf40b352df6e8f36f0ae858fbc71ab16652075bb0a2d82f383b8",
-        "games": "5f521044bb2920ff2dd3c1affab022456737ba669a10e13b18f0576bdb150ad2"
+        "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
       },
       "errors": []
     },
     "capabilities": {
-      "at": "2026-12-21T16:30:23.760Z",
+      "at": "2026-12-22T10:48:28.484Z",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
       "platform": "Linux x86_64",
       "language": "en-US",
