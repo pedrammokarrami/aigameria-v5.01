@@ -2,7 +2,7 @@
   "schema": "aigameria.inxanity.playable-expansion-candidates/1",
   "at": "2026-12-22",
   "branch": "mission/inxanity-archive-finalization",
-  "note": "Newly discovered ready-made repositories from a GitHub search (GitHub API on 2026-12-22) for the zero-authoring playable expansion. They are NOT in the 306-game INXANITY catalog. Catch The Cat has since been probed with real Chromium and its evidence records PLAYABLE; the other entries stay DISCOVERED or LICENSE_CHECKED. None is added to the INXANITY catalog yet.",
+  "note": "Newly discovered ready-made repositories from a GitHub search (GitHub API on 2026-12-22) for the zero-authoring playable expansion. They are NOT in the 306-game INXANITY catalog. Catch The Cat has since been probed with real Chromium and its evidence records PLAYABLE; the channingbreeze/games collection has since been enumerated from its own master tarball and probed game by game (see its probe record); the other entries stay DISCOVERED or LICENSE_CHECKED. None is added to the INXANITY catalog yet.",
   "baseline": {
     "catalog": "apps/web/game-library/inxanity/catalog.json (306 INXANITY Games games)",
     "evidence": "apps/web/game-library/inxanity/evidence.json",
@@ -68,7 +68,23 @@
       "archived": false,
       "requires_account": false,
       "notes": "A collection of small Phaser games (a multi-game repository, not one game). Its homepage is a plain http:// site and GitHub Pages is off, so it needs a build to be framed.",
-      "why_candidate": "MIT licensed Phaser games; each game needs to be identified and a hosted build located before a probe."
+      "why_candidate": "MIT licensed Phaser games; each game needs to be identified and a hosted build located before a probe.",
+      "probe": {
+        "status": "PROBED",
+        "evidence": "docs/inxanity/agents/phaser-collection/evidence.json",
+        "at": "2026-12-22T12:38:57.528Z",
+        "job": 157639316870,
+        "commit": "8335c91",
+        "summary": {
+          "candidates": 95,
+          "readme_listed": 93,
+          "playable": 24,
+          "partial": 10,
+          "not_playable": 60,
+          "blocked": 1
+        },
+        "note": "Enumerated from the repository's own master tarball at run time (README game list and every folder with an index.html/index.htm, except partials, services and tools); each game served from those extracted files at its repository path by a local static HTTP server and opened in real Chromium at desktop 1440x900 (mouse) and phone 390x844 (touch). The README official host game.webxinxin.com did not answer (fetch failed). None of the 24 PLAYABLE games is yet a row of the INXANITY catalog."
+      }
     },
     {
       "id": "rroylance-phaser-starter",
