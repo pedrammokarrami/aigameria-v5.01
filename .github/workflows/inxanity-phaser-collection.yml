@@ -1,0 +1,82 @@
+name: inxanity phaser collection probe
+
+# Enumerates channingbreeze/games (MIT) from its README and master tree at
+# run time, opens every game in real Chromium from its own repository file
+# through htmlpreview.github.io at the desktop 1440x900 (mouse) and phone
+# 390x844 (touch) profiles, and commits the measured evidence to this
+# branch. The README's official host is checked too. No game is authored
+# and no verdict is changed.
+
+on:
+  push:
+    branches:
+      - 'agent/phaser-collection-probe'
+    paths:
+      - 'tests/inxanity/phaser-collection-probe.mjs'
+      - '.github/workflows/inxanity-phaser-collection.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inxanity-phaser-collection-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Phaser collection real Chromium probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the probe parses
+        run: node --check tests/inxanity/phaser-collection-probe.mjs
+      - name: Install Playwright, Chromium and pngjs
+        working-directory: tests/inxanity
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run the real Chromium probe of the Phaser collection
+        env:
+          INXANITY_COLLECTION_CONCURRENCY: '3'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tests/inxanity/phaser-collection-probe.mjs
+      - name: Keep the probe evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inxanity-phaser-collection-evidence
+          path: docs/inxanity/agents/phaser-collection
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Commit the probe evidence to this branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ ! -d docs/inxanity/agents/phaser-collection ]; then
+            echo 'the probe wrote no evidence directory'
+            exit 0
+          fi
+          git add -A docs/inxanity/agents/phaser-collection
+          if git diff --cached --quiet; then
+            echo 'the phaser collection evidence is already up to date'
+            exit 0
+          fi
+          git commit -m 'evidence(phaser-collection): the real Chromium probe evidence [skip ci]'
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'the phaser collection evidence could not be pushed after retries' >&2
+          exit 1
