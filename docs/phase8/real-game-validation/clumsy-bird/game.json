@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.game-validation/1",
-  "generated_at": "2026-12-22T15:35:17.599Z",
-  "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-  "run_id": "51096032005",
+  "generated_at": "2026-12-22T15:50:26.839Z",
+  "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+  "run_id": "51099585628",
   "browser": "Chromium 161.0.8219.4",
   "id": "clumsy-bird",
   "title": "Clumsy Bird",
@@ -37,7 +37,7 @@
         ]
       },
       "status": "PARTIAL",
-      "reason": "real input changed the game, but: audio initialisation was expected but not observed in the game frame",
+      "reason": "real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
@@ -46,7 +46,7 @@
         "frame_loaded": true,
         "rendered_picture": true,
         "input_effect": true,
-        "progression_observed": true,
+        "progression_observed": false,
         "motion": true,
         "audio_expected": true,
         "audio_observed": false,
@@ -68,7 +68,7 @@
             "gameCount": 17,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
             },
             "errors": []
           },
@@ -77,17 +77,17 @@
             "matched": true,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
-              "run_id": "51096032005",
-              "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-              "generated_at": "2026-12-22T15:30:01.629Z"
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf",
+              "run_id": "51099585628",
+              "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+              "generated_at": "2026-12-22T15:45:09.549Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -103,8 +103,8 @@
           "gameTitle": "Clumsy Bird",
           "runtimeId": "melonjs",
           "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
-          "launchedAt": "2026-12-22T15:31:26.208Z",
-          "loadedAt": "2026-12-22T15:31:26.416Z",
+          "launchedAt": "2026-12-22T15:46:23.703Z",
+          "loadedAt": "2026-12-22T15:46:24.143Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -154,7 +154,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-22T15:31:26.206Z",
+            "unlockedAt": "2026-12-22T15:46:23.701Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -167,17 +167,17 @@
         "picture": {
           "width": 1280,
           "height": 735,
-          "bytes": 16678,
+          "bytes": 16673,
           "nonBlankRatio": 0.9732,
           "colors": 64,
           "mean": 157.5,
           "stdDev": 54.6
         },
         "idle": {
-          "diffRatio": 0.0086,
-          "meanDiff": 0.3,
+          "diffRatio": 0.0088,
+          "meanDiff": 0.4,
           "sampled": 62720,
-          "changed": 540
+          "changed": 550
         },
         "base": {
           "title": "Clumsy Bird",
@@ -198,10 +198,10 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0638,
-            "meanDiff": 6.3,
+            "diffRatio": 0.0765,
+            "meanDiff": 6.8,
             "sampled": 62720,
-            "changed": 3999
+            "changed": 4798
           },
           "domChanged": false,
           "textChanged": false,
@@ -209,30 +209,30 @@
           "pixelPass": true
         },
         "playIdle": {
-          "diffRatio": 0.0496,
-          "meanDiff": 5.5,
+          "diffRatio": 0.0515,
+          "meanDiff": 5.8,
           "sampled": 62720,
-          "changed": 3108
+          "changed": 3230
         },
-        "playThreshold": 0.05208,
-        "inputThreshold": 0.05208,
+        "playThreshold": 0.054075,
+        "inputThreshold": 0.054075,
         "round2": {
           "diff": {
-            "diffRatio": 0.0708,
-            "meanDiff": 6.6,
+            "diffRatio": 0.0524,
+            "meanDiff": 5.8,
             "sampled": 62720,
-            "changed": 4443
+            "changed": 3285
           },
           "domChanged": false,
           "textChanged": false,
           "svgChanged": false,
-          "pixelPass": true
+          "pixelPass": false
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-22T15:31:26.213Z"
+          "at": "2026-12-22T15:46:23.711Z"
         },
         {
           "step": "input-round-1",
@@ -264,7 +264,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T15:31:26.206Z",
+        "unlockedAt": "2026-12-22T15:46:23.701Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -289,7 +289,7 @@
         "docs/phase8/real-game-validation/clumsy-bird/desktop-after-round2.png",
         "docs/phase8/real-game-validation/clumsy-bird/desktop-exit-console-tv.png"
       ],
-      "duration_ms": 10910,
+      "duration_ms": 11742,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -298,17 +298,17 @@
           "matched": true,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
-            "run_id": "51096032005",
-            "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-            "generated_at": "2026-12-22T15:30:01.629Z"
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf",
+            "run_id": "51099585628",
+            "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+            "generated_at": "2026-12-22T15:45:09.549Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -328,12 +328,12 @@
           "gameCount": 17,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-22T15:31:25.991Z",
+          "at": "2026-12-22T15:46:23.381Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -404,7 +404,7 @@
         ]
       },
       "status": "PARTIAL",
-      "reason": "real input changed the game, but: audio initialisation was expected but not observed in the game frame",
+      "reason": "real input changed the game, but: a second input showed no continued progression; audio initialisation was expected but not observed in the game frame",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
@@ -413,7 +413,7 @@
         "frame_loaded": true,
         "rendered_picture": true,
         "input_effect": true,
-        "progression_observed": true,
+        "progression_observed": false,
         "motion": true,
         "audio_expected": true,
         "audio_observed": false,
@@ -435,7 +435,7 @@
             "gameCount": 17,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
             },
             "errors": []
           },
@@ -444,17 +444,17 @@
             "matched": true,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
-              "run_id": "51096032005",
-              "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-              "generated_at": "2026-12-22T15:30:01.629Z"
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf",
+              "run_id": "51099585628",
+              "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+              "generated_at": "2026-12-22T15:45:09.549Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -470,8 +470,8 @@
           "gameTitle": "Clumsy Bird",
           "runtimeId": "melonjs",
           "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
-          "launchedAt": "2026-12-22T15:35:06.850Z",
-          "loadedAt": "2026-12-22T15:35:07.033Z",
+          "launchedAt": "2026-12-22T15:50:15.627Z",
+          "loadedAt": "2026-12-22T15:50:15.785Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -521,7 +521,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-22T15:35:06.848Z",
+            "unlockedAt": "2026-12-22T15:50:15.625Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -534,17 +534,17 @@
         "picture": {
           "width": 780,
           "height": 1352,
-          "bytes": 13661,
+          "bytes": 13659,
           "nonBlankRatio": 0.9921,
           "colors": 35,
           "mean": 140.2,
           "stdDev": 39.7
         },
         "idle": {
-          "diffRatio": 0.0038,
-          "meanDiff": 0.2,
+          "diffRatio": 0.0025,
+          "meanDiff": 0.1,
           "sampled": 62033,
-          "changed": 238
+          "changed": 156
         },
         "base": {
           "title": "Clumsy Bird",
@@ -565,10 +565,10 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0331,
-            "meanDiff": 3,
+            "diffRatio": 0.0311,
+            "meanDiff": 2.9,
             "sampled": 62033,
-            "changed": 2054
+            "changed": 1930
           },
           "domChanged": false,
           "textChanged": false,
@@ -576,30 +576,30 @@
           "pixelPass": true
         },
         "playIdle": {
-          "diffRatio": 0.022,
-          "meanDiff": 2.4,
+          "diffRatio": 0.0227,
+          "meanDiff": 2.5,
           "sampled": 62033,
-          "changed": 1362
+          "changed": 1410
         },
-        "playThreshold": 0.0231,
-        "inputThreshold": 0.0231,
+        "playThreshold": 0.023835000000000002,
+        "inputThreshold": 0.023835000000000002,
         "round2": {
           "diff": {
-            "diffRatio": 0.0276,
-            "meanDiff": 2.7,
+            "diffRatio": 0.0231,
+            "meanDiff": 2.6,
             "sampled": 62033,
-            "changed": 1713
+            "changed": 1436
           },
           "domChanged": false,
           "textChanged": false,
           "svgChanged": false,
-          "pixelPass": true
+          "pixelPass": false
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-22T15:35:06.857Z"
+          "at": "2026-12-22T15:50:15.635Z"
         },
         {
           "step": "input-round-1",
@@ -631,7 +631,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T15:35:06.848Z",
+        "unlockedAt": "2026-12-22T15:50:15.625Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -656,7 +656,7 @@
         "docs/phase8/real-game-validation/clumsy-bird/mobile-after-round2.png",
         "docs/phase8/real-game-validation/clumsy-bird/mobile-exit-console-tv.png"
       ],
-      "duration_ms": 11150,
+      "duration_ms": 11668,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -665,17 +665,17 @@
           "matched": true,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
-            "run_id": "51096032005",
-            "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-            "generated_at": "2026-12-22T15:30:01.629Z"
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf",
+            "run_id": "51099585628",
+            "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+            "generated_at": "2026-12-22T15:45:09.549Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -695,12 +695,12 @@
           "gameCount": 17,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-22T15:35:06.502Z",
+          "at": "2026-12-22T15:50:15.250Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",

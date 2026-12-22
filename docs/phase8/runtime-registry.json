@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.phase8.runtime-registry/1",
   "phase": 8,
-  "generated_at": "2026-12-22T15:37:13.317Z",
-  "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-  "run_id": "51096032005",
+  "generated_at": "2026-12-22T15:52:40.200Z",
+  "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+  "run_id": "51099585628",
   "upstream": {
     "role": "The Universal Gaming Source Vault is the source reference for runtime metadata, licences and game records. Its verified vertical slice is the FCEUmm libretro core in a native Linux host with a generated homebrew NES test ROM; Phase 8 reuses this record and does not reimplement that core or bundle any ROM.",
     "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
@@ -87,8 +87,8 @@
         "status": "VERIFIED",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
-          "PASS": 6,
-          "PARTIAL": 2,
+          "PASS": 7,
+          "PARTIAL": 1,
           "BLOCKED": 0,
           "NOT_PLAYABLE": 2,
           "UNVERIFIED": 0
@@ -126,9 +126,9 @@
           },
           {
             "id": "chrome-dino",
-            "status": "PARTIAL",
-            "desktop": "PARTIAL",
-            "mobile": "PARTIAL",
+            "status": "PASS",
+            "desktop": "PASS",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png",
               "docs/phase8/real-game-validation/chrome-dino/desktop-before-input.png",
@@ -145,8 +145,8 @@
           {
             "id": "hexgl",
             "status": "PARTIAL",
-            "desktop": "PASS",
-            "mobile": "PARTIAL",
+            "desktop": "PARTIAL",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/hexgl/desktop-launcher.png",
               "docs/phase8/real-game-validation/hexgl/desktop-before-input.png",
@@ -268,19 +268,21 @@
             "id": "skifree-js",
             "status": "NOT_PLAYABLE",
             "desktop": "NOT_PLAYABLE",
-            "mobile": "NOT_PLAYABLE",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/skifree-js/desktop-launcher.png",
               "docs/phase8/real-game-validation/skifree-js/desktop-before-input.png",
               "docs/phase8/real-game-validation/skifree-js/desktop-after-input.png",
               "docs/phase8/real-game-validation/skifree-js/mobile-launcher.png",
               "docs/phase8/real-game-validation/skifree-js/mobile-before-input.png",
-              "docs/phase8/real-game-validation/skifree-js/mobile-after-input.png"
+              "docs/phase8/real-game-validation/skifree-js/mobile-after-input.png",
+              "docs/phase8/real-game-validation/skifree-js/mobile-after-round2.png",
+              "docs/phase8/real-game-validation/skifree-js/mobile-exit-console-tv.png"
             ]
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51096032005",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51099585628",
           "runtime_job": null
         },
         "note": "At least one game in this runtime family passed both desktop and mobile measurements in this Phase 8 run."
@@ -341,13 +343,13 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "NOT_PLAYABLE",
+        "status": "VERIFIED",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
-          "PASS": 0,
+          "PASS": 1,
           "PARTIAL": 0,
           "BLOCKED": 0,
-          "NOT_PLAYABLE": 3,
+          "NOT_PLAYABLE": 2,
           "UNVERIFIED": 0
         },
         "tested_games": [
@@ -358,56 +360,56 @@
         "games": [
           {
             "id": "2048",
-            "status": "NOT_PLAYABLE",
-            "desktop": "NOT_PLAYABLE",
-            "mobile": "NOT_PLAYABLE",
+            "status": "PASS",
+            "desktop": "PASS",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/2048/desktop-launcher.png",
               "docs/phase8/real-game-validation/2048/desktop-before-input.png",
               "docs/phase8/real-game-validation/2048/desktop-after-input.png",
+              "docs/phase8/real-game-validation/2048/desktop-after-round2.png",
+              "docs/phase8/real-game-validation/2048/desktop-exit-console-tv.png",
               "docs/phase8/real-game-validation/2048/mobile-launcher.png",
               "docs/phase8/real-game-validation/2048/mobile-before-input.png",
-              "docs/phase8/real-game-validation/2048/mobile-after-input.png"
+              "docs/phase8/real-game-validation/2048/mobile-after-input.png",
+              "docs/phase8/real-game-validation/2048/mobile-after-round2.png",
+              "docs/phase8/real-game-validation/2048/mobile-exit-console-tv.png"
             ]
           },
           {
             "id": "sapper-wasm4",
             "status": "NOT_PLAYABLE",
             "desktop": "NOT_PLAYABLE",
-            "mobile": "PARTIAL",
+            "mobile": "NOT_PLAYABLE",
             "evidence": [
               "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png",
               "docs/phase8/real-game-validation/sapper-wasm4/desktop-before-input.png",
               "docs/phase8/real-game-validation/sapper-wasm4/desktop-after-input.png",
               "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png",
               "docs/phase8/real-game-validation/sapper-wasm4/mobile-before-input.png",
-              "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png",
-              "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-round2.png",
-              "docs/phase8/real-game-validation/sapper-wasm4/mobile-exit-console-tv.png"
+              "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png"
             ]
           },
           {
             "id": "formula-1-wasm4",
             "status": "NOT_PLAYABLE",
             "desktop": "NOT_PLAYABLE",
-            "mobile": "PARTIAL",
+            "mobile": "NOT_PLAYABLE",
             "evidence": [
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/mobile-before-input.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-round2.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-exit-console-tv.png"
+              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png"
             ]
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51096032005",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51099585628",
           "runtime_job": null
         },
-        "note": "No game in this runtime family was measured playable in this run."
+        "note": "At least one game in this runtime family passed both desktop and mobile measurements in this Phase 8 run."
       }
     },
     {
@@ -495,7 +497,7 @@
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51096032005",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51099585628",
           "runtime_job": null
         },
         "note": "Real playable input was measured, but at least one check stayed incomplete; see the game rows."
@@ -604,7 +606,7 @@
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51096032005",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51099585628",
           "runtime_job": null
         },
         "note": "At least one game in this runtime family passed both desktop and mobile measurements in this Phase 8 run."
@@ -615,6 +617,7 @@
     "runtime_families": 4,
     "verified_families": [
       "html5-native",
+      "wasm4",
       "blockly-games"
     ],
     "partial_families": [

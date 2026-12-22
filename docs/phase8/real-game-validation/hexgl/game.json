@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.game-validation/1",
-  "generated_at": "2026-12-22T15:35:46.468Z",
-  "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-  "run_id": "51096032005",
+  "generated_at": "2026-12-22T15:50:57.540Z",
+  "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+  "run_id": "51099585628",
   "browser": "Chromium 161.0.8219.4",
   "id": "hexgl",
   "title": "HexGL",
@@ -22,381 +22,6 @@
       "viewportSize": {
         "width": 1280,
         "height": 800
-      },
-      "launchUrl": "https://hexgl.bkcore.com/play/",
-      "license": "MIT",
-      "legalStatus": "OPEN_LICENSE",
-      "runtime": {
-        "id": "html5-native",
-        "requires": {
-          "iframe": true
-        },
-        "game_ids": [
-          "a-dark-room",
-          "chrome-dino",
-          "catch-the-cat",
-          "floppy-bird",
-          "hexgl",
-          "astray",
-          "battle-city",
-          "river-raid",
-          "pac-man",
-          "skifree-js"
-        ]
-      },
-      "status": "PASS",
-      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
-      "checks": {
-        "launcher_ready": true,
-        "manifest_integrity": "PASS",
-        "upstream": "PASS",
-        "frame_mounted": true,
-        "frame_loaded": true,
-        "rendered_picture": true,
-        "input_effect": true,
-        "progression_observed": true,
-        "motion": true,
-        "audio_expected": false,
-        "audio_observed": false,
-        "save_expected": false,
-        "save_measured": false,
-        "save_persisted": null,
-        "exit_returned_to_console_tv": true
-      },
-      "pause": {
-        "supported": false,
-        "tested": false,
-        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
-      },
-      "measurements": {
-        "launcher": {
-          "registry": {
-            "ok": true,
-            "runtimeCount": 4,
-            "gameCount": 17,
-            "digests": {
-              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
-            },
-            "errors": []
-          },
-          "integrity": {
-            "status": "PASS",
-            "matched": true,
-            "digests": {
-              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
-            },
-            "pinned": {
-              "schema": "aigameria.phase8.integrity/1",
-              "algorithm": "SHA-256",
-              "canonical": "JSON.stringify(JSON.parse(text))",
-              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
-              "run_id": "51096032005",
-              "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-              "generated_at": "2026-12-22T15:30:01.629Z"
-            },
-            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
-          },
-          "upstream": {
-            "status": "PASS",
-            "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
-            "mismatches": []
-          }
-        },
-        "bridge": {
-          "phase": "loaded",
-          "gameId": "hexgl",
-          "gameTitle": "HexGL",
-          "runtimeId": "html5-native",
-          "launchUrl": "https://hexgl.bkcore.com/play/",
-          "launchedAt": "2026-12-22T15:31:51.740Z",
-          "loadedAt": "2026-12-22T15:31:53.862Z",
-          "closedAt": "",
-          "restarts": 0,
-          "launches": 1,
-          "errors": [],
-          "slow": false,
-          "exitRequested": false,
-          "exitedTo": "",
-          "padEvents": [],
-          "requires": {
-            "iframe": true
-          },
-          "profile": {
-            "keyboard": {
-              "left": "ArrowLeft",
-              "right": "ArrowRight",
-              "up": "ArrowUp",
-              "down": "ArrowDown",
-              "action": "Space",
-              "secondary": "Enter",
-              "pause": "KeyP",
-              "back": "Escape"
-            },
-            "gamepad": {
-              "action": "Space",
-              "secondary": "Enter",
-              "start": "Enter",
-              "up": "ArrowUp",
-              "down": "ArrowDown",
-              "left": "ArrowLeft",
-              "right": "ArrowRight"
-            },
-            "pointer": "native game controls in the frame",
-            "touch": "native game controls in the frame",
-            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
-          },
-          "pauseSupported": false,
-          "pause": {
-            "supported": false,
-            "tested": false,
-            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
-          },
-          "framePresent": true,
-          "audio": {
-            "supported": true,
-            "state": "running",
-            "running": true,
-            "contexts": 1,
-            "unlockedAt": "2026-12-22T15:31:51.739Z",
-            "gesture": "pointerdown",
-            "audibleOutputObservable": false,
-            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
-          },
-          "gamepad": {
-            "polling": true,
-            "physicalHardwareVerified": false
-          }
-        },
-        "picture": {
-          "width": 1280,
-          "height": 735,
-          "bytes": 650409,
-          "nonBlankRatio": 1,
-          "colors": 333,
-          "mean": 185.3,
-          "stdDev": 50.9
-        },
-        "idle": {
-          "diffRatio": 0.1558,
-          "meanDiff": 5.9,
-          "sampled": 62720,
-          "changed": 9770
-        },
-        "base": {
-          "title": "HexGL by BKcore",
-          "readyState": "complete",
-          "textLength": 69,
-          "svgLength": 0,
-          "canvases": [],
-          "storageKeys": []
-        },
-        "motion": {
-          "frames": 48,
-          "changedSamples": 3
-        },
-        "round1": {
-          "diff": {
-            "diffRatio": 0.2984,
-            "meanDiff": 10.8,
-            "sampled": 62720,
-            "changed": 18717
-          },
-          "domChanged": false,
-          "textChanged": false,
-          "svgChanged": false,
-          "pixelPass": true
-        },
-        "playIdle": {
-          "diffRatio": 0.2059,
-          "meanDiff": 7.3,
-          "sampled": 62720,
-          "changed": 12914
-        },
-        "playThreshold": 0.216195,
-        "inputThreshold": 0.216195,
-        "round2": {
-          "diff": {
-            "diffRatio": 0.2548,
-            "meanDiff": 9,
-            "sampled": 62720,
-            "changed": 15981
-          },
-          "domChanged": false,
-          "textChanged": false,
-          "svgChanged": false,
-          "pixelPass": true
-        }
-      },
-      "steps": [
-        {
-          "step": "play-clicked",
-          "at": "2026-12-22T15:31:51.746Z"
-        },
-        {
-          "step": "input-round-1",
-          "clicked": null,
-          "keys": [
-            "ArrowUp",
-            "ArrowRight"
-          ],
-          "clickedRun": null,
-          "focused": true
-        },
-        {
-          "step": "input-round-2",
-          "clicked": null,
-          "keys": [
-            "ArrowUp",
-            "ArrowLeft"
-          ],
-          "clickedRun": null
-        }
-      ],
-      "audio": {
-        "contexts": 0,
-        "running": 0,
-        "states": [],
-        "sourcesStarted": 0,
-        "mediaPlayCalls": 0,
-        "mediaPlayResolved": 0,
-        "mediaPlayRejected": 0,
-        "errors": [],
-        "audibleOutputObservable": false,
-        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
-      },
-      "bridgeAudio": {
-        "supported": true,
-        "state": "running",
-        "running": true,
-        "contexts": 1,
-        "unlockedAt": "2026-12-22T15:31:51.739Z",
-        "gesture": "pointerdown",
-        "audibleOutputObservable": false,
-        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
-      },
-      "save": {
-        "expected": false,
-        "keysBefore": [],
-        "keysAfter": [],
-        "measured": false,
-        "persisted": null,
-        "note": "no save data expected and no localStorage keys written"
-      },
-      "frame": {
-        "url": "https://hexgl.bkcore.com/play/",
-        "errorPage": false
-      },
-      "errors": [],
-      "evidence": [
-        "docs/phase8/real-game-validation/hexgl/desktop-launcher.png",
-        "docs/phase8/real-game-validation/hexgl/desktop-before-input.png",
-        "docs/phase8/real-game-validation/hexgl/desktop-after-input.png",
-        "docs/phase8/real-game-validation/hexgl/desktop-after-round2.png",
-        "docs/phase8/real-game-validation/hexgl/desktop-exit-console-tv.png"
-      ],
-      "duration_ms": 14015,
-      "launcher": {
-        "ready": true,
-        "errors": [],
-        "integrity": {
-          "status": "PASS",
-          "matched": true,
-          "digests": {
-            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
-          },
-          "pinned": {
-            "schema": "aigameria.phase8.integrity/1",
-            "algorithm": "SHA-256",
-            "canonical": "JSON.stringify(JSON.parse(text))",
-            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
-            "run_id": "51096032005",
-            "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-            "generated_at": "2026-12-22T15:30:01.629Z"
-          },
-          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
-        },
-        "upstream": {
-          "status": "PASS",
-          "checked": 16,
-          "matched": 16,
-          "additions": [
-            "catch-the-cat"
-          ],
-          "mismatches": [],
-          "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
-        },
-        "registry": {
-          "ok": true,
-          "runtimeCount": 4,
-          "gameCount": 17,
-          "digests": {
-            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
-          },
-          "errors": []
-        },
-        "capabilities": {
-          "at": "2026-12-22T15:31:51.530Z",
-          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
-          "platform": "Linux x86_64",
-          "language": "en-US",
-          "deviceMemoryGb": 16,
-          "hardwareConcurrency": 4,
-          "webAssembly": true,
-          "webGL": true,
-          "webGL2": true,
-          "webAudio": true,
-          "gamepadApi": true,
-          "connectedGamepads": 1,
-          "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
-          "fullscreen": true,
-          "localStorage": true,
-          "touch": false,
-          "touchPoints": 0,
-          "pointer": true,
-          "canvas": true,
-          "iframe": true,
-          "secureContext": true,
-          "viewport": {
-            "width": 1280,
-            "height": 800
-          }
-        },
-        "audio": {
-          "supported": true,
-          "state": "idle",
-          "running": false,
-          "contexts": 0,
-          "unlockedAt": "",
-          "gesture": "",
-          "audibleOutputObservable": false,
-          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
-        }
-      },
-      "launcherCard": {
-        "manifestStatus": "BLOCKED",
-        "badge": "BLOCKED"
-      },
-      "exit": {
-        "url": "http://127.0.0.1:4198/console-tv.html",
-        "view": "makers",
-        "makerCards": 16
-      }
-    },
-    "mobile": {
-      "id": "hexgl",
-      "title": "HexGL",
-      "runtimeId": "html5-native",
-      "control": false,
-      "viewport": "mobile",
-      "viewportSize": {
-        "width": 390,
-        "height": 844
       },
       "launchUrl": "https://hexgl.bkcore.com/play/",
       "license": "MIT",
@@ -451,7 +76,7 @@
             "gameCount": 17,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
             },
             "errors": []
           },
@@ -460,17 +85,17 @@
             "matched": true,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
-              "run_id": "51096032005",
-              "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-              "generated_at": "2026-12-22T15:30:01.629Z"
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf",
+              "run_id": "51099585628",
+              "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+              "generated_at": "2026-12-22T15:45:09.549Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -486,8 +111,8 @@
           "gameTitle": "HexGL",
           "runtimeId": "html5-native",
           "launchUrl": "https://hexgl.bkcore.com/play/",
-          "launchedAt": "2026-12-22T15:35:32.315Z",
-          "loadedAt": "2026-12-22T15:35:34.372Z",
+          "launchedAt": "2026-12-22T15:46:52.302Z",
+          "loadedAt": "2026-12-22T15:46:54.314Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -535,7 +160,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-22T15:35:32.314Z",
+            "unlockedAt": "2026-12-22T15:46:52.300Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -546,19 +171,19 @@
           }
         },
         "picture": {
-          "width": 780,
-          "height": 1352,
-          "bytes": 764975,
+          "width": 1280,
+          "height": 735,
+          "bytes": 651573,
           "nonBlankRatio": 1,
-          "colors": 388,
-          "mean": 177.8,
-          "stdDev": 59.1
+          "colors": 336,
+          "mean": 185.3,
+          "stdDev": 51
         },
         "idle": {
-          "diffRatio": 0.2334,
-          "meanDiff": 10,
-          "sampled": 62033,
-          "changed": 14476
+          "diffRatio": 0.3231,
+          "meanDiff": 11.9,
+          "sampled": 62720,
+          "changed": 20267
         },
         "base": {
           "title": "HexGL by BKcore",
@@ -574,10 +199,10 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.385,
-            "meanDiff": 16.7,
-            "sampled": 62033,
-            "changed": 23880
+            "diffRatio": 0.3397,
+            "meanDiff": 12.6,
+            "sampled": 62720,
+            "changed": 21305
           },
           "domChanged": false,
           "textChanged": false,
@@ -585,19 +210,19 @@
           "pixelPass": true
         },
         "playIdle": {
-          "diffRatio": 0.117,
-          "meanDiff": 5.7,
-          "sampled": 62033,
-          "changed": 7255
+          "diffRatio": 0.2632,
+          "meanDiff": 9.4,
+          "sampled": 62720,
+          "changed": 16511
         },
-        "playThreshold": 0.12285000000000001,
-        "inputThreshold": 0.12285000000000001,
+        "playThreshold": 0.27636,
+        "inputThreshold": 0.27636,
         "round2": {
           "diff": {
-            "diffRatio": 0.0538,
-            "meanDiff": 1.9,
-            "sampled": 62033,
-            "changed": 3339
+            "diffRatio": 0.2714,
+            "meanDiff": 9.7,
+            "sampled": 62720,
+            "changed": 17025
           },
           "domChanged": false,
           "textChanged": false,
@@ -608,7 +233,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-22T15:35:32.321Z"
+          "at": "2026-12-22T15:46:52.310Z"
         },
         {
           "step": "input-round-1",
@@ -647,7 +272,382 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T15:35:32.314Z",
+        "unlockedAt": "2026-12-22T15:46:52.300Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://hexgl.bkcore.com/play/",
+        "errorPage": false
+      },
+      "errors": [],
+      "evidence": [
+        "docs/phase8/real-game-validation/hexgl/desktop-launcher.png",
+        "docs/phase8/real-game-validation/hexgl/desktop-before-input.png",
+        "docs/phase8/real-game-validation/hexgl/desktop-after-input.png",
+        "docs/phase8/real-game-validation/hexgl/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/hexgl/desktop-exit-console-tv.png"
+      ],
+      "duration_ms": 14370,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf",
+            "run_id": "51099585628",
+            "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+            "generated_at": "2026-12-22T15:45:09.549Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "PASS",
+          "checked": 16,
+          "matched": 16,
+          "additions": [
+            "catch-the-cat"
+          ],
+          "mismatches": [],
+          "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 17,
+          "digests": {
+            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T15:46:51.988Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": false,
+          "touchPoints": 0,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "PARTIAL",
+        "badge": "PARTIAL"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      }
+    },
+    "mobile": {
+      "id": "hexgl",
+      "title": "HexGL",
+      "runtimeId": "html5-native",
+      "control": false,
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "launchUrl": "https://hexgl.bkcore.com/play/",
+      "license": "MIT",
+      "legalStatus": "OPEN_LICENSE",
+      "runtime": {
+        "id": "html5-native",
+        "requires": {
+          "iframe": true
+        },
+        "game_ids": [
+          "a-dark-room",
+          "chrome-dino",
+          "catch-the-cat",
+          "floppy-bird",
+          "hexgl",
+          "astray",
+          "battle-city",
+          "river-raid",
+          "pac-man",
+          "skifree-js"
+        ]
+      },
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
+      "checks": {
+        "launcher_ready": true,
+        "manifest_integrity": "PASS",
+        "upstream": "PASS",
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": true,
+        "audio_expected": false,
+        "audio_observed": false,
+        "save_expected": false,
+        "save_measured": false,
+        "save_persisted": null,
+        "exit_returned_to_console_tv": true
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 17,
+            "digests": {
+              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+              "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf",
+              "run_id": "51099585628",
+              "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+              "generated_at": "2026-12-22T15:45:09.549Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "PASS",
+            "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+            "mismatches": []
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "hexgl",
+          "gameTitle": "HexGL",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://hexgl.bkcore.com/play/",
+          "launchedAt": "2026-12-22T15:50:42.893Z",
+          "loadedAt": "2026-12-22T15:50:44.824Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T15:50:42.891Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 766549,
+          "nonBlankRatio": 1,
+          "colors": 390,
+          "mean": 177.7,
+          "stdDev": 59.2
+        },
+        "idle": {
+          "diffRatio": 0.4672,
+          "meanDiff": 21,
+          "sampled": 62033,
+          "changed": 28982
+        },
+        "base": {
+          "title": "HexGL by BKcore",
+          "readyState": "complete",
+          "textLength": 69,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 3
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.4502,
+            "meanDiff": 20.1,
+            "sampled": 62033,
+            "changed": 27928
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "playIdle": {
+          "diffRatio": 0.2669,
+          "meanDiff": 11.3,
+          "sampled": 62033,
+          "changed": 16558
+        },
+        "playThreshold": 0.280245,
+        "inputThreshold": 0.280245,
+        "round2": {
+          "diff": {
+            "diffRatio": 0.2924,
+            "meanDiff": 12.6,
+            "sampled": 62033,
+            "changed": 18139
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        }
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T15:50:42.901Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "ArrowUp",
+            "ArrowRight"
+          ],
+          "clickedRun": null,
+          "focused": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [
+            "ArrowUp",
+            "ArrowLeft"
+          ],
+          "clickedRun": null
+        }
+      ],
+      "audio": {
+        "contexts": 0,
+        "running": 0,
+        "states": [],
+        "sourcesStarted": 0,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T15:50:42.891Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -672,7 +672,7 @@
         "docs/phase8/real-game-validation/hexgl/mobile-after-round2.png",
         "docs/phase8/real-game-validation/hexgl/mobile-exit-console-tv.png"
       ],
-      "duration_ms": 14497,
+      "duration_ms": 15102,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -681,17 +681,17 @@
           "matched": true,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
-            "run_id": "51096032005",
-            "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
-            "generated_at": "2026-12-22T15:30:01.629Z"
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf",
+            "run_id": "51099585628",
+            "commit": "680bbe60ac938737c6649a34cba739af31bc50c5",
+            "generated_at": "2026-12-22T15:45:09.549Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -711,12 +711,12 @@
           "gameCount": 17,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+            "games": "2ecd14c8cf552a1484630055f9182f23acefab0f1bd20242dd3915beaac93faf"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-22T15:35:32.022Z",
+          "at": "2026-12-22T15:50:42.511Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -754,8 +754,8 @@
         }
       },
       "launcherCard": {
-        "manifestStatus": "BLOCKED",
-        "badge": "BLOCKED"
+        "manifestStatus": "PARTIAL",
+        "badge": "PARTIAL"
       },
       "exit": {
         "url": "http://127.0.0.1:4198/console-tv.html",
