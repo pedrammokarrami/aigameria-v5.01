@@ -413,6 +413,8 @@ function limitationsMarkdown(gamesReport, audit, registry, regression, ci) {
   lines.push('- The game frame is cross-origin: the bridge cannot pause it, read its save slot directly or inject trusted input into it. Pause is reported as not supported, never faked.');
   lines.push('- A canvas game\'s visible state is measured from screenshots inside the frame plus the game\'s own exposed state where the game exposes one (Clumsy Bird: melonJS screen state, game.data.start/score/steps and the bird sprite position sampled every animation frame).');
   lines.push('- Idle motion of a game is sampled before any input, so an animation that runs on its own is not counted as an input effect; the second input is measured against the game\'s own frame-rate samples with a pre-input control.');
+  lines.push('- Failed requests record their phase and time: a net::ERR_ABORTED of the game\'s own document request or of its own Cloudflare analytics beacon (the document loaded and kept its frame instance) is recorded on its own, not counted as a failed asset request.');
+  lines.push('- The overflow test judges the launcher\'s own page, the exit button, the frame box fitting the viewport and the game surface; the game\'s own page inside the cross-origin frame may scroll (recorded as frameContent).');
   lines.push('- Failed requests, HTTP 4xx/5xx responses, broken images and uncaught JS errors are recorded from the browser and from the frame instrumentation; nothing is filtered except `/favicon.ico`.');
   lines.push('');
   lines.push('## Runtime and game limits');
@@ -479,8 +481,8 @@ function finalReportMarkdown(gamesReport, registry, regression, ci, audit) {
     ['12. Was the third family VERIFIED', gamesReport.third_runtime.verified ? 'yes' : `no — ${gamesReport.third_runtime.note}`],
     ['13. Regression in the two previous runtimes', gamesReport.games.some((game) => game.role === 'regression' && game.tested)
       ? (gamesReport.games.filter((game) => game.role === 'regression' && game.tested).every((game) => game.status === 'PASS')
-        ? 'yes — A Dark Room (html5-native) and Blockly Games: Maze (blockly-games) passed on all three profiles with the Phase 8.2 probe'
-        : `no — ${gamesReport.games.filter((game) => game.role === 'regression' && game.tested).map((game) => `${game.id}: ${game.status}`).join(', ')}`)
+        ? 'no regression — A Dark Room (html5-native) and Blockly Games: Maze (blockly-games) passed on all three profiles with the Phase 8.2 probe'
+        : `yes — regression: ${gamesReport.games.filter((game) => game.role === 'regression' && game.tested).map((game) => `${game.id}: ${game.status}`).join(', ')}`)
       : 'not measured in this run'],
     ['14. Was there real physical-device testing', 'No — the two mobile profiles are Chromium device emulations with touch; no physical phone or controller was attached. Audible output is not observable in headless Chromium.'],
     ['15. What limitations remain', 'See `docs/phase8.2/known-limitations.md`: cross-origin frame (no pause, no direct save-slot read), emulated phone profiles, headless audio instrumentation instead of audible output, archived game repository on GitHub Pages as an external availability risk, and the synthetic Gamepad API only.'],
@@ -513,7 +515,7 @@ function finalReportMarkdown(gamesReport, registry, regression, ci, audit) {
   lines.push('## Evidence');
   lines.push('');
   lines.push('- `docs/phase8.2/real-game-validation/audit.json` — the whole audit of this run, with per-frame measurements, input channel counts, idle baseline and console/network records.');
-  lines.push('- `docs/phase8.2/real-game-validation/<game>/<profile>.json` — the per-profile result; `<profile>-console.log`, before/after screenshots and the exit screenshot live beside it.');
+  lines.push('- `docs/phase8.2/real-game-validation/<game>/<profile>.json` — the per-profile result; `<profile>-console.txt`, before/after screenshots and the exit screenshot live beside it.');
   lines.push('- `docs/phase8.2/test-results/<game>-<profile>.json` — the per-test result with the failed check names and the required-check counts.');
   lines.push('- `docs/phase8.2/traces/<game>-<profile>.zip` — the Playwright trace of that test (actions and network, no screenshots).');
   lines.push('- `docs/phase8.2/runtime-registry.json`, `game-playability.json`, `game-catalog.json`, `licensing-audit.md`, `known-limitations.md`, `architecture.md`.');
@@ -528,7 +530,7 @@ function finalReportMarkdown(gamesReport, registry, regression, ci, audit) {
   lines.push('## Phase 7 regression');
   lines.push('');
   lines.push(regression.phase7_regression_ok
-    ? 'All ten Phase 6 regression consoles passed in this run, and the Phase 7 real runtime audit exited 0.'
+    ? 'All ten Phase 7 regression consoles passed in this run, and the Phase 7 real runtime audit exited 0.'
     : 'The Phase 7 regression did not fully pass in this run; see `docs/phase8.2/regression/regression-summary.json`.');
   lines.push('');
   lines.push(...markdownTable(['Console', 'Job', 'Conclusion', 'URL'], REG_CONSOLES.map((id) => [id, String(regression.consoles[id].job || 'not run'), regression.consoles[id].conclusion, regression.consoles[id].url])));
