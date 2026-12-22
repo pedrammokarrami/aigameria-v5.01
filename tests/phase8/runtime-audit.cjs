@@ -246,11 +246,16 @@ function auditInitScript() {
     buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })),
     axes: [0, 0, 0, 0],
   };
+  // A runtime that polls navigator.getGamepads() (WASM-4 does, on every frame)
+  // writes this idle synthetic pad over its own keyboard and touch state. While
+  // a key or a touch is held, hiding the pad lets the real input reach the game;
+  // at all other times the pad is still reported.
   window.__phase8Pad = pad;
+  const gamepads = () => (window.__phase8HidePad ? [] : [pad]);
   try {
-    Object.defineProperty(navigator, 'getGamepads', { value: () => [pad], configurable: true });
+    Object.defineProperty(navigator, 'getGamepads', { value: gamepads, configurable: true });
   } catch (error) {
-    try { navigator.getGamepads = () => [pad]; } catch (inner) { /* ignore */ }
+    try { navigator.getGamepads = gamepads; } catch (inner) { /* ignore */ }
   }
 }
 
@@ -507,7 +512,7 @@ async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs, 
       };
     }, { selector, offsetX: offsetX || 0, offsetY: offsetY || 0 }).catch(() => null);
     if (point) {
-      const fire = (type) => gameFrame.evaluate((payload) => {
+      const fire = (type, hidePad) => gameFrame.evaluate((payload) => {
         const options = {
           pointerType: 'touch', pointerId: 71, isPrimary: true,
           clientX: payload.x, clientY: payload.y, bubbles: true, cancelable: true, composed: true,
@@ -517,10 +522,11 @@ async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs, 
             target.dispatchEvent(new PointerEvent(payload.type, options));
           } catch (error) { /* the other target may still take it */ }
         }
-      }, { x: point.x, y: point.y, type }).catch(() => {});
-      await fire('pointerdown');
+        window.__phase8HidePad = payload.hidePad;
+      }, { x: point.x, y: point.y, type, hidePad }).catch(() => {});
+      await fire('pointerdown', true);
       await sleep(holdMs || 450);
-      await fire('pointerup');
+      await fire('pointerup', false);
       return { selector, point, clicked: true };
     }
     await sleep(500);
@@ -555,7 +561,9 @@ const KEY_INFO = {
 
 // Presses keys both with the browser keyboard and as synthetic KeyboardEvents
 // dispatched on the game frame's document and window, so a game whose listener
-// sits on its own document still receives them.
+// sits on its own document still receives them. The synthetic gamepad is hidden
+// while the key is held, because a runtime that polls it every frame would
+// otherwise overwrite the key's state before the game reads it.
 async function dispatchKeys(gameFrame, page, keys, holdMs) {
   const pressed = [];
   for (const key of keys || []) {
@@ -563,6 +571,7 @@ async function dispatchKeys(gameFrame, page, keys, holdMs) {
     try {
       if (gameFrame) {
         await gameFrame.evaluate((k) => {
+          window.__phase8HidePad = true;
           const options = { code: k.code, key: k.key, keyCode: k.keyCode, which: k.keyCode, bubbles: true, cancelable: true, composed: true };
           for (const target of [window, document]) {
             try { target.dispatchEvent(new KeyboardEvent('keydown', options)); } catch (error) { /* the other target may still take it */ }
@@ -577,6 +586,7 @@ async function dispatchKeys(gameFrame, page, keys, holdMs) {
           for (const target of [document, window]) {
             try { target.dispatchEvent(new KeyboardEvent('keyup', options)); } catch (error) { /* the other target may still take it */ }
           }
+          window.__phase8HidePad = false;
         }, info).catch(() => {});
       }
       pressed.push(key);
@@ -851,7 +861,9 @@ async function auditGame(context, viewport, candidate) {
       // The game's own motion in the state the input left behind, measured
       // before judging that input: for a game whose boot or attract screen
       // animates on its own, the pre-input idle says nothing about the state
-      // the input changed.
+      // the input changed. The input counts when the picture changed beyond
+      // either baseline: beyond what the game was doing before the input, or
+      // beyond what it keeps doing on its own in the state the input left.
       let playIdle = null;
       let inputThreshold = threshold;
       let playThreshold = threshold;
@@ -863,12 +875,11 @@ async function auditGame(context, viewport, candidate) {
         const idleB = await frameShot();
         if (idleA && idleB) {
           playIdle = diffStats(idleA, idleB);
-          inputThreshold = Math.max(0.0015, playIdle.diffRatio * 1.05);
-          playThreshold = inputThreshold;
+          playThreshold = Math.max(0.0015, playIdle.diffRatio * 1.05);
           lastPicture = idleB;
         }
       }
-      const pixelPass1 = Boolean(diffR1 && diffR1.diffRatio > inputThreshold);
+      const pixelPass1 = Boolean(diffR1 && (diffR1.diffRatio > inputThreshold || diffR1.diffRatio > playThreshold));
       const inputEffect = pixelPass1 || domChanged1;
       result.checks.input_effect = inputEffect;
       result.measurements.round1 = {

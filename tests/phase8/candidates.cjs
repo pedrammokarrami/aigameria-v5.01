@@ -271,8 +271,9 @@ const CANDIDATES = [
     test: {
       kind: 'canvas-keys',
       clickCenter: true,
-      round1Keys: ['KeyW'],
-      round2Keys: ['KeyA', 'KeyD', 'KeyW'],
+      // Astray binds the arrow keys (and HJKL) through KeyboardJS, not W.
+      round1Keys: ['ArrowRight'],
+      round2Keys: ['ArrowLeft', 'ArrowRight'],
       settleMs: 650,
       holdMs: 180,
     },
