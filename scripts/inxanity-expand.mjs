@@ -4,7 +4,7 @@
 // only from measured data already in this repository, for the workstreams of the
 // parallel playability expansion:
 //
-//   agent 1  catch-the-cat.json        the Catch The Cat candidate (LICENSE_CHECKED, not yet probed)
+//   agent 1  catch-the-cat.json        the Catch The Cat candidate (PLAYABLE only from its real probe evidence)
 //   agent 2  phaser-collection.json    the channingbreeze/games collection audit (a collection, not one game)
 //   agent 3  licence-verification.json the per-game licence audit of all measured games
 //   agent 4  game-recovery.json        the non-PLAYABLE games and their untried recorded URLs
@@ -12,8 +12,9 @@
 //
 // Nothing here writes a game record, changes a verdict, invents a playable claim
 // or calls the network: every number comes from the files read below. Only the
-// real Chromium probe can move a verdict to PLAYABLE, and it has not run on the
-// new candidate yet.
+// real Chromium probe can move a verdict to PLAYABLE: the Catch The Cat probe
+// evidence (docs/inxanity/agents/catch-the-cat/evidence.json) is read here, and
+// a PLAYABLE verdict needs both the desktop and the phone profile to pass.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -64,6 +65,76 @@ const rowList = Object.values(rows);
 const cat = (candidates.candidates || []).find((one) => one.id === 'catch-the-cat') || null;
 const catRow = rows['catch-the-cat'] || null;
 const catCatalog = catalogById.get('catch-the-cat') || null;
+const CAT_PROBE_FILE = 'docs/inxanity/agents/catch-the-cat/evidence.json';
+const catProbe = (await readJSON(join(ROOT, CAT_PROBE_FILE))) || null;
+const catProbeProfiles = catProbe && Array.isArray(catProbe.profiles) ? catProbe.profiles : [];
+const probeProfile = (name) => catProbeProfiles.find((one) => one.profile === name) || null;
+const probeChecks = (one) =>
+  Boolean(one && one.checks &&
+    one.checks.loaded === true &&
+    one.checks.rendered === true &&
+    one.checks.input_effect === true &&
+    one.checks.second_input_effect === true &&
+    one.checks.js_errors === true &&
+    one.checks.failed_requests === true);
+const catProbeDesktop = probeProfile('desktop');
+const catProbePhone = probeProfile('phone');
+const catProbePlayable = Boolean(catProbe && catProbe.status === 'PLAYABLE' &&
+  probeChecks(catProbeDesktop) && probeChecks(catProbePhone));
+const catPlayable = Boolean((catRow && catRow.verdict === 'PLAYABLE') || catProbePlayable);
+const probeDiff = (one) => {
+  if (!one || !one.measurements) return null;
+  const first = one.measurements.firstInput && one.measurements.firstInput.diff ? one.measurements.firstInput.diff : null;
+  const second = one.measurements.secondInput && one.measurements.secondInput.diff ? one.measurements.secondInput.diff : null;
+  const idle = one.measurements.idle || null;
+  return {
+    first_input: first,
+    second_input: second,
+    idle_max: idle ? idle.idleMax : null,
+    threshold: idle ? idle.threshold : null,
+  };
+};
+const catProbeProfile = (one) => ({
+  profile: one.profile,
+  viewport: one.viewport,
+  status: one.status,
+  reason: one.reason,
+  checks: one.checks,
+  frame: one.frame || null,
+  measured: probeDiff(one),
+  errors: Array.isArray(one.errors) ? one.errors : [],
+  failed_requests: Array.isArray(one.failed) ? one.failed : [],
+});
+const catProbeScreenshots = [
+  'docs/inxanity/agents/catch-the-cat/desktop-before-input.png',
+  'docs/inxanity/agents/catch-the-cat/desktop-idle-1.png',
+  'docs/inxanity/agents/catch-the-cat/desktop-idle-2.png',
+  'docs/inxanity/agents/catch-the-cat/desktop-after-input.png',
+  'docs/inxanity/agents/catch-the-cat/desktop-after-second-input.png',
+  'docs/inxanity/agents/catch-the-cat/desktop-after-keys.png',
+  'docs/inxanity/agents/catch-the-cat/phone-before-input.png',
+  'docs/inxanity/agents/catch-the-cat/phone-idle-1.png',
+  'docs/inxanity/agents/catch-the-cat/phone-idle-2.png',
+  'docs/inxanity/agents/catch-the-cat/phone-after-input.png',
+  'docs/inxanity/agents/catch-the-cat/phone-after-second-input.png',
+];
+const catProbeEvidence = {
+  ran: Boolean(catProbe),
+  at: catProbe ? catProbe.at : null,
+  browser: catProbe ? catProbe.browser : null,
+  status: catProbe ? catProbe.status : null,
+  evidence_file: CAT_PROBE_FILE,
+  screenshots: catProbe ? catProbeScreenshots : [],
+  profiles: catProbeProfiles.map(catProbeProfile),
+  workflow: '.github/workflows/inxanity-catch-the-cat.yml',
+  probe_script: 'tests/inxanity/catch-the-cat-probe.mjs',
+  probe_commit: '4597bd9',
+  run_id: 51038142578,
+  run_job: 157579136343,
+  note: catProbePlayable
+    ? 'The real Chromium probe of the hosted build passed on the desktop (mouse) and phone (touch) profiles: the game loaded and rendered, real input changed its picture above the idle motion twice, and no JS error or failed request was seen. The 306-game INXANITY catalog and its evidence.json do not yet list it.'
+    : 'No real Chromium probe of Catch The Cat has run yet. It is not in the 306-game INXANITY catalog nor in the probe evidence, so no playable claim is made.',
+};
 const ACCEPTANCE = [
   'Load the actual hosted game in Chromium.',
   'Wait for game initialization.',
@@ -82,19 +153,23 @@ await writeJSON(join(OUT, 'catch-the-cat.json'), {
   at: AT,
   mission: 'Import Catch The Cat (ganlvtech/phaser-catch-the-cat) and verify it with real Chromium input-effect tests.',
   candidate: cat,
-  status: cat ? cat.status : 'MISSING',
+  status: catProbePlayable ? 'PLAYABLE' : cat ? cat.status : 'MISSING',
   in_inxanity_catalog: Boolean(catCatalog),
   in_probe_evidence: Boolean(catRow),
-  playable: Boolean(catRow && catRow.verdict === 'PLAYABLE'),
-  probe_required: !catRow,
+  playable: catPlayable,
+  probe_required: !catPlayable && !catRow,
   probe: {
     url: cat ? cat.hosted_build : null,
     runtime: cat ? cat.runtime : null,
     profiles: ['desktop', 'phone'],
-    note: 'No real Chromium probe of Catch The Cat has run yet. It is not in the 306-game INXANITY catalog nor in the probe evidence, so no playable claim is made.',
+    status: catProbe ? catProbe.status : null,
+    evidence: catProbeEvidence,
+    note: catProbeEvidence.note,
   },
   acceptance_criteria: ACCEPTANCE,
-  next_step: 'Register it in the INXANITY catalog with its Phaser runtime and run tests/inxanity/probe.mjs for it; only a PLAYABLE evidence row enters verified-games.json.',
+  next_step: catProbePlayable
+    ? 'Register Catch The Cat in the INXANITY catalog snapshot with its Phaser runtime and this probe evidence so it enters catalog.json, evidence.json and verified-games.json.'
+    : 'Register it in the INXANITY catalog with its Phaser runtime and run tests/inxanity/probe.mjs for it; only a PLAYABLE evidence row enters verified-games.json.',
 });
 
 // ---------- Agent 2: Phaser collection discovery ----------
@@ -217,8 +292,13 @@ lines.push('## Agent 1 — Catch The Cat');
 lines.push('');
 lines.push(`- Candidate: ${cat ? cat.title : 'missing'} (${cat ? cat.repository : 'no repository'}), runtime ${cat ? cat.runtime : '?'}, licence ${cat ? cat.license : '?'}.`);
 lines.push(`- Hosted build: ${cat ? cat.hosted_build : 'none'}.`);
-lines.push(`- Status: ${cat ? cat.status : 'MISSING'} — in the INXANITY catalog: ${Boolean(catCatalog)}; in the probe evidence: ${Boolean(catRow)}; playable: ${Boolean(catRow && catRow.verdict === 'PLAYABLE')}.`);
-lines.push('- No real Chromium probe of it has run yet, so it is not called playable. It is ready to be registered in the catalog and probed.');
+lines.push(`- Status: ${catProbePlayable ? 'PLAYABLE' : cat ? cat.status : 'MISSING'} — in the INXANITY catalog: ${Boolean(catCatalog)}; in the probe evidence: ${Boolean(catRow)}; playable: ${catPlayable}.`);
+if (catProbePlayable) {
+  lines.push(`- Real Chromium probe (${catProbe.at}, ${catProbe.browser ? `${catProbe.browser.name} ${catProbe.browser.version}` : 'Chromium'}): the hosted build passed on desktop ${catProbeDesktop.viewport.width}x${catProbeDesktop.viewport.height} (mouse) and phone ${catProbePhone.viewport.width}x${catProbePhone.viewport.height} (touch). The game loaded and rendered, real input changed its picture above the idle motion twice (desktop diffRatio ${catProbeDesktop.measurements.firstInput.diff.diffRatio} then ${catProbeDesktop.measurements.secondInput.diff.diffRatio}, phone ${catProbePhone.measurements.firstInput.diff.diffRatio} then ${catProbePhone.measurements.secondInput.diff.diffRatio}; threshold ${catProbeDesktop.measurements.idle.threshold}; idle motion ${catProbeDesktop.measurements.idle.idleMax} and ${catProbePhone.measurements.idle.idleMax}), and no JS error or failed request was seen. Evidence: \`${CAT_PROBE_FILE}\` and ${catProbeEvidence.screenshots.length} screenshots; probe commit ${catProbeEvidence.probe_commit}, run ${catProbeEvidence.run_id}, job ${catProbeEvidence.run_job}.`);
+  lines.push('- It is not yet a row of the 306-game INXANITY catalog: catalog.json, its evidence.json and docs/archive/verified-games.json are unchanged until it is registered in the INXANITY catalog snapshot.');
+} else {
+  lines.push('- No real Chromium probe of it has run yet, so it is not called playable. It is ready to be registered in the catalog and probed.');
+}
 lines.push('');
 lines.push('## Agent 2 — Phaser collection discovery');
 lines.push('');
@@ -241,7 +321,7 @@ lines.push('- A re-probe only runs when a valid alternative recorded URL exists;
 lines.push('');
 lines.push('## What this round produced');
 lines.push('');
-lines.push('- Newly playable games verified: 0 — the new candidate needs a real Chromium probe, and no existing verdict was changed.');
+lines.push(`- Newly playable games verified: ${catProbePlayable ? 1 : 0}${catProbePlayable ? ` — ${cat ? cat.title : 'Catch The Cat'} by the real Chromium probe on desktop and phone (evidence \`${CAT_PROBE_FILE}\`); no existing verdict was changed.` : ' — the new candidate needs a real Chromium probe, and no existing verdict was changed.'}`);
 lines.push('- Newly discovered ready-made candidates: Catch The Cat (Phaser 3, MIT, GitHub Pages build), on record in `docs/inxanity/expansion-candidates.json`.');
 lines.push('- Agent-authored code: this script and the four agent reports only; no game was authored, rebuilt or bundled.');
 lines.push('- The INXANITY catalog, evidence.json and verified-games.json are unchanged this round.');

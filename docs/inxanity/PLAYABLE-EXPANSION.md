@@ -26,7 +26,7 @@ Read from `apps/web/game-library/inxanity/evidence.json` and `docs/archive/IMPOR
 
 ## Newly discovered ready-made repositories (GitHub search, 2026-12-22)
 
-Recorded in `docs/inxanity/expansion-candidates.json`. None is in the 306-game catalog and none has been probed yet, so all are `DISCOVERED`/`LICENSE_CHECKED`:
+Recorded in `docs/inxanity/expansion-candidates.json`. None is in the 306-game catalog; Catch The Cat has since been probed with real Chromium (its evidence records PLAYABLE, see below) and the others have not been probed, so their record stays `DISCOVERED`/`LICENSE_CHECKED`:
 
 | candidate | repository | runtime | licence | hosted build |
 | --- | --- | --- | --- | --- |
@@ -36,15 +36,16 @@ Recorded in `docs/inxanity/expansion-candidates.json`. None is in the 306-game c
 
 Reusable repositories (engines, examples and tools, not games): phaserjs/phaser (MIT), phaserjs/phaser-ce (MIT), phaserjs/phaser-ce-examples (archived, no detected licence), PhaserEditor2D/PhaserEditor2D-v3 (MIT), rune/rune (MIT), jondubois/iogrid (MIT).
 
-## Status of this round
+## Status after the Catch The Cat probe
 
-- Newly playable games verified in this round: **0** — the three candidates above need a real Chromium probe in the existing probe harness, and they are not yet added to the INXANITY catalog (which holds 306 games).
+- Newly playable games verified: **1** — Catch The Cat was probed in a real Chromium at its hosted GitHub Pages build (`https://ganlvtech.github.io/phaser-catch-the-cat/`) on desktop 1440x900 (mouse) and phone 390x844 (touch): the game loaded and rendered, real input changed its picture above the idle motion twice on both profiles, and no JS error or failed request was seen (`docs/inxanity/agents/catch-the-cat/evidence.json`, 11 screenshots; Actions run 51038142578, job 157579136343, evidence commit 4597bd9).
+- It is not yet a row of the 306-game INXANITY catalog: `catalog.json`, its `evidence.json` and `docs/archive/verified-games.json` are unchanged until it is registered in the INXANITY catalog snapshot.
 - Newly discovered ready-made game candidates: **1 complete game** (Catch The Cat, Phaser 3, MIT, hosted GitHub Pages build) plus one multi-game Phaser collection.
-- Agent-authored code this round: this report and `expansion-candidates.json` only; no game was authored, rebuilt or bundled.
+- Agent-authored code: the probe (`tests/inxanity/catch-the-cat-probe.mjs`), its workflow and the report generator; no game was authored, rebuilt or bundled.
 - No unverified licence is marked approved; no duplicate game is added; no existing verdict is changed.
 
 ## Next steps
 
-1. Add Catch The Cat (and each game of channingbreeze/games) to the probe catalog with its own hosted URL and test plan, as a `phaser` runtime entry alongside the existing families, reusing `tests/inxanity/probe.mjs` and its workflow.
-2. Run the real Chromium probe at desktop and phone profiles; only a PLAYABLE row enters `verified-games.json`; every limitation and failure is recorded with its exact reason.
+1. Register Catch The Cat in the INXANITY catalog snapshot with its Phaser runtime and this real probe evidence, then rerun the catalog import, the archive validation and the archive finalization so its PLAYABLE row enters `catalog.json`, its `evidence.json` and `docs/archive/verified-games.json`.
+2. Add each game of channingbreeze/games to the probe catalog with its own hosted URL and test plan, as a `phaser` runtime entry alongside the existing families.
 3. Audit the 414 UNVERIFIED port licences per source repository before any distribution claim; keep every unclear licence out of a distribution claim.
