@@ -351,11 +351,12 @@ if (LIVE) {
     expect(hasFullscreen, 'the native runtime exposes its Fullscreen button').toBe(true);
     await runtime.locator('[data-rt-full]').click();
     await page.waitForTimeout(250);
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       if (document.fullscreenElement && document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
+        await document.exitFullscreen().catch(() => {});
       }
     }).catch(() => {});
+    await page.waitForTimeout(300);
 
     if (testInfo.project.name !== 'desktop') {
       const touch = await page.evaluate(
@@ -368,7 +369,7 @@ if (LIVE) {
     await page.screenshot({ path: shotFile });
     await frame.click({ position: { x: 40, y: 40 }, force: true }).catch(() => {});
     await page.keyboard.press('ArrowLeft');
-    await page.keyboard.press('Escape');
+    await runtime.locator('[data-rt-exit]').click();
     await expect(runtime).toBeHidden({ timeout: 15_000 });
     await expect(page.locator('#tvOs')).toBeVisible();
 
