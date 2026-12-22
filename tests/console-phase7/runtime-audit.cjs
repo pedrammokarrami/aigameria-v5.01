@@ -15,6 +15,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const CONSOLES = require('./consoles.cjs');
+const harness = require('./harness-helpers.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'docs/console-phase7');
@@ -356,13 +357,13 @@ async function backToWall(page) {
 }
 
 function escapeRegex(value) {
-  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return harness.escapeRegex(value);
 }
 
 // A game's title is cut before escaping, never after: an escaped character cut
 // in half makes an invalid regular expression.
 function titlePattern(title) {
-  return new RegExp(escapeRegex(String(title || '').slice(0, 40)), 'i');
+  return harness.titlePattern(title);
 }
 
 // Leaves any runtime, detail card or search overlay a game left open, so the
@@ -790,15 +791,12 @@ async function main() {
       const errors = [];
       const external = [];
       page.on('pageerror', (error) => {
-        const line = `pageerror: ${error.message}`;
         // An exception thrown by an embedded game page's own script is the
         // game's error and is disclosed as such, not an error of AIGAMERIA's
         // own page.
-        const stack = String((error && error.stack) || '');
-        const urls = stack.match(/https?:\/\/[^\s)]+/g) || [];
-        const own = urls.some((one) => one.startsWith(BASE));
-        const foreign = urls.find((one) => !one.startsWith(BASE));
-        if (!own && foreign) external.push(`${line} (${foreign})`);
+        const line = `pageerror: ${error.message}`;
+        const foreign = harness.embeddedPageErrorUrl(error && error.stack, BASE);
+        if (foreign) external.push(`${line} (${foreign})`);
         else errors.push(line);
       });
       page.on('console', (message) => {
@@ -812,10 +810,7 @@ async function main() {
         // recorded and disclosed, but they are not errors of AIGAMERIA's page.
         // A framing refusal reported by the browser is about a page the game
         // embeds, not about AIGAMERIA's own page.
-        const fromEmbedded = Boolean(url && !url.startsWith(BASE)) ||
-          (/Permissions policy violation/i.test(text) && /unload/i.test(text)) ||
-          (/Framing '/i.test(text) && /Content Security Policy/i.test(text));
-        if (fromEmbedded) external.push(line);
+        if (harness.embeddedConsoleMessage(url, text, BASE)) external.push(line);
         else errors.push(line);
       });
       for (const cfg of Object.values(CONSOLES)) {

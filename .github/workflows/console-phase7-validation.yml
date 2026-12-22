@@ -49,6 +49,8 @@ jobs:
           node --check apps/web/game-player/runtime.js
           node --check tests/console-phase7/runtime-audit.cjs
           node --check tests/console-phase7/consoles.cjs
+          node --check tests/console-phase7/harness-helpers.cjs
+          node --check tests/console-phase7/harness.test.mjs
           node --check scripts/console-phase7-report.mjs
           node -e '
             const fs = require("node:fs");
@@ -59,6 +61,8 @@ jobs:
           '
           node --check /tmp/console-tv-phase7.mjs
           echo 'phase 7 modules and console-tv script parse'
+      - name: The Phase 7 harness regression tests
+        run: node --test tests/console-phase7/harness.test.mjs
       - name: Existing Phase 6 catalog and console tests
         run: |
           set +e
