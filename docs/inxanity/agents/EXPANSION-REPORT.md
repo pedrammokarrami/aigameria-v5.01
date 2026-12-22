@@ -1,6 +1,6 @@
 # INXANITY playable expansion — four agent reports
 
-Generated 2026-12-22T10:24:33.901Z by `scripts/inxanity-expand.mjs` from the measured data already in this repository. Nothing is typed by hand; no network call is made by the script.
+Generated 2026-12-22T10:30:08.431Z by `scripts/inxanity-expand.mjs` from the measured data already in this repository. Nothing is typed by hand; no network call is made by the script.
 
 ## Audit baseline (unchanged)
 
@@ -15,7 +15,7 @@ Generated 2026-12-22T10:24:33.901Z by `scripts/inxanity-expand.mjs` from the mea
 
 ## Agent 2 — Phaser collection discovery
 
-- channingbreeze/games: undefined
+- channingbreeze/games: MIT licensed Phaser games; each game needs to be identified and a hosted build located before a probe.
 - Enumerated actual games: 0. The collection is not one game; its homepage is a plain http:// site and GitHub Pages is off, so each game needs its own hosted URL and its own licence check before import. Templates, demos and incomplete projects are rejected.
 
 ## Agent 3 — Licence verification
@@ -24,6 +24,7 @@ Generated 2026-12-22T10:24:33.901Z by `scripts/inxanity-expand.mjs` from the mea
 - Games with a catalogue licence record: 284; with a source repository: 0; without a catalogue record: 22.
 - Licence values: {"UNVERIFIED":284}; licence statuses: {"UNVERIFIED":284,"NO_RECORD":22}.
 - Audit file on record: status PASS, values {"UNVERIFIED":414}, requirements {"asset_requirements":3,"free_account":6,"needs_webgpu":23,"saves":83}.
+- The licence audit counts {"UNVERIFIED":414} licence values; the INXANITY catalog read here holds 385 web port records for 284 games. The rest of the audit's values are not among those INXANITY catalog web ports (they are in the archive's own game records, including the 22 merge games that have no INXANITY catalog record here).
 - Every licence value is UNVERIFIED: no game is claimed under an open distribution licence, and a public URL is never licence evidence. The engine licence is kept separate from the game licence.
 
 ## Agent 4 — Existing game recovery
