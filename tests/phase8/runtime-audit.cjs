@@ -482,7 +482,7 @@ async function pressRunProgram(gameFrame, patterns) {
 // root: div.dpad, div.action1 "X", div.action2 "Z") only reacts to touch
 // pointer events: its handler ignores every pointerType that is not "touch".
 // A touch pointerdown on the control, held for a moment, is a real press.
-async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs) {
+async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs, holdMs) {
   const deadline = Date.now() + (waitMs || 6000);
   while (Date.now() <= deadline) {
     const point = await gameFrame.evaluate((request) => {
@@ -519,7 +519,7 @@ async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs) 
         }
       }, { x: point.x, y: point.y, type }).catch(() => {});
       await fire('pointerdown');
-      await sleep(220);
+      await sleep(holdMs || 450);
       await fire('pointerup');
       return { selector, point, clicked: true };
     }
@@ -528,14 +528,14 @@ async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs) 
   return { selector, clicked: false };
 }
 
-async function clickWasm4Button(gameFrame, selector, waitMs) {
-  return touchWasm4Control(gameFrame, selector, 0, 0, waitMs);
+async function clickWasm4Button(gameFrame, selector, waitMs, holdMs) {
+  return touchWasm4Control(gameFrame, selector, 0, 0, waitMs, holdMs);
 }
 
-async function tapWasm4Dpad(gameFrame, direction, waitMs) {
+async function tapWasm4Dpad(gameFrame, direction, waitMs, holdMs) {
   const offsets = { left: [-54, 0], right: [54, 0], up: [0, -54], down: [0, 54] };
   const offset = offsets[direction] || [54, 0];
-  return touchWasm4Control(gameFrame, '.dpad', offset[0], offset[1], waitMs);
+  return touchWasm4Control(gameFrame, '.dpad', offset[0], offset[1], waitMs, holdMs);
 }
 
 const KEY_INFO = {
@@ -547,6 +547,10 @@ const KEY_INFO = {
   Enter: { code: 'Enter', key: 'Enter', keyCode: 13 },
   KeyZ: { code: 'KeyZ', key: 'z', keyCode: 90 },
   KeyX: { code: 'KeyX', key: 'x', keyCode: 88 },
+  KeyW: { code: 'KeyW', key: 'w', keyCode: 87 },
+  KeyA: { code: 'KeyA', key: 'a', keyCode: 65 },
+  KeyS: { code: 'KeyS', key: 's', keyCode: 83 },
+  KeyD: { code: 'KeyD', key: 'd', keyCode: 68 },
 };
 
 // Presses keys both with the browser keyboard and as synthetic KeyboardEvents
@@ -815,7 +819,7 @@ async function auditGame(context, viewport, candidate) {
       } else if (plan.kind === 'wasm4') {
         round1.clicks = [];
         for (const selector of plan.round1Selectors || []) {
-          round1.clicks.push(await clickWasm4Button(gameFrame, selector, 8000));
+          round1.clicks.push(await clickWasm4Button(gameFrame, selector, 8000, plan.holdMs || 450));
           await sleep(350);
         }
         round1.keys = [];
@@ -896,11 +900,11 @@ async function auditGame(context, viewport, candidate) {
         } else if (plan.kind === 'wasm4') {
           round2.clicks = [];
           for (const selector of plan.round2Selectors || []) {
-            round2.clicks.push(await clickWasm4Button(gameFrame, selector, 4000));
+            round2.clicks.push(await clickWasm4Button(gameFrame, selector, 4000, plan.holdMs || 450));
             await sleep(350);
           }
           for (const direction of plan.round2Dpad || []) {
-            round2.clicks.push(await tapWasm4Dpad(gameFrame, direction, 3000));
+            round2.clicks.push(await tapWasm4Dpad(gameFrame, direction, 3000, plan.holdMs || 450));
             await sleep(350);
           }
           for (const key of plan.round2Keys || []) {
