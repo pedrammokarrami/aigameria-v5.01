@@ -10,17 +10,17 @@ Every game below is opened at its own official hosted page inside a frame. No RO
 | game | runtime | licence | legal status | Phase 8 status | notes |
 | --- | --- | --- | --- | --- | --- |
 | 2048 (`2048`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
-| A Dark Room (`a-dark-room`) | html5-native | MPL-2.0 | OPEN_LICENSE | PARTIAL |  |
+| A Dark Room (`a-dark-room`) | html5-native | MPL-2.0 | OPEN_LICENSE | PASS |  |
 | Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | BSD-3-Clause (extracted source) | PARTIAL_OPEN_LICENSE | PARTIAL |  |
 | Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
 | Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
 | Clumsy Bird (`clumsy-bird`) | melonjs | GPL-3.0 | OPEN_LICENSE | PARTIAL |  |
-| Blockly Games: Maze (`blockly-games-maze`) | blockly-games | Apache-2.0 | OPEN_LICENSE | PARTIAL |  |
+| Blockly Games: Maze (`blockly-games-maze`) | blockly-games | Apache-2.0 | OPEN_LICENSE | PASS |  |
 | Hextris (`hextris`) | html5-native | NOASSERTION (see repository LICENSE) | UNVERIFIED | NOT_PLAYABLE |  |
 | HexGL (`hexgl`) | html5-native | MIT | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
 | Astray (`astray`) | html5-native | Unlicense | OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
-| Catch The Cat (`catch-the-cat`) | html5-native | MIT | OPEN_LICENSE | PARTIAL |  |
-| Floppy Bird (`floppy-bird`) | html5-native | Apache-2.0 | OPEN_LICENSE | PARTIAL |  |
+| Catch The Cat (`catch-the-cat`) | html5-native | MIT | OPEN_LICENSE | PASS |  |
+| Floppy Bird (`floppy-bird`) | html5-native | Apache-2.0 | OPEN_LICENSE | PASS |  |
 | Battle City (`battle-city`) | html5-native | UNVERIFIED (GitHub API reports no license) | UNVERIFIED | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
 | River Raid (`river-raid`) | html5-native | UNVERIFIED (GitHub API reports no license) | UNVERIFIED | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
 | Pac-Man (`pac-man`) | html5-native | CC0-1.0 | PARTIAL_OPEN_LICENSE | NOT_PLAYABLE | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The Pac-Man name and characters remain Namco IP. |

@@ -22,11 +22,11 @@
     ]
   },
   "status": "PARTIAL",
-  "reason": "real input changed the game, but: audio initialisation was expected but not observed in the game frame; the manifest does not match the pinned Vault record",
+  "reason": "real input changed the game, but: audio initialisation was expected but not observed in the game frame",
   "checks": {
     "launcher_ready": true,
     "manifest_integrity": "PASS",
-    "upstream": "FAIL",
+    "upstream": "PASS",
     "frame_mounted": true,
     "frame_loaded": true,
     "rendered_picture": true,
@@ -53,7 +53,7 @@
         "gameCount": 17,
         "digests": {
           "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
         },
         "errors": []
       },
@@ -62,26 +62,24 @@
         "matched": true,
         "digests": {
           "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
         },
         "pinned": {
           "schema": "aigameria.phase8.integrity/1",
           "algorithm": "SHA-256",
           "canonical": "JSON.stringify(JSON.parse(text))",
           "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
-          "run_id": "51037742757",
-          "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
-          "generated_at": "2026-12-22T10:47:42.238Z"
+          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+          "run_id": "51053496373",
+          "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+          "generated_at": "2026-12-22T12:10:31.165Z"
         },
         "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
       },
       "upstream": {
-        "status": "FAIL",
-        "note": "At least one manifest game does not match the pinned Vault record.",
-        "mismatches": [
-          "catch-the-cat: the Vault does not list this game"
-        ]
+        "status": "PASS",
+        "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+        "mismatches": []
       }
     },
     "bridge": {
@@ -90,8 +88,8 @@
       "gameTitle": "Clumsy Bird",
       "runtimeId": "melonjs",
       "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
-      "launchedAt": "2026-12-22T10:50:19.485Z",
-      "loadedAt": "2026-12-22T10:50:19.805Z",
+      "launchedAt": "2026-12-22T12:13:08.300Z",
+      "loadedAt": "2026-12-22T12:13:08.431Z",
       "closedAt": "",
       "restarts": 0,
       "launches": 1,
@@ -141,7 +139,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T10:50:19.483Z",
+        "unlockedAt": "2026-12-22T12:13:08.299Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -154,7 +152,7 @@
     "picture": {
       "width": 780,
       "height": 1352,
-      "bytes": 13658,
+      "bytes": 13662,
       "nonBlankRatio": 0.9921,
       "colors": 35,
       "mean": 140.2,
@@ -164,7 +162,7 @@
       "diffRatio": 0.0038,
       "meanDiff": 0.2,
       "sampled": 62033,
-      "changed": 235
+      "changed": 233
     },
     "base": {
       "title": "Clumsy Bird",
@@ -185,10 +183,10 @@
     },
     "round1": {
       "diff": {
-        "diffRatio": 0.0244,
+        "diffRatio": 0.0237,
         "meanDiff": 2.6,
         "sampled": 62033,
-        "changed": 1513
+        "changed": 1468
       },
       "domChanged": false,
       "textChanged": false,
@@ -196,19 +194,19 @@
       "pixelPass": true
     },
     "playIdle": {
-      "diffRatio": 0.0222,
+      "diffRatio": 0.022,
       "meanDiff": 2.4,
       "sampled": 62033,
-      "changed": 1376
+      "changed": 1362
     },
-    "playThreshold": 0.02331,
-    "inputThreshold": 0.02331,
+    "playThreshold": 0.0231,
+    "inputThreshold": 0.0231,
     "round2": {
       "diff": {
-        "diffRatio": 0.0275,
-        "meanDiff": 2.7,
+        "diffRatio": 0.0304,
+        "meanDiff": 2.8,
         "sampled": 62033,
-        "changed": 1709
+        "changed": 1884
       },
       "domChanged": false,
       "textChanged": false,
@@ -219,7 +217,7 @@
   "steps": [
     {
       "step": "play-clicked",
-      "at": "2026-12-22T10:50:19.491Z"
+      "at": "2026-12-22T12:13:08.306Z"
     },
     {
       "step": "input-round-1",
@@ -251,7 +249,7 @@
     "state": "running",
     "running": true,
     "contexts": 1,
-    "unlockedAt": "2026-12-22T10:50:19.483Z",
+    "unlockedAt": "2026-12-22T12:13:08.299Z",
     "gesture": "pointerdown",
     "audibleOutputObservable": false,
     "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -276,7 +274,7 @@
     "docs/phase8/real-game-validation/clumsy-bird/mobile-after-round2.png",
     "docs/phase8/real-game-validation/clumsy-bird/mobile-exit-console-tv.png"
   ],
-  "duration_ms": 11008,
+  "duration_ms": 11050,
   "launcher": {
     "ready": true,
     "errors": [],
@@ -285,28 +283,29 @@
       "matched": true,
       "digests": {
         "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
       },
       "pinned": {
         "schema": "aigameria.phase8.integrity/1",
         "algorithm": "SHA-256",
         "canonical": "JSON.stringify(JSON.parse(text))",
         "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
-        "run_id": "51037742757",
-        "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
-        "generated_at": "2026-12-22T10:47:42.238Z"
+        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+        "run_id": "51053496373",
+        "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+        "generated_at": "2026-12-22T12:10:31.165Z"
       },
       "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
     },
     "upstream": {
-      "status": "FAIL",
-      "checked": 17,
+      "status": "PASS",
+      "checked": 16,
       "matched": 16,
-      "mismatches": [
-        "catch-the-cat: the Vault does not list this game"
+      "additions": [
+        "catch-the-cat"
       ],
-      "note": "At least one manifest game does not match the pinned Vault record."
+      "mismatches": [],
+      "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
     },
     "registry": {
       "ok": true,
@@ -314,12 +313,12 @@
       "gameCount": 17,
       "digests": {
         "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
       },
       "errors": []
     },
     "capabilities": {
-      "at": "2026-12-22T10:50:19.207Z",
+      "at": "2026-12-22T12:13:07.990Z",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
       "platform": "Linux x86_64",
       "language": "en-US",

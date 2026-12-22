@@ -23,12 +23,12 @@
       "floppy-bird"
     ]
   },
-  "status": "PARTIAL",
-  "reason": "real input changed the game, but: the manifest does not match the pinned Vault record",
+  "status": "PASS",
+  "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
   "checks": {
     "launcher_ready": true,
     "manifest_integrity": "PASS",
-    "upstream": "FAIL",
+    "upstream": "PASS",
     "frame_mounted": true,
     "frame_loaded": true,
     "rendered_picture": true,
@@ -55,7 +55,7 @@
         "gameCount": 17,
         "digests": {
           "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
         },
         "errors": []
       },
@@ -64,26 +64,24 @@
         "matched": true,
         "digests": {
           "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
         },
         "pinned": {
           "schema": "aigameria.phase8.integrity/1",
           "algorithm": "SHA-256",
           "canonical": "JSON.stringify(JSON.parse(text))",
           "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-          "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
-          "run_id": "51037742757",
-          "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
-          "generated_at": "2026-12-22T10:47:42.238Z"
+          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+          "run_id": "51053496373",
+          "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+          "generated_at": "2026-12-22T12:10:31.165Z"
         },
         "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
       },
       "upstream": {
-        "status": "FAIL",
-        "note": "At least one manifest game does not match the pinned Vault record.",
-        "mismatches": [
-          "catch-the-cat: the Vault does not list this game"
-        ]
+        "status": "PASS",
+        "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+        "mismatches": []
       }
     },
     "bridge": {
@@ -92,8 +90,8 @@
       "gameTitle": "Catch The Cat",
       "runtimeId": "html5-native",
       "launchUrl": "https://ganlvtech.github.io/phaser-catch-the-cat/",
-      "launchedAt": "2026-12-22T10:49:02.958Z",
-      "loadedAt": "2026-12-22T10:49:03.325Z",
+      "launchedAt": "2026-12-22T12:11:51.036Z",
+      "loadedAt": "2026-12-22T12:11:51.317Z",
       "closedAt": "",
       "restarts": 0,
       "launches": 1,
@@ -141,7 +139,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T10:49:02.956Z",
+        "unlockedAt": "2026-12-22T12:11:51.034Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -154,11 +152,11 @@
     "picture": {
       "width": 1280,
       "height": 735,
-      "bytes": 24528,
+      "bytes": 24222,
       "nonBlankRatio": 0.9985,
       "colors": 32,
       "mean": 234.8,
-      "stdDev": 26.2
+      "stdDev": 26.3
     },
     "idle": {
       "diffRatio": 0,
@@ -185,10 +183,10 @@
     },
     "round1": {
       "diff": {
-        "diffRatio": 0.0066,
+        "diffRatio": 0.0064,
         "meanDiff": 1.1,
         "sampled": 62720,
-        "changed": 417
+        "changed": 400
       },
       "domChanged": false,
       "textChanged": false,
@@ -200,10 +198,10 @@
     "inputThreshold": 0.0015,
     "round2": {
       "diff": {
-        "diffRatio": 0.0097,
-        "meanDiff": 1.5,
+        "diffRatio": 0.0242,
+        "meanDiff": 4,
         "sampled": 62720,
-        "changed": 606
+        "changed": 1519
       },
       "domChanged": false,
       "textChanged": false,
@@ -214,7 +212,7 @@
   "steps": [
     {
       "step": "play-clicked",
-      "at": "2026-12-22T10:49:02.970Z"
+      "at": "2026-12-22T12:11:51.042Z"
     },
     {
       "step": "input-round-1",
@@ -251,7 +249,7 @@
     "state": "running",
     "running": true,
     "contexts": 1,
-    "unlockedAt": "2026-12-22T10:49:02.956Z",
+    "unlockedAt": "2026-12-22T12:11:51.034Z",
     "gesture": "pointerdown",
     "audibleOutputObservable": false,
     "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -276,7 +274,7 @@
     "docs/phase8/real-game-validation/catch-the-cat/desktop-after-round2.png",
     "docs/phase8/real-game-validation/catch-the-cat/desktop-exit-console-tv.png"
   ],
-  "duration_ms": 11831,
+  "duration_ms": 11301,
   "launcher": {
     "ready": true,
     "errors": [],
@@ -285,28 +283,29 @@
       "matched": true,
       "digests": {
         "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
       },
       "pinned": {
         "schema": "aigameria.phase8.integrity/1",
         "algorithm": "SHA-256",
         "canonical": "JSON.stringify(JSON.parse(text))",
         "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819",
-        "run_id": "51037742757",
-        "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
-        "generated_at": "2026-12-22T10:47:42.238Z"
+        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+        "run_id": "51053496373",
+        "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+        "generated_at": "2026-12-22T12:10:31.165Z"
       },
       "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
     },
     "upstream": {
-      "status": "FAIL",
-      "checked": 17,
+      "status": "PASS",
+      "checked": 16,
       "matched": 16,
-      "mismatches": [
-        "catch-the-cat: the Vault does not list this game"
+      "additions": [
+        "catch-the-cat"
       ],
-      "note": "At least one manifest game does not match the pinned Vault record."
+      "mismatches": [],
+      "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
     },
     "registry": {
       "ok": true,
@@ -314,12 +313,12 @@
       "gameCount": 17,
       "digests": {
         "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-        "games": "dd07622f4ed26662e7307ac0ef617c966f10fc0eb90459f4eb51fa21ceec9819"
+        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
       },
       "errors": []
     },
     "capabilities": {
-      "at": "2026-12-22T10:49:02.709Z",
+      "at": "2026-12-22T12:11:50.803Z",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
       "platform": "Linux x86_64",
       "language": "en-US",
@@ -357,8 +356,8 @@
     }
   },
   "launcherCard": {
-    "manifestStatus": "BLOCKED",
-    "badge": "BLOCKED"
+    "manifestStatus": "PARTIAL",
+    "badge": "PARTIAL"
   },
   "exit": {
     "url": "http://127.0.0.1:4198/console-tv.html",

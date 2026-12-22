@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.phase8.runtime-registry/1",
   "phase": 8,
-  "generated_at": "2026-12-22T10:51:07.124Z",
-  "commit": "8e47e15f0839eb5ee35df2b5dea711025c6a6abd",
-  "run_id": "51037742757",
+  "generated_at": "2026-12-22T12:13:55.513Z",
+  "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+  "run_id": "51053496373",
   "upstream": {
     "role": "The Universal Gaming Source Vault is the source reference for runtime metadata, licences and game records. Its verified vertical slice is the FCEUmm libretro core in a native Linux host with a generated homebrew NES test ROM; Phase 8 reuses this record and does not reimplement that core or bundle any ROM.",
     "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
@@ -78,11 +78,11 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "PARTIAL",
+        "status": "VERIFIED",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
-          "PASS": 0,
-          "PARTIAL": 4,
+          "PASS": 3,
+          "PARTIAL": 1,
           "BLOCKED": 0,
           "NOT_PLAYABLE": 0,
           "UNVERIFIED": 0
@@ -96,9 +96,9 @@
         "games": [
           {
             "id": "a-dark-room",
-            "status": "PARTIAL",
-            "desktop": "PARTIAL",
-            "mobile": "PARTIAL",
+            "status": "PASS",
+            "desktop": "PASS",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/a-dark-room/desktop-launcher.png",
               "docs/phase8/real-game-validation/a-dark-room/desktop-before-input.png",
@@ -116,7 +116,7 @@
             "id": "chrome-dino",
             "status": "PARTIAL",
             "desktop": "PARTIAL",
-            "mobile": "PARTIAL",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png",
               "docs/phase8/real-game-validation/chrome-dino/desktop-before-input.png",
@@ -132,9 +132,9 @@
           },
           {
             "id": "catch-the-cat",
-            "status": "PARTIAL",
-            "desktop": "PARTIAL",
-            "mobile": "PARTIAL",
+            "status": "PASS",
+            "desktop": "PASS",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/catch-the-cat/desktop-launcher.png",
               "docs/phase8/real-game-validation/catch-the-cat/desktop-before-input.png",
@@ -150,9 +150,9 @@
           },
           {
             "id": "floppy-bird",
-            "status": "PARTIAL",
-            "desktop": "PARTIAL",
-            "mobile": "PARTIAL",
+            "status": "PASS",
+            "desktop": "PASS",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/floppy-bird/desktop-launcher.png",
               "docs/phase8/real-game-validation/floppy-bird/desktop-before-input.png",
@@ -168,10 +168,10 @@
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51037742757",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51053496373",
           "runtime_job": null
         },
-        "note": "Real playable input was measured, but at least one check stayed incomplete; see the game rows."
+        "note": "At least one game in this runtime family passed both desktop and mobile measurements in this Phase 8 run."
       }
     },
     {
@@ -260,19 +260,21 @@
             "id": "formula-1-wasm4",
             "status": "NOT_PLAYABLE",
             "desktop": "NOT_PLAYABLE",
-            "mobile": "NOT_PLAYABLE",
+            "mobile": "PARTIAL",
             "evidence": [
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/mobile-before-input.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png"
+              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png",
+              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-round2.png",
+              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-exit-console-tv.png"
             ]
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51037742757",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51053496373",
           "runtime_job": null
         },
         "note": "No game in this runtime family was measured playable in this run."
@@ -363,7 +365,7 @@
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51037742757",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51053496373",
           "runtime_job": null
         },
         "note": "Real playable input was measured, but at least one check stayed incomplete; see the game rows."
@@ -419,11 +421,11 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "PARTIAL",
+        "status": "VERIFIED",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
-          "PASS": 0,
-          "PARTIAL": 1,
+          "PASS": 1,
+          "PARTIAL": 0,
           "BLOCKED": 0,
           "NOT_PLAYABLE": 0,
           "UNVERIFIED": 0
@@ -434,9 +436,9 @@
         "games": [
           {
             "id": "blockly-games-maze",
-            "status": "PARTIAL",
-            "desktop": "PARTIAL",
-            "mobile": "PARTIAL",
+            "status": "PASS",
+            "desktop": "PASS",
+            "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/blockly-games-maze/desktop-launcher.png",
               "docs/phase8/real-game-validation/blockly-games-maze/desktop-before-input.png",
@@ -452,20 +454,21 @@
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51037742757",
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51053496373",
           "runtime_job": null
         },
-        "note": "Real playable input was measured, but at least one check stayed incomplete; see the game rows."
+        "note": "At least one game in this runtime family passed both desktop and mobile measurements in this Phase 8 run."
       }
     }
   ],
   "summary": {
     "runtime_families": 4,
-    "verified_families": [],
-    "partial_families": [
+    "verified_families": [
       "html5-native",
-      "melonjs",
       "blockly-games"
+    ],
+    "partial_families": [
+      "melonjs"
     ],
     "blocked_families": [],
     "regression": false,

@@ -2,39 +2,39 @@
 
 **Overall: BLOCKED**
 
-Measured in real Chromium (Chromium 161.0.8219.4) on 2026-12-22T10:47:42.618Z, v22.24.0 on linux x64. The audit file is `docs/phase8/real-game-validation/audit.json`.
+Measured in real Chromium (Chromium 161.0.8219.4) on 2026-12-22T12:10:31.485Z, v22.24.0 on linux x64. The audit file is `docs/phase8/real-game-validation/audit.json`.
 
-- CI run: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51037742757
+- CI run: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51053496373
 - Runtime job: unknown (not found)
 - Evidence job: unknown
 - Unit job: unknown (not found)
-- Commit: 8e47e15f0839eb5ee35df2b5dea711025c6a6abd
+- Commit: 8530ecc2b8c3779cfbf65150c6c582d341cf4b9e
 
 ## Runtime families
 
 | runtime | verification | PASS | PARTIAL | BLOCKED | tested games |
 | --- | --- | --- | --- | --- | --- |
-| Browser-native HTML5 (DOM, Canvas, WebGL) (`html5-native`) | PARTIAL | 0 | 4 | 0 | a-dark-room: PARTIAL, chrome-dino: PARTIAL, catch-the-cat: PARTIAL, floppy-bird: PARTIAL |
+| Browser-native HTML5 (DOM, Canvas, WebGL) (`html5-native`) | VERIFIED | 3 | 1 | 0 | a-dark-room: PASS, chrome-dino: PARTIAL, catch-the-cat: PASS, floppy-bird: PASS |
 | WASM-4 (WebAssembly fantasy console) (`wasm4`) | NOT_PLAYABLE | 0 | 0 | 0 | sapper-wasm4: NOT_PLAYABLE, formula-1-wasm4: NOT_PLAYABLE |
 | MelonJS (HTML5 game engine) (`melonjs`) | PARTIAL | 0 | 1 | 0 | clumsy-bird: PARTIAL |
-| Blockly Games (visual-programming runtime) (`blockly-games`) | PARTIAL | 0 | 1 | 0 | blockly-games-maze: PARTIAL |
+| Blockly Games (visual-programming runtime) (`blockly-games`) | VERIFIED | 1 | 0 | 0 | blockly-games-maze: PASS |
 
 ## Games
 
 | game | runtime | tested | status | desktop | mobile | evidence files | reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2048 (`2048`) | wasm4 | not tested | NOT_PLAYABLE | — | — | 0 | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
-| A Dark Room (`a-dark-room`) | html5-native | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: the manifest does not match the pinned Vault record / mobile: real input changed the game, but: the manifest does not match the pinned Vault record |
-| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: the manifest does not match the pinned Vault record / mobile: real input changed the game, but: the manifest does not match the pinned Vault record |
+| A Dark Room (`a-dark-room`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
+| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | tested | PARTIAL | PARTIAL | PASS | 10 | desktop: real input changed the game, but: a second input showed no continued progression / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
 | Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | tested | NOT_PLAYABLE | NOT_PLAYABLE | NOT_PLAYABLE | 6 | desktop: real input was delivered but neither the rendered picture nor the game DOM changed / mobile: real input was delivered but neither the rendered picture nor the game DOM changed |
-| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | tested | NOT_PLAYABLE | NOT_PLAYABLE | NOT_PLAYABLE | 6 | desktop: real input was delivered but neither the rendered picture nor the game DOM changed / mobile: real input was delivered but neither the rendered picture nor the game DOM changed |
-| Clumsy Bird (`clumsy-bird`) | melonjs | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame; the manifest does not match the pinned Vault record / mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame; the manifest does not match the pinned Vault record |
-| Blockly Games: Maze (`blockly-games-maze`) | blockly-games | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: the manifest does not match the pinned Vault record / mobile: real input changed the game, but: the manifest does not match the pinned Vault record |
+| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | tested | NOT_PLAYABLE | NOT_PLAYABLE | PARTIAL | 8 | desktop: real input was delivered but neither the rendered picture nor the game DOM changed / mobile: real input changed the game, but: a second input showed no continued progression |
+| Clumsy Bird (`clumsy-bird`) | melonjs | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame / mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame |
+| Blockly Games: Maze (`blockly-games-maze`) | blockly-games | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
 | Hextris (`hextris`) | html5-native | tested | NOT_PLAYABLE | NOT_PLAYABLE | NOT_PLAYABLE | 6 | desktop: the hosted page refused to load in the frame (chrome-error://chromewebdata/) / mobile: the hosted page refused to load in the frame (chrome-error://chromewebdata/) |
 | HexGL (`hexgl`) | html5-native | not tested | NOT_PLAYABLE | — | — | 0 | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
 | Astray (`astray`) | html5-native | not tested | NOT_PLAYABLE | — | — | 0 | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
-| Catch The Cat (`catch-the-cat`) | html5-native | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: the manifest does not match the pinned Vault record / mobile: real input changed the game, but: the manifest does not match the pinned Vault record |
-| Floppy Bird (`floppy-bird`) | html5-native | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: the manifest does not match the pinned Vault record / mobile: real input changed the game, but: the manifest does not match the pinned Vault record |
+| Catch The Cat (`catch-the-cat`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
+| Floppy Bird (`floppy-bird`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
 | Battle City (`battle-city`) | html5-native | not tested | NOT_PLAYABLE | — | — | 0 | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
 | River Raid (`river-raid`) | html5-native | not tested | NOT_PLAYABLE | — | — | 0 | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. |
 | Pac-Man (`pac-man`) | html5-native | not tested | NOT_PLAYABLE | — | — | 0 | Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The Pac-Man name and characters remain Namco IP. |
@@ -63,17 +63,13 @@ Phase 7 runtime audit: exit code 0, job conclusion not run.
 ## Blockers and limitations
 
 - 2048 (`2048`): NOT_PLAYABLE — Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe.
-- A Dark Room (`a-dark-room`): PARTIAL — desktop: real input changed the game, but: the manifest does not match the pinned Vault record | mobile: real input changed the game, but: the manifest does not match the pinned Vault record
-- Chrome Dino (T-Rex Runner) (`chrome-dino`): PARTIAL — desktop: real input changed the game, but: the manifest does not match the pinned Vault record | mobile: real input changed the game, but: the manifest does not match the pinned Vault record
+- Chrome Dino (T-Rex Runner) (`chrome-dino`): PARTIAL — desktop: real input changed the game, but: a second input showed no continued progression | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit
 - Sapper (WASM-4) (`sapper-wasm4`): NOT_PLAYABLE — desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input was delivered but neither the rendered picture nor the game DOM changed
-- Formula 1 (WASM-4) (`formula-1-wasm4`): NOT_PLAYABLE — desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input was delivered but neither the rendered picture nor the game DOM changed
-- Clumsy Bird (`clumsy-bird`): PARTIAL — desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame; the manifest does not match the pinned Vault record | mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame; the manifest does not match the pinned Vault record
-- Blockly Games: Maze (`blockly-games-maze`): PARTIAL — desktop: real input changed the game, but: the manifest does not match the pinned Vault record | mobile: real input changed the game, but: the manifest does not match the pinned Vault record
+- Formula 1 (WASM-4) (`formula-1-wasm4`): NOT_PLAYABLE — desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input changed the game, but: a second input showed no continued progression
+- Clumsy Bird (`clumsy-bird`): PARTIAL — desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame
 - Hextris (`hextris`): NOT_PLAYABLE — desktop: the hosted page refused to load in the frame (chrome-error://chromewebdata/) | mobile: the hosted page refused to load in the frame (chrome-error://chromewebdata/)
 - HexGL (`hexgl`): NOT_PLAYABLE — Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe.
 - Astray (`astray`): NOT_PLAYABLE — Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe.
-- Catch The Cat (`catch-the-cat`): PARTIAL — desktop: real input changed the game, but: the manifest does not match the pinned Vault record | mobile: real input changed the game, but: the manifest does not match the pinned Vault record
-- Floppy Bird (`floppy-bird`): PARTIAL — desktop: real input changed the game, but: the manifest does not match the pinned Vault record | mobile: real input changed the game, but: the manifest does not match the pinned Vault record
 - Battle City (`battle-city`): NOT_PLAYABLE — Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe.
 - River Raid (`river-raid`): NOT_PLAYABLE — Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe.
 - Pac-Man (`pac-man`): NOT_PLAYABLE — Not tested in this Phase 8 run; no playable claim is made from the Vault's older probe. The Pac-Man name and characters remain Namco IP.
