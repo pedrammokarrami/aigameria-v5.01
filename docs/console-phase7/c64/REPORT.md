@@ -1,6 +1,6 @@
 # Commodore 64 — Phase 7 real console validation
 
-Generated: 2026-12-22T17:23:00.505Z · Commit: `d219de762fefa12c173314d6dc53048f46fcade4` · Run: 51111830237 · Console status: **PASS**
+Generated: 2026-12-22T19:23:08.424Z · Commit: `079414319caa3b4c68796250ae76c89134a78c28` · Run: 51132090999 · Console status: **PASS**
 
 Scope: this report is written from the real browser run of this branch. The Phase 6 screenshots, reports and stored references were preserved; no visual redesign was made in this pass.
 
@@ -64,8 +64,8 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 ## CI
 
-- [Phase 6 regression (c64)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51111830237/job/157833925861) — job id **157833925861** · completed / success · commit `d219de762fefa12c173314d6dc53048f46fcade4`
-- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51111830237/job/157869469314) — job id **157869469314** · in_progress / pending · commit `d219de762fefa12c173314d6dc53048f46fcade4`
+- [Phase 6 regression (c64)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51132090999/job/157905218140) — job id **157905218140** · completed / success · commit `079414319caa3b4c68796250ae76c89134a78c28`
+- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51132090999/job/157960582976) — job id **157960582976** · in_progress / pending · commit `079414319caa3b4c68796250ae76c89134a78c28`
 
 ## Evidence files
 

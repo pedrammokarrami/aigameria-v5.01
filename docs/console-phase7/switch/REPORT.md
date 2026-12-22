@@ -1,6 +1,6 @@
 # Nintendo Switch — Phase 7 real console validation
 
-Generated: 2026-12-22T17:23:00.489Z · Commit: `d219de762fefa12c173314d6dc53048f46fcade4` · Run: 51111830237 · Console status: **PASS**
+Generated: 2026-12-22T19:23:08.401Z · Commit: `079414319caa3b4c68796250ae76c89134a78c28` · Run: 51132090999 · Console status: **PASS**
 
 Scope: this report is written from the real browser run of this branch. The Phase 6 screenshots, reports and stored references were preserved; no visual redesign was made in this pass.
 
@@ -45,7 +45,7 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 - Archive and console game counts: {"platforms":40,"games":332,"webPorts":466,"consoleGames":0,"archiveError":"","storeError":""}
 - Store measurement: {"opened":true,"content":true,"closed":true,"note":"e\nShop\n\n✕\n\nThis shop is empty\n\nNo Nintendo Switch games are on the AIGAMERIA server yet."}
 - Search measurement: {"opened":true,"input":true,"closed":true,"note":""}
-- Sound measurement: {"present":true,"ready":true,"unlocked":true,"events":10,"consoles":53,"playing":1,"recent":19,"error":""}
+- Sound measurement: {"present":true,"ready":true,"unlocked":true,"events":10,"consoles":53,"playing":1,"recent":20,"error":""}
 - Gamepad: {"connected":true,"pressed":true,"note":"Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner)."}
 ### mobile (390×844)
 
@@ -64,8 +64,8 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 ## CI
 
-- [Phase 6 regression (switch)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51111830237/job/157833925869) — job id **157833925869** · completed / success · commit `d219de762fefa12c173314d6dc53048f46fcade4`
-- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51111830237/job/157869469314) — job id **157869469314** · in_progress / pending · commit `d219de762fefa12c173314d6dc53048f46fcade4`
+- [Phase 6 regression (switch)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51132090999/job/157905218200) — job id **157905218200** · completed / success · commit `079414319caa3b4c68796250ae76c89134a78c28`
+- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51132090999/job/157960582976) — job id **157960582976** · in_progress / pending · commit `079414319caa3b4c68796250ae76c89134a78c28`
 
 ## Evidence files
 
