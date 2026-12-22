@@ -1,16 +1,16 @@
 {
   "schema": "aigameria.console-phase7.scores/1",
   "phase": 7,
-  "generated_at": "2026-12-21T09:27:12.941Z",
-  "commit": "2c641cd52df543e59806cb909587a267376d3914",
-  "run_id": "50768794062",
+  "generated_at": "2026-12-22T15:59:19.070Z",
+  "commit": "faf4daf055077c79086b85a0e8ead25ff7a8cc69",
+  "run_id": "51092545851",
   "console": "browser-html5",
   "name": "Browser (HTML5) Native",
   "no_hand_typed_scores": true,
   "phase6": null,
   "phase7": {
-    "status": "PASS",
-    "acceptance_score": 10,
+    "status": "FAIL",
+    "acceptance_score": 7,
     "acceptance_score_note": "Derived from the measured PASS/PARTIAL/FAIL criteria in this file; it is not a visual design score.",
     "criteria": {
       "phase6_regression_desktop": {
@@ -46,15 +46,15 @@
         "note": "Sound manager loaded, unlocked on a real gesture and recorded real cue activity (manager desktop=PASS, mobile=PASS; cues desktop=PASS, mobile=PASS). Audible speaker output is not observable in headless Chromium."
       },
       "back_and_exit": {
-        "status": "PASS",
+        "status": "FAIL",
         "note": "Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=PASS, mobile=PASS; game exit checks are in game_execution)."
       },
       "game_execution": {
-        "status": "PASS",
-        "note": "1 claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games."
+        "status": "FAIL",
+        "note": "44 claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games."
       },
       "pause_resume": {
-        "status": "PASS",
+        "status": "FAIL",
         "note": "The Pause control was exercised; the frame after Resume was compared with the frame before Pause for each game."
       },
       "asset_vault": {
@@ -84,26 +84,460 @@
         "mobile": "PASS",
         "launchUrl": "https://chromedino.com/",
         "assetRequirements": []
+      },
+      {
+        "id": "pokemon-redstone",
+        "title": "Pokémon Redstone",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://pokemon-redstone.pages.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "redcoats",
+        "title": "Redcoats",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://redcoats.io/app/",
+        "assetRequirements": []
+      },
+      {
+        "id": "salty-seas",
+        "title": "Salty Seas",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://saltyseas.io/app/",
+        "assetRequirements": []
+      },
+      {
+        "id": "sandstorm",
+        "title": "SandStorm",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://sandstorm.ink/play.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "guitar-hero-3",
+        "title": "Guitar Hero III",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://gh3.thediaryofchris.net/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "cuphead-wally-warbles",
+        "title": "Cuphead Boss Fight: Wally Warbles (fan game)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://turbowarp.org/178944041/embed",
+        "assetRequirements": []
+      },
+      {
+        "id": "city-chase",
+        "title": "City Chase: Escape Police",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://playgama.com/export/game/city-chase-escape-police?clid=p_a1e62e06-8452-4b40-8f90-5af6adddadc6",
+        "assetRequirements": []
+      },
+      {
+        "id": "tweetcraft",
+        "title": "Tweetcraft",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://tweetcraft.jai.vin/",
+        "assetRequirements": []
+      },
+      {
+        "id": "skate-3",
+        "title": "Skate 3",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://skate.aaddpp.lol/",
+        "assetRequirements": []
+      },
+      {
+        "id": "surfd",
+        "title": "Surfd",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://surfd.net/",
+        "assetRequirements": []
+      },
+      {
+        "id": "plague-inc",
+        "title": "Plague Inc",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://wasm.rip/files/plauge/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "granny-3",
+        "title": "Granny 3",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://wasm.rip/files/granny/granny3.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "hill-climb-racing",
+        "title": "Hill Climb Racing",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://wasm.rip/files/hcr/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "airtime",
+        "title": "Airtime",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://playairtime.com/",
+        "assetRequirements": []
+      },
+      {
+        "id": "angry-birds-2",
+        "title": "Angry Birds 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://naotomori1.github.io/AngryBirds2Port/",
+        "assetRequirements": []
+      },
+      {
+        "id": "meat-boy",
+        "title": "Meat Boy",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/meat-boy",
+        "assetRequirements": []
+      },
+      {
+        "id": "super-mario-kart",
+        "title": "Super Mario Kart (fan remake)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://burnedpopcorn.github.io/SM-Kart-ZX-Web-Port/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "conkers-bad-fur-day-multiplayer",
+        "title": "Conker's Bad Fur Day: Multiplayer",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://conker.wtf/",
+        "assetRequirements": []
+      },
+      {
+        "id": "sandspiel",
+        "title": "Sandspiel",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://sandspiel.club/",
+        "assetRequirements": []
+      },
+      {
+        "id": "tekken-6",
+        "title": "Tekken 6",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://tekken6.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "wwe-2k14",
+        "title": "WWE 2K14",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://wwe2k14.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "f1-2012",
+        "title": "F1 2012",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://f12012.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "forza-horizon-2",
+        "title": "Forza Horizon 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://forzahorizon2.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "virtua-cop-2",
+        "title": "Virtua Cop 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://vcop2.lol/",
+        "assetRequirements": []
+      },
+      {
+        "id": "sensible-world-of-soccer",
+        "title": "Sensible World of Soccer",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://openswos.net/game/",
+        "assetRequirements": []
+      },
+      {
+        "id": "dr-driving",
+        "title": "Dr. Driving",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://krishnassh.github.io/DrDriving-PC/",
+        "assetRequirements": []
+      },
+      {
+        "id": "pinball-dreams",
+        "title": "Pinball Dreams",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://bjornharrtell.github.io/pinballdreams/",
+        "assetRequirements": []
+      },
+      {
+        "id": "road-rash",
+        "title": "Road Rash (fan recreation)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://roadrash.fun/",
+        "assetRequirements": []
+      },
+      {
+        "id": "paw-society",
+        "title": "Pet Society (Paw Society fan recreation)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://game.pawsociety.app/",
+        "assetRequirements": []
+      },
+      {
+        "id": "midnight-club-los-angeles",
+        "title": "Midnight Club: Los Angeles",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://midnightclub.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "fifa-15",
+        "title": "FIFA 15",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://fifa15.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "fifa-street-2012",
+        "title": "FIFA Street (2012)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://fifastreet2012.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "2014-fifa-world-cup-brazil",
+        "title": "2014 FIFA World Cup Brazil",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://fifa14wc.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "tsukihime-remake",
+        "title": "Tsukihime: A Piece of Blue Glass Moon",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://arcueid.date/",
+        "assetRequirements": []
+      },
+      {
+        "id": "super-smash-bros-melee-online",
+        "title": "Super Smash Bros. Melee Online",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://ps2.playtab.fun/R_MELEE/",
+        "assetRequirements": []
+      },
+      {
+        "id": "spider-man-3-xbox",
+        "title": "Spider-Man 3 (Xbox)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://ps2.playtab.fun/R_SM3/",
+        "assetRequirements": []
+      },
+      {
+        "id": "crash-team-racing",
+        "title": "Crash Team Racing",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://ghostgames.app/ghostgames/g/crash-team-racing/",
+        "assetRequirements": []
+      },
+      {
+        "id": "gta-san-andreas-multiplayer",
+        "title": "GTA San Andreas Multiplayer",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://play.samp.directory/",
+        "assetRequirements": []
+      },
+      {
+        "id": "cluster-rush",
+        "title": "Cluster Rush",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/cluster-rush",
+        "assetRequirements": []
+      },
+      {
+        "id": "nazi-zombies-portable",
+        "title": "Nazi Zombies: Portable",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://nzp.gay/",
+        "assetRequirements": []
+      },
+      {
+        "id": "zelda-links-arena",
+        "title": "Zelda: Link's Arena",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://linksarena.pages.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "minecraft-classic",
+        "title": "Minecraft Classic",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://classic.minecraft.net/",
+        "assetRequirements": []
+      },
+      {
+        "id": "f1-championship-edition",
+        "title": "F1 Championship Edition",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "MISSING",
+        "launchUrl": "https://f1champs.cc/",
+        "assetRequirements": []
       }
     ],
-    "criteria_passed": 10,
+    "criteria_passed": 7,
     "criteria_partial": 0,
-    "criteria_failed": 0
+    "criteria_failed": 3
   },
   "known_limitations": [
+    "back_and_exit: Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=PASS, mobile=PASS; game exit checks are in game_execution).",
+    "game_execution: 44 claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games.",
+    "pause_resume: The Pause control was exercised; the frame after Resume was compared with the frame before Pause for each game.",
     "Synthetic gamepad was read through navigator.getGamepads; the archive-only card has no own Store button for RB.",
     "This archive-only console has no environment module of its own; its store and per-console search are not present, so those checks are not applicable.",
     "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.",
+    "A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry.",
     "An embedded external game page logged 1 console message(s), recorded apart from this console's own page errors: console: Permissions policy violation: unload is not allowed in this document. (https://chromedino.com/js/jquery.min.js)"
   ],
   "ci_jobs": [
     {
-      "id": 156669530907,
+      "id": 157802567059,
       "name": "Phase 7 evidence and job links",
       "status": "in_progress",
       "conclusion": "",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156669530907",
-      "started_at": "2026-12-21T09:26:53Z",
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51092545851/job/157802567059",
+      "started_at": "2026-12-22T15:58:54Z",
       "completed_at": ""
     }
   ],

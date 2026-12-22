@@ -1,6 +1,6 @@
 # NEC PC Engine — Phase 7 real console validation
 
-Generated: 2026-12-21T09:27:12.925Z · Commit: `2c641cd52df543e59806cb909587a267376d3914` · Run: 50768794062 · Console status: **PASS**
+Generated: 2026-12-22T15:59:19.050Z · Commit: `faf4daf055077c79086b85a0e8ead25ff7a8cc69` · Run: 51092545851 · Console status: **PASS**
 
 Scope: this report is written from the real browser run of this branch. The Phase 6 screenshots, reports and stored references were preserved; no visual redesign was made in this pass.
 
@@ -42,7 +42,7 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 - Status: **PASS**
 - Checks: `{"console_home_mounted":true,"honest_expected_text":true,"archive_counts_match":true,"real_metadata_shown":true,"store_opens":true,"store_has_content":true,"store_closes":true,"search_opens":true,"search_input":true,"search_closes":true,"sound_manager_ready":true,"sound_cues_played":true,"back_returns_to_wall":true,"no_page_errors":true}`
-- Archive and console game counts: {"platforms":38,"games":48,"webPorts":52,"consoleGames":0,"archiveError":"","storeError":""}
+- Archive and console game counts: {"platforms":40,"games":332,"webPorts":466,"consoleGames":0,"archiveError":"","storeError":""}
 - Store measurement: {"opened":true,"content":true,"closed":true,"note":"NEC\nLEGACY CATALOG\n\n✕\n\nCATALOG EMPTY\n\nNO NEC PC ENGINE GAMES ARE ON THE AIGAMERIA SERVER YET"}
 - Search measurement: {"opened":true,"input":true,"closed":true,"note":""}
 - Sound measurement: {"present":true,"ready":true,"unlocked":true,"events":10,"consoles":53,"playing":1,"recent":18,"error":""}
@@ -51,7 +51,7 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 - Status: **PASS**
 - Checks: `{"console_home_mounted":true,"honest_expected_text":true,"archive_counts_match":true,"real_metadata_shown":true,"store_opens":true,"store_has_content":true,"store_closes":true,"search_opens":true,"search_input":true,"search_closes":true,"sound_manager_ready":true,"sound_cues_played":true,"back_returns_to_wall":true,"no_page_errors":true}`
-- Archive and console game counts: {"platforms":38,"games":48,"webPorts":52,"consoleGames":0,"archiveError":"","storeError":""}
+- Archive and console game counts: {"platforms":40,"games":332,"webPorts":466,"consoleGames":0,"archiveError":"","storeError":""}
 - Store measurement: {"opened":true,"content":true,"closed":true,"note":"NEC\nLEGACY CATALOG\n\n✕\n\nCATALOG EMPTY\n\nNO NEC PC ENGINE GAMES ARE ON THE AIGAMERIA SERVER YET"}
 - Search measurement: {"opened":true,"input":true,"closed":true,"note":""}
 - Sound measurement: {"present":true,"ready":true,"unlocked":true,"events":10,"consoles":53,"playing":1,"recent":18,"error":""}
@@ -64,8 +64,8 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 ## CI
 
-- [Phase 6 regression (pcengine)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156666042005) — job id **156666042005** · completed / success · commit `2c641cd52df543e59806cb909587a267376d3914`
-- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156669530907) — job id **156669530907** · in_progress / pending · commit `2c641cd52df543e59806cb909587a267376d3914`
+- [Phase 6 regression (pcengine)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51092545851/job/157766098714) — job id **157766098714** · completed / success · commit `faf4daf055077c79086b85a0e8ead25ff7a8cc69`
+- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51092545851/job/157802567059) — job id **157802567059** · in_progress / pending · commit `faf4daf055077c79086b85a0e8ead25ff7a8cc69`
 
 ## Evidence files
 

@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.console-phase7.scores/1",
   "phase": 7,
-  "generated_at": "2026-12-21T09:27:12.930Z",
-  "commit": "2c641cd52df543e59806cb909587a267376d3914",
-  "run_id": "50768794062",
+  "generated_at": "2026-12-22T15:59:19.059Z",
+  "commit": "faf4daf055077c79086b85a0e8ead25ff7a8cc69",
+  "run_id": "51092545851",
   "console": "steam",
   "name": "Steam Desktop",
   "no_hand_typed_scores": true,
@@ -16,8 +16,8 @@
     "ok": true
   },
   "phase7": {
-    "status": "PASS",
-    "acceptance_score": 10,
+    "status": "FAIL",
+    "acceptance_score": 7.67,
     "acceptance_score_note": "Derived from the measured PASS/PARTIAL/FAIL criteria in this file; it is not a visual design score.",
     "criteria": {
       "phase6_regression_desktop": {
@@ -53,20 +53,20 @@
         "note": "Sound manager loaded, unlocked on a real gesture and recorded real cue activity (manager desktop=PASS, mobile=PASS; cues desktop=PASS, mobile=PASS). Audible speaker output is not observable in headless Chromium."
       },
       "back_and_exit": {
-        "status": "PASS",
-        "note": "Back returned to the wall at both sizes (back to wall desktop=PASS, mobile=PASS)."
+        "status": "FAIL",
+        "note": "Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=PASS, mobile=PASS; game exit checks are in game_execution)."
       },
       "game_execution": {
-        "status": "PASS",
-        "note": "No game is claimed playable in AIGAMERIA on this console; the archive games on it are honestly shown as Not Playable."
+        "status": "FAIL",
+        "note": "104 claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games."
       },
       "pause_resume": {
-        "status": "PASS",
-        "note": "No claimed playable game on this console; pause/resume is not applicable."
+        "status": "FAIL",
+        "note": "The Pause control was exercised; the frame after Resume was compared with the frame before Pause for each game."
       },
       "asset_vault": {
-        "status": "PASS",
-        "note": "No external game asset is required by the claimed playable builds; no unverified build is labeled playable."
+        "status": "PARTIAL",
+        "note": "At least one claimed game declares asset requirements that this pass did not furnish."
       },
       "unverified_not_labeled_playable": {
         "status": "PASS",
@@ -81,32 +81,1088 @@
         "note": "Page-origin console/page errors recorded: desktop=0, mobile=0. Console messages logged by an embedded external game page are listed separately under known limitations."
       }
     },
-    "claimed_playable_games": [],
-    "criteria_passed": 15,
-    "criteria_partial": 0,
-    "criteria_failed": 0
+    "claimed_playable_games": [
+      {
+        "id": "doom",
+        "title": "Doom",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/doom-classic",
+        "assetRequirements": []
+      },
+      {
+        "id": "half-life",
+        "title": "Half-Life",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://x8bitrain.github.io/webXash/",
+        "assetRequirements": [
+          "Original Half-Life game assets (owned copy); some curated listings also describe a free demo"
+        ]
+      },
+      {
+        "id": "counter-strike-1-6",
+        "title": "Counter-Strike 1.6",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://combatskirmish.net/quickjoin",
+        "assetRequirements": []
+      },
+      {
+        "id": "quake",
+        "title": "Quake",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://quake-srp.pages.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "quake-iii-arena",
+        "title": "Quake III Arena",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://q3js.com/",
+        "assetRequirements": []
+      },
+      {
+        "id": "the-simpsons-hit-and-run",
+        "title": "The Simpsons: Hit & Run",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://shar-wasm.cjoseph.workers.dev/?skipmovie",
+        "assetRequirements": [
+          "Not stated by the curated listing; original game assets may be required."
+        ]
+      },
+      {
+        "id": "need-for-speed-most-wanted",
+        "title": "Need for Speed: Most Wanted",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://nfsmwested.lauta.site/",
+        "assetRequirements": []
+      },
+      {
+        "id": "lego-island",
+        "title": "LEGO Island",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://isle.pizza/",
+        "assetRequirements": [
+          "Original LEGO Island game files (expected by isle-portable; the curated page does not state this clearly)"
+        ]
+      },
+      {
+        "id": "diablo",
+        "title": "Diablo",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://johnimril.github.io/diablo_web/",
+        "assetRequirements": []
+      },
+      {
+        "id": "minecraft-1-8-8",
+        "title": "Minecraft 1.8.8",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/minecraft-pocket-edition",
+        "assetRequirements": []
+      },
+      {
+        "id": "the-binding-of-isaac-repentance-plus",
+        "title": "The Binding of Isaac: Repentance+",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://tboi.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "gta-v",
+        "title": "GTA V",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://playgta5.com/",
+        "assetRequirements": []
+      },
+      {
+        "id": "gta-vice-city",
+        "title": "GTA Vice City",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://gta.rabisco.net/",
+        "assetRequirements": []
+      },
+      {
+        "id": "fnaf",
+        "title": "Five Nights at Freddy's",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://fnaffree.io/",
+        "assetRequirements": []
+      },
+      {
+        "id": "cricket-07",
+        "title": "Cricket 07",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://cricket07.dhaiwat.com/",
+        "assetRequirements": []
+      },
+      {
+        "id": "hollow-knight",
+        "title": "Hollow Knight",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/hollow-knight",
+        "assetRequirements": []
+      },
+      {
+        "id": "need-for-speed-underground-2",
+        "title": "Need for Speed: Underground 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/need-for-speed-underground-2",
+        "assetRequirements": []
+      },
+      {
+        "id": "portal",
+        "title": "Portal",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://yikes.pw/portal/",
+        "assetRequirements": []
+      },
+      {
+        "id": "no-one-lives-forever",
+        "title": "No One Lives Forever",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://playnolf.com/play/",
+        "assetRequirements": []
+      },
+      {
+        "id": "crimsonland",
+        "title": "Crimsonland",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://crimson.land/play/",
+        "assetRequirements": []
+      },
+      {
+        "id": "snail-mail",
+        "title": "Snail Mail",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://snail.banteg.xyz/",
+        "assetRequirements": []
+      },
+      {
+        "id": "harvest-massive-encounter",
+        "title": "Harvest: Massive Encounter",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://harvest.banteg.xyz/",
+        "assetRequirements": []
+      },
+      {
+        "id": "team-fortress-2",
+        "title": "Team Fortress 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/team-fortress-2",
+        "assetRequirements": []
+      },
+      {
+        "id": "halo-ce-mobile",
+        "title": "Halo CE Mobile",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://www.hcemobile.com/",
+        "assetRequirements": [
+          "The game disc and files from the copy you own (INXANITY marks this port \"Needs your disc\")."
+        ]
+      },
+      {
+        "id": "modern-warfare-2",
+        "title": "Modern Warfare 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://iw4browse.iw4b.workers.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "bo1-zombies",
+        "title": "Black Ops Zombies",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://vel.gg/bsz",
+        "assetRequirements": []
+      },
+      {
+        "id": "cuphead",
+        "title": "Cuphead",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://cup.lauta.site/",
+        "assetRequirements": []
+      },
+      {
+        "id": "hotline-miami",
+        "title": "Hotline Miami",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/hotline-miami",
+        "assetRequirements": []
+      },
+      {
+        "id": "stardew-valley",
+        "title": "Stardew Valley",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/stardew-valley",
+        "assetRequirements": []
+      },
+      {
+        "id": "among-us",
+        "title": "Among Us",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/amongus/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "lethal-company",
+        "title": "Lethal Company",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/lethal-company",
+        "assetRequirements": []
+      },
+      {
+        "id": "peak",
+        "title": "PEAK",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/peak/PEAK.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "rimworld",
+        "title": "RimWorld",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/rimworld/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "inscryption",
+        "title": "Inscryption",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/inscryption",
+        "assetRequirements": []
+      },
+      {
+        "id": "bendy",
+        "title": "Bendy and the Ink Machine",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://funny-school.github.io/game/bendyandtheinkmachine/",
+        "assetRequirements": []
+      },
+      {
+        "id": "miside",
+        "title": "MiSide",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/miside/miside.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "oneshot",
+        "title": "OneShot: World Machine Edition",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/oneshot-wme/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "helltaker",
+        "title": "Helltaker",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/helltaker",
+        "assetRequirements": []
+      },
+      {
+        "id": "fez",
+        "title": "FEZ",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/FEZ/fez.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "brotato",
+        "title": "Brotato Paws n' Claws",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/bpac/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "ravenfield",
+        "title": "Ravenfield",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/ravenfield",
+        "assetRequirements": []
+      },
+      {
+        "id": "lobotomy-corporation",
+        "title": "Lobotomy Corporation",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/lobotomy-corporation",
+        "assetRequirements": []
+      },
+      {
+        "id": "scp-containment-breach",
+        "title": "SCP: Containment Breach",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/scp/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "baldis-birthday-bash",
+        "title": "Baldi's Basics Birthday Bash",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/birthdaybash/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "boil-noodles-at-night",
+        "title": "Boil Noodles at Night",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/boilnoodles/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "dice-a-million",
+        "title": "Dice A Million",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/dice-a-million",
+        "assetRequirements": []
+      },
+      {
+        "id": "man-from-the-window-2",
+        "title": "The Man From The Window 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/MFDW2/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "beatblock",
+        "title": "Beatblock",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/beatblock/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "happy-room",
+        "title": "Happy Room",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/happy-room/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "ages-of-conflict",
+        "title": "Ages of Conflict",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/ages-of-conflict",
+        "assetRequirements": []
+      },
+      {
+        "id": "while-true-learn",
+        "title": "while True: learn()",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/wtl/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "crashout-crew",
+        "title": "Crashout Crew",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/cc/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "message-from-deep-space",
+        "title": "The Message From Deep Space",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://dashiellbenton.github.io/ports/tmfds/",
+        "assetRequirements": []
+      },
+      {
+        "id": "dude-stop",
+        "title": "Dude, Stop",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/dudestop/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "toasterball",
+        "title": "Toasterball",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/toasterball/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "gta-2",
+        "title": "GTA 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://m1stermo.github.io/gta2/",
+        "assetRequirements": []
+      },
+      {
+        "id": "lego-racers",
+        "title": "LEGO Racers (Step On It)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://steponit.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "sonic-mania-plus",
+        "title": "Sonic Mania Plus",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/sonic-mania-plus",
+        "assetRequirements": []
+      },
+      {
+        "id": "unreal-tournament-2004",
+        "title": "Unreal Tournament 2004",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://ut2004.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "baldurs-gate-2",
+        "title": "Baldur's Gate II: Shadows of Amn",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://truffled.lol/games/baldurs-gate-2/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "clover-pit",
+        "title": "CloverPit",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://genizymath.github.io/games/clover-pit/",
+        "assetRequirements": []
+      },
+      {
+        "id": "cave-story",
+        "title": "Cave Story",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/cave-story",
+        "assetRequirements": []
+      },
+      {
+        "id": "vice-city-online",
+        "title": "Vice City Online",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://vco.wtf/",
+        "assetRequirements": []
+      },
+      {
+        "id": "liberty-city-online",
+        "title": "Liberty City Online",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.libertycityonline.co.uk/",
+        "assetRequirements": []
+      },
+      {
+        "id": "grand-theft-auto-1997",
+        "title": "Grand Theft Auto (1997)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://lanparty.lnq.to/gta",
+        "assetRequirements": []
+      },
+      {
+        "id": "captain-claw",
+        "title": "Captain Claw",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://captainclawnet.github.io/Claw2/",
+        "assetRequirements": []
+      },
+      {
+        "id": "kkrieger",
+        "title": ".kkrieger",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://kznsq.github.io/kkrieger-web/",
+        "assetRequirements": []
+      },
+      {
+        "id": "age-of-empires-trial",
+        "title": "Age of Empires (Trial)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://berrry.wine/?app=aoe1",
+        "assetRequirements": []
+      },
+      {
+        "id": "need-for-speed-iii-hot-pursuit",
+        "title": "Need for Speed III: Hot Pursuit",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://nfs3.xyz/",
+        "assetRequirements": []
+      },
+      {
+        "id": "rugby-08",
+        "title": "Rugby 08",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://mitchivin.github.io/rugby08/",
+        "assetRequirements": []
+      },
+      {
+        "id": "pes-2013",
+        "title": "PES 2013",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/pes-2013",
+        "assetRequirements": []
+      },
+      {
+        "id": "midnight-club-ii",
+        "title": "Midnight Club II",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://mcii.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "age-of-empires-2-hd-trial",
+        "title": "Age of Empires II HD (Conquerors Trial)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://shellbear.me/aoe2/",
+        "assetRequirements": [
+          "The game files from the copy you own; AIGAMERIA bundles none of them."
+        ]
+      },
+      {
+        "id": "gta-san-andreas",
+        "title": "GTA San Andreas",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://gta.galavic.world/",
+        "assetRequirements": []
+      },
+      {
+        "id": "skyrim-special-edition",
+        "title": "Skyrim Special Edition",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://ps2.playtab.fun/R_SKR/",
+        "assetRequirements": []
+      },
+      {
+        "id": "spore",
+        "title": "Spore",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://sp0re.site/",
+        "assetRequirements": []
+      },
+      {
+        "id": "dead-cells",
+        "title": "Dead Cells",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://dead-cells-webport.pages.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "blasphemous",
+        "title": "Blasphemous",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://blasphomeus-webport.pages.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "hello-neighbor",
+        "title": "Hello Neighbor",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://hellowebassembly.pages.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "the-escapists-2",
+        "title": "The Escapists 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://escapists2.riddy.workers.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "octodad-dadliest-catch",
+        "title": "Octodad: Dadliest Catch",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://octodad.zaddy.space/",
+        "assetRequirements": []
+      },
+      {
+        "id": "haste",
+        "title": "Haste",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://hastewebport.pages.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "dispatch",
+        "title": "Dispatch",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://dispatch.zaddy.space/",
+        "assetRequirements": []
+      },
+      {
+        "id": "the-baby-in-yellow",
+        "title": "The Baby In Yellow",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/the-baby-in-yellow",
+        "assetRequirements": []
+      },
+      {
+        "id": "tcg-card-shop-simulator",
+        "title": "TCG Card Shop Simulator",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://iordbeerus.github.io/TGC-CARD-GAME/",
+        "assetRequirements": []
+      },
+      {
+        "id": "mr-president",
+        "title": "Mr. President!",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://down1oads.github.io/mrport/",
+        "assetRequirements": []
+      },
+      {
+        "id": "a-game-about-digging-a-hole",
+        "title": "A Game About Digging A Hole",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://gameaboutdigging.pages.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "one-more-lawn",
+        "title": "One More Lawn",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://oml.zaddy.space/",
+        "assetRequirements": []
+      },
+      {
+        "id": "machine-party",
+        "title": "Machine Party",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://ps2.playtab.fun/mparty/",
+        "assetRequirements": []
+      },
+      {
+        "id": "fnaf-2",
+        "title": "Five Nights at Freddy's 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/fnaf-2",
+        "assetRequirements": []
+      },
+      {
+        "id": "fnaf-3",
+        "title": "Five Nights at Freddy's 3",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/fnaf-3",
+        "assetRequirements": []
+      },
+      {
+        "id": "fnaf-4",
+        "title": "Five Nights at Freddy's 4",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/fnaf-4",
+        "assetRequirements": []
+      },
+      {
+        "id": "fnaf-4-halloween",
+        "title": "Five Nights at Freddy's 4: Halloween Edition",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/fnaf-4-halloween",
+        "assetRequirements": []
+      },
+      {
+        "id": "fnaf-sister-location",
+        "title": "Five Nights at Freddy's: Sister Location",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/fnaf-sister-location",
+        "assetRequirements": []
+      },
+      {
+        "id": "fnaf-ultimate-custom-night",
+        "title": "Ultimate Custom Night",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/fnaf-ultimate-custom-night",
+        "assetRequirements": []
+      },
+      {
+        "id": "fnaf-pizza-simulator",
+        "title": "Freddy Fazbear's Pizzeria Simulator (Minigame)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/fnaf-pizza-simulator",
+        "assetRequirements": []
+      },
+      {
+        "id": "fnaf-frickbears-3",
+        "title": "Five Nights at Frickbear's 3",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/fnaf-frickbears-3",
+        "assetRequirements": []
+      },
+      {
+        "id": "a-bite-at-freddys",
+        "title": "A Bite at Freddy's",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/a-bite-at-freddys",
+        "assetRequirements": []
+      },
+      {
+        "id": "doom-ii",
+        "title": "Doom II",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/doom-ii",
+        "assetRequirements": []
+      },
+      {
+        "id": "half-life-opposing-force",
+        "title": "Half-Life: Opposing Force",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/half-life-opposing-force",
+        "assetRequirements": []
+      },
+      {
+        "id": "max-payne",
+        "title": "Max Payne",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://maxpayne.cc/",
+        "assetRequirements": []
+      },
+      {
+        "id": "half-life-2",
+        "title": "Half-Life 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://lucasigel.com/hl2",
+        "assetRequirements": []
+      },
+      {
+        "id": "need-for-speed-porsche-unleashed",
+        "title": "Need for Speed: Porsche Unleashed",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://nfspu.com/",
+        "assetRequirements": []
+      },
+      {
+        "id": "prince-of-persia-1989",
+        "title": "Prince of Persia (1989)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://princejs.com/",
+        "assetRequirements": []
+      }
+    ],
+    "criteria_passed": 11,
+    "criteria_partial": 1,
+    "criteria_failed": 3
   },
   "known_limitations": [
+    "back_and_exit: Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=PASS, mobile=PASS; game exit checks are in game_execution).",
+    "game_execution: 104 claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games.",
+    "pause_resume: The Pause control was exercised; the frame after Resume was compared with the frame before Pause for each game.",
+    "asset_vault: At least one claimed game declares asset requirements that this pass did not furnish.",
     "Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner).",
-    "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured."
+    "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.",
+    "A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry."
   ],
   "ci_jobs": [
     {
-      "id": 156666042086,
+      "id": 157766098108,
       "name": "Phase 6 regression (steam)",
       "status": "completed",
       "conclusion": "success",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156666042086",
-      "started_at": "2026-12-21T09:20:55Z",
-      "completed_at": "2026-12-21T09:21:52Z"
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51092545851/job/157766098108",
+      "started_at": "2026-12-22T15:13:30Z",
+      "completed_at": "2026-12-22T15:14:35Z"
     },
     {
-      "id": 156669530907,
+      "id": 157802567059,
       "name": "Phase 7 evidence and job links",
       "status": "in_progress",
       "conclusion": "",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156669530907",
-      "started_at": "2026-12-21T09:26:53Z",
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51092545851/job/157802567059",
+      "started_at": "2026-12-22T15:58:54Z",
       "completed_at": ""
     }
   ],
