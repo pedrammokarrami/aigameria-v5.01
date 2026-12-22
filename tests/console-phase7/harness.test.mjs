@@ -9,11 +9,14 @@ const { escapeRegex, titlePattern, embeddedConsoleMessage, embeddedPageErrorUrl 
 const BASE = 'http://127.0.0.1:4199';
 
 test('a game title is cut before escaping, so a parenthesis never breaks the expression', () => {
-  const title = 'Age of Empires II HD (Conquerors Trial)';
+  // The archived title that made the old escape-then-cut expression invalid:
+  // its parenthesis sits on the forty-character cut.
+  const title = 'Age of Empires II HD (Conquerors Trial Edition)';
   assert.equal(title.length > 40, true);
   const pattern = titlePattern(title);
   assert.equal(pattern instanceof RegExp, true);
   assert.equal(pattern.test(title), true);
+  assert.equal(pattern.test(title.slice(0, 40)), true);
 });
 
 test('a title pattern matches the first forty characters of a long title', () => {
