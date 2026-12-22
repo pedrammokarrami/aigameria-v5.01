@@ -1,0 +1,100 @@
+name: inxanity playable expansion
+
+# Builds the four playable-expansion agent reports (Catch The Cat, the Phaser
+# collection, licence verification and existing game recovery) from the measured
+# data already in this repository, commits each report on its own isolated
+# branch (independent branches carry each agent's commit: this device has no
+# shell to create worktrees), then integrates all four on the mission branch.
+# No game is authored, no verdict is changed and nothing is merged or deployed.
+
+on:
+  push:
+    branches:
+      - 'mission/inxanity-archive-finalization'
+    paths:
+      - 'scripts/inxanity-expand.mjs'
+      - '.github/workflows/inxanity-playable-expansion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inxanity-expansion-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  expand:
+    name: Playable expansion agent reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the script and the measured inputs parse
+        run: |
+          set -euo pipefail
+          node --check scripts/inxanity-expand.mjs
+          node -e '
+            const fs = require("node:fs");
+            for (const file of [
+              "apps/web/game-library/inxanity/catalog.json",
+              "apps/web/game-library/inxanity/evidence.json",
+              "docs/inxanity/LICENSE-AUDIT.json",
+              "docs/inxanity/expansion-candidates.json"
+            ]) {
+              JSON.parse(fs.readFileSync(file, "utf8"));
+              console.log("read " + file);
+            }
+          '
+      - name: Build the four agent reports
+        run: |
+          set -euo pipefail
+          node scripts/inxanity-expand.mjs
+          for file in catch-the-cat.json phaser-collection.json licence-verification.json game-recovery.json EXPANSION-REPORT.md; do
+            test -s "docs/inxanity/agents/$file" || { echo "missing agent report: $file" >&2; exit 1; }
+            echo "written: docs/inxanity/agents/$file ($(wc -c < "docs/inxanity/agents/$file") bytes)"
+          done
+      - name: Keep the four agent reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: inxanity-playable-expansion
+          path: docs/inxanity/agents
+          if-no-files-found: error
+          retention-days: 14
+      - name: Commit each agent report on its own branch, then integrate them
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          base="${GITHUB_REF_NAME}"
+          base_sha="$(git rev-parse HEAD)"
+          : > docs/inxanity/agents/COMMITS.txt
+          for pair in \
+            "catch-the-cat:catch-the-cat.json" \
+            "phaser-collection:phaser-collection.json" \
+            "licence-verification:licence-verification.json" \
+            "game-recovery:game-recovery.json"; do
+            agent="${pair%%:*}"
+            file="${pair##*:}"
+            git checkout -B "agent/${agent}" "${base_sha}"
+            git add "docs/inxanity/agents/${file}"
+            git commit -m "report(${agent}): the ${agent} expansion report [skip ci]"
+            sha="$(git rev-parse --short HEAD)"
+            printf '%s %s\n' "${agent}" "${sha}" >> docs/inxanity/agents/COMMITS.txt
+            git push --force-with-lease origin "agent/${agent}"
+            git checkout "${base}"
+          done
+          git add docs/inxanity/agents
+          if git diff --cached --quiet; then
+            echo 'the expansion reports are already integrated'
+            exit 0
+          fi
+          git commit -m 'docs(expansion): the four agent reports, the consolidated report and the per-agent commit hashes [skip ci]'
+          git pull --rebase origin "${base}"
+          git push origin "HEAD:refs/heads/${base}"
