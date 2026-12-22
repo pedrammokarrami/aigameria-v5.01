@@ -117,6 +117,9 @@ function recordOf(id, found, foundRow) {
   for (const one of STAGE_ORDER) {
     if (stages[one]) stage = one;
   }
+  // A probed game whose verdict is BROKEN or UNAVAILABLE is tested but failed,
+  // not playable: its stage is recorded as FAILED rather than TESTED.
+  if (stage === 'TESTED' && ['BROKEN', 'UNAVAILABLE'].includes(verdict)) stage = 'FAILED';
   return {
     id,
     title: (row && row.title) || game.title || id,
@@ -150,9 +153,9 @@ const records = recordIds.map((id) => recordOf(id, catalogById.get(id) || null, 
 const generatedAt = new Date().toISOString();
 const summaryCounts = {
   games: records.length,
-  VERIFIED: records.filter((one) => one.stage === 'VERIFIED').length,
-  TESTED: records.filter((one) => one.stage === 'TESTED').length,
-  FAILED: records.filter((one) => one.stage === 'FAILED').length,
+  VERIFIED: records.filter((one) => one.verdict === 'PLAYABLE').length,
+  TESTED: records.filter((one) => ['PARTIALLY_PLAYABLE', 'EXTERNAL_ONLY'].includes(one.verdict)).length,
+  FAILED: records.filter((one) => ['BROKEN', 'UNAVAILABLE'].includes(one.verdict)).length,
   verdicts: records.reduce((counts, one) => {
     counts[one.verdict] = (counts[one.verdict] || 0) + 1;
     return counts;
