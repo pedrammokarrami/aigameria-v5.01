@@ -395,7 +395,7 @@ function readmeMarkdown(facts, gamesReport, regression, ci, audit) {
   lines.push('- `README.md` — this file.');
   lines.push('- `FINAL-REPORT.md` — the executive report with the measured results, blockers and evidence links.');
   lines.push('- `runtime-registry.json` — every integrated runtime family with its machine-readable verification state.');
-  lines.push('- `game-playability.json` — all 16 candidates with the measured status of each tested one; untested candidates stay Not Playable.');
+  lines.push(`- \`game-playability.json\` — all ${gamesReport.length} candidates with the measured status of each tested one; untested candidates stay Not Playable.`);
   lines.push('- `licensing-audit.md` — licences and legal status from the pinned Vault record.');
   lines.push('- `known-limitations.md` — the limits that apply to the measurements.');
   lines.push('- `real-game-validation/audit.json` — the browser run\'s own audit.');

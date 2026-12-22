@@ -366,6 +366,51 @@ async function clickCenterOf(gameFrame, frameEl) {
   }
 }
 
+async function clickRelativeOf(gameFrame, frameEl, points) {
+  try {
+    const canvas = gameFrame.locator('canvas').first();
+    if ((await canvas.count()) > 0) {
+      const box = await canvas.boundingBox();
+      if (!box) return false;
+      for (const point of points) {
+        const nx = Math.max(0.02, Math.min(0.98, Number(point[0])));
+        const ny = Math.max(0.02, Math.min(0.98, Number(point[1])));
+        await canvas.click({
+          position: {
+            x: Math.max(1, Math.min(box.width - 1, Math.round(box.width * nx))),
+            y: Math.max(1, Math.min(box.height - 1, Math.round(box.height * ny)))
+          },
+          timeout: 5000,
+          force: true
+        });
+        await sleep(320);
+      }
+      return true;
+    }
+  } catch (error) {
+    /* the game may have no canvas */
+  }
+  try {
+    const box = await frameEl.boundingBox();
+    if (!box) return false;
+    for (const point of points) {
+      const nx = Math.max(0.02, Math.min(0.98, Number(point[0])));
+      const ny = Math.max(0.02, Math.min(0.98, Number(point[1])));
+      await frameEl.click({
+        position: {
+          x: Math.max(1, Math.round(box.width * nx)),
+          y: Math.max(1, Math.round(box.height * ny))
+        },
+        timeout: 5000
+      });
+      await sleep(320);
+    }
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
 // Clicks the first visible, enabled button inside the game frame whose words
 // match the pattern. Playwright's locators pierce open shadow roots, which the
 // WASM-4 web runtime uses for its canvas and on-screen X/Z buttons.
@@ -779,6 +824,10 @@ async function auditGame(context, viewport, candidate) {
           await sleep(150);
         }
         await sleep(plan.settleMs || 800);
+      } else if (plan.kind === 'canvas-clicks') {
+        const points = plan.round1Clicks || plan.clicks || [[0.5, 0.5], [0.45, 0.5], [0.55, 0.5]];
+        round1.clicks = await clickRelativeOf(gameFrame, frameEl, points);
+        await sleep(plan.settleMs || 700);
       } else {
         round1.focused = await clickCenterOf(gameFrame, frameEl);
         const keys = plan.round1Keys || plan.keys || ['Space', 'ArrowUp'];
@@ -831,7 +880,7 @@ async function auditGame(context, viewport, candidate) {
 
       if (!inputEffect) {
         result.status = 'NOT_PLAYABLE';
-        result.reason = round1.clickedRun || round1.clicked || (round1.keys && round1.keys.length)
+        result.reason = round1.clickedRun || round1.clicked || round1.clicks || (round1.keys && round1.keys.length)
           ? 'real input was delivered but neither the rendered picture nor the game DOM changed'
           : 'no real input could be delivered to the game inside the frame';
       } else {
@@ -859,6 +908,10 @@ async function auditGame(context, viewport, candidate) {
             await sleep(150);
           }
           await sleep(plan.settleMs || 800);
+        } else if (plan.kind === 'canvas-clicks') {
+          const points = plan.round2Clicks || plan.clicks || [[0.5, 0.55], [0.42, 0.42], [0.58, 0.58]];
+          round2.clicks = await clickRelativeOf(gameFrame, frameEl, points);
+          await sleep(plan.settleMs || 700);
         } else {
           const keys = plan.keys || ['Space', 'ArrowUp'];
           const half = Math.max(1, Math.ceil(keys.length / 2));

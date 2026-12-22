@@ -1,0 +1,124 @@
+name: runtime expansion — Catch The Cat and Floppy Bird
+
+# Runtime Expansion workstream. It registers the existing open-source
+# Catch The Cat (ganlvtech/phaser-catch-the-cat, MIT, GitHub Pages) and the
+# existing Floppy Bird candidate (nebez/floppybird, Apache-2.0) in the
+# Universal Runtime Bridge, then runs the real Phase 8 Chromium audit and
+# writes only measured evidence under docs/phase8 and the served manifest.
+
+on:
+  push:
+    branches:
+      - 'mission/runtime-expansion'
+    paths:
+      - 'tests/phase8/candidates.cjs'
+      - 'tests/phase8/runtime-audit.cjs'
+      - 'apps/web/runtime-bridge/runtimes.json'
+      - 'scripts/phase8-report.mjs'
+      - '.github/workflows/runtime-expansion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: runtime-expansion-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  runtime-expansion:
+    name: Runtime Expansion — real Chromium probe of the existing games
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The candidate catalog and runtime audit parse
+        run: |
+          set -euo pipefail
+          node --check tests/phase8/candidates.cjs
+          node --check tests/phase8/runtime-audit.cjs
+          node --check scripts/phase8-report.mjs
+          node --check scripts/phase8-integrity.mjs
+          test -f apps/web/runtime-bridge/runtimes.json
+          test -f apps/web/universal-runtime.html
+          echo 'the Runtime Expansion files parse'
+
+      - name: Install Playwright, Chromium and pngjs
+        working-directory: tests/phase8
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Pin the served manifest and write the pre-run manifest
+        run: |
+          set -euo pipefail
+          node scripts/phase8-integrity.mjs --write
+          node scripts/phase8-report.mjs
+
+      - name: Phase 8 registry and manifest unit checks
+        run: node --test tests/phase8/unit.test.mjs
+
+      - name: Run the real Phase 8 Chromium game audit
+        env:
+          CONSOLE_PHASE8_PORT: '4198'
+        run: |
+          set -euo pipefail
+          node tests/phase8/runtime-audit.cjs
+
+      - name: Pin the manifest digests and write the measured reports
+        run: |
+          set -euo pipefail
+          node scripts/phase8-integrity.mjs --write
+          node scripts/phase8-report.mjs
+
+      - name: Keep the real audit, screenshots and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-expansion-evidence
+          path: docs/phase8
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Show the measured result
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ -f docs/phase8/real-game-validation/audit.json ]; then
+            node -e '
+              const a = JSON.parse(require("node:fs").readFileSync("docs/phase8/real-game-validation/audit.json", "utf8"));
+              for (const g of a.games || []) for (const [vp, row] of Object.entries(g.viewports || {})) console.log(`${row.status || "?"}\t${g.id}\t${vp}`);
+            '
+          fi
+          if [ -f docs/phase8/FINAL-REPORT.md ]; then head -c 5000 docs/phase8/FINAL-REPORT.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Commit the measured Runtime Expansion evidence
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/phase8 apps/web/runtime-bridge/games.json apps/web/runtime-bridge/integrity.json
+          if git diff --cached --quiet; then
+            echo 'no runtime expansion changes to commit'
+            exit 0
+          fi
+          git commit -m 'docs: the real Runtime Expansion evidence for Catch The Cat and Floppy Bird [skip ci]'
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'the runtime expansion evidence could not be pushed after retries' >&2
+          exit 1
