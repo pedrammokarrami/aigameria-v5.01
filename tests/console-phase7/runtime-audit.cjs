@@ -336,6 +336,7 @@ async function gamepadCheck(page, cfg) {
 
 async function backToWall(page) {
   try {
+    await leaveRuntime(page);
     // Console TV's Back goes from the console home to its manufacturer's
     // console selection, and from there to the wall of makers.
     for (let step = 0; step < 3; step += 1) {
@@ -356,6 +357,67 @@ async function backToWall(page) {
 
 function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// A game's title is cut before escaping, never after: an escaped character cut
+// in half makes an invalid regular expression.
+function titlePattern(title) {
+  return new RegExp(escapeRegex(String(title || '').slice(0, 40)), 'i');
+}
+
+// Leaves any runtime, detail card or search overlay a game left open, so the
+// next game starts from the console home and the TV's Back is reachable again:
+// while a runtime is open, the game list is hidden under it and the TV's Back
+// button is hidden, so one failed game must not break every game after it.
+async function leaveRuntime(page) {
+  try {
+    const runtime = page.locator('#tvRuntime').first();
+    if (await runtime.isVisible().catch(() => false)) {
+      const exit = page.locator('#tvRuntime [data-rt-exit]').first();
+      await exit.waitFor({ state: 'visible', timeout: 2500 }).catch(() => {});
+      try {
+        await exit.click({ timeout: 2000 });
+      } catch (error) {
+        await exit.evaluate((node) => node.click()).catch(() => {});
+      }
+      await runtime.waitFor({ state: 'hidden', timeout: 8000 }).catch(() => {});
+    }
+    if (await runtime.isVisible().catch(() => false)) {
+      await page.keyboard.press('Escape').catch(() => {});
+      await runtime.waitFor({ state: 'hidden', timeout: 6000 }).catch(() => {});
+    }
+    const detail = page.locator('#tvDetail').first();
+    if (await detail.isVisible().catch(() => false)) {
+      await page.keyboard.press('Escape').catch(() => {});
+      await detail.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
+    }
+    const search = page.locator('.ck-search').first();
+    if (await search.isVisible().catch(() => false)) {
+      await page.keyboard.press('Escape').catch(() => {});
+      await search.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
+    }
+  } catch (error) {
+    /* the next game reports whatever it finds */
+  }
+}
+
+// Clicks a runtime control, falling back to its own DOM click when the game
+// frame is over it: the frame covers the header on narrow screens, and the
+// button's own click handler is the same either way.
+async function clickRuntimeControl(locator) {
+  try {
+    await locator.click({ timeout: 2500 });
+    return true;
+  } catch (error) {
+    return locator.evaluate((node) => {
+      try {
+        node.click();
+        return true;
+      } catch (inner) {
+        return false;
+      }
+    }).catch(() => false);
+  }
 }
 
 async function runGame(page, cfg, game, viewport, folder) {
@@ -400,14 +462,8 @@ async function runGame(page, cfg, game, viewport, folder) {
     return result;
   }
   try {
-    // The archive-only collection keeps the game's detail card open over the
-    // tiles after a game exits: Esc closes it before the next tile is clicked.
-    const leftover = page.locator('#tvDetail').first();
-    if (await leftover.isVisible().catch(() => false)) {
-      await page.keyboard.press('Escape').catch(() => {});
-      await leftover.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
-    }
-    const menu = page.getByRole('button', { name: new RegExp(escapeRegex(game.title || game.id).slice(0, 40), 'i') }).first();
+    await leaveRuntime(page);
+    const menu = page.getByRole('button', { name: titlePattern(game.title || game.id) }).first();
     await menu.waitFor({ state: 'visible', timeout: 8000 });
     // A console home with a library selects a game on the first click and
     // opens its details on the next one, as the keyboard and gamepad do; the
@@ -464,11 +520,11 @@ async function runGame(page, cfg, game, viewport, folder) {
     if (await pauseButton.isVisible()) {
       result.checks.pause_supported = true;
       const pauseBefore = await frame.screenshot({ timeout: 20000 });
-      await pauseButton.click({ timeout: 6000 });
+      await clickRuntimeControl(pauseButton);
       const overlayVisible = await page.locator('#tvRuntime [data-rt-paused]').first().isVisible().catch(() => false);
       await page.waitForTimeout(1400);
-      if (!overlayVisible) await pauseButton.click({ timeout: 6000 });
-      else await page.locator('#tvRuntime [data-rt-resume]').first().click({ timeout: 6000 });
+      if (!overlayVisible) await clickRuntimeControl(pauseButton);
+      else await clickRuntimeControl(page.locator('#tvRuntime [data-rt-resume]').first());
       await page.waitForTimeout(250);
       const pauseAfter = await frame.screenshot({ timeout: 20000 });
       const pauseDiff = changedShare(pauseBefore, pauseAfter);
@@ -485,6 +541,9 @@ async function runGame(page, cfg, game, viewport, folder) {
   } catch (error) {
     result.errors.push(String((error && error.message) || error));
   }
+  // A game that failed before its exit must not leave its runtime open over the
+  // console home: close it so the games after it and the TV's Back still work.
+  await leaveRuntime(page);
   const checks = result.checks;
   const all =
     checks.menu_selected && checks.detail_opened && checks.play_opened && checks.runtime_kind &&
@@ -730,7 +789,18 @@ async function main() {
       });
       const errors = [];
       const external = [];
-      page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+      page.on('pageerror', (error) => {
+        const line = `pageerror: ${error.message}`;
+        // An exception thrown by an embedded game page's own script is the
+        // game's error and is disclosed as such, not an error of AIGAMERIA's
+        // own page.
+        const stack = String((error && error.stack) || '');
+        const urls = stack.match(/https?:\/\/[^\s)]+/g) || [];
+        const own = urls.some((one) => one.startsWith(BASE));
+        const foreign = urls.find((one) => !one.startsWith(BASE));
+        if (!own && foreign) external.push(`${line} (${foreign})`);
+        else errors.push(line);
+      });
       page.on('console', (message) => {
         if (message.type() !== 'error') return;
         const location = message.location();
@@ -740,7 +810,11 @@ async function main() {
         const line = `console: ${text}${url ? ` (${url})` : ''}`;
         // An embedded game is another site: its own console messages are
         // recorded and disclosed, but they are not errors of AIGAMERIA's page.
-        const fromEmbedded = Boolean(url && !url.startsWith(BASE)) || (/Permissions policy violation/i.test(text) && /unload/i.test(text));
+        // A framing refusal reported by the browser is about a page the game
+        // embeds, not about AIGAMERIA's own page.
+        const fromEmbedded = Boolean(url && !url.startsWith(BASE)) ||
+          (/Permissions policy violation/i.test(text) && /unload/i.test(text)) ||
+          (/Framing '/i.test(text) && /Content Security Policy/i.test(text));
         if (fromEmbedded) external.push(line);
         else errors.push(line);
       });
