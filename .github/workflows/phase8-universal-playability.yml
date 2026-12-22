@@ -12,6 +12,7 @@ on:
   push:
     branches:
       - 'feat/phase8-universal-playability'
+      - 'feat/phase8-universal-runtime'
     paths:
       - 'apps/web/runtime-bridge/**'
       - 'apps/web/universal-runtime.html'
@@ -353,28 +354,28 @@ jobs:
             console.log("counts: " + JSON.stringify(play.counts || {}));
             if ((play.passedRuntimeFamilies || []).length < 3) problems.push("fewer than 3 runtime families have a measured PLAYABLE game");
             if (!play.counts || Number(play.counts.PASS) < 3) problems.push("fewer than 3 games are PASS");
-            if (play.overall !== "PASS") problems.push(`overall is ${play.overall || "missing"}, not PASS`);
+            if (play.overall !== "PASS") problems.push("overall is " + (play.overall || "missing") + ", not PASS");
             if (!reg.consoles_ok) problems.push("a Phase 7 regression console did not pass");
             if (!reg.phase7_regression_ok) problems.push("the Phase 7 regression or its runtime audit did not pass");
             for (const game of play.games || []) {
               if (game.status !== "PASS") {
-                console.log(`  ${game.status}\t${game.id}\t${game.runtimeId}`);
+                console.log("  " + game.status + "\t" + game.id + "\t" + game.runtimeId);
                 continue;
               }
               const desktop = game.viewports && game.viewports.desktop;
               const mobile = game.viewports && game.viewports.mobile;
-              if (!desktop || desktop.status !== "PASS") problems.push(`${game.id}: PASS without a desktop PASS`);
-              if (!mobile || mobile.status !== "PASS") problems.push(`${game.id}: PASS without a mobile PASS`);
-              if (!game.evidence || !game.evidence.length) problems.push(`${game.id}: PASS without evidence files`);
+              if (!desktop || desktop.status !== "PASS") problems.push(game.id + ": PASS without a desktop PASS");
+              if (!mobile || mobile.status !== "PASS") problems.push(game.id + ": PASS without a mobile PASS");
+              if (!game.evidence || !game.evidence.length) problems.push(game.id + ": PASS without evidence files");
               for (const file of game.evidence || []) {
-                if (!fs.existsSync(path.join(root, file))) problems.push(`${game.id}: evidence file missing: ${file}`);
+                if (!fs.existsSync(path.join(root, file))) problems.push(game.id + ": evidence file missing: " + file);
               }
-              console.log(`  PASS\t${game.id}\t${game.runtimeId}\t${game.evidence ? game.evidence.length : 0} evidence files`);
+              console.log("  PASS\t" + game.id + "\t" + game.runtimeId + "\t" + (game.evidence ? game.evidence.length : 0) + " evidence files");
             }
             for (const runtime of registry.runtimes || []) {
               const status = runtime.verification ? runtime.verification.status : "UNKNOWN";
-              console.log(`runtime ${runtime.id}: ${status}`);
-              if (status !== "VERIFIED") console.log(`  (no measured PASS game in ${runtime.id}; reported honestly as ${status})`);
+              console.log("runtime " + runtime.id + ": " + status);
+              if (status !== "VERIFIED") console.log("  (no measured PASS game in " + runtime.id + "; reported honestly as " + status + ")");
             }
             if (problems.length) {
               console.error("");

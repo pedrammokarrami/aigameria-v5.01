@@ -1,0 +1,751 @@
+{
+  "schema": "aigameria.phase8.game-validation/1",
+  "generated_at": "2026-12-22T12:13:44.790Z",
+  "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+  "run_id": "51053496373",
+  "browser": "Chromium 161.0.8219.4",
+  "id": "catch-the-cat",
+  "title": "Catch The Cat",
+  "runtimeId": "html5-native",
+  "control": false,
+  "launchUrl": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+  "license": "MIT",
+  "legalStatus": "OPEN_LICENSE",
+  "status": "PASS",
+  "viewports": {
+    "desktop": {
+      "id": "catch-the-cat",
+      "title": "Catch The Cat",
+      "runtimeId": "html5-native",
+      "control": false,
+      "viewport": "desktop",
+      "viewportSize": {
+        "width": 1280,
+        "height": 800
+      },
+      "launchUrl": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+      "license": "MIT",
+      "legalStatus": "OPEN_LICENSE",
+      "runtime": {
+        "id": "html5-native",
+        "requires": {
+          "iframe": true
+        },
+        "game_ids": [
+          "a-dark-room",
+          "chrome-dino",
+          "catch-the-cat",
+          "floppy-bird"
+        ]
+      },
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
+      "checks": {
+        "launcher_ready": true,
+        "manifest_integrity": "PASS",
+        "upstream": "PASS",
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": false,
+        "audio_expected": false,
+        "audio_observed": true,
+        "save_expected": false,
+        "save_measured": false,
+        "save_persisted": null,
+        "exit_returned_to_console_tv": true
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 17,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+              "run_id": "51053496373",
+              "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+              "generated_at": "2026-12-22T12:10:31.165Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "PASS",
+            "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+            "mismatches": []
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "catch-the-cat",
+          "gameTitle": "Catch The Cat",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+          "launchedAt": "2026-12-22T12:11:51.036Z",
+          "loadedAt": "2026-12-22T12:11:51.317Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T12:11:51.034Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 24222,
+          "nonBlankRatio": 0.9985,
+          "colors": 32,
+          "mean": 234.8,
+          "stdDev": 26.3
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62720,
+          "changed": 0
+        },
+        "base": {
+          "title": "Catch The Cat",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 932,
+          "canvases": [
+            {
+              "w": 570,
+              "h": 501
+            }
+          ],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 50,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0064,
+            "meanDiff": 1.1,
+            "sampled": 62720,
+            "changed": 400
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "playIdle": null,
+        "playThreshold": 0.0015,
+        "inputThreshold": 0.0015,
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0242,
+            "meanDiff": 4,
+            "sampled": 62720,
+            "changed": 1519
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        }
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T12:11:51.042Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [],
+          "clickedRun": null,
+          "clicks": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [],
+          "clickedRun": null,
+          "clicks": true
+        }
+      ],
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 0,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T12:11:51.034Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+        "errorPage": false
+      },
+      "errors": [],
+      "evidence": [
+        "docs/phase8/real-game-validation/catch-the-cat/desktop-launcher.png",
+        "docs/phase8/real-game-validation/catch-the-cat/desktop-before-input.png",
+        "docs/phase8/real-game-validation/catch-the-cat/desktop-after-input.png",
+        "docs/phase8/real-game-validation/catch-the-cat/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/catch-the-cat/desktop-exit-console-tv.png"
+      ],
+      "duration_ms": 11301,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+            "run_id": "51053496373",
+            "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+            "generated_at": "2026-12-22T12:10:31.165Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "PASS",
+          "checked": 16,
+          "matched": 16,
+          "additions": [
+            "catch-the-cat"
+          ],
+          "mismatches": [],
+          "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 17,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T12:11:50.803Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": false,
+          "touchPoints": 0,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "PARTIAL",
+        "badge": "PARTIAL"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      }
+    },
+    "mobile": {
+      "id": "catch-the-cat",
+      "title": "Catch The Cat",
+      "runtimeId": "html5-native",
+      "control": false,
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "launchUrl": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+      "license": "MIT",
+      "legalStatus": "OPEN_LICENSE",
+      "runtime": {
+        "id": "html5-native",
+        "requires": {
+          "iframe": true
+        },
+        "game_ids": [
+          "a-dark-room",
+          "chrome-dino",
+          "catch-the-cat",
+          "floppy-bird"
+        ]
+      },
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
+      "checks": {
+        "launcher_ready": true,
+        "manifest_integrity": "PASS",
+        "upstream": "PASS",
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": false,
+        "audio_expected": false,
+        "audio_observed": true,
+        "save_expected": false,
+        "save_measured": false,
+        "save_persisted": null,
+        "exit_returned_to_console_tv": true
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 17,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+              "run_id": "51053496373",
+              "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+              "generated_at": "2026-12-22T12:10:31.165Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "PASS",
+            "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+            "mismatches": []
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "catch-the-cat",
+          "gameTitle": "Catch The Cat",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+          "launchedAt": "2026-12-22T12:13:33.949Z",
+          "loadedAt": "2026-12-22T12:13:34.126Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T12:13:33.948Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 31153,
+          "nonBlankRatio": 0.9933,
+          "colors": 26,
+          "mean": 227.7,
+          "stdDev": 44.7
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62033,
+          "changed": 0
+        },
+        "base": {
+          "title": "Catch The Cat",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 932,
+          "canvases": [
+            {
+              "w": 1140,
+              "h": 1002
+            }
+          ],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.0192,
+            "meanDiff": 3.6,
+            "sampled": 62033,
+            "changed": 1192
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "playIdle": null,
+        "playThreshold": 0.0015,
+        "inputThreshold": 0.0015,
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0284,
+            "meanDiff": 5,
+            "sampled": 62033,
+            "changed": 1759
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": true
+        }
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T12:13:33.956Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [],
+          "clickedRun": null,
+          "clicks": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [],
+          "clickedRun": null,
+          "clicks": true
+        }
+      ],
+      "audio": {
+        "contexts": 1,
+        "running": 2,
+        "states": [
+          "running",
+          "running"
+        ],
+        "sourcesStarted": 0,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T12:13:33.948Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+        "errorPage": false
+      },
+      "errors": [],
+      "evidence": [
+        "docs/phase8/real-game-validation/catch-the-cat/mobile-launcher.png",
+        "docs/phase8/real-game-validation/catch-the-cat/mobile-before-input.png",
+        "docs/phase8/real-game-validation/catch-the-cat/mobile-after-input.png",
+        "docs/phase8/real-game-validation/catch-the-cat/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/catch-the-cat/mobile-exit-console-tv.png"
+      ],
+      "duration_ms": 11160,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+            "run_id": "51053496373",
+            "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+            "generated_at": "2026-12-22T12:10:31.165Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "PASS",
+          "checked": 16,
+          "matched": 16,
+          "additions": [
+            "catch-the-cat"
+          ],
+          "mismatches": [],
+          "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 17,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T12:13:33.681Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": true,
+          "touchPoints": 1,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "PARTIAL",
+        "badge": "PARTIAL"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      }
+    }
+  }
+}

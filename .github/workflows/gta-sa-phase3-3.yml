@@ -1,0 +1,48 @@
+name: gta sa phase 3.3 production readiness
+
+# AIGAMERIA — GTA San Andreas Phase 3.3: asset intake and regression checks.
+# No game files are committed; GTA_SA_FILES_DIR is optional on the runner.
+on:
+  push:
+    branches: ['feat/gta-sa-phase3-3-real-gameplay']
+    paths:
+      - 'scripts/playability/gta-sa-asset-intake.mjs'
+      - 'tests/playability/gta-sa-asset-intake.test.mjs'
+      - '.github/workflows/gta-sa-phase3-3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: gta-sa-phase3-3
+  cancel-in-progress: false
+jobs:
+  intake:
+    name: Real asset intake and reader regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GTA_SA_FILES_DIR: ${{ vars.GTA_SA_FILES_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/gta-sa-phase3-3-real-gameplay
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Intake tests and optional real folder scan
+        run: |
+          set -euo pipefail
+          mkdir -p docs/game-playability/gta-sa-phase3-3
+          node --check scripts/playability/gta-sa-asset-intake.mjs
+          node --check tests/playability/gta-sa-asset-intake.test.mjs
+          node --test tests/playability/gta-sa-asset-intake.test.mjs | tee docs/game-playability/gta-sa-phase3-3/intake-test.log
+          node scripts/playability/gta-sa-asset-intake.mjs | tee docs/game-playability/gta-sa-phase3-3/intake-run.log
+      - name: Keep the intake evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-sa-phase3-3-intake
+          path: docs/game-playability/gta-sa-phase3-3
+          if-no-files-found: warn
+          retention-days: 14

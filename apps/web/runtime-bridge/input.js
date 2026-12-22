@@ -170,9 +170,7 @@ export function createGamepadPoller(onEvent, { interval = 80 } = {}) {
     const active = new Set(normalizeGamepad(pad));
     for (const name of active) {
       if (!held.has(name)) {
-        if (held.size === 0 || !Array.from(held).some((old) => active.has(old))) {
-          onEvent({ type: 'press', name, mapping: pad ? pad.mapping || '' : '' });
-        }
+        onEvent({ type: 'press', name, mapping: pad ? pad.mapping || '' : '' });
       }
     }
     for (const name of Array.from(held)) {

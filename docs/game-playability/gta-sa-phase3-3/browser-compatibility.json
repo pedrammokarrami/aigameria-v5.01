@@ -1,0 +1,13 @@
+{
+  "phase": "3.3",
+  "at": "2026-12-21",
+  "browsers": {
+    "desktopChrome": { "testing": "real installed channel", "version": "159.0.8154.58", "status": "PASS", "evidence": "runtime-evidence.json: pixels 61338; red synthetic triangle visible" },
+    "desktopChromium": { "testing": "real browser", "version": "161.0.8219.4", "status": "PASS", "evidence": "pixels 61338; red synthetic triangle visible" },
+    "desktopEdge": { "testing": "real installed channel, Windows runner", "version": "159.0.4402.55", "status": "PARTIAL", "automated": "PASS (job 156658214860)", "visual": "NOT_PROVEN", "evidence": "pixels 1024000 (every pixel); screenshot is a white canvas, HUD 'models 0 loaded, 1 pending, drawn 0, 1 fps'" },
+    "androidChrome": { "testing": "Pixel 7 Playwright profile (emulation, not a phone)", "emulated": true, "version": "161.0.8219.4", "status": "PASS", "evidence": "pixels 57519; keyboard/pointer/save/load OK" },
+    "iphoneSafari": { "testing": "iPhone 13 Playwright WebKit profile (emulation, not a phone)", "emulated": true, "version": "27.2", "status": "PASS (synthetic); OPFS BLOCKED", "evidence": "pixels 50462; WebGL2/IndexedDB OK; OPFS refused ('unknown transient reason / out of memory'); IndexedDB fallback used" }
+  },
+  "physicalTesting": { "status": "BLOCKED", "devices": [], "reason": "no physical Android or iPhone available; profiles are emulation only" },
+  "realGameFiles": { "status": "MOUNT_BLOCKED" }
+}

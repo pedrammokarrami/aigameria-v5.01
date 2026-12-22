@@ -1,0 +1,123 @@
+{
+  "schema": "aigameria.console-phase7.scores/1",
+  "phase": 7,
+  "generated_at": "2026-12-21T09:27:12.925Z",
+  "commit": "2c641cd52df543e59806cb909587a267376d3914",
+  "run_id": "50768794062",
+  "console": "pcengine",
+  "name": "NEC PC Engine",
+  "no_hand_typed_scores": true,
+  "phase6": {
+    "source": "docs/console-aaa-transformation/pcengine/scores.json",
+    "quality_average": 9.89,
+    "authenticity": 10,
+    "functional_fidelity": 10,
+    "similarity": 0.599,
+    "ok": true
+  },
+  "phase7": {
+    "status": "PASS",
+    "acceptance_score": 10,
+    "acceptance_score_note": "Derived from the measured PASS/PARTIAL/FAIL criteria in this file; it is not a visual design score.",
+    "criteria": {
+      "phase6_regression_desktop": {
+        "status": "PASS",
+        "note": "Phase 6 regression test passed"
+      },
+      "phase6_regression_mobile": {
+        "status": "PASS",
+        "note": "Phase 6 regression test passed"
+      },
+      "phase6_quality_preserved": {
+        "status": "PASS",
+        "note": "Phase 6 evidence and its screenshots are preserved; both regression viewports pass."
+      },
+      "console_home_mounted": {
+        "status": "PASS",
+        "note": "Console TV opened the console home at desktop and mobile sizes."
+      },
+      "honest_state_and_metadata": {
+        "status": "PASS",
+        "note": "Rendered home checks — expected system text: desktop=PASS, mobile=PASS; archive count equals the console's games: desktop=PASS, mobile=PASS; real archive metadata: desktop=PASS, mobile=PASS."
+      },
+      "store_library": {
+        "status": "PASS",
+        "note": "The console Store opened with its own content and closed again (opens desktop=PASS, mobile=PASS; content desktop=PASS, mobile=PASS; closes desktop=PASS, mobile=PASS)."
+      },
+      "search": {
+        "status": "PASS",
+        "note": "The shared search overlay opened, accepted input and closed (opens desktop=PASS, mobile=PASS; input desktop=PASS, mobile=PASS; closes desktop=PASS, mobile=PASS)."
+      },
+      "audio": {
+        "status": "PASS",
+        "note": "Sound manager loaded, unlocked on a real gesture and recorded real cue activity (manager desktop=PASS, mobile=PASS; cues desktop=PASS, mobile=PASS). Audible speaker output is not observable in headless Chromium."
+      },
+      "back_and_exit": {
+        "status": "PASS",
+        "note": "Back returned to the wall at both sizes (back to wall desktop=PASS, mobile=PASS)."
+      },
+      "game_execution": {
+        "status": "PASS",
+        "note": "No game is claimed playable in AIGAMERIA on this console; the archive games on it are honestly shown as Not Playable."
+      },
+      "pause_resume": {
+        "status": "PASS",
+        "note": "No claimed playable game on this console; pause/resume is not applicable."
+      },
+      "asset_vault": {
+        "status": "PASS",
+        "note": "No external game asset is required by the claimed playable builds; no unverified build is labeled playable."
+      },
+      "unverified_not_labeled_playable": {
+        "status": "PASS",
+        "note": "Every archive-PLAYABLE game that did not pass the inner-runtime probe keeps the Not Playable status."
+      },
+      "gamepad_controller": {
+        "status": "PASS",
+        "note": "desktop: Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner). mobile: Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner). Gamepad input was injected as a synthetic standard pad through navigator.getGamepads; the CI runner has no physical pad, while pointer and keyboard input were exercised directly."
+      },
+      "no_page_errors": {
+        "status": "PASS",
+        "note": "Page-origin console/page errors recorded: desktop=0, mobile=0. Console messages logged by an embedded external game page are listed separately under known limitations."
+      }
+    },
+    "claimed_playable_games": [],
+    "criteria_passed": 15,
+    "criteria_partial": 0,
+    "criteria_failed": 0
+  },
+  "known_limitations": [
+    "Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner).",
+    "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured."
+  ],
+  "ci_jobs": [
+    {
+      "id": 156666042005,
+      "name": "Phase 6 regression (pcengine)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156666042005",
+      "started_at": "2026-12-21T09:21:03Z",
+      "completed_at": "2026-12-21T09:22:02Z"
+    },
+    {
+      "id": 156669530907,
+      "name": "Phase 7 evidence and job links",
+      "status": "in_progress",
+      "conclusion": "",
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156669530907",
+      "started_at": "2026-12-21T09:26:53Z",
+      "completed_at": ""
+    }
+  ],
+  "evidence_files": [
+    "docs/console-phase7/pcengine/REPORT.md",
+    "docs/console-phase7/pcengine/scores.json",
+    "docs/console-phase7/pcengine/runtime-audit.json",
+    "docs/console-phase7/pcengine/runtime-audit-desktop.json",
+    "docs/console-phase7/pcengine/runtime-audit-mobile.json",
+    "docs/console-phase7/pcengine/test-results/desktop.json",
+    "docs/console-phase7/pcengine/test-results/mobile.json",
+    "docs/console-phase7/pcengine/screenshots/"
+  ]
+}
