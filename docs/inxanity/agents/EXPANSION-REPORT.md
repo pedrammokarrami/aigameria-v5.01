@@ -1,6 +1,6 @@
 # INXANITY playable expansion — four agent reports
 
-Generated 2026-12-22T14:51:37.500Z by `scripts/inxanity-expand.mjs` from the measured data already in this repository. Nothing is typed by hand; no network call is made by the script.
+Generated 2026-12-22T14:59:15.597Z by `scripts/inxanity-expand.mjs` from the measured data already in this repository. Nothing is typed by hand; no network call is made by the script.
 
 ## Audit baseline (unchanged)
 
@@ -18,7 +18,7 @@ Generated 2026-12-22T14:51:37.500Z by `scripts/inxanity-expand.mjs` from the mea
 
 - channingbreeze/games: MIT licensed Phaser games; each game needs to be identified and a hosted build located before a probe.
 - Real Chromium probe (2026-12-22T12:38:57.528Z, Chromium 131.0.6778.33): 95 games enumerated from the repository README (93 listed) and its master tree; 24 PLAYABLE, 10 PARTIAL, 60 NOT_PLAYABLE, 1 BLOCKED. Evidence: `docs/inxanity/agents/phaser-collection/evidence.json`.
-- The README official host at http://game.webxinxin.com/2048/ gave no answer (fetch failed); each game was therefore opened from its own repository file through htmlpreview.github.io, the same existing source under the repository MIT licence.
+- The README official host at http://game.webxinxin.com/2048/ gave no answer (fetch failed); Each game is served from the repository's own extracted tarball files by a local static HTTP server at its repository path, so every relative asset path resolves. Nothing is authored.
 - PLAYABLE games: 2048, 拼图, 别抽烟, 往上走, 坦克大战, 别踩白块儿, 自动寻路示例, 射击大战, 盲月AVG, 俄罗斯方块, 往上跳, 抽奖, 赝品节奏大师, 骷髅防塔, 火箭飞升, 跳一跳, 大球吃小球, Flappybird, 打砖块, 掉瓶子, p2物理弹球, 4096, 快跑RUSH, Attack On Ball.
 - None is yet a row of the 306-game INXANITY catalog: catalog.json, its evidence.json and docs/archive/verified-games.json are unchanged until they are registered in the INXANITY catalog snapshot.
 
