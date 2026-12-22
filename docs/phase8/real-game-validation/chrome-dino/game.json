@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.game-validation/1",
-  "generated_at": "2026-12-22T16:21:39.233Z",
-  "commit": "981228004e1daa0da88ec9f37e1e4722088e9206",
-  "run_id": "51106864938",
+  "generated_at": "2026-12-22T16:54:25.728Z",
+  "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+  "run_id": "51114395022",
   "browser": "Chromium 161.0.8219.4",
   "id": "chrome-dino",
   "title": "Chrome Dino (T-Rex Runner)",
@@ -11,7 +11,7 @@
   "launchUrl": "https://chromedino.com/",
   "license": "BSD-3-Clause (extracted source)",
   "legalStatus": "PARTIAL_OPEN_LICENSE",
-  "status": "PARTIAL",
+  "status": "PASS",
   "viewports": {
     "desktop": {
       "id": "chrome-dino",
@@ -44,8 +44,8 @@
           "skifree-js"
         ]
       },
-      "status": "PARTIAL",
-      "reason": "real input changed the game, but: a second input showed no continued progression",
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
@@ -54,7 +54,7 @@
         "frame_loaded": true,
         "rendered_picture": true,
         "input_effect": true,
-        "progression_observed": false,
+        "progression_observed": true,
         "motion": false,
         "audio_expected": false,
         "audio_observed": true,
@@ -76,7 +76,7 @@
             "gameCount": 17,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
             },
             "errors": []
           },
@@ -85,17 +85,17 @@
             "matched": true,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095",
-              "run_id": "51106864938",
-              "commit": "981228004e1daa0da88ec9f37e1e4722088e9206",
-              "generated_at": "2026-12-22T16:16:55.308Z"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312",
+              "run_id": "51114395022",
+              "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+              "generated_at": "2026-12-22T16:49:46.379Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -111,8 +111,8 @@
           "gameTitle": "Chrome Dino (T-Rex Runner)",
           "runtimeId": "html5-native",
           "launchUrl": "https://chromedino.com/",
-          "launchedAt": "2026-12-22T16:17:32.342Z",
-          "loadedAt": "2026-12-22T16:17:33.932Z",
+          "launchedAt": "2026-12-22T16:50:16.905Z",
+          "loadedAt": "2026-12-22T16:50:18.490Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -160,7 +160,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-22T16:17:32.341Z",
+            "unlockedAt": "2026-12-22T16:50:16.904Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -173,11 +173,11 @@
         "picture": {
           "width": 1280,
           "height": 735,
-          "bytes": 30727,
+          "bytes": 30954,
           "nonBlankRatio": 1,
           "colors": 250,
           "mean": 245,
-          "stdDev": 16.5
+          "stdDev": 16.6
         },
         "idle": {
           "diffRatio": 0,
@@ -206,10 +206,10 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0019,
-            "meanDiff": 0.3,
+            "diffRatio": 0.0023,
+            "meanDiff": 0.4,
             "sampled": 62720,
-            "changed": 121
+            "changed": 143
           },
           "domChanged": false,
           "textChanged": false,
@@ -217,30 +217,30 @@
           "pixelPass": true
         },
         "playIdle": {
-          "diffRatio": 0.0005,
+          "diffRatio": 0.0008,
           "meanDiff": 0.1,
           "sampled": 62720,
-          "changed": 33
+          "changed": 50
         },
         "playThreshold": 0.0015,
         "inputThreshold": 0.0015,
         "round2": {
           "diff": {
-            "diffRatio": 0.0015,
-            "meanDiff": 0.2,
+            "diffRatio": 0.0038,
+            "meanDiff": 0.6,
             "sampled": 62720,
-            "changed": 94
+            "changed": 240
           },
           "domChanged": false,
           "textChanged": false,
           "svgChanged": false,
-          "pixelPass": false
+          "pixelPass": true
         }
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-22T16:17:32.349Z"
+          "at": "2026-12-22T16:50:16.912Z"
         },
         {
           "step": "input-round-1",
@@ -260,6 +260,8 @@
             "Space",
             "ArrowUp",
             "Space",
+            "ArrowUp",
+            "Space",
             "ArrowUp"
           ],
           "clickedRun": null
@@ -272,7 +274,7 @@
           "running",
           "running"
         ],
-        "sourcesStarted": 3,
+        "sourcesStarted": 5,
         "mediaPlayCalls": 0,
         "mediaPlayResolved": 0,
         "mediaPlayRejected": 0,
@@ -285,7 +287,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T16:17:32.341Z",
+        "unlockedAt": "2026-12-22T16:50:16.904Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -318,7 +320,7 @@
         "docs/phase8/real-game-validation/chrome-dino/desktop-after-round2.png",
         "docs/phase8/real-game-validation/chrome-dino/desktop-exit-console-tv.png"
       ],
-      "duration_ms": 16131,
+      "duration_ms": 16924,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -327,17 +329,17 @@
           "matched": true,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095",
-            "run_id": "51106864938",
-            "commit": "981228004e1daa0da88ec9f37e1e4722088e9206",
-            "generated_at": "2026-12-22T16:16:55.308Z"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312",
+            "run_id": "51114395022",
+            "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+            "generated_at": "2026-12-22T16:49:46.379Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -357,12 +359,12 @@
           "gameCount": 17,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-22T16:17:32.142Z",
+          "at": "2026-12-22T16:50:16.674Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -400,8 +402,8 @@
         }
       },
       "launcherCard": {
-        "manifestStatus": "PASS",
-        "badge": "PASS"
+        "manifestStatus": "PARTIAL",
+        "badge": "PARTIAL"
       },
       "exit": {
         "url": "http://127.0.0.1:4198/console-tv.html",
@@ -472,7 +474,7 @@
             "gameCount": 17,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
             },
             "errors": []
           },
@@ -481,17 +483,17 @@
             "matched": true,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095",
-              "run_id": "51106864938",
-              "commit": "981228004e1daa0da88ec9f37e1e4722088e9206",
-              "generated_at": "2026-12-22T16:16:55.308Z"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312",
+              "run_id": "51114395022",
+              "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+              "generated_at": "2026-12-22T16:49:46.379Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -507,8 +509,8 @@
           "gameTitle": "Chrome Dino (T-Rex Runner)",
           "runtimeId": "html5-native",
           "launchUrl": "https://chromedino.com/",
-          "launchedAt": "2026-12-22T16:21:22.733Z",
-          "loadedAt": "2026-12-22T16:21:23.772Z",
+          "launchedAt": "2026-12-22T16:54:09.062Z",
+          "loadedAt": "2026-12-22T16:54:10.750Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -556,7 +558,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-22T16:21:22.732Z",
+            "unlockedAt": "2026-12-22T16:54:09.061Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -569,11 +571,11 @@
         "picture": {
           "width": 780,
           "height": 1352,
-          "bytes": 56769,
+          "bytes": 56753,
           "nonBlankRatio": 1,
-          "colors": 244,
+          "colors": 247,
           "mean": 241.6,
-          "stdDev": 29.4
+          "stdDev": 29.5
         },
         "idle": {
           "diffRatio": 0,
@@ -602,10 +604,10 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0065,
-            "meanDiff": 1,
+            "diffRatio": 0.007,
+            "meanDiff": 1.1,
             "sampled": 62033,
-            "changed": 405
+            "changed": 437
           },
           "domChanged": false,
           "textChanged": false,
@@ -622,10 +624,10 @@
         "inputThreshold": 0.0015,
         "round2": {
           "diff": {
-            "diffRatio": 0.0112,
-            "meanDiff": 1.7,
+            "diffRatio": 0.0156,
+            "meanDiff": 2.4,
             "sampled": 62033,
-            "changed": 693
+            "changed": 970
           },
           "domChanged": false,
           "textChanged": false,
@@ -636,7 +638,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-22T16:21:22.739Z"
+          "at": "2026-12-22T16:54:09.069Z"
         },
         {
           "step": "input-round-1",
@@ -656,6 +658,8 @@
             "Space",
             "ArrowUp",
             "Space",
+            "ArrowUp",
+            "Space",
             "ArrowUp"
           ],
           "clickedRun": null
@@ -668,7 +672,7 @@
           "running",
           "running"
         ],
-        "sourcesStarted": 4,
+        "sourcesStarted": 5,
         "mediaPlayCalls": 0,
         "mediaPlayResolved": 0,
         "mediaPlayRejected": 0,
@@ -681,7 +685,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T16:21:22.732Z",
+        "unlockedAt": "2026-12-22T16:54:09.061Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -714,7 +718,7 @@
         "docs/phase8/real-game-validation/chrome-dino/mobile-after-round2.png",
         "docs/phase8/real-game-validation/chrome-dino/mobile-exit-console-tv.png"
       ],
-      "duration_ms": 16878,
+      "duration_ms": 17042,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -723,17 +727,17 @@
           "matched": true,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095",
-            "run_id": "51106864938",
-            "commit": "981228004e1daa0da88ec9f37e1e4722088e9206",
-            "generated_at": "2026-12-22T16:16:55.308Z"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312",
+            "run_id": "51114395022",
+            "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+            "generated_at": "2026-12-22T16:49:46.379Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -753,12 +757,12 @@
           "gameCount": 17,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-22T16:21:22.416Z",
+          "at": "2026-12-22T16:54:08.748Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -796,8 +800,8 @@
         }
       },
       "launcherCard": {
-        "manifestStatus": "PASS",
-        "badge": "PASS"
+        "manifestStatus": "PARTIAL",
+        "badge": "PARTIAL"
       },
       "exit": {
         "url": "http://127.0.0.1:4198/console-tv.html",

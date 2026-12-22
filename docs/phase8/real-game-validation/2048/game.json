@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.game-validation/1",
-  "generated_at": "2026-12-22T16:21:01.065Z",
-  "commit": "981228004e1daa0da88ec9f37e1e4722088e9206",
-  "run_id": "51106864938",
+  "generated_at": "2026-12-22T16:53:48.612Z",
+  "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+  "run_id": "51114395022",
   "browser": "Chromium 161.0.8219.4",
   "id": "2048",
   "title": "2048",
@@ -11,7 +11,7 @@
   "launchUrl": "https://peter.tilde.team/games/w4-2048/",
   "license": "MIT",
   "legalStatus": "OPEN_LICENSE",
-  "status": "PASS",
+  "status": "NOT_PLAYABLE",
   "viewports": {
     "desktop": {
       "id": "2048",
@@ -39,8 +39,8 @@
           "formula-1-wasm4"
         ]
       },
-      "status": "PASS",
-      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
+      "status": "NOT_PLAYABLE",
+      "reason": "real input was delivered but neither the rendered picture nor the game DOM changed",
       "checks": {
         "launcher_ready": true,
         "manifest_integrity": "PASS",
@@ -48,15 +48,15 @@
         "frame_mounted": true,
         "frame_loaded": true,
         "rendered_picture": true,
-        "input_effect": true,
-        "progression_observed": true,
+        "input_effect": false,
+        "progression_observed": false,
         "motion": false,
         "audio_expected": false,
-        "audio_observed": true,
+        "audio_observed": false,
         "save_expected": false,
         "save_measured": false,
         "save_persisted": null,
-        "exit_returned_to_console_tv": true
+        "exit_returned_to_console_tv": false
       },
       "pause": {
         "supported": false,
@@ -71,7 +71,7 @@
             "gameCount": 17,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
             },
             "errors": []
           },
@@ -80,17 +80,17 @@
             "matched": true,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095",
-              "run_id": "51106864938",
-              "commit": "981228004e1daa0da88ec9f37e1e4722088e9206",
-              "generated_at": "2026-12-22T16:16:55.308Z"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312",
+              "run_id": "51114395022",
+              "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+              "generated_at": "2026-12-22T16:49:46.379Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -106,8 +106,8 @@
           "gameTitle": "2048",
           "runtimeId": "wasm4",
           "launchUrl": "https://peter.tilde.team/games/w4-2048/",
-          "launchedAt": "2026-12-22T16:16:56.548Z",
-          "loadedAt": "2026-12-22T16:16:57.316Z",
+          "launchedAt": "2026-12-22T16:49:47.776Z",
+          "loadedAt": "2026-12-22T16:49:48.228Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -158,7 +158,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-22T16:16:56.546Z",
+            "unlockedAt": "2026-12-22T16:49:47.774Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -178,10 +178,10 @@
           "stdDev": 98.3
         },
         "idle": {
-          "diffRatio": 0.0142,
-          "meanDiff": 0.9,
+          "diffRatio": 0,
+          "meanDiff": 0,
           "sampled": 62720,
-          "changed": 893
+          "changed": 0
         },
         "base": {
           "title": "WASM-4 Game",
@@ -202,15 +202,15 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.5742,
-            "meanDiff": 16,
+            "diffRatio": 0,
+            "meanDiff": 0,
             "sampled": 62720,
-            "changed": 36015
+            "changed": 0
           },
           "domChanged": false,
           "textChanged": false,
           "svgChanged": false,
-          "pixelPass": true
+          "pixelPass": false
         },
         "playIdle": {
           "diffRatio": 0,
@@ -219,24 +219,12 @@
           "changed": 0
         },
         "playThreshold": 0.0015,
-        "inputThreshold": 0.014910000000000001,
-        "round2": {
-          "diff": {
-            "diffRatio": 0.5742,
-            "meanDiff": 23.1,
-            "sampled": 62720,
-            "changed": 36015
-          },
-          "domChanged": false,
-          "textChanged": false,
-          "svgChanged": false,
-          "pixelPass": true
-        }
+        "inputThreshold": 0.0015
       },
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-22T16:16:56.562Z"
+          "at": "2026-12-22T16:49:47.796Z"
         },
         {
           "step": "input-round-1",
@@ -246,54 +234,11 @@
           ],
           "clickedRun": null,
           "clicks": []
-        },
-        {
-          "step": "input-round-2",
-          "clicked": null,
-          "keys": [
-            "KeyX",
-            "ArrowRight",
-            "ArrowDown",
-            "ArrowLeft",
-            "ArrowUp"
-          ],
-          "clickedRun": null,
-          "clicks": []
         }
       ],
-      "audio": {
-        "contexts": 1,
-        "running": 2,
-        "states": [
-          "running",
-          "running"
-        ],
-        "sourcesStarted": 0,
-        "mediaPlayCalls": 0,
-        "mediaPlayResolved": 0,
-        "mediaPlayRejected": 0,
-        "errors": [],
-        "audibleOutputObservable": false,
-        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
-      },
-      "bridgeAudio": {
-        "supported": true,
-        "state": "running",
-        "running": true,
-        "contexts": 1,
-        "unlockedAt": "2026-12-22T16:16:56.546Z",
-        "gesture": "pointerdown",
-        "audibleOutputObservable": false,
-        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
-      },
-      "save": {
-        "expected": false,
-        "keysBefore": [],
-        "keysAfter": [],
-        "measured": false,
-        "persisted": null,
-        "note": "no save data expected and no localStorage keys written"
-      },
+      "audio": null,
+      "bridgeAudio": null,
+      "save": null,
       "frame": {
         "url": "https://peter.tilde.team/games/w4-2048/",
         "errorPage": false
@@ -302,11 +247,9 @@
       "evidence": [
         "docs/phase8/real-game-validation/2048/desktop-launcher.png",
         "docs/phase8/real-game-validation/2048/desktop-before-input.png",
-        "docs/phase8/real-game-validation/2048/desktop-after-input.png",
-        "docs/phase8/real-game-validation/2048/desktop-after-round2.png",
-        "docs/phase8/real-game-validation/2048/desktop-exit-console-tv.png"
+        "docs/phase8/real-game-validation/2048/desktop-after-input.png"
       ],
-      "duration_ms": 16329,
+      "duration_ms": 9778,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -315,17 +258,17 @@
           "matched": true,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095",
-            "run_id": "51106864938",
-            "commit": "981228004e1daa0da88ec9f37e1e4722088e9206",
-            "generated_at": "2026-12-22T16:16:55.308Z"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312",
+            "run_id": "51114395022",
+            "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+            "generated_at": "2026-12-22T16:49:46.379Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -345,12 +288,12 @@
           "gameCount": 17,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-22T16:16:56.163Z",
+          "at": "2026-12-22T16:49:47.320Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -390,11 +333,6 @@
       "launcherCard": {
         "manifestStatus": "PASS",
         "badge": "PASS"
-      },
-      "exit": {
-        "url": "http://127.0.0.1:4198/console-tv.html",
-        "view": "makers",
-        "makerCards": 16
       }
     },
     "mobile": {
@@ -455,7 +393,7 @@
             "gameCount": 17,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
             },
             "errors": []
           },
@@ -464,17 +402,17 @@
             "matched": true,
             "digests": {
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-              "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095",
-              "run_id": "51106864938",
-              "commit": "981228004e1daa0da88ec9f37e1e4722088e9206",
-              "generated_at": "2026-12-22T16:16:55.308Z"
+              "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312",
+              "run_id": "51114395022",
+              "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+              "generated_at": "2026-12-22T16:49:46.379Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -490,8 +428,8 @@
           "gameTitle": "2048",
           "runtimeId": "wasm4",
           "launchUrl": "https://peter.tilde.team/games/w4-2048/",
-          "launchedAt": "2026-12-22T16:20:45.135Z",
-          "loadedAt": "2026-12-22T16:20:45.612Z",
+          "launchedAt": "2026-12-22T16:53:30.947Z",
+          "loadedAt": "2026-12-22T16:53:31.341Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -542,7 +480,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-22T16:20:45.133Z",
+            "unlockedAt": "2026-12-22T16:53:30.946Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -562,10 +500,10 @@
           "stdDev": 97.2
         },
         "idle": {
-          "diffRatio": 0,
-          "meanDiff": 0,
+          "diffRatio": 0.0145,
+          "meanDiff": 1,
           "sampled": 62033,
-          "changed": 0
+          "changed": 900
         },
         "base": {
           "title": "WASM-4 Game",
@@ -586,10 +524,10 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.5756,
-            "meanDiff": 19.8,
+            "diffRatio": 0.5755,
+            "meanDiff": 11.7,
             "sampled": 62033,
-            "changed": 35704
+            "changed": 35703
           },
           "domChanged": false,
           "textChanged": false,
@@ -603,13 +541,13 @@
           "changed": 0
         },
         "playThreshold": 0.0015,
-        "inputThreshold": 0.0015,
+        "inputThreshold": 0.015225,
         "round2": {
           "diff": {
-            "diffRatio": 0.5755,
-            "meanDiff": 16.2,
+            "diffRatio": 0.104,
+            "meanDiff": 9.4,
             "sampled": 62033,
-            "changed": 35701
+            "changed": 6453
           },
           "domChanged": false,
           "textChanged": false,
@@ -620,7 +558,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-22T16:20:45.142Z"
+          "at": "2026-12-22T16:53:30.954Z"
         },
         {
           "step": "input-round-1",
@@ -665,7 +603,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T16:20:45.133Z",
+        "unlockedAt": "2026-12-22T16:53:30.946Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -690,7 +628,7 @@
         "docs/phase8/real-game-validation/2048/mobile-after-round2.png",
         "docs/phase8/real-game-validation/2048/mobile-exit-console-tv.png"
       ],
-      "duration_ms": 16347,
+      "duration_ms": 18061,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -699,17 +637,17 @@
           "matched": true,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095",
-            "run_id": "51106864938",
-            "commit": "981228004e1daa0da88ec9f37e1e4722088e9206",
-            "generated_at": "2026-12-22T16:16:55.308Z"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312",
+            "run_id": "51114395022",
+            "commit": "53dcc627c02621d6c63b9a8a7b200a327701027f",
+            "generated_at": "2026-12-22T16:49:46.379Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -729,12 +667,12 @@
           "gameCount": 17,
           "digests": {
             "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
-            "games": "43c0c0d684d22a8ffd490e7c22c95cbb9aa44712a7df44d64031617e39d6c095"
+            "games": "cc96e0eae8bdebe7626700904bd0d43f5aa578c775f9eff86075d04c2df3a312"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-22T16:20:44.785Z",
+          "at": "2026-12-22T16:53:30.616Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",

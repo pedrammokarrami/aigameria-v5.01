@@ -9,15 +9,15 @@ Every game below is opened at its own official hosted page inside a frame. No RO
 
 | game | runtime | licence | legal status | Phase 8 status | notes |
 | --- | --- | --- | --- | --- | --- |
-| 2048 (`2048`) | wasm4 | MIT | OPEN_LICENSE | PASS |  |
+| 2048 (`2048`) | wasm4 | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
 | A Dark Room (`a-dark-room`) | html5-native | MPL-2.0 | OPEN_LICENSE | PASS |  |
-| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | BSD-3-Clause (extracted source) | PARTIAL_OPEN_LICENSE | PARTIAL |  |
+| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | BSD-3-Clause (extracted source) | PARTIAL_OPEN_LICENSE | PASS |  |
 | Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | MIT | OPEN_LICENSE | PASS |  |
-| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | MIT | OPEN_LICENSE | PASS |  |
+| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | MIT | OPEN_LICENSE | PARTIAL |  |
 | Clumsy Bird (`clumsy-bird`) | melonjs | GPL-3.0 | OPEN_LICENSE | PARTIAL |  |
 | Blockly Games: Maze (`blockly-games-maze`) | blockly-games | Apache-2.0 | OPEN_LICENSE | PASS |  |
 | Hextris (`hextris`) | html5-native | NOASSERTION (see repository LICENSE) | UNVERIFIED | NOT_PLAYABLE |  |
-| HexGL (`hexgl`) | html5-native | MIT | OPEN_LICENSE | PASS |  |
+| HexGL (`hexgl`) | html5-native | MIT | OPEN_LICENSE | NOT_PLAYABLE |  |
 | Astray (`astray`) | html5-native | Unlicense | OPEN_LICENSE | PASS |  |
 | Catch The Cat (`catch-the-cat`) | html5-native | MIT | OPEN_LICENSE | PASS |  |
 | Floppy Bird (`floppy-bird`) | html5-native | Apache-2.0 | OPEN_LICENSE | PASS |  |

@@ -12,15 +12,15 @@
 
 ## Per-candidate limits
 
-- **2048** (`2048`, wasm4, PASS): No extra limitation beyond the shared ones above.
+- **2048** (`2048`, wasm4, NOT_PLAYABLE): desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit
 - **A Dark Room** (`a-dark-room`, html5-native, PASS): Game audio initialisation is expected; audible output is not observable in headless Chromium. The game's own localStorage save is verified only as surviving a bridge Restart, inside its own origin.
-- **Chrome Dino (T-Rex Runner)** (`chrome-dino`, html5-native, PARTIAL): desktop: real input changed the game, but: a second input showed no continued progression | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit
+- **Chrome Dino (T-Rex Runner)** (`chrome-dino`, html5-native, PASS): No extra limitation beyond the shared ones above.
 - **Sapper (WASM-4)** (`sapper-wasm4`, wasm4, PASS): No extra limitation beyond the shared ones above.
-- **Formula 1 (WASM-4)** (`formula-1-wasm4`, wasm4, PASS): No extra limitation beyond the shared ones above.
+- **Formula 1 (WASM-4)** (`formula-1-wasm4`, wasm4, PARTIAL): desktop: real input changed the game, but: a second input showed no continued progression | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit
 - **Clumsy Bird** (`clumsy-bird`, melonjs, PARTIAL): Game audio initialisation is expected; audible output is not observable in headless Chromium. desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame
 - **Blockly Games: Maze** (`blockly-games-maze`, blockly-games, PASS): No extra limitation beyond the shared ones above.
 - **Hextris** (`hextris`, html5-native, NOT_PLAYABLE): Hextris is kept as a framing-block control: the Vault recorded its site refusing framing; if it renders and plays here it is measured, otherwise it is Not Playable. desktop: the hosted page refused to load in the frame (chrome-error://chromewebdata/) | mobile: the hosted page refused to load in the frame (chrome-error://chromewebdata/)
-- **HexGL** (`hexgl`, html5-native, PASS): No extra limitation beyond the shared ones above.
+- **HexGL** (`hexgl`, html5-native, NOT_PLAYABLE): desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input changed the game, but: a second input showed no continued progression
 - **Astray** (`astray`, html5-native, PASS): No extra limitation beyond the shared ones above.
 - **Catch The Cat** (`catch-the-cat`, html5-native, PASS): No extra limitation beyond the shared ones above.
 - **Floppy Bird** (`floppy-bird`, html5-native, PASS): No extra limitation beyond the shared ones above.
@@ -32,7 +32,7 @@
 
 ## Measured run state
 
-- The browser run wrote its audit (run 51106864938, commit 981228004e1daa0da88ec9f37e1e4722088e9206, browser Chromium 161.0.8219.4).
+- The browser run wrote its audit (run 51114395022, commit 53dcc627c02621d6c63b9a8a7b200a327701027f, browser Chromium 161.0.8219.4).
 - Phase 7 regression: not all passed; see docs/phase8/regression/regression-summary.json.
 - CI job list: not provided; conclusions unknown.
 

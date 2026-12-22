@@ -2,20 +2,20 @@
 
 **Overall: BLOCKED**
 
-Measured in real Chromium (Chromium 161.0.8219.4) on 2026-12-22T16:16:55.710Z, v22.24.0 on linux x64. The audit file is `docs/phase8/real-game-validation/audit.json`.
+Measured in real Chromium (Chromium 161.0.8219.4) on 2026-12-22T16:49:46.791Z, v22.24.0 on linux x64. The audit file is `docs/phase8/real-game-validation/audit.json`.
 
-- CI run: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51106864938
+- CI run: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51114395022
 - Runtime job: unknown (not found)
 - Evidence job: unknown
 - Unit job: unknown (not found)
-- Commit: 981228004e1daa0da88ec9f37e1e4722088e9206
+- Commit: 53dcc627c02621d6c63b9a8a7b200a327701027f
 
 ## Runtime families
 
 | runtime | verification | PASS | PARTIAL | BLOCKED | tested games |
 | --- | --- | --- | --- | --- | --- |
-| Browser-native HTML5 (DOM, Canvas, WebGL) (`html5-native`) | VERIFIED | 9 | 1 | 0 | a-dark-room: PASS, chrome-dino: PARTIAL, hexgl: PASS, astray: PASS, catch-the-cat: PASS, floppy-bird: PASS, battle-city: PASS, river-raid: PASS, pac-man: PASS, skifree-js: PASS |
-| WASM-4 (WebAssembly fantasy console) (`wasm4`) | VERIFIED | 3 | 0 | 0 | 2048: PASS, sapper-wasm4: PASS, formula-1-wasm4: PASS |
+| Browser-native HTML5 (DOM, Canvas, WebGL) (`html5-native`) | VERIFIED | 9 | 0 | 0 | a-dark-room: PASS, chrome-dino: PASS, hexgl: NOT_PLAYABLE, astray: PASS, catch-the-cat: PASS, floppy-bird: PASS, battle-city: PASS, river-raid: PASS, pac-man: PASS, skifree-js: PASS |
+| WASM-4 (WebAssembly fantasy console) (`wasm4`) | VERIFIED | 1 | 1 | 0 | 2048: NOT_PLAYABLE, sapper-wasm4: PASS, formula-1-wasm4: PARTIAL |
 | MelonJS (HTML5 game engine) (`melonjs`) | PARTIAL | 0 | 1 | 0 | clumsy-bird: PARTIAL |
 | Blockly Games (visual-programming runtime) (`blockly-games`) | VERIFIED | 2 | 0 | 0 | blockly-games-maze: PASS, blockly-games-bird: PASS |
 
@@ -23,15 +23,15 @@ Measured in real Chromium (Chromium 161.0.8219.4) on 2026-12-22T16:16:55.710Z, v
 
 | game | runtime | tested | status | desktop | mobile | evidence files | reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2048 (`2048`) | wasm4 | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
+| 2048 (`2048`) | wasm4 | tested | NOT_PLAYABLE | NOT_PLAYABLE | PASS | 8 | desktop: real input was delivered but neither the rendered picture nor the game DOM changed / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
 | A Dark Room (`a-dark-room`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
-| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | tested | PARTIAL | PARTIAL | PASS | 10 | desktop: real input changed the game, but: a second input showed no continued progression / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
+| Chrome Dino (T-Rex Runner) (`chrome-dino`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
 | Sapper (WASM-4) (`sapper-wasm4`) | wasm4 | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
-| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
+| Formula 1 (WASM-4) (`formula-1-wasm4`) | wasm4 | tested | PARTIAL | PARTIAL | PASS | 10 | desktop: real input changed the game, but: a second input showed no continued progression / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
 | Clumsy Bird (`clumsy-bird`) | melonjs | tested | PARTIAL | PARTIAL | PARTIAL | 10 | desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame / mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame |
 | Blockly Games: Maze (`blockly-games-maze`) | blockly-games | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
 | Hextris (`hextris`) | html5-native | tested | NOT_PLAYABLE | NOT_PLAYABLE | NOT_PLAYABLE | 6 | desktop: the hosted page refused to load in the frame (chrome-error://chromewebdata/) / mobile: the hosted page refused to load in the frame (chrome-error://chromewebdata/) |
-| HexGL (`hexgl`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
+| HexGL (`hexgl`) | html5-native | tested | NOT_PLAYABLE | NOT_PLAYABLE | PARTIAL | 8 | desktop: real input was delivered but neither the rendered picture nor the game DOM changed / mobile: real input changed the game, but: a second input showed no continued progression |
 | Astray (`astray`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
 | Catch The Cat (`catch-the-cat`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
 | Floppy Bird (`floppy-bird`) | html5-native | tested | PASS | PASS | PASS | 10 | desktop: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit / mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit |
@@ -62,9 +62,11 @@ Phase 7 runtime audit: exit code 0, job conclusion not run.
 
 ## Blockers and limitations
 
-- Chrome Dino (T-Rex Runner) (`chrome-dino`): PARTIAL — desktop: real input changed the game, but: a second input showed no continued progression | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit
+- 2048 (`2048`): NOT_PLAYABLE — desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit
+- Formula 1 (WASM-4) (`formula-1-wasm4`): PARTIAL — desktop: real input changed the game, but: a second input showed no continued progression | mobile: measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit
 - Clumsy Bird (`clumsy-bird`): PARTIAL — desktop: real input changed the game, but: audio initialisation was expected but not observed in the game frame | mobile: real input changed the game, but: audio initialisation was expected but not observed in the game frame
 - Hextris (`hextris`): NOT_PLAYABLE — desktop: the hosted page refused to load in the frame (chrome-error://chromewebdata/) | mobile: the hosted page refused to load in the frame (chrome-error://chromewebdata/)
+- HexGL (`hexgl`): NOT_PLAYABLE — desktop: real input was delivered but neither the rendered picture nor the game DOM changed | mobile: real input changed the game, but: a second input showed no continued progression
 - No physical gamepad is attached to CI: the synthetic Gamepad API test is separate and physical hardware validation is NOT VERIFIED.
 - Audible speaker output is not observable in headless Chromium; audio is measured with instrumentation inside the game frame.
 - Pause/resume is not exposed by the cross-origin hosted pages and is reported as not supported, never faked.
