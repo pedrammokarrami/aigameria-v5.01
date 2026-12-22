@@ -1,0 +1,49 @@
+# INXANITY playable expansion — four agent reports
+
+Generated 2026-12-22T10:24:33.901Z by `scripts/inxanity-expand.mjs` from the measured data already in this repository. Nothing is typed by hand; no network call is made by the script.
+
+## Audit baseline (unchanged)
+
+- Games: 306 (290 real Chromium probes recorded; 69 PLAYABLE, 145 PARTIALLY_PLAYABLE, 74 EXTERNAL_ONLY, 2 BROKEN, 16 UNAVAILABLE).
+
+## Agent 1 — Catch The Cat
+
+- Candidate: Catch The Cat (https://github.com/ganlvtech/phaser-catch-the-cat), runtime phaser, licence MIT.
+- Hosted build: https://ganlvtech.github.io/phaser-catch-the-cat/.
+- Status: LICENSE_CHECKED — in the INXANITY catalog: false; in the probe evidence: false; playable: false.
+- No real Chromium probe of it has run yet, so it is not called playable. It is ready to be registered in the catalog and probed.
+
+## Agent 2 — Phaser collection discovery
+
+- channingbreeze/games: undefined
+- Enumerated actual games: 0. The collection is not one game; its homepage is a plain http:// site and GitHub Pages is off, so each game needs its own hosted URL and its own licence check before import. Templates, demos and incomplete projects are rejected.
+
+## Agent 3 — Licence verification
+
+- Games audited: 306; web port records: 385.
+- Games with a catalogue licence record: 284; with a source repository: 0; without a catalogue record: 22.
+- Licence values: {"UNVERIFIED":284}; licence statuses: {"UNVERIFIED":284,"NO_RECORD":22}.
+- Audit file on record: status PASS, values {"UNVERIFIED":414}, requirements {"asset_requirements":3,"free_account":6,"needs_webgpu":23,"saves":83}.
+- Every licence value is UNVERIFIED: no game is claimed under an open distribution licence, and a public URL is never licence evidence. The engine licence is kept separate from the game licence.
+
+## Agent 4 — Existing game recovery
+
+- Non-PLAYABLE games: 237 ({"PARTIALLY_PLAYABLE":145,"EXTERNAL_ONLY":74,"UNAVAILABLE":16,"BROKEN":2}); re-probe candidates with an untried recorded catalog URL: 0; without an alternative: 237.
+- A re-probe only runs when a valid alternative recorded URL exists; a blank surface, loading screen, blocking overlay or attract screen is never classified as playable.
+
+## What this round produced
+
+- Newly playable games verified: 0 — the new candidate needs a real Chromium probe, and no existing verdict was changed.
+- Newly discovered ready-made candidates: Catch The Cat (Phaser 3, MIT, GitHub Pages build), on record in `docs/inxanity/expansion-candidates.json`.
+- Agent-authored code: this script and the four agent reports only; no game was authored, rebuilt or bundled.
+- The INXANITY catalog, evidence.json and verified-games.json are unchanged this round.
+
+## Files
+
+- `docs/inxanity/agents/catch-the-cat.json` (agent 1)
+- `docs/inxanity/agents/phaser-collection.json` (agent 2)
+- `docs/inxanity/agents/licence-verification.json` (agent 3)
+- `docs/inxanity/agents/game-recovery.json` (agent 4)
+- `docs/inxanity/agents/EXPANSION-REPORT.md` (this report)
+- `docs/inxanity/agents/COMMITS.txt` (per-agent commit hashes, written by the workflow)
+
