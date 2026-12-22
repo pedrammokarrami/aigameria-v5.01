@@ -3,11 +3,11 @@
 This folder holds the measured evidence of Phase 8. The bridge page is `apps/web/universal-runtime.html`; its modules are in `apps/web/runtime-bridge/`. A game is marked PLAYABLE only when the Phase 8 browser run measured it on desktop 1280x800 and mobile 390x844 with a rendered picture, real input that changed the game, continued progression, audio/save as expected and a clean exit back to Console TV.
 
 - overall: **BLOCKED**
-- run: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51053496373 (run id 51053496373)
-- commit: 8530ecc2b8c3779cfbf65150c6c582d341cf4b9e
+- run: https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51096032005 (run id 51096032005)
+- commit: 8e5f933714b9a71507946fddf9f07bc74e8326eb
 - browser: Chromium 161.0.8219.4
-- tested candidates: 9 of 17
-- counts: PASS 4, PARTIAL 2, BLOCKED 0, NOT_PLAYABLE 11
+- tested candidates: 17 of 17
+- counts: PASS 8, PARTIAL 3, BLOCKED 0, NOT_PLAYABLE 6
 - runtime families passing: html5-native, blockly-games
 - Phase 7 regression: not fully passed
 

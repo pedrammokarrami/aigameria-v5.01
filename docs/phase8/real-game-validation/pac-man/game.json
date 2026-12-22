@@ -1,0 +1,777 @@
+{
+  "schema": "aigameria.phase8.game-validation/1",
+  "generated_at": "2026-12-22T15:36:56.161Z",
+  "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
+  "run_id": "51096032005",
+  "browser": "Chromium 161.0.8219.4",
+  "id": "pac-man",
+  "title": "Pac-Man",
+  "runtimeId": "html5-native",
+  "control": false,
+  "launchUrl": "https://pacman.platzh1rsch.ch/",
+  "license": "CC0-1.0",
+  "legalStatus": "PARTIAL_OPEN_LICENSE",
+  "status": "PASS",
+  "viewports": {
+    "desktop": {
+      "id": "pac-man",
+      "title": "Pac-Man",
+      "runtimeId": "html5-native",
+      "control": false,
+      "viewport": "desktop",
+      "viewportSize": {
+        "width": 1280,
+        "height": 800
+      },
+      "launchUrl": "https://pacman.platzh1rsch.ch/",
+      "license": "CC0-1.0",
+      "legalStatus": "PARTIAL_OPEN_LICENSE",
+      "runtime": {
+        "id": "html5-native",
+        "requires": {
+          "iframe": true
+        },
+        "game_ids": [
+          "a-dark-room",
+          "chrome-dino",
+          "catch-the-cat",
+          "floppy-bird",
+          "hexgl",
+          "astray",
+          "battle-city",
+          "river-raid",
+          "pac-man",
+          "skifree-js"
+        ]
+      },
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
+      "checks": {
+        "launcher_ready": true,
+        "manifest_integrity": "PASS",
+        "upstream": "PASS",
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": false,
+        "audio_expected": false,
+        "audio_observed": false,
+        "save_expected": false,
+        "save_measured": false,
+        "save_persisted": null,
+        "exit_returned_to_console_tv": true
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 17,
+            "digests": {
+              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
+              "run_id": "51096032005",
+              "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
+              "generated_at": "2026-12-22T15:30:01.629Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "PASS",
+            "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+            "mismatches": []
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "pac-man",
+          "gameTitle": "Pac-Man",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://pacman.platzh1rsch.ch/",
+          "launchedAt": "2026-12-22T15:33:11.054Z",
+          "loadedAt": "2026-12-22T15:33:13.436Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T15:33:11.053Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 270682,
+          "nonBlankRatio": 0.8385,
+          "colors": 129,
+          "mean": 44.4,
+          "stdDev": 38.8
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62720,
+          "changed": 0
+        },
+        "base": {
+          "title": "Pacman in HTML 5 Canvas",
+          "readyState": "complete",
+          "textLength": 92,
+          "svgLength": 0,
+          "canvases": [
+            {
+              "w": 540,
+              "h": 390
+            }
+          ],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 50,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.1691,
+            "meanDiff": 9.1,
+            "sampled": 62720,
+            "changed": 10605
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "playIdle": {
+          "diffRatio": 0.003,
+          "meanDiff": 0.4,
+          "sampled": 62720,
+          "changed": 188
+        },
+        "playThreshold": 0.00315,
+        "inputThreshold": 0.00315,
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0045,
+            "meanDiff": 0.7,
+            "sampled": 62720,
+            "changed": 283
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": true
+        }
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T15:33:11.061Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "ArrowRight"
+          ],
+          "clickedRun": null,
+          "focused": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [
+            "ArrowLeft",
+            "ArrowDown",
+            "ArrowUp"
+          ],
+          "clickedRun": null
+        }
+      ],
+      "audio": {
+        "contexts": 0,
+        "running": 0,
+        "states": [],
+        "sourcesStarted": 0,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T15:33:11.053Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://pacman.platzh1rsch.ch/",
+        "errorPage": false
+      },
+      "errors": [],
+      "evidence": [
+        "docs/phase8/real-game-validation/pac-man/desktop-launcher.png",
+        "docs/phase8/real-game-validation/pac-man/desktop-before-input.png",
+        "docs/phase8/real-game-validation/pac-man/desktop-after-input.png",
+        "docs/phase8/real-game-validation/pac-man/desktop-after-round2.png",
+        "docs/phase8/real-game-validation/pac-man/desktop-exit-console-tv.png"
+      ],
+      "duration_ms": 12716,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
+            "run_id": "51096032005",
+            "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
+            "generated_at": "2026-12-22T15:30:01.629Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "PASS",
+          "checked": 16,
+          "matched": 16,
+          "additions": [
+            "catch-the-cat"
+          ],
+          "mismatches": [],
+          "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 17,
+          "digests": {
+            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T15:33:10.839Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": false,
+          "touchPoints": 0,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "BLOCKED",
+        "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      }
+    },
+    "mobile": {
+      "id": "pac-man",
+      "title": "Pac-Man",
+      "runtimeId": "html5-native",
+      "control": false,
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "launchUrl": "https://pacman.platzh1rsch.ch/",
+      "license": "CC0-1.0",
+      "legalStatus": "PARTIAL_OPEN_LICENSE",
+      "runtime": {
+        "id": "html5-native",
+        "requires": {
+          "iframe": true
+        },
+        "game_ids": [
+          "a-dark-room",
+          "chrome-dino",
+          "catch-the-cat",
+          "floppy-bird",
+          "hexgl",
+          "astray",
+          "battle-city",
+          "river-raid",
+          "pac-man",
+          "skifree-js"
+        ]
+      },
+      "status": "PASS",
+      "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
+      "checks": {
+        "launcher_ready": true,
+        "manifest_integrity": "PASS",
+        "upstream": "PASS",
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": true,
+        "progression_observed": true,
+        "motion": false,
+        "audio_expected": false,
+        "audio_observed": false,
+        "save_expected": false,
+        "save_measured": false,
+        "save_persisted": null,
+        "exit_returned_to_console_tv": true
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 17,
+            "digests": {
+              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+              "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
+              "run_id": "51096032005",
+              "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
+              "generated_at": "2026-12-22T15:30:01.629Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "PASS",
+            "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+            "mismatches": []
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "pac-man",
+          "gameTitle": "Pac-Man",
+          "runtimeId": "html5-native",
+          "launchUrl": "https://pacman.platzh1rsch.ch/",
+          "launchedAt": "2026-12-22T15:36:44.979Z",
+          "loadedAt": "2026-12-22T15:36:46.261Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "Space",
+              "secondary": "Enter",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "Space",
+              "secondary": "Enter",
+              "start": "Enter",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "native game controls in the frame",
+            "touch": "native game controls in the frame",
+            "note": "A Dark Room uses its DOM buttons; Chrome Dino reads Space/ArrowUp in its canvas."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T15:36:44.978Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 19292,
+          "nonBlankRatio": 0.3415,
+          "colors": 77,
+          "mean": 13.6,
+          "stdDev": 40.2
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62033,
+          "changed": 0
+        },
+        "base": {
+          "title": "Pacman in HTML 5 Canvas",
+          "readyState": "complete",
+          "textLength": 92,
+          "svgLength": 0,
+          "canvases": [
+            {
+              "w": 540,
+              "h": 390
+            }
+          ],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 50,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0.3469,
+            "meanDiff": 20.3,
+            "sampled": 62033,
+            "changed": 21521
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": true
+        },
+        "playIdle": {
+          "diffRatio": 0.0052,
+          "meanDiff": 0.7,
+          "sampled": 62033,
+          "changed": 320
+        },
+        "playThreshold": 0.00546,
+        "inputThreshold": 0.00546,
+        "round2": {
+          "diff": {
+            "diffRatio": 0.0079,
+            "meanDiff": 1.1,
+            "sampled": 62033,
+            "changed": 493
+          },
+          "domChanged": true,
+          "textChanged": true,
+          "svgChanged": false,
+          "pixelPass": true
+        }
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T15:36:44.985Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "ArrowRight"
+          ],
+          "clickedRun": null,
+          "focused": true
+        },
+        {
+          "step": "input-round-2",
+          "clicked": null,
+          "keys": [
+            "ArrowLeft",
+            "ArrowDown",
+            "ArrowUp"
+          ],
+          "clickedRun": null
+        }
+      ],
+      "audio": {
+        "contexts": 0,
+        "running": 0,
+        "states": [],
+        "sourcesStarted": 0,
+        "mediaPlayCalls": 0,
+        "mediaPlayResolved": 0,
+        "mediaPlayRejected": 0,
+        "errors": [],
+        "audibleOutputObservable": false,
+        "note": "Measured with AudioContext/HTMLMediaElement instrumentation inside the game frame. Audible speaker output is not observable in headless Chromium."
+      },
+      "bridgeAudio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T15:36:44.978Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "save": {
+        "expected": false,
+        "keysBefore": [],
+        "keysAfter": [],
+        "measured": false,
+        "persisted": null,
+        "note": "no save data expected and no localStorage keys written"
+      },
+      "frame": {
+        "url": "https://pacman.platzh1rsch.ch/",
+        "errorPage": false
+      },
+      "errors": [],
+      "evidence": [
+        "docs/phase8/real-game-validation/pac-man/mobile-launcher.png",
+        "docs/phase8/real-game-validation/pac-man/mobile-before-input.png",
+        "docs/phase8/real-game-validation/pac-man/mobile-after-input.png",
+        "docs/phase8/real-game-validation/pac-man/mobile-after-round2.png",
+        "docs/phase8/real-game-validation/pac-man/mobile-exit-console-tv.png"
+      ],
+      "duration_ms": 11513,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0",
+            "run_id": "51096032005",
+            "commit": "8e5f933714b9a71507946fddf9f07bc74e8326eb",
+            "generated_at": "2026-12-22T15:30:01.629Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "PASS",
+          "checked": 16,
+          "matched": 16,
+          "additions": [
+            "catch-the-cat"
+          ],
+          "mismatches": [],
+          "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 17,
+          "digests": {
+            "runtimes": "7a603253e29ec1b50c98a09bcad6c729236cc102ecd971e8f638eb876caa176d",
+            "games": "0f2bcdfe575b20353305574a4446c8c1d516dc623289efa9a914a903574a61c0"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T15:36:44.697Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": true,
+          "touchPoints": 1,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "BLOCKED",
+        "badge": "BLOCKED"
+      },
+      "exit": {
+        "url": "http://127.0.0.1:4198/console-tv.html",
+        "view": "makers",
+        "makerCards": 16
+      }
+    }
+  }
+}
