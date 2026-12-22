@@ -1,6 +1,6 @@
 # Nintendo Switch — Phase 7 real console validation
 
-Generated: 2026-12-22T15:59:19.052Z · Commit: `faf4daf055077c79086b85a0e8ead25ff7a8cc69` · Run: 51092545851 · Console status: **PASS**
+Generated: 2026-12-22T17:23:00.489Z · Commit: `d219de762fefa12c173314d6dc53048f46fcade4` · Run: 51111830237 · Console status: **PASS**
 
 Scope: this report is written from the real browser run of this branch. The Phase 6 screenshots, reports and stored references were preserved; no visual redesign was made in this pass.
 
@@ -64,8 +64,8 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 ## CI
 
-- [Phase 6 regression (switch)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51092545851/job/157766098552) — job id **157766098552** · completed / success · commit `faf4daf055077c79086b85a0e8ead25ff7a8cc69`
-- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51092545851/job/157802567059) — job id **157802567059** · in_progress / pending · commit `faf4daf055077c79086b85a0e8ead25ff7a8cc69`
+- [Phase 6 regression (switch)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51111830237/job/157833925869) — job id **157833925869** · completed / success · commit `d219de762fefa12c173314d6dc53048f46fcade4`
+- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51111830237/job/157869469314) — job id **157869469314** · in_progress / pending · commit `d219de762fefa12c173314d6dc53048f46fcade4`
 
 ## Evidence files
 

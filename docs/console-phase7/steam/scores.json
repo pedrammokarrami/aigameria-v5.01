@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.console-phase7.scores/1",
   "phase": 7,
-  "generated_at": "2026-12-22T15:59:19.059Z",
-  "commit": "faf4daf055077c79086b85a0e8ead25ff7a8cc69",
-  "run_id": "51092545851",
+  "generated_at": "2026-12-22T17:23:00.496Z",
+  "commit": "d219de762fefa12c173314d6dc53048f46fcade4",
+  "run_id": "51111830237",
   "console": "steam",
   "name": "Steam Desktop",
   "no_hand_typed_scores": true,
@@ -17,7 +17,7 @@
   },
   "phase7": {
     "status": "FAIL",
-    "acceptance_score": 7.67,
+    "acceptance_score": 7,
     "acceptance_score_note": "Derived from the measured PASS/PARTIAL/FAIL criteria in this file; it is not a visual design score.",
     "criteria": {
       "phase6_regression_desktop": {
@@ -54,7 +54,7 @@
       },
       "back_and_exit": {
         "status": "FAIL",
-        "note": "Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=PASS, mobile=PASS; game exit checks are in game_execution)."
+        "note": "Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=FAIL, mobile=FAIL; game exit checks are in game_execution)."
       },
       "game_execution": {
         "status": "FAIL",
@@ -77,8 +77,8 @@
         "note": "desktop: Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner). mobile: Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner). Gamepad input was injected as a synthetic standard pad through navigator.getGamepads; the CI runner has no physical pad, while pointer and keyboard input were exercised directly."
       },
       "no_page_errors": {
-        "status": "PASS",
-        "note": "Page-origin console/page errors recorded: desktop=0, mobile=0. Console messages logged by an embedded external game page are listed separately under known limitations."
+        "status": "FAIL",
+        "note": "Page-origin console/page errors recorded: desktop=3, mobile=2. Console messages logged by an embedded external game page are listed separately under known limitations."
       }
     },
     "claimed_playable_games": [
@@ -86,9 +86,9 @@
         "id": "doom",
         "title": "Doom",
         "runtimeKind": "native",
-        "status": "FAIL",
-        "desktop": "FAIL",
-        "mobile": "FAIL",
+        "status": "PARTIAL",
+        "desktop": "PARTIAL",
+        "mobile": "PARTIAL",
         "launchUrl": "https://play.gamesportedtobrowser.com/p/doom-classic",
         "assetRequirements": []
       },
@@ -128,9 +128,9 @@
         "id": "quake-iii-arena",
         "title": "Quake III Arena",
         "runtimeKind": "native",
-        "status": "FAIL",
-        "desktop": "FAIL",
-        "mobile": "FAIL",
+        "status": "PARTIAL",
+        "desktop": "PASS",
+        "mobile": "PARTIAL",
         "launchUrl": "https://q3js.com/",
         "assetRequirements": []
       },
@@ -151,7 +151,7 @@
         "title": "Need for Speed: Most Wanted",
         "runtimeKind": "native",
         "status": "FAIL",
-        "desktop": "FAIL",
+        "desktop": "PARTIAL",
         "mobile": "FAIL",
         "launchUrl": "https://nfsmwested.lauta.site/",
         "assetRequirements": []
@@ -160,9 +160,9 @@
         "id": "lego-island",
         "title": "LEGO Island",
         "runtimeKind": "native",
-        "status": "FAIL",
-        "desktop": "FAIL",
-        "mobile": "FAIL",
+        "status": "PARTIAL",
+        "desktop": "PARTIAL",
+        "mobile": "PARTIAL",
         "launchUrl": "https://isle.pizza/",
         "assetRequirements": [
           "Original LEGO Island game files (expected by isle-portable; the curated page does not state this clearly)"
@@ -172,9 +172,9 @@
         "id": "diablo",
         "title": "Diablo",
         "runtimeKind": "native",
-        "status": "FAIL",
-        "desktop": "FAIL",
-        "mobile": "FAIL",
+        "status": "PARTIAL",
+        "desktop": "PASS",
+        "mobile": "PARTIAL",
         "launchUrl": "https://johnimril.github.io/diablo_web/",
         "assetRequirements": []
       },
@@ -182,9 +182,9 @@
         "id": "minecraft-1-8-8",
         "title": "Minecraft 1.8.8",
         "runtimeKind": "native",
-        "status": "FAIL",
-        "desktop": "FAIL",
-        "mobile": "FAIL",
+        "status": "PARTIAL",
+        "desktop": "PARTIAL",
+        "mobile": "PASS",
         "launchUrl": "https://play.gamesportedtobrowser.com/p/minecraft-pocket-edition",
         "assetRequirements": []
       },
@@ -203,7 +203,7 @@
         "title": "GTA V",
         "runtimeKind": "native",
         "status": "FAIL",
-        "desktop": "FAIL",
+        "desktop": "PARTIAL",
         "mobile": "FAIL",
         "launchUrl": "https://playgta5.com/",
         "assetRequirements": []
@@ -213,7 +213,7 @@
         "title": "GTA Vice City",
         "runtimeKind": "native",
         "status": "FAIL",
-        "desktop": "FAIL",
+        "desktop": "PARTIAL",
         "mobile": "FAIL",
         "launchUrl": "https://gta.rabisco.net/",
         "assetRequirements": []
@@ -223,7 +223,7 @@
         "title": "Five Nights at Freddy's",
         "runtimeKind": "native",
         "status": "FAIL",
-        "desktop": "FAIL",
+        "desktop": "PARTIAL",
         "mobile": "FAIL",
         "launchUrl": "https://fnaffree.io/",
         "assetRequirements": []
@@ -243,7 +243,7 @@
         "title": "Hollow Knight",
         "runtimeKind": "native",
         "status": "FAIL",
-        "desktop": "FAIL",
+        "desktop": "PARTIAL",
         "mobile": "FAIL",
         "launchUrl": "https://play.gamesportedtobrowser.com/p/hollow-knight",
         "assetRequirements": []
@@ -253,7 +253,7 @@
         "title": "Need for Speed: Underground 2",
         "runtimeKind": "native",
         "status": "FAIL",
-        "desktop": "FAIL",
+        "desktop": "PARTIAL",
         "mobile": "FAIL",
         "launchUrl": "https://play.gamesportedtobrowser.com/p/need-for-speed-underground-2",
         "assetRequirements": []
@@ -273,7 +273,7 @@
         "title": "No One Lives Forever",
         "runtimeKind": "native",
         "status": "FAIL",
-        "desktop": "FAIL",
+        "desktop": "PARTIAL",
         "mobile": "FAIL",
         "launchUrl": "https://playnolf.com/play/",
         "assetRequirements": []
@@ -283,7 +283,7 @@
         "title": "Crimsonland",
         "runtimeKind": "native",
         "status": "FAIL",
-        "desktop": "FAIL",
+        "desktop": "PASS",
         "mobile": "FAIL",
         "launchUrl": "https://crimson.land/play/",
         "assetRequirements": []
@@ -1133,36 +1133,41 @@
         "assetRequirements": []
       }
     ],
-    "criteria_passed": 11,
+    "criteria_passed": 10,
     "criteria_partial": 1,
-    "criteria_failed": 3
+    "criteria_failed": 4
   },
   "known_limitations": [
-    "back_and_exit: Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=PASS, mobile=PASS; game exit checks are in game_execution).",
+    "back_and_exit: Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=FAIL, mobile=FAIL; game exit checks are in game_execution).",
     "game_execution: 104 claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games.",
     "pause_resume: The Pause control was exercised; the frame after Resume was compared with the frame before Pause for each game.",
     "asset_vault: At least one claimed game declares asset requirements that this pass did not furnish.",
+    "no_page_errors: Page-origin console/page errors recorded: desktop=3, mobile=2. Console messages logged by an embedded external game page are listed separately under known limitations.",
     "Synthetic gamepad RB opened the console Store through the real gamepad navigation code (no physical pad is attached to the CI runner).",
     "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.",
-    "A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry."
+    "A claimed playable game paused its input/picture but the cross-origin frame could not be proven fully frozen; measured pauseChangedShare is in gameExecutions.",
+    "A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry.",
+    "An embedded external game page logged 4 console message(s), recorded apart from this console's own page errors: console: Error: this page needs cross-origin isolation — serve it over https or localhost, with the headers \"Cross-Origin-Opener-Policy: same-origin\" and \"Cross-Origin-Embedder-Policy: require-corp\"\n    at main (https://quake-srp.pages.dev/:2624:11) (https://quake-srp.pages.dev/) | console: Blocked autofocusing on a <button> element in a cross-origin subframe. (https://gta.rabisco.net/) | console: wasm streaming compile failed: TypeError: WebAssembly compilation aborted: Network error: Response body loading was aborted (https://yikes.pw/portal/hl2_launcher.js) | console: falling back to ArrayBuffer instantiation (https://yikes.pw/portal/hl2_launcher.js)",
+    "An embedded external game page logged 1 console message(s), recorded apart from this console's own page errors: console: Error: this page needs cross-origin isolation — serve it over https or localhost, with the headers \"Cross-Origin-Opener-Policy: same-origin\" and \"Cross-Origin-Embedder-Policy: require-corp\"\n    at main (https://quake-srp.pages.dev/:2624:11) (https://quake-srp.pages.dev/)",
+    "Pause is measured on the frame comparison for the real cross-origin game; see pause_resume and each game runs."
   ],
   "ci_jobs": [
     {
-      "id": 157766098108,
+      "id": 157833925692,
       "name": "Phase 6 regression (steam)",
       "status": "completed",
       "conclusion": "success",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51092545851/job/157766098108",
-      "started_at": "2026-12-22T15:13:30Z",
-      "completed_at": "2026-12-22T15:14:35Z"
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51111830237/job/157833925692",
+      "started_at": "2026-12-22T16:37:41Z",
+      "completed_at": "2026-12-22T16:39:01Z"
     },
     {
-      "id": 157802567059,
+      "id": 157869469314,
       "name": "Phase 7 evidence and job links",
       "status": "in_progress",
       "conclusion": "",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51092545851/job/157802567059",
-      "started_at": "2026-12-22T15:58:54Z",
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51111830237/job/157869469314",
+      "started_at": "2026-12-22T17:22:35Z",
       "completed_at": ""
     }
   ],
