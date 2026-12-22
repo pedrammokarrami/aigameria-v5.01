@@ -108,7 +108,9 @@ const CANDIDATES = [
       kind: 'canvas-keys',
       clickCenter: true,
       round1Keys: ['Space', 'Space', 'ArrowUp'],
-      round2Keys: ['Space', 'ArrowUp', 'Space', 'ArrowUp'],
+      // Six real jump presses: the second round jumps and scrolls long enough
+      // for the small 600x150 canvas to change the frame beyond its own idle.
+      round2Keys: ['Space', 'ArrowUp', 'Space', 'ArrowUp', 'Space', 'ArrowUp'],
       settleMs: 560,
       holdMs: 150,
     },
