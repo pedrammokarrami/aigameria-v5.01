@@ -1,0 +1,97 @@
+name: Console Integration platform audit
+
+# Audits all 40 Archive platforms, every Console TV store and every Play label
+# against the real Archive main api/v1 (ARCHIVE_LIVE=1), then runs a real
+# launch in Console TV on desktop, Pixel 7 and iPhone 13. It commits the real
+# audit JSON/Markdown and keeps the Playwright report and screenshots.
+
+on:
+  push:
+    branches:
+      - 'mission/console-integration-audit'
+    paths:
+      - 'tests/local/console-platform-audit.local.spec.js'
+      - 'scripts/console-platform-audit-report.mjs'
+      - '.github/workflows/console-platform-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: console-platform-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Audit all 40 platforms and stores against the real Archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ARCHIVE_LIVE: '1'
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The audit spec and report script parse
+        run: |
+          set -euo pipefail
+          node --check tests/local/console-platform-audit.local.spec.js
+          node --check scripts/console-platform-audit-report.mjs
+          echo 'the Console Integration audit modules parse'
+
+      - name: Install Playwright and Chromium
+        working-directory: tests/local
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run the real Archive audit on Desktop, Pixel 7 and iPhone 13
+        working-directory: tests/local
+        env:
+          ARCHIVE_LIVE: '1'
+        run: npx playwright test console-platform-audit.local.spec.js --project=desktop --project=pixel-7 --project=iphone-13 --workers=1 --retries=1
+
+      - name: Build the audit report from the real runs
+        run: node scripts/console-platform-audit-report.mjs
+
+      - name: Keep the Playwright report, traces and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-platform-audit
+          path: |
+            docs/console-platform-audit
+            tests/local/report
+            tests/local/test-results
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit the real audit report
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/console-platform-audit
+          if git diff --cached --quiet; then
+            echo 'no audit report changes to commit'
+            exit 0
+          fi
+          git commit -m 'test: record the Console Integration platform and store audit'
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'the audit report could not be pushed after retries' >&2
+          exit 1
