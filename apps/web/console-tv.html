@@ -1024,7 +1024,10 @@ function launchPlayer(entry, game) {
       state.runtime = null;
       runtimeEl.hidden = true;
       runtimeEl.innerHTML = '';
-      const back = state.entry ? 'os' : 'collection';
+      // The console's own environment comes back on its own screen; a console
+      // whose home is the archive-only collection comes back to that collection
+      // (its Esc then closes the game's detail card instead of leaving the TV).
+      const back = state.entry && state.environment ? 'os' : 'collection';
       state.view = back;
       document.body.dataset.view = back;
       if (state.entry && state.environment) {

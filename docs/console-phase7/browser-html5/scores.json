@@ -1,16 +1,16 @@
 {
   "schema": "aigameria.console-phase7.scores/1",
   "phase": 7,
-  "generated_at": "2026-12-21T09:27:12.941Z",
-  "commit": "2c641cd52df543e59806cb909587a267376d3914",
-  "run_id": "50768794062",
+  "generated_at": "2026-12-23T13:53:26.181Z",
+  "commit": "c1a50014ba4e07a0009f402f0e61ba945412b10f",
+  "run_id": "51337820686",
   "console": "browser-html5",
   "name": "Browser (HTML5) Native",
   "no_hand_typed_scores": true,
   "phase6": null,
   "phase7": {
-    "status": "PASS",
-    "acceptance_score": 10,
+    "status": "FAIL",
+    "acceptance_score": 7.5,
     "acceptance_score_note": "Derived from the measured PASS/PARTIAL/FAIL criteria in this file; it is not a visual design score.",
     "criteria": {
       "phase6_regression_desktop": {
@@ -46,15 +46,15 @@
         "note": "Sound manager loaded, unlocked on a real gesture and recorded real cue activity (manager desktop=PASS, mobile=PASS; cues desktop=PASS, mobile=PASS). Audible speaker output is not observable in headless Chromium."
       },
       "back_and_exit": {
-        "status": "PASS",
+        "status": "FAIL",
         "note": "Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=PASS, mobile=PASS; game exit checks are in game_execution)."
       },
       "game_execution": {
-        "status": "PASS",
-        "note": "1 claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games."
+        "status": "FAIL",
+        "note": "44 claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games."
       },
       "pause_resume": {
-        "status": "PASS",
+        "status": "PARTIAL",
         "note": "The Pause control was exercised; the frame after Resume was compared with the frame before Pause for each game."
       },
       "asset_vault": {
@@ -84,26 +84,463 @@
         "mobile": "PASS",
         "launchUrl": "https://chromedino.com/",
         "assetRequirements": []
+      },
+      {
+        "id": "pokemon-redstone",
+        "title": "Pokémon Redstone",
+        "runtimeKind": "native",
+        "status": "PASS",
+        "desktop": "PASS",
+        "mobile": "PASS",
+        "launchUrl": "https://pokemon-redstone.pages.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "redcoats",
+        "title": "Redcoats",
+        "runtimeKind": "native",
+        "status": "PASS",
+        "desktop": "PASS",
+        "mobile": "PASS",
+        "launchUrl": "https://redcoats.io/app/",
+        "assetRequirements": []
+      },
+      {
+        "id": "salty-seas",
+        "title": "Salty Seas",
+        "runtimeKind": "native",
+        "status": "PASS",
+        "desktop": "PASS",
+        "mobile": "PASS",
+        "launchUrl": "https://saltyseas.io/app/",
+        "assetRequirements": []
+      },
+      {
+        "id": "sandstorm",
+        "title": "SandStorm",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "PARTIAL",
+        "mobile": "FAIL",
+        "launchUrl": "https://sandstorm.ink/play.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "guitar-hero-3",
+        "title": "Guitar Hero III",
+        "runtimeKind": "native",
+        "status": "PARTIAL",
+        "desktop": "PARTIAL",
+        "mobile": "PARTIAL",
+        "launchUrl": "https://gh3.thediaryofchris.net/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "cuphead-wally-warbles",
+        "title": "Cuphead Boss Fight: Wally Warbles (fan game)",
+        "runtimeKind": "native",
+        "status": "PASS",
+        "desktop": "PASS",
+        "mobile": "PASS",
+        "launchUrl": "https://turbowarp.org/178944041/embed",
+        "assetRequirements": []
+      },
+      {
+        "id": "city-chase",
+        "title": "City Chase: Escape Police",
+        "runtimeKind": "native",
+        "status": "PASS",
+        "desktop": "PASS",
+        "mobile": "PASS",
+        "launchUrl": "https://playgama.com/export/game/city-chase-escape-police?clid=p_a1e62e06-8452-4b40-8f90-5af6adddadc6",
+        "assetRequirements": []
+      },
+      {
+        "id": "tweetcraft",
+        "title": "Tweetcraft",
+        "runtimeKind": "native",
+        "status": "PARTIAL",
+        "desktop": "PARTIAL",
+        "mobile": "PARTIAL",
+        "launchUrl": "https://tweetcraft.jai.vin/",
+        "assetRequirements": []
+      },
+      {
+        "id": "skate-3",
+        "title": "Skate 3",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://skate.aaddpp.lol/",
+        "assetRequirements": []
+      },
+      {
+        "id": "surfd",
+        "title": "Surfd",
+        "runtimeKind": "native",
+        "status": "PARTIAL",
+        "desktop": "PARTIAL",
+        "mobile": "PARTIAL",
+        "launchUrl": "https://surfd.net/",
+        "assetRequirements": []
+      },
+      {
+        "id": "plague-inc",
+        "title": "Plague Inc",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/plauge/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "granny-3",
+        "title": "Granny 3",
+        "runtimeKind": "native",
+        "status": "PASS",
+        "desktop": "PASS",
+        "mobile": "PASS",
+        "launchUrl": "https://wasm.rip/files/granny/granny3.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "hill-climb-racing",
+        "title": "Hill Climb Racing",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wasm.rip/files/hcr/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "airtime",
+        "title": "Airtime",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://playairtime.com/",
+        "assetRequirements": []
+      },
+      {
+        "id": "angry-birds-2",
+        "title": "Angry Birds 2",
+        "runtimeKind": "native",
+        "status": "PARTIAL",
+        "desktop": "PARTIAL",
+        "mobile": "PASS",
+        "launchUrl": "https://naotomori1.github.io/AngryBirds2Port/",
+        "assetRequirements": []
+      },
+      {
+        "id": "meat-boy",
+        "title": "Meat Boy",
+        "runtimeKind": "native",
+        "status": "PARTIAL",
+        "desktop": "PARTIAL",
+        "mobile": "PARTIAL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/meat-boy",
+        "assetRequirements": []
+      },
+      {
+        "id": "super-mario-kart",
+        "title": "Super Mario Kart (fan remake)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://burnedpopcorn.github.io/SM-Kart-ZX-Web-Port/index.html",
+        "assetRequirements": []
+      },
+      {
+        "id": "conkers-bad-fur-day-multiplayer",
+        "title": "Conker's Bad Fur Day: Multiplayer",
+        "runtimeKind": "native",
+        "status": "PASS",
+        "desktop": "PASS",
+        "mobile": "PASS",
+        "launchUrl": "https://conker.wtf/",
+        "assetRequirements": []
+      },
+      {
+        "id": "sandspiel",
+        "title": "Sandspiel",
+        "runtimeKind": "native",
+        "status": "PARTIAL",
+        "desktop": "PASS",
+        "mobile": "PARTIAL",
+        "launchUrl": "https://sandspiel.club/",
+        "assetRequirements": []
+      },
+      {
+        "id": "tekken-6",
+        "title": "Tekken 6",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://tekken6.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "wwe-2k14",
+        "title": "WWE 2K14",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://wwe2k14.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "f1-2012",
+        "title": "F1 2012",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "PASS",
+        "launchUrl": "https://f12012.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "forza-horizon-2",
+        "title": "Forza Horizon 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://forzahorizon2.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "virtua-cop-2",
+        "title": "Virtua Cop 2",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://vcop2.lol/",
+        "assetRequirements": []
+      },
+      {
+        "id": "sensible-world-of-soccer",
+        "title": "Sensible World of Soccer",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://openswos.net/game/",
+        "assetRequirements": []
+      },
+      {
+        "id": "dr-driving",
+        "title": "Dr. Driving",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "PASS",
+        "mobile": "FAIL",
+        "launchUrl": "https://krishnassh.github.io/DrDriving-PC/",
+        "assetRequirements": []
+      },
+      {
+        "id": "pinball-dreams",
+        "title": "Pinball Dreams",
+        "runtimeKind": "native",
+        "status": "PASS",
+        "desktop": "PASS",
+        "mobile": "PASS",
+        "launchUrl": "https://bjornharrtell.github.io/pinballdreams/",
+        "assetRequirements": []
+      },
+      {
+        "id": "road-rash",
+        "title": "Road Rash (fan recreation)",
+        "runtimeKind": "native",
+        "status": "PASS",
+        "desktop": "PASS",
+        "mobile": "PASS",
+        "launchUrl": "https://roadrash.fun/",
+        "assetRequirements": []
+      },
+      {
+        "id": "paw-society",
+        "title": "Pet Society (Paw Society fan recreation)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://game.pawsociety.app/",
+        "assetRequirements": []
+      },
+      {
+        "id": "midnight-club-los-angeles",
+        "title": "Midnight Club: Los Angeles",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://midnightclub.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "fifa-15",
+        "title": "FIFA 15",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "PASS",
+        "launchUrl": "https://fifa15.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "fifa-street-2012",
+        "title": "FIFA Street (2012)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "PASS",
+        "launchUrl": "https://fifastreet2012.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "2014-fifa-world-cup-brazil",
+        "title": "2014 FIFA World Cup Brazil",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://fifa14wc.gamingretro.online/",
+        "assetRequirements": []
+      },
+      {
+        "id": "tsukihime-remake",
+        "title": "Tsukihime: A Piece of Blue Glass Moon",
+        "runtimeKind": "native",
+        "status": "PASS",
+        "desktop": "PASS",
+        "mobile": "PASS",
+        "launchUrl": "https://arcueid.date/",
+        "assetRequirements": []
+      },
+      {
+        "id": "super-smash-bros-melee-online",
+        "title": "Super Smash Bros. Melee Online",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://ps2.playtab.fun/R_MELEE/",
+        "assetRequirements": []
+      },
+      {
+        "id": "spider-man-3-xbox",
+        "title": "Spider-Man 3 (Xbox)",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://ps2.playtab.fun/R_SM3/",
+        "assetRequirements": []
+      },
+      {
+        "id": "crash-team-racing",
+        "title": "Crash Team Racing",
+        "runtimeKind": "native",
+        "status": "PARTIAL",
+        "desktop": "PARTIAL",
+        "mobile": "PARTIAL",
+        "launchUrl": "https://ghostgames.app/ghostgames/g/crash-team-racing/",
+        "assetRequirements": []
+      },
+      {
+        "id": "gta-san-andreas-multiplayer",
+        "title": "GTA San Andreas Multiplayer",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://play.samp.directory/",
+        "assetRequirements": []
+      },
+      {
+        "id": "cluster-rush",
+        "title": "Cluster Rush",
+        "runtimeKind": "native",
+        "status": "PARTIAL",
+        "desktop": "PARTIAL",
+        "mobile": "PARTIAL",
+        "launchUrl": "https://play.gamesportedtobrowser.com/p/cluster-rush",
+        "assetRequirements": []
+      },
+      {
+        "id": "nazi-zombies-portable",
+        "title": "Nazi Zombies: Portable",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://nzp.gay/",
+        "assetRequirements": []
+      },
+      {
+        "id": "zelda-links-arena",
+        "title": "Zelda: Link's Arena",
+        "runtimeKind": "native",
+        "status": "PARTIAL",
+        "desktop": "PASS",
+        "mobile": "PARTIAL",
+        "launchUrl": "https://linksarena.pages.dev/",
+        "assetRequirements": []
+      },
+      {
+        "id": "minecraft-classic",
+        "title": "Minecraft Classic",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://classic.minecraft.net/",
+        "assetRequirements": []
+      },
+      {
+        "id": "f1-championship-edition",
+        "title": "F1 Championship Edition",
+        "runtimeKind": "native",
+        "status": "FAIL",
+        "desktop": "FAIL",
+        "mobile": "FAIL",
+        "launchUrl": "https://f1champs.cc/",
+        "assetRequirements": []
       }
     ],
-    "criteria_passed": 10,
-    "criteria_partial": 0,
-    "criteria_failed": 0
+    "criteria_passed": 7,
+    "criteria_partial": 1,
+    "criteria_failed": 2
   },
   "known_limitations": [
+    "back_and_exit: Back returned to the wall and Esc returned from each launched game to its console home (back to wall desktop=PASS, mobile=PASS; game exit checks are in game_execution).",
+    "game_execution: 44 claimed playable game(s) were launched in the real runtime; their desktop/mobile results are in claimed_playable_games.",
+    "pause_resume: The Pause control was exercised; the frame after Resume was compared with the frame before Pause for each game.",
     "Synthetic gamepad was read through navigator.getGamepads; the archive-only card has no own Store button for RB.",
     "This archive-only console has no environment module of its own; its store and per-console search are not present, so those checks are not applicable.",
     "Audible speaker output is not observable in headless Chromium; the real sound manager, decoded cues, mute and volume state were measured.",
-    "An embedded external game page logged 1 console message(s), recorded apart from this console's own page errors: console: Permissions policy violation: unload is not allowed in this document. (https://chromedino.com/js/jquery.min.js)"
+    "A claimed playable game paused its input/picture but the cross-origin frame could not be proven fully frozen; measured pauseChangedShare is in gameExecutions.",
+    "A claimed playable game failed real execution (frame load, rendered picture or input change); see its gameExecutions entry.",
+    "An embedded external game page logged 98 console message(s), recorded apart from this console's own page errors: console: Permissions policy violation: unload is not allowed in this document. (https://chromedino.com/js/jquery.min.js) | console: SYNC.JS: There was a problem while setting up the TCF IFRAME LOCATOR API: SecurityError: Failed to read a named property '__tcfapiLocator' from 'Window': Blocked a frame with origin \"https://redcoats.io\" from accessing a cross-origin frame. (https://tags.crwdcntrl.net/lt/c/16589/sync.min.js) | console: SYNC.JS: There was a problem while setting up the TCF IFRAME LOCATOR API: SecurityError: Failed to read a named property '__tcfapiLocator' from 'Window': Blocked a frame with origin \"https://redcoats.io\" from accessing a cross-origin frame. (https://tags.crwdcntrl.net/lt/c/16576/sync.min.js) | console: Access to XMLHttpRequest at 'https://id.hadronid.net/v1/hadron.json?_it=amazon&partner_id=403&sync=0&domain=redcoats.io&url=https://redcoats.io/app/&v=06' from origin 'https://redcoats.io' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://redcoats.io/app/) | console: Failed to load resource: net::ERR_FAILED (https://id.hadronid.net/v1/hadron.json?_it=amazon&partner_id=403&sync=0&domain=redcoats.io&url=https://redcoats.io/app/&v=06) | console: Failed to load resource: the server responded with a status of 404 () (https://sandstorm.ink/sdk/v1.js) | console: Permissions policy violation: hid is not allowed in this document. (https://gh3.thediaryofchris.net/index.html) | console: Permissions policy violation: hid is not allowed in this document. (https://gh3.thediaryofchris.net/index.html) | console: %c%d font-size:0;color:transparent NaN (https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/rs2yj/0x4AAAAAAFVyl_iETlkZaJBs/auto/fbE/new/normal?lang=auto) | console: %c%d font-size:0;color:transparent NaN (https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/rs2yj/0x4AAAAAAFVyl_iETlkZaJBs/auto/fbE/new/normal?lang=auto) | console: %c%o font-size:0;color:transparent {} (https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/rs2yj/0x4AAAAAAFVyl_iETlkZaJBs/auto/fbE/new/normal?lang=auto) | console: %c%o font-size:0;color:transparent {} (https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/rs2yj/0x4AAAAAAFVyl_iETlkZaJBs/auto/fbE/new/normal?lang=auto) | console: Framing 'https://id.sojo.gg/' violates the following Content Security Policy directive: \"frame-ancestors https://tweetcraft.jai.vin https://minecraft-jai-vin-staging.sojodex.workers.dev https://x.com https://twitter.com https://sojo.gg\". The request has been blocked.\n | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2117223100077232129%2FNK8C1Tin_400x400.png) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1899816696551981056%2F7upLAhmh_normal.jpg) | console: Failed to load resource: the server responded with a status of 413 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1552441101050675201%2F4gccNvTs_400x400.png) | console: Failed to load resource: the server responded with a status of 413 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1865889895555747840%2FPhcDDb1X_400x400.png) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2103599015057408000%2FMIhylhz7_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2092117035744366593%2FJGFjwXdI_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2106867639788175362%2F7a2R5qo7_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2100891231953817600%2F_qvBolNo_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2061402645185839104%2Fyc68SLHl_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2103599015057408000%2FMIhylhz7_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2106867639788175362%2F7a2R5qo7_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2061402645185839104%2Fyc68SLHl_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2092117035744366593%2FJGFjwXdI_normal.jpg) | console: Failed to load resource: the server responded with a status of 413 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1865889895555747840%2FPhcDDb1X_400x400.png) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2100891231953817600%2F_qvBolNo_normal.jpg) | console: Failed to load resource: the server responded with a status of 413 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1552441101050675201%2F4gccNvTs_400x400.png) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2117223100077232129%2FNK8C1Tin_400x400.png) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1899816696551981056%2F7upLAhmh_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2117223100077232129%2FNK8C1Tin_400x400.png) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2061402645185839104%2Fyc68SLHl_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2092117035744366593%2FJGFjwXdI_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2106867639788175362%2F7a2R5qo7_normal.jpg) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2103599015057408000%2FMIhylhz7_normal.jpg) | console: Failed to load resource: the server responded with a status of 413 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1865889895555747840%2FPhcDDb1X_400x400.png) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F2100891231953817600%2F_qvBolNo_normal.jpg) | console: Failed to load resource: the server responded with a status of 413 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1552441101050675201%2F4gccNvTs_400x400.png) | console: Failed to load resource: the server responded with a status of 502 () (https://tweetcraft.jai.vin/api/pfp?u=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1899816696551981056%2F7upLAhmh_normal.jpg) | console: Failed to load resource: the server responded with a status of 404 () (https://skate.aaddpp.lol/settings/gameplay.json) | console: Failed to load resource: the server responded with a status of 404 () (https://skate.aaddpp.lol/settings/player.json) | console: SecurityError: Failed to set a named property '__hcrLoaderAssets' on 'Window': Blocked a frame with origin \"https://wasm.rip\" from accessing a cross-origin frame. (https://wasm.rip/files/hcr/index.html) | console: Permissions policy violation: accelerometer is not allowed in this document. (blob:https://naotomori1.github.io/3754d3e9-b139-49f4-9588-c106d0f35a0d) | console: Permissions policy violation: accelerometer is not allowed in this document. (blob:https://naotomori1.github.io/3754d3e9-b139-49f4-9588-c106d0f35a0d) | console: Looks like you are rendering without using requestAnimationFrame for the main loop. You should use 0 for the frame rate in emscripten_set_main_loop in order to use requestAnimationFrame, as that can greatly improve your frame rates! (https://cdn.jsdelivr.net/gh/naotomori1/angrybirds2@main/Build/UnityLoader.js) | console: Permissions policy violation: accelerometer is not allowed in this document. (https://sandspiel.club/86.f9e2667f2667a099e149.js) | console: Permissions policy violation: accelerometer is not allowed in this document. (https://sandspiel.club/728.9f96bdc52b5e36a5d122.js) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://tekken6.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://tekken6.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://tekken6.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://tekken6.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Failed to load resource: the server responded with a status of 404 () (https://tekken6.gamingretro.online/site/bg.jpg) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://wwe2k14.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://wwe2k14.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://wwe2k14.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://wwe2k14.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Failed to load resource: the server responded with a status of 404 () (https://wwe2k14.gamingretro.online/site/bg.jpg) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://f12012.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://f12012.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://f12012.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://f12012.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Failed to load resource: the server responded with a status of 404 () (https://f12012.gamingretro.online/site/bg.jpg) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://forzahorizon2.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://forzahorizon2.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://forzahorizon2.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://forzahorizon2.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Failed to load resource: the server responded with a status of 404 () (https://forzahorizon2.gamingretro.online/site/bg.jpg) | console: [settings] SWOS.ini: ./SWOS.ini (not found, using defaults) (https://openswos.net/game/) | console: [gameplay] AMIGA (the shipped default) (https://openswos.net/game/) | console: [gameplay] contested ball: each side rated by the man at the ball ([tweaks] contest_own_ratings; offline matches only) (https://openswos.net/game/) | console: [gameplay] fire-hold lockout: off — fixed (an opponent's tackle no longer kills your shot charge) (https://openswos.net/game/) | console: emscripten_set_main_loop_timing: Cannot set timing mode for main loop since a main loop does not exist! Call emscripten_set_main_loop first to set one up. (https://openswos.net/game/) | pageerror: register_plugin is not defined (https://krishnassh.github.io/DrDriving-PC/mq_js_bundle.js:3:15606) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://midnightclub.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://midnightclub.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://midnightclub.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://midnightclub.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Failed to load resource: the server responded with a status of 404 () (https://midnightclub.gamingretro.online/site/bg.jpg) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifa15.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifa15.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifa15.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifa15.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifastreet2012.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifastreet2012.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifastreet2012.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifastreet2012.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifa14wc.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifa14wc.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifa14wc.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifa14wc.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"default-src 'none'\". Note that 'script-src-elem' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked. (https://bigpicture.playtab.fun/ps2/R_MELEE?cadre=1) | console: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"default-src 'none'\". Note that 'script-src-elem' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked. (https://bigpicture.playtab.fun/ps2/R_SM3?cadre=1) | console: Failed to load resource: the server responded with a status of 404 () (https://abacus.jasoncameron.dev/get/ghostgames-gfz/on-29967203) | console: Failed to load resource: the server responded with a status of 403 () (chrome-error://chromewebdata/) | console: Refused to display 'https://play.samp.directory/' in a frame because it set 'X-Frame-Options' to 'sameorigin'. (chrome-error://chromewebdata/) | console: Framing 'https://play.gamesportedtobrowser.com/' violates the following Content Security Policy directive: \"frame-ancestors https://inxanitylabs.com https://www.inxanitylabs.com https://*.meandrey44.workers.dev\". The request has been blocked.\n | pageerror: Cannot assign to read only property 'getGamepads' of object '#<Navigator>' (https://linksarena.pages.dev/arena-ui.js?v=870be3451234:641:23)",
+    "An embedded external game page logged 74 console message(s), recorded apart from this console's own page errors: console: Permissions policy violation: unload is not allowed in this document. (https://chromedino.com/js/jquery.min.js) | console: SYNC.JS: There was a problem while setting up the TCF IFRAME LOCATOR API: SecurityError: Failed to read a named property '__tcfapiLocator' from 'Window': Blocked a frame with origin \"https://redcoats.io\" from accessing a cross-origin frame. (https://tags.crwdcntrl.net/lt/c/16589/sync.min.js) | console: SYNC.JS: There was a problem while setting up the TCF IFRAME LOCATOR API: SecurityError: Failed to read a named property '__tcfapiLocator' from 'Window': Blocked a frame with origin \"https://redcoats.io\" from accessing a cross-origin frame. (https://tags.crwdcntrl.net/lt/c/16576/sync.min.js) | console: Access to XMLHttpRequest at 'https://id.hadronid.net/v1/hadron.json?_it=amazon&partner_id=403&sync=0&domain=redcoats.io&url=https://redcoats.io/app/&v=06' from origin 'https://redcoats.io' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://redcoats.io/app/) | console: Failed to load resource: net::ERR_FAILED (https://id.hadronid.net/v1/hadron.json?_it=amazon&partner_id=403&sync=0&domain=redcoats.io&url=https://redcoats.io/app/&v=06) | console: Failed to load resource: the server responded with a status of 400 () (https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-6115441201186904&output=html&h=250&slotname=0000000003&adk=2333807328&adf=3206556955&pi=t.ma~as.0000000003&abgtt=6&w=300&lmt=1797860397&format=300x250&url=https%3A%2F%2Fsandstorm.ink%2Fplay.html&uach=WyJMaW51eCIsIiIsIng4NiIsIiIsIjE2MS4wLjgyMTkuNCIsbnVsbCwwLG51bGwsIjY0IixbWyJIZWFkbGVzc0Nocm9tZSIsIjE2MS4wLjgyMTkuNCJdLFsiQ2hyb21pdW0iLCIxNjEuMC44MjE5LjQiXSxbIk5vdDtBPUJyYW5kIiwiMjQuMC4wLjAiXV0sMF0.&dt=1798033414471&bpp=3&bdt=151&idt=3&shv=r20261217&mjsv=m202612100101&ptt=9&saldr=aa&cookie_enabled=1&eoidce=1&prev_fmts=0x0&nras=1&correlator=3502379592185&frm=6&ife=1&pv=1&nhd=1&u_tz=0&u_his=5&u_h=844&u_w=390&u_ah=844&u_aw=390&u_cd=24&u_sd=1&dmc=16&adx=-12245933&ady=-12245933&biw=-12245933&bih=-12245933&isw=366&ish=725&ifk=1674123841&scr_x=-12245933&scr_y=-12245933&eid=95413381%2C95414176%2C95414188%2C95412079&oid=2&pvsid=1671905528101191&tmod=1172557585&uas=0&nvt=1&xatf=1&top=http%3A%2F%2F127.0.0.1%3A4199&brdim=0%2C0%2C0%2C0%2C390%2C0%2C390%2C844%2C366%2C725&vis=1&rsz=%7Cm%7CfoeE%7C&abl=NF&pfx=0&fu=0&bc=31&bz=1&ifi=2&uci=2.g2r6buj3b6yj&fsb=1&dtd=16) | console: Failed to load resource: the server responded with a status of 404 () (https://sandstorm.ink/sdk/v1.js) | console: Permissions policy violation: hid is not allowed in this document. (https://gh3.thediaryofchris.net/index.html) | console: Permissions policy violation: hid is not allowed in this document. (https://gh3.thediaryofchris.net/index.html) | console: %c%d font-size:0;color:transparent NaN (https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/anskq/0x4AAAAAAFVyl_iETlkZaJBs/auto/fbE/new/normal?lang=auto) | console: %c%d font-size:0;color:transparent NaN (https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/anskq/0x4AAAAAAFVyl_iETlkZaJBs/auto/fbE/new/normal?lang=auto) | console: %c%o font-size:0;color:transparent {} (https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/anskq/0x4AAAAAAFVyl_iETlkZaJBs/auto/fbE/new/normal?lang=auto) | console: %c%o font-size:0;color:transparent {} (https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/anskq/0x4AAAAAAFVyl_iETlkZaJBs/auto/fbE/new/normal?lang=auto) | console: Framing 'https://id.sojo.gg/' violates the following Content Security Policy directive: \"frame-ancestors https://tweetcraft.jai.vin https://minecraft-jai-vin-staging.sojodex.workers.dev https://x.com https://twitter.com https://sojo.gg\". The request has been blocked.\n | console: Failed to load resource: the server responded with a status of 404 () (https://skate.aaddpp.lol/settings/gameplay.json) | console: Failed to load resource: the server responded with a status of 404 () (https://skate.aaddpp.lol/settings/player.json) | console: SecurityError: Failed to set a named property '__hcrLoaderAssets' on 'Window': Blocked a frame with origin \"https://wasm.rip\" from accessing a cross-origin frame. (https://wasm.rip/files/hcr/index.html) | console: Permissions policy violation: accelerometer is not allowed in this document. (blob:https://naotomori1.github.io/75aa362b-598e-495d-b75c-7452b3f6e8f0) | console: Permissions policy violation: accelerometer is not allowed in this document. (blob:https://naotomori1.github.io/75aa362b-598e-495d-b75c-7452b3f6e8f0) | console: Looks like you are rendering without using requestAnimationFrame for the main loop. You should use 0 for the frame rate in emscripten_set_main_loop in order to use requestAnimationFrame, as that can greatly improve your frame rates! (https://cdn.jsdelivr.net/gh/naotomori1/angrybirds2@main/Build/UnityLoader.js) | console: Framing 'https://play.gamesportedtobrowser.com/' violates the following Content Security Policy directive: \"frame-ancestors https://inxanitylabs.com https://www.inxanitylabs.com https://*.meandrey44.workers.dev\". The request has been blocked.\n | console: Permissions policy violation: accelerometer is not allowed in this document. (https://sandspiel.club/86.f9e2667f2667a099e149.js) | console: Permissions policy violation: accelerometer is not allowed in this document. (https://sandspiel.club/728.9f96bdc52b5e36a5d122.js) | console: Error importing `index.js`: Vl (https://sandspiel.club/728.9f96bdc52b5e36a5d122.js) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://tekken6.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://tekken6.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Failed to load resource: the server responded with a status of 404 () (https://tekken6.gamingretro.online/site/bg.jpg) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://tekken6.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://tekken6.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://wwe2k14.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://wwe2k14.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://wwe2k14.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://wwe2k14.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Failed to load resource: the server responded with a status of 404 () (https://wwe2k14.gamingretro.online/site/bg.jpg) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://f12012.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://f12012.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://f12012.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://f12012.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Failed to load resource: the server responded with a status of 404 () (https://f12012.gamingretro.online/site/bg.jpg) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://forzahorizon2.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://forzahorizon2.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://forzahorizon2.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://forzahorizon2.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Failed to load resource: the server responded with a status of 404 () (https://forzahorizon2.gamingretro.online/site/bg.jpg) | console: [settings] SWOS.ini: ./SWOS.ini (not found, using defaults) (https://openswos.net/game/) | console: [gameplay] AMIGA (the shipped default) (https://openswos.net/game/) | console: [gameplay] contested ball: each side rated by the man at the ball ([tweaks] contest_own_ratings; offline matches only) (https://openswos.net/game/) | console: [gameplay] fire-hold lockout: off — fixed (an opponent's tackle no longer kills your shot charge) (https://openswos.net/game/) | console: emscripten_set_main_loop_timing: Cannot set timing mode for main loop since a main loop does not exist! Call emscripten_set_main_loop first to set one up. (https://openswos.net/game/) | pageerror: register_plugin is not defined (https://krishnassh.github.io/DrDriving-PC/mq_js_bundle.js:3:15606) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://midnightclub.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://midnightclub.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://midnightclub.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://midnightclub.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Failed to load resource: the server responded with a status of 404 () (https://midnightclub.gamingretro.online/site/bg.jpg) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifa15.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifa15.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifa15.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifa15.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifastreet2012.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifastreet2012.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifastreet2012.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifastreet2012.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifa14wc.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifa14wc.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Access to fetch at 'https://ukankingwithea.com/' from origin 'https://fifa14wc.gamingretro.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. (https://fifa14wc.gamingretro.online/) | console: Failed to load resource: net::ERR_FAILED (https://ukankingwithea.com/) | console: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"default-src 'none'\". Note that 'script-src-elem' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked. (https://bigpicture.playtab.fun/ps2/R_MELEE?cadre=1) | console: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"default-src 'none'\". Note that 'script-src-elem' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked. (https://bigpicture.playtab.fun/ps2/R_SM3?cadre=1) | console: Failed to load resource: the server responded with a status of 404 () (https://abacus.jasoncameron.dev/get/ghostgames-gfz/d-crash-team-racing) | console: Failed to load resource: the server responded with a status of 403 () (chrome-error://chromewebdata/) | console: Refused to display 'https://play.samp.directory/' in a frame because it set 'X-Frame-Options' to 'sameorigin'. (chrome-error://chromewebdata/) | console: Framing 'https://play.gamesportedtobrowser.com/' violates the following Content Security Policy directive: \"frame-ancestors https://inxanitylabs.com https://www.inxanitylabs.com https://*.meandrey44.workers.dev\". The request has been blocked.\n | pageerror: Cannot assign to read only property 'getGamepads' of object '#<Navigator>' (https://linksarena.pages.dev/arena-ui.js?v=870be3451234:641:23)",
+    "Pause is measured on the frame comparison for the real cross-origin game; see pause_resume and each game runs."
   ],
   "ci_jobs": [
     {
-      "id": 156669530907,
+      "id": 158638304646,
       "name": "Phase 7 evidence and job links",
       "status": "in_progress",
       "conclusion": "",
-      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156669530907",
-      "started_at": "2026-12-21T09:26:53Z",
+      "html_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51337820686/job/158638304646",
+      "started_at": "2026-12-23T13:52:17Z",
       "completed_at": ""
     }
   ],

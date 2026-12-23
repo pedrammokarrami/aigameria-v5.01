@@ -1,6 +1,6 @@
 # Sega 32X — Phase 7 real console validation
 
-Generated: 2026-12-21T09:27:12.919Z · Commit: `2c641cd52df543e59806cb909587a267376d3914` · Run: 50768794062 · Console status: **PASS**
+Generated: 2026-12-23T13:53:26.127Z · Commit: `c1a50014ba4e07a0009f402f0e61ba945412b10f` · Run: 51337820686 · Console status: **PASS**
 
 Scope: this report is written from the real browser run of this branch. The Phase 6 screenshots, reports and stored references were preserved; no visual redesign was made in this pass.
 
@@ -42,7 +42,7 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 - Status: **PASS**
 - Checks: `{"console_home_mounted":true,"honest_expected_text":true,"archive_counts_match":true,"real_metadata_shown":true,"store_opens":true,"store_has_content":true,"store_closes":true,"search_opens":true,"search_input":true,"search_closes":true,"sound_manager_ready":true,"sound_cues_played":true,"back_returns_to_wall":true,"no_page_errors":true}`
-- Archive and console game counts: {"platforms":38,"games":48,"webPorts":52,"consoleGames":0,"archiveError":"","storeError":""}
+- Archive and console game counts: {"platforms":40,"games":332,"webPorts":466,"consoleGames":0,"archiveError":"","storeError":""}
 - Store measurement: {"opened":true,"content":true,"closed":true,"note":"SEGA\nLEGACY CATALOG\n\n✕\n\nCATALOG EMPTY\n\nNO SEGA 32X GAMES ARE ON THE AIGAMERIA SERVER YET"}
 - Search measurement: {"opened":true,"input":true,"closed":true,"note":""}
 - Sound measurement: {"present":true,"ready":true,"unlocked":true,"events":10,"consoles":53,"playing":1,"recent":19,"error":""}
@@ -51,7 +51,7 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 - Status: **PASS**
 - Checks: `{"console_home_mounted":true,"honest_expected_text":true,"archive_counts_match":true,"real_metadata_shown":true,"store_opens":true,"store_has_content":true,"store_closes":true,"search_opens":true,"search_input":true,"search_closes":true,"sound_manager_ready":true,"sound_cues_played":true,"back_returns_to_wall":true,"no_page_errors":true}`
-- Archive and console game counts: {"platforms":38,"games":48,"webPorts":52,"consoleGames":0,"archiveError":"","storeError":""}
+- Archive and console game counts: {"platforms":40,"games":332,"webPorts":466,"consoleGames":0,"archiveError":"","storeError":""}
 - Store measurement: {"opened":true,"content":true,"closed":true,"note":"SEGA\nLEGACY CATALOG\n\n✕\n\nCATALOG EMPTY\n\nNO SEGA 32X GAMES ARE ON THE AIGAMERIA SERVER YET"}
 - Search measurement: {"opened":true,"input":true,"closed":true,"note":""}
 - Sound measurement: {"present":true,"ready":true,"unlocked":true,"events":10,"consoles":53,"playing":1,"recent":20,"error":""}
@@ -64,8 +64,8 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 ## CI
 
-- [Phase 6 regression (sega32x)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156666041857) — job id **156666041857** · completed / success · commit `2c641cd52df543e59806cb909587a267376d3914`
-- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/50768794062/job/156669530907) — job id **156669530907** · in_progress / pending · commit `2c641cd52df543e59806cb909587a267376d3914`
+- [Phase 6 regression (sega32x)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51337820686/job/158601163179) — job id **158601163179** · completed / success · commit `c1a50014ba4e07a0009f402f0e61ba945412b10f`
+- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51337820686/job/158638304646) — job id **158638304646** · in_progress / pending · commit `c1a50014ba4e07a0009f402f0e61ba945412b10f`
 
 ## Evidence files
 
