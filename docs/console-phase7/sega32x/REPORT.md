@@ -1,6 +1,6 @@
 # Sega 32X — Phase 7 real console validation
 
-Generated: 2026-12-22T19:23:08.396Z · Commit: `079414319caa3b4c68796250ae76c89134a78c28` · Run: 51132090999 · Console status: **PASS**
+Generated: 2026-12-23T13:53:26.127Z · Commit: `c1a50014ba4e07a0009f402f0e61ba945412b10f` · Run: 51337820686 · Console status: **PASS**
 
 Scope: this report is written from the real browser run of this branch. The Phase 6 screenshots, reports and stored references were preserved; no visual redesign was made in this pass.
 
@@ -64,8 +64,8 @@ No game is claimed playable in AIGAMERIA for this console. The archive games on 
 
 ## CI
 
-- [Phase 6 regression (sega32x)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51132090999/job/157905218232) — job id **157905218232** · completed / success · commit `079414319caa3b4c68796250ae76c89134a78c28`
-- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51132090999/job/157960582976) — job id **157960582976** · in_progress / pending · commit `079414319caa3b4c68796250ae76c89134a78c28`
+- [Phase 6 regression (sega32x)](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51337820686/job/158601163179) — job id **158601163179** · completed / success · commit `c1a50014ba4e07a0009f402f0e61ba945412b10f`
+- [Phase 7 evidence and job links](https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51337820686/job/158638304646) — job id **158638304646** · in_progress / pending · commit `c1a50014ba4e07a0009f402f0e61ba945412b10f`
 
 ## Evidence files
 
