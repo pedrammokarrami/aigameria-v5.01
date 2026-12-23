@@ -13,8 +13,15 @@ on:
     branches:
       - 'feat/phase8-universal-playability'
       - 'feat/phase8-universal-runtime'
+      - 'strategy/runtime-selection-catalog'
     paths:
       - 'apps/web/runtime-bridge/**'
+      - 'apps/web/game-library/**'
+      - 'apps/web/game-player/**'
+      - 'apps/web/console-store/**'
+      - 'apps/web/console-themes/**'
+      - 'apps/web/console-os/**'
+      - 'apps/web/console-tv.html'
       - 'apps/web/universal-runtime.html'
       - 'tests/phase8/**'
       - 'scripts/phase8-integrity.mjs'
@@ -55,6 +62,12 @@ jobs:
           done
           node --check tests/phase8/candidates.cjs
           node --check tests/phase8/runtime-audit.cjs
+          for file in apps/web/game-library/runtime-selection.js apps/web/game-library/play-status.js apps/web/game-player/runtime.js apps/web/console-themes/console-kit.js apps/web/console-store/console-store.js apps/web/console-store/playstation-store.js apps/web/console-store/xbox-store.js apps/web/console-store/nintendo-eshop.js apps/web/console-store/steam-store.js apps/web/console-store/sega-legacy.js; do
+            copy=$(mktemp --suffix=.mjs)
+            cp "$file" "$copy"
+            node --check "$copy"
+            rm -f "$copy"
+          done
           node --check scripts/phase8-integrity.mjs
           node --check scripts/phase8-report.mjs
           test -f apps/web/universal-runtime.html
@@ -64,7 +77,9 @@ jobs:
       - name: Pin the served manifest digests for this run
         run: node scripts/phase8-integrity.mjs --write
       - name: Phase 8 registry, capability and input unit checks
-        run: node --test tests/phase8/unit.test.mjs
+        run: |
+          node --test tests/phase8/unit.test.mjs
+          node --test tests/phase8/runtime-selection.test.mjs
       - name: Existing Phase 7 catalog and console unit regression
         run: |
           set -euo pipefail

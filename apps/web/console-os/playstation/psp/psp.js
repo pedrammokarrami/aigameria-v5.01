@@ -10,7 +10,7 @@ import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
-import { playLabelFor, statusTextFor, requirementTextFor, notesTextFor } from '../../../game-library/play-status.js';
+import { playLabelFor, playDisabledFor, statusTextFor, requirementTextFor, notesTextFor } from '../../../game-library/play-status.js';
 
 const ICONS = {
   settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>',
@@ -235,14 +235,19 @@ export function mountPsp({ root, entry, games, onLaunch, onExit }) {
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     const playButton = el.details.querySelector('[data-act="play"]');
-    if (playButton) playButton.textContent = playLabelFor(game);
+    if (playButton) {
+      playButton.textContent = playLabelFor(game);
+      const off = playDisabledFor(game);
+      playButton.disabled = off;
+      playButton.setAttribute('aria-disabled', off ? 'true' : 'false');
+    }
     el.details.hidden = false;
   }
 
   function startLaunch() {
     if (state.launching) return;
     const game = detailsGame || (CATEGORIES[state.cat].games ? games[state.item] : null);
-    if (!game) return;
+    if (!game || playDisabledFor(game)) return;
     launchGame = game;
     state.overlay = 'launch';
     state.launching = true;

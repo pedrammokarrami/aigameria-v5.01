@@ -9,6 +9,7 @@ import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
+import { playLabelFor, playDisabledFor } from '../../../game-library/play-status.js';
 
 const POWER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 3 V11"/><path d="M6.2 7.4 A8 8 0 1 0 17.8 7.4"/></svg>';
 
@@ -123,6 +124,13 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
     const next = Math.max(0, Math.min(games.length - 1, index));
     state.index = next;
     const game = games[next];
+    const homePlay = root.querySelector('.ps4-info-actions [data-act="play"]');
+    if (homePlay) {
+      const off = playDisabledFor(game);
+      homePlay.disabled = off;
+      homePlay.setAttribute('aria-disabled', off ? 'true' : 'false');
+      homePlay.textContent = playLabelFor(game);
+    }
     root.querySelectorAll('.ps4-tile').forEach((tile, position) => {
       const on = position === next;
       tile.classList.toggle('is-selected', on);
@@ -160,13 +168,20 @@ export function mountPs4({ root, entry, games, onLaunch, onExit }) {
     ]
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
+    const playButton = el.details.querySelector('[data-act="play"]');
+    if (playButton) {
+      playButton.textContent = playLabelFor(game);
+      const off = playDisabledFor(game);
+      playButton.disabled = off;
+      playButton.setAttribute('aria-disabled', off ? 'true' : 'false');
+    }
     el.details.hidden = false;
   }
 
   function startLaunch() {
     if (state.launching) return;
     const game = detailsGame || games[state.index];
-    if (!game) return;
+    if (!game || playDisabledFor(game)) return;
     launchGame = game;
     state.overlay = 'launch';
     state.launching = true;

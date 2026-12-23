@@ -2,7 +2,7 @@
 // on the left, one wide spotlight card with a small also-featured column
 // beside it, its search field in the header and a grid of square game tiles.
 
-import { esc, playLabelFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
+import { esc, playLabelFor, playDisabledFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
 import { isFavourite, toggleFavourite } from '../game-library/favourites.js';
 
 export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
@@ -155,7 +155,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
         </div>
       </div>
       <div class="xbs-detail-actions">
-        <button class="xbs-detail-play" type="button" data-xbs-play>${esc(playLabelFor(game))}</button>
+        <button class="xbs-detail-play" type="button" data-xbs-play${playDisabledFor(game) ? ' disabled aria-disabled="true"' : ''}>${esc(playLabelFor(game))}</button>
         <button class="xbs-detail-fav${fav ? ' is-fav' : ''}" type="button" data-xbs-fav aria-pressed="${fav}">Favourite</button>
         <button class="xbs-detail-back" type="button" data-xbs-back>Back</button>
       </div>`;
@@ -238,7 +238,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
   function handleKey(event) {
     if (state.detail) {
       event.preventDefault();
-      if (event.key === 'Enter' || event.key === ' ') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      if (event.key === 'Enter' || event.key === ' ') { if (!playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); }
       else if (event.key === 'f' || event.key === 'F') toggleFav();
       return;
     }
@@ -252,7 +252,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
 
   function handlePad(name) {
     if (state.detail) {
-      if (name === 'a' || name === 'start') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      if (name === 'a' || name === 'start') { if (!playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); }
       else if (name === 'y') toggleFav();
       else if (name === 'b' || name === 'back') back();
       return;
@@ -273,7 +273,7 @@ export function createXboxStore({ root, entry, catalog, onClose, onPlay }) {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     if (target.closest('[data-xbs-close]')) { onClose(); return; }
-    if (target.closest('[data-xbs-play]')) { if (state.detail && typeof onPlay === 'function') onPlay(state.detail); return; }
+    if (target.closest('[data-xbs-play]')) { if (state.detail && !playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); return; }
     if (target.closest('[data-xbs-fav]')) { toggleFav(); return; }
     if (target.closest('[data-xbs-back]')) { back(); return; }
     const tab = target.closest('[data-xbs-cat]');

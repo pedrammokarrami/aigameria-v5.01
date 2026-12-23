@@ -2,7 +2,7 @@
 // search field in the header, a carousel of rounded featured cards, rounded
 // category chips across and a white card grid with a red selection ring.
 
-import { esc, playLabelFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
+import { esc, playLabelFor, playDisabledFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
 import { isFavourite, toggleFavourite } from '../game-library/favourites.js';
 
 export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
@@ -136,7 +136,7 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
         </div>
       </div>
       <div class="esh-detail-actions">
-        <button class="esh-detail-play" type="button" data-esh-play>${esc(playLabelFor(game))}</button>
+        <button class="esh-detail-play" type="button" data-esh-play${playDisabledFor(game) ? ' disabled aria-disabled="true"' : ''}>${esc(playLabelFor(game))}</button>
         <button class="esh-detail-fav${fav ? ' is-fav' : ''}" type="button" data-esh-fav aria-pressed="${fav}">Favourite</button>
         <button class="esh-detail-back" type="button" data-esh-back>Back</button>
       </div>`;
@@ -219,7 +219,7 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
   function handleKey(event) {
     if (state.detail) {
       event.preventDefault();
-      if (event.key === 'Enter' || event.key === ' ') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      if (event.key === 'Enter' || event.key === ' ') { if (!playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); }
       else if (event.key === 'f' || event.key === 'F') toggleFav();
       return;
     }
@@ -233,7 +233,7 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
 
   function handlePad(name) {
     if (state.detail) {
-      if (name === 'a' || name === 'start') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      if (name === 'a' || name === 'start') { if (!playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); }
       else if (name === 'y') toggleFav();
       else if (name === 'b' || name === 'back') back();
       return;
@@ -254,7 +254,7 @@ export function createNintendoEshop({ root, entry, catalog, onClose, onPlay }) {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     if (target.closest('[data-esh-close]')) { onClose(); return; }
-    if (target.closest('[data-esh-play]')) { if (state.detail && typeof onPlay === 'function') onPlay(state.detail); return; }
+    if (target.closest('[data-esh-play]')) { if (state.detail && !playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); return; }
     if (target.closest('[data-esh-fav]')) { toggleFav(); return; }
     if (target.closest('[data-esh-back]')) { back(); return; }
     const chip = target.closest('[data-esh-cat]');

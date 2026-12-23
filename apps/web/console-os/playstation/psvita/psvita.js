@@ -8,6 +8,7 @@ import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
+import { playLabelFor, playDisabledFor } from '../../../game-library/play-status.js';
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]);
@@ -127,13 +128,20 @@ export function mountPsvita({ root, entry, games, onLaunch, onExit }) {
     ]
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
+    const playButton = el.details.querySelector('[data-act="play"]');
+    if (playButton) {
+      playButton.textContent = playLabelFor(game);
+      const off = playDisabledFor(game);
+      playButton.disabled = off;
+      playButton.setAttribute('aria-disabled', off ? 'true' : 'false');
+    }
     el.details.hidden = false;
   }
 
   function startLaunch() {
     if (state.launching) return;
     const game = detailsGame || games[state.index];
-    if (!game) return;
+    if (!game || playDisabledFor(game)) return;
     launchGame = game;
     state.overlay = 'launch';
     state.launching = true;

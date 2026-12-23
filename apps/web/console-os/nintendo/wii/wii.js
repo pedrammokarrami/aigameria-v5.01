@@ -9,7 +9,7 @@ import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
-import { playLabelFor, statusTextFor, requirementTextFor, notesTextFor } from '../../../game-library/play-status.js';
+import { playLabelFor, playDisabledFor, statusTextFor, requirementTextFor, notesTextFor } from '../../../game-library/play-status.js';
 import { esc, wiiMarkup } from './wii-markup.js';
 
 const TILE_COUNT = 12;
@@ -169,7 +169,12 @@ export function mountWii({ root, entry, games, onLaunch, onExit }) {
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     const playButton = el.details.querySelector('[data-act="start"]');
-    if (playButton) playButton.textContent = playLabelFor(game);
+    if (playButton) {
+      playButton.textContent = playLabelFor(game);
+      const off = playDisabledFor(game);
+      playButton.disabled = off;
+      playButton.setAttribute('aria-disabled', off ? 'true' : 'false');
+    }
     el.details.hidden = false;
   }
 
@@ -191,7 +196,7 @@ export function mountWii({ root, entry, games, onLaunch, onExit }) {
   function startLaunch() {
     if (state.launching) return;
     const game = detailsGame || (slots[state.focus] && slots[state.focus].game);
-    if (!game) return;
+    if (!game || playDisabledFor(game)) return;
     launchGame = game;
     state.overlay = 'launch';
     state.launching = true;

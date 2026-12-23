@@ -2,7 +2,7 @@
 // row of marquee cards with a double border, boxed category tabs across
 // and a grid of chunky cartridge tiles.
 
-import { esc, playLabelFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
+import { esc, playLabelFor, playDisabledFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
 import { isFavourite, toggleFavourite } from '../game-library/favourites.js';
 
 export function createSegaLegacy({ root, entry, catalog, brandTitle, onClose, onPlay }) {
@@ -142,7 +142,7 @@ export function createSegaLegacy({ root, entry, catalog, brandTitle, onClose, on
         </div>
       </div>
       <div class="slc-detail-actions">
-        <button class="slc-detail-play" type="button" data-slc-play>${esc(playLabelFor(game, true))}</button>
+        <button class="slc-detail-play" type="button" data-slc-play${playDisabledFor(game) ? ' disabled aria-disabled="true"' : ''}>${esc(playLabelFor(game, true))}</button>
         <button class="slc-detail-fav${fav ? ' is-fav' : ''}" type="button" data-slc-fav aria-pressed="${fav}">FAVOURITE</button>
         <button class="slc-detail-back" type="button" data-slc-back>BACK</button>
       </div>`;
@@ -225,7 +225,7 @@ export function createSegaLegacy({ root, entry, catalog, brandTitle, onClose, on
   function handleKey(event) {
     if (state.detail) {
       event.preventDefault();
-      if (event.key === 'Enter' || event.key === ' ') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      if (event.key === 'Enter' || event.key === ' ') { if (!playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); }
       else if (event.key === 'f' || event.key === 'F') toggleFav();
       return;
     }
@@ -239,7 +239,7 @@ export function createSegaLegacy({ root, entry, catalog, brandTitle, onClose, on
 
   function handlePad(name) {
     if (state.detail) {
-      if (name === 'a' || name === 'start') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      if (name === 'a' || name === 'start') { if (!playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); }
       else if (name === 'y') toggleFav();
       else if (name === 'b' || name === 'back') back();
       return;
@@ -260,7 +260,7 @@ export function createSegaLegacy({ root, entry, catalog, brandTitle, onClose, on
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     if (target.closest('[data-slc-close]')) { onClose(); return; }
-    if (target.closest('[data-slc-play]')) { if (state.detail && typeof onPlay === 'function') onPlay(state.detail); return; }
+    if (target.closest('[data-slc-play]')) { if (state.detail && !playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); return; }
     if (target.closest('[data-slc-fav]')) { toggleFav(); return; }
     if (target.closest('[data-slc-back]')) { back(); return; }
     const tab = target.closest('[data-slc-cat]');

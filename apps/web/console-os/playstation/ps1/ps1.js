@@ -9,7 +9,7 @@ import { createGallery } from '../../../console-themes/console-gallery.js';
 import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
-import { playLabelFor, statusTextFor, requirementTextFor, notesTextFor } from '../../../game-library/play-status.js';
+import { playLabelFor, playDisabledFor, statusTextFor, requirementTextFor, notesTextFor } from '../../../game-library/play-status.js';
 
 const SAVES = ['Turbo Circuit \u2014 1 block', 'Lunar Keep \u2014 2 blocks', 'Castle Mist \u2014 1 block'];
 
@@ -174,14 +174,19 @@ export function mountPs1({ root, entry, games, onLaunch, onExit }) {
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     const playButton = el.details.querySelector('[data-act="play"]');
-    if (playButton) playButton.textContent = playLabelFor(game);
+    if (playButton) {
+      playButton.textContent = playLabelFor(game);
+      const off = playDisabledFor(game);
+      playButton.disabled = off;
+      playButton.setAttribute('aria-disabled', off ? 'true' : 'false');
+    }
     el.details.hidden = false;
   }
 
   function startLaunch() {
     if (state.launching) return;
     const game = detailsGame || games[state.game];
-    if (!game) return;
+    if (!game || playDisabledFor(game)) return;
     launchGame = game;
     state.overlay = 'launch';
     state.launching = true;

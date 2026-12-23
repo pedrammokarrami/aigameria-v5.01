@@ -2,7 +2,7 @@
 // when active, a wide spotlight banner with a side column of small featured
 // rows, a dark search field in the header and dense three-column tiles.
 
-import { esc, playLabelFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
+import { esc, playLabelFor, playDisabledFor, statusTextFor, requirementTextFor } from '../console-themes/console-kit.js';
 import { isFavourite, toggleFavourite } from '../game-library/favourites.js';
 
 export function createSteamStore({ root, entry, catalog, onClose, onPlay }) {
@@ -154,7 +154,7 @@ export function createSteamStore({ root, entry, catalog, onClose, onPlay }) {
         </div>
       </div>
       <div class="sts-detail-actions">
-        <button class="sts-detail-play" type="button" data-sts-play>${esc(playLabelFor(game))}</button>
+        <button class="sts-detail-play" type="button" data-sts-play${playDisabledFor(game) ? ' disabled aria-disabled="true"' : ''}>${esc(playLabelFor(game))}</button>
         <button class="sts-detail-fav${fav ? ' is-fav' : ''}" type="button" data-sts-fav aria-pressed="${fav}">Favourite</button>
         <button class="sts-detail-back" type="button" data-sts-back>Back</button>
       </div>`;
@@ -237,7 +237,7 @@ export function createSteamStore({ root, entry, catalog, onClose, onPlay }) {
   function handleKey(event) {
     if (state.detail) {
       event.preventDefault();
-      if (event.key === 'Enter' || event.key === ' ') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      if (event.key === 'Enter' || event.key === ' ') { if (!playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); }
       else if (event.key === 'f' || event.key === 'F') toggleFav();
       return;
     }
@@ -251,7 +251,7 @@ export function createSteamStore({ root, entry, catalog, onClose, onPlay }) {
 
   function handlePad(name) {
     if (state.detail) {
-      if (name === 'a' || name === 'start') { if (typeof onPlay === 'function') onPlay(state.detail); }
+      if (name === 'a' || name === 'start') { if (!playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); }
       else if (name === 'y') toggleFav();
       else if (name === 'b' || name === 'back') back();
       return;
@@ -272,7 +272,7 @@ export function createSteamStore({ root, entry, catalog, onClose, onPlay }) {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     if (target.closest('[data-sts-close]')) { onClose(); return; }
-    if (target.closest('[data-sts-play]')) { if (state.detail && typeof onPlay === 'function') onPlay(state.detail); return; }
+    if (target.closest('[data-sts-play]')) { if (state.detail && !playDisabledFor(state.detail) && typeof onPlay === 'function') onPlay(state.detail); return; }
     if (target.closest('[data-sts-fav]')) { toggleFav(); return; }
     if (target.closest('[data-sts-back]')) { back(); return; }
     const tab = target.closest('[data-sts-cat]');

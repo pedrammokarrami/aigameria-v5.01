@@ -16,7 +16,10 @@
 // itself recorded for that web port, and only when the inner-runtime probe
 // verified that it really plays inside a frame of AIGAMERIA.
 
+import runtimesBody from '../runtime-bridge/runtimes.json' with { type: 'json' };
+
 import { innerStatus } from '../game-library/inner-verified.js';
+import { selectRuntime } from '../game-library/runtime-selection.js';
 
 const PLAYABLE = ['PLAYABLE', 'PARTIALLY_PLAYABLE'];const EMULATOR_TECH = /WebAssembly|Emscripten/i;
 const EMULATOR_ENGINE = /emulator|js-dos|dosbox|mame|recomp/i;
@@ -60,8 +63,15 @@ export function gameRuntime(game) {
   const info = classifyPort(port);
   const launchUrl = String((game && game.launchUrl) || (port && (port.launchUrl || port.launch_url)) || '').trim();
   const inner = innerStatus(game && game.id, launchUrl);
-  if (inner.playable) {
+  const selection = selectRuntime(game, runtimesBody.runtimes);
+  const runtime = {
+    runtimeId: selection.runtimeId,
+    runtimeName: selection.runtimeName,
+    selection: selection.diagnostics,
+  };
+  if (inner.playable && selection.embeddable) {
     return {
+      ...runtime,
       kind: 'native',
       label: inner.partial ? 'Playable in AIGAMERIA (with limitations)' : 'Playable in AIGAMERIA',
       status: info.status,
@@ -72,20 +82,22 @@ export function gameRuntime(game) {
       limitations: inner.limitations || [],
     };
   }
-  if (info.kind === 'external' && !inner.playable) {
+  if (inner.playable && !selection.embeddable) {
     return {
-      kind: 'external',
-      label: 'Playable on its own site',
+      ...runtime,
+      kind: 'not-playable',
+      label: 'Not playable in AIGAMERIA',
       status: info.status,
-      launchUrl,
+      launchUrl: inner.url,
       embeddable: false,
-      reason: inner.reason,
-      evidence: '',
-      limitations: [],
+      reason: selection.reason,
+      evidence: inner.evidence,
+      limitations: inner.limitations || [],
     };
   }
-  if (info.kind === 'external' && !inner.playable) {
+  if (info.kind === 'external') {
     return {
+      ...runtime,
       kind: 'external',
       label: 'Playable on its own site',
       status: info.status,
@@ -97,6 +109,7 @@ export function gameRuntime(game) {
     };
   }
   return {
+    ...runtime,
     kind: 'not-playable',
     label: 'Not playable in AIGAMERIA',
     status: info.status,

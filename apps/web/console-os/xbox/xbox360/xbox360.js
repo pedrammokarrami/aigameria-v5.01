@@ -10,7 +10,7 @@ import { createStats } from '../../../console-themes/console-stats.js';
 import { createConsoleStore } from '../../../console-store/console-store.js';
 import { searchGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
-import { playLabelFor, statusTextFor, requirementTextFor, notesTextFor } from '../../../game-library/play-status.js';
+import { playLabelFor, playDisabledFor, statusTextFor, requirementTextFor, notesTextFor } from '../../../game-library/play-status.js';
 import { reducedMotion } from '../../../console-themes/settings.js';
 import { esc, xboxMarkup } from './xbox360-markup.js';
 import { createBlades } from './xbox360-blades.js';
@@ -131,7 +131,12 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     const playButton = el.details.querySelector('[data-act="play"]');
-    if (playButton) playButton.textContent = playLabelFor(game);
+    if (playButton) {
+      playButton.textContent = playLabelFor(game);
+      const off = playDisabledFor(game);
+      playButton.disabled = off;
+      playButton.setAttribute('aria-disabled', off ? 'true' : 'false');
+    }
     el.details.hidden = false;
   }
 
@@ -179,7 +184,7 @@ export function mountXbox360({ root, entry, games, onLaunch, onExit }) {
   function startLaunch() {
     if (state.launching) return;
     const game = detailsGame || games[0];
-    if (!game) return;
+    if (!game || playDisabledFor(game)) return;
     launchGame = game;
     state.overlay = 'launch';
     state.launching = true;

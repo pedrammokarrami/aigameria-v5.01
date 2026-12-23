@@ -10,6 +10,7 @@ import { createConsoleStore } from '../../../console-store/console-store.js';
 import { searchGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 import { reducedMotion } from '../../../console-themes/settings.js';
+import { playLabelFor, playDisabledFor } from '../../../game-library/play-status.js';
 import { esc, ps3Markup } from './ps3-markup.js';
 import { MONTH_HUES, buildCategories } from './ps3-categories.js';
 
@@ -163,6 +164,13 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
     el.detailsArt.src = covers.get(game.id);
+    const playButton = el.details.querySelector('[data-act="play"]');
+    if (playButton) {
+      playButton.textContent = playLabelFor(game);
+      const off = playDisabledFor(game);
+      playButton.disabled = off;
+      playButton.setAttribute('aria-disabled', off ? 'true' : 'false');
+    }
     el.details.hidden = false;
   }
 
@@ -218,7 +226,7 @@ export function mountPs3({ root, entry, games, onLaunch, onExit }) {
   function startLaunch() {
     if (state.launching) return;
     const game = detailsGame || (currentItem() && currentItem().game);
-    if (!game) return;
+    if (!game || playDisabledFor(game)) return;
     launchGame = game;
     state.overlay = 'launch';
     state.launching = true;

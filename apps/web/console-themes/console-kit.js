@@ -15,12 +15,13 @@ import { createConsoleStore } from '../console-store/console-store.js';
 import { playEvent as playConsoleSound, loadConsoleSounds, preload as preloadConsoleSound } from '../console-boot/console-audio.js';
 import {
   playLabelFor,
+  playDisabledFor,
   statusTextFor,
   requirementTextFor,
   notesTextFor,
 } from '../game-library/play-status.js';
 
-export { playLabelFor, statusTextFor, requirementTextFor, notesTextFor };
+export { playLabelFor, playDisabledFor, statusTextFor, requirementTextFor, notesTextFor };
 
 // Every console environment plays its own sounds through the one manager:
 // console -> its brand -> the common set, never another console's sound.
@@ -174,6 +175,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     },
     onDetails: (game) => openDetails(game),
     onPlay: (game) => {
+      if (playDisabledFor(game)) return;
       state.overlay = null;
       state.detailsGame = game;
       startLaunch();
@@ -223,7 +225,12 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
     el.grid.innerHTML = rows
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('');
-    if (el.go) el.go.textContent = playLabelFor(game);
+    if (el.go) {
+      el.go.textContent = playLabelFor(game);
+      const off = playDisabledFor(game);
+      el.go.disabled = off;
+      el.go.setAttribute('aria-disabled', off ? 'true' : 'false');
+    }
     el.details.hidden = false;
     paintFavourite(el.details, entry.id, game.id);
   }
@@ -277,7 +284,7 @@ export function createConsoleKit({ host, entry, games, covers, onLaunch }) {
   function startLaunch() {
     if (state.launching) return;
     const game = state.detailsGame || games[0];
-    if (!game) return;
+    if (!game || playDisabledFor(game)) return;
     soundFor(entry, 'confirm');
     state.launchGame = game;
     state.overlay = 'launch';

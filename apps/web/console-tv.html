@@ -1007,7 +1007,7 @@ soundBtn.addEventListener('click', () => {
 // with no verified build shows the archive's own status instead of pretend
 // gameplay.
 function launchPlayer(entry, game) {
-  if (state.runtime || state.player) return;
+  if (state.runtime || state.player || !gameRuntime(game).embeddable) return;
   rememberPlayed(entry.id, game.id);
   rememberGame(entry.id, game.id);
   if (state.environment && typeof state.environment.setActive === 'function') state.environment.setActive(false);

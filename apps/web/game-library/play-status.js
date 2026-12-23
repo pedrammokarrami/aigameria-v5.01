@@ -39,3 +39,10 @@ export function playLabelFor(game, upper) {
   if (info.embeddable) return upper ? 'PLAY' : 'Play';
   return upper ? 'NOT PLAYABLE IN AIGAMERIA' : 'Not playable in AIGAMERIA';
 }
+
+// Whether the Play button must stay disabled: a game that cannot run inside
+// AIGAMERIA keeps its button visible but never starts a launch.
+export function playDisabledFor(game) {
+  const info = game && typeof game === 'object' ? gameRuntime(game) : { embeddable: false };
+  return !info.embeddable;
+}

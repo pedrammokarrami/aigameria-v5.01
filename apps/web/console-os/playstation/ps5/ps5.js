@@ -9,6 +9,7 @@ import { createStats } from '../../../console-themes/console-stats.js';
 import { searchGames, recentGames } from '../../../game-library/library.js';
 import { createGamepadNav } from '../../../console-themes/input.js';
 import { reducedMotion } from '../../../console-themes/settings.js';
+import { playLabelFor, playDisabledFor } from '../../../game-library/play-status.js';
 import { esc, tileMarkup, storeCardMarkup, ps5Markup, PS5_APPS } from './ps5-markup.js';
 
 const INSTALLED_KEY = 'aigameria.ps5.installed';
@@ -157,6 +158,13 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
     state.index = next;
     const game = games[next];
     const cover = covers.get(game.id);
+    const off = playDisabledFor(game);
+    root.querySelectorAll('[data-act="play"]').forEach((button) => {
+      button.disabled = off;
+      button.setAttribute('aria-disabled', off ? 'true' : 'false');
+      const label = button.querySelector('span');
+      if (label) label.textContent = playLabelFor(game);
+    });
 
     el.tiles.querySelectorAll('.ps5-tile').forEach((tile, position) => {
       const on = position === next;
@@ -432,6 +440,7 @@ export function mountPs5({ root, entry, games, onLaunch, onExit }) {
   function startLaunch() {
     if (state.launching || !games.length) return;
     const game = games[state.index];
+    if (!game || playDisabledFor(game)) return;
     state.overlay = 'launch';
     state.launching = true;
     el.root.dataset.overlay = 'launch';
