@@ -329,6 +329,25 @@ class BridgeRouter:
     def _build_bridges(self) -> List[Bridge]:
         bridges: List[Bridge] = []
 
+        if self.settings.petros_base_url and self.settings.petros_api_key:
+            # Petros Token Pools first: one OpenAI-compatible door to the whole
+            # Aigameria AI pool (providers, quotas, failover, usage ledger).
+            base = self.settings.petros_base_url.rstrip("/")
+            if not base.endswith("/v1"):
+                base += "/v1"
+            bridges.append(
+                Bridge(
+                    name="petros-pool",
+                    kind="openai_chat",
+                    base=base,
+                    path="/chat/completions",
+                    model=self.settings.petros_model or "petros-auto",
+                    api_key=self.settings.petros_api_key,
+                    vision=True,
+                    catalog="",
+                )
+            )
+
         if self.settings.local_openai_bases:
             model = self.settings.local_openai_model or ""
             for index, base in enumerate(self.settings.local_openai_bases):
