@@ -1,9 +1,9 @@
 {
   "schema": "aigameria.phase8.runtime-registry/1",
   "phase": 8,
-  "generated_at": "2026-12-22T12:13:55.513Z",
-  "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
-  "run_id": "51053496373",
+  "generated_at": "2026-12-23T14:59:48.126Z",
+  "commit": "fb7039d9c23e044e21b857eff1d8fd454c8f85ad",
+  "run_id": "51353719124",
   "upstream": {
     "role": "The Universal Gaming Source Vault is the source reference for runtime metadata, licences and game records. Its verified vertical slice is the FCEUmm libretro core in a native Linux host with a generated homebrew NES test ROM; Phase 8 reuses this record and does not reimplement that core or bundle any ROM.",
     "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
@@ -114,8 +114,8 @@
           },
           {
             "id": "chrome-dino",
-            "status": "PARTIAL",
-            "desktop": "PARTIAL",
+            "status": "PASS",
+            "desktop": "PASS",
             "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/chrome-dino/desktop-launcher.png",
@@ -150,8 +150,8 @@
           },
           {
             "id": "floppy-bird",
-            "status": "PASS",
-            "desktop": "PASS",
+            "status": "PARTIAL",
+            "desktop": "PARTIAL",
             "mobile": "PASS",
             "evidence": [
               "docs/phase8/real-game-validation/floppy-bird/desktop-launcher.png",
@@ -168,8 +168,12 @@
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51053496373",
-          "runtime_job": null
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51353719124",
+          "runtime_job": {
+            "id": 158656064818,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51353719124/job/158656064818",
+            "conclusion": "success"
+          }
         },
         "note": "At least one game in this runtime family passed both desktop and mobile measurements in this Phase 8 run."
       }
@@ -260,22 +264,24 @@
             "id": "formula-1-wasm4",
             "status": "NOT_PLAYABLE",
             "desktop": "NOT_PLAYABLE",
-            "mobile": "PARTIAL",
+            "mobile": "NOT_PLAYABLE",
             "evidence": [
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-launcher.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-before-input.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/desktop-after-input.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/mobile-launcher.png",
               "docs/phase8/real-game-validation/formula-1-wasm4/mobile-before-input.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-round2.png",
-              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-exit-console-tv.png"
+              "docs/phase8/real-game-validation/formula-1-wasm4/mobile-after-input.png"
             ]
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51053496373",
-          "runtime_job": null
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51353719124",
+          "runtime_job": {
+            "id": 158656064818,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51353719124/job/158656064818",
+            "conclusion": "success"
+          }
         },
         "note": "No game in this runtime family was measured playable in this run."
       }
@@ -332,13 +338,13 @@
       ],
       "integrated": true,
       "verification": {
-        "status": "PARTIAL",
+        "status": "NOT_PLAYABLE",
         "evidence_level": "MEASURED_IN_CHROMIUM",
         "counts": {
           "PASS": 0,
-          "PARTIAL": 1,
+          "PARTIAL": 0,
           "BLOCKED": 0,
-          "NOT_PLAYABLE": 0,
+          "NOT_PLAYABLE": 1,
           "UNVERIFIED": 0
         },
         "tested_games": [
@@ -347,9 +353,9 @@
         "games": [
           {
             "id": "clumsy-bird",
-            "status": "PARTIAL",
+            "status": "NOT_PLAYABLE",
             "desktop": "PARTIAL",
-            "mobile": "PARTIAL",
+            "mobile": "NOT_PLAYABLE",
             "evidence": [
               "docs/phase8/real-game-validation/clumsy-bird/desktop-launcher.png",
               "docs/phase8/real-game-validation/clumsy-bird/desktop-before-input.png",
@@ -358,17 +364,19 @@
               "docs/phase8/real-game-validation/clumsy-bird/desktop-exit-console-tv.png",
               "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png",
               "docs/phase8/real-game-validation/clumsy-bird/mobile-before-input.png",
-              "docs/phase8/real-game-validation/clumsy-bird/mobile-after-input.png",
-              "docs/phase8/real-game-validation/clumsy-bird/mobile-after-round2.png",
-              "docs/phase8/real-game-validation/clumsy-bird/mobile-exit-console-tv.png"
+              "docs/phase8/real-game-validation/clumsy-bird/mobile-after-input.png"
             ]
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51053496373",
-          "runtime_job": null
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51353719124",
+          "runtime_job": {
+            "id": 158656064818,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51353719124/job/158656064818",
+            "conclusion": "success"
+          }
         },
-        "note": "Real playable input was measured, but at least one check stayed incomplete; see the game rows."
+        "note": "No game in this runtime family was measured playable in this run."
       }
     },
     {
@@ -454,8 +462,12 @@
           }
         ],
         "ci": {
-          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51053496373",
-          "runtime_job": null
+          "run_url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51353719124",
+          "runtime_job": {
+            "id": 158656064818,
+            "url": "https://github.com/pedrammokarrami/aigameria-v5.01/actions/runs/51353719124/job/158656064818",
+            "conclusion": "success"
+          }
         },
         "note": "At least one game in this runtime family passed both desktop and mobile measurements in this Phase 8 run."
       }
@@ -467,11 +479,9 @@
       "html5-native",
       "blockly-games"
     ],
-    "partial_families": [
-      "melonjs"
-    ],
+    "partial_families": [],
     "blocked_families": [],
-    "regression": false,
+    "regression": true,
     "overall": "see FINAL-REPORT.md"
   }
 }

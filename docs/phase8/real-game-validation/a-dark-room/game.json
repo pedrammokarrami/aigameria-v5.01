@@ -1,8 +1,8 @@
 {
   "schema": "aigameria.phase8.game-validation/1",
-  "generated_at": "2026-12-22T12:12:32.147Z",
-  "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
-  "run_id": "51053496373",
+  "generated_at": "2026-12-23T14:20:08.378Z",
+  "commit": "fb7039d9c23e044e21b857eff1d8fd454c8f85ad",
+  "run_id": "51353719124",
   "browser": "Chromium 161.0.8219.4",
   "id": "a-dark-room",
   "title": "A Dark Room",
@@ -49,7 +49,7 @@
         "rendered_picture": true,
         "input_effect": true,
         "progression_observed": true,
-        "motion": false,
+        "motion": true,
         "audio_expected": true,
         "audio_observed": true,
         "save_expected": true,
@@ -70,7 +70,7 @@
             "gameCount": 17,
             "digests": {
               "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+              "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
             },
             "errors": []
           },
@@ -79,17 +79,17 @@
             "matched": true,
             "digests": {
               "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+              "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
-              "run_id": "51053496373",
-              "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
-              "generated_at": "2026-12-22T12:10:31.165Z"
+              "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9",
+              "run_id": "51353719124",
+              "commit": "fb7039d9c23e044e21b857eff1d8fd454c8f85ad",
+              "generated_at": "2026-12-23T14:18:01.207Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -105,8 +105,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-22T12:10:32.356Z",
-          "loadedAt": "2026-12-22T12:10:32.818Z",
+          "launchedAt": "2026-12-23T14:18:02.690Z",
+          "loadedAt": "2026-12-23T14:18:03.141Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -154,7 +154,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-22T12:10:32.354Z",
+            "unlockedAt": "2026-12-23T14:18:02.688Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -167,17 +167,17 @@
         "picture": {
           "width": 1280,
           "height": 735,
-          "bytes": 29663,
-          "nonBlankRatio": 0.9968,
-          "colors": 200,
-          "mean": 252.9,
-          "stdDev": 19
+          "bytes": 32018,
+          "nonBlankRatio": 0.9999,
+          "colors": 182,
+          "mean": 253.7,
+          "stdDev": 11.4
         },
         "idle": {
-          "diffRatio": 0.0171,
-          "meanDiff": 2.1,
+          "diffRatio": 0.0157,
+          "meanDiff": 0.8,
           "sampled": 62720,
-          "changed": 1075
+          "changed": 983
         },
         "base": {
           "title": "A Dark Room",
@@ -190,24 +190,24 @@
           ]
         },
         "motion": {
-          "frames": 49,
-          "changedSamples": 0
+          "frames": 50,
+          "changedSamples": 1
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0086,
-            "meanDiff": 0.4,
+            "diffRatio": 0.0226,
+            "meanDiff": 1.6,
             "sampled": 62720,
-            "changed": 537
+            "changed": 1416
           },
           "domChanged": true,
           "textChanged": true,
           "svgChanged": false,
-          "pixelPass": false
+          "pixelPass": true
         },
         "playIdle": null,
-        "playThreshold": 0.017955000000000002,
-        "inputThreshold": 0.017955000000000002,
+        "playThreshold": 0.016485,
+        "inputThreshold": 0.016485,
         "round2": {
           "diff": {
             "diffRatio": 0.0076,
@@ -224,7 +224,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-22T12:10:32.370Z"
+          "at": "2026-12-23T14:18:02.708Z"
         },
         {
           "step": "input-round-1",
@@ -267,7 +267,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T12:10:32.354Z",
+        "unlockedAt": "2026-12-23T14:18:02.688Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -300,7 +300,7 @@
         "docs/phase8/real-game-validation/a-dark-room/desktop-after-round2.png",
         "docs/phase8/real-game-validation/a-dark-room/desktop-exit-console-tv.png"
       ],
-      "duration_ms": 20325,
+      "duration_ms": 20681,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -309,17 +309,17 @@
           "matched": true,
           "digests": {
             "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
-            "run_id": "51053496373",
-            "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
-            "generated_at": "2026-12-22T12:10:31.165Z"
+            "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9",
+            "run_id": "51353719124",
+            "commit": "fb7039d9c23e044e21b857eff1d8fd454c8f85ad",
+            "generated_at": "2026-12-23T14:18:01.207Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -339,12 +339,12 @@
           "gameCount": 17,
           "digests": {
             "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-22T12:10:31.908Z",
+          "at": "2026-12-23T14:18:02.113Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -382,8 +382,8 @@
         }
       },
       "launcherCard": {
-        "manifestStatus": "PARTIAL",
-        "badge": "PARTIAL"
+        "manifestStatus": "PASS",
+        "badge": "PASS"
       },
       "exit": {
         "url": "http://127.0.0.1:4198/console-tv.html",
@@ -448,7 +448,7 @@
             "gameCount": 17,
             "digests": {
               "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+              "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
             },
             "errors": []
           },
@@ -457,17 +457,17 @@
             "matched": true,
             "digests": {
               "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+              "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
             },
             "pinned": {
               "schema": "aigameria.phase8.integrity/1",
               "algorithm": "SHA-256",
               "canonical": "JSON.stringify(JSON.parse(text))",
               "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
-              "run_id": "51053496373",
-              "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
-              "generated_at": "2026-12-22T12:10:31.165Z"
+              "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9",
+              "run_id": "51353719124",
+              "commit": "fb7039d9c23e044e21b857eff1d8fd454c8f85ad",
+              "generated_at": "2026-12-23T14:18:01.207Z"
             },
             "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
           },
@@ -483,8 +483,8 @@
           "gameTitle": "A Dark Room",
           "runtimeId": "html5-native",
           "launchUrl": "https://adarkroom.doublespeakgames.com/",
-          "launchedAt": "2026-12-22T12:12:12.735Z",
-          "loadedAt": "2026-12-22T12:12:13.047Z",
+          "launchedAt": "2026-12-23T14:19:48.278Z",
+          "loadedAt": "2026-12-23T14:19:48.678Z",
           "closedAt": "",
           "restarts": 0,
           "launches": 1,
@@ -532,7 +532,7 @@
             "state": "running",
             "running": true,
             "contexts": 1,
-            "unlockedAt": "2026-12-22T12:12:12.733Z",
+            "unlockedAt": "2026-12-23T14:19:48.276Z",
             "gesture": "pointerdown",
             "audibleOutputObservable": false,
             "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -545,17 +545,17 @@
         "picture": {
           "width": 780,
           "height": 1352,
-          "bytes": 46984,
+          "bytes": 54544,
           "nonBlankRatio": 1,
-          "colors": 15,
+          "colors": 14,
           "mean": 251.7,
-          "stdDev": 22.4
+          "stdDev": 21.4
         },
         "idle": {
-          "diffRatio": 0.0292,
-          "meanDiff": 3.4,
+          "diffRatio": 0.0291,
+          "meanDiff": 3.1,
           "sampled": 62033,
-          "changed": 1812
+          "changed": 1808
         },
         "base": {
           "title": "A Dark Room",
@@ -573,10 +573,10 @@
         },
         "round1": {
           "diff": {
-            "diffRatio": 0.0425,
-            "meanDiff": 1.8,
+            "diffRatio": 0.0437,
+            "meanDiff": 2.1,
             "sampled": 62033,
-            "changed": 2636
+            "changed": 2709
           },
           "domChanged": true,
           "textChanged": true,
@@ -584,8 +584,8 @@
           "pixelPass": true
         },
         "playIdle": null,
-        "playThreshold": 0.030660000000000003,
-        "inputThreshold": 0.030660000000000003,
+        "playThreshold": 0.030555000000000002,
+        "inputThreshold": 0.030555000000000002,
         "round2": {
           "diff": {
             "diffRatio": 0.0182,
@@ -602,7 +602,7 @@
       "steps": [
         {
           "step": "play-clicked",
-          "at": "2026-12-22T12:12:12.741Z"
+          "at": "2026-12-23T14:19:48.286Z"
         },
         {
           "step": "input-round-1",
@@ -645,7 +645,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T12:12:12.733Z",
+        "unlockedAt": "2026-12-23T14:19:48.276Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -678,7 +678,7 @@
         "docs/phase8/real-game-validation/a-dark-room/mobile-after-round2.png",
         "docs/phase8/real-game-validation/a-dark-room/mobile-exit-console-tv.png"
       ],
-      "duration_ms": 19773,
+      "duration_ms": 20545,
       "launcher": {
         "ready": true,
         "errors": [],
@@ -687,17 +687,17 @@
           "matched": true,
           "digests": {
             "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
           },
           "pinned": {
             "schema": "aigameria.phase8.integrity/1",
             "algorithm": "SHA-256",
             "canonical": "JSON.stringify(JSON.parse(text))",
             "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
-            "run_id": "51053496373",
-            "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
-            "generated_at": "2026-12-22T12:10:31.165Z"
+            "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9",
+            "run_id": "51353719124",
+            "commit": "fb7039d9c23e044e21b857eff1d8fd454c8f85ad",
+            "generated_at": "2026-12-23T14:18:01.207Z"
           },
           "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
         },
@@ -717,12 +717,12 @@
           "gameCount": 17,
           "digests": {
             "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
           },
           "errors": []
         },
         "capabilities": {
-          "at": "2026-12-22T12:12:12.434Z",
+          "at": "2026-12-23T14:19:47.916Z",
           "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
           "platform": "Linux x86_64",
           "language": "en-US",
@@ -760,8 +760,8 @@
         }
       },
       "launcherCard": {
-        "manifestStatus": "PARTIAL",
-        "badge": "PARTIAL"
+        "manifestStatus": "PASS",
+        "badge": "PASS"
       },
       "exit": {
         "url": "http://127.0.0.1:4198/console-tv.html",

@@ -23,8 +23,8 @@
       "floppy-bird"
     ]
   },
-  "status": "PASS",
-  "reason": "measured on this viewport: rendered picture, input effect, continued progression, audio/save as expected, clean exit",
+  "status": "PARTIAL",
+  "reason": "real input changed the game, but: a second input showed no continued progression",
   "checks": {
     "launcher_ready": true,
     "manifest_integrity": "PASS",
@@ -33,7 +33,7 @@
     "frame_loaded": true,
     "rendered_picture": true,
     "input_effect": true,
-    "progression_observed": true,
+    "progression_observed": false,
     "motion": true,
     "audio_expected": false,
     "audio_observed": true,
@@ -55,7 +55,7 @@
         "gameCount": 17,
         "digests": {
           "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+          "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
         },
         "errors": []
       },
@@ -64,17 +64,17 @@
         "matched": true,
         "digests": {
           "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+          "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
         },
         "pinned": {
           "schema": "aigameria.phase8.integrity/1",
           "algorithm": "SHA-256",
           "canonical": "JSON.stringify(JSON.parse(text))",
           "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
-          "run_id": "51053496373",
-          "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
-          "generated_at": "2026-12-22T12:10:31.165Z"
+          "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9",
+          "run_id": "51353719124",
+          "commit": "fb7039d9c23e044e21b857eff1d8fd454c8f85ad",
+          "generated_at": "2026-12-23T14:18:01.207Z"
         },
         "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
       },
@@ -90,8 +90,8 @@
       "gameTitle": "Floppy Bird",
       "runtimeId": "html5-native",
       "launchUrl": "https://nebez.github.io/floppybird/",
-      "launchedAt": "2026-12-22T12:12:02.352Z",
-      "loadedAt": "2026-12-22T12:12:02.742Z",
+      "launchedAt": "2026-12-23T14:19:37.262Z",
+      "loadedAt": "2026-12-23T14:19:37.549Z",
       "closedAt": "",
       "restarts": 0,
       "launches": 1,
@@ -139,7 +139,7 @@
         "state": "running",
         "running": true,
         "contexts": 1,
-        "unlockedAt": "2026-12-22T12:12:02.351Z",
+        "unlockedAt": "2026-12-23T14:19:37.260Z",
         "gesture": "pointerdown",
         "audibleOutputObservable": false,
         "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -152,17 +152,17 @@
     "picture": {
       "width": 1280,
       "height": 735,
-      "bytes": 22807,
+      "bytes": 22822,
       "nonBlankRatio": 0.9946,
-      "colors": 96,
+      "colors": 93,
       "mean": 180,
       "stdDev": 29.8
     },
     "idle": {
-      "diffRatio": 0.0722,
-      "meanDiff": 2.7,
+      "diffRatio": 0.0732,
+      "meanDiff": 2.6,
       "sampled": 62720,
-      "changed": 4526
+      "changed": 4590
     },
     "base": {
       "title": "Floppy Bird",
@@ -178,10 +178,10 @@
     },
     "round1": {
       "diff": {
-        "diffRatio": 0.0619,
-        "meanDiff": 3.5,
+        "diffRatio": 0.0852,
+        "meanDiff": 4.2,
         "sampled": 62720,
-        "changed": 3882
+        "changed": 5343
       },
       "domChanged": false,
       "textChanged": false,
@@ -198,21 +198,21 @@
     "inputThreshold": 0.0015,
     "round2": {
       "diff": {
-        "diffRatio": 0.0376,
-        "meanDiff": 0.5,
+        "diffRatio": 0.001,
+        "meanDiff": 0.3,
         "sampled": 62720,
-        "changed": 2359
+        "changed": 60
       },
       "domChanged": false,
       "textChanged": false,
       "svgChanged": false,
-      "pixelPass": true
+      "pixelPass": false
     }
   },
   "steps": [
     {
       "step": "play-clicked",
-      "at": "2026-12-22T12:12:02.359Z"
+      "at": "2026-12-23T14:19:37.269Z"
     },
     {
       "step": "input-round-1",
@@ -253,7 +253,7 @@
     "state": "running",
     "running": true,
     "contexts": 1,
-    "unlockedAt": "2026-12-22T12:12:02.351Z",
+    "unlockedAt": "2026-12-23T14:19:37.260Z",
     "gesture": "pointerdown",
     "audibleOutputObservable": false,
     "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
@@ -278,7 +278,7 @@
     "docs/phase8/real-game-validation/floppy-bird/desktop-after-round2.png",
     "docs/phase8/real-game-validation/floppy-bird/desktop-exit-console-tv.png"
   ],
-  "duration_ms": 10329,
+  "duration_ms": 10961,
   "launcher": {
     "ready": true,
     "errors": [],
@@ -287,17 +287,17 @@
       "matched": true,
       "digests": {
         "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+        "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
       },
       "pinned": {
         "schema": "aigameria.phase8.integrity/1",
         "algorithm": "SHA-256",
         "canonical": "JSON.stringify(JSON.parse(text))",
         "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
-        "run_id": "51053496373",
-        "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
-        "generated_at": "2026-12-22T12:10:31.165Z"
+        "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9",
+        "run_id": "51353719124",
+        "commit": "fb7039d9c23e044e21b857eff1d8fd454c8f85ad",
+        "generated_at": "2026-12-23T14:18:01.207Z"
       },
       "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
     },
@@ -317,12 +317,12 @@
       "gameCount": 17,
       "digests": {
         "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
-        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+        "games": "96082f50fdbd8491562746baa8559f8e07aa31a721156cab6683848e5be048c9"
       },
       "errors": []
     },
     "capabilities": {
-      "at": "2026-12-22T12:12:02.098Z",
+      "at": "2026-12-23T14:19:36.935Z",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
       "platform": "Linux x86_64",
       "language": "en-US",
@@ -360,8 +360,8 @@
     }
   },
   "launcherCard": {
-    "manifestStatus": "PARTIAL",
-    "badge": "PARTIAL"
+    "manifestStatus": "PASS",
+    "badge": "PASS"
   },
   "exit": {
     "url": "http://127.0.0.1:4198/console-tv.html",
