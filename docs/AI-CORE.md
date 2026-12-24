@@ -147,9 +147,10 @@ AIGAMERIA_AI_CALL_TIMEOUT=60
 
 The NVIDIA reasoning route accepts a completion budget of 1800 tokens by
 default in the core; smaller budgets can be spent entirely on hidden reasoning
-and produce empty visible text. The architecture analysis asks for 2000 tokens
-per capability (sequentially), 2600 for the cross-cutting design, and 4096 for
-the single comprehensive attempt.
+and produce empty visible text. The architecture analysis asks for 2400 tokens
+per capability (two in flight at once), 2600 for the cross-cutting design, and
+still validates the result against the nine-capability contract so a missing
+capability is retried and the document is never stored incomplete.
 
 ## Verification
 
