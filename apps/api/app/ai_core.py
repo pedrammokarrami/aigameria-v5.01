@@ -634,7 +634,7 @@ class AIIntelligenceCore:
             "session_id": session_id,
             "request_id": request_id,
             "temperature": max(0.0, min(1.0, float(payload.get("temperature") or 0.5))),
-            "max_tokens": max(64, min(3000, int(payload.get("max_tokens") or 900))),
+            "max_tokens": max(64, min(4096, int(payload.get("max_tokens") or 1800))),
         }
 
     def _signature(self, prepared: Dict[str, Any]) -> str:
@@ -841,7 +841,7 @@ class AIIntelligenceCore:
         return document
 
     async def _chunked_features(self, feature_ids: List[str], focus: str, language: str) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Any]]:
-        semaphore = asyncio.Semaphore(2)
+        semaphore = asyncio.Semaphore(1)
         route: Dict[str, Any] = {}
 
         async def one(feature_id: str) -> Tuple[str, Optional[Dict[str, Any]], Dict[str, Any]]:
@@ -853,8 +853,8 @@ class AIIntelligenceCore:
                         text, last_route = await self._model_call(
                             build_feature_messages(feature_id, meta, focus=focus, language=language),
                             temperature=0.25,
-                            max_tokens=700,
-                            timeout=60.0,
+                            max_tokens=2000,
+                            timeout=90.0,
                         )
                     parsed = extract_json(text)
                     document = self._clean_feature_json(parsed, feature_id, meta)
@@ -880,8 +880,8 @@ class AIIntelligenceCore:
             text, route = await self._model_call(
                 build_global_messages(focus=focus, language=language),
                 temperature=0.2,
-                max_tokens=1500,
-                timeout=75.0,
+                max_tokens=2600,
+                timeout=110.0,
             )
             parsed = extract_json(text)
             if isinstance(parsed, dict):
@@ -901,8 +901,8 @@ class AIIntelligenceCore:
             text, route = await self._model_call(
                 build_analysis_messages(focus=focus, language=language),
                 temperature=0.25,
-                max_tokens=3200,
-                timeout=max(90.0, float(self.settings.ai_call_timeout)),
+                max_tokens=4096,
+                timeout=max(150.0, float(self.settings.ai_call_timeout)),
             )
             candidate = extract_json(text)
             if isinstance(candidate, dict):

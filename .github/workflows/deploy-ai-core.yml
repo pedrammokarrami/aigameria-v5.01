@@ -116,8 +116,8 @@ jobs:
             "AIGAMERIA_SITE_API_BASE=http://127.0.0.1:8090" \
             "AIGAMERIA_AI_ARCHITECTURE_PATH=/app/data/ai-architecture.json" \
             "AIGAMERIA_AI_ADMIN_TOKEN=$ADMIN" \
-            "AIGAMERIA_PETROS_FAST_MODEL=gemini-3.5-flash-lite" \
-            "AIGAMERIA_AI_CALL_TIMEOUT=35" \
+            "AIGAMERIA_PETROS_FAST_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning" \
+            "AIGAMERIA_AI_CALL_TIMEOUT=60" \
             "AIGAMERIA_AI_RATE_LIMIT_PER_MINUTE=40" \
             "AIGAMERIA_AI_MAX_INPUT_CHARS=6000" \
             "AIGAMERIA_AI_MEMORY_TURNS=8"
@@ -255,8 +255,8 @@ jobs:
           # ------------------------------------------------------------------
           echo '== first-run architecture analysis (real API)'
           analyzed=0
-          for attempt in 1 2 3; do
-            code=$(curl -s -o /tmp/ai-analyze.json -w '%{http_code}' -m 360 \
+          for attempt in 1 2; do
+            code=$(curl -s -o /tmp/ai-analyze.json -w '%{http_code}' -m 480 \
               -X POST http://127.0.0.1:8095/api/v1/ai/analyze \
               -H 'content-type: application/json' \
               -H "X-Aigameria-Admin: $ADMIN" \
@@ -379,7 +379,7 @@ jobs:
           ]
           failures = []
           for feature, message, context in cases:
-              payload = json.dumps({'feature': feature, 'message': message, 'context': context, 'max_tokens': 160, 'session_id': 'deploy-check'}).encode('utf-8')
+              payload = json.dumps({'feature': feature, 'message': message, 'context': context, 'max_tokens': 1500, 'session_id': 'deploy-check'}).encode('utf-8')
               request = urllib.request.Request(base + '/ask', data=payload, headers={'content-type': 'application/json'}, method='POST')
               try:
                   with urllib.request.urlopen(request, timeout=120) as response:
@@ -396,7 +396,7 @@ jobs:
           # Streaming SSE check.
           sse = urllib.request.Request(
               base + '/stream',
-              data=json.dumps({'feature': 'coach', 'message': 'Say hello in one short sentence.', 'max_tokens': 80}).encode('utf-8'),
+              data=json.dumps({'feature': 'coach', 'message': 'Say hello in one short sentence.', 'max_tokens': 1500}).encode('utf-8'),
               headers={'content-type': 'application/json', 'accept': 'text/event-stream'},
               method='POST',
           )
