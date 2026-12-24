@@ -266,63 +266,83 @@ jobs:
 
           # ------------------------------------------------------------------
           # First-run comprehensive analysis through the real API, stored as JSON.
+          # It runs detached so an idle SSH drop cannot interrupt it; the runner
+          # polls for the result over short SSH sessions.
           # ------------------------------------------------------------------
-          echo '== first-run architecture analysis (real API)'
-          analyzed=0
-          for attempt in 1 2; do
-            code=$(curl -s -o /tmp/ai-analyze.json -w '%{http_code}' -m 480 \
-              -X POST http://127.0.0.1:8095/api/v1/ai/analyze \
-              -H 'content-type: application/json' \
-              -H "X-Aigameria-Admin: $ADMIN" \
-              -d '{"focus":"Connect every AIGAMERIA section to the central AI Intelligence Core. Store the complete architecture reference JSON with prompts, context, relationships, workflows and roadmap.","language":"en"}' || echo 000)
-            echo "analyze attempt $attempt -> $code"
-            if [ "$code" = "200" ]; then
-              if python3 -c "import json,sys; d=json.load(open('/tmp/ai-analyze.json')); sys.exit(0 if d.get('parsed_json') is True else 1)"; then
-                analyzed=1
-                break
-              fi
-            fi
-            sleep 4
-          done
-          if [ "$analyzed" != "1" ]; then
-            echo 'the first-run architecture analysis failed' >&2
-            head -c 600 /tmp/ai-analyze.json >&2 || true
-            docker compose -f "$TREE/apps/api/docker-compose.yml" logs --tail=40 aigameria-adk-backend >&2 || true
-            exit 1
-          fi
-          python3 - <<'PY'
-          import json, sys
-          d = json.load(open('/tmp/ai-analyze.json'))
-          required = {'universal_search','coach','social','arena','console','game_sub','profile','finance','creator'}
-          ids = {f.get('id') for f in (d.get('features') or [])}
-          missing = sorted(required - ids)
-          print('analysis ok:', d.get('ok'), 'parsed_json:', d.get('parsed_json'), 'mode:', d.get('analysis_mode'), 'source:', d.get('source'), 'latency_ms:', d.get('latency_ms'), 'missing:', missing)
-          assert d.get('ok') is True and d.get('parsed_json') is True and not missing, 'the stored architecture misses a capability'
-          PY
-          ls -l "$TREE/apps/api/data/ai-architecture.json"
-          echo 'the AI Intelligence Core is deployed and analyzed'
+          echo '== starting the first-run architecture analysis in the background'
+          cat > /root/run-ai-analyze.sh <<'SH'
+          #!/usr/bin/env bash
+          ADMIN=$(cat /root/.aigameria-ai-admin-token)
+          curl -s -o /tmp/ai-analyze.json -w '%{http_code}' -m 900 \
+            -X POST http://127.0.0.1:8095/api/v1/ai/analyze \
+            -H 'content-type: application/json' \
+            -H "X-Aigameria-Admin: $ADMIN" \
+            -d '{"focus":"Connect every AIGAMERIA section to the central AI Intelligence Core. Store the complete architecture reference JSON with prompts, context, relationships, workflows and roadmap.","language":"en"}' \
+            > /tmp/ai-analyze.code 2>&1
+          touch /tmp/ai-analyze.done
+          SH
+          chmod +x /root/run-ai-analyze.sh
+          rm -f /tmp/ai-analyze.done /tmp/ai-analyze.json /tmp/ai-analyze.code
+          nohup setsid /root/run-ai-analyze.sh >/tmp/ai-analyze-run.log 2>&1 < /dev/null &
+          echo 'the analysis runs in the background; the runner will poll for it next'
           REMOTE
           chmod +x /tmp/deploy-ai-core-remote.sh
           sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" 'bash -s' < /tmp/deploy-ai-core-remote.sh
 
-      - name: Read the stored architecture JSON from the server
+      - name: Wait for the architecture analysis and read it back
         run: |
           set -euo pipefail
           ssh_run() {
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
+          ok=0
+          for round in 1 2; do
+            echo "waiting for the architecture analysis (round $round)"
+            done_file=''
+            for i in $(seq 1 90); do
+              done_file=$(ssh_run 'test -f /tmp/ai-analyze.done && echo yes || echo no' 2>/dev/null | tr -d '\r\n' || true)
+              if [ "$done_file" = "yes" ]; then break; fi
+              sleep 10
+            done
+            if [ "$done_file" != "yes" ]; then
+              echo 'the architecture analysis did not finish in time' >&2
+              break
+            fi
+            ssh_run "base64 -w0 /tmp/ai-analyze.json" > /tmp/ai-analyze.b64 || true
+            base64 -d /tmp/ai-analyze.b64 > /tmp/ai-analyze.json 2>/dev/null || true
+            code=$(ssh_run "cat /tmp/ai-analyze.code 2>/dev/null || echo 000" | tr -d '\r\n' || true)
+            echo "analysis round $round -> HTTP $code"
+            if [ "$code" = "200" ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('/tmp/ai-analyze.json')).get('parsed_json') is True else 1)"; then
+              ok=1
+              break
+            fi
+            echo 'analysis was incomplete; starting another round'
+            ssh_run "rm -f /tmp/ai-analyze.done /tmp/ai-analyze.json /tmp/ai-analyze.code; nohup setsid /root/run-ai-analyze.sh >/tmp/ai-analyze-run.log 2>&1 < /dev/null & echo restarted"
+          done
+          if [ "$ok" != "1" ]; then
+            echo 'the architecture analysis did not produce a complete JSON result' >&2
+            head -c 600 /tmp/ai-analyze.json >&2 || true
+            ssh_run "docker logs --tail=40 aigameria-adk-backend" >&2 || true
+            exit 1
+          fi
           ssh_run "base64 -w0 /opt/aigameria-v5.01/apps/api/data/ai-architecture.json" > /tmp/ai-architecture.b64
           base64 -d /tmp/ai-architecture.b64 > apps/api/data/ai-architecture.json
+          ls -l apps/api/data/ai-architecture.json
+
+      - name: Validate the stored architecture JSON
+        run: |
           python3 - <<'PY'
           import json
           doc = json.load(open('apps/api/data/ai-architecture.json'))
           features = {f.get('id'): f for f in (doc.get('architecture') or {}).get('features') or []}
           required = ['universal_search','coach','social','arena','console','game_sub','profile','finance','creator']
           missing = [fid for fid in required if fid not in features or not str(features[fid].get('system_prompt') or '').strip()]
+          analysis = json.load(open('/tmp/ai-analyze.json'))
+          print('analysis response:', analysis.get('ok'), 'parsed_json:', analysis.get('parsed_json'), 'mode:', analysis.get('analysis_mode'), 'parsed_features:', analysis.get('parsed_features'), 'latency_ms:', analysis.get('latency_ms'))
           print('stored architecture:', doc.get('source'), 'features:', len(features), 'generated_at:', doc.get('generated_at'), 'missing prompts:', missing)
+          assert analysis.get('parsed_json') is True and analysis.get('parsed_features') == 9, 'the API analysis did not complete all nine capabilities'
           assert not missing, 'the stored architecture lacks a capability prompt'
           PY
-          ls -l apps/api/data/ai-architecture.json
 
       - name: Commit the stored architecture JSON
         continue-on-error: true

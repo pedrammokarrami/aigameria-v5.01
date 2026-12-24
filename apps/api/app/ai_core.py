@@ -846,20 +846,20 @@ class AIIntelligenceCore:
         return document
 
     async def _chunked_features(self, feature_ids: List[str], focus: str, language: str) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Any]]:
-        semaphore = asyncio.Semaphore(1)
+        semaphore = asyncio.Semaphore(2)
         route: Dict[str, Any] = {}
 
         async def one(feature_id: str) -> Tuple[str, Optional[Dict[str, Any]], Dict[str, Any]]:
             meta = self._feature_meta(feature_id)
             last_route: Dict[str, Any] = {}
-            for attempt in (1, 2):
+            for attempt in (1, 2, 3):
                 try:
                     async with semaphore:
                         text, last_route = await self._model_call(
                             build_feature_messages(feature_id, meta, focus=focus, language=language),
                             temperature=0.25,
-                            max_tokens=1600,
-                            timeout=60.0,
+                            max_tokens=2400,
+                            timeout=75.0,
                         )
                     parsed = extract_json(text)
                     document = self._clean_feature_json(parsed, feature_id, meta)
@@ -881,20 +881,23 @@ class AIIntelligenceCore:
         return features, route
 
     async def _chunked_global(self, focus: str, language: str) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-        try:
-            text, route = await self._model_call(
-                build_global_messages(focus=focus, language=language),
-                temperature=0.2,
-                max_tokens=2600,
-                timeout=100.0,
-            )
-            parsed = extract_json(text)
-            if isinstance(parsed, dict):
-                return parsed, route
-            log.warning("global analysis reply was not JSON (%d chars)", len(text or ""))
-        except Exception as exc:  # noqa: BLE001
-            log.warning("global analysis call failed: %s", exc)
-        return {}, {}
+        route: Dict[str, Any] = {}
+        for attempt in (1, 2):
+            try:
+                text, route = await self._model_call(
+                    build_global_messages(focus=focus, language=language),
+                    temperature=0.2,
+                    max_tokens=2600,
+                    timeout=100.0,
+                )
+                parsed = extract_json(text)
+                if isinstance(parsed, dict):
+                    return parsed, route
+                log.warning("global analysis reply was not JSON (%d chars)", len(text or ""))
+            except Exception as exc:  # noqa: BLE001
+                log.warning("global analysis call attempt %d failed: %s", attempt, exc)
+            await asyncio.sleep(0.5)
+        return {}, route
 
     async def analyze(self, *, focus: str = "", language: str = "en") -> Dict[str, Any]:
         started = time.perf_counter()
