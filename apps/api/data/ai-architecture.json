@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-24T16:52:16.661248+00:00",
+  "generated_at": "2026-12-24T17:03:28.831340+00:00",
   "generated_by": {
     "mode": "live-api-analysis",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -8,12 +8,12 @@
     "source": "Aigameria AI Intelligence Core baseline",
     "bridge": "petros-fast",
     "prompt_version": "1.1",
-    "analyzed_at": "2026-12-24T16:52:16Z"
+    "analyzed_at": "2026-12-24T17:03:28Z"
   },
   "source": "live-api-analysis",
   "business_model": {
-    "summary": "Freemium platform with AI‑enhanced coaching, ads, and token‑based microtransactions.",
-    "value": "Personalized AI assistance boosts engagement and monetization across games.",
+    "summary": "AIGAMERIA monetizes via token‑based subscriptions, micro‑transactions, and premium AI services while leveraging data insights.",
+    "value": "Personalized coaching, real‑time translation, and tournament assistance drive engagement and revenue.",
     "audiences": [
       "Casual gamers",
       "Competitive players",
@@ -21,24 +21,24 @@
     ]
   },
   "ai_strategy": {
-    "vision": "Make the central AI core the universal brain that personalizes every user interaction.",
+    "vision": "Make the central AI Intelligence Core the single source of intelligence that enhances every user interaction and backend process.",
     "principles": [
-      "Context‑aware",
-      "Scalable"
+      "Personalization",
+      "Efficiency",
+      "Scalability"
     ]
   },
   "architecture": {
-    "overview": "Static JS front‑end consumes FastAPI services backed by a central AI Intelligence Core that aggregates site data and external AI providers.",
+    "overview": "A static JS front‑end consumes FastAPI services; the central AI Core orchestrates all AI‑driven features using context from the site API and token pools.",
     "central_core": {
       "responsibilities": [
-        "Real‑time personalization",
-        "Data orchestration",
-        "Model serving"
+        "Contextual inference for coaching, translation, and matchmaking",
+        "Orchestration of token‑based AI requests and memory management"
       ],
       "endpoints": [
-        "/personalize",
-        "/context",
-        "/stream"
+        "/coach",
+        "/translate",
+        "/matchmake"
       ]
     },
     "features": [
@@ -46,7 +46,7 @@
         "id": "universal_search",
         "title": "Universal AI Search",
         "domain": "A. Universal AI Search",
-        "summary": "Provides natural‑language search across games, players, rooms and tournaments with intent detection and direct navigation.",
+        "summary": "Universal AI Search enables natural‑language discovery of games, players, rooms, and tournaments with context‑aware navigation.",
         "priority": 1,
         "enabled": true,
         "status": "live",
@@ -55,11 +55,11 @@
           "Intent detection and query understanding",
           "Context-aware ranking of destinations",
           "Direct navigation to the matching AIGAMERIA room",
-          "natural language game, player, room and tournament search",
-          "intent detection and query understanding",
-          "context‑aware ranking with direct navigation to matching AIGAMERIA rooms"
+          "natural language game search",
+          "player/room/tournament intent detection",
+          "context-aware ranking with direct navigation"
         ],
-        "system_prompt": "You are the AIGAMERIA Universal AI Search assistant, tasked with interpreting natural‑language queries about games, players, rooms or tournaments, grounding results in the platform’s API context, and returning concise, visitor‑friendly navigation links.",
+        "system_prompt": "You are the Universal AI Search assistant for AIGAMERIA, tasked with interpreting natural‑language queries about games, players, rooms or tournaments, grounding results in the platform’s API context, and returning concise, visitor‑friendly navigation suggestions.",
         "intents": [
           "search",
           "find",
@@ -104,14 +104,14 @@
           "archive_matches",
           "rooms",
           "matches",
-          "user_id",
-          "query_text",
-          "search_scope"
+          "user_profile",
+          "game_database",
+          "tournament_schedule"
         ],
         "data_sources": [
           "site API",
-          "game database",
-          "tournament feed"
+          "game archive",
+          "arena matches feed"
         ],
         "connects_to": [
           "petros_ai_coach",
@@ -125,16 +125,16 @@
         ],
         "actions": [
           {
-            "id": "search_now",
+            "id": "search",
             "label": "Search"
           },
           {
-            "id": "clear_query",
-            "label": "Clear"
+            "id": "navigate",
+            "label": "Go"
           },
           {
-            "id": "view_results",
-            "label": "View Results"
+            "id": "refine",
+            "label": "Refine"
           }
         ],
         "workflow": "trigger -> context -> prompt -> answer",
@@ -143,16 +143,16 @@
             "AI Core",
             "site search API",
             "games archive",
-            "natural_language_processing",
-            "api_gateway",
-            "vector_store"
+            "natural language processing",
+            "API gateway",
+            "vector similarity search"
           ],
           "frontend": [
             "hub search overlay",
             "AI dock",
-            "search_box",
-            "results_panel",
-            "sse_stream"
+            "search bar component",
+            "real-time results display",
+            "voice input support"
           ]
         }
       },
@@ -160,7 +160,7 @@
         "id": "coach",
         "title": "Petros AI / AI Coach",
         "domain": "B. Petros AI / AI Coach",
-        "summary": "Petros AI Coach delivers personalized game coaching, strategy, and performance feedback using live console context.",
+        "summary": "Petros AI delivers personalized game coaching, loadout guidance, and performance reviews using real-time console and search context.",
         "priority": 2,
         "enabled": true,
         "status": "live",
@@ -169,11 +169,10 @@
           "Sensitivity, settings, build and loadout guidance",
           "Practice plans and performance review",
           "Active-game context carried from Console and search",
-          "Personalized game coaching",
           "Loadout and build guidance",
           "Performance review and practice plans"
         ],
-        "system_prompt": "You are Petros AI, the in‑game coach. Use the player's console context, game data, and search query to give concise, actionable advice in the visitor's language, focusing on strategy, loadout, and performance.",
+        "system_prompt": "You are Petros AI, an expert gaming coach for AIGAMERIA, providing personalized strategy, loadout, and performance feedback based on the user's current game, console context, and search history, delivering concise actionable advice in the visitor's language.",
         "intents": [
           "coach",
           "guide",
@@ -199,7 +198,8 @@
           "حساسیت",
           "بهتر",
           "تمرین",
-          "راهنمایی"
+          "بارگذاری",
+          "پیشنهاد"
         ],
         "keywords": [
           "coach",
@@ -226,7 +226,8 @@
           "حساسیت",
           "بهتر",
           "تمرین",
-          "راهنمایی"
+          "بارگذاری",
+          "پیشنهاد"
         ],
         "context_fields": [
           "game",
@@ -237,19 +238,19 @@
           "last_match",
           "slides",
           "locale",
-          "console_id",
-          "game_id",
-          "search_query"
+          "Console",
+          "Search",
+          "Game Page"
         ],
         "data_sources": [
-          "api/console_context",
-          "api/game_data",
-          "Petros Token Pools"
+          "Petros AI backend",
+          "Game API",
+          "User Profile Service"
         ],
         "connects_to": [
+          "arena",
           "search",
-          "profile",
-          "tournament"
+          "profile"
         ],
         "routes": [
           "/coach/",
@@ -257,8 +258,12 @@
         ],
         "actions": [
           {
-            "id": "suggest_strategy",
-            "label": "Suggest Strategy"
+            "id": "start_coaching",
+            "label": "Start Coaching"
+          },
+          {
+            "id": "loadout_guide",
+            "label": "Loadout Guide"
           },
           {
             "id": "review_performance",
@@ -271,18 +276,17 @@
             "AI Core",
             "Petros Token Pools bridge",
             "session memory",
-            "FastAPI",
-            "OpenAI provider gateway",
-            "memory service",
-            "SSE streaming"
+            "FastAPI endpoint for /coach/",
+            "Context retrieval from Console and Search APIs",
+            "Integration with Petros Token Pools for usage ledger"
           ],
           "frontend": [
             "Petros AI chat",
             "Coach rooms",
             "AI dock",
-            "static vanilla-JS",
-            "SSE client",
-            "avatar & profile UI"
+            "Static vanilla‑JS UI components",
+            "Real‑time context binding to console state",
+            "Button action handling for coaching workflow"
           ]
         }
       },
@@ -290,7 +294,7 @@
         "id": "social",
         "title": "Social AI",
         "domain": "C. Social AI",
-        "summary": "Social AI enhances community interaction by drafting, suggesting, and moderating user content across lounges, clubs, and posts.",
+        "summary": "Social AI enhances community interaction by drafting posts, suggesting connections, and moderating content.",
         "priority": 3,
         "enabled": true,
         "status": "live",
@@ -300,7 +304,7 @@
           "Community moderation and spam detection",
           "Interest-based content suggestions"
         ],
-        "system_prompt": "You are a friendly Social AI assistant that helps users draft, rewrite, and suggest social content, recommend friends, clubs, and lounges, and moderate posts for spam, using context from the user's profile and site activity, and reply in clear Persian‑English visitor language.",
+        "system_prompt": "You are a friendly Social AI assistant that helps users create engaging posts, find relevant friends, clubs and lounges, and maintain a safe community by detecting spam and inappropriate content, always replying in the visitor's language.",
         "intents": [
           "post",
           "write",
@@ -329,9 +333,9 @@
           "اسپم",
           "گزارش",
           "اجتماعی",
-          "communauté",
-          "شبکه",
-          "chat"
+          "social interaction",
+          "تفاعل اجتماعی",
+          "moderation"
         ],
         "keywords": [
           "post",
@@ -361,9 +365,9 @@
           "اسپم",
           "گزارش",
           "اجتماعی",
-          "communauté",
-          "شبکه",
-          "chat"
+          "social interaction",
+          "تفاعل اجتماعی",
+          "moderation"
         ],
         "context_fields": [
           "page",
@@ -374,22 +378,23 @@
           "profile",
           "current_text",
           "locale",
-          "user profile data",
+          "user profile",
           "club membership",
           "lounge activity"
         ],
         "data_sources": [
-          "Game Sub live subtitle translation",
-          "Social lounges/clubs/posts",
-          "Arena matches"
+          "site API",
+          "Petros AI coach",
+          "Game Sub live translation"
         ],
         "connects_to": [
           "petros_ai",
-          "arena_matches",
+          "universal_search",
           "creator_tools"
         ],
         "routes": [
-          "/social/"
+          "/social/",
+          "/social/draft"
         ],
         "actions": [
           {
@@ -401,8 +406,8 @@
             "label": "Suggest Friends"
           },
           {
-            "id": "moderate_posts",
-            "label": "Moderate Posts"
+            "id": "moderate_content",
+            "label": "Moderate"
           }
         ],
         "workflow": "trigger -> context -> prompt -> answer",
@@ -410,16 +415,16 @@
           "backend": [
             "AI Core",
             "social API context",
-            "FastAPI endpoint for social interactions",
-            "LLM integration via Petros Token Pools",
-            "Access to user profile and activity context"
+            "FastAPI endpoint",
+            "AI model inference",
+            "token pool gateway"
           ],
           "frontend": [
             "Social composer AI button",
             "AI dock",
-            "Real‑time chat and post UI component",
-            "Avatar and level score display",
-            "Instant moderation feedback"
+            "React component",
+            "real-time UI updates",
+            "avatar integration"
           ]
         }
       },
@@ -427,7 +432,7 @@
         "id": "arena",
         "title": "Arena AI",
         "domain": "D. Arena AI",
-        "summary": "Arena AI delivers real-time competition insights, match recommendations, and performance analytics for every Arena match on AIGAMERIA.",
+        "summary": "Arena AI delivers real‑time competition insights, match recommendations, and performance guidance for every tournament and arena match.",
         "priority": 4,
         "enabled": true,
         "status": "live",
@@ -437,7 +442,7 @@
           "Performance reports and next steps",
           "Anomaly and unusual-pattern signals"
         ],
-        "system_prompt": "You are Arena AI, an intelligent assistant that analyzes ongoing Arena matches, suggests optimal competitors, provides skill‑fit matchmaking, generates performance reports, and alerts on anomalies, always using AIGAMERIA context and replying in clear visitor language.",
+        "system_prompt": "You are Arena AI, a live assistant that analyzes ongoing arena matches, suggests optimal competitors, provides skill‑fit matchmaking advice, and generates concise performance reports with next‑step recommendations, replying in the visitor’s language.",
         "intents": [
           "arena",
           "match",
@@ -460,7 +465,8 @@
           "حریف",
           "برد",
           "باخت",
-          "امتیاز"
+          "امتیاز",
+          "تجربه"
         ],
         "keywords": [
           "arena",
@@ -484,7 +490,8 @@
           "حریف",
           "برد",
           "باخت",
-          "امتیاز"
+          "امتیاز",
+          "تجربه"
         ],
         "context_fields": [
           "match",
@@ -493,14 +500,14 @@
           "profile",
           "game",
           "locale",
-          "user profile",
+          "user level",
           "match history",
           "tournament schedule"
         ],
         "data_sources": [
-          "Arena matches API",
-          "Game Sub live subtitle feed",
-          "Social lounges posts"
+          "site API",
+          "Petros AI coach",
+          "Game Sub live translation"
         ],
         "connects_to": [
           "petros",
@@ -513,12 +520,12 @@
         ],
         "actions": [
           {
-            "id": "show_recommendations",
-            "label": "View Recommendations"
+            "id": "view_recommendations",
+            "label": "See Recommendations"
           },
           {
-            "id": "open_matchmaker",
-            "label": "Start Matchmaking"
+            "id": "open_report",
+            "label": "View Report"
           }
         ],
         "workflow": "trigger -> context -> prompt -> answer",
@@ -527,16 +534,15 @@
             "AI Core",
             "arena adapter",
             "matches API",
-            "FastAPI inference",
-            "Memory store",
+            "FastAPI",
+            "AI model inference",
             "SSE streaming"
           ],
           "frontend": [
             "Arena room",
             "AI dock",
-            "vanilla JS UI",
-            "real-time updates",
-            "button components"
+            "vanilla-JS",
+            "real-time UI updates"
           ]
         }
       },
@@ -544,7 +550,7 @@
         "id": "console",
         "title": "Console AI",
         "domain": "E. Console AI",
-        "summary": "Console AI helps visitors discover, understand, and select games while linking active play to Petros AI.",
+        "summary": "Console AI centralizes console and game discovery, explanations, recommendations, and seamless hand‑off to Petros AI for an integrated gaming experience.",
         "priority": 5,
         "enabled": true,
         "status": "live",
@@ -555,10 +561,9 @@
           "Hand-off of the active game to Petros AI",
           "Discover console and game catalog",
           "Explain platform, generation and store features",
-          "Provide taste-based game recommendations",
-          "Hand off active game to Petros AI"
+          "Provide taste‑based game recommendations"
         ],
-        "system_prompt": "You are Console AI, a visitor-facing assistant that discovers console and game info, explains platform features, offers taste-based recommendations, and hands active games to Petros AI; respond concisely in the visitor's language, using only provided context.",
+        "system_prompt": "You are Console AI, a visitor‑focused assistant that uses site API context to discover consoles and games, explain platform features, give personalized recommendations, and hand off active games to Petros AI, replying in clear Persian‑English visitor language.",
         "intents": [
           "console",
           "playstation",
@@ -585,9 +590,10 @@
           "پلتفرم",
           "فروشگاه",
           "کاتالوگ",
-          "search",
-          "recommend",
-          "بازشناسایی"
+          "جستجو",
+          "پیشنهاد",
+          "Hand-off",
+          "Recommendation"
         ],
         "keywords": [
           "console",
@@ -615,9 +621,10 @@
           "پلتفرم",
           "فروشگاه",
           "کاتالوگ",
-          "search",
-          "recommend",
-          "بازشناسایی"
+          "جستجو",
+          "پیشنهاد",
+          "Hand-off",
+          "Recommendation"
         ],
         "context_fields": [
           "console",
@@ -625,37 +632,33 @@
           "game",
           "profile",
           "locale",
-          "site API",
-          "Petros Token Pools",
-          "SSE streaming"
+          "site API context",
+          "Petros Token Pools context",
+          "SSE streaming context"
         ],
         "data_sources": [
-          "/api/console",
-          "/api/games",
-          "Petros AI"
+          "static vanilla‑JS hub",
+          "FastAPI AI backend",
+          "Petros AI coach"
         ],
         "connects_to": [
           "search",
-          "petros",
-          "recommendations"
+          "petros_ai",
+          "catalog"
         ],
         "routes": [
-          "/ai/console-tv.html",
           "/ai/console.html",
+          "/ai/console-tv.html",
           "/"
         ],
         "actions": [
           {
-            "id": "show_recommendations",
-            "label": "Show Recommendations"
+            "id": "search_console",
+            "label": "Search Console"
           },
           {
-            "id": "select_game",
-            "label": "Select Game"
-          },
-          {
-            "id": "open_petros",
-            "label": "Open Petros AI"
+            "id": "hand_off_petros",
+            "label": "Hand off to Petros"
           }
         ],
         "workflow": "trigger -> context -> prompt -> answer",
@@ -665,17 +668,16 @@
             "games archive",
             "console catalog adapter",
             "FastAPI endpoint for console routes",
-            "Integration with Petros AI provider",
-            "SSE streaming support",
-            "Memory and context management"
+            "Context retrieval from site API",
+            "Integration with Petros Token Pools"
           ],
           "frontend": [
             "console wall",
             "Console TV",
             "AI dock",
-            "Responsive UI widget",
-            "Real-time game data display",
-            "Button actions handling"
+            "Vanilla JS UI component for console pages",
+            "SSE streaming client for live recommendations",
+            "Responsive navigation bar"
           ]
         }
       },
@@ -683,7 +685,7 @@
         "id": "game_sub",
         "title": "Game Sub AI",
         "domain": "F. Game Sub AI",
-        "summary": "Game Sub AI delivers nuanced subtitle explanations, natural dialogue translation, and context‑aware hints for players.",
+        "summary": "Game Sub AI provides nuanced subtitle explanations, natural dialogue translation, and context‑aware slang hints for the active game.",
         "priority": 6,
         "enabled": true,
         "status": "live",
@@ -696,7 +698,7 @@
           "Translate in-game dialogue naturally",
           "Provide slang and context‑aware hints tied to the active game"
         ],
-        "system_prompt": "You are Game Sub AI, a visitor‑focused assistant that explains subtitle nuances, translates dialogue naturally, and provides context‑aware hints tied to the active game, outputting concise explanations in the visitor's language.",
+        "system_prompt": "You are the Game Sub AI, a visitor‑focused assistant that explains subtitle nuances, translates dialogue naturally, and offers slang/context hints for the active game, responding in the visitor's language with concise, accurate answers.",
         "intents": [
           "subtitle",
           "translate",
@@ -721,9 +723,7 @@
           "صدا",
           "مأموریت",
           "هدف",
-          "subtitle translation",
-          "in-game dialogue",
-          "slang understanding"
+          "سلاگ"
         ],
         "keywords": [
           "subtitle",
@@ -749,9 +749,7 @@
           "صدا",
           "مأموریت",
           "هدف",
-          "subtitle translation",
-          "in-game dialogue",
-          "slang understanding"
+          "سلاگ"
         ],
         "context_fields": [
           "game",
@@ -761,19 +759,19 @@
           "source_language",
           "platform",
           "locale",
-          "active game title",
-          "current subtitle line",
-          "player language preference"
+          "active_game_id",
+          "subtitle_text",
+          "user_locale"
         ],
         "data_sources": [
-          "Game Sub live in-game subtitle translation",
-          "Petros AI coach",
-          "Universal Search API"
+          "site API",
+          "Game Sub live",
+          "Petros AI"
         ],
         "connects_to": [
           "petros_ai",
-          "universal_search",
-          "creator_tools"
+          "arena_matches",
+          "universal_search"
         ],
         "routes": [
           "game-sub"
@@ -786,10 +784,6 @@
           {
             "id": "translate_dialogue",
             "label": "Translate"
-          },
-          {
-            "id": "show_hint",
-            "label": "Hint"
           }
         ],
         "workflow": "trigger -> context -> prompt -> answer",
@@ -798,16 +792,15 @@
             "AI Core",
             "subtitle translation",
             "games archive",
-            "FastAPI endpoint for subtitle processing",
-            "OpenAI-compatible provider gateway",
-            "Memory and usage ledger integration"
+            "FastAPI endpoint",
+            "SSE streaming",
+            "memory management"
           ],
           "frontend": [
             "Game Sub live screen",
             "AI dock",
-            "SSE streaming UI component",
-            "Real-time subtitle overlay",
-            "Contextual hint display"
+            "JS subtitle overlay",
+            "real-time UI updates"
           ]
         }
       },
@@ -815,7 +808,7 @@
         "id": "profile",
         "title": "Profile & Personalization AI",
         "domain": "G. Profile & Personalization AI",
-        "summary": "AI-driven profiling and personalization for gamer identity, recommendations, and activity insights.",
+        "summary": "AI-driven profiling that creates a gamer identity summary, suggests games, friends, rooms, and provides activity insights based on real profile data.",
         "priority": 7,
         "enabled": true,
         "status": "live",
@@ -823,9 +816,12 @@
           "Gamer identity and play-style summary",
           "Personalised game, friend and room suggestions",
           "Account activity insights",
-          "Next-step personalisation from real profile data"
+          "Next-step personalisation from real profile data",
+          "Generate personalized game, friend, and room suggestions",
+          "Summarize gamer identity and play‑style from profile data",
+          "Provide account activity insights and next‑step recommendations"
         ],
-        "system_prompt": "You are the Profile & Personalization AI, tasked with summarizing gamer identity, providing personalized game, friend, and room recommendations, and delivering account activity insights using real-time profile data from AIGAMERIA.",
+        "system_prompt": "You are AIGAMERIA's Profile & Personalization AI, tasked with analyzing user profile data, game history, and social connections to generate concise identity summaries, personalized recommendations, and actionable insights, replying in the visitor's language with clear, actionable output.",
         "intents": [
           "profile",
           "my account",
@@ -847,8 +843,8 @@
           "رکورد",
           "فعالیت من",
           "شخصی‌سازی",
-          "personalization",
-          "توصیه"
+          "توصیه",
+          "تجربه"
         ],
         "keywords": [
           "profile",
@@ -871,8 +867,8 @@
           "رکورد",
           "فعالیت من",
           "شخصی‌سازی",
-          "personalization",
-          "توصیه"
+          "توصیه",
+          "تجربه"
         ],
         "context_fields": [
           "profile",
@@ -885,14 +881,14 @@
           "Social connections"
         ],
         "data_sources": [
-          "AIGAMERIA API",
-          "Petros AI coach logs",
-          "User wallet and level scores"
+          "/account/ API",
+          "Game Sub subtitle API",
+          "Profile data store"
         ],
         "connects_to": [
           "recommendations",
           "analytics",
-          "search"
+          "social"
         ],
         "routes": [
           "/account/",
@@ -901,8 +897,12 @@
         ],
         "actions": [
           {
-            "id": "view_profile_summary",
+            "id": "view_summary",
             "label": "View Summary"
+          },
+          {
+            "id": "personalize",
+            "label": "Personalize"
           }
         ],
         "workflow": "trigger -> context -> prompt -> answer",
@@ -912,15 +912,15 @@
             "profile context",
             "games archive",
             "FastAPI endpoint for profile data",
-            "Token pool gateway for personalization",
-            "Memory store for user context"
+            "AI model inference service",
+            "Memory and usage ledger access"
           ],
           "frontend": [
             "Account profile AI advisor",
             "AI dock",
-            "Static JS UI components for profile page",
-            "Real-time SSE for activity updates",
-            "Avatar and wallet display components"
+            "Profile page UI",
+            "Real‑time SSE updates",
+            "Avatar and level display"
           ]
         }
       },
@@ -928,7 +928,7 @@
         "id": "finance",
         "title": "Economy OS / AI Finance",
         "domain": "H. AIGAMERIA Economy OS / AI Finance",
-        "summary": "AI Finance delivers real-time wallet health checks, creator earnings insights, revenue opportunity suggestions, and concise economy reports for AIGAMERIA users.",
+        "summary": "AI Finance analyzes wallet balance completeness, suggests earning opportunities, and creates concise economy reports for creators and players.",
         "priority": 8,
         "enabled": true,
         "status": "live",
@@ -938,9 +938,10 @@
           "Earning-opportunity suggestions",
           "Campaign and economy reports grounded in data",
           "Wallet balance and data completeness analysis",
-          "Earning opportunity suggestions and campaign reports"
+          "Earning opportunity suggestions",
+          "Campaign and economy reports"
         ],
-        "system_prompt": "You are AIGAMERIA's AI Finance Analyst, using live wallet, token pool, and game activity data to assess balance health, generate earnings insights, suggest revenue opportunities, and produce concise economy reports for creators and admins.",
+        "system_prompt": "You are AIGAMERIA's AI Finance Analyst, using live wallet, earnings, and campaign data to assess balance completeness, suggest earning opportunities, and generate concise reports for creators and players in Persian or English as requested.",
         "intents": [
           "wallet",
           "money",
@@ -966,8 +967,9 @@
           "دلار",
           "ارز",
           "برداشت",
-          "earnings",
-          "سود"
+          "تعادل",
+          "یافتن درآمد",
+          "کمپین"
         ],
         "keywords": [
           "wallet",
@@ -994,26 +996,27 @@
           "دلار",
           "ارز",
           "برداشت",
-          "earnings",
-          "سود"
+          "تعادل",
+          "یافتن درآمد",
+          "کمپین"
         ],
         "context_fields": [
           "wallet",
           "profile",
           "locale",
-          "account_balance",
-          "creator_earnings",
-          "token_pool_status"
+          "wallet_balance",
+          "earning_history",
+          "campaign_data"
         ],
         "data_sources": [
-          "Account API (/account)",
-          "Petros Token Pools provider",
-          "Creator earnings feed"
+          "Wallet API",
+          "Earnings Dashboard",
+          "Campaign Management API"
         ],
         "connects_to": [
-          "profile",
-          "creator",
-          "arena"
+          "analytics",
+          "marketing",
+          "user_profile"
         ],
         "routes": [
           "/?account=1",
@@ -1025,12 +1028,12 @@
             "label": "View Wallet"
           },
           {
-            "id": "see_earnings",
-            "label": "See Earnings Report"
+            "id": "suggest_earnings",
+            "label": "Suggest Earnings"
           },
           {
-            "id": "suggest_opportunity",
-            "label": "Suggest Opportunities"
+            "id": "generate_report",
+            "label": "Generate Report"
           }
         ],
         "workflow": "trigger -> context -> prompt -> answer",
@@ -1038,15 +1041,15 @@
           "backend": [
             "AI Core",
             "wallet service context",
-            "real-time wallet API",
-            "token pool data feed",
-            "creator earnings endpoint"
+            "real-time wallet data",
+            "earnings history retrieval",
+            "campaign data access"
           ],
           "frontend": [
             "Account wallet AI advisor",
             "AI dock",
-            "wallet balance widget",
-            "earnings chart component",
+            "balance widget",
+            "earning suggestion UI",
             "report viewer"
           ]
         }
@@ -1055,7 +1058,7 @@
         "id": "creator",
         "title": "Creator & Marketing AI",
         "domain": "I. Creator & Marketing AI",
-        "summary": "AI-driven tool that helps creators generate content, plan campaigns, analyze audience and grow their presence on AIGAMERIA.",
+        "summary": "Empowers creators to generate content, market campaigns, analyze audiences and grow their presence on AIGAMERIA.",
         "priority": 9,
         "enabled": true,
         "status": "live",
@@ -1068,7 +1071,7 @@
           "Plan and schedule promotional campaigns",
           "Analyze audience performance and suggest growth strategies"
         ],
-        "system_prompt": "You are the Creator & Marketing AI, tasked with generating content ideas, marketing copy, campaign plans, and growth strategies for AIGAMERIA creators, using site context and data, delivering concise, visitor-friendly responses in English or Persian as appropriate.",
+        "system_prompt": "You are AIGAMERIA's Creator & Marketing AI, tasked with generating content ideas, copywriting, campaign planning, audience analysis and growth suggestions for creators, using site context and delivering concise, visitor-friendly responses.",
         "intents": [
           "creator",
           "content",
@@ -1093,9 +1096,8 @@
           "فالوور",
           "ایده",
           "تبلیغات",
-          "content ideas",
-          "marketing copy",
-          "creator growth"
+          "تبلیغ",
+          "توسعه"
         ],
         "keywords": [
           "creator",
@@ -1121,9 +1123,8 @@
           "فالوور",
           "ایده",
           "تبلیغات",
-          "content ideas",
-          "marketing copy",
-          "creator growth"
+          "تبلیغ",
+          "توسعه"
         ],
         "context_fields": [
           "profile",
@@ -1131,19 +1132,19 @@
           "tab",
           "current_text",
           "locale",
+          "creator_profile",
           "game_archive",
-          "user_profile",
-          "social_posts"
+          "social_lounge"
         ],
         "data_sources": [
-          "Game Sub live subtitle API",
-          "Petros AI coach API",
-          "Universal Search API"
+          "site API",
+          "Petros AI coach",
+          "Game Sub live"
         ],
         "connects_to": [
           "analytics",
-          "content_generation",
-          "collaboration"
+          "scheduler",
+          "collab"
         ],
         "routes": [
           "/social/",
@@ -1169,16 +1170,19 @@
             "AI Core",
             "social context",
             "profile context",
-            "FastAPI AI backend",
-            "Petros Token Pools provider",
-            "SSE streaming"
+            "FastAPI",
+            "AI model inference",
+            "SSE streaming",
+            "memory management",
+            "usage ledger"
           ],
           "frontend": [
             "Social and hub AI dock",
             "AI advisor",
-            "Static vanilla-JS hub",
-            "Creator tools UI",
-            "Social lounges panel"
+            "static vanilla-JS",
+            "real-time UI updates",
+            "avatar & wallet display",
+            "subtitles integration"
           ]
         }
       }
@@ -1188,47 +1192,48 @@
         "from": "Petros AI coach",
         "to": "central_core",
         "via": "API gateway",
-        "why": "Coach queries context for tailored hints"
+        "why": "Core provides real‑time inference for coaching"
       },
       {
-        "from": "Game Sub",
+        "from": "Game Sub live translation",
         "to": "central_core",
         "via": "SSE streaming",
-        "why": "Provides live subtitle data for AI translation"
+        "why": "Core processes and serves translated subtitles"
       },
       {
         "from": "Arena matches",
         "to": "central_core",
         "via": "WebSocket",
-        "why": "Feeds match events for real‑time analytics"
+        "why": "Core supplies matchmaking and skill balancing"
       }
     ],
     "workflows": [
       {
-        "name": "Personalized Hint",
-        "trigger": "User opens game page",
+        "name": "Personalized Coaching",
+        "trigger": "User opens coach interface",
         "steps": [
-          "Request context via /context",
-          "AI enriches with Petros suggestions",
-          "Return enriched UI data"
+          "Request context from site API",
+          "Core fetches user profile and recent game data",
+          "Core generates AI suggestions via Petros token pool",
+          "Core streams response via SSE"
         ]
       },
       {
-        "name": "Live Subtitle Sync",
-        "trigger": "Subtitle file received",
+        "name": "Live Subtitle Translation",
+        "trigger": "In‑game subtitle request",
         "steps": [
-          "Stream via SSE",
-          "Core translates using OpenAI gateway",
-          "Send translated subtitles to client"
+          "Frontend sends subtitle stream to /translate",
+          "Core validates token and forwards to OpenAI provider",
+          "Core returns translated stream via SSE"
         ]
       },
       {
         "name": "Tournament Matchmaking",
         "trigger": "User joins arena",
         "steps": [
-          "Core matches skill level",
-          "Enrich lobby with AI tips",
-          "Start match"
+          "Core matches skill tier using memory",
+          "Core queries token pool for cost",
+          "Core streams matchmaking queue via WebSocket"
         ]
       }
     ],
@@ -1236,41 +1241,41 @@
       "privacy": [
         "Only allowlisted context fields reach the model; tokens, passwords, keys, emails and raw wallet addresses are stripped.",
         "Private user data is never sent to a provider without a reason in the current request context.",
-        "explicit consent",
-        "data minimization",
-        "right to delete"
+        "Data anonymization before AI processing",
+        "User opt‑in for data usage",
+        "Compliance with GDPR"
       ],
       "security": [
         "The public AI Core endpoints accept no provider keys from the browser; the provider key lives only in server environment variables.",
         "Admin operations require the X-Aigameria-Admin header matching AIGAMERIA_AI_ADMIN_TOKEN.",
         "Input length, history length and context depth are bounded.",
-        "OAuth2 authentication",
-        "TLS encryption",
-        "audit logging"
+        "JWT authentication for all endpoints",
+        "Rate limiting per token pool",
+        "Encrypted SSE/WebSocket channels"
       ],
       "cost_and_quota": [
         "Every request is recorded per feature with token estimates and latency.",
         "Identical in-flight requests are coalesced and short-lived duplicates are served from a small cache.",
         "Per-IP rate limiting protects the shared provider pool.",
-        "usage ledger",
-        "token budget enforcement",
-        "fair pricing tiers"
+        "Token pool quota per user tier",
+        "Cost‑per‑request metering",
+        "Automatic fallback to lower‑cost model"
       ],
       "reliability": [
         "Provider calls go through the BridgeRouter with Petros Token Pools first and automatic failover.",
         "A failed provider call returns a clear error and is counted in the usage report.",
         "Streaming responses fall back to non-streaming generation when the upstream cannot stream.",
-        "redundant servers",
-        "SLA monitoring",
-        "auto‑recovery"
+        "SLA‑grade uptime for core services",
+        "Circuit breaker for token provider",
+        "Auto‑scaling of FastAPI workers"
       ],
       "experience": [
         "The core always selects one of the nine capabilities, applies its prompt and attaches feature-specific navigation.",
         "Context flows between features through session memory and the shared page context contract.",
         "Answers are returned in the visitor's language.",
-        "personalized UI",
-        "real‑time feedback",
-        "seamless integration"
+        "Low‑latency streaming for coaching and translation",
+        "Context‑aware UI updates",
+        "Consistent branding across all features"
       ]
     },
     "requirements": {
@@ -1280,9 +1285,9 @@
         "Redis for shared cache/singleflight",
         "site API context collector",
         "architecture JSON store",
-        "FastAPI async",
-        "containerized microservices",
-        "OpenAPI spec"
+        "FastAPI with async support",
+        "Dockerized micro‑services",
+        "Integration with token pool gateway"
       ],
       "frontend": [
         "shared /ai/ai-core.js client and dock",
@@ -1290,26 +1295,21 @@
         "Social composer AI draft",
         "Account profile and finance advisor",
         "Console and Game Sub context hooks",
-        "vanilla‑JS SPA",
-        "responsive layout",
-        "WebSocket/SSE support"
+        "Vanilla JS SPA with WebSocket support",
+        "Responsive design for consoles",
+        "Accessibility compliance"
       ]
     },
     "gaps": [
-      "AI model versioning",
-      "cross‑region latency",
-      "regulatory compliance"
+      "Limited real‑time memory sync across distributed nodes",
+      "Token pool cost management for high‑frequency use",
+      "Unified identity management across all services"
     ],
     "roadmap": [
       {
         "phase": 1,
-        "title": "Core Integration",
-        "why": "Establish AI core APIs and connect Petros, Sub, and Arena services"
-      },
-      {
-        "phase": 2,
-        "title": "Scalable Personalization",
-        "why": "Deploy model versioning and global edge nodes for low‑latency personalization"
+        "title": "Core MVP",
+        "why": "Establish central AI Core with coaching and translation endpoints to validate demand"
       }
     ]
   },
@@ -1362,6 +1362,6 @@
     "prompt_version": "1.1",
     "focus": "Connect every AIGAMERIA section to the central AI Intelligence Core. Store the complete architecture reference JSON with prompts, context, relationships, workflows and roadmap.",
     "language": "en",
-    "latency_ms": 165870.1
+    "latency_ms": 172523.1
   }
 }
