@@ -145,6 +145,7 @@ export function openRuntime({ root, entry, game, onExit }) {
   const info = gameRuntime(game);
   let frame = null;
   let slowTimer = 0;
+  let paused = false;
 
   function clearTimers() {
     if (slowTimer) clearTimeout(slowTimer);
@@ -187,6 +188,20 @@ export function openRuntime({ root, entry, game, onExit }) {
     }
   }
 
+  function setPaused(next) {
+    if (!frame || !info.embeddable) return;
+    paused = Boolean(next);
+    frame.dataset.paused = paused ? 'yes' : 'no';
+    const overlay = root.querySelector('[data-rt-paused]');
+    if (overlay) overlay.hidden = !paused;
+    const button = root.querySelector('[data-rt-pause]');
+    if (button) {
+      button.textContent = paused ? 'Resume' : 'Pause';
+      button.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
+    if (paused && document.activeElement && root.contains(document.activeElement)) document.activeElement.blur();
+  }
+
   const open =
     info.launchUrl || game.sourceUrl
       ? '<a class="rt-link" href="' + esc(info.launchUrl || game.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Open in a new tab</a>'
@@ -196,7 +211,7 @@ export function openRuntime({ root, entry, game, onExit }) {
     '<strong>' + esc(game.title || game.id) + '</strong>' +
     '<span class="rt-meta">' + esc([entry && (entry.label || entry.name), info.label].filter(Boolean).join(' · ')) + '</span>' +
     open +
-    (info.embeddable ? '<button class="rt-exit" type="button" data-rt-full>Fullscreen</button>' : '') +
+    (info.embeddable ? '<button class="rt-exit" type="button" data-rt-pause aria-pressed="false">Pause</button><button class="rt-exit" type="button" data-rt-full>Fullscreen</button>' : '') +
     '<button class="rt-exit" type="button" data-rt-exit>Back</button>' +
     '</header>';
 
@@ -210,6 +225,11 @@ export function openRuntime({ root, entry, game, onExit }) {
       '<p class="rt-slow" data-rt-slow hidden>Still loading — if nothing appears, open it in a new tab' +
       (info.launchUrl ? ' (<a href="' + esc(info.launchUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(info.launchUrl) + '</a>)' : '') +
       '.</p>' +
+      '<div class="rt-paused" data-rt-paused hidden><section class="rt-card" role="status">' +
+      '<h2>Paused</h2><p class="rt-status">The game is paused.</p>' +
+      '<p class="rt-note">Resume returns to the game; the console stays in the TV.</p>' +
+      '<button class="rt-exit" type="button" data-rt-resume>Resume</button>' +
+      '</section></div>' +
       '</div>';
   } else if (info.kind === 'external' && info.launchUrl) {
     // The archive marks this build for its own site: it opens in a new tab, and
@@ -248,6 +268,8 @@ export function openRuntime({ root, entry, game, onExit }) {
   root.dataset.framed = info.embeddable ? 'yes' : 'no';
   root.querySelectorAll('[data-rt-exit]').forEach((button) => button.addEventListener('click', leave));
   root.querySelectorAll('[data-rt-full]').forEach((button) => button.addEventListener('click', fullscreen));
+  root.querySelectorAll('[data-rt-pause]').forEach((button) => button.addEventListener('click', () => setPaused(!paused)));
+  root.querySelectorAll('[data-rt-resume]').forEach((button) => button.addEventListener('click', () => setPaused(false)));
   frame = root.querySelector('.rt-frame');
   if (frame) {
     const loading = root.querySelector('[data-rt-loading]');
@@ -268,6 +290,10 @@ export function openRuntime({ root, entry, game, onExit }) {
     destroy,
     leave,
     fullscreen,
+    setPaused,
+    get paused() {
+      return paused;
+    },
     framed: Boolean(frame),
     kind: info.kind,
     label: info.label,

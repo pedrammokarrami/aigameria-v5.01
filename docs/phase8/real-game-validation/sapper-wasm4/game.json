@@ -1,0 +1,649 @@
+{
+  "schema": "aigameria.phase8.game-validation/1",
+  "generated_at": "2026-12-22T12:12:56.287Z",
+  "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+  "run_id": "51053496373",
+  "browser": "Chromium 161.0.8219.4",
+  "id": "sapper-wasm4",
+  "title": "Sapper (WASM-4)",
+  "runtimeId": "wasm4",
+  "control": false,
+  "launchUrl": "https://ov7a.github.io/sapper/",
+  "license": "MIT",
+  "legalStatus": "OPEN_LICENSE",
+  "status": "NOT_PLAYABLE",
+  "viewports": {
+    "desktop": {
+      "id": "sapper-wasm4",
+      "title": "Sapper (WASM-4)",
+      "runtimeId": "wasm4",
+      "control": false,
+      "viewport": "desktop",
+      "viewportSize": {
+        "width": 1280,
+        "height": 800
+      },
+      "launchUrl": "https://ov7a.github.io/sapper/",
+      "license": "MIT",
+      "legalStatus": "OPEN_LICENSE",
+      "runtime": {
+        "id": "wasm4",
+        "requires": {
+          "iframe": true,
+          "canvas": true,
+          "webAssembly": true
+        },
+        "game_ids": [
+          "sapper-wasm4",
+          "formula-1-wasm4"
+        ]
+      },
+      "status": "NOT_PLAYABLE",
+      "reason": "real input was delivered but neither the rendered picture nor the game DOM changed",
+      "checks": {
+        "launcher_ready": true,
+        "manifest_integrity": "PASS",
+        "upstream": "PASS",
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": false,
+        "progression_observed": false,
+        "motion": false,
+        "audio_expected": false,
+        "audio_observed": false,
+        "save_expected": false,
+        "save_measured": false,
+        "save_persisted": null,
+        "exit_returned_to_console_tv": false
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 17,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+              "run_id": "51053496373",
+              "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+              "generated_at": "2026-12-22T12:10:31.165Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "PASS",
+            "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+            "mismatches": []
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "sapper-wasm4",
+          "gameTitle": "Sapper (WASM-4)",
+          "runtimeId": "wasm4",
+          "launchUrl": "https://ov7a.github.io/sapper/",
+          "launchedAt": "2026-12-22T12:11:08.506Z",
+          "loadedAt": "2026-12-22T12:11:08.805Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true,
+            "webAssembly": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "the page exposes on-screen WASM-4 buttons where present",
+            "touch": "tap the on-screen X/Z buttons (real touch input)",
+            "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T12:11:08.504Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 1280,
+          "height": 735,
+          "bytes": 9208,
+          "nonBlankRatio": 1,
+          "colors": 4,
+          "mean": 143.4,
+          "stdDev": 99.4
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62720,
+          "changed": 0
+        },
+        "base": {
+          "title": "Sapper",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0,
+            "meanDiff": 0,
+            "sampled": 62720,
+            "changed": 0
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": false
+        },
+        "playIdle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62720,
+          "changed": 0
+        },
+        "playThreshold": 0.0015,
+        "inputThreshold": 0.0015
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T12:11:08.513Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "KeyX"
+          ],
+          "clickedRun": null,
+          "clicks": []
+        }
+      ],
+      "audio": null,
+      "bridgeAudio": null,
+      "save": null,
+      "frame": {
+        "url": "https://ov7a.github.io/sapper/",
+        "errorPage": false
+      },
+      "errors": [],
+      "evidence": [
+        "docs/phase8/real-game-validation/sapper-wasm4/desktop-launcher.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/desktop-before-input.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/desktop-after-input.png"
+      ],
+      "duration_ms": 8231,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+            "run_id": "51053496373",
+            "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+            "generated_at": "2026-12-22T12:10:31.165Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "PASS",
+          "checked": 16,
+          "matched": 16,
+          "additions": [
+            "catch-the-cat"
+          ],
+          "mismatches": [],
+          "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 17,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T12:11:08.240Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": false,
+          "touchPoints": 0,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "NOT_PLAYABLE",
+        "badge": "NOT_PLAYABLE"
+      }
+    },
+    "mobile": {
+      "id": "sapper-wasm4",
+      "title": "Sapper (WASM-4)",
+      "runtimeId": "wasm4",
+      "control": false,
+      "viewport": "mobile",
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "launchUrl": "https://ov7a.github.io/sapper/",
+      "license": "MIT",
+      "legalStatus": "OPEN_LICENSE",
+      "runtime": {
+        "id": "wasm4",
+        "requires": {
+          "iframe": true,
+          "canvas": true,
+          "webAssembly": true
+        },
+        "game_ids": [
+          "sapper-wasm4",
+          "formula-1-wasm4"
+        ]
+      },
+      "status": "NOT_PLAYABLE",
+      "reason": "real input was delivered but neither the rendered picture nor the game DOM changed",
+      "checks": {
+        "launcher_ready": true,
+        "manifest_integrity": "PASS",
+        "upstream": "PASS",
+        "frame_mounted": true,
+        "frame_loaded": true,
+        "rendered_picture": true,
+        "input_effect": false,
+        "progression_observed": false,
+        "motion": false,
+        "audio_expected": false,
+        "audio_observed": false,
+        "save_expected": false,
+        "save_measured": false,
+        "save_persisted": null,
+        "exit_returned_to_console_tv": false
+      },
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+      },
+      "measurements": {
+        "launcher": {
+          "registry": {
+            "ok": true,
+            "runtimeCount": 4,
+            "gameCount": 17,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            },
+            "errors": []
+          },
+          "integrity": {
+            "status": "PASS",
+            "matched": true,
+            "digests": {
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+            },
+            "pinned": {
+              "schema": "aigameria.phase8.integrity/1",
+              "algorithm": "SHA-256",
+              "canonical": "JSON.stringify(JSON.parse(text))",
+              "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+              "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+              "run_id": "51053496373",
+              "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+              "generated_at": "2026-12-22T12:10:31.165Z"
+            },
+            "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+          },
+          "upstream": {
+            "status": "PASS",
+            "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+            "mismatches": []
+          }
+        },
+        "bridge": {
+          "phase": "loaded",
+          "gameId": "sapper-wasm4",
+          "gameTitle": "Sapper (WASM-4)",
+          "runtimeId": "wasm4",
+          "launchUrl": "https://ov7a.github.io/sapper/",
+          "launchedAt": "2026-12-22T12:12:48.383Z",
+          "loadedAt": "2026-12-22T12:12:48.475Z",
+          "closedAt": "",
+          "restarts": 0,
+          "launches": 1,
+          "errors": [],
+          "slow": false,
+          "exitRequested": false,
+          "exitedTo": "",
+          "padEvents": [],
+          "requires": {
+            "iframe": true,
+            "canvas": true,
+            "webAssembly": true
+          },
+          "profile": {
+            "keyboard": {
+              "left": "ArrowLeft",
+              "right": "ArrowRight",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "pause": "KeyP",
+              "back": "Escape"
+            },
+            "gamepad": {
+              "action": "KeyZ",
+              "secondary": "KeyX",
+              "start": "KeyZ",
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            },
+            "pointer": "the page exposes on-screen WASM-4 buttons where present",
+            "touch": "tap the on-screen X/Z buttons (real touch input)",
+            "note": "WASM-4 standard controls: arrows for the d-pad, Z/X for buttons 1/2."
+          },
+          "pauseSupported": false,
+          "pause": {
+            "supported": false,
+            "tested": false,
+            "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+          },
+          "framePresent": true,
+          "audio": {
+            "supported": true,
+            "state": "running",
+            "running": true,
+            "contexts": 1,
+            "unlockedAt": "2026-12-22T12:12:48.382Z",
+            "gesture": "pointerdown",
+            "audibleOutputObservable": false,
+            "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+          },
+          "gamepad": {
+            "polling": true,
+            "physicalHardwareVerified": false
+          }
+        },
+        "picture": {
+          "width": 780,
+          "height": 1352,
+          "bytes": 23789,
+          "nonBlankRatio": 1,
+          "colors": 26,
+          "mean": 145.5,
+          "stdDev": 97.9
+        },
+        "idle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62033,
+          "changed": 0
+        },
+        "base": {
+          "title": "Sapper",
+          "readyState": "complete",
+          "textLength": 0,
+          "svgLength": 0,
+          "canvases": [],
+          "storageKeys": []
+        },
+        "motion": {
+          "frames": 49,
+          "changedSamples": 0
+        },
+        "round1": {
+          "diff": {
+            "diffRatio": 0,
+            "meanDiff": 0,
+            "sampled": 62033,
+            "changed": 0
+          },
+          "domChanged": false,
+          "textChanged": false,
+          "svgChanged": false,
+          "pixelPass": false
+        },
+        "playIdle": {
+          "diffRatio": 0,
+          "meanDiff": 0,
+          "sampled": 62033,
+          "changed": 0
+        },
+        "playThreshold": 0.0015,
+        "inputThreshold": 0.0015
+      },
+      "steps": [
+        {
+          "step": "play-clicked",
+          "at": "2026-12-22T12:12:48.389Z"
+        },
+        {
+          "step": "input-round-1",
+          "clicked": null,
+          "keys": [
+            "KeyX"
+          ],
+          "clickedRun": null,
+          "clicks": []
+        }
+      ],
+      "audio": null,
+      "bridgeAudio": null,
+      "save": null,
+      "frame": {
+        "url": "https://ov7a.github.io/sapper/",
+        "errorPage": false
+      },
+      "errors": [],
+      "evidence": [
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-launcher.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-before-input.png",
+        "docs/phase8/real-game-validation/sapper-wasm4/mobile-after-input.png"
+      ],
+      "duration_ms": 8214,
+      "launcher": {
+        "ready": true,
+        "errors": [],
+        "integrity": {
+          "status": "PASS",
+          "matched": true,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+          },
+          "pinned": {
+            "schema": "aigameria.phase8.integrity/1",
+            "algorithm": "SHA-256",
+            "canonical": "JSON.stringify(JSON.parse(text))",
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+            "run_id": "51053496373",
+            "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+            "generated_at": "2026-12-22T12:10:31.165Z"
+          },
+          "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+        },
+        "upstream": {
+          "status": "PASS",
+          "checked": 16,
+          "matched": 16,
+          "additions": [
+            "catch-the-cat"
+          ],
+          "mismatches": [],
+          "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
+        },
+        "registry": {
+          "ok": true,
+          "runtimeCount": 4,
+          "gameCount": 17,
+          "digests": {
+            "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+            "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+          },
+          "errors": []
+        },
+        "capabilities": {
+          "at": "2026-12-22T12:12:48.129Z",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+          "platform": "Linux x86_64",
+          "language": "en-US",
+          "deviceMemoryGb": 16,
+          "hardwareConcurrency": 4,
+          "webAssembly": true,
+          "webGL": true,
+          "webGL2": true,
+          "webAudio": true,
+          "gamepadApi": true,
+          "connectedGamepads": 1,
+          "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+          "fullscreen": true,
+          "localStorage": true,
+          "touch": true,
+          "touchPoints": 1,
+          "pointer": true,
+          "canvas": true,
+          "iframe": true,
+          "secureContext": true,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        "audio": {
+          "supported": true,
+          "state": "idle",
+          "running": false,
+          "contexts": 0,
+          "unlockedAt": "",
+          "gesture": "",
+          "audibleOutputObservable": false,
+          "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+        }
+      },
+      "launcherCard": {
+        "manifestStatus": "NOT_PLAYABLE",
+        "badge": "NOT_PLAYABLE"
+      }
+    }
+  }
+}

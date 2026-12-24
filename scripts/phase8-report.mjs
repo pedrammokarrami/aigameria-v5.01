@@ -8,7 +8,7 @@
 
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,14 +18,14 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PHASE8 = join(ROOT, 'docs/phase8');
 const VALIDATION = join(PHASE8, 'real-game-validation');
 const BRIDGE = join(ROOT, 'apps/web/runtime-bridge');
-const { CANDIDATES, RUNTIMES, UPSTREAM } = require('../tests/phase8/candidates.cjs');
+const { CANDIDATES, UPSTREAM } = require('../tests/phase8/candidates.cjs');
 
 const REG_CONSOLES = ['genesis', 'amiga', 'sega32x', 'msx', 'pcengine', 'switch', 'steam', 'gbc', 'megadrive', 'c64'];
 const PHASE7_VERIFIED = ['chrome-dino', 'battle-city', 'river-raid'];
 
 function readText(file) {
   try {
-    return require('node:fs').readFileSync(file, 'utf8');
+    return readFileSync(file, 'utf8');
   } catch (error) {
     return null;
   }
@@ -282,7 +282,7 @@ function licensingMarkdown(gamesReport) {
       game.license,
       game.legalStatus,
       game.status,
-      game.candidate && game.candidate.untestedReason ? game.candidate.untestedReason : game.legalNote || '',
+      game.candidate && game.candidate.untestedReason ? game.candidate.untestedReason : '',
     ])
   ));
   lines.push('');
@@ -395,7 +395,7 @@ function readmeMarkdown(facts, gamesReport, regression, ci, audit) {
   lines.push('- `README.md` — this file.');
   lines.push('- `FINAL-REPORT.md` — the executive report with the measured results, blockers and evidence links.');
   lines.push('- `runtime-registry.json` — every integrated runtime family with its machine-readable verification state.');
-  lines.push('- `game-playability.json` — all 16 candidates with the measured status of each tested one; untested candidates stay Not Playable.');
+  lines.push(`- \`game-playability.json\` — all ${gamesReport.length} candidates with the measured status of each tested one; untested candidates stay Not Playable.`);
   lines.push('- `licensing-audit.md` — licences and legal status from the pinned Vault record.');
   lines.push('- `known-limitations.md` — the limits that apply to the measurements.');
   lines.push('- `real-game-validation/audit.json` — the browser run\'s own audit.');
@@ -464,7 +464,7 @@ function finalReportMarkdown(facts, gamesReport, runtimeRegistry, regression, ci
   lines.push('');
   lines.push('## Blockers and limitations');
   lines.push('');
-  const blocked = gamesReport.filter((game) => !['PASS'].includes(game.status));
+  const blocked = gamesReport.filter((game) => game.status !== 'PASS');
   if (!blocked.length) {
     lines.push('- No game is blocked; all limitations are listed in `known-limitations.md`.');
   } else {
@@ -641,8 +641,20 @@ async function main() {
     verification: game.tested
       ? {
         status: game.status,
-        desktop: game.viewports.desktop ? { status: game.viewports.desktop.status, rendered: game.viewports.desktop.rendered, inputEffect: game.viewports.desktop.input_effect, progressionObserved: game.viewports.desktop.progression_observed, exitReturnedToConsoleTV: game.viewports.desktop.exit_returned_to_console_tv } : null,
-        mobile: game.viewports.mobile ? { status: game.viewports.mobile.status, rendered: game.viewports.mobile.rendered, inputEffect: game.viewports.mobile.input_effect, progressionObserved: game.viewports.mobile.progression_observed, exitReturnedToConsoleTV: game.viewports.mobile.exit_returned_to_console_tv } : null,
+        desktop: game.viewports.desktop ? {
+          status: game.viewports.desktop.status,
+          rendered: game.viewports.desktop.rendered,
+          inputEffect: game.viewports.desktop.input_effect,
+          progressionObserved: game.viewports.desktop.progression_observed,
+          exitReturnedToConsoleTV: game.viewports.desktop.exit_returned_to_console_tv,
+        } : null,
+        mobile: game.viewports.mobile ? {
+          status: game.viewports.mobile.status,
+          rendered: game.viewports.mobile.rendered,
+          inputEffect: game.viewports.mobile.input_effect,
+          progressionObserved: game.viewports.mobile.progression_observed,
+          exitReturnedToConsoleTV: game.viewports.mobile.exit_returned_to_console_tv,
+        } : null,
         evidence: game.evidence,
         run_id: game.verification.run_id,
         commit: game.verification.commit,

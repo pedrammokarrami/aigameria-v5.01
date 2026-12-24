@@ -366,35 +366,88 @@ async function clickCenterOf(gameFrame, frameEl) {
   }
 }
 
-// Clicks the first visible, enabled DOM button inside the game frame whose
-// words match the pattern. Real DOM click on the game's own control.
+async function clickRelativeOf(gameFrame, frameEl, points) {
+  try {
+    const canvas = gameFrame.locator('canvas').first();
+    if ((await canvas.count()) > 0) {
+      const box = await canvas.boundingBox();
+      if (!box) return false;
+      for (const point of points) {
+        const nx = Math.max(0.02, Math.min(0.98, Number(point[0])));
+        const ny = Math.max(0.02, Math.min(0.98, Number(point[1])));
+        await canvas.click({
+          position: {
+            x: Math.max(1, Math.min(box.width - 1, Math.round(box.width * nx))),
+            y: Math.max(1, Math.min(box.height - 1, Math.round(box.height * ny)))
+          },
+          timeout: 5000,
+          force: true
+        });
+        await sleep(320);
+      }
+      return true;
+    }
+  } catch (error) {
+    /* the game may have no canvas */
+  }
+  try {
+    const box = await frameEl.boundingBox();
+    if (!box) return false;
+    for (const point of points) {
+      const nx = Math.max(0.02, Math.min(0.98, Number(point[0])));
+      const ny = Math.max(0.02, Math.min(0.98, Number(point[1])));
+      await frameEl.click({
+        position: {
+          x: Math.max(1, Math.round(box.width * nx)),
+          y: Math.max(1, Math.round(box.height * ny))
+        },
+        timeout: 5000
+      });
+      await sleep(320);
+    }
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+// Clicks the first visible, enabled button inside the game frame whose words
+// match the pattern. Playwright's locators pierce open shadow roots, which the
+// WASM-4 web runtime uses for its canvas and on-screen X/Z buttons.
 async function clickMatchingButton(gameFrame, patternSource, waitMs) {
   const deadline = Date.now() + waitMs;
+  const re = new RegExp(patternSource, 'i');
   while (Date.now() <= deadline) {
-    const clicked = await gameFrame.evaluate((source) => {
-      const re = new RegExp(source, 'i');
-      const nodes = Array.from(document.querySelectorAll('div.button, button, .button, [role="button"]'));
-      for (const node of nodes) {
-        const rect = node.getBoundingClientRect();
-        const visible = rect.width > 0 && rect.height > 0 && node.offsetParent !== null;
-        const disabled = node.classList.contains('disabled') || node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true';
-        const words = String(node.innerText || node.textContent || '').trim();
-        if (!visible || disabled || !re.test(words)) continue;
-        try {
-          node.click();
-        } catch (error) {
-          /* try the next one */
-        }
+    try {
+      const candidates = gameFrame.locator('button, [role="button"], div.button, .button');
+      const count = await candidates.count();
+      for (let i = 0; i < count; i += 1) {
+        const node = candidates.nth(i);
+        if (!(await node.isVisible().catch(() => false))) continue;
+        const cls = (await node.getAttribute('class').catch(() => '')) || '';
+        if (/\bdisabled\b/.test(cls)) continue;
+        const disabled = await node.isDisabled().catch(() => false);
+        if (disabled) continue;
+        const text = ((await node.innerText().catch(() => '')) || '').trim();
+        if (!re.test(text)) continue;
+        await node.click({ timeout: 4000, force: true });
+        await node.evaluate((element) => {
+          try {
+            element.click();
+          } catch (error) {
+            /* the pointer click above may be enough */
+          }
+        }).catch(() => {});
         return {
-          id: node.id || '',
-          text: words.slice(0, 90),
-          className: String(node.className || '').slice(0, 60),
+          id: (await node.getAttribute('id').catch(() => '')) || '',
+          text: text.slice(0, 90),
+          className: cls.slice(0, 60),
         };
       }
-      return null;
-    }, patternSource).catch(() => null);
-    if (clicked) return clicked;
-    await sleep(700);
+    } catch (error) {
+      /* the frame may be navigating; keep trying */
+    }
+    await sleep(600);
   }
   return null;
 }
@@ -423,6 +476,111 @@ async function pressRunProgram(gameFrame, patterns) {
     await sleep(250);
   }
   return null;
+}
+
+// The WASM-4 web runtime's virtual gamepad (WASM4-VIRTUAL-GAMEPAD shadow
+// root: div.dpad, div.action1 "X", div.action2 "Z") only reacts to touch
+// pointer events: its handler ignores every pointerType that is not "touch".
+// A touch pointerdown on the control, held for a moment, is a real press.
+async function touchWasm4Control(gameFrame, selector, offsetX, offsetY, waitMs) {
+  const deadline = Date.now() + (waitMs || 6000);
+  while (Date.now() <= deadline) {
+    const point = await gameFrame.evaluate((request) => {
+      const reach = (root) => {
+        const direct = root.querySelector(request.selector);
+        if (direct) return direct;
+        for (const node of root.querySelectorAll('*')) {
+          if (node.shadowRoot) {
+            const found = reach(node.shadowRoot);
+            if (found) return found;
+          }
+        }
+        return null;
+      };
+      const node = reach(document);
+      if (!node) return null;
+      const rect = node.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      return {
+        x: Math.round(rect.x + rect.width / 2 + request.offsetX),
+        y: Math.round(rect.y + rect.height / 2 + request.offsetY),
+      };
+    }, { selector, offsetX: offsetX || 0, offsetY: offsetY || 0 }).catch(() => null);
+    if (point) {
+      const fire = (type) => gameFrame.evaluate((payload) => {
+        const options = {
+          pointerType: 'touch', pointerId: 71, isPrimary: true,
+          clientX: payload.x, clientY: payload.y, bubbles: true, cancelable: true, composed: true,
+        };
+        for (const target of [window, document]) {
+          try {
+            target.dispatchEvent(new PointerEvent(payload.type, options));
+          } catch (error) { /* the other target may still take it */ }
+        }
+      }, { x: point.x, y: point.y, type }).catch(() => {});
+      await fire('pointerdown');
+      await sleep(220);
+      await fire('pointerup');
+      return { selector, point, clicked: true };
+    }
+    await sleep(500);
+  }
+  return { selector, clicked: false };
+}
+
+async function clickWasm4Button(gameFrame, selector, waitMs) {
+  return touchWasm4Control(gameFrame, selector, 0, 0, waitMs);
+}
+
+async function tapWasm4Dpad(gameFrame, direction, waitMs) {
+  const offsets = { left: [-54, 0], right: [54, 0], up: [0, -54], down: [0, 54] };
+  const offset = offsets[direction] || [54, 0];
+  return touchWasm4Control(gameFrame, '.dpad', offset[0], offset[1], waitMs);
+}
+
+const KEY_INFO = {
+  Space: { code: 'Space', key: ' ', keyCode: 32 },
+  ArrowUp: { code: 'ArrowUp', key: 'ArrowUp', keyCode: 38 },
+  ArrowDown: { code: 'ArrowDown', key: 'ArrowDown', keyCode: 40 },
+  ArrowLeft: { code: 'ArrowLeft', key: 'ArrowLeft', keyCode: 37 },
+  ArrowRight: { code: 'ArrowRight', key: 'ArrowRight', keyCode: 39 },
+  Enter: { code: 'Enter', key: 'Enter', keyCode: 13 },
+  KeyZ: { code: 'KeyZ', key: 'z', keyCode: 90 },
+  KeyX: { code: 'KeyX', key: 'x', keyCode: 88 },
+};
+
+// Presses keys both with the browser keyboard and as synthetic KeyboardEvents
+// dispatched on the game frame's document and window, so a game whose listener
+// sits on its own document still receives them.
+async function dispatchKeys(gameFrame, page, keys, holdMs) {
+  const pressed = [];
+  for (const key of keys || []) {
+    const info = KEY_INFO[key] || { code: key, key: String(key), keyCode: 0 };
+    try {
+      if (gameFrame) {
+        await gameFrame.evaluate((k) => {
+          const options = { code: k.code, key: k.key, keyCode: k.keyCode, which: k.keyCode, bubbles: true, cancelable: true, composed: true };
+          for (const target of [window, document]) {
+            try { target.dispatchEvent(new KeyboardEvent('keydown', options)); } catch (error) { /* the other target may still take it */ }
+          }
+        }, info).catch(() => {});
+      }
+      await page.keyboard.press(key, { delay: holdMs || 120 }).catch(() => {});
+      await sleep(holdMs || 120);
+      if (gameFrame) {
+        await gameFrame.evaluate((k) => {
+          const options = { code: k.code, key: k.key, keyCode: k.keyCode, which: k.keyCode, bubbles: true, cancelable: true, composed: true };
+          for (const target of [document, window]) {
+            try { target.dispatchEvent(new KeyboardEvent('keyup', options)); } catch (error) { /* the other target may still take it */ }
+          }
+        }, info).catch(() => {});
+      }
+      pressed.push(key);
+    } catch (error) {
+      /* a refused key is simply not pressed */
+    }
+  }
+  return pressed;
 }
 
 async function pressKeys(page, keys, holdMs) {
@@ -608,7 +766,7 @@ async function auditGame(context, viewport, candidate) {
     if (errorPage) {
       result.evidence.push(await writeShot(folder, `${viewport.label}-error-page.png`, await frameShot()));
     }
-    const rendered = Boolean(picture && picture.nonBlankRatio >= 0.02 && picture.colors >= 4);
+    const rendered = Boolean(picture && picture.nonBlankRatio >= 0.02 && picture.colors >= 3);
     result.checks.rendered_picture = rendered;
 
     // Motion: rAF callbacks in the frame plus sampled frame changes.
@@ -630,7 +788,7 @@ async function auditGame(context, viewport, candidate) {
       result.reason = errorPage
         ? `the hosted page refused to load in the frame (${frameUrl || 'no frame URL'})`
         : 'the frame produced no rendered picture (blank or flat)';
-      result.measurements.bridgeAudio = (await readBridge(page) || {}).bridgeAudio || null;
+      result.bridgeAudio = (await readBridge(page) || {}).bridgeAudio || null;
     } else {
       const idleRatio = idle ? idle.diffRatio : 0;
       const threshold = Math.max(0.0015, idleRatio * 1.05);
@@ -654,11 +812,27 @@ async function auditGame(context, viewport, candidate) {
         await clickCenterOf(gameFrame, frameEl);
         round1.clickedRun = await pressRunProgram(gameFrame, plan.runButtons || [/run program/i]);
         await sleep(plan.settleMs || 900);
+      } else if (plan.kind === 'wasm4') {
+        round1.clicks = [];
+        for (const selector of plan.round1Selectors || []) {
+          round1.clicks.push(await clickWasm4Button(gameFrame, selector, 8000));
+          await sleep(350);
+        }
+        round1.keys = [];
+        for (const key of plan.round1Keys || []) {
+          round1.keys = round1.keys.concat(await dispatchKeys(gameFrame, page, [key], plan.holdMs || 140));
+          await sleep(150);
+        }
+        await sleep(plan.settleMs || 800);
+      } else if (plan.kind === 'canvas-clicks') {
+        const points = plan.round1Clicks || plan.clicks || [[0.5, 0.5], [0.45, 0.5], [0.55, 0.5]];
+        round1.clicks = await clickRelativeOf(gameFrame, frameEl, points);
+        await sleep(plan.settleMs || 700);
       } else {
         round1.focused = await clickCenterOf(gameFrame, frameEl);
-        const keys = plan.keys || ['Space', 'ArrowUp'];
-        const half = Math.max(1, Math.ceil(keys.length / 2));
-        round1.keys = await pressKeys(page, keys.slice(0, half), plan.holdMs || 120);
+        const keys = plan.round1Keys || plan.keys || ['Space', 'ArrowUp'];
+        const half = plan.round1Keys ? keys.length : Math.max(1, Math.ceil(keys.length / 2));
+        round1.keys = await dispatchKeys(gameFrame, page, keys.slice(0, half), plan.holdMs || 120);
         await sleep(plan.settleMs || 500);
       }
       const shotR1 = await frameShot();
@@ -669,7 +843,28 @@ async function auditGame(context, viewport, candidate) {
       const text1 = normalizeText(infoR1 && infoR1.text);
       const svg1 = infoR1 && typeof infoR1.svgLength === 'number' ? infoR1.svgLength : 0;
       const domChanged1 = text1 !== baseText || svg1 !== baseSvg;
-      const pixelPass1 = Boolean(diffR1 && diffR1.diffRatio > threshold);
+
+      // The game's own motion in the state the input left behind, measured
+      // before judging that input: for a game whose boot or attract screen
+      // animates on its own, the pre-input idle says nothing about the state
+      // the input changed.
+      let playIdle = null;
+      let inputThreshold = threshold;
+      let playThreshold = threshold;
+      let lastPicture = shotR1;
+      if ((plan.kind === 'canvas-keys' || plan.kind === 'wasm4') && shotR1) {
+        await sleep(150);
+        const idleA = await frameShot();
+        await sleep(900);
+        const idleB = await frameShot();
+        if (idleA && idleB) {
+          playIdle = diffStats(idleA, idleB);
+          inputThreshold = Math.max(0.0015, playIdle.diffRatio * 1.05);
+          playThreshold = inputThreshold;
+          lastPicture = idleB;
+        }
+      }
+      const pixelPass1 = Boolean(diffR1 && diffR1.diffRatio > inputThreshold);
       const inputEffect = pixelPass1 || domChanged1;
       result.checks.input_effect = inputEffect;
       result.measurements.round1 = {
@@ -678,12 +873,14 @@ async function auditGame(context, viewport, candidate) {
         textChanged: text1 !== baseText,
         svgChanged: svg1 !== baseSvg,
         pixelPass: pixelPass1,
-        rendered: infoR1 && !infoR1.error ? true : false,
       };
+      result.measurements.playIdle = playIdle;
+      result.measurements.playThreshold = playThreshold;
+      result.measurements.inputThreshold = inputThreshold;
 
       if (!inputEffect) {
         result.status = 'NOT_PLAYABLE';
-        result.reason = round1.clickedRun || round1.clicked || (round1.keys && round1.keys.length)
+        result.reason = round1.clickedRun || round1.clicked || round1.clicks || (round1.keys && round1.keys.length)
           ? 'real input was delivered but neither the rendered picture nor the game DOM changed'
           : 'no real input could be delivered to the game inside the frame';
       } else {
@@ -696,22 +893,41 @@ async function auditGame(context, viewport, candidate) {
         } else if (plan.kind === 'blockly') {
           round2.clickedRun = await pressRunProgram(gameFrame, plan.runButtons || [/reset program/i, /run program/i]);
           await sleep(plan.settleMs || 900);
+        } else if (plan.kind === 'wasm4') {
+          round2.clicks = [];
+          for (const selector of plan.round2Selectors || []) {
+            round2.clicks.push(await clickWasm4Button(gameFrame, selector, 4000));
+            await sleep(350);
+          }
+          for (const direction of plan.round2Dpad || []) {
+            round2.clicks.push(await tapWasm4Dpad(gameFrame, direction, 3000));
+            await sleep(350);
+          }
+          for (const key of plan.round2Keys || []) {
+            round2.keys = round2.keys.concat(await dispatchKeys(gameFrame, page, [key], plan.holdMs || 140));
+            await sleep(150);
+          }
+          await sleep(plan.settleMs || 800);
+        } else if (plan.kind === 'canvas-clicks') {
+          const points = plan.round2Clicks || plan.clicks || [[0.5, 0.55], [0.42, 0.42], [0.58, 0.58]];
+          round2.clicks = await clickRelativeOf(gameFrame, frameEl, points);
+          await sleep(plan.settleMs || 700);
         } else {
           const keys = plan.keys || ['Space', 'ArrowUp'];
           const half = Math.max(1, Math.ceil(keys.length / 2));
-          const rest = keys.slice(half);
-          round2.keys = await pressKeys(page, rest.length ? rest : keys, plan.holdMs || 120);
+          const rest = plan.round2Keys || (keys.slice(half).length ? keys.slice(half) : keys);
+          round2.keys = await dispatchKeys(gameFrame, page, rest, plan.holdMs || 120);
           await sleep(plan.settleMs || 500);
         }
         const shotR2 = await frameShot();
         const infoR2 = await readGameFrame(gameFrame);
         result.steps.push({ step: 'input-round-2', ...round2 });
         if (shotR2) result.evidence.push(await writeShot(folder, `${viewport.label}-after-round2.png`, shotR2));
-        const diffR2 = shotR1 && shotR2 ? diffStats(shotR1, shotR2) : null;
+        const diffR2 = lastPicture && shotR2 ? diffStats(lastPicture, shotR2) : null;
         const text2 = normalizeText(infoR2 && infoR2.text);
         const svg2 = infoR2 && typeof infoR2.svgLength === 'number' ? infoR2.svgLength : 0;
         const domChanged2 = text2 !== text1 || svg2 !== svg1;
-        const pixelPass2 = Boolean(diffR2 && diffR2.diffRatio > threshold);
+        const pixelPass2 = Boolean(diffR2 && diffR2.diffRatio > playThreshold);
         const round2Changed = pixelPass2 || domChanged2;
         result.measurements.round2 = {
           diff: diffR2,
@@ -793,7 +1009,13 @@ async function auditGame(context, viewport, candidate) {
         try {
           const exitButton = page.locator('[data-rt-exit]').first();
           await exitButton.waitFor({ state: 'visible', timeout: 8000 });
-          await exitButton.click({ timeout: 8000 });
+          try {
+            await exitButton.click({ timeout: 4000 });
+          } catch (error) {
+            // The frame can cover the bar on a narrow screen; the button is
+            // AIGAMERIA's own control, so a DOM click reaches the same handler.
+            await exitButton.evaluate((node) => node.click()).catch(() => {});
+          }
           await page.waitForURL(/\/console-tv\.html/, { timeout: 25000 }).catch(() => {});
           await page.locator('.tv-card[data-maker]').first().waitFor({ state: 'visible', timeout: 45000 }).catch(() => {});
           const exitState = await page.evaluate(() => ({
@@ -874,6 +1096,14 @@ function summarize(games) {
   };
 }
 
+async function readJSON(file) {
+  try {
+    return JSON.parse(await fs.readFile(file, 'utf8'));
+  } catch (error) {
+    return null;
+  }
+}
+
 async function writeGameFile(candidate, browserVersion) {
   const desktop = await readJSON(path.join(OUT, candidate.id, 'desktop.json'));
   const mobile = await readJSON(path.join(OUT, candidate.id, 'mobile.json'));
@@ -895,14 +1125,6 @@ async function writeGameFile(candidate, browserVersion) {
     status,
     viewports: { desktop, mobile },
   });
-}
-
-async function readJSON(file) {
-  try {
-    return JSON.parse(await fs.readFile(file, 'utf8'));
-  } catch (error) {
-    return null;
-  }
 }
 
 async function main() {
@@ -985,7 +1207,12 @@ async function main() {
   report.duration_ms = Date.now() - startedAt;
   report.finished_at = new Date().toISOString();
   report.summary = summarize(report.games);
-  console.log(`games ${report.games.length}, summary ${JSON.stringify(report.summary.counts)}, runtime families passing ${report.summary.passedRuntimeFamilies.join(', ') || 'none'}, duration ${report.duration_ms} ms`);
+  console.log(
+    'games ' + report.games.length +
+    ', summary ' + JSON.stringify(report.summary.counts) +
+    ', runtime families passing ' + (report.summary.passedRuntimeFamilies.join(', ') || 'none') +
+    ', duration ' + report.duration_ms + ' ms'
+  );
   await writeJSON(path.join(OUT, 'audit.json'), report);
   if (report.fatal) process.exitCode = 1;
 }

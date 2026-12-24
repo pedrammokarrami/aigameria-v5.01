@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Phase 8 manifest integrity. Reads the phase-agnostic runtime manifests in
+// Phase 8 manifest integrity. Reads the runtime manifests in
 // apps/web/runtime-bridge, computes the SHA-256 of their canonical JSON and
 // either verifies integrity.json or writes it with --write (or --prepare).
 //

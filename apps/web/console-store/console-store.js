@@ -104,7 +104,11 @@ export function createConsoleStore({ host, entry, games, covers, onOpen, onClose
 
   function canOpen() {
     if (open || destroyed) return false;
-    return !host.querySelector('[role="dialog"]:not([hidden]), .cg:not([hidden]), .cs:not([hidden])');
+    // A dialog's own hidden attribute is not enough: the stats dialog lives
+    // inside a hidden .console-stats wrapper and the gallery inside a hidden
+    // .cg wrapper, so only a dialog that is actually rendered blocks RB.
+    const overlays = [...host.querySelectorAll('[role="dialog"], .cg, .cs')];
+    return !overlays.some((node) => !node.hidden && node.getClientRects().length > 0);
   }
 
   function handlePad(name) {

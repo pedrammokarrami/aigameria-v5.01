@@ -1,0 +1,367 @@
+{
+  "id": "clumsy-bird",
+  "title": "Clumsy Bird",
+  "runtimeId": "melonjs",
+  "control": false,
+  "viewport": "mobile",
+  "viewportSize": {
+    "width": 390,
+    "height": 844
+  },
+  "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+  "license": "GPL-3.0",
+  "legalStatus": "OPEN_LICENSE",
+  "runtime": {
+    "id": "melonjs",
+    "requires": {
+      "iframe": true,
+      "canvas": true
+    },
+    "game_ids": [
+      "clumsy-bird"
+    ]
+  },
+  "status": "PARTIAL",
+  "reason": "real input changed the game, but: audio initialisation was expected but not observed in the game frame",
+  "checks": {
+    "launcher_ready": true,
+    "manifest_integrity": "PASS",
+    "upstream": "PASS",
+    "frame_mounted": true,
+    "frame_loaded": true,
+    "rendered_picture": true,
+    "input_effect": true,
+    "progression_observed": true,
+    "motion": true,
+    "audio_expected": true,
+    "audio_observed": false,
+    "save_expected": false,
+    "save_measured": false,
+    "save_persisted": null,
+    "exit_returned_to_console_tv": true
+  },
+  "pause": {
+    "supported": false,
+    "tested": false,
+    "note": "Not supported by the cross-origin hosted page; reported as not supported, never faked."
+  },
+  "measurements": {
+    "launcher": {
+      "registry": {
+        "ok": true,
+        "runtimeCount": 4,
+        "gameCount": 17,
+        "digests": {
+          "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+        },
+        "errors": []
+      },
+      "integrity": {
+        "status": "PASS",
+        "matched": true,
+        "digests": {
+          "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+        },
+        "pinned": {
+          "schema": "aigameria.phase8.integrity/1",
+          "algorithm": "SHA-256",
+          "canonical": "JSON.stringify(JSON.parse(text))",
+          "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+          "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+          "run_id": "51053496373",
+          "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+          "generated_at": "2026-12-22T12:10:31.165Z"
+        },
+        "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+      },
+      "upstream": {
+        "status": "PASS",
+        "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games.",
+        "mismatches": []
+      }
+    },
+    "bridge": {
+      "phase": "loaded",
+      "gameId": "clumsy-bird",
+      "gameTitle": "Clumsy Bird",
+      "runtimeId": "melonjs",
+      "launchUrl": "https://ellisonleao.github.io/clumsy-bird/",
+      "launchedAt": "2026-12-22T12:13:08.300Z",
+      "loadedAt": "2026-12-22T12:13:08.431Z",
+      "closedAt": "",
+      "restarts": 0,
+      "launches": 1,
+      "errors": [],
+      "slow": false,
+      "exitRequested": false,
+      "exitedTo": "",
+      "padEvents": [],
+      "requires": {
+        "iframe": true,
+        "canvas": true
+      },
+      "profile": {
+        "keyboard": {
+          "left": "ArrowLeft",
+          "right": "ArrowRight",
+          "up": "ArrowUp",
+          "down": "ArrowDown",
+          "action": "Space",
+          "secondary": "ArrowUp",
+          "start": "Space",
+          "pause": "KeyP",
+          "back": "Escape"
+        },
+        "gamepad": {
+          "action": "Space",
+          "secondary": "ArrowUp",
+          "start": "Space",
+          "up": "ArrowUp",
+          "down": "ArrowDown",
+          "left": "ArrowLeft",
+          "right": "ArrowRight"
+        },
+        "pointer": "click/tap the canvas to flap",
+        "touch": "tap the canvas to flap",
+        "note": "Clumsy Bird reads Space and pointer/touch input."
+      },
+      "pauseSupported": false,
+      "pause": {
+        "supported": false,
+        "tested": false,
+        "note": "Not supported by the cross-origin hosted page; pause is reported as not supported, never faked."
+      },
+      "framePresent": true,
+      "audio": {
+        "supported": true,
+        "state": "running",
+        "running": true,
+        "contexts": 1,
+        "unlockedAt": "2026-12-22T12:13:08.299Z",
+        "gesture": "pointerdown",
+        "audibleOutputObservable": false,
+        "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+      },
+      "gamepad": {
+        "polling": true,
+        "physicalHardwareVerified": false
+      }
+    },
+    "picture": {
+      "width": 780,
+      "height": 1352,
+      "bytes": 13662,
+      "nonBlankRatio": 0.9921,
+      "colors": 35,
+      "mean": 140.2,
+      "stdDev": 39.7
+    },
+    "idle": {
+      "diffRatio": 0.0038,
+      "meanDiff": 0.2,
+      "sampled": 62033,
+      "changed": 233
+    },
+    "base": {
+      "title": "Clumsy Bird",
+      "readyState": "complete",
+      "textLength": 0,
+      "svgLength": 0,
+      "canvases": [
+        {
+          "w": 780,
+          "h": 520
+        }
+      ],
+      "storageKeys": []
+    },
+    "motion": {
+      "frames": 49,
+      "changedSamples": 3
+    },
+    "round1": {
+      "diff": {
+        "diffRatio": 0.0237,
+        "meanDiff": 2.6,
+        "sampled": 62033,
+        "changed": 1468
+      },
+      "domChanged": false,
+      "textChanged": false,
+      "svgChanged": false,
+      "pixelPass": true
+    },
+    "playIdle": {
+      "diffRatio": 0.022,
+      "meanDiff": 2.4,
+      "sampled": 62033,
+      "changed": 1362
+    },
+    "playThreshold": 0.0231,
+    "inputThreshold": 0.0231,
+    "round2": {
+      "diff": {
+        "diffRatio": 0.0304,
+        "meanDiff": 2.8,
+        "sampled": 62033,
+        "changed": 1884
+      },
+      "domChanged": false,
+      "textChanged": false,
+      "svgChanged": false,
+      "pixelPass": true
+    }
+  },
+  "steps": [
+    {
+      "step": "play-clicked",
+      "at": "2026-12-22T12:13:08.306Z"
+    },
+    {
+      "step": "input-round-1",
+      "clicked": null,
+      "keys": [
+        "Space",
+        "Space",
+        "Space",
+        "Space"
+      ],
+      "clickedRun": null,
+      "focused": true
+    },
+    {
+      "step": "input-round-2",
+      "clicked": null,
+      "keys": [
+        "Space",
+        "Space",
+        "Space",
+        "Space"
+      ],
+      "clickedRun": null
+    }
+  ],
+  "audio": null,
+  "bridgeAudio": {
+    "supported": true,
+    "state": "running",
+    "running": true,
+    "contexts": 1,
+    "unlockedAt": "2026-12-22T12:13:08.299Z",
+    "gesture": "pointerdown",
+    "audibleOutputObservable": false,
+    "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+  },
+  "save": {
+    "expected": false,
+    "keysBefore": [],
+    "keysAfter": [],
+    "measured": false,
+    "persisted": null,
+    "note": "no save data expected and no localStorage keys written"
+  },
+  "frame": {
+    "url": "https://ellisonleao.github.io/clumsy-bird/",
+    "errorPage": false
+  },
+  "errors": [],
+  "evidence": [
+    "docs/phase8/real-game-validation/clumsy-bird/mobile-launcher.png",
+    "docs/phase8/real-game-validation/clumsy-bird/mobile-before-input.png",
+    "docs/phase8/real-game-validation/clumsy-bird/mobile-after-input.png",
+    "docs/phase8/real-game-validation/clumsy-bird/mobile-after-round2.png",
+    "docs/phase8/real-game-validation/clumsy-bird/mobile-exit-console-tv.png"
+  ],
+  "duration_ms": 11050,
+  "launcher": {
+    "ready": true,
+    "errors": [],
+    "integrity": {
+      "status": "PASS",
+      "matched": true,
+      "digests": {
+        "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+      },
+      "pinned": {
+        "schema": "aigameria.phase8.integrity/1",
+        "algorithm": "SHA-256",
+        "canonical": "JSON.stringify(JSON.parse(text))",
+        "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6",
+        "run_id": "51053496373",
+        "commit": "8530ecc2b8c3779cfbf65150c6c582d341cf4b9e",
+        "generated_at": "2026-12-22T12:10:31.165Z"
+      },
+      "note": "The served manifests match the SHA-256 digests pinned in integrity.json."
+    },
+    "upstream": {
+      "status": "PASS",
+      "checked": 16,
+      "matched": 16,
+      "additions": [
+        "catch-the-cat"
+      ],
+      "mismatches": [],
+      "note": "Every Vault-listed manifest game matches the pinned playable-games.json record; 1 expansion addition(s) are recorded separately and are not Vault games."
+    },
+    "registry": {
+      "ok": true,
+      "runtimeCount": 4,
+      "gameCount": 17,
+      "digests": {
+        "runtimes": "a793839fd7aec79dd3f70940d5473199dc58b86027c408e5a7909b5137b9043e",
+        "games": "2894b1aab0b16f99b867af0cba027b992fbdaa7c7c605e0f1e1f443cb1467fe6"
+      },
+      "errors": []
+    },
+    "capabilities": {
+      "at": "2026-12-22T12:13:07.990Z",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+      "platform": "Linux x86_64",
+      "language": "en-US",
+      "deviceMemoryGb": 16,
+      "hardwareConcurrency": 4,
+      "webAssembly": true,
+      "webGL": true,
+      "webGL2": true,
+      "webAudio": true,
+      "gamepadApi": true,
+      "connectedGamepads": 1,
+      "gamepadId": "Phase 8 Synthetic Gamepad (Standard Gamepa",
+      "fullscreen": true,
+      "localStorage": true,
+      "touch": true,
+      "touchPoints": 1,
+      "pointer": true,
+      "canvas": true,
+      "iframe": true,
+      "secureContext": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "audio": {
+      "supported": true,
+      "state": "idle",
+      "running": false,
+      "contexts": 0,
+      "unlockedAt": "",
+      "gesture": "",
+      "audibleOutputObservable": false,
+      "note": "The bridge audio context was created and unlocked on a real gesture. The game owns its own audio in its own frame; audible speaker output is not observable in headless Chromium."
+    }
+  },
+  "launcherCard": {
+    "manifestStatus": "PARTIAL",
+    "badge": "PARTIAL"
+  },
+  "exit": {
+    "url": "http://127.0.0.1:4198/console-tv.html",
+    "view": "makers",
+    "makerCards": 16
+  }
+}

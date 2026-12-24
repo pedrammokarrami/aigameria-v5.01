@@ -53,7 +53,10 @@
         "A Dark Room is the fully open-licensed representative of this family (MPL-2.0); Chrome Dino is kept as a second verified game with its partial-open licence disclosed."
       ],
       "adapter": "runtime-bridge/bridge.js (iframe runtime adapter)",
-      "game_ids": ["a-dark-room", "chrome-dino"],
+      "requires": {
+        "iframe": true
+      },
+      "game_ids": ["a-dark-room", "chrome-dino", "catch-the-cat", "floppy-bird"],
       "integrated": true
     },
     {
@@ -89,6 +92,11 @@
         "The runtime version is not declared by the hosted page; the upstream runtime repository is aduros/wasm4 (ISC)."
       ],
       "adapter": "runtime-bridge/bridge.js (iframe runtime adapter)",
+      "requires": {
+        "iframe": true,
+        "canvas": true,
+        "webAssembly": true
+      },
       "game_ids": ["sapper-wasm4", "formula-1-wasm4"],
       "integrated": true
     },
@@ -125,6 +133,10 @@
         "Clumsy Bird is a Flappy Bird-style clone, not the original Flappy Bird; the bridge bundles no original assets."
       ],
       "adapter": "runtime-bridge/bridge.js (iframe runtime adapter)",
+      "requires": {
+        "iframe": true,
+        "canvas": true
+      },
       "game_ids": ["clumsy-bird"],
       "integrated": true
     },
@@ -161,6 +173,9 @@
         "The runtime version is not declared by the hosted page; the engine repository is blockly-games/blockly-games (Apache-2.0)."
       ],
       "adapter": "runtime-bridge/bridge.js (iframe runtime adapter)",
+      "requires": {
+        "iframe": true
+      },
       "game_ids": ["blockly-games-maze"],
       "integrated": true
     }

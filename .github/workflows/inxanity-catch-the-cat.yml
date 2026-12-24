@@ -1,0 +1,68 @@
+name: inxanity catch-the-cat probe
+
+# Runs the real Chromium probe of Catch The Cat (ganlvtech/phaser-catch-the-cat,
+# MIT) at its official GitHub Pages build on the desktop 1440x900 (mouse) and
+# phone 390x844 (touch) profiles, and commits the measured evidence to this
+# branch. No game is authored, no verdict is changed and nothing is deployed.
+
+on:
+  push:
+    branches:
+      - 'agent/catch-the-cat-probe'
+    paths:
+      - 'tests/inxanity/catch-the-cat-probe.mjs'
+      - '.github/workflows/inxanity-catch-the-cat.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inxanity-catch-the-cat-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Catch The Cat real Chromium probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright, Chromium and pngjs
+        working-directory: tests/inxanity
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run the real Chromium probe of Catch The Cat
+        run: |
+          set -euo pipefail
+          node --check tests/inxanity/catch-the-cat-probe.mjs
+          node tests/inxanity/catch-the-cat-probe.mjs
+      - name: Keep the probe evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inxanity-catch-the-cat-evidence
+          path: docs/inxanity/agents/catch-the-cat
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Commit the probe evidence to this branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/inxanity/agents/catch-the-cat
+          if git diff --cached --quiet; then
+            echo 'the catch-the-cat evidence is already up to date'
+            exit 0
+          fi
+          git commit -m 'evidence(catch-the-cat): the real Chromium probe evidence [skip ci]'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
