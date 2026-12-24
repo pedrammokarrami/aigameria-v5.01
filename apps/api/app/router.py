@@ -485,7 +485,14 @@ class BridgeRouter:
             for model in models:
                 try:
                     text = await asyncio.wait_for(
-                        self._call(bridge, messages, temperature, max_tokens, model),
+                        self._call(
+                            bridge,
+                            messages,
+                            temperature,
+                            max_tokens,
+                            model,
+                            timeout=timeout or self.settings.upstream_timeout,
+                        ),
                         timeout=timeout or self.settings.upstream_timeout,
                     )
                 except Exception as exc:  # noqa: BLE001 - a model that refuses moves on
@@ -685,12 +692,13 @@ class BridgeRouter:
         temperature: float,
         max_tokens: int,
         model: Optional[str] = None,
+        timeout: Optional[float] = None,
     ) -> str:
         chosen = model or bridge.model
         if bridge.kind == "aifree_chat":
             return await self._aifree_chat(bridge, messages, chosen)
         if bridge.kind == "openai_chat":
-            return await self._openai_chat(bridge, messages, temperature, max_tokens, chosen)
+            return await self._openai_chat(bridge, messages, temperature, max_tokens, chosen, timeout=timeout)
         if bridge.kind == "text_post":
             return await self._text_post(bridge, messages, temperature, max_tokens, chosen)
         if bridge.kind == "ddg_chat":
@@ -732,6 +740,7 @@ class BridgeRouter:
         temperature: float,
         max_tokens: int,
         model: str = "",
+        timeout: Optional[float] = None,
     ) -> str:
         headers = {
             **self._session_headers(),
@@ -751,7 +760,12 @@ class BridgeRouter:
             # instead.
             payload["private"] = True
             payload["referrer"] = "aigameria.ai"
-        response = await self.client.post(f"{bridge.base}{bridge.path}", json=payload, headers=headers)
+        response = await self.client.post(
+            f"{bridge.base}{bridge.path}",
+            json=payload,
+            headers=headers,
+            timeout=max(5.0, float(timeout or self.settings.upstream_timeout)),
+        )
         response.raise_for_status()
         data = response.json()
         choices = data.get("choices") or []

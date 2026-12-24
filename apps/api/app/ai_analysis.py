@@ -79,7 +79,7 @@ Return ONLY one JSON object with exactly this shape:
     "notes": "..."
   }
 }
-Every feature in "features" must have a non-empty system_prompt of at least 40 words. Keep lists concise (3-8 items each) and under 5500 words total.
+Every feature in "features" must have a non-empty system_prompt of 25 to 70 words. Keep every list to 2-4 concise items. Keep the entire JSON under about 1800 words.
 """
 
 

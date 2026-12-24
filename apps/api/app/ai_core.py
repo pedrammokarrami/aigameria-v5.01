@@ -803,7 +803,7 @@ class AIIntelligenceCore:
         raw_text = ""
         raw_json: Any = None
         try:
-            raw_text, route = await self._model_call(messages, temperature=0.25, max_tokens=4000, timeout=max(75.0, float(self.settings.ai_call_timeout)))
+            raw_text, route = await self._model_call(messages, temperature=0.25, max_tokens=3200, timeout=max(200.0, float(self.settings.ai_call_timeout)))
             raw_json = extract_json(raw_text)
             parsed = isinstance(raw_json, dict)
             if not parsed:
@@ -811,7 +811,7 @@ class AIIntelligenceCore:
                     {"role": "assistant", "content": raw_text[:6000]},
                     {"role": "user", "content": "Return ONLY the JSON object described above, with no markdown and no prose."},
                 ]
-                repaired_text, route = await self._model_call(repair, temperature=0.0, max_tokens=4000, timeout=max(75.0, float(self.settings.ai_call_timeout)))
+                repaired_text, route = await self._model_call(repair, temperature=0.0, max_tokens=3200, timeout=max(200.0, float(self.settings.ai_call_timeout)))
                 repaired = extract_json(repaired_text)
                 if isinstance(repaired, dict):
                     raw_json = repaired

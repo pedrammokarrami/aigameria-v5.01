@@ -232,6 +232,7 @@ jobs:
           if [ "$analyzed" != "1" ]; then
             echo 'the first-run architecture analysis failed' >&2
             head -c 600 /tmp/ai-analyze.json >&2 || true
+            docker compose -f "$TREE/apps/api/docker-compose.yml" logs --tail=40 aigameria-adk-backend >&2 || true
             exit 1
           fi
           python3 - <<'PY'
