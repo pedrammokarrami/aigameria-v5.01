@@ -135,13 +135,21 @@ The document holds:
 AIGAMERIA_PETROS_BASE_URL=http://127.0.0.1:8097
 AIGAMERIA_PETROS_API_KEY=...
 AIGAMERIA_PETROS_MODEL=petros-auto
+# Fast route tried first on the same pool (production uses the fast NVIDIA model).
+AIGAMERIA_PETROS_FAST_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
 AIGAMERIA_SITE_API_BASE=http://127.0.0.1:8090
 AIGAMERIA_AI_ARCHITECTURE_PATH=/app/data/ai-architecture.json
 AIGAMERIA_AI_ADMIN_TOKEN=...
 AIGAMERIA_AI_RATE_LIMIT_PER_MINUTE=40
 AIGAMERIA_AI_MEMORY_TURNS=8
-AIGAMERIA_AI_CALL_TIMEOUT=35
+AIGAMERIA_AI_CALL_TIMEOUT=60
 ```
+
+The NVIDIA reasoning route accepts a completion budget of 1800 tokens by
+default in the core; smaller budgets can be spent entirely on hidden reasoning
+and produce empty visible text. The architecture analysis asks for 2000 tokens
+per capability (sequentially), 2600 for the cross-cutting design, and 4096 for
+the single comprehensive attempt.
 
 ## Verification
 

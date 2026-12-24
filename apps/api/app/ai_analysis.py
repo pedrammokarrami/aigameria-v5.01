@@ -52,19 +52,19 @@ GLOBAL_SCHEMA = """
 Return ONLY one JSON object (no prose, no fences):
 {
   "business_model": {"summary": "...", "value": "...", "audiences": ["..."]},
-  "ai_strategy": {"vision": "...", "principles": ["..."]},
+  "ai_strategy": {"vision": "...", "principles": ["2-3"]},
   "architecture": {
     "overview": "...",
-    "central_core": {"responsibilities": ["..."], "endpoints": ["..."]},
+    "central_core": {"responsibilities": ["2-3"], "endpoints": ["2-3"]},
     "relationships": [{"from": "...", "to": "...", "via": "...", "why": "..."}],
     "workflows": [{"name": "...", "trigger": "...", "steps": ["..."]}],
     "policies": {"privacy": ["..."], "security": ["..."], "cost_and_quota": ["..."], "reliability": ["..."], "experience": ["..."]},
-    "requirements": {"backend": ["..."], "frontend": ["..."]},
-    "gaps": ["..."],
+    "requirements": {"backend": ["2-3"], "frontend": ["2-3"]},
+    "gaps": ["2-3"],
     "roadmap": [{"phase": 1, "title": "...", "why": "..."}]
   }
 }
-Keep every list to 2-3 concise items and the JSON under 550 words.
+Keep every list to 2-3 concise items and the JSON under 500 words. Think briefly, then output only the JSON.
 """
 
 

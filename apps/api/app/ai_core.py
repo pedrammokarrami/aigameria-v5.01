@@ -853,8 +853,8 @@ class AIIntelligenceCore:
                         text, last_route = await self._model_call(
                             build_feature_messages(feature_id, meta, focus=focus, language=language),
                             temperature=0.25,
-                            max_tokens=2000,
-                            timeout=90.0,
+                            max_tokens=1600,
+                            timeout=60.0,
                         )
                     parsed = extract_json(text)
                     document = self._clean_feature_json(parsed, feature_id, meta)
@@ -880,8 +880,8 @@ class AIIntelligenceCore:
             text, route = await self._model_call(
                 build_global_messages(focus=focus, language=language),
                 temperature=0.2,
-                max_tokens=2600,
-                timeout=110.0,
+                max_tokens=1800,
+                timeout=60.0,
             )
             parsed = extract_json(text)
             if isinstance(parsed, dict):
@@ -894,53 +894,16 @@ class AIIntelligenceCore:
     async def analyze(self, *, focus: str = "", language: str = "en") -> Dict[str, Any]:
         started = time.perf_counter()
         route: Dict[str, Any] = {}
-        mode = "single"
-        raw_json: Optional[Dict[str, Any]] = None
-        # 1) One comprehensive call first, as the operator's first-run contract asks.
-        try:
-            text, route = await self._model_call(
-                build_analysis_messages(focus=focus, language=language),
-                temperature=0.25,
-                max_tokens=4096,
-                timeout=max(150.0, float(self.settings.ai_call_timeout)),
-            )
-            candidate = extract_json(text)
-            if isinstance(candidate, dict):
-                raw_json = candidate
-                mode = "single"
-            else:
-                log.warning("single analysis reply was not valid JSON (%d chars); using chunked analysis", len(text or ""))
-        except Exception as exc:  # noqa: BLE001
-            log.warning("single analysis call failed (%s); using chunked analysis", exc)
-
+        mode = "chunked"
         existing: Dict[str, Dict[str, Any]] = {}
-        if raw_json is not None:
-            arch = raw_json.get("architecture") if isinstance(raw_json.get("architecture"), dict) else {}
-            raw_features = arch.get("features") if isinstance(arch.get("features"), list) else raw_json.get("features")
-            if isinstance(raw_features, list):
-                for item in raw_features:
-                    if not isinstance(item, dict):
-                        continue
-                    fid = str(item.get("id") or "").strip().lower().replace("-", "_")
-                    if fid not in FEATURE_IDS:
-                        continue
-                    cleaned = self._clean_feature_json(item, fid, self._feature_meta(fid))
-                    if cleaned:
-                        existing[fid] = cleaned
-            missing = [fid for fid in FEATURE_IDS if fid not in existing]
-            if missing:
-                fetched, chunk_route = await self._chunked_features(missing, focus, language)
-                existing.update(fetched)
-                route = chunk_route or route
-                mode = "single+chunked" if existing else "chunked"
-        else:
-            global_doc, global_route = await self._chunked_global(focus, language)
-            route = global_route or route
-            fetched, chunk_route = await self._chunked_features(list(FEATURE_IDS), focus, language)
-            route = chunk_route or route
-            existing.update(fetched)
-            raw_json = global_doc if isinstance(global_doc, dict) else {}
-            mode = "chunked"
+        # 1) The comprehensive cross-cutting design call.
+        global_doc, global_route = await self._chunked_global(focus, language)
+        route = global_route or route
+        # 2) One focused design call per capability, assembled into one document.
+        fetched, chunk_route = await self._chunked_features(list(FEATURE_IDS), focus, language)
+        route = chunk_route or route
+        existing.update(fetched)
+        raw_json: Dict[str, Any] = global_doc if isinstance(global_doc, dict) else {}
 
         if not existing and not raw_json:
             raise AIError("provider_unavailable", "The architecture analysis could not produce a result from the AI pool.", 502)

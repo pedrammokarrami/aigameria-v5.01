@@ -295,7 +295,7 @@ def test_analysis_falls_back_to_chunked_design_when_the_single_reply_is_not_json
             self.calls.append({"messages": messages, **kwargs})
             self.last_messages = messages
             user = str(messages[-1]["content"])
-            if "Design the global strategy" in user:
+            if "Design the business model understanding" in user:
                 return json.dumps({
                     "business_model": {"summary": "Chunked gaming ecosystem."},
                     "architecture": {
@@ -306,7 +306,7 @@ def test_analysis_falls_back_to_chunked_design_when_the_single_reply_is_not_json
             if "Design ONE capability" in user:
                 import re
 
-                fid = re.search(r"Capability id: (\w+)", user).group(1)
+                fid = re.search(r"id[=:]\s*(\w+)", user).group(1)
                 return json.dumps({
                     "id": fid,
                     "title": fid.title(),
