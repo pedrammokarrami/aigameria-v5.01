@@ -96,6 +96,10 @@ class Settings(BaseSettings):
     petros_base_url: str = ""
     petros_api_key: str = ""
     petros_model: str = "petros-auto"
+    # A fast non-reasoning model on the same Petros pool, tried before the
+    # auto-routed model so everyday answers and the architecture analysis do
+    # not spend the completion budget on reasoning tokens. Empty disables it.
+    petros_fast_model: str = ""
 
     # ------------------------------------------------------------------
     # AIGAMERIA AI Intelligence Core (one brain for the whole ecosystem).

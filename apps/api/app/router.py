@@ -336,6 +336,20 @@ class BridgeRouter:
             base = self.settings.petros_base_url.rstrip("/")
             if not base.endswith("/v1"):
                 base += "/v1"
+            fast_model = (getattr(self.settings, "petros_fast_model", "") or "").strip()
+            if fast_model:
+                bridges.append(
+                    Bridge(
+                        name="petros-fast",
+                        kind="openai_chat",
+                        base=base,
+                        path="/chat/completions",
+                        model=fast_model,
+                        api_key=self.settings.petros_api_key,
+                        vision=True,
+                        catalog="",
+                    )
+                )
             bridges.append(
                 Bridge(
                     name="petros-pool",
@@ -550,7 +564,7 @@ class BridgeRouter:
         ``chat()`` and yielded in chunks so callers always receive a stream.
         """
         candidates = [bridge for bridge in self.bridges if bridge.kind == "openai_chat" and bridge.api_key]
-        candidates.sort(key=lambda bridge: 0 if bridge.name == "petros-pool" else 1)
+        candidates.sort(key=lambda bridge: 0 if bridge.name == "petros-fast" else (1 if bridge.name == "petros-pool" else 2))
         if candidates:
             bridge = candidates[0]
             model = bridge.model or ""

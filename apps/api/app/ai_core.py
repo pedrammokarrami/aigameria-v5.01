@@ -854,7 +854,7 @@ class AIIntelligenceCore:
                             build_feature_messages(feature_id, meta, focus=focus, language=language),
                             temperature=0.25,
                             max_tokens=700,
-                            timeout=90.0,
+                            timeout=60.0,
                         )
                     parsed = extract_json(text)
                     document = self._clean_feature_json(parsed, feature_id, meta)
@@ -881,7 +881,7 @@ class AIIntelligenceCore:
                 build_global_messages(focus=focus, language=language),
                 temperature=0.2,
                 max_tokens=1500,
-                timeout=100.0,
+                timeout=75.0,
             )
             parsed = extract_json(text)
             if isinstance(parsed, dict):
@@ -902,7 +902,7 @@ class AIIntelligenceCore:
                 build_analysis_messages(focus=focus, language=language),
                 temperature=0.25,
                 max_tokens=3200,
-                timeout=max(150.0, float(self.settings.ai_call_timeout)),
+                timeout=max(90.0, float(self.settings.ai_call_timeout)),
             )
             candidate = extract_json(text)
             if isinstance(candidate, dict):

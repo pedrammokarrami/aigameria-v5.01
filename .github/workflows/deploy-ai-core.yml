@@ -116,6 +116,7 @@ jobs:
             "AIGAMERIA_SITE_API_BASE=http://127.0.0.1:8090" \
             "AIGAMERIA_AI_ARCHITECTURE_PATH=/app/data/ai-architecture.json" \
             "AIGAMERIA_AI_ADMIN_TOKEN=$ADMIN" \
+            "AIGAMERIA_PETROS_FAST_MODEL=gemini-3.5-flash-lite" \
             "AIGAMERIA_AI_CALL_TIMEOUT=35" \
             "AIGAMERIA_AI_RATE_LIMIT_PER_MINUTE=40" \
             "AIGAMERIA_AI_MAX_INPUT_CHARS=6000" \
@@ -255,7 +256,7 @@ jobs:
           echo '== first-run architecture analysis (real API)'
           analyzed=0
           for attempt in 1 2 3; do
-            code=$(curl -s -o /tmp/ai-analyze.json -w '%{http_code}' -m 300 \
+            code=$(curl -s -o /tmp/ai-analyze.json -w '%{http_code}' -m 360 \
               -X POST http://127.0.0.1:8095/api/v1/ai/analyze \
               -H 'content-type: application/json' \
               -H "X-Aigameria-Admin: $ADMIN" \
