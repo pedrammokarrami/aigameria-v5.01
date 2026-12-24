@@ -8,6 +8,20 @@ on:
     branches: [mission/inxanity-archive-finalization]
     paths:
       - '.github/workflows/deploy-ai-core.yml'
+      - 'apps/api/app/ai_*.py'
+      - 'apps/api/app/router.py'
+      - 'apps/api/app/main.py'
+      - 'apps/api/app/config.py'
+      - 'apps/web/ai-core.js'
+      - 'site/hub/agc.js'
+      - 'site/hub/agc.css'
+      - 'site/hub/index.html'
+      - 'site/social/app.js'
+      - 'site/social/index.html'
+      - 'site/account/account.js'
+      - 'site/game-sub/src/main.js'
+      - 'site/game-sub/index.html'
+      - 'server/arena-adapter.js'
   workflow_dispatch:
 
 permissions:

@@ -814,14 +814,19 @@ class AIIntelligenceCore:
             return None
         if isinstance(parsed.get("feature"), dict):
             parsed = parsed["feature"]
-        if isinstance(parsed.get("features"), list) and parsed["features"]:
+        candidates = []
+        if isinstance(parsed.get("features"), list):
+            candidates = parsed["features"]
+        elif isinstance(parsed.get("architecture"), dict) and isinstance(parsed["architecture"].get("features"), list):
+            candidates = parsed["architecture"]["features"]
+        if candidates:
             picked = None
-            for item in parsed["features"]:
+            for item in candidates:
                 if isinstance(item, dict) and str(item.get("id") or "") == feature_id:
                     picked = item
                     break
-            if picked is None and isinstance(parsed["features"][0], dict):
-                picked = parsed["features"][0]
+            if picked is None and isinstance(candidates[0], dict):
+                picked = candidates[0]
             if picked is not None:
                 parsed = picked
         prompt = str(parsed.get("system_prompt") or parsed.get("prompt") or "").strip()
@@ -880,8 +885,8 @@ class AIIntelligenceCore:
             text, route = await self._model_call(
                 build_global_messages(focus=focus, language=language),
                 temperature=0.2,
-                max_tokens=1800,
-                timeout=60.0,
+                max_tokens=2600,
+                timeout=100.0,
             )
             parsed = extract_json(text)
             if isinstance(parsed, dict):
