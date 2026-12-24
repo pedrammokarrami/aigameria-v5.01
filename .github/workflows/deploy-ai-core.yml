@@ -125,10 +125,34 @@ jobs:
           # ------------------------------------------------------------------
           # Build and restart the coach container with the new core.
           # ------------------------------------------------------------------
+          if ! docker info >/dev/null 2>&1; then
+            echo 'docker daemon is not running; starting it'
+            systemctl start docker >/dev/null 2>&1 || service docker start >/dev/null 2>&1 || true
+            for attempt in $(seq 1 30); do
+              if docker info >/dev/null 2>&1; then break; fi
+              sleep 2
+            done
+          fi
+          if ! docker info >/dev/null 2>&1; then
+            echo 'the docker daemon is unavailable' >&2
+            systemctl status docker --no-pager 2>&1 | tail -20 >&2 || true
+            free -m >&2 || true
+            df -h / >&2 || true
+            exit 1
+          fi
           cd "$TREE/apps/api"
           echo '== building the AI core container'
+          if ! docker info >/dev/null 2>&1; then
+            echo 'container build failed; restoring the previous revision' >&2
+            systemctl start docker >/dev/null 2>&1 || true
+            git -C "$TREE" checkout -qf "$prev" || true
+            cp "/root/code-studio-backups/ai-core-env-$stamp" "$TREE/apps/api/.env"
+            docker compose up -d --build || true
+            exit 1
+          fi
           if ! docker compose up -d --build; then
             echo 'container build failed; restoring the previous revision' >&2
+            systemctl start docker >/dev/null 2>&1 || true
             git -C "$TREE" checkout -qf "$prev" || true
             cp "/root/code-studio-backups/ai-core-env-$stamp" "$TREE/apps/api/.env"
             docker compose up -d --build || true
