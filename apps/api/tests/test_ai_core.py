@@ -289,6 +289,49 @@ def test_first_run_analysis_is_stored_as_json(tmp_path):
     assert saved["generated_by"]["mode"] == "live-api-analysis"
 
 
+def test_analysis_falls_back_to_chunked_design_when_the_single_reply_is_not_json(tmp_path):
+    class ChunkedRouter(FakeRouter):
+        async def chat(self, messages, **kwargs):
+            self.calls.append({"messages": messages, **kwargs})
+            self.last_messages = messages
+            user = str(messages[-1]["content"])
+            if "Design the global strategy" in user:
+                return json.dumps({
+                    "business_model": {"summary": "Chunked gaming ecosystem."},
+                    "architecture": {
+                        "overview": "Chunked central core.",
+                        "relationships": [{"from": "console", "to": "coach", "via": "game context", "why": "carry the game"}],
+                    },
+                })
+            if "Design ONE capability" in user:
+                import re
+
+                fid = re.search(r"Capability id: (\w+)", user).group(1)
+                return json.dumps({
+                    "id": fid,
+                    "title": fid.title(),
+                    "summary": f"Chunked design for {fid}.",
+                    "system_prompt": f"You are the {fid} capability of AIGAMERIA. Use only the real context provided and answer in the visitor's language with concrete steps.",
+                    "keywords": ["coach" if fid == "coach" else fid, "test"],
+                    "actions": [{"id": "go", "label": "Go"}],
+                })
+            return "Here is a prose analysis that is not JSON at all."
+
+    router = ChunkedRouter()
+    core = make_core(tmp_path, router=router)
+    result = asyncio.run(core.analyze(focus="chunk", language="en"))
+    assert result["ok"] is True
+    assert result["analysis_mode"] == "chunked"
+    assert result["parsed_json"] is True
+    assert result["parsed_features"] == 9
+    document = ArchitectureStore(str(tmp_path / "ai-architecture.json")).load(create_if_missing=False)
+    assert document["source"] == "live-api-analysis"
+    assert document["business_model"]["summary"] == "Chunked gaming ecosystem."
+    features = {f["id"]: f for f in document["architecture"]["features"]}
+    assert features["console"]["system_prompt"].startswith("You are the console capability")
+    assert features["social"]["summary"] == "Chunked design for social."
+
+
 def test_the_api_routes_are_registered_and_admin_is_protected():
     from app import main
 

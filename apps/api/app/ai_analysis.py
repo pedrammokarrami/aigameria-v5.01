@@ -101,6 +101,79 @@ def build_analysis_messages(focus: str = "", language: str = "en") -> List[Dict[
     ]
 
 
+GLOBAL_SCHEMA = """
+Return ONLY one JSON object with this shape (no markdown fences, no prose):
+{
+  "business_model": {"summary": "...", "value": "...", "audiences": ["..."]},
+  "ai_strategy": {"vision": "...", "principles": ["..."]},
+  "architecture": {
+    "overview": "...",
+    "central_core": {"responsibilities": ["..."], "endpoints": ["..."]},
+    "relationships": [{"from": "...", "to": "...", "via": "...", "why": "..."}],
+    "workflows": [{"name": "...", "trigger": "...", "steps": ["..."]}],
+    "policies": {"privacy": ["..."], "security": ["..."], "cost_and_quota": ["..."], "reliability": ["..."], "experience": ["..."]},
+    "requirements": {"backend": ["..."], "frontend": ["..."]},
+    "gaps": ["..."],
+    "roadmap": [{"phase": 1, "title": "...", "why": "..."}]
+  }
+}
+Keep every list to 2-4 concise items and the whole JSON under about 800 words.
+"""
+
+
+def build_global_messages(focus: str = "", language: str = "en") -> List[Dict[str, str]]:
+    """The cross-cutting half of the analysis: model, strategy, flows and policies."""
+    extra = [f"Preferred language for prose fields: {language}."]
+    if focus.strip():
+        extra.append(f"Extra focus from the operator: {focus.strip()}")
+    user = SITE_FACTS.strip() + "\n\nDesign the global strategy, central core architecture, relationships, workflows, policies, requirements, gaps and roadmap for this ecosystem.\n" + GLOBAL_SCHEMA + "\n" + "\n".join(extra)
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user},
+    ]
+
+
+def build_feature_messages(feature_id: str, meta: Dict[str, Any], focus: str = "", language: str = "en") -> List[Dict[str, str]]:
+    """The per-capability half of the analysis: one complete feature design."""
+    extra = [f"Preferred language for prose fields: {language}."]
+    if focus.strip():
+        extra.append(f"Extra focus from the operator: {focus.strip()}")
+    schema = {
+        "id": feature_id,
+        "title": meta.get("title", feature_id),
+        "domain": meta.get("domain", ""),
+        "summary": "one or two sentences",
+        "priority": meta.get("priority", 50),
+        "enabled": True,
+        "status": "live",
+        "capabilities": ["2-4 concrete abilities"],
+        "system_prompt": "30 to 60 words: role, goals, grounding rules, output format and reply-in-visitor-language rule",
+        "keywords": ["intent keywords, including Persian words"],
+        "context_fields": ["context fields this capability needs"],
+        "data_sources": ["real AIGAMERIA data sources"],
+        "connects_to": ["other capability ids"],
+        "routes": ["site routes that open this capability"],
+        "actions": [{"id": "snake_case", "label": "short button label"}],
+        "workflow": "trigger -> context -> prompt -> answer",
+        "requirements": {"backend": ["..."], "frontend": ["..."]},
+    }
+    user = (
+        SITE_FACTS.strip()
+        + f"\n\nDesign ONE capability of the AIGAMERIA AI Intelligence Core.\n"
+        + f"Capability id: {feature_id}\nTitle: {meta.get('title', '')}\nDomain: {meta.get('domain', '')}\n"
+        + f"Reference abilities: {'; '.join(meta.get('capabilities') or [])}\n"
+        + f"Suggested routes: {', '.join(meta.get('routes') or [])}\n"
+        + "Return ONLY one JSON object with this shape:\n"
+        + json.dumps(schema, ensure_ascii=False, indent=2)
+        + "\nKeep every list to 2-4 concise items. The system_prompt must be specific and production-ready; never leave it empty."
+        + "\n" + "\n".join(extra)
+    )
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user},
+    ]
+
+
 def summarize_architecture(document: Dict[str, Any]) -> Dict[str, Any]:
     """A compact view used by the health endpoint and admin responses."""
     arch = document.get("architecture") if isinstance(document.get("architecture"), dict) else {}

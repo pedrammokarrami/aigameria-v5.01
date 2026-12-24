@@ -220,13 +220,18 @@ jobs:
           echo '== first-run architecture analysis (real API)'
           analyzed=0
           for attempt in 1 2 3; do
-            code=$(curl -s -o /tmp/ai-analyze.json -w '%{http_code}' -m 240 \
+            code=$(curl -s -o /tmp/ai-analyze.json -w '%{http_code}' -m 300 \
               -X POST http://127.0.0.1:8095/api/v1/ai/analyze \
               -H 'content-type: application/json' \
               -H "X-Aigameria-Admin: $ADMIN" \
               -d '{"focus":"Connect every AIGAMERIA section to the central AI Intelligence Core. Store the complete architecture reference JSON with prompts, context, relationships, workflows and roadmap.","language":"en"}' || echo 000)
             echo "analyze attempt $attempt -> $code"
-            if [ "$code" = "200" ]; then analyzed=1; break; fi
+            if [ "$code" = "200" ]; then
+              if python3 -c "import json,sys; d=json.load(open('/tmp/ai-analyze.json')); sys.exit(0 if d.get('parsed_json') is True else 1)"; then
+                analyzed=1
+                break
+              fi
+            fi
             sleep 4
           done
           if [ "$analyzed" != "1" ]; then
@@ -241,8 +246,8 @@ jobs:
           required = {'universal_search','coach','social','arena','console','game_sub','profile','finance','creator'}
           ids = {f.get('id') for f in (d.get('features') or [])}
           missing = sorted(required - ids)
-          print('analysis ok:', d.get('ok'), 'parsed_json:', d.get('parsed_json'), 'source:', d.get('source'), 'latency_ms:', d.get('latency_ms'), 'missing:', missing)
-          assert d.get('ok') is True and not missing, 'the stored architecture misses a capability'
+          print('analysis ok:', d.get('ok'), 'parsed_json:', d.get('parsed_json'), 'mode:', d.get('analysis_mode'), 'source:', d.get('source'), 'latency_ms:', d.get('latency_ms'), 'missing:', missing)
+          assert d.get('ok') is True and d.get('parsed_json') is True and not missing, 'the stored architecture misses a capability'
           PY
           ls -l "$TREE/apps/api/data/ai-architecture.json"
           echo 'the AI Intelligence Core is deployed and analyzed'
@@ -311,15 +316,18 @@ jobs:
           required = ['universal_search','coach','social','arena','console','game_sub','profile','finance','creator']
           health = json.load(open('/tmp/live-health.json'))
           features = json.load(open('/tmp/live-features.json'))
-          architecture = json.load(open('/tmp/live-architecture.json'))
+          architecture_response = json.load(open('/tmp/live-architecture.json'))
+          architecture = architecture_response.get('architecture') or {}
+          arch = architecture.get('architecture') or {}
           enabled = set(health.get('enabled_features') or [])
           missing = [fid for fid in required if fid not in enabled]
           ids = [f.get('id') for f in (features.get('features') or [])]
           print('health:', health.get('status'), 'source:', health.get('architecture_source'), 'enabled:', len(enabled))
-          print('feature list:', len(ids), 'architecture source:', (architecture.get('architecture') or {}).get('overview', '')[:60])
+          print('feature list:', len(ids), 'architecture overview:', (arch.get('overview') or '')[:60])
           assert health.get('ok') is True and not missing, f'health missing {missing}'
           assert set(required).issubset(set(ids)), 'features endpoint misses a capability'
-          assert (architecture.get('architecture') or {}).get('features'), 'architecture has no features'
+          assert arch.get('features'), 'architecture has no features'
+          assert architecture.get('source') == 'live-api-analysis', f"architecture source is {architecture.get('source')}"
 
           base = 'https://aigameria.com/aigameria-ai/api/v1/ai'
           cases = [

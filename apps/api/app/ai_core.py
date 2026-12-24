@@ -22,8 +22,14 @@ from urllib.parse import quote
 
 import httpx
 
-from .ai_analysis import build_analysis_messages, summarize_architecture
+from .ai_analysis import (
+    build_analysis_messages,
+    build_feature_messages,
+    build_global_messages,
+    summarize_architecture,
+)
 from .ai_architecture import ArchitectureStore
+from .ai_defaults import FEATURE_IDS
 from .cache import digest
 from .config import Settings
 from .router import BridgeRouter, AllBridgesFailed
@@ -796,46 +802,182 @@ class AIIntelligenceCore:
                 yield {"event": "done", **base_meta, "partial": True, "latency_ms": round((time.perf_counter() - started) * 1000.0, 1)}
 
     # ------------------------------------------------------------------ first-run analysis
-    async def analyze(self, *, focus: str = "", language: str = "en") -> Dict[str, Any]:
-        messages = build_analysis_messages(focus=focus, language=language)
-        started = time.perf_counter()
-        parsed = False
-        raw_text = ""
-        raw_json: Any = None
-        try:
-            raw_text, route = await self._model_call(messages, temperature=0.25, max_tokens=3200, timeout=max(200.0, float(self.settings.ai_call_timeout)))
-            raw_json = extract_json(raw_text)
-            parsed = isinstance(raw_json, dict)
-            if not parsed:
-                repair = messages + [
-                    {"role": "assistant", "content": raw_text[:6000]},
-                    {"role": "user", "content": "Return ONLY the JSON object described above, with no markdown and no prose."},
-                ]
-                repaired_text, route = await self._model_call(repair, temperature=0.0, max_tokens=3200, timeout=max(200.0, float(self.settings.ai_call_timeout)))
-                repaired = extract_json(repaired_text)
-                if isinstance(repaired, dict):
-                    raw_json = repaired
-                    parsed = True
-        except AIError:
-            raise
-        except Exception as exc:  # noqa: BLE001
-            log.warning("architecture analysis call failed: %s", exc)
-            raise AIError("provider_unavailable", "The architecture analysis could not reach the AI pool.", 502) from exc
+    def _feature_meta(self, feature_id: str) -> Dict[str, Any]:
+        for item in self.features():
+            if str(item.get("id")) == feature_id:
+                return item
+        return {"id": feature_id, "title": feature_id, "domain": "", "priority": 50}
 
-        if not parsed:
-            raw_json = {"analysis_notes": raw_text[:6000]}
+    @staticmethod
+    def _clean_feature_json(parsed: Any, feature_id: str, meta: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        if not isinstance(parsed, dict):
+            return None
+        if isinstance(parsed.get("feature"), dict):
+            parsed = parsed["feature"]
+        if isinstance(parsed.get("features"), list) and parsed["features"]:
+            picked = None
+            for item in parsed["features"]:
+                if isinstance(item, dict) and str(item.get("id") or "") == feature_id:
+                    picked = item
+                    break
+            if picked is None and isinstance(parsed["features"][0], dict):
+                picked = parsed["features"][0]
+            if picked is not None:
+                parsed = picked
+        prompt = str(parsed.get("system_prompt") or parsed.get("prompt") or "").strip()
+        if not prompt:
+            return None
+        document = dict(parsed)
+        document["id"] = feature_id
+        document["system_prompt"] = prompt
+        document["title"] = str(document.get("title") or meta.get("title") or feature_id)
+        document["domain"] = str(document.get("domain") or meta.get("domain") or "")
+        try:
+            document["priority"] = int(document.get("priority") or meta.get("priority") or 50)
+        except (TypeError, ValueError):
+            document["priority"] = int(meta.get("priority") or 50)
+        document["enabled"] = True
+        document["status"] = "live"
+        return document
+
+    async def _chunked_features(self, feature_ids: List[str], focus: str, language: str) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Any]]:
+        semaphore = asyncio.Semaphore(2)
+        route: Dict[str, Any] = {}
+
+        async def one(feature_id: str) -> Tuple[str, Optional[Dict[str, Any]], Dict[str, Any]]:
+            meta = self._feature_meta(feature_id)
+            last_route: Dict[str, Any] = {}
+            for attempt in (1, 2):
+                try:
+                    async with semaphore:
+                        text, last_route = await self._model_call(
+                            build_feature_messages(feature_id, meta, focus=focus, language=language),
+                            temperature=0.25,
+                            max_tokens=700,
+                            timeout=90.0,
+                        )
+                    parsed = extract_json(text)
+                    document = self._clean_feature_json(parsed, feature_id, meta)
+                    if document:
+                        return feature_id, document, last_route
+                    log.warning("feature %s analysis reply was not JSON (%d chars)", feature_id, len(text or ""))
+                except Exception as exc:  # noqa: BLE001
+                    log.warning("feature %s analysis attempt %d failed: %s", feature_id, attempt, exc)
+                await asyncio.sleep(0.5)
+            return feature_id, None, last_route
+
+        results = await asyncio.gather(*(one(fid) for fid in feature_ids))
+        features: Dict[str, Dict[str, Any]] = {}
+        for feature_id, document, last_route in results:
+            if last_route:
+                route = last_route
+            if document:
+                features[feature_id] = document
+        return features, route
+
+    async def _chunked_global(self, focus: str, language: str) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        try:
+            text, route = await self._model_call(
+                build_global_messages(focus=focus, language=language),
+                temperature=0.2,
+                max_tokens=1500,
+                timeout=100.0,
+            )
+            parsed = extract_json(text)
+            if isinstance(parsed, dict):
+                return parsed, route
+            log.warning("global analysis reply was not JSON (%d chars)", len(text or ""))
+        except Exception as exc:  # noqa: BLE001
+            log.warning("global analysis call failed: %s", exc)
+        return {}, {}
+
+    async def analyze(self, *, focus: str = "", language: str = "en") -> Dict[str, Any]:
+        started = time.perf_counter()
+        route: Dict[str, Any] = {}
+        mode = "single"
+        raw_json: Optional[Dict[str, Any]] = None
+        # 1) One comprehensive call first, as the operator's first-run contract asks.
+        try:
+            text, route = await self._model_call(
+                build_analysis_messages(focus=focus, language=language),
+                temperature=0.25,
+                max_tokens=3200,
+                timeout=max(150.0, float(self.settings.ai_call_timeout)),
+            )
+            candidate = extract_json(text)
+            if isinstance(candidate, dict):
+                raw_json = candidate
+                mode = "single"
+            else:
+                log.warning("single analysis reply was not valid JSON (%d chars); using chunked analysis", len(text or ""))
+        except Exception as exc:  # noqa: BLE001
+            log.warning("single analysis call failed (%s); using chunked analysis", exc)
+
+        existing: Dict[str, Dict[str, Any]] = {}
+        if raw_json is not None:
+            arch = raw_json.get("architecture") if isinstance(raw_json.get("architecture"), dict) else {}
+            raw_features = arch.get("features") if isinstance(arch.get("features"), list) else raw_json.get("features")
+            if isinstance(raw_features, list):
+                for item in raw_features:
+                    if not isinstance(item, dict):
+                        continue
+                    fid = str(item.get("id") or "").strip().lower().replace("-", "_")
+                    if fid not in FEATURE_IDS:
+                        continue
+                    cleaned = self._clean_feature_json(item, fid, self._feature_meta(fid))
+                    if cleaned:
+                        existing[fid] = cleaned
+            missing = [fid for fid in FEATURE_IDS if fid not in existing]
+            if missing:
+                fetched, chunk_route = await self._chunked_features(missing, focus, language)
+                existing.update(fetched)
+                route = chunk_route or route
+                mode = "single+chunked" if existing else "chunked"
+        else:
+            global_doc, global_route = await self._chunked_global(focus, language)
+            route = global_route or route
+            fetched, chunk_route = await self._chunked_features(list(FEATURE_IDS), focus, language)
+            route = chunk_route or route
+            existing.update(fetched)
+            raw_json = global_doc if isinstance(global_doc, dict) else {}
+            mode = "chunked"
+
+        if not existing and not raw_json:
+            raise AIError("provider_unavailable", "The architecture analysis could not produce a result from the AI pool.", 502)
+
+        arch = raw_json.get("architecture") if isinstance(raw_json, dict) and isinstance(raw_json.get("architecture"), dict) else {}
+        features: List[Dict[str, Any]] = []
+        for fid in FEATURE_IDS:
+            if fid in existing:
+                features.append(existing[fid])
+        # Keep any extra capabilities the model proposed as well.
+        raw_features = arch.get("features") if isinstance(arch, dict) and isinstance(arch.get("features"), list) else []
+        for item in raw_features:
+            if isinstance(item, dict):
+                fid = str(item.get("id") or "").strip().lower().replace("-", "_")
+                if fid and fid not in FEATURE_IDS:
+                    features.append(item)
+        arch["features"] = features
+        if not isinstance(raw_json, dict):
+            raw_json = {}
+        raw_json["architecture"] = arch
+        parsed_features = sum(1 for fid in FEATURE_IDS if fid in existing)
+        parsed_ok = parsed_features == len(FEATURE_IDS)
+        source = "live-api-analysis" if parsed_ok else "live-api-partial"
         generated_by = {
-            "mode": "live-api-analysis" if parsed else "live-api-text-fallback",
+            "mode": "live-api-analysis" if parsed_ok else ("live-api-" + mode),
             "model": (route or {}).get("model") or self.settings.petros_model or "petros-auto",
             "bridge": (route or {}).get("bridge") or "petros-pool",
-            "prompt_version": "1.0",
+            "prompt_version": "1.1",
             "analyzed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
-        document = self.store.replace(raw_json, source="live-api-analysis" if parsed else "live-api-text", generated_by=generated_by)
+        document = self.store.replace(raw_json, source=source, generated_by=generated_by)
         document.setdefault("analysis_meta", {})
         document["analysis_meta"].update({
-            "parsed_json": parsed,
-            "prompt_version": "1.0",
+            "parsed_json": parsed_ok,
+            "analysis_mode": mode,
+            "parsed_features": parsed_features,
+            "prompt_version": "1.1",
             "focus": focus,
             "language": language,
             "latency_ms": round((time.perf_counter() - started) * 1000.0, 1),
@@ -845,7 +987,9 @@ class AIIntelligenceCore:
         return {
             "ok": True,
             "stored": str(self.store.path),
-            "parsed_json": parsed,
+            "parsed_json": parsed_ok,
+            "analysis_mode": mode,
+            "parsed_features": parsed_features,
             "source": document.get("source"),
             "generated_at": document.get("generated_at"),
             "latency_ms": round((time.perf_counter() - started) * 1000.0, 1),
