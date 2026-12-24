@@ -126,8 +126,19 @@ jobs:
           # Build and restart the coach container with the new core.
           # ------------------------------------------------------------------
           if ! docker info >/dev/null 2>&1; then
-            echo 'docker daemon is not running; starting it'
-            systemctl start docker >/dev/null 2>&1 || service docker start >/dev/null 2>&1 || true
+            echo 'docker daemon is not running; restarting socket, containerd and docker'
+            timeout 30 systemctl stop docker.service >/dev/null 2>&1 || true
+            timeout 20 systemctl stop docker.socket >/dev/null 2>&1 || true
+            sleep 1
+            timeout 30 systemctl restart containerd >/dev/null 2>&1 || true
+            for attempt in $(seq 1 15); do
+              if systemctl is-active --quiet containerd; then break; fi
+              sleep 2
+            done
+            timeout 20 systemctl reset-failed docker.service docker.socket >/dev/null 2>&1 || true
+            timeout 20 systemctl start docker.socket >/dev/null 2>&1 || true
+            sleep 1
+            timeout 60 systemctl start docker >/dev/null 2>&1 || true
             for attempt in $(seq 1 30); do
               if docker info >/dev/null 2>&1; then break; fi
               sleep 2
