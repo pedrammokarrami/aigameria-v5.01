@@ -18,7 +18,7 @@ test('the shared AI client names every capability and the central endpoints', ()
   assert.ok(client.includes("'/stream'"));
   assert.ok(client.includes("'/features'"));
   assert.ok(client.includes('window.AigameriaAI'));
-  assert.ok(client.includes('AigameriaAI.search'));
+  assert.ok(client.includes('search: function'));
   assert.ok(!client.includes('petros-pool-key'));
 });
 
