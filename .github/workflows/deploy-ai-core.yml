@@ -1,0 +1,366 @@
+name: Deploy the AI Intelligence Core
+
+# Ships the central AI core and the section wiring to the live server, runs the
+# first real architecture analysis, stores its JSON in the repository, and
+# proves all nine capabilities over the public site.
+on:
+  push:
+    branches: [mission/inxanity-archive-finalization]
+    paths:
+      - '.github/workflows/deploy-ai-core.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-ai-core
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HOST: 193.239.84.138
+      PORT: '6579'
+      SSH_USER: root
+      SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+      BRANCH: mission/inxanity-archive-finalization
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refuse to run without the server password
+        run: |
+          if [ -z "$SSH_PASSWORD" ]; then
+            echo 'The SSH_PASSWORD secret is empty.' >&2
+            exit 1
+          fi
+
+      - name: Install the ssh client
+        run: |
+          if command -v sshpass >/dev/null; then exit 0; fi
+          sudo apt-get install -y -qq sshpass && exit 0
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq sshpass
+
+      - name: Deploy the AI core and wire the live pages
+        run: |
+          set -euo pipefail
+          cat > /tmp/deploy-ai-core-remote.sh <<'REMOTE'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          mkdir -p /root/code-studio-backups
+          stamp=$(date -u +%Y%m%d-%H%M%S)
+          TREE=/opt/aigameria-v5.01
+          TARGET=/var/www/aigameria-hub
+          BRANCH=mission/inxanity-archive-finalization
+          REPO=https://github.com/pedrammokarrami/aigameria-v5.01.git
+
+          cat > /tmp/upsert_env.py <<'PY'
+          import pathlib, sys
+
+          path = pathlib.Path(sys.argv[1])
+          pairs = {}
+          for arg in sys.argv[2:]:
+              k, v = arg.split('=', 1)
+              pairs[k] = v
+          lines = path.read_text(encoding='utf-8').splitlines() if path.exists() else []
+          out, seen = [], set()
+          for line in lines:
+              if '=' in line and not line.lstrip().startswith('#'):
+                  k = line.split('=', 1)[0].strip()
+                  if k in pairs:
+                      out.append(f'{k}={pairs[k]}')
+                      seen.add(k)
+                      continue
+              out.append(line)
+          for k, v in pairs.items():
+              if k not in seen:
+                  out.append(f'{k}={v}')
+          path.write_text('\n'.join(out) + '\n', encoding='utf-8')
+          print('env updated:', path)
+          PY
+
+          echo '== reading the AIGAMERIA v5.01 branch on the server'
+          cd "$TREE"
+          prev=$(git rev-parse HEAD)
+          echo "$prev" > "/root/code-studio-backups/ai-core-prev-$stamp"
+          cp "$TREE/apps/api/.env" "/root/code-studio-backups/ai-core-env-$stamp"
+          mkdir -p "$TREE/apps/api/data"
+          if [ -f "$TREE/apps/api/data/ai-architecture.json" ]; then
+            cp "$TREE/apps/api/data/ai-architecture.json" "/root/code-studio-backups/ai-architecture-$stamp.json"
+          fi
+          rm -f "$TREE/apps/api/data/ai-architecture.json"
+          git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO"
+          git fetch --prune --depth 1 origin "$BRANCH"
+          git checkout -qf FETCH_HEAD
+          git log -1 --format='the server reads %h · %s'
+
+          # ------------------------------------------------------------------
+          # The AI core settings: Petros key from the pool's own .env when the
+          # coach .env has none, a private admin token kept on the host only.
+          # ------------------------------------------------------------------
+          if ! grep -Eq '^AIGAMERIA_PETROS_API_KEY=.+' "$TREE/apps/api/.env"; then
+            PETROS_KEY=$(grep -E '^PETROS_API_KEYS=' /opt/petros-token-pools/.env | head -1 | cut -d= -f2- | cut -d, -f1)
+            if [ -z "$PETROS_KEY" ]; then echo 'Petros API key not found' >&2; exit 1; fi
+            python3 /tmp/upsert_env.py "$TREE/apps/api/.env" \
+              "AIGAMERIA_PETROS_BASE_URL=http://127.0.0.1:8097" \
+              "AIGAMERIA_PETROS_API_KEY=$PETROS_KEY" \
+              "AIGAMERIA_PETROS_MODEL=petros-auto"
+          fi
+          ADMIN=$(grep -E '^AIGAMERIA_AI_ADMIN_TOKEN=' "$TREE/apps/api/.env" | head -1 | cut -d= -f2- || true)
+          if [ -z "$ADMIN" ]; then ADMIN=$(openssl rand -hex 24); fi
+          printf '%s' "$ADMIN" > /root/.aigameria-ai-admin-token
+          chmod 600 /root/.aigameria-ai-admin-token
+          python3 /tmp/upsert_env.py "$TREE/apps/api/.env" \
+            "AIGAMERIA_SITE_API_BASE=http://127.0.0.1:8090" \
+            "AIGAMERIA_AI_ARCHITECTURE_PATH=/app/data/ai-architecture.json" \
+            "AIGAMERIA_AI_ADMIN_TOKEN=$ADMIN" \
+            "AIGAMERIA_AI_CALL_TIMEOUT=35" \
+            "AIGAMERIA_AI_RATE_LIMIT_PER_MINUTE=40" \
+            "AIGAMERIA_AI_MAX_INPUT_CHARS=6000" \
+            "AIGAMERIA_AI_MEMORY_TURNS=8"
+          chown -R 10001:10001 "$TREE/apps/api/data"
+
+          # ------------------------------------------------------------------
+          # Build and restart the coach container with the new core.
+          # ------------------------------------------------------------------
+          cd "$TREE/apps/api"
+          echo '== building the AI core container'
+          if ! docker compose up -d --build; then
+            echo 'container build failed; restoring the previous revision' >&2
+            git -C "$TREE" checkout -qf "$prev" || true
+            cp "/root/code-studio-backups/ai-core-env-$stamp" "$TREE/apps/api/.env"
+            docker compose up -d --build || true
+            exit 1
+          fi
+          ok=0
+          for attempt in $(seq 1 60); do
+            if curl -fsS -m 5 http://127.0.0.1:8095/api/v1/ai/health > /tmp/ai-core-health.json 2>/dev/null; then
+              ok=1
+              break
+            fi
+            sleep 3
+          done
+          if [ "$ok" != "1" ]; then
+            echo 'the AI core did not come up; restoring the previous revision' >&2
+            docker compose logs --tail=80 aigameria-adk-backend >&2 || true
+            git -C "$TREE" checkout -qf "$prev" || true
+            cp "/root/code-studio-backups/ai-core-env-$stamp" "$TREE/apps/api/.env"
+            docker compose up -d --build || true
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, sys
+          health = json.load(open('/tmp/ai-core-health.json'))
+          required = {'universal_search','coach','social','arena','console','game_sub','profile','finance','creator'}
+          enabled = set(health.get('enabled_features') or [])
+          print('AI core health:', health.get('status'), 'source:', health.get('architecture_source'), 'enabled:', len(enabled))
+          missing = sorted(required - enabled)
+          assert health.get('ok') is True and not missing, f'missing features: {missing}'
+          PY
+
+          # ------------------------------------------------------------------
+          # Publish the changed static files: hub search, social composer,
+          # account advisor, Game Sub context and the console pages.
+          # ------------------------------------------------------------------
+          echo '== publishing the AI-wired pages'
+          tar czf "/root/code-studio-backups/ai-core-static-$stamp.tar.gz" -C "$TARGET" \
+            index.html js/agc.js css/agc.css js/account.js social/index.html social/app.js \
+            game-sub/index.html game-sub/src/main.js ai/console.html ai/console-tv.html ai/console-selector.html \
+            2>/dev/null || true
+          mkdir -p "$TARGET/js" "$TARGET/css" "$TARGET/social" "$TARGET/game-sub/src" "$TARGET/ai"
+          install -m 644 "$TREE/apps/web/ai-core.js" "$TARGET/ai/ai-core.js"
+          install -m 644 "$TREE/site/hub/index.html" "$TARGET/index.html"
+          install -m 644 "$TREE/site/hub/agc.js" "$TARGET/js/agc.js"
+          install -m 644 "$TREE/site/hub/agc.css" "$TARGET/css/agc.css"
+          install -m 644 "$TREE/site/account/account.js" "$TARGET/js/account.js"
+          install -m 644 "$TREE/site/social/index.html" "$TARGET/social/index.html"
+          install -m 644 "$TREE/site/social/app.js" "$TARGET/social/app.js"
+          install -m 644 "$TREE/site/game-sub/index.html" "$TARGET/game-sub/index.html"
+          install -m 644 "$TREE/site/game-sub/src/main.js" "$TARGET/game-sub/src/main.js"
+          install -m 644 "$TREE/apps/web/console.html" "$TARGET/ai/console.html"
+          install -m 644 "$TREE/apps/web/console-tv.html" "$TARGET/ai/console-tv.html"
+          install -m 644 "$TREE/apps/web/console-selector.html" "$TARGET/ai/console-selector.html"
+          test -s "$TARGET/ai/ai-core.js"
+          grep -q 'ai-core.js' "$TARGET/index.html"
+          echo 'pages and the shared AI client are on disk'
+
+          # ------------------------------------------------------------------
+          # The arena adapter: Arena AI route calls the central core.
+          # ------------------------------------------------------------------
+          if [ -f /opt/aigameria/arena-adapter/arena-adapter.js ]; then
+            cp /opt/aigameria/arena-adapter/arena-adapter.js "/root/code-studio-backups/arena-adapter-$stamp.js"
+            install -m 644 "$TREE/server/arena-adapter.js" /opt/aigameria/arena-adapter/arena-adapter.js
+            systemctl restart aigameria-arena-adapter || true
+            sleep 2
+            curl -fsS -m 5 http://127.0.0.1:8092/health | head -c 200 || true
+            echo
+            arena_code=$(curl -s -o /tmp/arena-ai.json -w '%{http_code}' -m 120 \
+              -X POST http://127.0.0.1:8092/api/v1/competitions/ai \
+              -H 'content-type: application/json' \
+              -d '{"question":"Which arena match should I join? Use only the real match records in the context."}' || echo 000)
+            echo "arena adapter AI -> $arena_code"
+            if [ "$arena_code" != "200" ]; then
+              echo 'the arena adapter AI route did not answer' >&2
+              head -c 400 /tmp/arena-ai.json >&2 || true
+              exit 1
+            fi
+            python3 - <<'PY'
+          import json
+          payload = json.load(open('/tmp/arena-ai.json'))
+          print('arena AI ok:', payload.get('ok'), 'feature:', payload.get('feature'), 'answer chars:', len(str(payload.get('answer') or '')))
+          assert payload.get('ok') is True and payload.get('feature') == 'arena' and len(str(payload.get('answer') or '')) > 10
+          PY
+          fi
+
+          # ------------------------------------------------------------------
+          # First-run comprehensive analysis through the real API, stored as JSON.
+          # ------------------------------------------------------------------
+          echo '== first-run architecture analysis (real API)'
+          analyzed=0
+          for attempt in 1 2 3; do
+            code=$(curl -s -o /tmp/ai-analyze.json -w '%{http_code}' -m 240 \
+              -X POST http://127.0.0.1:8095/api/v1/ai/analyze \
+              -H 'content-type: application/json' \
+              -H "X-Aigameria-Admin: $ADMIN" \
+              -d '{"focus":"Connect every AIGAMERIA section to the central AI Intelligence Core. Store the complete architecture reference JSON with prompts, context, relationships, workflows and roadmap.","language":"en"}' || echo 000)
+            echo "analyze attempt $attempt -> $code"
+            if [ "$code" = "200" ]; then analyzed=1; break; fi
+            sleep 4
+          done
+          if [ "$analyzed" != "1" ]; then
+            echo 'the first-run architecture analysis failed' >&2
+            head -c 600 /tmp/ai-analyze.json >&2 || true
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open('/tmp/ai-analyze.json'))
+          required = {'universal_search','coach','social','arena','console','game_sub','profile','finance','creator'}
+          ids = {f.get('id') for f in (d.get('features') or [])}
+          missing = sorted(required - ids)
+          print('analysis ok:', d.get('ok'), 'parsed_json:', d.get('parsed_json'), 'source:', d.get('source'), 'latency_ms:', d.get('latency_ms'), 'missing:', missing)
+          assert d.get('ok') is True and not missing, 'the stored architecture misses a capability'
+          PY
+          ls -l "$TREE/apps/api/data/ai-architecture.json"
+          echo 'the AI Intelligence Core is deployed and analyzed'
+          REMOTE
+          chmod +x /tmp/deploy-ai-core-remote.sh
+          sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" 'bash -s' < /tmp/deploy-ai-core-remote.sh
+
+      - name: Read the stored architecture JSON from the server
+        run: |
+          set -euo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          ssh_run "base64 -w0 /opt/aigameria-v5.01/apps/api/data/ai-architecture.json" > /tmp/ai-architecture.b64
+          base64 -d /tmp/ai-architecture.b64 > apps/api/data/ai-architecture.json
+          python3 - <<'PY'
+          import json
+          doc = json.load(open('apps/api/data/ai-architecture.json'))
+          features = {f.get('id'): f for f in (doc.get('architecture') or {}).get('features') or []}
+          required = ['universal_search','coach','social','arena','console','game_sub','profile','finance','creator']
+          missing = [fid for fid in required if fid not in features or not str(features[fid].get('system_prompt') or '').strip()]
+          print('stored architecture:', doc.get('source'), 'features:', len(features), 'generated_at:', doc.get('generated_at'), 'missing prompts:', missing)
+          assert not missing, 'the stored architecture lacks a capability prompt'
+          PY
+          ls -l apps/api/data/ai-architecture.json
+
+      - name: Commit the stored architecture JSON
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ -n "$(git status --porcelain apps/api/data/ai-architecture.json)" ]; then
+            git add apps/api/data/ai-architecture.json
+            git commit -m 'docs(ai): store the live architecture analysis JSON [skip ci]'
+            git push origin "HEAD:${{ env.BRANCH }}"
+            echo 'the architecture JSON is committed'
+          else
+            echo 'the stored architecture JSON is already in the branch'
+          fi
+
+      - name: Prove the live AI core, streaming and all nine capabilities
+        run: |
+          set -euo pipefail
+          base=https://aigameria.com/aigameria-ai/api/v1/ai
+          echo '== served pages'
+          for page in / /social/ /game-sub/ /ai/console-tv.html; do
+            curl -fsS -m 25 "https://aigameria.com$page?deploy=$(date +%s)" -o /tmp/page.html
+            grep -q 'ai-core.js' /tmp/page.html || { echo "$page does not load the AI core client" >&2; exit 1; }
+            echo "ok $page"
+          done
+          curl -fsS -m 25 "https://aigameria.com/ai/ai-core.js?deploy=$(date +%s)" -o /tmp/ai-core.js
+          grep -q 'window.AigameriaAI' /tmp/ai-core.js
+          grep -q 'attachAI' <(curl -fsS -m 25 "https://aigameria.com/js/agc.js?deploy=$(date +%s)")
+          echo 'the shared AI client and hub search wiring are served'
+
+          echo '== live health and features'
+          curl -fsS -m 25 "$base/health" -o /tmp/live-health.json
+          curl -fsS -m 25 "$base/features" -o /tmp/live-features.json
+          curl -fsS -m 25 "$base/architecture" -o /tmp/live-architecture.json
+          curl -s -m 25 -o /tmp/live-denied.json -w '%{http_code}' -X POST "$base/analyze" -H 'content-type: application/json' -d '{}' > /tmp/denied-code
+          test "$(cat /tmp/denied-code)" = "401" || { echo 'analyze without the admin header was not refused' >&2; exit 1; }
+          python3 - <<'PY'
+          import json, urllib.request
+
+          required = ['universal_search','coach','social','arena','console','game_sub','profile','finance','creator']
+          health = json.load(open('/tmp/live-health.json'))
+          features = json.load(open('/tmp/live-features.json'))
+          architecture = json.load(open('/tmp/live-architecture.json'))
+          enabled = set(health.get('enabled_features') or [])
+          missing = [fid for fid in required if fid not in enabled]
+          ids = [f.get('id') for f in (features.get('features') or [])]
+          print('health:', health.get('status'), 'source:', health.get('architecture_source'), 'enabled:', len(enabled))
+          print('feature list:', len(ids), 'architecture source:', (architecture.get('architecture') or {}).get('overview', '')[:60])
+          assert health.get('ok') is True and not missing, f'health missing {missing}'
+          assert set(required).issubset(set(ids)), 'features endpoint misses a capability'
+          assert (architecture.get('architecture') or {}).get('features'), 'architecture has no features'
+
+          base = 'https://aigameria.com/aigameria-ai/api/v1/ai'
+          cases = [
+              ('universal_search', 'Find me a zombie survival game on PC', {'page': '/', 'query': 'zombie survival'}),
+              ('coach', 'How do I improve my aim in Valorant?', {'page': '/ai/', 'game': 'Valorant'}),
+              ('social', 'Write one short friendly message for a lounge.', {'page': '/social/', 'room': 'Global Lobby'}),
+              ('arena', 'Which arena match should I join? Use the real matches in context.', {'page': '/arena/', 'matches': []}),
+              ('console', 'Recommend a console game for me.', {'page': '/ai/console-tv.html', 'console': 'PlayStation 5'}),
+              ('game_sub', "Explain this subtitle line: 'Reload before the wave hits.'", {'page': '/game-sub/', 'game': 'Left 4 Dead 2', 'subtitle_line': 'Reload before the wave hits.', 'target_language': 'fa'}),
+              ('profile', 'Give me a profile insight.', {'page': '/account', 'profile': {'name': 'Tester', 'rank': 'Bronze'}}),
+              ('finance', 'Explain my wallet data.', {'page': '/account', 'wallet': {'chain': 'btc', 'usd': 12.5, 'live': True}}),
+              ('creator', 'Give me two content ideas for a gaming lounge.', {'page': '/social/'}),
+          ]
+          failures = []
+          for feature, message, context in cases:
+              payload = json.dumps({'feature': feature, 'message': message, 'context': context, 'max_tokens': 160, 'session_id': 'deploy-check'}).encode('utf-8')
+              request = urllib.request.Request(base + '/ask', data=payload, headers={'content-type': 'application/json'}, method='POST')
+              try:
+                  with urllib.request.urlopen(request, timeout=120) as response:
+                      body = json.loads(response.read().decode('utf-8'))
+                  answer = str(body.get('answer') or '').strip()
+                  ok = response.status == 200 and body.get('ok') is True and body.get('feature') == feature and len(answer) >= 10
+                  print(f"  {feature:<16} ok={body.get('ok')} provider={body.get('provider')} model={body.get('model')} latency={body.get('latency_ms')}ms chars={len(answer)}")
+                  print('    ' + answer.replace('\n', ' ')[:120])
+                  if not ok:
+                      failures.append(feature)
+              except Exception as exc:
+                  print(f'  {feature:<16} FAILED: {exc}')
+                  failures.append(feature)
+          # Streaming SSE check.
+          sse = urllib.request.Request(
+              base + '/stream',
+              data=json.dumps({'feature': 'coach', 'message': 'Say hello in one short sentence.', 'max_tokens': 80}).encode('utf-8'),
+              headers={'content-type': 'application/json', 'accept': 'text/event-stream'},
+              method='POST',
+          )
+          with urllib.request.urlopen(sse, timeout=120) as response:
+              raw = response.read().decode('utf-8', 'replace')
+          for event in ('event: meta', 'event: token', 'event: done'):
+              if event not in raw:
+                  failures.append('stream missing ' + event)
+          print('streaming: events', 'meta' in raw, 'token' in raw, 'done' in raw, 'bytes', len(raw))
+          assert not failures, f'live AI checks failed: {failures}'
+          print('ALL NINE CAPABILITIES AND STREAMING ANSWERED LIVE')
+          PY
