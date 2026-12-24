@@ -18,6 +18,8 @@ import path from 'node:path';
 
 const PORT = Number(process.env.PORT || 8091);
 const API = String(process.env.AIGAMERIA_API || 'http://127.0.0.1:8090').replace(/\/+$/, '');
+/** The AIGAMERIA AI Intelligence Core (apps/api on the same host). */
+const AI_CORE = String(process.env.AIGAMERIA_AI_CORE || 'http://127.0.0.1:8095').replace(/\/+$/, '');
 /** The match a player forged, and their own like/join/fan pick, outlive a reload. */
 const STORE = process.env.ARENA_STORE || path.join(process.cwd(), 'data', 'arena-challenges.json');
 
@@ -443,6 +445,49 @@ async function run(req, res) {
   if (path === '/api/v1/competitions/majors' && req.method === 'GET') {
     // The API has no majors feed: an empty list is the honest answer.
     return send(res, 200, { tournaments: [] });
+  }
+
+  if (path === '/api/v1/competitions/ai' && req.method === 'POST') {
+    // Arena AI: the adapter hands the real match records to the central AI core
+    // and returns its answer, so the arena never answers from fixtures.
+    const body = await readBody(req);
+    const question = String((body && (body.question || body.message)) || '').trim();
+    if (!question) {
+      return send(res, 400, { ok: false, error: 'invalid_request', message: 'question is required.' });
+    }
+    const data = await bundle().catch(() => ({ matches: [] }));
+    const matches = (Array.isArray(data.matches) ? data.matches : []).slice(0, 12).map((match) => ({
+      id: match.id || match.challenge_id || '',
+      title: match.title || '',
+      game: match.game || match.discipline || '',
+      status: match.status || '',
+      format: match.format || match.mode || '',
+      rank: (match.sides && match.sides.a && match.sides.a.rank) || '',
+      result: match.result || null,
+    }));
+    try {
+      const response = await fetch(`${AI_CORE}/api/v1/ai/ask`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({
+          feature: 'arena',
+          message: question,
+          session_id: body.session_id || undefined,
+          context: Object.assign({ page: 'arena', matches }, body.context && typeof body.context === 'object' ? body.context : {})
+        })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        return send(res, response.status === 429 ? 429 : 502, {
+          ok: false,
+          error: payload.error || 'ai_unavailable',
+          message: payload.message || 'The AI core could not answer the arena request.'
+        });
+      }
+      return send(res, 200, payload);
+    } catch (error) {
+      return send(res, 502, { ok: false, error: 'ai_unavailable', message: 'The AI core is not reachable from the arena adapter.' });
+    }
   }
 
   if (path === '/api/v1/competitions/challenges' && req.method === 'POST') {

@@ -120,6 +120,7 @@
   };
   var ORDER = ['intro', 'tutorial', 'console', 'social', 'arena', 'gamesub'];
   var GENRES = ['shooter', 'sports', 'story', 'strategy'];
+  var AI_HEADING = say.dir === 'rtl' ? 'پاسخ پتروس هوش مصنوعی' : 'Petros AI answer';
 
   var sheet = null;
   var root = null;
@@ -728,12 +729,51 @@
     return item_;
   }
 
+  function aiBlock(ai) {
+    var section = el('section', 'agc-section agc-ai');
+    var head = el('div', 'agc-section-header');
+    head.appendChild(el('h3', 'agc-section-title', AI_HEADING));
+    head.appendChild(el('span', 'agc-section-count', 'AI'));
+    section.appendChild(head);
+    var body = el('div', 'agc-ai-body');
+    String(ai.answer || '').replace(/\r/g, '').split('\n').forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      var heading = line.match(/^#{1,4}\s+(.*)$/);
+      if (heading) {
+        body.appendChild(el('h4', 'agc-ai-heading', heading[1].replace(/\*\*/g, '')));
+        return;
+      }
+      var bullet = line.match(/^[-*•]\s+(.*)$/);
+      if (bullet) {
+        var list = body.lastElementChild && body.lastElementChild.tagName === 'UL' ? body.lastElementChild : body.appendChild(el('ul', 'agc-ai-list'));
+        list.appendChild(el('li', '', bullet[1].replace(/\*\*/g, '')));
+        return;
+      }
+      body.appendChild(el('p', 'agc-ai-line', line.replace(/\*\*/g, '')));
+    });
+    var nav = el('div', 'agc-ai-nav');
+    (ai.navigation || []).slice(0, 4).forEach(function (item) {
+      if (!item || !item.href || !item.label) return;
+      var link = el('a', 'agc-ai-link', String(item.label));
+      link.href = String(item.href);
+      nav.appendChild(link);
+    });
+    if (nav.childNodes.length) body.appendChild(nav);
+    if (ai.meta) body.appendChild(el('p', 'agc-ai-meta', String(ai.meta)));
+    section.appendChild(body);
+    return section;
+  }
+
   /* The renderer the API's answer is handed to: one section per look, the cards
      in the order the answer gave them. */
   function renderAigameriaCollection(answer, containerId) {
     var box = document.getElementById(containerId || 'aigameria-dynamic-collection');
     if (!box) return;
     box.replaceChildren();
+    if (answer && answer.ai && answer.ai.answer) {
+      box.appendChild(aiBlock(answer.ai));
+    }
     ORDER.forEach(function (type) {
       var items = (answer && answer[type]) || [];
       if (!items.length) return;
@@ -827,7 +867,52 @@
     filmOn();
   }
 
-  function find(query) {
+  function naturalQuestion(query) {
+    var text = String(query || '').trim();
+    if (text.length < 8) return false;
+    if (/[?؟]/.test(text)) return true;
+    if (/\s/.test(text)) return true;
+    return /(چطور|چگونه|بهترین|پیدا|پیشنهاد|دنبال|می‌خوام|میخوام|how|what|best|find|recommend|where|which)/i.test(text);
+  }
+
+  /* The real AI core answers the same search: it reads the live archive, rooms
+     and matches on the server and returns a grounded answer plus destinations. */
+  function attachAI(collection, query, mine, showWhileWaiting) {
+    var api = window.AigameriaAI;
+    if (!api || typeof api.ask !== 'function') {
+      if (showWhileWaiting) hide();
+      return;
+    }
+    var asked = query;
+    requestAnimationFrame(function () {
+      if (mine !== ask) return;
+      show();
+      api.ask({
+        feature: 'universal_search',
+        message: String(asked),
+        context: { page: 'hub_search', query: String(asked), locale: say.dir === 'rtl' ? 'fa' : 'en' }
+      }).then(function (result) {
+        if (mine !== ask || !result || !result.answer) {
+          if (showWhileWaiting) hide();
+          return;
+        }
+        collection.ai = {
+          answer: result.answer,
+          navigation: result.navigation || [],
+          feature: result.feature_title || result.feature,
+          meta: ['Petros AI', result.model || '', result.latency_ms ? Math.round(result.latency_ms) + ' ms' : ''].filter(Boolean).join(' · ')
+        };
+        if (typeof window.onAigameriaAISearch === 'function') window.onAigameriaAISearch(result, asked);
+        renderAigameriaCollection(collection);
+        show();
+      }).catch(function () {
+        if (mine !== ask) return;
+        if (showWhileWaiting) hide();
+      });
+    });
+  }
+
+  function find(query, explicit) {
     var mine = ++ask;
     thinking();
     Promise.all([
@@ -851,7 +936,15 @@
       });
       var answer = toCollection(query, hits, locals);
       var total = ORDER.reduce(function (sum, type) { return sum + answer[type].length; }, 0);
-      if (!total) { hide(); return; }
+      if (!total) {
+        if (explicit || naturalQuestion(query)) {
+          var empty = { intro: [], tutorial: [], console: [], social: [], arena: [], gamesub: [] };
+          attachAI(empty, query, mine, true);
+        } else {
+          hide();
+        }
+        return;
+      }
       var language = languageOf(query);
       // The room a card opens is filled in the language the search was typed in.
       searched = language;
@@ -865,6 +958,7 @@
         renderAigameriaCollection(collection);
         opened = query;
         show();
+        if (explicit) attachAI(collection, query, mine, false);
       });
     });
   }
@@ -894,7 +988,7 @@
         ev.preventDefault();
         var value = String(input.value || '').trim();
         clearTimeout(timer);
-        if (value.length >= MIN_CHARS) find(value);
+        if (value.length >= MIN_CHARS) find(value, true);
       });
     }
 

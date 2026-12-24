@@ -98,6 +98,22 @@ class Settings(BaseSettings):
     petros_model: str = "petros-auto"
 
     # ------------------------------------------------------------------
+    # AIGAMERIA AI Intelligence Core (one brain for the whole ecosystem).
+    #
+    # The core reads the site API for real context (games archive, rooms,
+    # arena records), stores the AI architecture JSON and guards every
+    # public request with rate limiting and bounded memory.
+    # ------------------------------------------------------------------
+    site_api_base: str = "http://127.0.0.1:8090"
+    ai_admin_token: str = ""
+    ai_architecture_path: str = ""
+    ai_context_timeout: float = 2.5
+    ai_call_timeout: float = 35.0
+    ai_rate_limit_per_minute: int = 40
+    ai_max_input_chars: int = 6000
+    ai_memory_turns: int = 8
+
+    # ------------------------------------------------------------------
     # Google ADK gaming agent.
     #
     # OFF by default: the ADK + LiteLlm stack is memory-heavy and its model

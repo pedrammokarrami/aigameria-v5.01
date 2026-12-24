@@ -8,7 +8,7 @@ import random
 import re
 import time
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from typing import Any, AsyncIterator, Dict, List, Optional
 from urllib.parse import quote
 
 import httpx
@@ -324,6 +324,7 @@ class BridgeRouter:
         self._catalogs: Dict[str, tuple] = {}
         self._model_paused: Dict[str, float] = {}
         self._last_model: Dict[str, str] = {}
+        self.last_used: Optional[Dict[str, Any]] = None
 
     # -- pool ----------------------------------------------------------
     def _build_bridges(self) -> List[Bridge]:
@@ -512,10 +513,101 @@ class BridgeRouter:
                     break
                 bridge.failures = 0
                 self._last_model[bridge.name] = model
+                self.last_used = {"bridge": bridge.name, "model": model, "at": time.time()}
                 return text
         if with_image and not errors:
             errors.append("no bridge in the pool takes a photo")
         raise AllBridgesFailed("; ".join(errors) or "no bridges configured")
+
+    def active_route(self) -> Dict[str, Any]:
+        """The bridge/model that answered last, or the primary configured one."""
+        if self.last_used:
+            return dict(self.last_used)
+        if self.bridges:
+            primary = self.bridges[0]
+            return {"bridge": primary.name, "model": primary.model or ""}
+        return {}
+
+    async def stream_chat(
+        self,
+        messages: List[Dict[str, Any]],
+        *,
+        temperature: float = 0.4,
+        max_tokens: int = 1800,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[str]:
+        """Stream text deltas from the primary keyed OpenAI-compatible bridge.
+
+        Petros Token Pools is tried first with ``stream: true`` (OpenAI SSE).
+        When no keyed bridge can stream, the full answer is fetched through
+        ``chat()`` and yielded in chunks so callers always receive a stream.
+        """
+        candidates = [bridge for bridge in self.bridges if bridge.kind == "openai_chat" and bridge.api_key]
+        candidates.sort(key=lambda bridge: 0 if bridge.name == "petros-pool" else 1)
+        if candidates:
+            bridge = candidates[0]
+            model = bridge.model or ""
+            if not model:
+                models = await self._models_for(bridge, image=False)
+                model = models[0] if models else ""
+            if model:
+                headers = {
+                    **self._session_headers(),
+                    "Content-Type": "application/json",
+                    "Accept": "text/event-stream",
+                    "Authorization": f"Bearer {bridge.api_key}",
+                }
+                payload: Dict[str, Any] = {
+                    "model": model,
+                    "messages": messages,
+                    "temperature": max(0.0, min(1.2, temperature)),
+                    "max_tokens": max(64, min(4096, max_tokens)),
+                    "stream": True,
+                }
+                produced = False
+                try:
+                    async with self.client.stream(
+                        "POST",
+                        f"{bridge.base}{bridge.path}",
+                        json=payload,
+                        headers=headers,
+                        timeout=timeout or self.settings.upstream_timeout,
+                    ) as response:
+                        response.raise_for_status()
+                        async for line in response.aiter_lines():
+                            raw = (line or "").strip()
+                            if not raw or not raw.startswith("data:"):
+                                continue
+                            data = raw[5:].strip()
+                            if data in ("", "[DONE]"):
+                                if data == "[DONE]":
+                                    break
+                                continue
+                            try:
+                                event = json.loads(data)
+                            except Exception:  # noqa: BLE001
+                                continue
+                            choices = event.get("choices") if isinstance(event, dict) else None
+                            if not isinstance(choices, list) or not choices:
+                                continue
+                            delta = choices[0].get("delta") or choices[0].get("message") or {}
+                            text = _content_to_text(delta.get("content")) if isinstance(delta, dict) else ""
+                            if text:
+                                produced = True
+                                yield text
+                    if produced:
+                        bridge.failures = 0
+                        self._last_model[bridge.name] = model
+                        self.last_used = {"bridge": bridge.name, "model": model, "at": time.time()}
+                        return
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:  # noqa: BLE001 - fall through to the normal pool
+                    log.info("streaming from %s failed (%s); falling back to the pool", bridge.name, exc)
+        text = await self.chat(messages, temperature=temperature, max_tokens=max_tokens, timeout=timeout)
+        step = 48
+        for index in range(0, len(text), step):
+            yield text[index : index + step]
 
     def health(self) -> List[Dict[str, Any]]:
         now = time.time()

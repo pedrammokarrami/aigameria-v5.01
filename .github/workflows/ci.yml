@@ -156,3 +156,25 @@ jobs:
           exit $status
       - name: The report of every console
         run: node scripts/console-catalog-report.mjs
+
+
+  ai-core:
+    name: the AI Intelligence Core client
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: The shared AI client parses
+        run: node --check apps/web/ai-core.js
+      - name: The hub search script parses
+        run: node --check site/hub/agc.js
+      - name: The social script parses
+        run: node --check site/social/app.js
+      - name: The account script parses
+        run: node --check site/account/account.js
+      - name: The arena adapter parses
+        run: node --check server/arena-adapter.js
+      - name: Every AI-facing page loads the core and carries its context
+        run: node --test tests/ai-core.test.mjs

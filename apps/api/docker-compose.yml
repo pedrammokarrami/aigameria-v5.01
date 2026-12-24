@@ -72,12 +72,18 @@ services:
       AIGAMERIA_PORT: "8095"
       AIGAMERIA_REDIS_URL: redis://127.0.0.1:16379/3
       AIGAMERIA_LIBRETRANSLATE_URL: http://127.0.0.1:15000
+      # The AI Intelligence Core reads the site's own API for real context and
+      # stores the architecture JSON in the mounted data directory.
+      AIGAMERIA_SITE_API_BASE: "http://127.0.0.1:8090"
+      AIGAMERIA_AI_ARCHITECTURE_PATH: "/app/data/ai-architecture.json"
       # The node's own free model gateway: its local key is written into the
       # server's .env by publish (never in git), or stays empty and the
       # gateway answers 401 and the next bridge is asked.
       AIGAMERIA_LOCAL_OPENAI_BASE: "http://127.0.0.1:18900/v1"
       AIGAMERIA_LOCAL_OPENAI_MODEL: ""
       AIGAMERIA_AIFREE_ENABLED: "false"
+    volumes:
+      - ./data:/app/data
     depends_on:
       aigameria-adk-redis:
         condition: service_healthy

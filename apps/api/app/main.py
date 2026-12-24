@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
+import json
 import logging
 import time
 import uuid
@@ -11,10 +13,12 @@ from typing import Any, Dict, List
 import httpx
 from fastapi import Body, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 
 from . import __version__
 from .adk_agent import GamingAgent
+from .ai_core import AIIntelligenceCore, AIError
+from .ai_schemas import AIAnalyzeRequest, AIAskRequest
 from .audit import audit_codebase
 from .audit_page import AUDIT_HTML
 from .cache import ResponseCache
@@ -74,6 +78,12 @@ async def lifespan(app: FastAPI):
     )
 
     app.state.settings = settings
+    ai_core = AIIntelligenceCore(
+        settings=settings,
+        router=router,
+        cache=cache,
+        client=client,
+    )
     app.state.services = SimpleNamespace(
         settings=settings,
         client=client,
@@ -82,15 +92,17 @@ async def lifespan(app: FastAPI):
         search=search,
         agent=agent,
         pipeline=pipeline,
+        ai_core=ai_core,
     )
     log.info(
-        "%s %s listening on %s:%s (bridges=%s, redis=%s)",
+        "%s %s listening on %s:%s (bridges=%s, redis=%s, ai_features=%s)",
         settings.service_name,
         __version__,
         settings.host,
         settings.port,
         [bridge.name for bridge in router.bridges],
         "up" if cache.redis_ok else "memory-only",
+        len(ai_core.features(include_disabled=False)),
     )
 
     try:
@@ -137,7 +149,12 @@ async def root() -> Dict[str, Any]:
         "translate_strings": "/api/v1/translate/strings",
         "say": "/api/v1/say",
         "health": "/health",
-        "note": "Keyless gaming coach backend; no API keys required.",
+        "ai": "/api/v1/ai",
+        "ai_ask": "/api/v1/ai/ask",
+        "ai_features": "/api/v1/ai/features",
+        "ai_architecture": "/api/v1/ai/architecture",
+        "ai_usage": "/api/v1/ai/usage",
+        "note": "Keyless gaming coach backend with the AIGAMERIA AI Intelligence Core.",
     }
 
 
@@ -155,6 +172,7 @@ async def health() -> Dict[str, Any]:
         "bridges": services.router.health(),
         "inflight": services.pipeline.singleflight.inflight_count,
         "diagnostics": recent_diagnostics(5),
+        "ai_core": services.ai_core.health(),
     }
 
 
@@ -390,6 +408,139 @@ async def models() -> Dict[str, Any]:
             {"id": "aigameria-gaming-coach", "object": "model", "owned_by": "aigameria"},
         ],
     }
+
+
+def _client_ip(request: Request) -> str:
+    forwarded = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+    if forwarded:
+        return forwarded
+    real = (request.headers.get("x-real-ip") or "").strip()
+    if real:
+        return real
+    return request.client.host if request.client else "unknown"
+
+
+def _is_admin(request: Request) -> bool:
+    expected = (_services().settings.ai_admin_token or "").strip()
+    provided = (request.headers.get("x-aigameria-admin") or "").strip()
+    return bool(expected and provided and hmac.compare_digest(provided, expected))
+
+
+def _require_admin(request: Request) -> None:
+    expected = (_services().settings.ai_admin_token or "").strip()
+    if not expected:
+        raise HTTPException(status_code=503, detail="AI admin is not configured on this server.")
+    if not _is_admin(request):
+        raise HTTPException(status_code=401, detail="A valid X-Aigameria-Admin header is required.")
+
+
+def _ai_error_response(exc: AIError) -> JSONResponse:
+    headers = {"Retry-After": str(exc.retry_after)} if exc.retry_after else None
+    return JSONResponse(status_code=exc.status_code, content=exc.as_dict(), headers=headers)
+
+
+def _ai_payload(req: AIAskRequest) -> Dict[str, Any]:
+    return req.model_dump() if hasattr(req, "model_dump") else req.dict()
+
+
+def _ai_sse_response(core: AIIntelligenceCore, payload: Dict[str, Any], client_ip: str) -> StreamingResponse:
+    async def events():
+        try:
+            async for event in core.stream(payload, client_ip=client_ip):
+                name = str(event.get("event") or "message")
+                yield f"event: {name}\ndata: {json.dumps(event, ensure_ascii=False)}\n\n"
+        except AIError as exc:
+            yield f"event: error\ndata: {json.dumps(exc.as_dict(), ensure_ascii=False)}\n\n"
+        except Exception as exc:  # noqa: BLE001 - the stream is already open
+            log.warning("AI stream failed: %s", exc)
+            yield "event: error\ndata: " + json.dumps(
+                {"ok": False, "error": "provider_unavailable", "message": "The AI pool is temporarily unavailable."}
+            ) + "\n\n"
+
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache, no-transform",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
+@app.get("/api/v1/ai/health")
+async def ai_health() -> Dict[str, Any]:
+    core = _services().ai_core
+    return {"service": _services().settings.service_name, **core.health()}
+
+
+@app.get("/api/v1/ai/features")
+async def ai_features() -> Dict[str, Any]:
+    core = _services().ai_core
+    features = []
+    for feature in core.features():
+        features.append(
+            {
+                "id": feature.get("id"),
+                "title": feature.get("title"),
+                "domain": feature.get("domain"),
+                "summary": feature.get("summary"),
+                "priority": feature.get("priority"),
+                "enabled": bool(feature.get("enabled", True)),
+                "status": feature.get("status", "live"),
+                "capabilities": feature.get("capabilities") or [],
+                "actions": feature.get("actions") or [],
+                "routes": feature.get("routes") or [],
+                "connects_to": feature.get("connects_to") or [],
+                "context_fields": feature.get("context_fields") or [],
+                "workflow": feature.get("workflow") or "",
+            }
+        )
+    return {"ok": True, "count": len(features), "features": features}
+
+
+@app.get("/api/v1/ai/architecture")
+async def ai_architecture() -> Dict[str, Any]:
+    core = _services().ai_core
+    return {"ok": True, "architecture": core.architecture}
+
+
+@app.post("/api/v1/ai/ask")
+async def ai_ask(req: AIAskRequest, request: Request):
+    core = _services().ai_core
+    payload = _ai_payload(req)
+    if req.stream:
+        return _ai_sse_response(core, payload, _client_ip(request))
+    try:
+        return JSONResponse(await core.ask(payload, client_ip=_client_ip(request)))
+    except AIError as exc:
+        return _ai_error_response(exc)
+
+
+@app.post("/api/v1/ai/stream")
+async def ai_stream(req: AIAskRequest, request: Request):
+    core = _services().ai_core
+    return _ai_sse_response(core, _ai_payload(req), _client_ip(request))
+
+
+@app.get("/api/v1/ai/usage")
+async def ai_usage(request: Request) -> Dict[str, Any]:
+    core = _services().ai_core
+    usage = core.usage()
+    if not _is_admin(request):
+        usage["recent"] = usage.get("recent", [])[-10:]
+    return usage
+
+
+@app.post("/api/v1/ai/analyze")
+async def ai_analyze(req: AIAnalyzeRequest, request: Request):
+    _require_admin(request)
+    core = _services().ai_core
+    try:
+        result = await core.analyze(focus=req.focus, language=req.language)
+    except AIError as exc:
+        return _ai_error_response(exc)
+    return JSONResponse(result)
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -2429,11 +2429,60 @@
         form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
       }
     });
+    var draft = el('button', 'key ai-draft');
+    draft.type = 'button';
+    draft.setAttribute('aria-label', 'Draft or improve this message with Petros AI');
+    draft.title = 'Draft with Petros AI';
+    draft.appendChild(icon('i-spark', 'ic--sm'));
+    draft.style.width = '44px';
+    draft.style.height = '44px';
+    draft.style.flex = 'none';
+    draft.addEventListener('click', function () {
+      if (!window.AigameriaAI || typeof window.AigameriaAI.ask !== 'function') {
+        say('Petros AI is not loaded on this page yet.');
+        return;
+      }
+      var roomName = String(state.room.room_name || 'the lounge');
+      var existing = String(area.value || '').trim();
+      var ask = existing
+        ? 'Rewrite this lounge message so it is clearer and friendlier, keep its meaning, and reply with only the rewritten message:\n' + existing
+        : 'Write one short, friendly message for the "' + roomName + '" lounge on AIGAMERIA. Reply with only the message text.';
+      draft.disabled = true;
+      var previous = area.placeholder;
+      area.placeholder = 'Petros AI is drafting…';
+      window.AigameriaAI.ask({
+        feature: 'social',
+        message: ask,
+        context: {
+          page: 'social',
+          tab: 'lounge',
+          room: roomName,
+          current_text: existing.slice(0, 500),
+          locale: document.documentElement.lang || 'en'
+        }
+      }).then(function (result) {
+        var text = String((result && result.answer) || '').trim();
+        text = text.replace(/^```[a-z]*\n?/i, '').replace(/```$/,'').replace(/^["“]|["”]$/g, '').trim();
+        if (!text) {
+          say('Petros AI returned no draft.');
+          return;
+        }
+        area.value = text.slice(0, 800);
+        area.dispatchEvent(new Event('input'));
+        area.focus();
+      }).catch(function (error) {
+        say((error && error.message) || 'Petros AI could not draft a message.');
+      }).then(function () {
+        draft.disabled = false;
+        area.placeholder = previous;
+      });
+    });
     var send = el('button', 'send');
     send.type = 'submit';
     send.setAttribute('aria-label', 'Send the message');
     send.appendChild(icon('i-send'));
     form.appendChild(area);
+    form.appendChild(draft);
     form.appendChild(send);
     form.addEventListener('submit', function (event) {
       event.preventDefault();

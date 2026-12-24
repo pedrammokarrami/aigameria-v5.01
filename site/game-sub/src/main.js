@@ -602,6 +602,7 @@ function startLive(action = null) {
   document.documentElement.lang = state.setup.lang;
   applyTranslations(document);
   applyLogos(document);
+  aiContext({ tab: 'live' });
   live = mountLive({
     settings: () => ({
       ocr: state.prefs.ocr,
@@ -828,6 +829,22 @@ function backendBase() {
 
 const subtitleUrl = (path) => `${backendBase()}${SUBTITLE_API}${path}`;
 
+/** Hands the active game and subtitle context to the central AI dock. */
+function aiContext(patch = {}) {
+  try {
+    if (window.AigameriaAI && typeof window.AigameriaAI.setContext === 'function') {
+      window.AigameriaAI.setContext(Object.assign({
+        page: 'game_sub',
+        game: GAMES.find((item) => item.id === state.prefs.game)?.title || '',
+        platform: PLATFORMS.find((item) => item.id === state.setup.platform)?.short || '',
+        target_language: state.setup.target || 'fa'
+      }, patch));
+    }
+  } catch (error) {
+    /* the dock is optional: Game Sub keeps its own flow without it */
+  }
+}
+
 /** The backend's own refusal, said as the screen's own words. */
 function backendError(status, body) {
   if (status === 429) return new Error('quota');
@@ -845,6 +862,7 @@ function backendError(status, body) {
 async function fetchTranslation(text) {
   const source = OCR_ISO[state.prefs.ocr] || 'en';
   const target = state.setup.target || 'fa';
+  aiContext({ subtitle_line: String(text || '').slice(0, 400), source_language: source });
   let response;
   try {
     response = await fetch(subtitleUrl('/translate'), {
@@ -859,6 +877,7 @@ async function fetchTranslation(text) {
   if (!response.ok) throw backendError(response.status, body);
   const translated = String((body && body.text) || '').trim();
   if (!translated) throw new Error('service');
+  aiContext({ subtitle_line: String(text || '').slice(0, 400), translated: translated.slice(0, 500), source_language: source });
   return { text: translated, engine: String(body.engine || 'aigameria') };
 }
 

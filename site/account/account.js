@@ -1784,6 +1784,75 @@
       });
     };
 
+    // ---- Petros AI advisor: profile and wallet guidance from real account data. ----
+    // Only the allowlisted summary fields travel: no email, token or wallet
+    // address ever leaves this page for the AI core.
+    var advice = heading('Petros AI advisor', 'Profile & finance');
+    var adviceLine = el('p', 'ps-line',
+      'Ask the central AI core for a personal profile insight or a read of your wallet, using the real data on this page.');
+    advice.appendChild(adviceLine);
+    var adviceRow = el('div', 'ps-pair');
+    var profileAsk = el('button', 'ps-btn', 'Profile insight');
+    profileAsk.type = 'button';
+    var financeAsk = el('button', 'ps-btn ps-ghost', 'Finance insight');
+    financeAsk.type = 'button';
+    adviceRow.appendChild(profileAsk);
+    adviceRow.appendChild(financeAsk);
+    advice.appendChild(adviceRow);
+    var adviceOut = note('');
+    adviceOut.setAttribute('aria-live', 'polite');
+    advice.appendChild(adviceOut);
+
+    function advisorContext() {
+      var record = wallet.data;
+      var scores = levelScores().slice(0, 3).map(function (one) {
+        return { score: Number(one.score) || 0, name: String(one.name || '').slice(0, 60) };
+      });
+      return {
+        page: 'account_profile',
+        locale: document.documentElement.lang || 'en',
+        profile: {
+          name: String((user && (user.display_name || user.username)) || name.textContent || '').split('@')[0].slice(0, 80),
+          rank: String((user && user.rank_tier) || '').slice(0, 40),
+          avatar: String((avatarOf(state.avatar) || {}).name || state.avatar || '').slice(0, 40)
+        },
+        level_scores: scores,
+        wallet: record
+          ? { chain: record.chain, usd: record.usd, amount: record.amount, live: !!record.live }
+          : null
+      };
+    }
+
+    function askAdvisor(feature, prompt) {
+      if (!window.AigameriaAI || typeof window.AigameriaAI.ask !== 'function') {
+        say(adviceOut, 'The AI core is not loaded on this page.', 'ps-bad');
+        return;
+      }
+      profileAsk.disabled = true;
+      financeAsk.disabled = true;
+      say(adviceOut, 'Petros AI is reading your account…', '');
+      window.AigameriaAI.ask({
+        feature: feature,
+        message: prompt,
+        context: advisorContext()
+      }).then(function (result) {
+        var answer = String((result && result.answer) || '').trim();
+        say(adviceOut, answer || 'Petros AI returned no advice this time.', answer ? '' : 'ps-bad');
+      }).catch(function (error) {
+        say(adviceOut, (error && error.message) || 'Petros AI could not answer right now.', 'ps-bad');
+      }).then(function () {
+        profileAsk.disabled = false;
+        financeAsk.disabled = false;
+      });
+    }
+
+    profileAsk.onclick = function () {
+      askAdvisor('profile', 'Give me a personal gamer profile insight and concrete next steps on AIGAMERIA based only on my real account data.');
+    };
+    financeAsk.onclick = function () {
+      askAdvisor('finance', 'Analyse my wallet and economy situation on AIGAMERIA and suggest realistic next steps based only on the data provided. This is not financial advice.');
+    };
+
     // ---- The password: the only way in, changed here with the token. ----
     var safety = heading('Password');
 
