@@ -23,6 +23,15 @@ evidence/
 .playwright/
 .DS_Store
 
+# The preview publishes the site, not its evidence: the reports and captures
+# under docs/ and the test suite under tests/ stay in git and on disk, but do
+# not travel in the site upload (which has a 100 MB / 2000 file ceiling). The
+# generated MP3 fallbacks of the console sounds are the same: every browser
+# that cannot decode the OGG asks for them only where they are served.
+docs/
+tests/
+apps/web/assets/sounds/**/*.mp3
+
 # The homepage acceptance suite's own output (its report is written back as
 # docs/homepage/acceptance.json, and its screenshots as docs/homepage/*.png)
 tests/stage/node_modules/
