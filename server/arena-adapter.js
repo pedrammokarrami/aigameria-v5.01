@@ -445,6 +445,13 @@ async function run(req, res) {
     return send(res, 200, { tournaments: [] });
   }
 
+  if (path === '/api/v1/competitions/challenges' && req.method === 'GET') {
+    // The read side of the same collection the arena creates challenges in:
+    // the records are the API's own matches, never invented ones.
+    const body = await bundle().catch(() => ({ matches: [] }));
+    return send(res, 200, { ok: true, challenges: Array.isArray(body.matches) ? body.matches : [] });
+  }
+
   if (path === '/api/v1/competitions/challenges' && req.method === 'POST') {
     const body = await readBody(req);
     const answer = await createChallenge(body).catch((error) => ({
