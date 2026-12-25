@@ -228,6 +228,12 @@ setTimeout(() => {
   document.documentElement.classList.add('reveal-fallback');
 }, 3000);
 
+/* The entrance timeline belongs to the first arrival only: once the rooms
+   have settled, a room that scrolls into view later is simply revealed. */
+window.setTimeout(() => {
+  document.documentElement.classList.add('entered');
+}, 2600);
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker
     .register('/sw.js', { updateViaCache: 'none' })

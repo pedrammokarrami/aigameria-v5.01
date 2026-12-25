@@ -1,16 +1,22 @@
 /*
  * AIGAMERIA — the suggestions collection under the hub's search.
  *
- * The looks and the animations are the ones the user asked for: four card
- * languages (game intro, tutorial, social, arena), each with its own entrance,
- * and a genre accent the API's own realm sets.
+ * The HUD's own card languages: chamfered carbon glass, titanium rims and
+ * neon ice cyan, one accent per room (console cyan, tutorial mint, social
+ * violet, arena violet, Game Sub mint, intro cyan) and a genre accent the
+ * API's own realm sets. Every card keeps its own entrance and is readable in
+ * its resting state.
  */
 
 .agc-wrapper {
   --agc-bg: transparent;
   --agc-text: #f8fafc;
   --agc-muted: #94a3b8;
-  --agc-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --agc-cyan: #00d4ff;
+  --agc-ice: #4ce8ff;
+  --agc-violet: #8b5cf6;
+  --agc-mint: #34f5c5;
+  --agc-font: "Chakra Petch", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   width: 100%;
   padding: 1rem 0;
   font-family: var(--agc-font);
@@ -27,7 +33,7 @@
 .agc-sheet {
   position: fixed;
   inset-inline: 0;
-  /* clears the header at every width: 96px on a desktop, 156px on a phone */
+  /* clears the header at every width: 96px on a desktop, 150px on a phone */
   top: calc(var(--header-h, 96px) + 8px + env(safe-area-inset-top));
   z-index: 60;
   display: none;
@@ -35,10 +41,11 @@
   width: min(38rem, calc(100% - 1rem));
   max-height: min(66dvh, calc(100dvh - var(--header-h, 96px) - 24px));
   overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(7, 11, 18, 0.92);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(148, 175, 200, 0.28);
+  border-top-color: rgba(130, 230, 255, 0.65);
+  background: rgba(14, 22, 34, 0.78);
+  clip-path: polygon(14px 0%, 100% 0%, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0% 100%, 0% 14px);
+  box-shadow: inset 0 0 20px rgba(0, 212, 255, 0.16), inset 0 1px 0 rgba(130, 230, 255, 0.35), 0 24px 60px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -54,27 +61,35 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.6rem 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(148, 175, 200, 0.22);
 }
 
 .agc-bar-title {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.18em;
-  color: #7dd3fc;
+  color: var(--agc-ice);
 }
 
 .agc-close {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.09);
-  color: #e2e8f0;
+  border: 1px solid rgba(148, 175, 200, 0.4);
+  border-top-color: rgba(130, 230, 255, 0.65);
+  background: rgba(14, 22, 34, 0.72);
+  color: var(--agc-text);
   width: 3rem;
   height: 3rem;
-  border-radius: 14px;
+  clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
   touch-action: manipulation;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.agc-close:hover {
+  border-color: var(--agc-cyan);
+  background: rgba(0, 212, 255, 0.18);
+  box-shadow: inset 0 0 14px rgba(0, 212, 255, 0.35);
 }
 
 .agc-scroll {
@@ -114,7 +129,7 @@
 .agc-section-count {
   font-size: 0.75rem;
   color: var(--agc-muted);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(148, 175, 200, 0.12);
   padding: 0.15rem 0.5rem;
   border-radius: 99px;
 }
@@ -136,15 +151,15 @@
 .agc-card {
   flex: 0 0 auto;
   scroll-snap-align: start;
-  border-radius: 18px;
   padding: 1.05rem 1.15rem;
   position: relative;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  clip-path: polygon(11px 0%, 100% 0%, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0% 100%, 0% 11px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
   will-change: transform, opacity;
   /* A card is visible in its resting state: the entrance animation only adds
      motion. A card whose animation never runs — a reduced-motion visitor, a
@@ -153,7 +168,7 @@
 }
 
 .agc-card:hover {
-  transform: translateY(-4px) scale(1.02);
+  transform: translateY(-4px);
 }
 
 .agc-card:active {
@@ -162,11 +177,13 @@
 
 .agc-badge {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.25rem 0.65rem;
-  border-radius: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
   margin-bottom: 0.55rem;
+  clip-path: polygon(6px 0%, 100% 0%, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0% 100%, 0% 6px);
 }
 
 .agc-card-title {
@@ -189,101 +206,109 @@
   overflow: hidden;
 }
 
-/* 1. the game card (Intro): floating, soft, an invitation */
+/* 1. the game card (Intro): cyan invitation over carbon glass */
 .agc-type-intro .agc-card {
   width: 230px;
-  background: linear-gradient(145deg, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.9));
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  box-shadow: 0 8px 24px -6px rgba(2, 132, 199, 0.2);
+  background:
+    repeating-linear-gradient(0deg, rgba(130, 230, 255, 0.04) 0 1px, transparent 1px 4px),
+    linear-gradient(145deg, rgba(14, 22, 34, 0.86), rgba(8, 14, 24, 0.94));
+  border: 1px solid rgba(0, 212, 255, 0.36);
+  border-top-color: rgba(130, 230, 255, 0.7);
+  box-shadow: inset 0 0 16px rgba(0, 212, 255, 0.18);
   animation: agcIntroEnter 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .agc-type-intro .agc-badge {
-  background: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
+  background: rgba(0, 212, 255, 0.18);
+  color: var(--agc-ice);
 }
 
-/* 2. the lesson card (Tutorial): a step at a time, snapped */
+/* 2. the lesson card (Tutorial): a step at a time, mint edge */
 .agc-type-tutorial .agc-card {
   width: 215px;
-  background: rgba(17, 24, 39, 0.85);
-  border: 1px solid rgba(52, 211, 153, 0.22);
-  border-right: 3px solid #10b981;
+  background: rgba(14, 22, 34, 0.84);
+  border: 1px solid rgba(52, 245, 197, 0.3);
+  border-right: 3px solid var(--agc-mint);
+  box-shadow: inset 0 0 14px rgba(52, 245, 197, 0.12);
   animation: agcTutorialSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .agc-type-tutorial .agc-badge {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
+  background: rgba(52, 245, 197, 0.16);
+  color: var(--agc-mint);
 }
 
-/* 3. the social card (Social): a bubble, warm and friendly */
+/* 3. the social card (Social): violet hologram */
 .agc-type-social .agc-card {
   width: 240px;
-  background: rgba(36, 26, 54, 0.78);
-  border: 1px solid rgba(192, 132, 252, 0.28);
-  border-radius: 18px 18px 4px 18px;
+  background: linear-gradient(145deg, rgba(32, 22, 56, 0.84), rgba(10, 14, 26, 0.94));
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-top-color: rgba(139, 92, 246, 0.78);
+  box-shadow: inset 0 0 16px rgba(139, 92, 246, 0.2);
   animation: agcSocialPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .agc-type-social .agc-badge {
-  background: rgba(192, 132, 252, 0.16);
-  color: #d8b4fe;
+  background: rgba(139, 92, 246, 0.2);
+  color: #c4b5fd;
 }
 
-/* 4. the match card (Arena): pulsing, live and competitive */
+/* 4. the match card (Arena): violet portal glow */
 .agc-type-arena .agc-card {
   width: 235px;
-  background: linear-gradient(135deg, rgba(45, 22, 16, 0.88), rgba(20, 14, 18, 0.95));
-  border: 1px solid rgba(251, 146, 60, 0.45);
+  background: linear-gradient(135deg, rgba(42, 24, 74, 0.88), rgba(12, 14, 26, 0.95));
+  border: 1px solid rgba(139, 92, 246, 0.55);
+  border-top-color: rgba(196, 181, 253, 0.8);
   animation: agcArenaSnap 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards, agcArenaPulse 2.4s ease-in-out infinite alternate;
 }
 
 .agc-type-arena .agc-badge {
-  background: rgba(249, 115, 22, 0.2);
-  color: #fb923c;
+  background: rgba(139, 92, 246, 0.24);
+  color: #c4b5fd;
 }
 
 /* 5. the console card: a precise piece of hardware glass */
 .agc-type-console .agc-card {
   width: 240px;
-  background: linear-gradient(145deg, rgba(18, 33, 58, 0.88), rgba(7, 13, 24, 0.96));
-  border: 1px solid rgba(120, 180, 255, 0.32);
-  border-left: 3px solid #4e8dff;
+  background: linear-gradient(145deg, rgba(14, 30, 48, 0.88), rgba(7, 13, 24, 0.96));
+  border: 1px solid rgba(0, 212, 255, 0.36);
+  border-left: 3px solid var(--agc-cyan);
+  box-shadow: inset 0 0 14px rgba(0, 212, 255, 0.14);
   animation: agcTutorialSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .agc-type-console .agc-badge {
-  background: rgba(78, 141, 255, 0.18);
-  color: #9cc4ff;
+  background: rgba(0, 212, 255, 0.16);
+  color: var(--agc-ice);
 }
 
 /* 6. the Game Sub card: a live subtitle surface */
 .agc-type-gamesub .agc-card {
   width: 240px;
-  background: linear-gradient(145deg, rgba(9, 35, 32, 0.88), rgba(5, 14, 18, 0.96));
-  border: 1px solid rgba(143, 243, 196, 0.3);
+  background: linear-gradient(145deg, rgba(8, 30, 30, 0.88), rgba(5, 13, 18, 0.96));
+  border: 1px solid rgba(52, 245, 197, 0.34);
+  box-shadow: inset 0 0 14px rgba(52, 245, 197, 0.12);
   animation: agcIntroEnter 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .agc-type-gamesub .agc-badge {
-  background: rgba(143, 243, 196, 0.14);
-  color: #8ff3c4;
+  background: rgba(52, 245, 197, 0.16);
+  color: var(--agc-mint);
 }
 
 /* a genre's own accent, from the API's own field */
 .agc-genre-shooter { --genre-accent: #ef4444; }
-.agc-genre-sports { --genre-accent: #0ea5e9; }
+.agc-genre-sports { --genre-accent: #38bdf8; }
 .agc-genre-story { --genre-accent: #eab308; }
 .agc-genre-strategy { --genre-accent: #22c55e; }
 
 .agc-card[data-genre] {
-  border-color: color-mix(in srgb, var(--genre-accent) 40%, transparent);
+  border-color: color-mix(in srgb, var(--genre-accent) 46%, transparent);
 }
 
-/* the animations: friendly entrances, never stiff */
+/* the animations: the HUD's own snappy entrances */
 @keyframes agcIntroEnter {
-  0% { opacity: 0; transform: translateY(16px) scale(0.92); }
+  0% { opacity: 0; transform: translateY(16px) scale(0.94); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -293,24 +318,21 @@
 }
 
 @keyframes agcSocialPop {
-  0% { opacity: 0; transform: scale(0.78) translateY(10px); }
+  0% { opacity: 0; transform: scale(0.82) translateY(10px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes agcArenaSnap {
-  0% { opacity: 0; transform: scale(1.08); }
+  0% { opacity: 0; transform: scale(1.06); }
   100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes agcArenaPulse {
-  0% { box-shadow: 0 4px 15px rgba(249, 115, 22, 0.12); }
-  100% { box-shadow: 0 6px 22px rgba(249, 115, 22, 0.35); }
+  0% { box-shadow: inset 0 0 12px rgba(139, 92, 246, 0.18), 0 4px 15px rgba(139, 92, 246, 0.12); }
+  100% { box-shadow: inset 0 0 18px rgba(139, 92, 246, 0.34), 0 6px 22px rgba(139, 92, 246, 0.3); }
 }
 
-
-/* On a phone one card fills most of the track, so its words are never cut. The
-   sheet already clears the header through --header-h above, so only its cards
-   change here. */
+/* On a phone one card fills most of the track, so its words are never cut. */
 @media (max-width: 760px) {
   .agc-type-console .agc-card { width: min(235px, 80vw); }
   .agc-type-gamesub .agc-card { width: min(235px, 80vw); }

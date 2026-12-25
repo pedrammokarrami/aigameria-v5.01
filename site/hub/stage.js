@@ -49,7 +49,7 @@
       lede: 'Search the whole archive, follow what is new, and step straight into the game room.',
       tag: 'section',
       content: 'games',
-      accent: '143, 220, 255',
+      accent: '0, 212, 255',
       access: 'guest',
       weight: 1,
       media: { kind: 'video', src: '/media/story-bg.mp4' },
@@ -67,7 +67,7 @@
       kicker: 'Intelligence core',
       lede: 'Gaming guidance, live coaching and a voice that answers — the core in its glass laboratory.',
       href: '/ai/',
-      accent: '143, 220, 255',
+      accent: '76, 232, 255',
       access: 'guest',
       weight: 1,
       media: { kind: 'lab' },
@@ -84,7 +84,7 @@
       kicker: 'The hardware archive',
       lede: 'PlayStation, Xbox, Nintendo, SEGA, Atari and Steam — every generation, its stores and its games.',
       href: '/ai/console-tv.html',
-      accent: '114, 196, 255',
+      accent: '0, 212, 255',
       access: 'guest',
       weight: 1,
       media: { kind: 'gallery' },
@@ -104,7 +104,7 @@
          petrosub, built in site/game-sub) and reaches the Aigameria backend
          over the same origin. The room opens that page. */
       href: '/game-sub/',
-      accent: '143, 243, 196',
+      accent: '52, 245, 197',
       access: 'guest',
       weight: 1,
       media: { kind: 'sub' },
@@ -121,7 +121,7 @@
       kicker: 'Community lounge',
       lede: 'Rooms, players, clubs and posts from the AIGAMERIA social backend.',
       href: '/social/',
-      accent: '197, 166, 255',
+      accent: '139, 92, 246',
       access: 'member',
       weight: 1,
       media: { kind: 'lounge' },
@@ -139,7 +139,7 @@
       kicker: 'Competition',
       lede: 'Matches, tournaments and rankings under one cinematic roof.',
       href: '/arena/',
-      accent: '255, 189, 114',
+      accent: '139, 92, 246',
       access: 'member',
       weight: 1,
       media: { kind: 'arena' },
@@ -157,7 +157,7 @@
       kicker: 'Petros AI game rooms',
       lede: 'A game’s own coaching room: Petros AI reads the game with you, in your language.',
       href: '/coach/',
-      accent: '120, 214, 255',
+      accent: '0, 212, 255',
       access: 'guest',
       weight: 1,
       media: { kind: 'lab' },
@@ -175,7 +175,7 @@
       lede: 'One field asks the archive, the rooms, the arena, the console catalog and Petros AI together.',
       href: '#top',
       open: 'search',
-      accent: '170, 228, 255',
+      accent: '76, 232, 255',
       access: 'guest',
       weight: 1,
       media: { kind: 'gallery' },
@@ -194,7 +194,7 @@
       lede: 'Your account, your ten game avatars, your wallet and your password, kept by AIGAMERIA.',
       tag: 'button',
       open: 'account',
-      accent: '255, 214, 162',
+      accent: '76, 232, 255',
       access: 'guest',
       weight: 1,
       media: { kind: 'lounge' },
@@ -210,7 +210,20 @@
 
   var defs = [];
   var mods = [];            /* live modules, in the order they were accepted */
-  var built = 0;            /* each button fades on its own offset */
+  var built = 0;            /* each module arrives on its own beat of the entrance */
+  /* The entrance timeline of the HUD: the key rooms arrive at their own beat
+     (Step 04–07 of the sequence), the rest follow in the same order. */
+  var ENTER_BEATS = { 'game-sub': 0.55, arena: 0.8, social: 1.05, search: 1.05, coach: 1.3 };
+  function enterDelay(id, index) {
+    if (ENTER_BEATS[id] != null) return ENTER_BEATS[id].toFixed(2) + 's';
+    return Math.min(0.55 + index * 0.12, 1.45).toFixed(2) + 's';
+  }
+  function chevrons(side) {
+    var box = el('span', 'cta-chevrons cta-chevrons--' + side);
+    box.setAttribute('aria-hidden', 'true');
+    for (var c = 0; c < 3; c += 1) box.appendChild(document.createElement('i'));
+    return box;
+  }
   var stageEl = null;
   var noteEl = null;        /* the one line that tells a visitor what re-arranged */
   var current = null;       /* the breakpoint in force */
@@ -341,11 +354,16 @@
     games: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="6.3"/><path d="m15.5 15.5 4.4 4.4"/></svg>',
     petros: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(-28 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(32 12 12)"/></svg>',
     console: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="11" rx="3"/><path d="M8 20h8M12 16.5V20M8.2 10h3M9.7 8.5v3M15.4 9.4h.01M17 11h.01"/></svg>',
-    'game-sub': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h4M13 10h4M7 14h6M15 14h2"/></svg>',
-    social: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.4 5.2a3 3 0 0 1 0 5.6M17.6 14.2a4.6 4.6 0 0 1 3 4.8"/></svg>',
-    arena: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0Z"/><path d="M8 5.5H5.5a2.5 2.5 0 0 0 2.5 4M16 5.5h2.5a2.5 2.5 0 0 1-2.5 4M12 12v4M8.5 19.5h7M10 16h4v3.5h-4Z"/></svg>',
-    coach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13v-1a7 7 0 0 1 14 0v1"/><rect x="3.5" y="12.5" width="3.5" height="6" rx="1.5"/><rect x="17" y="12.5" width="3.5" height="6" rx="1.5"/><path d="M19 18.5v.5a2.5 2.5 0 0 1-2.5 2.5H13"/></svg>',
-    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="6.3"/><path d="m15.5 15.5 4.4 4.4M8 10.7h5.4M10.7 8v5.4"/></svg>',
+    /* Game Sub: a gamepad and its access ticket (the localization lab) */
+    'game-sub': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="8.6" width="10" height="6.8" rx="3.2"/><path d="M5.2 11.2h2.6M6.5 9.9v2.6M9.6 11.4h.01"/><path d="M14.2 9.2h6.8v2.1a1.4 1.4 0 0 0 0 2.5v2.1h-6.8v-2.1a1.4 1.4 0 0 0 0-2.5Z"/><path d="M16.2 12h2.8"/></svg>',
+    /* Social: the room's people with their radio headsets */
+    social: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.2" cy="7.6" r="3"/><path d="M2.6 18.6a5.6 5.6 0 0 1 9-4.4"/><rect x="12.2" y="10.2" width="9" height="5.6" rx="2"/><path d="M15.2 12h1.2M17.8 12h1.2"/></svg>',
+    /* Arena: the angled crossed neon swords */
+    arena: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 4.8 13.6 13.6M19.2 4.8 10.4 13.6"/><path d="m12.2 13.4 5.2 5.2M11.8 13.4l-5.2 5.2"/><path d="m14.2 16.2 2-2M9.8 16.2l-2-2"/><path d="M18.6 18.6h.01M5.4 18.6h.01"/></svg>',
+    /* Coach: the cybernetic headset over the neural matrix */
+    coach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5V12a7 7 0 0 1 14 0v.5"/><rect x="3.4" y="12" width="3.4" height="6" rx="1.5"/><rect x="17.2" y="12" width="3.4" height="6" rx="1.5"/><path d="M19 18.4v.4a2.4 2.4 0 0 1-2.4 2.4H13"/><path d="M10.2 9.6c.9-.6 2.2-.2 2.4.9.8.2 1.2 1 1 1.8-.2.8-1 1.2-1.8 1.1M11.6 9.7v4.4"/></svg>',
+    /* Search: the optical lens in its multi-stage crosshair */
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2.2v3.6M12 18.2v3.6M2.2 12h3.6M18.2 12h3.6"/></svg>',
     profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>',
   };
 
@@ -503,9 +521,10 @@
     var node = document.createElement(tag);
     node.className = 'mod';
     node.dataset.app = def.id;
-    node.style.setProperty('--acc', def.accent || '143, 220, 255');
+    node.style.setProperty('--acc', def.accent || '0, 212, 255');
     built += 1;
     node.style.setProperty('--fade-delay', (((built - 1) % 9) * 0.7).toFixed(1) + 's');
+    node.style.setProperty('--enter-delay', enterDelay(def.id, built - 1));
     if (tag === 'button') node.type = 'button';
     if (tag === 'a') {
       node.href = def.href;
@@ -561,10 +580,19 @@
     var ctaTag = def.content === 'games' ? 'button' : 'span';
     var cta = el(ctaTag, 'cta');
     if (ctaTag === 'button') cta.type = 'submit';
+    /* the six-layer key: ambient glow and chassis are the button's own styles;
+       here are its chevrons, its universal 3D icon, its label and its
+       action indicator (the playhead). */
+    cta.appendChild(chevrons('l'));
+    var icon = el('span', 'cta-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = GLYPH[def.id] || GLYPH.games;
+    cta.appendChild(icon);
     cta.appendChild(el('span', 'cta-label', (def.cta && def.cta.label) || 'Enter ' + def.title));
+    cta.appendChild(chevrons('r'));
     var arrow = document.createElement('i');
+    arrow.className = 'cta-action';
     arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = (def.cta && def.cta.icon) || '→';
     cta.appendChild(arrow);
 
     if (def.content !== 'games') {
