@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIGAMERIA — Tactical Spatial HUD</title>
+    <meta
+      name="description"
+      content="AIGAMERIA interactive cyber-glass spatial command interface featuring Game Sub, Arena, Social, Search, and Petros AI Coach game rooms."
+    />
+    <meta property="og:title" content="AIGAMERIA — Tactical Spatial HUD" />
+    <meta
+      property="og:description"
+      content="Interactive recreation of the AIGAMERIA spatial HUD with motion choreography and real controls."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/design-tokens.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/animations.css" />
+  </head>
+  <body class="hud-body is-animating">
+    <!-- Full-Bleed Architectural Starship Corridor Backdrop -->
+    <div class="corridor-backdrop" aria-hidden="true">
+      <img
+        src="/assets/hud/corridor-bg.jpg"
+        alt=""
+        class="corridor-bg-img"
+      />
+      <div class="corridor-vignette"></div>
+    </div>
+
+    <!-- Primary Viewport Shell -->
+    <div class="hud-shell" id="hud-shell">
+      <!-- Top HUD Header Bar -->
+      <header class="hud-header">
+        <button
+          type="button"
+          class="brand-trigger"
+          id="brand-replay-btn"
+          aria-label="AIGAMERIA — Replay entrance sequence"
+        >
+          <span class="brand-orb" aria-hidden="true">
+            <span class="brand-flare"></span>
+            <svg viewBox="0 0 44 44" class="brand-orb-svg">
+              <defs>
+                <radialGradient id="orbCore" cx="44%" cy="40%" r="56%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="42%" stop-color="#75c2f0" />
+                  <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.22" />
+                </radialGradient>
+              </defs>
+              <circle cx="22" cy="22" r="9.2" fill="url(#orbCore)" />
+              <g class="brand-orb-rings">
+                <ellipse
+                  cx="22"
+                  cy="22"
+                  rx="19"
+                  ry="6.8"
+                  transform="rotate(-24 22 22)"
+                  fill="none"
+                  stroke="#93ebff"
+                  stroke-width="1.6"
+                  stroke-opacity="0.96"
+                />
+                <ellipse
+                  cx="22"
+                  cy="22"
+                  rx="18"
+                  ry="6.2"
+                  transform="rotate(28 22 22)"
+                  fill="none"
+                  stroke="#a78bfa"
+                  stroke-width="1.4"
+                  stroke-opacity="0.86"
+                />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-title">AIGAMERIA</span>
+        </button>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="bell-ring-btn"
+            id="notifications-btn"
+            aria-label="Open notifications"
+            aria-expanded="false"
+            aria-controls="notifications-popover"
+          >
+            <svg viewBox="0 0 24 24" class="icon-bell" aria-hidden="true">
+              <path
+                d="M15 17H20L18.6 15.6C18.2 15.2 18 14.7 18 14.2V11C18 8.4 16.3 6.2 14 5.4V5C14 3.9 13.1 3 12 3C10.9 3 10 3.9 10 5V5.4C7.7 6.2 6 8.4 6 11V14.2C6 14.7 5.8 15.2 5.4 15.6L4 17H9M15 17V18C15 19.7 13.7 21 12 21C10.3 21 9 19.7 9 18V17M15 17H9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="bell-unread-indicator" id="bell-unread-dot" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            class="avatar-ring-btn"
+            id="profile-btn"
+            aria-label="Open profile and HUD settings"
+          >
+            <svg viewBox="0 0 48 48" class="avatar-gauge-ring" aria-hidden="true">
+              <circle cx="24" cy="24" r="21.5" fill="none" stroke="rgba(148,163,184,0.24)" stroke-width="2" />
+              <circle
+                cx="24"
+                cy="24"
+                r="21.5"
+                fill="none"
+                stroke="#67e8f9"
+                stroke-width="2.8"
+                stroke-linecap="round"
+                stroke-dasharray="46 88"
+                stroke-dashoffset="4"
+              />
+              <circle
+                cx="24"
+                cy="24"
+                r="21.5"
+                fill="none"
+                stroke="#34d399"
+                stroke-width="2.8"
+                stroke-linecap="round"
+                stroke-dasharray="30 104"
+                stroke-dashoffset="-48"
+              />
+              <circle cx="24" cy="24" r="18" fill="none" stroke="rgba(125,211,252,0.55)" stroke-width="1.2" stroke-dasharray="24 22" />
+              <circle cx="39.5" cy="36.5" r="2.4" fill="#34d399" />
+            </svg>
+            <span class="avatar-initials" id="avatar-initials">HU</span>
+          </button>
+
+          <!-- Notifications Popover -->
+          <div
+            class="hud-popover"
+            id="notifications-popover"
+            role="dialog"
+            aria-label="HUD Activity Notifications"
+            hidden
+          >
+            <div class="popover-head">
+              <span class="popover-title">SYSTEM FEED</span>
+              <button type="button" class="popover-close" id="close-notif-btn" aria-label="Close notifications">×</button>
+            </div>
+            <ul class="popover-list" id="notif-list">
+              <li>
+                <strong>GAME SUB</strong>
+                <span>Translation lab synchronized (EN · FA · JP).</span>
+              </li>
+              <li>
+                <strong>ARENA</strong>
+                <span>Cyber Duel portal open · 2 ranked queues live.</span>
+              </li>
+              <li>
+                <strong>PETROS AI COACH</strong>
+                <span>Ready to read gameplay in your selected language.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Command Interface -->
+      <main class="hud-main">
+        <!-- Tactical Armored Metallic Search Chassis (Dedicated Design Asset) -->
+        <form class="search-chassis" id="hud-search-form" role="search">
+          <div class="search-cap-left" aria-hidden="true">
+            <img src="/assets/hud/ref-search-left.png" alt="" class="search-slice-img" />
+          </div>
+
+          <div class="search-mid-rail" aria-hidden="true">
+            <img src="/assets/hud/ref-search-mid.png" alt="" class="search-mid-img" />
+          </div>
+
+          <div class="search-right-cluster">
+            <img src="/assets/hud/ref-search-right.png" alt="" class="search-slice-img" aria-hidden="true" />
+            <button
+              type="button"
+              class="reticle-btn"
+              id="reticle-search-btn"
+              aria-label="Open targeted search index"
+            ></button>
+            <button
+              type="submit"
+              class="search-submit-btn"
+              id="search-submit-btn"
+              aria-label="Submit search"
+            ></button>
+          </div>
+
+          <label for="hud-search-input" class="sr-only">Search games, consoles</label>
+          <input
+            id="hud-search-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Search games, consoles..."
+            class="search-input"
+          />
+
+          <span class="search-laser-beam" aria-hidden="true"></span>
+        </form>
+
+        <!-- Asymmetric HUD Bento Grid -->
+        <section class="hud-grid" aria-label="AIGAMERIA Command Modules">
+          <!-- CARD 1: GAME SUB -->
+          <button
+            type="button"
+            class="hud-card card-gamesub"
+            data-module="gamesub"
+            data-search-terms="game sub translation laboratory ps5 switch retro consoles"
+            aria-label="GAME SUB — Your World Translation Laboratory"
+          >
+            <img src="/assets/hud/gamesub-bay.jpg" alt="" class="card-bg-img card-bg-gamesub" />
+            <div class="card-scrim card-scrim-gamesub" aria-hidden="true"></div>
+            <span class="card-sheen" aria-hidden="true"></span>
+
+            <div class="gamesub-inner">
+              <div class="gamesub-top">
+                <div class="kicker-row">
+                  <span class="badge-square badge-teal" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" class="badge-svg">
+                      <rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" />
+                      <line x1="6.5" y1="8" x2="13.5" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      <line x1="6.5" y1="11.5" x2="11.5" y2="11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <div class="kicker-text">
+                    <span>YOUR WORLD</span>
+                    <span>TRANSLATION LABORATORY</span>
+                  </div>
+                </div>
+                <h2 class="hud-title hud-title-hero">GAME SUB</h2>
+              </div>
+
+              <!-- Signature Sculpted Armored Action Bar (Dedicated 3D Asset) -->
+              <div class="gamesub-action-bar" aria-hidden="true">
+                <img src="/assets/hud/ref-gamesub-bar.png" alt="" class="gamesub-bar-img" />
+                <span class="gamesub-bar-sweep"></span>
+              </div>
+            </div>
+          </button>
+
+          <!-- CARD 2: ARENA -->
+          <button
+            type="button"
+            class="hud-card card-arena"
+            data-module="arena"
+            data-search-terms="arena tournament competitive portal duel swords"
+            aria-label="ARENA — Competitive Portal"
+          >
+            <img src="/assets/hud/ref-arena-bg.png" alt="" class="card-bg-img card-bg-arena" />
+            <span class="card-sheen" aria-hidden="true"></span>
+
+            <div class="arena-inner">
+              <h2 class="hud-title hud-title-arena">ARENA</h2>
+
+              <div class="arena-wing-pod" aria-hidden="true">
+                <svg width="0" height="0" class="dock-clip-defs" aria-hidden="true">
+                  <defs>
+                    <clipPath id="arenaWingClip" clipPathUnits="objectBoundingBox">
+                      <path d="M 0.14,0.03 L 0.27,0.12 L 0.38,0.03 L 0.45,0.18 L 0.9,0.18 L 0.98,0.34 L 0.98,0.66 L 0.9,0.84 L 0.45,0.84 L 0.38,0.91 L 0.27,0.98 L 0.15,0.9 L 0.05,0.72 L 0.05,0.28 Z" />
+                    </clipPath>
+                  </defs>
+                </svg>
+                <span class="arena-clash-flare"></span>
+                <span class="arena-clash-sparks"></span>
+                <img src="/assets/hud/ref-arena-wing.png" alt="" class="arena-wing-img" />
+              </div>
+            </div>
+          </button>
+
+          <!-- ROW 3 SPLIT: SOCIAL (Left Taller) + SEARCH (Right Shorter Pocket) -->
+          <div class="split-row">
+            <!-- CARD 3A: SOCIAL -->
+            <button
+              type="button"
+              class="hud-card card-social"
+              data-module="social"
+              data-search-terms="social rooms players clubs squad voice chat"
+              aria-label="SOCIAL — Rooms, Players and Clubs"
+            >
+              <img src="/assets/hud/social-squad.jpg" alt="" class="card-bg-img card-bg-social" />
+              <div class="card-scrim card-scrim-social" aria-hidden="true"></div>
+              <span class="card-sheen" aria-hidden="true"></span>
+
+              <div class="social-inner">
+                <span class="badge-square badge-purple" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" class="badge-svg">
+                    <circle cx="8" cy="7.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M3.5 15.5C4 12.6 12 12.6 12.5 15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    <circle cx="14" cy="8.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4" />
+                    <path d="M13 15.5C13.5 13.5 16.5 13.5 17 15.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                  </svg>
+                </span>
+
+                <div class="social-copy">
+                  <h2 class="hud-title hud-title-card">SOCIAL</h2>
+                  <p class="social-sub">ROOMS, PLAYERS AND CLUBS</p>
+                </div>
+
+                <div class="social-pill-btn" aria-hidden="true">
+                  <img src="/assets/hud/ref-social-pill.png" alt="" class="social-pill-img" />
+                </div>
+              </div>
+            </button>
+
+            <!-- CARD 3B: SEARCH (Intentionally Shorter Asymmetric Pocket, Dedicated 3D Asset) -->
+            <button
+              type="button"
+              class="hud-card card-search"
+              data-module="search"
+              data-search-terms="search index filter consoles ps5 ps2 switch retro"
+              aria-label="SEARCH — Tactical Index"
+            >
+              <img src="/assets/hud/ref-search-card.png" alt="" class="card-bg-img card-bg-search" />
+              <span class="card-sheen" aria-hidden="true"></span>
+
+              <div class="search-card-inner">
+                <h2 class="hud-title hud-title-card-sm">SEARCH</h2>
+              </div>
+            </button>
+          </div>
+
+          <!-- CARD 4: COACH (Petros AI Game Rooms) -->
+          <button
+            type="button"
+            class="hud-card card-coach"
+            data-module="coach"
+            data-search-terms="coach petros ai game rooms translation guide companion"
+            aria-label="COACH — Petros AI Game Rooms"
+          >
+            <span class="card-sheen" aria-hidden="true"></span>
+
+            <div class="coach-globe-wrap" aria-hidden="true">
+              <img src="/assets/hud/ref-coach-globe.png" alt="" class="coach-globe-img" />
+              <span class="coach-globe-aura"></span>
+            </div>
+
+            <div class="coach-inner">
+              <div class="kicker-row">
+                <span class="badge-square badge-slate" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" class="badge-svg">
+                    <path d="M5 12V10A5 5 0 0 1 15 10V12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    <rect x="3.5" y="11" width="2.5" height="4.5" rx="1.2" fill="currentColor" />
+                    <rect x="14" y="11" width="2.5" height="4.5" rx="1.2" fill="currentColor" />
+                  </svg>
+                </span>
+                <div class="kicker-text">
+                  <span>COACH</span>
+                  <span class="text-cyan-accent">PETROS AI GAME ROOMS</span>
+                </div>
+              </div>
+
+              <h2 class="hud-title hud-title-coach">COACH</h2>
+              <p class="coach-desc">
+                A game's own coaching room: Petros AI reads the game with you, in your language.
+              </p>
+            </div>
+          </button>
+        </section>
+      </main>
+
+      <!-- Bottom Real 3D Armored Reactor Dock -->
+      <footer class="reactor-dock">
+        <div class="dock-chassis">
+          <svg width="0" height="0" class="dock-clip-defs" aria-hidden="true">
+            <defs>
+              <clipPath id="dockSilhouetteClip" clipPathUnits="objectBoundingBox">
+                <path d="M 0,0.44 L 0.085,0.23 Q 0.16,0.175 0.275,0.155 L 0.285,0.105 L 0.365,0.105 L 0.376,0.16 C 0.402,0.03 0.452,0 0.5,0 C 0.548,0 0.598,0.03 0.624,0.16 L 0.635,0.105 L 0.715,0.105 L 0.725,0.155 Q 0.84,0.175 0.915,0.23 L 1,0.44 L 1,1 L 0,1 Z" />
+              </clipPath>
+            </defs>
+          </svg>
+
+          <div class="dock-photo-wrap">
+            <img
+              src="/assets/aistudio/38B7D01B-2ACD-4684-B90A-96321D455C30_ba63a50b.jpeg"
+              alt=""
+              class="dock-photo-img"
+            />
+          </div>
+
+          <button
+            type="button"
+            class="dock-hit dock-wing-left"
+            id="dock-prev-btn"
+            aria-label="Open Game Sub & Consoles"
+          ></button>
+
+          <button
+            type="button"
+            class="dock-hit dock-reactor-orb"
+            id="dock-coach-btn"
+            aria-label="Launch Petros AI Coach Room"
+          ></button>
+
+          <button
+            type="button"
+            class="dock-hit dock-wing-right"
+            id="dock-next-btn"
+            aria-label="Open Arena & Tournaments"
+          ></button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Interactive HUD Destination Modal -->
+    <div class="hud-modal-backdrop" id="hud-modal-backdrop" hidden>
+      <div
+        class="hud-modal-panel"
+        id="hud-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="hud-modal-title"
+      >
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker" id="hud-modal-kicker">MODULE</p>
+            <h2 class="modal-title" id="hud-modal-title">Title</h2>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="hud-modal-close"
+            aria-label="Close modal"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="modal-body" id="hud-modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -94,7 +94,9 @@ jobs:
             base64 -w0 "$1" | ssh_run "mkdir -p '$3' && base64 -d > '$2'"
           }
           T=$TARGET
-          send site/hub/index.html "$T/index.html" "$T"
+          # The hub page moves beside the first page: the AIGAMERIA first page
+          # is the Tactical Spatial HUD from Aigameria-v6.01 (site/first-page).
+          send site/hub/index.html "$T/hub/index.html" "$T/hub"
           send site/hub/app.js "$T/js/app.js" "$T/js"
           send site/hub/stage.js "$T/js/rooms.js" "$T/js"
           send site/hub/agc.js "$T/js/agc.js" "$T/js"
@@ -102,6 +104,26 @@ jobs:
           send site/hub/stage.css "$T/css/rooms.css" "$T/css"
           send site/hub/agc.css "$T/css/agc.css" "$T/css"
           send site/hub/sw.js "$T/sw.js" "$T"
+          while IFS= read -r -d '' file; do
+            rel="${file#site/hub/mobile/}"
+            send "$file" "$T/mobile/$rel" "$T/mobile/$(dirname "$rel")"
+          done < <(find site/hub/mobile -type f -print0)
+          # The first page itself: index.html, its three stylesheets, its
+          # script and the HUD textures at /assets/hud and /assets/aistudio.
+          send site/first-page/index.html "$T/index.html" "$T"
+          send site/first-page/design-tokens.css "$T/design-tokens.css" "$T"
+          send site/first-page/styles.css "$T/styles.css" "$T"
+          send site/first-page/animations.css "$T/animations.css" "$T"
+          send site/first-page/app.js "$T/app.js" "$T"
+          ssh_run "rm -rf $T/assets/hud $T/assets/aistudio && mkdir -p $T/assets/hud $T/assets/aistudio"
+          for asset in site/first-page/assets/hud/*; do
+            [ -f "$asset" ] || continue
+            send "$asset" "$T/assets/hud/$(basename "$asset")" "$T/assets/hud"
+          done
+          for asset in site/first-page/assets/aistudio/*; do
+            [ -f "$asset" ] || continue
+            send "$asset" "$T/assets/aistudio/$(basename "$asset")" "$T/assets/aistudio"
+          done
           send site/ai/coach-room.js "$T/js/coach-room.js" "$T/js"
           send site/ai/coach-room.css "$T/css/coach-room.css" "$T/css"
           send site/account/account.js "$T/js/account.js" "$T/js"
@@ -124,7 +146,7 @@ jobs:
             fi
           done
           ssh_run "ls $T/index.html $T/js/account.js $T/level/index.html $T/social/index.html | wc -l"
-          echo 'the hub, the account page, the level and the social page are served'
+          echo 'the AIGAMERIA HUD first page, the hub at /hub/, the account page, the level and the social page are served'
 
       - name: The Game Sub page, inside Aigameria
         run: |
@@ -228,14 +250,33 @@ jobs:
             curl -fsS "$1?deploy=$bust" -o "$tmp/page"
             grep -q "$2" "$tmp/page" || { echo "$3" >&2; exit 1; }
           }
-          live "https://aigameria.com/" 'js/agc.js' 'the hub is not served'
-          live "https://aigameria.com/" 'js/rooms.js' 'the stage engine is not served'
+          live "https://aigameria.com/" 'hud-shell' 'the AIGAMERIA HUD first page is not served'
+          live "https://aigameria.com/" 'assets/hud/corridor-bg.jpg' 'the first page backdrop is not served'
+          live "https://aigameria.com/styles.css" 'Cyber-Glass HUD' 'the first page stylesheet is not served'
+          live "https://aigameria.com/app.js" 'AIGAMERIA Interactive HUD Controller' 'the first page script is not served'
+          live "https://aigameria.com/hub/" 'notifBadge' 'the hub page is not kept at /hub/'
           live "https://aigameria.com/js/rooms.js" 'AIGAMERIA.stage' 'the stage engine is not the one on disk'
           live "https://aigameria.com/css/rooms.css" 'mod-tilt' 'the stage stylesheet is not served'
           live "https://aigameria.com/css/rooms.css" 'social-hub.gif' 'the Social room background style is not served'
           live "https://aigameria.com/css/agc.css" '.agc-type-gamesub .agc-card' 'the suggestions stylesheet is not the one on disk'
           live "https://aigameria.com/social/notifications.js" 'AIGAMERIA_NOTIFY' 'the notification centre is not served'
-          live "https://aigameria.com/" 'notifBadge' 'the hub has no notification bell count'
+          for asset in \
+            assets/hud/corridor-bg.jpg \
+            assets/hud/ref-search-left.png \
+            assets/hud/ref-search-mid.png \
+            assets/hud/ref-search-right.png \
+            assets/hud/gamesub-bay.jpg \
+            assets/hud/ref-gamesub-bar.png \
+            assets/hud/ref-arena-bg.png \
+            assets/hud/ref-arena-wing.png \
+            assets/hud/social-squad.jpg \
+            assets/hud/ref-social-pill.png \
+            assets/hud/ref-search-card.png \
+            assets/hud/ref-coach-globe.png \
+            assets/aistudio/38B7D01B-2ACD-4684-B90A-96321D455C30_ba63a50b.jpeg; do
+            curl -fsS -m 20 "https://aigameria.com/$asset" -o "$tmp/asset"
+            [ -s "$tmp/asset" ] || { echo "the first page asset $asset is not served" >&2; exit 1; }
+          done
           curl -fsS -m 20 "https://aigameria.com/media/social-hub.gif" -o "$tmp/social.gif"
           [ -s "$tmp/social.gif" ] || { echo 'the Social room GIF is not served' >&2; exit 1; }
           live "https://aigameria.com/ai/console.html" 'console-themes/wall-chooser.css' 'the console wall is not served'

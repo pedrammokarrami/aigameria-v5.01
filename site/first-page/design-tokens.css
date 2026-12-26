@@ -1,0 +1,103 @@
+/* AIGAMERIA Cyber-Glass HUD Design Tokens
+   Measured from Reference JPEG (672x1455) & GIF (360x640 @ 10fps)
+   Scaled to CSS Mobile Baseline (390x844) & Fluid Desktop
+*/
+
+:root {
+  /* === Core Canvas & Backdrop Colors === */
+  --color-bg-void: #070c13;
+  --color-bg-corridor: #121a25;
+  --color-bg-corridor-deep: #090f18;
+
+  /* === Frosted Liquid Glass Surfaces === */
+  --color-glass-search: rgba(27, 39, 51, 0.82);
+  --color-glass-card: rgba(19, 32, 41, 0.72);
+  --color-glass-card-elevated: rgba(24, 40, 54, 0.82);
+  --color-glass-coach: rgba(21, 29, 40, 0.8);
+  --color-glass-search-card: rgba(29, 51, 64, 0.78);
+  --color-glass-social: rgba(34, 30, 54, 0.72);
+  --color-glass-pill: rgba(14, 22, 34, 0.88);
+  --color-glass-dock: rgba(26, 40, 53, 0.94);
+
+  /* === Bezel Borders & Specular Highlights === */
+  --color-bezel-silver: #b1bfc8;
+  --color-border-cyan-subtle: rgba(130, 220, 250, 0.28);
+  --color-border-cyan-strong: rgba(125, 232, 255, 0.72);
+  --color-border-violet: rgba(167, 139, 250, 0.68);
+  --color-highlight-specular: rgba(220, 248, 255, 0.42);
+
+  /* === Interactive Accent Colors === */
+  --color-accent-cyan: #67e8f9;
+  --color-accent-cyan-core: #326e86;
+  --color-accent-cyan-bright: #75c2f0;
+  --color-accent-portal: #4c829c;
+  --color-accent-globe: #68bdd2;
+  --color-accent-orb-rim: #7eb4d8;
+  --color-accent-teal-badge: #669e95;
+  --color-accent-violet: #a78bfa;
+  --color-accent-violet-pod: #524684;
+  --color-accent-purple-badge: #654a7f;
+  --color-accent-emerald: #34d399;
+  --color-accent-amber: #f59e0b;
+
+  /* === Typography Colors === */
+  --color-text-primary: #f4faff;
+  --color-text-secondary: #c9d8e6;
+  --color-text-muted: #8ea3b7;
+
+  /* === Font Families === */
+  --font-display: "Orbitron", "Chakra Petch", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* === Type Scale === */
+  --text-brand: 16px;
+  --text-hero-title: 24px;
+  --text-card-title: 19px;
+  --text-card-title-sm: 17px;
+  --text-kicker: 9.5px;
+  --text-body: 11.5px;
+  --text-input: 13.5px;
+
+  /* === Layout & Spacing (Fluid Mobile Baseline) === */
+  --shell-max-width: 480px;
+  --gutter-x: clamp(10px, 3.2vw, 16px);
+  --gap-grid: 11px;
+  --header-height: 50px;
+  --search-height: 50px;
+  --dock-height: 64px;
+
+  /* === Card Proportions === */
+  --card-gamesub-height: 158px;
+  --card-arena-height: 76px;
+  --card-social-height: 172px;
+  --card-search-height: 100px;
+  --card-coach-height: 148px;
+
+  /* === Chamfer & Radii === */
+  --chamfer-md: 12px;
+  --chamfer-sm: 8px;
+  --radius-pill: 9999px;
+
+  /* === Shadows & Glows === */
+  --shadow-card:
+    0 18px 38px -12px rgba(0, 0, 0, 0.82),
+    0 6px 14px -4px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(210, 245, 255, 0.28),
+    inset 0 -1px 0 rgba(76, 175, 224, 0.14);
+  --shadow-card-hover:
+    0 24px 48px -12px rgba(0, 0, 0, 0.9),
+    0 0 24px -4px rgba(103, 232, 249, 0.26),
+    inset 0 1px 0 rgba(225, 250, 255, 0.48),
+    inset 0 0 26px rgba(103, 232, 249, 0.1);
+  --glow-cyan-pod: 0 0 16px rgba(103, 232, 249, 0.45);
+  --glow-violet-pod: 0 0 16px rgba(167, 139, 250, 0.48);
+
+  /* === Motion Curves & Durations === */
+  --ease-hud-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hud-sweep: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-hover: 210ms;
+  --dur-modal: 260ms;
+  --dur-entrance-step: 460ms;
+}
