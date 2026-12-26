@@ -73,8 +73,8 @@ const bellUnreadDot = document.getElementById('bell-unread-dot');
 const profileBtn = document.getElementById('profile-btn');
 const avatarInitialsEl = document.getElementById('avatar-initials');
 
-const searchForm = document.getElementById('hud-search-form');
-const searchInput = document.getElementById('hud-search-input');
+const searchForm = document.getElementById('searchForm');
+const searchInput = document.getElementById('q');
 const reticleSearchBtn = document.getElementById('reticle-search-btn');
 
 const cards = Array.from(document.querySelectorAll('.hud-card'));
@@ -118,11 +118,32 @@ cards.forEach((card) => {
     card.style.setProperty('--my', `${y}%`);
   });
 
-  card.addEventListener('click', () => {
+  card.addEventListener('click', (e) => {
     const mod = card.getAttribute('data-module');
-    openModuleModal(mod);
+    // The four room cards are real links to their rooms; only the SEARCH
+    // pocket opens the site-wide search field, as the hub's search did.
+    if (mod === 'search') {
+      e.preventDefault();
+      clearAndOpenSearch();
+    }
   });
 });
+
+// The site-wide suggestions (js/agc.js) read the same field and form.
+function openSiteSearch() {
+  searchInput.focus({ preventScroll: true });
+  const query = searchInput.value.trim();
+  if (window.agc && typeof window.agc.find === 'function') {
+    if (query.length >= 2) window.agc.find(query);
+    else if (typeof window.agc.hide === 'function') window.agc.hide();
+  }
+}
+
+function clearAndOpenSearch() {
+  searchInput.value = '';
+  searchInput.dispatchEvent(new Event('input'));
+  openSiteSearch();
+}
 
 // 3. Notifications Popover
 function toggleNotifications(forceOpen) {
@@ -140,11 +161,6 @@ function toggleNotifications(forceOpen) {
     notificationsBtn.setAttribute('aria-expanded', 'false');
   }
 }
-
-notificationsBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  toggleNotifications();
-});
 
 closeNotifBtn.addEventListener('click', () => toggleNotifications(false));
 
@@ -178,23 +194,18 @@ searchInput.addEventListener('input', () => {
 });
 
 searchForm.addEventListener('submit', (e) => {
+  // agc.js (the site's own search) reads this same form and field and opens
+  // the suggestions; the submit only has to keep the page in place.
   e.preventDefault();
-  openModuleModal('search');
 });
 
-reticleSearchBtn.addEventListener('click', () => openModuleModal('search'));
-
-// 5. Header Brand Replay & Bottom Reactor Dock Actions
-brandBtn.addEventListener('click', () => {
-  searchInput.value = '';
-  searchInput.dispatchEvent(new Event('input'));
-  replayEntrance();
+reticleSearchBtn.addEventListener('click', () => {
+  openSiteSearch();
 });
 
-profileBtn.addEventListener('click', () => openModuleModal('profile'));
-dockPrevBtn.addEventListener('click', () => openModuleModal('gamesub'));
-dockCoachBtn.addEventListener('click', () => openModuleModal('coach'));
-dockNextBtn.addEventListener('click', () => openModuleModal('arena'));
+// 5. Header brand and dock are real links to their rooms (/ , /game-sub/,
+// /coach/, /arena/); the header bell goes to /social/?tab=alerts and the
+// avatar to /account/, exactly as the hub's header did.
 
 // 6. Modal System
 function openModuleModal(moduleKey) {

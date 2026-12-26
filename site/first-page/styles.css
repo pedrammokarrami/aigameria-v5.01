@@ -1544,3 +1544,28 @@ body {
     height: 120px;
   }
 }
+
+/* The cards, brand, bell, avatar and dock are real links to the site's own
+   rooms and pages: keep the HUD boxes exactly and drop the link underline. */
+a.hud-card {
+  display: block;
+  text-decoration: none;
+}
+
+a.brand-trigger,
+a.bell-ring-btn,
+a.avatar-ring-btn,
+a.dock-hit {
+  text-decoration: none;
+}
+
+/* The site-wide suggestions sheet (css/agc.css) opens under the HUD search. */
+:root {
+  --header-h: 132px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 186px;
+  }
+}
