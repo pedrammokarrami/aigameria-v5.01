@@ -1015,7 +1015,7 @@ async def _translate_bundle_bridge(
         ],
         temperature=0.1,
         max_tokens=2400,
-        timeout=20.0,
+        timeout=8.0,
     )
     parsed = extract_json(unmask_terms(raw, mapping))
     if not isinstance(parsed, list) or len(parsed) != len(values):
