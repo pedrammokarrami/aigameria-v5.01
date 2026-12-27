@@ -72,6 +72,12 @@ services:
       AIGAMERIA_PORT: "8095"
       AIGAMERIA_REDIS_URL: redis://127.0.0.1:16379/3
       AIGAMERIA_LIBRETRANSLATE_URL: http://127.0.0.1:15000
+      # The Aigameria Petros API is the first bridge on every system; it is an
+      # open keyless HTTPS endpoint, so no local key or provider account is
+      # needed. Older bridges stay below as fallback.
+      AIGAMERIA_PETROS_ENABLED: "true"
+      AIGAMERIA_PETROS_BASE: "https://aipetros.xyz/v1"
+      AIGAMERIA_PETROS_MODEL: "petros-auto"
       # The node's own free model gateway: its local key is written into the
       # server's .env by publish (never in git), or stays empty and the
       # gateway answers 401 and the next bridge is asked.

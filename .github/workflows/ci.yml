@@ -76,6 +76,27 @@ jobs:
           fi
           echo 'the Game Sub page reads the archive and calls the Aigameria backend only'
 
+  site-ai:
+    name: every AI section is wired to the backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: The site AI scripts parse and call Aigameria's backend first
+        run: |
+          set -euo pipefail
+          node --check site/account/account.js
+          node --check site/hub/agc.js
+          node --check site/ai/coach-room.js
+          grep -q '/aigameria-ai/api/v1/translate' site/account/account.js
+          grep -q '/aigameria-ai/api/v1/translate' site/hub/agc.js
+          grep -q "section: 'account_sub'" site/account/account.js
+          grep -q "section: 'hub_search'" site/hub/agc.js
+          grep -q '/api/v1/ask' apps/web/src/chat/aigameria-backend.js
+          echo 'every AI page calls the Aigameria backend first'
+
   console-sounds:
     name: the console sounds
     runs-on: ubuntu-latest

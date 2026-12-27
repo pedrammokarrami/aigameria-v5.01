@@ -329,6 +329,26 @@ class BridgeRouter:
     def _build_bridges(self) -> List[Bridge]:
         bridges: List[Bridge] = []
 
+        if self.settings.petros_enabled and (self.settings.petros_base or "").strip():
+            # The Aigameria Petros API is the first bridge: an open, keyless
+            # OpenAI-compatible gateway reachable over HTTPS from every system
+            # this server runs on (Linux, macOS, Windows, a container or a VPS).
+            base = self.settings.petros_base.strip().rstrip("/")
+            if not base.endswith("/v1"):
+                base += "/v1"
+            bridges.append(
+                Bridge(
+                    name="petros-api",
+                    kind="openai_chat",
+                    base=base,
+                    path="/chat/completions",
+                    model=(self.settings.petros_model or "petros-auto").strip(),
+                    api_key=(self.settings.petros_api_key or "").strip(),
+                    vision=True,
+                    catalog="",
+                )
+            )
+
         if self.settings.local_openai_bases:
             model = self.settings.local_openai_model or ""
             for index, base in enumerate(self.settings.local_openai_bases):
@@ -443,6 +463,21 @@ class BridgeRouter:
         }
 
     # -- public API ----------------------------------------------------
+    @property
+    def prefers_llm(self) -> bool:
+        """Whether the AI specialists should ask the Petros bridge first.
+
+        The Petros API is the site's own AI endpoint, so every AI section
+        (coach, subtitles, hub cards, localization) tries it before any public
+        translation site or fallback bridge. When it is disabled or cooling
+        down after failures, the older keyless chain answers instead.
+        """
+        now = time.time()
+        return any(
+            bridge.name == "petros-api" and bridge.healthy(now)
+            for bridge in self.bridges
+        )
+
     async def chat(
         self,
         messages: List[Dict[str, Any]],
@@ -476,7 +511,10 @@ class BridgeRouter:
                         self._pause_model(model, MODEL_PAUSE_SECONDS[status])
                         errors.append(f"{bridge.name}/{model}: HTTP {status}")
                         continue
-                    if status >= 500 or (bridge.catalog == "local" and status in (400, 404, 422)):
+                    if status >= 500 or (
+                        (bridge.catalog == "local" or bridge.name == "petros-api")
+                        and status in (400, 404, 422)
+                    ):
                         # One model's own failure (a provider's screen check
                         # or a bad request for that model), not the gateway's:
                         # the next model in its list is asked.

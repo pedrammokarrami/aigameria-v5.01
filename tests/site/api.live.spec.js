@@ -201,6 +201,13 @@ test.describe('the live backend contracts', () => {
       expect(bridge.name).toBeTruthy();
       expect(bridge.state).toBeTruthy();
     }
+    expect(health.body.ai && health.body.ai.primary_bridge, 'the AI primary bridge is named').toBe(
+      'petros-api'
+    );
+    expect(
+      health.body.bridges.some((bridge) => bridge.name === 'petros-api'),
+      'the Petros API bridge is in the pool'
+    ).toBe(true);
     expect(['ok', 'unavailable']).toContain(health.body.redis);
 
     const root = await getJson(request, '/aigameria-ai/');
@@ -208,6 +215,17 @@ test.describe('the live backend contracts', () => {
     expect(root.body.service).toBe('aigameria-adk-backend');
     expect(root.body.ask).toBe('/api/v1/ask');
     expect(root.body.health).toBe('/health');
+    expect(root.body.specialists).toBe('/api/v1/specialists');
+
+    const specialists = await getJson(request, '/aigameria-ai/api/v1/specialists');
+    expect(specialists.status, specialists.text.slice(0, 300)).toBe(200);
+    expect(specialists.body.ok).toBe(true);
+    expect(Array.isArray(specialists.body.specialists), 'specialists is a list').toBe(true);
+    for (const section of ['coach', 'coach_photo', 'game_sub', 'game_sub_interface', 'hub_search', 'account_sub']) {
+      const found = specialists.body.specialists.find((item) => item.id === section);
+      expect(found, `the ${section} specialist is registered`).toBeTruthy();
+      expect(String(found.training || '').length, `the ${section} specialist has training`).toBeGreaterThan(80);
+    }
 
     const models = await getJson(request, '/aigameria-ai/v1/models');
     expect(models.status, models.text.slice(0, 300)).toBe(200);

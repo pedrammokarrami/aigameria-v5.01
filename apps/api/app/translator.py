@@ -33,6 +33,7 @@ def _load_translators():
 _GOOGLE, _MYMEMORY, _LIBRE = _load_translators()
 
 from .router import BridgeRouter
+from .specialists import prompt_for
 from .utils import collapse, extract_json
 
 log = logging.getLogger(__name__)
@@ -52,6 +53,7 @@ LANGUAGE_NAMES: Dict[str, str] = {
     "ja": "Japanese",
     "ko": "Korean",
     "hi": "Hindi",
+    "he": "Hebrew",
     "id": "Indonesian",
     "th": "Thai",
     "vi": "Vietnamese",
@@ -208,14 +210,7 @@ _TERM_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
-TRANSLATE_SYSTEM = (
-    "You are a professional game-localization translator for Aigameria. "
-    "Translate faithfully and naturally into the requested target language. "
-    "Never translate or rename game titles, proper nouns, button names and stat "
-    "abbreviations (L1, L2, L3, R1, R2, R3, FPS, DPS, FOV, ADS, DPI, HP, MP, MMR, ELO, AoE, DLC). "
-    "Keep placeholders of the form [[K0]] exactly as they are. "
-    "Return only the translation: no notes, no romanization, no explanations."
-)
+TRANSLATE_SYSTEM = prompt_for("game_sub")
 
 
 def detect_language(text: str) -> str:
@@ -291,7 +286,84 @@ def _dt_lang(code: str) -> str:
 def _web_lang(code: str) -> str:
     """Public translation APIs use plain ISO codes (zh, fa, ar, es …)."""
     code = (code or "en").lower()
-    return "zh" if code == "zh-cn" else code
+    if code in ("zh-cn", "zh-tw", "zh-hans", "zh-hant"):
+        return "zh"
+    if code == "iw":
+        return "he"
+    return code
+
+
+def _language_label(code: str) -> str:
+    """A human-readable language name for a specialist prompt."""
+    key = _web_lang(code)
+    return LANGUAGE_NAMES.get(key, LANGUAGE_NAMES.get(str(code or "").lower(), code))
+
+
+def _line_prompt(masked: str, target: str, source: str) -> str:
+    return (
+        f"Target language: {_language_label(target)}\n"
+        f"Source language: {_language_label(source)}\n\n"
+        f"Text to translate:\n{masked}"
+    )
+
+
+async def _bridge_translate_line(
+    masked: str,
+    target: str,
+    source: str,
+    router: BridgeRouter,
+    section: str = "game_sub",
+    timeout: float = 12.0,
+) -> str:
+    """One line through the model bridge with that section's specialist training."""
+    raw = await router.chat(
+        [
+            {"role": "system", "content": prompt_for(section, "game_sub")},
+            {"role": "user", "content": _line_prompt(masked, target, source)},
+        ],
+        temperature=0.1,
+        max_tokens=max(400, min(4000, len(masked))),
+        timeout=timeout,
+    )
+    return (raw or "").strip()
+
+
+async def _bridge_translate_strings(
+    values: List[str],
+    target: str,
+    router: BridgeRouter,
+    section: str = "game_sub_interface",
+) -> List[str]:
+    """A batch of interface strings as one JSON array through the bridge."""
+    out: List[str] = []
+    system = prompt_for(section, "game_sub_interface")
+    for start in range(0, len(values), 40):
+        batch = values[start : start + 40]
+        if not any(item.strip() for item in batch):
+            out.extend(batch)
+            continue
+        prompt = (
+            f"Target language: {_language_label(target)}\n"
+            f"This JSON array contains {len(batch)} strings. Translate every string "
+            f"into the target language and return ONE JSON array with exactly "
+            f"{len(batch)} strings in the same order. Keep placeholders unchanged. "
+            "Output only the JSON array.\n\n"
+            + json.dumps(batch, ensure_ascii=False)
+        )
+        raw = await router.chat(
+            [
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt},
+            ],
+            temperature=0.1,
+            max_tokens=max(600, min(4000, 120 * len(batch))),
+            timeout=20.0,
+        )
+        parsed = extract_json(raw)
+        if not isinstance(parsed, list) or len(parsed) != len(batch):
+            raise ValueError("length")
+        out.extend(collapse(str(item)) for item in parsed)
+    return out
 
 
 def _lingva_sync(text: str, target: str, source: str) -> str:
@@ -593,16 +665,27 @@ async def translate_text(
     target: str,
     router: BridgeRouter,
     temperature: float = 0.1,
+    section: str = "game_sub",
 ) -> str:
     """Translate free text, keeping built-in gaming terms untouched.
 
-    Primary path: free, keyless deep-translator. Fallback: bridge pool.
+    Primary path: the Aigameria Petros API bridge with this section's specialist
+    training. Fallback: free keyless engines, deep-translator and bridge pool.
     """
     if not (text or "").strip() or target == "en":
         return text
 
+    masked, mapping = mask_terms(text)
+    if getattr(router, "prefers_llm", False):
+        try:
+            raw = await _bridge_translate_line(masked, target, "en", router, section)
+            result = unmask_terms(raw, mapping)
+            if result.strip():
+                return result
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Petros translation failed (%s); trying keyless", exc)
+
     try:
-        masked, mapping = mask_terms(text)
         translated = await asyncio.wait_for(
             asyncio.to_thread(_keyless_translate_sync, masked, target, "en"),
             timeout=8.0,
@@ -615,21 +698,15 @@ async def translate_text(
 
     if _has_translators():
         try:
-            masked, mapping = mask_terms(text)
             translated = await _deep_translate(masked, target, source="en")
             return unmask_terms(translated.strip(), mapping)
         except Exception as exc:  # noqa: BLE001
             log.warning("deep-translator failed (%s); falling back to the bridge", exc)
 
-    masked, mapping = mask_terms(text)
-    prompt = (
-        f"Target language: {LANGUAGE_NAMES.get(target, target)}\n\n"
-        f"Text to translate:\n{masked}"
-    )
     raw = await router.chat(
         [
-            {"role": "system", "content": TRANSLATE_SYSTEM},
-            {"role": "user", "content": prompt},
+            {"role": "system", "content": prompt_for(section, "game_sub")},
+            {"role": "user", "content": _line_prompt(masked, target, "en")},
         ],
         temperature=temperature,
         max_tokens=max(400, min(4000, len(masked))),
@@ -638,29 +715,21 @@ async def translate_text(
     return unmask_terms(raw.strip(), mapping)
 
 
-INTERFACE_SYSTEM = (
-    "You translate a game subtitle application's interface words into the target "
-    "language. You receive a JSON array of English strings and return one JSON "
-    "array with the same number of strings in the same order. Keep placeholders "
-    "such as {n}, {total}, {name} and {ms} unchanged and in that form. Output "
-    "only the JSON array."
-)
+INTERFACE_SYSTEM = prompt_for("game_sub_interface")
 
 
 async def translate_strings(
     strings: List[str],
     target: str,
     router: BridgeRouter,
+    section: str = "game_sub_interface",
 ) -> List[str]:
     """One interface language's words, in the order the English table holds them.
 
-    Every string goes through the same keyless chain the single line uses
-    (LibreTranslate, the keyless Google endpoint, SimplyTranslate, Argos, Lingva
-    and Pollinations), eight at a time, so a whole interface is translated in
-    seconds rather than one string after another. A string the chain could not
-    translate is asked of the bridge model in a small JSON batch; when that also
-    answers short, the whole answer is refused so the page keeps English and
-    says so on its ready screen.
+    Primary path: the Petros API bridge with the Game Sub interface specialist,
+    in JSON batches. Fallback: the keyless chain eight at a time, then the bridge
+    for any string left over; when an answer comes back short, the whole answer
+    is refused so the page keeps English and says so on its ready screen.
     """
     values = [str(item or "") for item in strings]
     if not values:
@@ -672,6 +741,23 @@ async def translate_strings(
         return values
 
     masked = [mask_terms(item) for item in values]
+
+    if getattr(router, "prefers_llm", False):
+        try:
+            translated = await _bridge_translate_strings(
+                [item[0] for item in masked], tgt, router, section
+            )
+            words = [
+                unmask_terms(collapse(item), masked[index][1])
+                for index, item in enumerate(translated)
+            ]
+            if len(words) == len(values) and all(
+                (word or not values[index].strip()) for index, word in enumerate(words)
+            ):
+                return [str(word or "") for word in words]
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Petros interface translation failed (%s); trying keyless", exc)
+
     gate = asyncio.Semaphore(8)
 
     async def one(text: str, mapping: Dict[str, str]) -> Optional[str]:
@@ -698,7 +784,7 @@ async def translate_strings(
         group = missing[start : start + 20]
         batch = [masked[index][0] for index in group]
         prompt = (
-            f"Target language: {LANGUAGE_NAMES.get(tgt, tgt)}\n"
+            f"Target language: {_language_label(tgt)}\n"
             f"This JSON array contains {len(batch)} interface strings. Translate "
             f"every string into the target language and return ONE JSON array "
             f"with exactly {len(batch)} strings in the same order. Keep "
@@ -708,7 +794,7 @@ async def translate_strings(
         )
         raw = await router.chat(
             [
-                {"role": "system", "content": INTERFACE_SYSTEM},
+                {"role": "system", "content": prompt_for(section, "game_sub_interface")},
                 {"role": "user", "content": prompt},
             ],
             temperature=0.1,
@@ -733,26 +819,42 @@ async def translate_line(
     target: str,
     router: BridgeRouter,
     source: str = "en",
+    section: str = "game_sub",
 ) -> Dict[str, object]:
     """One subtitle line in, one translated line out, with the engine's name.
 
-    The same keyless chain the coach uses, with the source language the OCR
-    engine actually read (never assumed to be English): the free keyless
-    endpoints, deep-translator, then the bridge pool. `engine` is always the
-    backend's own name — the line the Game Sub screen shows is "Aigameria
-    backend", never the name of a public site it happened to fall back to.
+    The line first goes to the Aigameria Petros API bridge with the specialist
+    training of the page that asked (Game Sub, hub search or the account panel),
+    carrying the source language the OCR engine actually read (never assumed to
+    be English). Fallbacks: the free keyless endpoints, deep-translator and the
+    bridge pool. `engine` is always the backend's own name — the line the Game
+    Sub screen shows is "Aigameria backend", never the name of a public site it
+    happened to fall back to.
     """
     said = (text or "").strip()
     if not said:
         return {"ok": False, "text": "", "engine": "", "reason": "empty"}
     src = (source or "auto").strip().lower()[:12] or "auto"
+    if src == "auto":
+        src = detect_language(said) or "en"
     tgt = (target or "").strip().lower()[:12]
     if not tgt:
         return {"ok": False, "text": "", "engine": "", "reason": "target"}
-    if src == tgt:
+    if _web_lang(src) == _web_lang(tgt):
         return {"ok": True, "text": said, "engine": "aigameria"}
 
     masked, mapping = mask_terms(said)
+    tried_bridge = False
+    if getattr(router, "prefers_llm", False):
+        tried_bridge = True
+        try:
+            raw = await _bridge_translate_line(masked, tgt, src, router, section)
+            result = unmask_terms(raw, mapping)
+            if result:
+                return {"ok": True, "text": result, "engine": "aigameria"}
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Petros line translation failed (%s); trying keyless", exc)
+
     try:
         translated = await asyncio.wait_for(
             asyncio.to_thread(_keyless_translate_sync, masked, tgt, src),
@@ -773,22 +875,11 @@ async def translate_line(
         except Exception as exc:  # noqa: BLE001
             log.warning("deep-translator line failed (%s); falling back to the bridge", exc)
 
-    prompt = (
-        f"Target language: {LANGUAGE_NAMES.get(tgt, tgt)}\n"
-        f"Source language: {LANGUAGE_NAMES.get(src, src)}\n\n"
-        f"Text to translate:\n{masked}"
-    )
+    if tried_bridge:
+        return {"ok": False, "text": "", "engine": "", "reason": "translate"}
     try:
-        raw = await router.chat(
-            [
-                {"role": "system", "content": TRANSLATE_SYSTEM},
-                {"role": "user", "content": prompt},
-            ],
-            temperature=0.1,
-            max_tokens=max(400, min(4000, len(masked))),
-            timeout=12.0,
-        )
-        result = unmask_terms(raw.strip(), mapping)
+        raw = await _bridge_translate_line(masked, tgt, src, router, section)
+        result = unmask_terms(raw, mapping)
         if result:
             return {"ok": True, "text": result, "engine": "aigameria"}
     except Exception as exc:  # noqa: BLE001
@@ -804,8 +895,31 @@ async def normalize_question(question: str, lang: str, router: BridgeRouter) -> 
     if lang == "en":
         return text
 
+    masked, mapping = mask_terms(text)
+    if getattr(router, "prefers_llm", False):
+        prompt = (
+            "Rewrite this video-game question in natural English. "
+            "Keep game titles, button names and stat abbreviations unchanged. "
+            "Return only the rewritten English question.\n\n"
+            f"{masked}"
+        )
+        try:
+            raw = await router.chat(
+                [
+                    {"role": "system", "content": prompt_for("search_query")},
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.0,
+                max_tokens=200,
+                timeout=8.0,
+            )
+            normalized = unmask_terms(collapse(raw), mapping)
+            if len(normalized) >= 2:
+                return normalized
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Petros query normalization failed (%s); trying keyless", exc)
+
     try:
-        masked, mapping = mask_terms(text)
         translated = await asyncio.wait_for(
             asyncio.to_thread(_keyless_translate_sync, masked, "en", lang),
             timeout=8.0,
@@ -857,17 +971,15 @@ async def normalize_question(question: str, lang: str, router: BridgeRouter) -> 
     return text
 
 
-BUNDLE_SYSTEM = (
-    "You are a professional game-localization translator for Aigameria. "
-    "You receive a JSON array of strings and must return one JSON array with the "
-    "same number of strings in the same order, each translated into the requested "
-    "target language. Keep game titles, button names and stat abbreviations "
-    "(L1, R2, FPS, DPS, FOV, ADS, DPI) in Latin characters, and keep [[K..]] "
-    "placeholders unchanged. Output only the JSON array."
-)
+BUNDLE_SYSTEM = prompt_for("answer_localization")
 
 
-async def _translate_bundle_bridge(bundle: dict, target: str, router: BridgeRouter) -> dict:
+async def _translate_bundle_bridge(
+    bundle: dict,
+    target: str,
+    router: BridgeRouter,
+    section: str = "answer_localization",
+) -> dict:
     entries: List[Tuple[str, int, str]] = [("summary", 0, str(bundle.get("summary") or ""))]
     entries.append(("topic", 0, str(bundle.get("topic") or "")))
     for key in ("steps", "loadout_or_settings", "pro_tips"):
@@ -880,7 +992,7 @@ async def _translate_bundle_bridge(bundle: dict, target: str, router: BridgeRout
 
     masked_json, mapping = mask_terms(json.dumps(values, ensure_ascii=False))
     prompt = (
-        f"Target language: {LANGUAGE_NAMES.get(target, target)}\n"
+        f"Target language: {_language_label(target)}\n"
         f"This JSON array contains {len(values)} strings. Translate every string "
         f"into the target language and return ONE JSON array with exactly "
         f"{len(values)} strings in the same order. Keep game titles, button names "
@@ -890,7 +1002,7 @@ async def _translate_bundle_bridge(bundle: dict, target: str, router: BridgeRout
     )
     raw = await router.chat(
         [
-            {"role": "system", "content": BUNDLE_SYSTEM},
+            {"role": "system", "content": prompt_for(section, "answer_localization")},
             {"role": "user", "content": prompt},
         ],
         temperature=0.1,
@@ -924,16 +1036,22 @@ async def _translate_bundle_bridge(bundle: dict, target: str, router: BridgeRout
 async def translate_bundle(bundle: dict, target: str, router: BridgeRouter) -> dict:
     """Translate every field of an English answer bundle into ``target``.
 
-    Order: free deep-translator (short budget) -> keyless bridge (one marked
-    document, parsed back into the fields) -> English as the honest fallback.
+    Order: the Petros API bridge with the answer-localization specialist first
+    (when it is healthy) -> free deep-translator (short budget) -> keyless bridge
+    (one marked document, parsed back into the fields) -> English as the honest
+    fallback.
     """
     if target == "en":
         result = dict(bundle)
         result["language"] = "en"
         return result
 
-    if target == "en":
-        return dict(bundle)
+    if getattr(router, "prefers_llm", False):
+        try:
+            return await _translate_bundle_bridge(bundle, target, router)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Petros bundle translation failed (%s); trying deep-translator", exc)
+
     if _has_translators():
         try:
             return await asyncio.wait_for(

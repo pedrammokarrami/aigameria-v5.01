@@ -2127,10 +2127,27 @@
   var subSheet = null, subLive = false, subBusy = false;
   var SUB_LIBRE = ['https://libretranslate.de', 'https://translate.argosopentech.com'];
   var SUB_LINGVA = ['https://lingva.ml', 'https://lingva.lunar.icu'];
+  var SUB_AI = '/aigameria-ai/api/v1/translate';
 
-  // The open-source engines are tried first, the free public service last; the
-  // line under the result always says which one answered.
-  function translateLine(text) {
+  // The Aigameria backend is the first translator (it uses the account_sub
+  // specialist training through the Petros API). The old public engines are
+  // only a fallback when the backend cannot answer; the line under the result
+  // always says which one answered.
+  function translateLineViaBackend(text) {
+    return fetch(SUB_AI, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ text: text, source: 'en', target: 'fa', section: 'account_sub' })
+    })
+      .then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); })
+      .then(function (j) {
+        var t = String((j && j.text) || '').trim();
+        if (!t) throw new Error('empty');
+        return { text: t, via: 'Aigameria backend' };
+      });
+  }
+
+  function translateLinePublic(text) {
     var jobs = [];
     var libre = { q: text, source: 'en', target: 'fa', format: 'text' };
     SUB_LIBRE.forEach(function (base) {
@@ -2157,6 +2174,10 @@
           .catch(function () { failed += 1; if (!done && failed === jobs.length) reject(new Error('none')); });
       });
     });
+  }
+
+  function translateLine(text) {
+    return translateLineViaBackend(text).catch(function () { return translateLinePublic(text); });
   }
 
   function speak(text) {

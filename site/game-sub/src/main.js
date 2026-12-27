@@ -876,7 +876,7 @@ async function fetchTranslation(text) {
     response = await fetch(subtitleUrl('/translate'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ text, source, target })
+      body: JSON.stringify({ text, source, target, section: 'game_sub' })
     });
   } catch (error) {
     throw new Error('service');
@@ -896,7 +896,7 @@ async function loadInterface(language) {
     response = await fetch(subtitleUrl('/translate/strings'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ target: language, source: 'en', strings: englishWords() })
+      body: JSON.stringify({ target: language, source: 'en', strings: englishWords(), section: 'game_sub_interface' })
     });
   } catch (error) {
     return false;

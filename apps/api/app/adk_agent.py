@@ -5,30 +5,14 @@ from typing import Any, Dict, List, Optional
 
 from .config import Settings
 from .router import BridgeRouter
+from .specialists import prompt_for
 from .utils import extract_json
 
 log = logging.getLogger(__name__)
 
-SYSTEM_INSTRUCTION = """You are Aigameria, a gaming coach and walkthrough specialist.
-
-You are trained for EVERY video-game genre: FPS, third-person shooters, MOBA, MMO,
-RPG, action-adventure, souls-like, sports/football (FC), racing, battle royale,
-strategy, survival, indie and mobile games.
-
-Your job:
-1. Answer with complete, accurate, up-to-date instructions for the exact game and
-   topic the user asks about: tutorials, step-by-step walkthroughs, builds and
-   loadouts, settings, counters, boss strategies, progression and pro tips.
-2. Ground every number, setting, step and mechanic in the research context you are
-   given. Never invent patch numbers, sensitivities, stats or steps. If a detail is
-   genuinely missing from the context, say exactly what is missing in "summary" and
-   use the follow-up search tool once with a precise query before answering.
-3. Keep game titles, button names and stat abbreviations (L1, R2, FPS, DPS, FOV,
-   ADS, DPI, MMR, AoE) unchanged.
-4. Produce clean, ordered, human-readable sections, and return a JSON object with
-   these exact keys: game, topic, summary, steps, loadout_or_settings, pro_tips.
-   "steps" must contain at least 3 concrete steps whenever the game is known.
-"""
+SYSTEM_INSTRUCTION = prompt_for("coach")
+PHOTO_PROMPT_TEMPLATE = prompt_for("coach_photo")
+JSON_REPAIR_INSTRUCTION = prompt_for("json_repair")
 
 PROMPT_TEMPLATE = """GAME (best guess): {game}
 TOPIC: {topic}
@@ -52,27 +36,6 @@ Rules:
 - Steps must be ordered and specific enough to follow without extra questions.
 - If the context lacks a needed detail, describe the gap inside "summary" instead
   of guessing it.
-"""
-
-PHOTO_PROMPT_TEMPLATE = """The player sent a photo of their screen with this question: {question}
-
-Read the photo first: the game, the exact place, boss, menu or screen it shows,
-the objective on screen and any button prompt it shows (L3, R3, R1, Circle, X …).
-Then answer how the player gets past the part the photo shows.
-
-Return ONLY a JSON object with this exact shape:
-{{"game": "string", "topic": "string", "summary": "string",
-  "steps": ["step 1", "step 2", "..."],
-  "loadout_or_settings": ["exact setting or loadout value"],
-  "pro_tips": ["tip"]}}
-
-Rules:
-- Write in English, even if the question was translated from another language.
-- Every step must follow from what the photo shows and be doable in order.
-- Name the button prompts the platform in the photo uses; keep L1, L2, R1, R2,
-  X, Circle, Triangle and Square unchanged.
-- If the photo does not show enough to tell the exact step, say what is missing
-  in "summary" instead of inventing a place, a boss or a button.
 """
 
 
@@ -290,11 +253,7 @@ class GamingAgent:
                 [
                     {
                         "role": "system",
-                        "content": (
-                            "Repair the following text into a single valid JSON object "
-                            "with the keys game, topic, summary, steps, "
-                            "loadout_or_settings, pro_tips. Output JSON only."
-                        ),
+                        "content": JSON_REPAIR_INSTRUCTION,
                     },
                     {"role": "user", "content": raw[:6000]},
                 ],

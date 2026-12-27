@@ -34,6 +34,7 @@ from .schemas import (
     TranslateStringsResponse,
 )
 from .singleflight import SingleFlight
+from .specialists import catalog as specialist_catalog, specialist
 from .speech import genre_of, speech_plan
 from .translator import detect_language, translate_line, translate_strings
 from .hear import hear
@@ -135,10 +136,17 @@ async def root() -> Dict[str, Any]:
         "ask": "/api/v1/ask",
         "translate": "/api/v1/translate",
         "translate_strings": "/api/v1/translate/strings",
+        "specialists": "/api/v1/specialists",
         "say": "/api/v1/say",
         "health": "/health",
-        "note": "Keyless gaming coach backend; no API keys required.",
+        "note": "Keyless gaming coach backend; every AI section uses its own specialist training through the Petros API bridge, no API keys required.",
     }
+
+
+@app.get("/api/v1/specialists")
+async def specialists() -> Dict[str, Any]:
+    """Every AI section of the site and the exact training it runs with."""
+    return {"ok": True, "specialists": specialist_catalog()}
 
 
 @app.get("/health")
@@ -152,6 +160,13 @@ async def health() -> Dict[str, Any]:
         "uptime_s": int(time.time() - SERVICE_STARTED_AT),
         "redis": "ok" if redis_ok else "unavailable",
         "adk_enabled": services.settings.adk_enabled,
+        "ai": {
+            "primary_bridge": "petros-api",
+            "petros_enabled": services.settings.petros_enabled,
+            "petros_base": services.settings.petros_base,
+            "petros_model": services.settings.petros_model,
+            "specialists": len(specialist_catalog()),
+        },
         "bridges": services.router.health(),
         "inflight": services.pipeline.singleflight.inflight_count,
         "diagnostics": recent_diagnostics(5),
@@ -222,15 +237,18 @@ async def translate(req: TranslateRequest) -> TranslateResponse:
     """One Game Sub line translated into the target language, with its engine.
 
     The source is what the OCR engine read (or what the line itself detects as),
-    never assumed to be English; the line is translated by this backend's own
-    keyless chain, so no public translation site is ever called by the page.
+    never assumed to be English; the section names which specialist training the
+    line is translated with (Game Sub, hub search cards or the account panel),
+    and the Petros API bridge answers first. No public translation site is called
+    by the page.
     """
     services = _services()
     source = (req.source or detect_language(req.text) or "en").strip().lower()[:12]
     target = req.target.strip().lower()[:12]
+    section = specialist(req.section).id
     try:
         result = await asyncio.wait_for(
-            translate_line(req.text, target, services.router, source=source),
+            translate_line(req.text, target, services.router, source=source, section=section),
             timeout=services.settings.request_timeout,
         )
     except asyncio.TimeoutError as exc:
@@ -263,9 +281,10 @@ async def translate_interface(req: TranslateStringsRequest) -> TranslateStringsR
     """
     services = _services()
     target = req.target.strip().lower()[:12]
+    section = specialist(req.section, "game_sub_interface").id
     try:
         translations = await asyncio.wait_for(
-            translate_strings(req.strings, target, services.router),
+            translate_strings(req.strings, target, services.router, section=section),
             timeout=max(services.settings.request_timeout, 120.0),
         )
     except asyncio.TimeoutError as exc:

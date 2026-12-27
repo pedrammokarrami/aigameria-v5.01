@@ -37,8 +37,9 @@ client ──► Nginx /aigameria-ai/api/v1/ask
 |---|---|---|
 | LRU + Redis answer cache | `app/cache.py` | Exact + normalized keys, 24h answers / 6h shared English bundle, isolated `aigameria_adk:` namespace |
 | Request coalescing | `app/singleflight.py` | Identical simultaneous questions run upstream **once**; all waiters share the result |
-| Bridge pool | `app/router.py` | Pollinations (OpenAI-compatible), DuckDuckGo AI Chat (`x-vqd-4`), Pollinations text GET, optional local OpenAI-compatible endpoints; UA/session rotation, timeouts, circuit breakers, instant failover |
-| Language core | `app/translator.py` | Detect `fa/en/ar/es/fr/de/ru/tr/pt/it/zh/ja/ko/hi/…`; normalize to English for search + cache; translate the answer back through a keyless chain — self-hosted **LibreTranslate** (Compose) → `translate.googleapis.com/translate_a/single` → SimplyTranslate → Argos → Lingva → short Pollinations → deep-translator → bridge — with `L1 R2 FPS DPS FOV ADS DPI` masked so they survive |
+| Bridge pool | `app/router.py` | **Aigameria Petros API** (`https://aipetros.xyz/v1`, `petros-auto`, keyless, first on every system) → Pollinations (OpenAI-compatible), DuckDuckGo AI Chat (`x-vqd-4`), Pollinations text GET, optional local OpenAI-compatible endpoints; UA/session rotation, timeouts, circuit breakers, instant failover |
+| AI specialists | `app/specialists.py` | The written training of every AI section: coach, photo coach, JSON repair, search query, Game Sub subtitles, Game Sub interface, hub search cards, account subtitle panel, answer localization. Served at `GET /api/v1/specialists` and used by every AI route |
+| Language core | `app/translator.py` | Detect `fa/en/ar/es/fr/de/ru/tr/pt/it/zh/ja/ko/hi/…`; normalize to English for search + cache; translate with the Petros bridge specialist first, then the keyless chain — self-hosted **LibreTranslate** (Compose) → `translate.googleapis.com/translate_a/single` → SimplyTranslate → Argos → Lingva → short Pollinations → deep-translator → bridge — with `L1 R2 FPS DPS FOV ADS DPI` masked so they survive |
 | DeepSearch | `app/deep_search.py` | Multi-angle query expansion incl. `site:reddit.com` gaming-subreddit queries, keyless search (DDGS with DuckDuckGo HTML fallback), page fetch + extraction (Reddit rewritten to `old.reddit.com`), line scoring for concrete steps/numbers, dedupe, context cap, verified `sources` |
 | ADK agent | `app/adk_agent.py` | `LlmAgent` + `Runner` with the Aigameria Gaming Coach persona, `follow_up_search` tool, JSON contract, router fallback if ADK is unavailable |
 
@@ -46,8 +47,13 @@ client ──► Nginx /aigameria-ai/api/v1/ask
 
 | Method | Path (public) | Path (container) | Purpose |
 |---|---|---|---|
-| GET | `/aigameria-ai/health` | `/health` | Health + redis + bridge circuit state |
+| GET | `/aigameria-ai/health` | `/health` | Health + Redis + `ai` bridge info + bridge circuit state |
 | POST | `/aigameria-ai/api/v1/ask` | `/api/v1/ask` | Gaming coach answer |
+| POST | `/aigameria-ai/api/v1/translate` | `/api/v1/translate` | Game Sub / hub / account line translation (optional `section`) |
+| POST | `/aigameria-ai/api/v1/translate/strings` | `/api/v1/translate/strings` | Game Sub interface words |
+| GET | `/aigameria-ai/api/v1/specialists` | `/api/v1/specialists` | Every AI section and its specialist training |
+| POST | `/aigameria-ai/api/v1/say` | `/api/v1/say` | Coach voice audio |
+| POST | `/aigameria-ai/api/v1/voice` | `/api/v1/voice` | Voice note transcription |
 | POST | internal only | `/v1/chat/completions` | OpenAI-compatible layer for the ADK model |
 | GET | internal only | `/v1/models` | Model list for the ADK layer |
 | GET | internal only | `/docs` | OpenAPI docs |
@@ -170,7 +176,13 @@ Copy `.env.example` → `.env` and edit. Key values:
 
 - `AIGAMERIA_REDIS_URL` — `redis://aigameria-adk-redis:6379/3` inside Compose.
 - `AIGAMERIA_REDIS_PREFIX` — `aigameria_adk:` (never collides with other services).
-- `AIGAMERIA_LOCAL_OPENAI_BASE` — optional free OpenAI-compatible endpoints, comma separated; tried **before** the keyless public bridges.
+- `AIGAMERIA_PETROS_ENABLED` / `AIGAMERIA_PETROS_BASE` /
+  `AIGAMERIA_PETROS_MODEL` / `AIGAMERIA_PETROS_API_KEY` — the Aigameria Petros
+  API bridge, first on every system (`https://aipetros.xyz/v1`, `petros-auto`,
+  keyless by default). It works from Linux, macOS, Windows, a container or a VPS
+  over HTTPS; see [`../../docs/AI-SECTIONS.md`](../../docs/AI-SECTIONS.md) for
+  every AI section, its specialist training and its route.
+- `AIGAMERIA_LOCAL_OPENAI_BASE` — optional free OpenAI-compatible endpoints, comma separated; tried after the Petros bridge and before the keyless public bridges.
 - `AIGAMERIA_AIFREE_BASE` — the first bridge: AIFreeForever
   (`https://aifreeforever.com`), **no key and no sign-up**. Its model list is
   read live (`GET /api/chat-models`, cached for `AIGAMERIA_MODEL_CATALOG_TTL`)

@@ -78,6 +78,27 @@ def main() -> int:
             body.get("status") == "ok" and body.get("redis") in {"ok", "unavailable"},
             f"body={body}",
         )
+        check(
+            "health reports the Petros API bridge first",
+            (body.get("ai") or {}).get("primary_bridge") == "petros-api"
+            and any(
+                str(bridge.get("name")) == "petros-api"
+                for bridge in (body.get("bridges") or [])
+                if isinstance(bridge, dict)
+            ),
+            f"ai={body.get('ai')} bridges={body.get('bridges')}",
+        )
+        try:
+            spec_status, spec_body, _ = http_json(args.base, "/api/v1/specialists", timeout=15)
+            check(
+                "every AI section has specialist training",
+                spec_status == 200
+                and isinstance(spec_body.get("specialists"), list)
+                and len(spec_body["specialists"]) >= 8,
+                f"status={spec_status}",
+            )
+        except Exception as exc:  # noqa: BLE001
+            check("every AI section has specialist training", False, str(exc))
     except Exception as exc:  # noqa: BLE001
         check("health 200", False, str(exc))
 

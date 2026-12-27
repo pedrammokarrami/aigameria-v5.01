@@ -25,6 +25,8 @@ repository. It runs the architecture order for this repository as a mission
 `/opt/aigameria-v5`, keeps it in git at `main`, and reads the published
 coach back.
 
+Every AI part of the site (coach, photo answer, subtitles, interface words, hub search cards, account panel, answer localization and voice) runs on this repository's backend with its own specialist training and reaches the keyless Petros API first. The list and the training of each section are in `docs/AI-SECTIONS.md` and at `GET /aigameria-ai/api/v1/specialists`.
+
 ## Run each app on its own
 
 The page needs no build step: serve `apps/web` as it is and open `index.html`

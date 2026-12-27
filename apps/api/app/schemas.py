@@ -74,6 +74,9 @@ class TranslateRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=2000)
     target: str = Field(..., min_length=2, max_length=12)
     source: Optional[str] = Field(default=None, max_length=12)
+    # The site section that asked, which picks that section's specialist
+    # training: game_sub, hub_search, account_sub or another registered part.
+    section: Optional[str] = Field(default=None, max_length=40)
 
 
 class TranslateResponse(BaseModel):
@@ -90,6 +93,7 @@ class TranslateStringsRequest(BaseModel):
     strings: List[str] = Field(..., min_length=1, max_length=400)
     target: str = Field(..., min_length=2, max_length=12)
     source: Optional[str] = Field(default=None, max_length=12)
+    section: Optional[str] = Field(default=None, max_length=40)
 
 
 class TranslateStringsResponse(BaseModel):

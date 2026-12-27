@@ -92,6 +92,21 @@ class Settings(BaseSettings):
     local_openai_key: str = ""
 
     # ------------------------------------------------------------------
+    # Aigameria Petros API: the first AI bridge for every AI part of the site.
+    #
+    # The Petros gateway (https://aipetros.xyz/v1) is an open, keyless
+    # OpenAI-compatible API that works from any machine (Linux, macOS, Windows,
+    # containers) over HTTPS, so the same server build reaches it everywhere.
+    # It is keyless by default; AIGAMERIA_PETROS_API_KEY stays empty unless the
+    # owner puts one in the server environment.
+    # ------------------------------------------------------------------
+    petros_enabled: bool = True
+    petros_base: str = "https://aipetros.xyz/v1"
+    petros_model: str = "petros-auto"
+    petros_api_key: str = ""
+    petros_timeout: float = 60.0
+
+    # ------------------------------------------------------------------
     # Google ADK gaming agent.
     #
     # OFF by default: the ADK + LiteLlm stack is memory-heavy and its model

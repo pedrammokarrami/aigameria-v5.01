@@ -150,7 +150,15 @@
 
   /* The language the search was typed in, so the cards come back in it too. */
   var TRANSLATE = '/translate/translate_a/single?client=gtx&dt=t';
+  var AI_TRANSLATE = '/aigameria-ai/api/v1/translate';
   var CHUNK = 800;
+
+  function backendCode(code) {
+    var value = String(code || '').toLowerCase();
+    if (value === 'zh-cn' || value === 'zh-tw') return 'zh';
+    if (value === 'iw') return 'he';
+    return value;
+  }
 
   function languageOf(value) {
     var text = String(value || '');
@@ -214,33 +222,63 @@
     }
   }
 
-  function translate(text, from, to) {
-    var key = stamp(text, to);
-    var stored = kept(key);
-    if (stored) return Promise.resolve(stored);
+  function viaBackend(text, from, to, signal) {
+    var payload = { text: text, target: backendCode(to), section: 'hub_search' };
+    if (from && from !== 'auto') payload.source = backendCode(from);
+    return fetch(AI_TRANSLATE, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal: signal
+    })
+      .then(function (answer) {
+        if (!answer.ok) throw new Error('the Aigameria backend answered ' + answer.status);
+        return answer.json();
+      })
+      .then(function (body) {
+        var words = String((body && body.text) || '').trim();
+        if (!words) throw new Error('the Aigameria backend sent no translation');
+        return words;
+      });
+  }
+
+  function viaPublic(text, from, to, signal) {
     var url =
       TRANSLATE +
       '&sl=' + encodeURIComponent(from) +
       '&tl=' + encodeURIComponent(to) +
       '&q=' + encodeURIComponent(text);
-    // A translator that never answers must not hold the cards back: the sheet
-    // shows them as they came instead.
-    var controller = new AbortController();
-    var timer = setTimeout(function () {
-      controller.abort();
-    }, 12000);
-    return fetch(url, { signal: controller.signal })
+    return fetch(url, { signal: signal })
       .then(function (answer) {
         if (!answer.ok) throw new Error('the translator answered ' + answer.status);
         return answer.json();
       })
       .then(function (body) {
-        var words = ((body && body[0]) || [])
+        return ((body && body[0]) || [])
           .map(function (part) {
             return (part && part[0]) || '';
           })
           .join('')
           .trim();
+      });
+  }
+
+  function translate(text, from, to) {
+    var key = stamp(text, to);
+    var stored = kept(key);
+    if (stored) return Promise.resolve(stored);
+    // A translator that never answers must not hold the cards back: the sheet
+    // shows them as they came instead. The Aigameria backend is asked first;
+    // the old public endpoint is only a fallback if it cannot answer.
+    var controller = new AbortController();
+    var timer = setTimeout(function () {
+      controller.abort();
+    }, 12000);
+    return viaBackend(text, from, to, controller.signal)
+      .catch(function () {
+        return viaPublic(text, from, to, controller.signal);
+      })
+      .then(function (words) {
         /* What the translator answered is kept here, so the next search reads
            it from the device instead of asking again. */
         if (words) keep(key, words);

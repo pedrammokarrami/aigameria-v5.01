@@ -11,6 +11,7 @@ puts a failing one on a cooldown (`AIGAMERIA_BRIDGE_FAILURE_THRESHOLD`,
 
 | Bridge | Kind | Model asked for | What it actually serves |
 |---|---|---|---|
+| `petros-api` | `openai_chat` | `AIGAMERIA_PETROS_MODEL` (`petros-auto`) | the Aigameria Petros API (`https://aipetros.xyz/v1`), open and keyless, first on every system; its own pool tries keyless Kilo Gateway free models first, then Pollinations, AI Horde and freecode.sh |
 | `local-openai-1..n` | `openai_chat` | `AIGAMERIA_LOCAL_OPENAI_MODEL` | whatever free OpenAI-compatible endpoint you point it at |
 | `aifreeforever` | `aifree_chat` | the live catalog, best first (GPT-6.3 Astra) | AIFreeForever's own chat, no key and no sign-up, reads a photo too |
 | `pollinations-gateway` | `openai_chat` | the live catalog, best first (GPT-6.3 Astra) | every model of the gateway, with a key (`AIGAMERIA_POLLINATIONS_TOKEN`) |
@@ -18,6 +19,12 @@ puts a failing one on a cooldown (`AIGAMERIA_BRIDGE_FAILURE_THRESHOLD`,
 | `pollinations-text-post` | `text_post` | same | same, JSON body instead of a long URL |
 | `duckduckgo-ai-chat` | `ddg_chat` | `AIGAMERIA_DDG_MODEL` | DuckDuckGo's own chat models |
 | `pollinations-text` | `text_get` | same | same, via the short path-based GET |
+
+The Petros bridge is the first bridge for every AI-part request of the site: the
+coach, the Game Sub translator, hub cards and the account panel all reach it
+through the same backend. The other bridges stay as fallback if it is disabled
+or cooling down. Each AI section's training (specialist prompt) is listed in
+`docs/AI-SECTIONS.md` and exposed at `GET /api/v1/specialists`.
 
 ### The model is checked, never assumed
 
