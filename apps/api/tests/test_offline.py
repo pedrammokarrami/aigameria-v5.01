@@ -499,3 +499,180 @@ def test_the_specialists_route_is_registered() -> None:
 
     paths = {getattr(route, "path", "") for route in app.routes}
     assert "/api/v1/specialists" in paths
+
+
+# --- the coach's answer quality: photos, language, sources and freshness -----
+
+
+import base64
+from datetime import datetime, timezone
+
+from app.adk_agent import PROMPT_TEMPLATE, photo_answer_unreadable
+from app.deep_search import unwrap_redirect_url
+from app.pipeline import AigameriaPipeline
+
+
+class PromptCaptureRouter:
+    prefers_llm = True
+
+    def __init__(self, answer):
+        self.answer = answer
+        self.calls = []
+
+    async def chat(self, messages, **kwargs):
+        self.calls.append(messages)
+        return self.answer
+
+
+def bing_link(target: str) -> str:
+    token = base64.urlsafe_b64encode(target.encode("utf-8")).decode("ascii").rstrip("=")
+    return "https://www.bing.com/ck/a?!&pp=&p=1234&u=a1" + token + "&ntb=1"
+
+
+def test_a_bing_redirect_is_unwrapped_to_the_real_source() -> None:
+    real = "https://eldenring.wiki.fextralife.com/Malenia_Blade_of_Miquella"
+    assert unwrap_redirect_url(bing_link(real)) == real
+    plain = "https://www.polygon.com/elden-ring-guide"
+    assert unwrap_redirect_url(plain) == plain
+    assert unwrap_redirect_url("") == ""
+    assert unwrap_redirect_url("not a url") == ""
+
+
+def test_game_names_are_read_in_persian_and_arabic() -> None:
+    assert guess_game("بهترین بیلد و لوداوت برای باس مالنیا در الدن رینگ چیه؟") == "Elden Ring"
+    assert guess_game("بهترین تنظیمات فالورانت چیه؟") == "Valorant"
+    assert guess_game("بهترین کانتر استرایک ۲") == "Counter-Strike 2"
+    assert guess_game("كيف أهزم مالينيا في إلدن رينغ؟") == "Elden Ring"
+    assert guess_game("بهترین تنظیمات بازی") == ""
+
+
+def test_the_game_title_is_masked_so_a_translator_cannot_rename_it() -> None:
+    text = "What is the best build for Elden Ring against Malenia?"
+    masked, mapping = mask_terms(text, extra=["Elden Ring"])
+    assert "Elden Ring" not in masked
+    assert unmask_terms(masked, mapping) == text
+
+
+def test_the_normalizer_is_told_which_game_the_question_is_about() -> None:
+    router = PromptCaptureRouter("What is the best build for Elden Ring against Malenia?")
+    result = asyncio.run(
+        translator.normalize_question(
+            "بهترین بیلد برای مالنیا در الدن رینگ چیه؟",
+            "fa",
+            router,
+            game="Elden Ring",
+        )
+    )
+    assert "Elden Ring" in result
+    prompt = router.calls[0][1]["content"]
+    assert "The game is: Elden Ring" in prompt
+
+
+def test_the_prompt_carries_today_and_a_numbered_source_list() -> None:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    rendered = PROMPT_TEMPLATE.format(
+        today=today,
+        game="Elden Ring",
+        topic="boss guide",
+        question="how do I beat Malenia?",
+        context="context",
+        sources="[1] Elden Ring Wiki: https://eldenring.wiki.fextralife.com/Malenia",
+    )
+    assert f"TODAY'S DATE (UTC): {today}" in rendered
+    assert "used_sources" in rendered
+    assert "[1] Elden Ring Wiki" in rendered
+
+
+def test_an_answer_that_never_saw_the_photo_is_treated_as_a_failure() -> None:
+    blind = {
+        "game": "unknown",
+        "summary": "The user cannot see the photo mentioned and asks for the image to be uploaded.",
+        "steps": ["Upload the image.", "Include the game title."],
+        "pro_tips": [],
+    }
+    assert photo_answer_unreadable(blind) is True
+    real = {
+        "game": "Elden Ring",
+        "summary": "Malenia, Blade of Miquella is shown at the bottom of the Haligtree.",
+        "steps": ["Dodge her Waterfowl Dance by rolling to the side.", "Use a bleed weapon."],
+        "pro_tips": ["Keep at least 40 Vigor."],
+    }
+    assert photo_answer_unreadable(real) is False
+    assert photo_answer_unreadable({}) is True
+
+
+def test_the_photo_prompt_asks_for_the_game_name_shown_in_the_picture() -> None:
+    prompt = PHOTO_PROMPT_TEMPLATE.format(question="چطور این باس را شکست بدهم؟")
+    lowered = prompt.lower()
+    assert "photo" in lowered
+    assert "never name a different game" in lowered
+
+
+def test_sources_the_coach_used_are_kept_and_a_bing_link_is_unwrapped() -> None:
+    sources = [
+        {
+            "title": "Shingles - Symptoms and causes - Mayo Clinic",
+            "url": bing_link("https://www.mayoclinic.org/diseases-conditions/shingles"),
+        },
+        {
+            "title": "Malenia location, weakness, and how to beat in Elden Ring",
+            "url": "https://www.polygon.com/elden-ring-guide-walkthrough/malenia",
+        },
+    ]
+    chosen = AigameriaPipeline._select_sources(sources, "Elden Ring", "boss guide", used=[2])
+    assert len(chosen) == 1
+    assert chosen[0]["url"].startswith("https://www.polygon.com")
+    automatic = AigameriaPipeline._select_sources(sources, "Elden Ring", "boss guide")
+    assert [item["url"] for item in automatic] == [
+        "https://www.polygon.com/elden-ring-guide-walkthrough/malenia"
+    ]
+
+
+def test_the_fallback_answer_is_built_from_the_research_not_a_placeholder() -> None:
+    pipeline = AigameriaPipeline(Settings(), None, None, None, None, None)  # type: ignore[arg-type]
+    structured = pipeline._fallback_structured(
+        "Elden Ring",
+        "boss guide",
+        "",
+        [
+            "Use a bleed weapon such as Bloodhound's Fang and stay on her left side.",
+            "Dodge the Waterfowl Dance by rolling to the side on her second sweep at level 40 Vigor.",
+        ],
+    )
+    assert len(structured["steps"]) == 2
+    assert "verified step-by-step sequence" not in " ".join(structured["steps"])
+    assert "Elden Ring" in structured["summary"]
+
+
+def test_an_unreadable_photo_is_reported_honestly_without_a_guessed_game() -> None:
+    structured = AigameriaPipeline._photo_unreadable_structured("")
+    assert structured["game"] == ""
+    assert len(structured["steps"]) >= 3
+    assert "photo" in structured["summary"].lower()
+
+
+def test_the_newest_question_searches_with_the_current_year() -> None:
+    year = str(datetime.now(timezone.utc).year)
+    queries = DeepSearch(Settings(), None).build_queries(  # type: ignore[arg-type]
+        "Valorant",
+        "patch notes and meta",
+        "latest patch notes and meta changes in Valorant",
+    )
+    assert queries
+    assert len(queries) <= 3
+    assert any(year in query and ("patch" in query or "meta" in query) for query in queries)
+
+
+def test_a_photo_is_routed_only_to_the_bridges_that_really_read_one() -> None:
+    settings = Settings(
+        petros_enabled=True,
+        petros_base="https://aipetros.xyz/v1",
+        local_openai_base="http://127.0.0.1:18900/v1",
+        aifree_enabled=False,
+        pollinations_token="",
+    )
+    router = BridgeRouter(settings, None)  # type: ignore[arg-type]
+    petros = next(bridge for bridge in router.bridges if bridge.name == "petros-api")
+    local = next(bridge for bridge in router.bridges if bridge.name == "local-openai-1")
+    assert petros.vision is False
+    assert local.vision is True
