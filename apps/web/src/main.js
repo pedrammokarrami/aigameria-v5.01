@@ -33,16 +33,14 @@ const lensBackdrop = document.getElementById('lensBackdrop');
 const lensClose = document.getElementById('lensClose');
 const lensGameInput = document.getElementById('lensGame');
 const lensTabs = Array.from(document.querySelectorAll('.lens-tab'));
-const lensLangs = Array.from(document.querySelectorAll('.lens-lang'));
 
 // ---------------------------------------------------------------- the rooms
 // One core, two rooms. Ask is the glass core and the open conversation; Coach
-// is the same core cut into crystal, with the game and the answer language of
-// the coaching room. Both addresses (/ai/ and /coach/) open this one page.
+// is the same core cut into crystal, with the game of the coaching room. Both
+// addresses (/ai/ and /coach/) open this one page.
 
 const LENS_KEY = 'aigameria.core.lens';
 const GAME_KEY = 'aigameria.core.game';
-const LANG_KEY = 'aigameria.core.lang';
 
 function storedValue(key) {
   try {
@@ -73,17 +71,9 @@ function addressGame() {
   return String(params.get('name') || params.get('game') || '').trim().slice(0, 80);
 }
 
-function addressLanguage() {
-  const params = new URLSearchParams(location.search);
-  const asked = String(params.get('language') || '').trim().toLowerCase().slice(0, 2);
-  if (asked === 'en' || asked === 'fa') return asked;
-  return storedValue(LANG_KEY) === 'en' ? 'en' : 'fa';
-}
-
 const lens = {
   current: addressLens(),
   game: addressGame() || storedValue(GAME_KEY).slice(0, 80),
-  language: addressLanguage(),
 };
 
 const state = new AIAnimationState();
@@ -377,7 +367,6 @@ function buildCoachIntro(item) {
   const head = el('div', 'coach-card-head');
   head.appendChild(el('span', 'coach-card-kicker', 'AI Game Coaching Academy'));
   head.appendChild(el('span', 'coach-pill', lens.game ? lens.game : 'No game set'));
-  head.appendChild(el('span', 'coach-pill', languageName(lens.language)));
   card.appendChild(head);
   card.appendChild(el('h3', 'coach-title', 'What are we working on?'));
   card.appendChild(
@@ -415,7 +404,7 @@ function buildCoachPlan(item) {
   const head = el('div', 'coach-card-head');
   head.appendChild(el('span', 'coach-card-kicker', 'AI Game Coaching Academy'));
   head.appendChild(el('span', 'coach-pill', String(s.game || lens.game || 'General coaching')));
-  head.appendChild(el('span', 'coach-pill', languageName(item.language || lens.language)));
+  if (item.language) head.appendChild(el('span', 'coach-pill', languageName(item.language)));
   card.appendChild(head);
 
   const title = String(s.topic || '').trim() || 'Coach plan';
@@ -590,7 +579,7 @@ function addCoachAnswer(response, room) {
     role: 'assistant',
     text: String(response.text || ''),
     structured: structured || {},
-    language: response.language || lens.language,
+    language: response.language || '',
     steps,
     done: steps.map(() => false),
   };
@@ -702,15 +691,10 @@ function sendMessage() {
   addTurnFor(room, 'user', said);
   clearAttachments();
   requestLens = room;
-  // The coach room tells the backend which game it is coaching and the answer
-  // language chosen in the shelf; Ask sends only the question, as before.
-  const context =
-    room === 'coach'
-      ? {
-          game: lens.game || undefined,
-          language: lens.language || undefined,
-        }
-      : null;
+  // The coach room tells the backend which game it is coaching; the answer
+  // comes in the language the question was written in. Ask sends only the
+  // question, as before.
+  const context = room === 'coach' ? { game: lens.game || undefined } : null;
   chat.send({ text, attachments: sent, context });
 }
 
@@ -1178,7 +1162,6 @@ function lensUrl() {
     params.set('game', lens.game);
     params.set('name', lens.game);
   }
-  if (lens.language) params.set('language', lens.language);
   return `${base}?${params.toString()}`;
 }
 
@@ -1186,7 +1169,7 @@ function pushLensUrl() {
   try {
     const url = lensUrl();
     const now = location.pathname + location.search;
-    if (now !== url) history.pushState({ lens: lens.current, game: lens.game, language: lens.language }, '', url);
+    if (now !== url) history.pushState({ lens: lens.current, game: lens.game }, '', url);
   } catch {
     /* an address that refuses history still keeps the room on the page */
   }
@@ -1199,9 +1182,6 @@ function syncLensUI() {
   textEl.placeholder = lens.current === 'coach' ? 'Talk to your coach…' : 'Message Aigameria…';
   lensTabs.forEach((button) => {
     button.setAttribute('aria-pressed', button.dataset.lens === lens.current ? 'true' : 'false');
-  });
-  lensLangs.forEach((button) => {
-    button.setAttribute('aria-pressed', button.dataset.lang === lens.language ? 'true' : 'false');
   });
   if (lensGameInput && lensGameInput.value !== lens.game) lensGameInput.value = lens.game;
   scene?.setLens(lens.current);
@@ -1217,7 +1197,7 @@ function syncLensUI() {
   scene?.setUiTop(fitTop());
 }
 
-function setLens(next, { push = false, game, language } = {}) {
+function setLens(next, { push = false, game } = {}) {
   const target = next === 'coach' ? 'coach' : 'ask';
   let touched = false;
   if (typeof game === 'string') {
@@ -1225,13 +1205,6 @@ function setLens(next, { push = false, game, language } = {}) {
     if (clean !== lens.game) {
       lens.game = clean;
       rememberValue(GAME_KEY, clean);
-      touched = true;
-    }
-  }
-  if (language === 'en' || language === 'fa') {
-    if (language !== lens.language) {
-      lens.language = language;
-      rememberValue(LANG_KEY, language);
       touched = true;
     }
   }
@@ -1290,11 +1263,6 @@ lensTabs.forEach((button) => {
     if (picked === 'ask') closeLensShelf();
   });
 });
-lensLangs.forEach((button) => {
-  button.addEventListener('click', () => {
-    setLens(lens.current, { language: button.dataset.lang, push: lens.current === 'coach' });
-  });
-});
 lensGameInput?.addEventListener('input', () => {
   const value = lensGameInput.value.trim().slice(0, 80);
   lens.game = value;
@@ -1320,11 +1288,9 @@ document.addEventListener('keydown', (event) => {
 window.addEventListener('popstate', () => {
   const nextLens = addressLens();
   const nextGame = addressGame();
-  const nextLanguage = addressLanguage();
   setLens(nextLens, {
     push: false,
     game: nextLens === 'coach' ? nextGame || lens.game : lens.game,
-    language: nextLanguage,
   });
 });
 
@@ -1344,7 +1310,7 @@ window.Aigameria = {
     chat.send({
       text: said,
       attachments: [],
-      context: room === 'coach' ? { game: lens.game || undefined, language: lens.language } : null,
+      context: room === 'coach' ? { game: lens.game || undefined } : null,
     });
   },
   presentMedia: (media) => morph?.presentMedia(media) ?? Promise.resolve(false),
