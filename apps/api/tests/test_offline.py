@@ -553,7 +553,12 @@ def test_the_game_title_is_masked_so_a_translator_cannot_rename_it() -> None:
     assert unmask_terms(masked, mapping) == text
 
 
-def test_the_normalizer_is_told_which_game_the_question_is_about() -> None:
+def test_the_normalizer_is_told_which_game_the_question_is_about(monkeypatch) -> None:
+    def no_keyless(*args, **kwargs):
+        raise RuntimeError("no keyless translator in this test")
+
+    monkeypatch.setattr(translator, "_keyless_translate_sync", no_keyless)
+    monkeypatch.setattr(translator, "_has_translators", lambda: False)
     router = PromptCaptureRouter("What is the best build for Elden Ring against Malenia?")
     result = asyncio.run(
         translator.normalize_question(
@@ -566,6 +571,31 @@ def test_the_normalizer_is_told_which_game_the_question_is_about() -> None:
     assert "Elden Ring" in result
     prompt = router.calls[0][1]["content"]
     assert "The game is: Elden Ring" in prompt
+
+
+def test_the_keyless_translator_normalizes_the_question_before_the_model(monkeypatch) -> None:
+    seen = []
+
+    def translate(text, target, source):
+        seen.append((text, target, source))
+        return "What is the best build and guide to defeat Malenia in Elden Ring?"
+
+    class NeverRouter(PromptCaptureRouter):
+        async def chat(self, messages, **kwargs):
+            raise AssertionError("the model must not be asked when the translator answered")
+
+    monkeypatch.setattr(translator, "_keyless_translate_sync", translate)
+    result = asyncio.run(
+        translator.normalize_question(
+            "بهترین بیلد و راهنمای شکست دادن مالنیا در الدن رینگ چیه؟",
+            "fa",
+            NeverRouter(""),
+            game="Elden Ring",
+        )
+    )
+    assert "Malenia" in result and "Elden Ring" in result
+    # The game title was masked before the translator saw the question.
+    assert "[[K" in seen[0][0]
 
 
 def test_the_prompt_carries_today_and_a_numbered_source_list() -> None:
