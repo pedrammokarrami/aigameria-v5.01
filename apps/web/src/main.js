@@ -26,6 +26,65 @@ const sendBtn = document.getElementById('send');
 const lightbox = document.getElementById('lightbox');
 const lightboxInner = document.getElementById('lightboxInner');
 const lightboxClose = document.getElementById('lightboxClose');
+const lensBadge = document.getElementById('lensBadge');
+const lensBadgeLabel = document.getElementById('lensBadgeLabel');
+const lensShelf = document.getElementById('lensShelf');
+const lensBackdrop = document.getElementById('lensBackdrop');
+const lensClose = document.getElementById('lensClose');
+const lensGameInput = document.getElementById('lensGame');
+const lensTabs = Array.from(document.querySelectorAll('.lens-tab'));
+const lensLangs = Array.from(document.querySelectorAll('.lens-lang'));
+
+// ---------------------------------------------------------------- the rooms
+// One core, two rooms. Ask is the glass core and the open conversation; Coach
+// is the same core cut into crystal, with the game and the answer language of
+// the coaching room. Both addresses (/ai/ and /coach/) open this one page.
+
+const LENS_KEY = 'aigameria.core.lens';
+const GAME_KEY = 'aigameria.core.game';
+const LANG_KEY = 'aigameria.core.lang';
+
+function storedValue(key) {
+  try {
+    return localStorage.getItem(key) || '';
+  } catch {
+    return '';
+  }
+}
+
+function rememberValue(key, value) {
+  try {
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
+  } catch {
+    /* a private page keeps the room for this visit only */
+  }
+}
+
+function addressLens() {
+  if (/\/coach\/?$/i.test(location.pathname)) return 'coach';
+  const params = new URLSearchParams(location.search);
+  const named = String(params.get('lens') || '').toLowerCase();
+  return named === 'coach' ? 'coach' : 'ask';
+}
+
+function addressGame() {
+  const params = new URLSearchParams(location.search);
+  return String(params.get('name') || params.get('game') || '').trim().slice(0, 80);
+}
+
+function addressLanguage() {
+  const params = new URLSearchParams(location.search);
+  const asked = String(params.get('language') || '').trim().toLowerCase().slice(0, 2);
+  if (asked === 'en' || asked === 'fa') return asked;
+  return storedValue(LANG_KEY) === 'en' ? 'en' : 'fa';
+}
+
+const lens = {
+  current: addressLens(),
+  game: addressGame() || storedValue(GAME_KEY).slice(0, 80),
+  language: addressLanguage(),
+};
 
 const state = new AIAnimationState();
 // The chat talks to the Aigameria backend's bot (POST /api/v1/ask) unless the
@@ -69,7 +128,7 @@ function boot() {
       particles: scene.particles,
       onChange: (label) => {
         if (label) statusText.textContent = label;
-        else statusText.textContent = state.label;
+        else syncStatus();
       },
     });
 
@@ -86,8 +145,11 @@ function boot() {
     scene.onFrame = (dt) => {
       morph.setMicLevel(mic ? readMic() : 0);
       morph.update(dt, { speechLevel: 0 });
-      // The marks are only a thing the idle core does.
-      if (morph.mode !== 'core' || mic || state.current === AIState.THINKING) logoCycle.hold();
+      const working = state.current === AIState.THINKING || state.current === AIState.PROCESSING;
+      scene.setEngineSpin(working);
+      // The marks are only a thing the idle ask core does; the coach's crystal
+      // is never turned into a logo.
+      if (morph.mode !== 'core' || mic || working || lens.current === 'coach') logoCycle.hold();
       logoCycle.update(dt);
       if (++uiFrame % 20 === 0) scene.setUiTop(fitTop());
       if (++hudFrame % 2 === 0) hud.sync(mediaFrame.getScreenRect(), mediaFrame.describe());
@@ -249,7 +311,12 @@ function markdownHtml(source) {
   return blocks.join('');
 }
 
-let writingEl = null;
+// Each room keeps its own conversation on the page: switching the room never
+// mixes one conversation into the other, and the text itself is never put in
+// the address.
+const conversations = { ask: [], coach: [] };
+const writing = { ask: false, coach: false };
+let requestLens = null;
 
 function nearEnd() {
   return threadEl.scrollHeight - threadEl.scrollTop - threadEl.clientHeight < 90;
@@ -260,79 +327,335 @@ function scrollToEnd(force = false) {
   threadEl.scrollTop = threadEl.scrollHeight;
 }
 
-// A turn is added at the end of the conversation, which stays where the reader
-// left it: the newest one is kept in reach unless they scrolled up to read.
-function addTurn(role, text, { note = false } = {}) {
-  hideWriting();
+function buildWriting() {
+  const turn = document.createElement('div');
+  turn.className = 'turn assistant is-writing';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  for (let i = 0; i < 3; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    bubble.appendChild(dot);
+  }
+  turn.appendChild(bubble);
+  return turn;
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function languageName(code) {
+  return String(code || '').toLowerCase().startsWith('en') ? 'English' : 'فارسی';
+}
+
+function latestCoachPlan() {
+  const list = conversations.coach;
+  for (let i = list.length - 1; i >= 0; i -= 1) {
+    if (list[i].kind === 'coach-plan') return list[i];
+  }
+  return null;
+}
+
+function updateCoachProgress() {
+  const plan = latestCoachPlan();
+  if (!plan) {
+    scene?.setCoachPlan(0, 0);
+    return;
+  }
+  const total = plan.steps.length;
+  const done = plan.done.filter(Boolean).length;
+  scene?.setCoachPlan(total, done);
+}
+
+function buildCoachIntro(item) {
+  const turn = el('div', 'turn assistant coach-card');
+  const card = el('div', 'coach-card-body');
+  const head = el('div', 'coach-card-head');
+  head.appendChild(el('span', 'coach-card-kicker', 'AI Game Coaching Academy'));
+  head.appendChild(el('span', 'coach-pill', lens.game ? lens.game : 'No game set'));
+  head.appendChild(el('span', 'coach-pill', languageName(lens.language)));
+  card.appendChild(head);
+  card.appendChild(el('h3', 'coach-title', 'What are we working on?'));
+  card.appendChild(
+    el(
+      'p',
+      'coach-summary',
+      'Name your game in the room badge above, or just ask. Your coach finds the exact steps, settings and tips for it, in your language, and turns them into a plan you can tick off here.',
+    ),
+  );
+  const chips = el('div', 'coach-chips');
+  const prompts = item.prompts || [
+    'Best settings for this game',
+    'A starter plan to improve my play',
+    'Latest patch notes and what changed',
+  ];
+  prompts.forEach((prompt) => {
+    const chip = el('button', 'coach-chip', prompt);
+    chip.type = 'button';
+    chip.addEventListener('click', () => {
+      textEl.value = prompt;
+      updateSend();
+      sendMessage();
+    });
+    chips.appendChild(chip);
+  });
+  card.appendChild(chips);
+  turn.appendChild(card);
+  return turn;
+}
+
+function buildCoachPlan(item) {
+  const turn = el('div', 'turn assistant coach-card');
+  const card = el('div', 'coach-card-body');
+  const s = item.structured || {};
+  const head = el('div', 'coach-card-head');
+  head.appendChild(el('span', 'coach-card-kicker', 'AI Game Coaching Academy'));
+  head.appendChild(el('span', 'coach-pill', String(s.game || lens.game || 'General coaching')));
+  head.appendChild(el('span', 'coach-pill', languageName(item.language || lens.language)));
+  card.appendChild(head);
+
+  const title = String(s.topic || '').trim() || 'Coach plan';
+  card.appendChild(el('h3', 'coach-title', title));
+
+  if (s.summary) {
+    const summary = el('p', 'coach-summary');
+    summary.innerHTML = markdownHtml(String(s.summary));
+    card.appendChild(summary);
+  } else if (item.text && !item.steps.length) {
+    const body = el('div', 'coach-summary');
+    body.innerHTML = markdownHtml(item.text);
+    card.appendChild(body);
+  }
+
+  if (item.steps.length) {
+    const label = el('p', 'coach-section-label', '');
+    const paintLabel = () => {
+      const done = item.done.filter(Boolean).length;
+      label.textContent = `Steps · ${done} of ${item.steps.length} done`;
+    };
+    paintLabel();
+    card.appendChild(label);
+    const list = el('ol', 'coach-steps');
+    item.steps.forEach((step, index) => {
+      const button = el('button', 'coach-step');
+      button.type = 'button';
+      button.dataset.done = item.done[index] ? 'true' : 'false';
+      button.setAttribute('aria-pressed', item.done[index] ? 'true' : 'false');
+      const check = el('span', 'coach-check', '✓');
+      check.setAttribute('aria-hidden', 'true');
+      button.appendChild(check);
+      const words = el('span', 'coach-step-text');
+      words.innerHTML = markdownHtml(step);
+      button.appendChild(words);
+      button.addEventListener('click', () => {
+        item.done[index] = !item.done[index];
+        button.dataset.done = item.done[index] ? 'true' : 'false';
+        button.setAttribute('aria-pressed', item.done[index] ? 'true' : 'false');
+        paintLabel();
+        updateCoachProgress();
+      });
+      list.appendChild(button);
+    });
+    card.appendChild(list);
+  }
+
+  const settings = Array.isArray(s.loadout_or_settings)
+    ? s.loadout_or_settings.filter((one) => String(one || '').trim())
+    : [];
+  if (settings.length) {
+    card.appendChild(el('p', 'coach-section-label', 'Loadout and settings'));
+    const list = el('ul', 'coach-list');
+    settings.forEach((one) => {
+      const li = el('li');
+      li.innerHTML = markdownHtml(one);
+      list.appendChild(li);
+    });
+    card.appendChild(list);
+  }
+
+  const tips = Array.isArray(s.pro_tips) ? s.pro_tips.filter((one) => String(one || '').trim()) : [];
+  if (tips.length) {
+    card.appendChild(el('p', 'coach-section-label', 'Pro tips'));
+    const list = el('ul', 'coach-list');
+    tips.forEach((one) => {
+      const li = el('li');
+      li.innerHTML = markdownHtml(one);
+      list.appendChild(li);
+    });
+    card.appendChild(list);
+  }
+
+  const sources = Array.isArray(s.sources)
+    ? s.sources.filter((one) => one && typeof one.url === 'string' && one.url)
+    : [];
+  if (sources.length) {
+    card.appendChild(el('p', 'coach-section-label', 'Sources'));
+    const row = el('div', 'coach-sources');
+    sources.slice(0, 6).forEach((one) => {
+      const link = el('a', 'coach-source', String(one.title || one.url).slice(0, 80));
+      link.href = one.url;
+      link.target = '_blank';
+      link.rel = 'noreferrer noopener';
+      row.appendChild(link);
+    });
+    card.appendChild(row);
+  }
+
+  if (item.steps.length === 0 && item.text && s.summary) {
+    const more = el('div', 'coach-summary');
+    more.innerHTML = markdownHtml(item.text);
+    card.appendChild(more);
+  }
+
+  turn.appendChild(card);
+  return turn;
+}
+
+function buildTurn(item) {
+  if (item.kind === 'coach-intro') return buildCoachIntro(item);
+  if (item.kind === 'coach-plan') return buildCoachPlan(item);
 
   const turn = document.createElement('div');
-  turn.className = `turn ${role}${note ? ' is-note' : ''}`;
+  turn.className = `turn ${item.role}${item.note ? ' is-note' : ''}`;
 
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
   // An answer carries the marks a model writes; what the reader wrote is text.
-  if (role === 'assistant') bubble.innerHTML = markdownHtml(text);
-  else bubble.textContent = text;
+  if (item.role === 'assistant') bubble.innerHTML = markdownHtml(item.text);
+  else bubble.textContent = item.text;
   turn.appendChild(bubble);
+  return turn;
+}
 
+function renderThread() {
+  threadEl.replaceChildren();
+  const list = conversations[lens.current];
+  for (const item of list) threadEl.appendChild(buildTurn(item));
+  if (writing[lens.current]) threadEl.appendChild(buildWriting());
+  threadEl.scrollTop = threadEl.scrollHeight;
+}
+
+// A turn is added at the end of its room's conversation, which stays where the
+// reader left it: the newest one is kept in reach unless they scrolled up.
+function addTurnFor(room, role, text, { note = false } = {}) {
+  hideWritingFor(room);
+  const item = { role, text, note };
+  conversations[room].push(item);
+  if (room !== lens.current) return null;
+  const turn = buildTurn(item);
   const kept = nearEnd();
   threadEl.appendChild(turn);
   scrollToEnd(kept || threadEl.childElementCount === 1);
   return turn;
 }
 
-function showWriting() {
-  if (!writingEl) {
-    writingEl = document.createElement('div');
-    writingEl.className = 'turn assistant is-writing';
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble';
-    for (let i = 0; i < 3; i++) {
-      const dot = document.createElement('span');
-      dot.className = 'dot';
-      bubble.appendChild(dot);
-    }
-    writingEl.appendChild(bubble);
-  }
-  threadEl.appendChild(writingEl);
+function addTurn(role, text, options = {}) {
+  return addTurnFor(lens.current, role, text, options);
+}
+
+function showWritingFor(room) {
+  writing[room] = true;
+  if (room !== lens.current) return;
+  threadEl.querySelector('.is-writing')?.remove();
+  threadEl.appendChild(buildWriting());
   scrollToEnd(true);
 }
 
+function hideWritingFor(room) {
+  writing[room] = false;
+  if (room !== lens.current) return;
+  threadEl.querySelector('.is-writing')?.remove();
+}
+
+function showWriting() {
+  showWritingFor(lens.current);
+}
+
 function hideWriting() {
-  writingEl?.remove();
+  hideWritingFor(lens.current);
+}
+
+function addCoachAnswer(response, room) {
+  hideWritingFor(room);
+  const structured = response.structured && typeof response.structured === 'object' ? response.structured : null;
+  const steps = structured && Array.isArray(structured.steps)
+    ? structured.steps.map((one) => String(one || '').trim()).filter(Boolean)
+    : [];
+  const item = {
+    kind: 'coach-plan',
+    role: 'assistant',
+    text: String(response.text || ''),
+    structured: structured || {},
+    language: response.language || lens.language,
+    steps,
+    done: steps.map(() => false),
+  };
+  conversations[room].push(item);
+  if (room === lens.current) {
+    const kept = nearEnd();
+    threadEl.appendChild(buildTurn(item));
+    scrollToEnd(kept || threadEl.childElementCount === 1);
+  }
+  if (room === 'coach') updateCoachProgress();
+}
+
+function ensureCoachIntro() {
+  if (conversations.coach.some((item) => item.kind === 'coach-intro')) return;
+  conversations.coach.unshift({ kind: 'coach-intro', role: 'assistant' });
 }
 
 // ----------------------------------------------------------------------- chat
 
 chat.on('thinking', () => {
-  if (canShowActivity()) state.set(AIState.THINKING);
-  showWriting();
+  const room = requestLens || lens.current;
+  if (canShowActivity() && room === lens.current) state.set(AIState.THINKING);
+  showWritingFor(room);
 });
 chat.on('response', async (response) => {
+  const room = requestLens || lens.current;
+  requestLens = null;
   // The coach says its answer aloud in the voice and the tone of its genre,
   // in the answer's own language; a page that cannot speak keeps the turn.
   if (response.speech) speakPlan(response.speech);
+  // A page that carries the game-mark handle shows the company of the game the
+  // answer is about; a page without it keeps its own core.
+  const namedGame = response.structured?.game || (room === 'coach' ? lens.game : '');
+  if (namedGame) window.AigameriaLogo?.showGame?.(namedGame);
   if (response.media) {
-    if (response.text) addTurn('assistant', response.text);
+    if (response.text) addTurnFor(room, 'assistant', response.text);
     captionEl.textContent = '';
     captionEl.classList.remove('is-note');
     if (morph) await morph.presentMedia(response.media);
     else openLightbox(response.media);
     return;
   }
+  if (room === 'coach') {
+    addCoachAnswer(response, room);
+    if (room === lens.current) state.set(AIState.TEXT_RESPONSE);
+    return;
+  }
   if (response.text) {
-    addTurn('assistant', response.text);
-    state.set(AIState.TEXT_RESPONSE);
+    addTurnFor(room, 'assistant', response.text);
+    if (room === lens.current) state.set(AIState.TEXT_RESPONSE);
   } else {
     settleIdle();
   }
 });
 chat.on('error', (message) => {
-  hideWriting();
+  const room = requestLens || lens.current;
+  requestLens = null;
+  hideWritingFor(room);
   // What went wrong is part of the conversation while the core is shown; the
   // state carries it there, so it is written into the turns once.
-  if (morph && morph.mode === 'core') state.set(AIState.ERROR, { message });
-  else addTurn('assistant', message, { note: true });
+  if (room === lens.current && morph && morph.mode === 'core') {
+    state.set(AIState.ERROR, { message });
+  } else {
+    addTurnFor(room, 'assistant', message, { note: true });
+  }
 });
 
 function settleIdle() {
@@ -369,15 +692,26 @@ function sendMessage() {
   const media = attachments.find((a) => a.kind === 'image' || a.kind === 'video');
   if (media && morph && morph.mode === 'core') morph.presentMedia(media);
 
+  const room = lens.current;
   const sent = attachments;
   const said = [text, ...sent.map((item) => item.name)].filter(Boolean).join('\n');
   textEl.value = '';
   textEl.style.height = '';
   heardBySpeech = false;
   updateSend();
-  addTurn('user', said);
+  addTurnFor(room, 'user', said);
   clearAttachments();
-  chat.send({ text, attachments: sent });
+  requestLens = room;
+  // The coach room tells the backend which game it is coaching and the answer
+  // language chosen in the shelf; Ask sends only the question, as before.
+  const context =
+    room === 'coach'
+      ? {
+          game: lens.game || undefined,
+          language: lens.language || undefined,
+        }
+      : null;
+  chat.send({ text, attachments: sent, context });
 }
 
 sendBtn.addEventListener('click', sendMessage);
@@ -800,10 +1134,21 @@ function notify(message) {
   notifyTimer = setTimeout(() => captionEl.classList.remove('is-note'), 5200);
 }
 
+function syncStatus() {
+  if (logoCycle?.isOn) return;
+  let label = state.label;
+  if (lens.current === 'coach') {
+    if (state.current === AIState.IDLE || state.current === AIState.TEXT_RESPONSE) label = 'Ready';
+    else if (state.current === AIState.THINKING || state.current === AIState.PROCESSING) label = 'Creating';
+  }
+  const next = String(label);
+  if (statusText.textContent !== next) statusText.textContent = next;
+  if (document.body.dataset.state !== state.current) document.body.dataset.state = state.current;
+}
+
 state.subscribe((event) => {
   if (logoCycle?.isOn) return;
-  statusText.textContent = state.label;
-  document.body.dataset.state = event.state;
+  syncStatus();
   // What went wrong belongs to the conversation, so it is written into it
   // rather than laid over the top of it.
   if (event.state === AIState.ERROR && event.detail?.message) {
@@ -811,8 +1156,180 @@ state.subscribe((event) => {
   }
 });
 
-document.body.dataset.state = state.current;
-statusText.textContent = state.label;
+// ------------------------------------------------------------- the lens shelf
+
+function lensLabel() {
+  if (lens.current !== 'coach') return 'Ask';
+  return lens.game ? `Coach · ${lens.game}` : 'Coach';
+}
+
+function coreUrl() {
+  const path = location.pathname;
+  if (/\/coach\/?$/i.test(path)) return '/ai/';
+  return path;
+}
+
+function lensUrl() {
+  const base = coreUrl();
+  if (lens.current !== 'coach') return base;
+  const params = new URLSearchParams();
+  params.set('lens', 'coach');
+  if (lens.game) {
+    params.set('game', lens.game);
+    params.set('name', lens.game);
+  }
+  if (lens.language) params.set('language', lens.language);
+  return `${base}?${params.toString()}`;
+}
+
+function pushLensUrl() {
+  try {
+    const url = lensUrl();
+    const now = location.pathname + location.search;
+    if (now !== url) history.pushState({ lens: lens.current, game: lens.game, language: lens.language }, '', url);
+  } catch {
+    /* an address that refuses history still keeps the room on the page */
+  }
+}
+
+function syncLensUI() {
+  document.body.dataset.lens = lens.current;
+  if (lensBadgeLabel) lensBadgeLabel.textContent = lensLabel();
+  lensBadge?.setAttribute('aria-label', `Room: ${lensLabel()}. Change the room`);
+  textEl.placeholder = lens.current === 'coach' ? 'Talk to your coach…' : 'Message Aigameria…';
+  lensTabs.forEach((button) => {
+    button.setAttribute('aria-pressed', button.dataset.lens === lens.current ? 'true' : 'false');
+  });
+  lensLangs.forEach((button) => {
+    button.setAttribute('aria-pressed', button.dataset.lang === lens.language ? 'true' : 'false');
+  });
+  if (lensGameInput && lensGameInput.value !== lens.game) lensGameInput.value = lens.game;
+  scene?.setLens(lens.current);
+  if (lens.current === 'coach') {
+    ensureCoachIntro();
+    logoCycle?.hold();
+    // The crystal is never swapped for a mark: let the particle swarm settle
+    // back to its idle count if a logo was on its way in.
+    scene?.setLogoMode(false);
+  }
+  renderThread();
+  syncStatus();
+  scene?.setUiTop(fitTop());
+}
+
+function setLens(next, { push = false, game, language } = {}) {
+  const target = next === 'coach' ? 'coach' : 'ask';
+  let touched = false;
+  if (typeof game === 'string') {
+    const clean = game.trim().slice(0, 80);
+    if (clean !== lens.game) {
+      lens.game = clean;
+      rememberValue(GAME_KEY, clean);
+      touched = true;
+    }
+  }
+  if (language === 'en' || language === 'fa') {
+    if (language !== lens.language) {
+      lens.language = language;
+      rememberValue(LANG_KEY, language);
+      touched = true;
+    }
+  }
+  const changed = target !== lens.current;
+  lens.current = target;
+  rememberValue(LENS_KEY, target);
+  if (changed) {
+    // The room changes on the same core: the crystal wave and the one-time
+    // awakening of the coach ring.
+    if (target === 'coach') {
+      document.body.classList.add('lens-wake');
+      window.setTimeout(() => document.body.classList.remove('lens-wake'), 1400);
+      ensureCoachIntro();
+    }
+    captionEl.textContent = '';
+    captionEl.classList.remove('is-note');
+    if (!writing[target] && state.current !== AIState.THINKING) state.set(AIState.IDLE);
+  }
+  if (touched && target === 'coach') {
+    // The intro card names the game that is set now, not the one before it.
+    const introIndex = conversations.coach.findIndex((item) => item.kind === 'coach-intro');
+    if (introIndex >= 0) conversations.coach[introIndex] = { kind: 'coach-intro', role: 'assistant' };
+  }
+  syncLensUI();
+  if (push) pushLensUrl();
+}
+
+function openLensShelf() {
+  if (!lensShelf) return;
+  lensShelf.hidden = false;
+  lensBackdrop.hidden = false;
+  lensBadge?.setAttribute('aria-expanded', 'true');
+  if (lensGameInput) lensGameInput.value = lens.game;
+  const active = lensTabs.find((button) => button.dataset.lens === lens.current) || lensTabs[0];
+  window.setTimeout(() => active?.focus({ preventScroll: true }), 30);
+}
+
+function closeLensShelf() {
+  if (!lensShelf) return;
+  lensShelf.hidden = true;
+  lensBackdrop.hidden = true;
+  lensBadge?.setAttribute('aria-expanded', 'false');
+  lensBadge?.focus({ preventScroll: true });
+}
+
+lensBadge?.addEventListener('click', () => {
+  if (lensShelf?.hidden) openLensShelf();
+  else closeLensShelf();
+});
+lensClose?.addEventListener('click', closeLensShelf);
+lensBackdrop?.addEventListener('click', closeLensShelf);
+lensTabs.forEach((button) => {
+  button.addEventListener('click', () => {
+    const picked = button.dataset.lens === 'coach' ? 'coach' : 'ask';
+    setLens(picked, { push: true });
+    if (picked === 'ask') closeLensShelf();
+  });
+});
+lensLangs.forEach((button) => {
+  button.addEventListener('click', () => {
+    setLens(lens.current, { language: button.dataset.lang, push: lens.current === 'coach' });
+  });
+});
+lensGameInput?.addEventListener('input', () => {
+  const value = lensGameInput.value.trim().slice(0, 80);
+  lens.game = value;
+  rememberValue(GAME_KEY, value);
+  if (lensBadgeLabel) lensBadgeLabel.textContent = lensLabel();
+  lensBadge?.setAttribute('aria-label', `Room: ${lensLabel()}. Change the room`);
+});
+lensGameInput?.addEventListener('change', () => {
+  setLens(lens.current, { game: lensGameInput.value, push: lens.current === 'coach' });
+});
+lensGameInput?.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    lensGameInput.blur();
+  }
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && lensShelf && !lensShelf.hidden) {
+    event.preventDefault();
+    closeLensShelf();
+  }
+});
+window.addEventListener('popstate', () => {
+  const nextLens = addressLens();
+  const nextGame = addressGame();
+  const nextLanguage = addressLanguage();
+  setLens(nextLens, {
+    push: false,
+    game: nextLens === 'coach' ? nextGame || lens.game : lens.game,
+    language: nextLanguage,
+  });
+});
+
+syncStatus();
+setLens(lens.current, { push: false });
 
 // A small integration surface for a host page: send a message, or push media
 // into the core, without knowing anything about Three.js.
@@ -821,12 +1338,23 @@ window.Aigameria = {
   submit: (text) => {
     const said = String(text ?? '').trim();
     if (!said) return;
-    addTurn('user', said);
-    chat.send({ text: said, attachments: [] });
+    const room = lens.current;
+    addTurnFor(room, 'user', said);
+    requestLens = room;
+    chat.send({
+      text: said,
+      attachments: [],
+      context: room === 'coach' ? { game: lens.game || undefined, language: lens.language } : null,
+    });
   },
   presentMedia: (media) => morph?.presentMedia(media) ?? Promise.resolve(false),
   dismissMedia: () => morph?.dismiss(),
+  lens: () => ({ ...lens }),
+  setLens,
 };
 
 updateSend();
 boot();
+scene?.setLens(lens.current);
+updateCoachProgress();
+syncLensUI();

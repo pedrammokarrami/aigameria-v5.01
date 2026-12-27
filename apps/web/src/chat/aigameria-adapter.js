@@ -47,7 +47,9 @@ export class ChatClient {
   }
 
   // Sends a message with its attachments and resolves when the answer is in.
-  async send({ text = '', attachments = [] } = {}) {
+  // `context` carries the lens's own facts (the coach room's game and language)
+  // and is passed to the API as it is; the ask room sends none.
+  async send({ text = '', attachments = [], context = null } = {}) {
     const message = String(text ?? '').trim();
     if (!message && !attachments.length) return;
     const id = ++this.requestId;
@@ -60,7 +62,7 @@ export class ChatClient {
     this.emit('thinking');
     let response;
     try {
-      response = await this.api.send({ text: message, attachments });
+      response = await this.api.send({ text: message, attachments, context });
     } catch (error) {
       if (id === this.requestId) {
         this.emit('error', error instanceof Error ? error.message : 'The request failed.');
@@ -80,10 +82,15 @@ export class ChatClient {
 
 function normalizeResponse(response) {
   if (!response) return null;
-  if (typeof response === 'string') return { text: response, media: mediaInText(response), speech: null };
+  if (typeof response === 'string') {
+    return { text: response, media: mediaInText(response), speech: null, structured: null, language: null };
+  }
   const text = typeof response.text === 'string' ? response.text : '';
   const raw = response.media ?? mediaInText(text);
   const speech = response.speech && typeof response.speech === 'object' ? response.speech : null;
+  const structured =
+    response.structured && typeof response.structured === 'object' ? response.structured : null;
+  const language = typeof response.language === 'string' ? response.language : null;
   let media = null;
   if (raw && typeof raw.url === 'string') {
     media = {
@@ -93,9 +100,9 @@ function normalizeResponse(response) {
       title: raw.title ?? titleFromUrl(raw.url),
     };
   } else if (!text) {
-    return speech ? { text: '', media: null, speech } : null;
+    return speech ? { text: '', media: null, speech, structured, language } : null;
   }
-  return { text, media, speech };
+  return { text, media, speech, structured, language };
 }
 
 // A link in an answer is shown by the core when it is an image or a video.

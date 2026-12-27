@@ -104,7 +104,7 @@ function mediaOf(body) {
 
 export function backendAPI(base = backendBase()) {
   return {
-    async send({ text = '', attachments = [] } = {}) {
+    async send({ text = '', attachments = [], context = null } = {}) {
       const said = String(text || '').trim();
       const photo = attachments.find((item) => item?.kind === 'image');
       const image = photo ? await photoDataUrl(photo) : '';
@@ -120,12 +120,25 @@ export function backendAPI(base = backendBase()) {
       const token = sessionToken();
       if (token) headers.authorization = `Bearer ${token}`;
 
+      // The coach room names its game and its answer language; the ask room
+      // sends neither, so the backend keeps answering from the question alone.
+      const payload = { question };
+      if (image) payload.image = image;
+      if (context && typeof context === 'object') {
+        const game = String(context.game || '').trim().slice(0, 120);
+        if (game) payload.game = game;
+        const language = String(context.language || '').trim().slice(0, 12);
+        if (language) payload.language = language;
+        const topic = String(context.topic || '').trim().slice(0, 120);
+        if (topic) payload.topic = topic;
+      }
+
       let response;
       try {
         response = await fetch(`${base}${ASK_PATH}`, {
           method: 'POST',
           headers,
-          body: JSON.stringify(image ? { question, image } : { question }),
+          body: JSON.stringify(payload),
         });
       } catch {
         throw new Error('The Aigameria backend is not reachable from this page.');
@@ -145,7 +158,13 @@ export function backendAPI(base = backendBase()) {
       if (body.speech && typeof body.speech === 'object') {
         body.speech.sayUrl = ASK_PATH.replace(/\/ask$/, '/say');
       }
-      return { text: answer, media: mediaOf(body), speech: body.speech ?? null };
+      return {
+        text: answer,
+        media: mediaOf(body),
+        speech: body.speech ?? null,
+        structured: body.structured && typeof body.structured === 'object' ? body.structured : null,
+        language: typeof body.answer_language === 'string' ? body.answer_language : null,
+      };
     },
   };
 }

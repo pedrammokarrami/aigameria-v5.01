@@ -196,6 +196,9 @@ jobs:
           # The core is apps/web of the same checkout on the server: its
           # console wall (console.html) and folders are served beside it at /ai/.
           ssh_run "rm -rf $TARGET/ai && mkdir -p $TARGET/ai && cp -a $TREE/apps/web/. $TARGET/ai/ && find $TARGET/ai -name index.html | head -1"
+          # The Coach room is the same page as the core, served at /coach/: its
+          # script adds <base href="/ai/"> and reads its room from the address.
+          ssh_run "mkdir -p $TARGET/coach && cp -f $TARGET/ai/index.html $TARGET/coach/index.html && ls -l $TARGET/coach/index.html"
           # The verified intro film is the existing 51 MB file already stored on
           # the server (source file, never modified or re-downloaded): it is
           # copied back to the web path after /ai/ is rewritten, so the manifest
@@ -299,6 +302,9 @@ jobs:
           live "https://aigameria.com/level/index.html" 'three.min.js' 'the level is not served'
           live "https://aigameria.com/social/" 'id="dock"' 'the social page is not served'
           live "https://aigameria.com/ai/" 'src/main.js' 'the AI core is not served'
+          live "https://aigameria.com/ai/" 'id="lensShelf"' 'the AI core does not carry the room shelf'
+          live "https://aigameria.com/coach/" 'id="lensShelf"' 'the Coach room is not served'
+          live "https://aigameria.com/coach/" 'data-lens="ask"' 'the Coach room is not the core page'
           live "https://aigameria.com/game-sub/index.html" 'src/main.js' 'the Game Sub page is not served'
           live "https://aigameria.com/game-sub/src/main.js" 'aigameria-ai/api/v1' 'the Game Sub page is not wired to the Aigameria backend'
           live "https://aigameria.com/game-sub/src/data.js" '/api/v1/games' 'the Game Sub page does not read the game archive'

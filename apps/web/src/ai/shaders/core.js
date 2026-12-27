@@ -13,6 +13,7 @@ uniform float uRound;
 uniform vec3 uFrame;
 uniform float uFlat;
 uniform float uPulse;
+uniform float uCoach;
 
 const float LOGO_HALF = 0.9;
 
@@ -21,6 +22,7 @@ varying vec3 vViewDirW;
 varying vec3 vFramePos;
 varying float vVein;
 varying float vBlend;
+varying float vFacetEdge;
 
 vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
 vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -95,6 +97,37 @@ vec3 logoShape(vec3 dir) {
   return vec3(u * r * L, dir.z * 0.09);
 }
 
+// The coach lens cuts the same glass into a rhombic dodecahedron: the radial
+// function is the intersection of twelve planes, so every face is flat and
+// every edge is a real edge of the solid, not a texture of one.
+float crystalRadius(vec3 dir) {
+  float a = max(abs(dir.x + dir.y), abs(dir.x - dir.y));
+  float b = max(abs(dir.x + dir.z), abs(dir.x - dir.z));
+  float c = max(abs(dir.y + dir.z), abs(dir.y - dir.z));
+  float m = max(a, max(b, c)) * 0.70710678;
+  return 0.88 / max(m, 1e-4);
+}
+
+// The outward normal of the face that owns this direction. Vertices sharing a
+// face get the same normal, so the facets shade flat and the edges stay crisp.
+vec3 facetNormal(vec3 d) {
+  float v1 = d.x + d.y;
+  float v2 = d.x - d.y;
+  float v3 = d.x + d.z;
+  float v4 = d.x - d.z;
+  float v5 = d.y + d.z;
+  float v6 = d.y - d.z;
+  float best = abs(v1);
+  vec3 n = vec3(1.0, 1.0, 0.0);
+  if (abs(v2) > best) { best = abs(v2); n = vec3(1.0, -1.0, 0.0); }
+  if (abs(v3) > best) { best = abs(v3); n = vec3(1.0, 0.0, 1.0); }
+  if (abs(v4) > best) { best = abs(v4); n = vec3(1.0, 0.0, -1.0); }
+  if (abs(v5) > best) { best = abs(v5); n = vec3(0.0, 1.0, 1.0); }
+  if (abs(v6) > best) { best = abs(v6); n = vec3(0.0, 1.0, -1.0); }
+  vec3 unit = normalize(n);
+  return dot(unit, d) >= 0.0 ? unit : -unit;
+}
+
 vec3 coreShape(vec3 dir) {
   float t = uTime;
 
@@ -110,6 +143,12 @@ vec3 coreShape(vec3 dir) {
   r += uPulse * 0.02;
   vec3 blob = dir * r;
 
+  // Coach: the faceted crystal body, breathing with the same energy budget.
+  float cr = crystalRadius(dir) + 0.012 * sin(t * 1.4 + dir.y * 5.0);
+  cr *= 1.0 + uEnergy * 0.035 + uPrep * 0.03;
+  vec3 crystal = dir * cr;
+  vec3 body = mix(blob, crystal, smoothstep(0.0, 1.0, uCoach));
+
   // Superellipsoid display slab. Exponent eases from a soft ellipsoid
   // (mid-morph, organic) to a squarish rounded box (display).
   vec3 d = max(abs(dir), vec3(0.0001));
@@ -119,7 +158,7 @@ vec3 coreShape(vec3 dir) {
   tf += trans * 0.012 * sin(dir.y * 8.0 + t * 6.0);
   vec3 frame = dir * tf;
 
-  vec3 shape = mix(blob, frame, smoothstep(0.0, 1.0, uMorph));
+  vec3 shape = mix(body, frame, smoothstep(0.0, 1.0, uMorph));
   return mix(shape, logoShape(dir), uFlat);
 }
 
@@ -149,6 +188,11 @@ void main() {
   vViewDirW = normalize(cameraPosition - world.xyz);
   vFramePos = p;
   vBlend = smoothstep(0.1, 0.9, uMorph);
+  // Where the smooth surface leans away from the face that owns it, the edge
+  // between two facets runs; that line is what the fragment lights.
+  vec3 faceN = normalize(normalFrame * facetNormal(dir));
+  vFacetEdge = clamp((1.0 - abs(dot(faceN, vNormalW))) * 5.0, 0.0, 1.0)
+    * smoothstep(0.04, 0.55, uCoach) * (1.0 - smoothstep(0.1, 0.7, uFlat));
   gl_Position = projectionMatrix * viewMatrix * world;
 }
 `;
@@ -162,6 +206,7 @@ uniform float uEnergy;
 uniform float uAudio;
 uniform float uError;
 uniform float uFlat;
+uniform float uCoach;
 uniform sampler2D uLogoMask;
 uniform sampler2D uLogoBlur;
 uniform float uLogoCut;
@@ -179,6 +224,7 @@ varying vec3 vViewDirW;
 varying vec3 vFramePos;
 varying float vVein;
 varying float vBlend;
+varying float vFacetEdge;
 
 void main() {
   // In the logo the mark is drawn by the points, so the plate is not drawn at
@@ -207,11 +253,16 @@ void main() {
   core = mix(core, uHigh, pow(grad, 3.0) * 0.32);
 
   float veins = smoothstep(-0.05, 0.85, vVein + 0.08);
-  core += uHigh * veins * (0.12 + 0.2 * uPrep + 0.22 * uAudio) * (0.35 + 0.65 * fSoft);
+  core += uHigh * veins * (0.12 + 0.2 * uPrep + 0.22 * uAudio) * (0.35 + 0.65 * fSoft) * (1.0 - 0.5 * uCoach);
 
   vec3 H = normalize(V + uLightKey);
   float spec = pow(max(dot(N, H), 0.0), 90.0);
   core += vec3(0.6, 0.82, 0.96) * spec * 0.5;
+  // Coach: the cut body answers the key light with a tight facet highlight and
+  // keeps the light on its real edges.
+  float facetSpec = pow(max(dot(N, normalize(V + vec3(-0.34, 0.86, 0.38))), 0.0), 110.0);
+  core += vec3(0.78, 0.96, 1.0) * facetSpec * 0.7 * uCoach;
+  core += uHigh * vFacetEdge * (0.72 + 0.22 * sin(uTime * 1.7)) * uCoach * (1.0 - vBlend);
   core += uMid * 0.3 * pow(max(dot(N, uLightKey), 0.0), 1.4);
   core += uRim * pow(f, 1.25) * (0.55 + 0.45 * uEnergy);
   core *= 0.72 + 0.4 * fSoft;

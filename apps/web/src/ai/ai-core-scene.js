@@ -2,14 +2,17 @@ import * as THREE from 'three';
 import { createIcosphere } from './ai-core-geometry.js';
 import { coreVertexShader, coreFragmentShader } from './shaders/core.js';
 import { createParticleSystem } from './particles.js';
+import { createLensHalo } from './lens-halo.js';
 import { Spring } from './springs.js';
 import { Pulse } from './pulse.js';
 
 THREE.ColorManagement.enabled = false;
 
-// Two moods of the same body: the core in tide blue, and in dusk violet.
+// Three moods of the same body: the core in tide blue, the coach's cut crystal
+// in the same water lit a little colder, and the dusk violet.
 const PALETTES = {
   tide: { deep: 0x04131f, mid: 0x0a4b80, high: 0x64e4ff, rim: 0x3fd0ff, particle: 0x9fe9ff },
+  coach: { deep: 0x03101c, mid: 0x0b4a78, high: 0x86eeff, rim: 0x58dcff, particle: 0xb8f4ff },
   dusk: { deep: 0x0e0a1d, mid: 0x3a2a78, high: 0xc2a4ff, rim: 0x8f7bff, particle: 0xd6caff },
 };
 
@@ -61,6 +64,7 @@ export class AICoreScene {
       uLogo: { value: 0 },
       uFlat: { value: 0 },
       uLogoCut: { value: 0 },
+      uCoach: { value: 0 },
       uLogoMask: { value: null },
       uLogoBlur: { value: null },
       uFrame: { value: this.frame },
@@ -102,6 +106,17 @@ export class AICoreScene {
     this.paletteName = 'tide';
     this.setPalette('tide', true);
 
+    // The lens: ask is liquid glass with one orbit, coach is the cut crystal
+    // with its three tool rings. The spring makes the change one continuous
+    // move of the same body.
+    this.lens = 'ask';
+    this.coachSpring = new Spring(0, { stiffness: 44, damping: 14.5 });
+    this.coachSteps = 0;
+    this.coachDone = 0;
+    this.engineSpin = false;
+    this.halo = createLensHalo();
+    this.scene.add(this.halo.group);
+
     this.pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     this.rotY = new Spring(0, { stiffness: 42, damping: 13 });
     this.rotX = new Spring(0, { stiffness: 42, damping: 13 });
@@ -134,6 +149,26 @@ export class AICoreScene {
     this.logoMode = !!on;
     const idle = this.performance ? Math.min(this.performance.particles, 160) : 160;
     this.particles.setCount(on ? this.particles.count : idle);
+  }
+
+  // The room the core is in: ask (liquid glass) or coach (cut crystal). The
+  // palette changes at once and the shape follows on its spring.
+  setLens(lens) {
+    const next = lens === 'coach' ? 'coach' : 'ask';
+    if (next === this.lens) return;
+    this.lens = next;
+    this.setPalette(next === 'coach' ? 'coach' : 'tide');
+  }
+
+  // The plan the coach gave: the progress ring carries this many ticks.
+  setCoachPlan(steps, done = 0) {
+    this.coachSteps = Math.max(0, Math.min(24, Number(steps) || 0));
+    this.coachDone = Math.max(0, Math.min(this.coachSteps, Number(done) || 0));
+  }
+
+  // The engine ring turns only while the coach is really working.
+  setEngineSpin(on) {
+    this.engineSpin = !!on;
   }
 
   setPalette(name, immediate = false) {
@@ -211,6 +246,21 @@ export class AICoreScene {
     this.updatePointer(dt);
     this.updatePalette(dt);
     this.updateCamera(dt);
+
+    const coach = this.coachSpring.step(dt, this.lens === 'coach' ? 1 : 0);
+    this.uniforms.uCoach.value = coach;
+    this.halo.update(dt, {
+      coach,
+      steps: this.coachSteps,
+      done: this.coachDone,
+      spin: this.engineSpin,
+      reduced: this.reducedMotion,
+      visible:
+        this.uniforms.uMorph.value < 0.22 &&
+        this.uniforms.uFlat.value < 0.3 &&
+        this.uniforms.uLogoCut.value < 0.2,
+      energy: this.uniforms.uEnergy.value,
+    });
 
     this.renderer.render(this.scene, this.camera);
 
@@ -296,6 +346,7 @@ export class AICoreScene {
     this.geometry.dispose();
     this.material.dispose();
     this.particles.dispose();
+    this.halo.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }
