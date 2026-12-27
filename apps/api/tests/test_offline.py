@@ -590,7 +590,7 @@ def test_the_keyless_translator_normalizes_the_question_before_the_model(monkeyp
     monkeypatch.setattr(translator, "_keyless_translate_sync", translate)
     result = asyncio.run(
         translator.normalize_question(
-            "بهترین بیلد و راهنمای شکست دادن مالنیا در الدن رینگ چیه؟",
+            "بهترین بیلد و راهنمای شکست دادن مالنیا در Elden Ring چیه؟",
             "fa",
             NeverRouter(""),
             game="Elden Ring",
