@@ -24,7 +24,7 @@ The Petros bridge is the first bridge for every AI-part request of the site: the
 coach, the Game Sub translator, hub cards and the account panel all reach it
 through the same backend. The other bridges stay as fallback if it is disabled
 or cooling down. Each AI section's training (specialist prompt) is listed in
-`docs/AI-SECTIONS.md` and exposed at `GET /api/v1/specialists`.
+`AI-SECTIONS.md` and exposed at `GET /api/v1/specialists`.
 
 ### The model is checked, never assumed
 

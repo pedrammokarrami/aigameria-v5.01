@@ -180,7 +180,7 @@ Copy `.env.example` → `.env` and edit. Key values:
   `AIGAMERIA_PETROS_MODEL` / `AIGAMERIA_PETROS_API_KEY` — the Aigameria Petros
   API bridge, first on every system (`https://aipetros.xyz/v1`, `petros-auto`,
   keyless by default). It works from Linux, macOS, Windows, a container or a VPS
-  over HTTPS; see [`../../docs/AI-SECTIONS.md`](../../docs/AI-SECTIONS.md) for
+  over HTTPS; see [`../../AI-SECTIONS.md`](../../AI-SECTIONS.md) for
   every AI section, its specialist training and its route.
 - `AIGAMERIA_LOCAL_OPENAI_BASE` — optional free OpenAI-compatible endpoints, comma separated; tried after the Petros bridge and before the keyless public bridges.
 - `AIGAMERIA_AIFREE_BASE` — the first bridge: AIFreeForever

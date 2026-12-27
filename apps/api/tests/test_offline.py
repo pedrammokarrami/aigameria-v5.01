@@ -1,10 +1,21 @@
 from __future__ import annotations
 
+import asyncio
+import json
+from types import SimpleNamespace
+
+from app import translator
 from app.cache import digest
-from app.adk_agent import PHOTO_PROMPT_TEMPLATE
+from app.adk_agent import (
+    JSON_REPAIR_INSTRUCTION,
+    PHOTO_PROMPT_TEMPLATE,
+    SYSTEM_INSTRUCTION,
+)
+from app.config import Settings
 from app.deep_search import DeepSearch
 from app.pipeline import clean_image, guess_game, guess_topic, render_markdown
 from app.router import (
+    BridgeRouter,
     aifree_catalog,
     aifree_payload,
     has_image,
@@ -14,6 +25,7 @@ from app.router import (
     parse_catalog,
     rank_models,
 )
+from app.specialists import SPECIALISTS, catalog as specialist_catalog, prompt_for, specialist
 from app.translator import _chunk_text, detect_language, mask_terms, unmask_terms
 from app.utils import as_string_list, collapse, extract_json
 
@@ -306,3 +318,182 @@ def test_a_catalog_answer_is_read_in_both_shapes() -> None:
     assert parse_catalog([{"name": "openai-fast"}])[0]["name"] == "openai-fast"
     assert parse_catalog({"error": "nope"}) == []
     assert parse_catalog(None) == []
+
+
+# --- AI specialists, specialist training and the Petros API bridge ----------
+
+EXPECTED_SECTIONS = {
+    "coach",
+    "coach_photo",
+    "json_repair",
+    "search_query",
+    "game_sub",
+    "game_sub_interface",
+    "hub_search",
+    "account_sub",
+    "answer_localization",
+}
+
+
+def test_every_ai_section_has_its_own_training() -> None:
+    assert EXPECTED_SECTIONS.issubset(set(SPECIALISTS))
+    for item in specialist_catalog():
+        assert item["id"]
+        assert item["section"]
+        assert item["title"]
+        assert len(item["training"].strip()) > 80
+    assert specialist(None).id == "game_sub"
+    assert specialist("account_sub").id == "account_sub"
+    assert specialist("not-a-section").id == "game_sub"
+    assert specialist("not-a-string", "game_sub_interface").id == "game_sub_interface"
+
+
+def test_modules_use_the_registered_specialist_prompts() -> None:
+    assert SYSTEM_INSTRUCTION == prompt_for("coach")
+    assert PHOTO_PROMPT_TEMPLATE == prompt_for("coach_photo")
+    assert JSON_REPAIR_INSTRUCTION == prompt_for("json_repair")
+    assert translator.TRANSLATE_SYSTEM == prompt_for("game_sub")
+    assert translator.INTERFACE_SYSTEM == prompt_for("game_sub_interface")
+    assert translator.BUNDLE_SYSTEM == prompt_for("answer_localization")
+
+
+def test_petros_is_the_first_bridge_and_works_without_a_key() -> None:
+    settings = Settings(
+        petros_enabled=True,
+        petros_base="https://aipetros.xyz/",
+        petros_model="petros-auto",
+        petros_api_key="",
+        local_openai_base="",
+    )
+    router = BridgeRouter(settings, SimpleNamespace())
+    first = router.bridges[0]
+    assert first.name == "petros-api"
+    assert first.kind == "openai_chat"
+    assert first.base == "https://aipetros.xyz/v1"
+    assert first.path == "/chat/completions"
+    assert first.model == "petros-auto"
+    assert first.api_key == ""
+    assert first.vision is True
+    assert router.prefers_llm is True
+
+    off = BridgeRouter(
+        Settings(petros_enabled=False, local_openai_base=""),
+        SimpleNamespace(),
+    )
+    assert all(bridge.name != "petros-api" for bridge in off.bridges)
+    assert off.prefers_llm is False
+
+
+class LlmRouter:
+    prefers_llm = True
+
+    def __init__(self, answer):
+        self.answer = answer
+        self.calls = []
+
+    async def chat(self, messages, **kwargs):
+        self.calls.append(messages)
+        if isinstance(self.answer, Exception):
+            raise self.answer
+        return self.answer
+
+
+class JsonRouter:
+    prefers_llm = True
+
+    def __init__(self, prefix: str = "ترجمه "):
+        self.prefix = prefix
+        self.calls = []
+
+    async def chat(self, messages, **kwargs):
+        self.calls.append(messages)
+        payload = messages[1]["content"]
+        batch = json.loads(payload.rsplit("\n\n", 1)[-1])
+        return json.dumps([self.prefix + str(item) for item in batch], ensure_ascii=False)
+
+
+def test_a_game_sub_line_asks_the_petros_bridge_first(monkeypatch) -> None:
+    called = []
+    monkeypatch.setattr(
+        translator,
+        "_keyless_translate_sync",
+        lambda *args, **kwargs: called.append(args) or "keyless",
+    )
+    router = LlmRouter("بارگذاری کن")
+    result = asyncio.run(
+        translator.translate_line("Reload!", "fa", router, source="en", section="game_sub")
+    )
+    assert result == {"ok": True, "text": "بارگذاری کن", "engine": "aigameria"}
+    assert called == []
+    assert len(router.calls) == 1
+    assert "Game Sub" in router.calls[0][0]["content"]
+
+
+def test_each_site_section_gets_its_own_specialist_prompt() -> None:
+    hub = LlmRouter("بارگذاری")
+    asyncio.run(
+        translator.translate_line("Reload!", "fa", hub, source="en", section="hub_search")
+    )
+    account = LlmRouter("بارگذاری")
+    asyncio.run(
+        translator.translate_line("Reload!", "fa", account, source="en", section="account_sub")
+    )
+    assert "search-card" in hub.calls[0][0]["content"]
+    assert "account hub" in account.calls[0][0]["content"]
+
+
+def test_a_line_falls_back_when_petros_cannot_answer(monkeypatch) -> None:
+    monkeypatch.setattr(
+        translator,
+        "_keyless_translate_sync",
+        lambda text, target, source: "ترجمه جایگزین",
+    )
+    router = LlmRouter(RuntimeError("petros unavailable"))
+    result = asyncio.run(
+        translator.translate_line("Reload!", "fa", router, source="en")
+    )
+    assert result == {"ok": True, "text": "ترجمه جایگزین", "engine": "aigameria"}
+    assert len(router.calls) == 1
+
+
+def test_interface_words_go_to_petros_in_one_json_batch(monkeypatch) -> None:
+    called = []
+    monkeypatch.setattr(
+        translator,
+        "_keyless_translate_sync",
+        lambda *args, **kwargs: called.append(args) or "keyless",
+    )
+    router = JsonRouter()
+    result = asyncio.run(translator.translate_strings(["Hello", "World"], "fa", router))
+    assert result == ["ترجمه Hello", "ترجمه World"]
+    assert called == []
+    assert len(router.calls) == 1
+    assert "interface-localization" in router.calls[0][0]["content"]
+
+
+def test_the_answer_bundle_asks_petros_first(monkeypatch) -> None:
+    monkeypatch.setattr(translator, "_has_translators", lambda: False)
+    router = JsonRouter()
+    bundle = {
+        "game": "Warzone",
+        "topic": "best settings",
+        "summary": "Use a lower sensitivity.",
+        "steps": ["Open the settings menu."],
+        "loadout_or_settings": ["FOV 100"],
+        "pro_tips": ["Keep the crosshair centred."],
+        "sources": [],
+        "language": "en",
+    }
+    result = asyncio.run(translator.translate_bundle(bundle, "fa", router))
+    assert result["language"] == "fa"
+    assert result["summary"].startswith("ترجمه ")
+    assert result["game"] == "Warzone"
+    assert len(router.calls) == 1
+    assert "guide-localization" in router.calls[0][0]["content"]
+
+
+def test_the_specialists_route_is_registered() -> None:
+    from app.main import app
+
+    paths = {getattr(route, "path", "") for route in app.routes}
+    assert "/api/v1/specialists" in paths
