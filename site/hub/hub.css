@@ -42,6 +42,9 @@
   --control-h: 56px;
   --chamfer: 12px;
 
+  /* A focused or anchored control scrolls clear of the fixed header. */
+  scroll-padding-top: calc(var(--header-h) + 16px + env(safe-area-inset-top));
+
   /* glass */
   --glass-1: linear-gradient(158deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.028) 46%, rgba(0, 212, 255, 0.06));
 }

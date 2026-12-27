@@ -30,6 +30,8 @@ const STRINGS = {
     menuNoteShot: 'Pick a screenshot of the game; its line is read and translated.',
     menuNoteType: 'Type one line from the game and translate it into your language.',
     menuNoteHistory: 'Every line translated in this session, with the backend that answered.',
+    menuNeedsSetup:
+      'One setup comes first: answer the questions and this opens by itself at the end.',
     menuNoteOptions: 'The display window and the settings of PETROSUB.',
     menuNoteExit: 'Leave PETROSUB and return to Aigameria.',
     optionsDisplay: 'DISPLAY WINDOW',
@@ -277,6 +279,7 @@ const STRINGS = {
     menuNoteShot: 'یک تصویر از بازی انتخاب کنید؛ خطش خوانده و ترجمه می‌شود.',
     menuNoteType: 'یک جمله از بازی را تایپ کنید و به زبانتان ترجمه کنید.',
     menuNoteHistory: 'هر خطی که در این جلسه ترجمه شد، با بکی که پاسخ داد.',
+    menuNeedsSetup: 'اول یک راه‌اندازی لازم است: به پرسش‌ها پاسخ دهید و این بخش در پایان خودش باز می‌شود.',
     menuNoteOptions: 'پنجرهٔ نمایشگر و تنظیمات پتروساب.',
     menuNoteExit: 'از پتروساب بیرون بروید و به Aigameria برگردید.',
     optionsDisplay: 'پنجرهٔ نمایشگر',

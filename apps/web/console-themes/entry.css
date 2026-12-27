@@ -1,11 +1,14 @@
-/* The entry link added to the existing Aigameria page: a small glass pill
-   that opens the universal console wall. It stays out of the chat and the
-   3D core, and sits above the stage in its own layer. */
+/* The entry links added to the existing Aigameria page: a small glass pill
+   that opens the universal console wall, and one back to the AIGAMERIA home
+   page. They stay out of the chat and the 3D core, and sit above the stage in
+   their own layer. The home pill keeps to the top-left corner and the console
+   pill to the bottom-right on a wide screen; on a narrow screen the console
+   pill moves to the top-right so the composer and its Send button, which own
+   the bottom edge, are never covered. */
 
-.console-entry {
+.console-entry,
+.home-entry {
   position: fixed;
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  right: 12px;
   z-index: 8;
   display: inline-flex;
   align-items: center;
@@ -27,27 +30,57 @@
   transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
-.console-entry svg {
+.console-entry {
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  right: max(12px, env(safe-area-inset-right));
+}
+
+.home-entry {
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+}
+
+.console-entry svg,
+.home-entry svg {
   width: 17px;
   height: 17px;
   display: block;
 }
 
-.console-entry:hover {
+.console-entry:hover,
+.home-entry:hover {
   border-color: rgba(170, 228, 255, 0.5);
   transform: translateY(-1px);
 }
 
-.console-entry:active {
+.console-entry:active,
+.home-entry:active {
   transform: scale(0.98);
 }
 
-@media (max-width: 520px) {
+.console-entry:focus-visible,
+.home-entry:focus-visible {
+  outline: 2px solid #8ec5ff;
+  outline-offset: 3px;
+}
+
+/* The bottom edge belongs to the message composer. Up to this width the
+   composer spans the screen, so the console pill keeps to the top instead. */
+@media (max-width: 700px) {
   .console-entry {
+    top: max(12px, env(safe-area-inset-top));
+    bottom: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .console-entry,
+  .home-entry {
     padding: 8px;
   }
 
-  .console-entry span {
+  .console-entry span,
+  .home-entry span {
     display: none;
   }
 }

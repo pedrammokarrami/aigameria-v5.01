@@ -2,27 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AIGAMERIA — Console Wall</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AIGAMERIA</title>
   <!--
-    This repository is a monorepo: the page itself is apps/web/index.html and
-    its console wall is apps/web/console.html (README.md, "Run each app on its
-    own"). The deployment workflow builds the public site from site/hub and
-    copies apps/web to /ai/; this file is not sent by it. It exists so the
-    static page can be opened from the repository root (for a preview) with one
-    click, and it forwards to the actual entrypoint.
+    This repository is a monorepo. The public home page is the one source the
+    deployment publishes at the site root: site/first-page/index.html (the
+    Tactical Spatial HUD). .github/workflows/publish.yml sends that same
+    folder to the server's document root, so the preview and the published
+    site read the same page. The hub stays published at /hub/ and apps/web at
+    /ai/ (README.md, "Run each app on its own"). This file is not sent by the
+    deployment; it exists so the home page can be opened from the repository
+    root (for the preview Run opens) with one click, and forwards to it.
   -->
-  <meta http-equiv="refresh" content="0; url=./apps/web/console.html">
+  <meta http-equiv="refresh" content="0; url=./site/first-page/index.html">
   <style>
-    html, body { margin: 0; height: 100%; background: #050912; color: #dbe9fb; font-family: "Helvetica Neue", Arial, sans-serif; }
+    html, body { margin: 0; height: 100%; background: #070c11; color: #c1cdd4; font-family: "Helvetica Neue", Arial, sans-serif; }
     main { min-height: 100%; display: grid; place-items: center; padding: 24px; text-align: center; }
-    a { color: #6fd4ff; }
+    a { color: #9ee3f5; }
     p { max-width: 34em; line-height: 1.5; font-size: 14px; }
   </style>
 </head>
 <body>
   <main>
-    <p>Opening the AIGAMERIA console wall… <a href="./apps/web/console.html">Open the console wall</a> if nothing happens.</p>
+    <p>Opening AIGAMERIA… <a href="./site/first-page/index.html">Open the home page</a> if nothing happens. <a href="./apps/web/console.html">Console wall</a></p>
   </main>
 </body>
 </html>

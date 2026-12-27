@@ -8,6 +8,10 @@
 <meta name="description" content="AIGAMERIA — one world of working rooms: Games, Petros AI, Console, Game Sub, Social, Arena, Coach, Search and Profile.">
 <title>AIGAMERIA — One World of Working Rooms</title>
 <script>
+  // Preserve the established desktop hub; portrait phones open the full-bleed HUD.
+  if (window.matchMedia && window.matchMedia('(max-width: 600px) and (orientation: portrait)').matches) {
+    window.location.replace('/mobile/');
+  }
   document.documentElement.classList.add('has-js');
   // The boot line leaves as soon as the rooms are on the stage (js/app.js). If
   // that script never runs — a blocked module, a slow network, a browser that

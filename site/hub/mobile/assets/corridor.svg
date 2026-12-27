@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1622"/>
+      <stop offset=".42" stop-color="#102636"/>
+      <stop offset="1" stop-color="#0a1824"/>
+    </linearGradient>
+    <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1a27"/>
+      <stop offset="1" stop-color="#17303f"/>
+    </linearGradient>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a1622"/>
+      <stop offset="1" stop-color="#12283a"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#0a1622"/>
+      <stop offset="1" stop-color="#12283a"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#142a3a"/>
+      <stop offset=".5" stop-color="#1f3b4d"/>
+      <stop offset="1" stop-color="#122532"/>
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2130"/>
+      <stop offset=".55" stop-color="#173a4e"/>
+      <stop offset="1" stop-color="#0f2331"/>
+    </linearGradient>
+    <linearGradient id="doorBeam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#bfefff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#bfefff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#eafaff" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="floorLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fe0f5" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#9fe0f5" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="doorGlow" cx=".5" cy=".45" r=".55">
+      <stop offset="0" stop-color="#c9f4ff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#4b9fc4" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#4b9fc4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#9fe6fa" stop-opacity=".75"/>
+      <stop offset=".5" stop-color="#3e93b8" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#3e93b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".78">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02060a" stop-opacity=".82"/>
+    </radialGradient>
+    <filter id="b2" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="b5" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="b12" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+
+  <rect width="360" height="640" fill="url(#sky)"/>
+
+  <!-- ================= ceiling ================= -->
+  <polygon points="0,0 360,0 240,242 120,242" fill="url(#ceil)"/>
+  <g stroke="#1d3c50" stroke-width="1" opacity=".8" fill="none">
+    <path d="M0 0 L120 242"/>
+    <path d="M360 0 L240 242"/>
+    <path d="M58 0 L136 242"/>
+    <path d="M302 0 L224 242"/>
+    <path d="M118 0 L158 242"/>
+    <path d="M242 0 L202 242"/>
+  </g>
+  <ellipse cx="180" cy="74" rx="64" ry="46" fill="url(#topGlow)"/>
+  <rect x="152" y="40" width="56" height="5" rx="2.5" fill="#c9f4ff" opacity=".9" filter="url(#b2)"/>
+  <rect x="162" y="41.4" width="36" height="2.2" rx="1.1" fill="#f4fdff"/>
+  <circle cx="180" cy="104" r="10" fill="none" stroke="#2f86a4" stroke-width="1.3" opacity=".6"/>
+  <circle cx="180" cy="104" r="3" fill="#9fe6fa" opacity=".85"/>
+  <!-- ceiling neon strips, both sides -->
+  <g stroke-linecap="round" fill="none">
+    <g filter="url(#b5)" opacity=".9">
+      <path d="M8 156 L104 100" stroke="#4fc4e8" stroke-width="10"/>
+      <path d="M0 190 L70 162" stroke="#4fc4e8" stroke-width="8"/>
+      <path d="M352 156 L256 100" stroke="#4fc4e8" stroke-width="10"/>
+      <path d="M360 190 L290 162" stroke="#4fc4e8" stroke-width="8"/>
+    </g>
+    <path d="M8 156 L104 100" stroke="#f2fdff" stroke-width="4.6"/>
+    <path d="M0 190 L70 162" stroke="#d6f6ff" stroke-width="3.4"/>
+    <path d="M352 156 L256 100" stroke="#f2fdff" stroke-width="4.6"/>
+    <path d="M360 190 L290 162" stroke="#d6f6ff" stroke-width="3.4"/>
+  </g>
+  <!-- gantry trusses across the ceiling -->
+  <g stroke="#22465c" stroke-width="1.6" fill="none" opacity=".9">
+    <path d="M34 120 L150 120 M60 96 L142 96 M210 96 L320 96 M212 120 L330 120"/>
+    <path d="M38 120 L60 96 M84 120 L106 96 M130 120 L142 96 M222 96 L238 120 M266 96 L286 120 M302 96 L320 120"/>
+  </g>
+
+  <!-- ================= side walls ================= -->
+  <polygon points="0,0 120,242 120,432 0,640" fill="url(#wallL)"/>
+  <polygon points="360,0 240,242 240,432 360,640" fill="url(#wallR)"/>
+
+  <!-- wall structural panels and pipes -->
+  <g fill="none" stroke="#1b3a4e" stroke-width="1.4" opacity=".85">
+    <path d="M0 70 L115 258 M360 70 L245 258"/>
+    <path d="M0 210 L114 292 M360 210 L246 292"/>
+    <path d="M0 350 L112 380 M360 350 L248 380"/>
+    <path d="M24 0 L118 250 M336 0 L242 250"/>
+  </g>
+  <!-- machinery silhouettes on both sides (kept soft, no hard outlines) -->
+  <g opacity=".55">
+    <rect x="4" y="288" width="76" height="66" rx="6" fill="#0d2130"/>
+    <rect x="14" y="298" width="26" height="10" rx="3" fill="#163447"/>
+    <rect x="14" y="314" width="46" height="6" rx="3" fill="#113043"/>
+    <rect x="8" y="366" width="86" height="46" rx="6" fill="#0b1d2c"/>
+    <rect x="20" y="376" width="52" height="26" rx="3" fill="#0f2738"/>
+
+    <rect x="280" y="288" width="76" height="66" rx="6" fill="#0d2130"/>
+    <rect x="320" y="298" width="26" height="10" rx="3" fill="#163447"/>
+    <rect x="300" y="314" width="46" height="6" rx="3" fill="#113043"/>
+    <rect x="266" y="366" width="86" height="46" rx="6" fill="#0b1d2c"/>
+    <rect x="288" y="376" width="52" height="26" rx="3" fill="#0f2738"/>
+  </g>
+  <g fill="#7fd0ee" filter="url(#b2)">
+    <circle cx="68" cy="304" r="2.8" opacity=".85"/>
+    <circle cx="292" cy="304" r="2.8" opacity=".85"/>
+    <circle cx="84" cy="388" r="2.4" opacity=".75"/>
+    <circle cx="276" cy="388" r="2.4" opacity=".75"/>
+  </g>
+  <!-- vertical pipes near corridor mouth -->
+  <g fill="#173447" stroke="#3d6f8a" stroke-width=".9">
+    <rect x="112" y="238" width="7" height="196"/>
+    <rect x="121" y="250" width="5" height="182"/>
+    <rect x="241" y="238" width="7" height="196"/>
+    <rect x="234" y="250" width="5" height="182"/>
+  </g>
+  <!-- wall indicator lights -->
+  <g filter="url(#b2)">
+    <rect x="116" y="300" width="4" height="10" rx="1.5" fill="#7fd0ee"/>
+    <rect x="240" y="300" width="4" height="10" rx="1.5" fill="#7fd0ee"/>
+    <circle cx="88" cy="262" r="1.8" fill="#5fb4cf" opacity=".8"/>
+    <circle cx="272" cy="262" r="1.8" fill="#5fb4cf" opacity=".8"/>
+    <circle cx="48" cy="330" r="2" fill="#ff9a5a" opacity=".7"/>
+    <circle cx="312" cy="332" r="2" fill="#ff9a5a" opacity=".65"/>
+  </g>
+
+  <!-- ================= far doorway wall ================= -->
+  <rect x="120" y="242" width="120" height="190" fill="url(#far)"/>
+  <g stroke="#2b5a72" stroke-width="1" opacity=".7" fill="none">
+    <path d="M120 242 H240 M120 432 H240"/>
+    <path d="M136 242 V432 M224 242 V432"/>
+  </g>
+  <rect x="146" y="308" width="16" height="124" fill="#102434"/>
+  <rect x="198" y="308" width="16" height="124" fill="#102434"/>
+  <!-- doorway light -->
+  <ellipse cx="180" cy="320" rx="70" ry="64" fill="url(#doorGlow)"/>
+  <rect x="158" y="276" width="44" height="52" rx="4" fill="url(#doorBeam)" opacity=".85" filter="url(#b2)"/>
+  <rect x="150" y="311" width="60" height="5" rx="2.5" fill="#9fe6fa" filter="url(#b2)"/>
+  <rect x="154" y="312.4" width="52" height="2.4" rx="1.2" fill="#f4fdff"/>
+  <g fill="#0f2331">
+    <rect x="152" y="356" width="20" height="40" rx="2"/>
+    <rect x="188" y="356" width="20" height="40" rx="2"/>
+  </g>
+  <path d="M180 356 V404" stroke="#9fe6fa" stroke-width="2" opacity=".7" filter="url(#b2)"/>
+
+  <!-- ================= floor ================= -->
+  <polygon points="120,432 240,432 360,640 0,640" fill="url(#floor)"/>
+  <polygon points="120,432 240,432 360,640 0,640" fill="none" stroke="#2b5670" stroke-width="1.2"/>
+  <!-- centre light reflection path -->
+  <polygon points="152,434 208,434 286,640 74,640" fill="url(#floorLight)" opacity=".8"/>
+  <g stroke="#bfe6f5" stroke-width="1" opacity=".22" fill="none">
+    <path d="M180 432 V640"/>
+    <path d="M160 432 L96 640"/>
+    <path d="M200 432 L264 640"/>
+    <path d="M144 432 L20 640"/>
+    <path d="M216 432 L340 640"/>
+    <path d="M112 486 L248 486"/>
+    <path d="M92 530 L268 530"/>
+    <path d="M66 578 L294 578"/>
+    <path d="M40 620 L320 620"/>
+  </g>
+  <polygon points="156,470 204,470 242,614 118,614" fill="#c9f4ff" opacity=".07"/>
+  <path d="M46 596 Q180 570 314 596" stroke="#07111a" stroke-width="3.6" fill="none" opacity=".85"/>
+  <path d="M18 626 Q180 598 342 626" stroke="#07111a" stroke-width="4.4" fill="none" opacity=".7"/>
+  <!-- neon reflections on the floor edges -->
+  <g stroke="#6fd0ee" stroke-width="2.2" opacity=".35" filter="url(#b2)" fill="none">
+    <path d="M30 470 L52 468 M16 520 L40 518"/>
+    <path d="M330 470 L308 468 M344 520 L320 518"/>
+  </g>
+
+  <!-- warm embers near the floor -->
+  <g filter="url(#b2)">
+    <circle cx="14" cy="502" r="2.4" fill="#ff9a5a" opacity=".85"/>
+    <circle cx="30" cy="486" r="1.7" fill="#ff8a4c" opacity=".75"/>
+    <circle cx="44" cy="514" r="2" fill="#ffae72" opacity=".7"/>
+    <circle cx="58" cy="472" r="1.4" fill="#ff8a4c" opacity=".6"/>
+    <circle cx="22" cy="542" r="1.6" fill="#ff9a5a" opacity=".55"/>
+    <circle cx="345" cy="478" r="2" fill="#ff9a5a" opacity=".75"/>
+    <circle cx="329" cy="498" r="1.6" fill="#ff8a4c" opacity=".65"/>
+    <circle cx="311" cy="482" r="1.4" fill="#ffae72" opacity=".6"/>
+    <circle cx="340" cy="522" r="1.8" fill="#ff8a4c" opacity=".5"/>
+    <circle cx="48" cy="470" r="1.1" fill="#ffb37a" opacity=".6"/>
+  </g>
+
+  <!-- volumetric fog -->
+  <ellipse cx="176" cy="606" rx="236" ry="74" fill="#c9ecf8" opacity=".14" filter="url(#b12)"/>
+  <ellipse cx="180" cy="430" rx="130" ry="40" fill="#9fe0f5" opacity=".12" filter="url(#b12)"/>
+  <ellipse cx="34" cy="550" rx="90" ry="48" fill="#9fd4e8" opacity=".08" filter="url(#b12)"/>
+  <ellipse cx="328" cy="546" rx="86" ry="46" fill="#9fd4e8" opacity=".08" filter="url(#b12)"/>
+
+  <rect width="360" height="640" fill="url(#vig)"/>
+</svg>

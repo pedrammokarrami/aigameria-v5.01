@@ -169,13 +169,35 @@
      the marks is drawn on the cards. */
   .tv-pick {
     position: fixed; inset: 0; overflow: auto;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: flex-start; justify-content: center;
     padding: clamp(72px, 10vh, 110px) clamp(14px, 4vw, 56px) clamp(20px, 5vh, 52px);
     background:
       radial-gradient(70% 55% at 50% 44%, rgba(96, 120, 168, .16), transparent 68%),
       radial-gradient(90% 70% at 50% 110%, rgba(40, 52, 80, .2), transparent 70%),
       var(--bg);
     transition: opacity .18s ease, transform .18s ease;
+  }
+  /* The grid keeps margin:auto, so it sits centred when it fits and scrolls
+     from its first row when it does not — no card is cut off above the fold. */
+  .tv-pick-note {
+    margin: auto; padding: 18px 20px; max-width: 420px;
+    border: 1px solid var(--line); border-radius: 16px;
+    background: rgba(12, 16, 22, .82); color: #a9b7c9;
+    font-size: 13px; line-height: 1.55; text-align: center;
+  }
+  .tv-pick-note strong { display: block; margin-bottom: 6px; color: #eef4fc; font-size: 15px; }
+  .tv-status {
+    position: fixed; z-index: 39;
+    left: 50%; transform: translateX(-50%);
+    bottom: max(16px, env(safe-area-inset-bottom));
+    max-width: min(86vw, 460px);
+    padding: 9px 16px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(8, 12, 18, .86); color: #dbe6f4;
+    font-size: 12px; font-weight: 600; line-height: 1.35; text-align: center;
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .5);
+    pointer-events: none;
   }
   .tv-pick.is-leaving { opacity: 0; transform: scale(.985); pointer-events: none; }
   .tv-pick.is-entering { animation: pick-in .34s cubic-bezier(.2, .7, .2, 1); }
@@ -456,6 +478,7 @@
 <section class="tv-results" id="tvResults" hidden aria-label="Game search results"></section>
 
 <main class="tv-pick" id="tvPick" aria-label="Console TV"></main>
+<div class="tv-status" id="tvStatus" hidden role="status" aria-live="polite"></div>
 
 <div class="tv-room" id="tvRoom" hidden aria-live="polite">
   <div class="tv-set" id="tvSet">
@@ -513,6 +536,17 @@ const searchForm = document.getElementById('tvSearchForm');
 const searchInput = document.getElementById('tvSearchInput');
 const searchClear = document.getElementById('tvSearchClear');
 const resultsEl = document.getElementById('tvResults');
+const statusEl = document.getElementById('tvStatus');
+
+// What Console TV is doing right now, said in words: the selection level it is
+// on, the console's intro film while it plays, and the moment a film is
+// skipped or fails. The film itself and its timing stay as they are.
+function setStatus(text) {
+  if (!statusEl) return;
+  const message = String(text || '').trim();
+  statusEl.textContent = message;
+  statusEl.hidden = !message;
+}
 
 const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const finePointer = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
@@ -896,6 +930,7 @@ function renderMakers() {
   backBtn.setAttribute('aria-label', 'Back to the previous page');
   clearRoom();
   room.hidden = true;
+  setStatus('Choose a manufacturer');
   showPick(gridHtml(makerCards(allMakers()), 'makers'));
 }
 
@@ -920,6 +955,7 @@ function renderConsoles(maker) {
   clearRoom();
   room.hidden = true;
   const entries = maker.consoles.map((id) => consoleIndex.get(id)).filter(Boolean);
+  setStatus((maker.name || maker.label || 'Manufacturer') + ' — choose a console');
   showPick(gridHtml(consoleCards(entries), 'consoles'));
 }
 
@@ -1061,6 +1097,7 @@ async function openFromSearch(entry, game) {
   state.busy = false;
   rememberConsole(entry.id, game.id);
   rememberGame(entry.id, game.id);
+  setStatus('');
   await enterEnvironment(entry, epoch, game.id);
 }
 
@@ -1077,6 +1114,7 @@ async function enterEnvironment(entry, epoch, startGameId = null) {
   if (epoch !== state.epoch) return;
   state.view = 'os';
   state.entry = entry;
+  setStatus('');
   playSound(entry.id, 'menu_open');
   const games = data.games || [];
   const ordered = startGameId
@@ -1270,6 +1308,7 @@ async function powerOn(entry) {
   clearRoom();
   state.items = [];
   state.covers = new Map();
+  setStatus(entry.name + ' — starting');
 
   // The selection screen closes, the TV opens in its place.
   if (!reduced) {
@@ -1297,9 +1336,11 @@ async function powerOn(entry) {
   const film = filmFor(entry);
   state.film = film;
   if (film) {
+    setStatus(entry.name + ' — intro film playing');
     const result = await playFilm(entry, film);
     if (epoch !== state.epoch) { state.busy = false; return; }
     if (result === 'error' || result === 'timeout') {
+      setStatus(entry.name + ' — intro film skipped (' + result + ')');
       missing.innerHTML = '<div><strong>' + esc(entry.name) + ' intro film</strong>' +
         '<span>The supplied film could not play (' + esc(result) + '). Opening the console interface instead.</span></div>';
       missing.hidden = false;
@@ -1308,12 +1349,14 @@ async function powerOn(entry) {
       missing.hidden = true;
       missing.innerHTML = '';
     } else if (result === 'cancelled') {
+      setStatus('');
       state.busy = false;
       return;
     }
   } else {
     // No verified film is supplied for this console: say so honestly, never
     // play another console's film, then open its own interface.
+    setStatus(entry.name + ' — no intro film; opening the console');
     missing.innerHTML = '<div><strong>' + esc(entry.name) + ' intro film</strong>' +
       '<span>No verified intro film is supplied for this console yet (console-boot/videos/manifest.json). Opening the console interface instead.</span></div>';
     missing.hidden = false;
@@ -1495,7 +1538,16 @@ document.addEventListener('keydown', (e) => {
   e.preventDefault();
   playSound(tiles[i].dataset.console || null, 'navigation');
   tiles[i].focus();
+  if (typeof tiles[i].scrollIntoView === 'function') {
+    tiles[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
 });
+
+// The catalog is read before anything can be chosen: say so at once, so the
+// first moment of Console TV is a status line and not a black screen.
+pick.innerHTML =
+  '<div class="tv-pick-note"><strong>Reading the console wall…</strong>' +
+  'The manufacturers and their consoles load from the AIGAMERIA Game Archive.</div>';
 
 boot();
 </script>

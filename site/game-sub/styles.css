@@ -393,6 +393,16 @@ body[data-screen="menu"] .wordmark {
   line-height: 1.62;
 }
 
+/* The line that says an action chosen on the menu (HISTORY, share, …) is
+   waiting for this setup: it reads as a notice, not as ordinary helper text. */
+#stage-notice {
+  max-width: 46ch;
+  padding: 8px 12px;
+  border-left: 2px solid var(--bone);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--bone);
+}
+
 .stage__body {
   min-height: 0;
   overflow: visible;
@@ -1637,7 +1647,13 @@ select:focus-visible {
 @media (max-width: 760px) {
   .app {
     padding-inline: clamp(14px, 4vw, 24px);
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 78px);
+    /* The fixed music bar is 62px tall plus its 8px gap and the home bar:
+       96px keeps the last option of every question clear of it. */
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+  }
+
+  .stage__main {
+    scroll-padding-bottom: 96px;
   }
 
   .bar {

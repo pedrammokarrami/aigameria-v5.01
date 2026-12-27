@@ -22,7 +22,7 @@ import {
   useState,
   type FormEvent,
 } from 'react';
-import { ArrowUp, Maximize2, Minimize2, Paperclip, Sparkles, X } from 'lucide-react';
+import { ArrowUp, Home, Maximize2, Minimize2, Paperclip, Sparkles, X } from 'lucide-react';
 import {
   createCreation,
   type CreationResult,
@@ -158,8 +158,21 @@ function initialState(): Record<string, string> {
   return builtInTable(lang) || EN;
 }
 
+// A room opened from a game's own card names that game in its address:
+// /coach/?game=minecraft&name=Minecraft. The name is shown as the room's
+// context so the visitor can see which game the room was opened for.
+function gameFromAddress(): string {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return String(params.get('name') || params.get('game') || '').trim().slice(0, 80);
+  } catch {
+    return '';
+  }
+}
+
 export function CoachAcademy() {
   const [phase, setPhase] = useState<Phase>('idle');
+  const [gameRoom] = useState<string>(gameFromAddress);
   const [language, setLanguage] = useState<string>(() => deviceLanguage());
   const [table, setTable] = useState<Record<string, string>>(initialState);
   const [request, setRequest] = useState('');
@@ -441,12 +454,31 @@ export function CoachAcademy() {
           </span>
         </div>
 
-        <span
-          data-testid="language-badge"
-          className="pointer-events-auto shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-semibold text-slate-300"
-        >
-          {languageName(language)}
-        </span>
+        <div className="pointer-events-auto flex shrink-0 items-center gap-2">
+          {gameRoom && (
+            <span
+              data-testid="coach-game"
+              title={gameRoom}
+              className="max-w-[42vw] truncate rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-semibold text-cyan-100"
+            >
+              {gameRoom}
+            </span>
+          )}
+          <a
+            href="/"
+            aria-label="Back to AIGAMERIA home"
+            data-testid="coach-home"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300"
+          >
+            <Home className="h-3.5 w-3.5" />
+          </a>
+          <span
+            data-testid="language-badge"
+            className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-semibold text-slate-300"
+          >
+            {languageName(language)}
+          </span>
+        </div>
       </header>
 
       {/* The creation core: the one object at the centre of the entry screen */}
@@ -868,7 +900,7 @@ export function CoachAcademy() {
 
       <p className="sr-only" aria-live="polite">
         {phase === 'idle'
-          ? t('core.hint')
+          ? gameRoom || ''
           : phase === 'awakening'
             ? t('engine.active')
             : phase === 'creating'

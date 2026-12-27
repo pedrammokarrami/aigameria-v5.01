@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <linearGradient id="r1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#9EE3F5"/>
+      <stop offset=".75" stop-color="#598BAC" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#3b6fa0" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="r2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2d4ff"/>
+      <stop offset=".5" stop-color="#b48cff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#5b4a9e" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="r3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#bfefff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#79C4E0" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter>
+  </defs>
+  <!-- three tilted orbit rings with glow -->
+  <g fill="none" filter="url(#g)" opacity=".7">
+    <ellipse cx="80" cy="80" rx="72" ry="22" stroke="#79C4E0" stroke-width="3" transform="rotate(-26 80 80)"/>
+    <ellipse cx="80" cy="80" rx="72" ry="22" stroke="#8B5CF6" stroke-width="2.6" transform="rotate(30 80 80)"/>
+    <ellipse cx="80" cy="80" rx="64" ry="44" stroke="#6fb6d6" stroke-width="2" transform="rotate(74 80 80)"/>
+  </g>
+  <g fill="none">
+    <ellipse cx="80" cy="80" rx="72" ry="22" stroke="url(#r1)" stroke-width="1.7" transform="rotate(-26 80 80)"/>
+    <ellipse cx="80" cy="80" rx="72" ry="22" stroke="url(#r2)" stroke-width="1.5" transform="rotate(30 80 80)"/>
+    <ellipse cx="80" cy="80" rx="64" ry="44" stroke="url(#r3)" stroke-width="1.1" transform="rotate(74 80 80)"/>
+    <ellipse cx="80" cy="80" rx="56" ry="17" stroke="#bfefff" stroke-width=".9" opacity=".5" transform="rotate(-12 80 80)" stroke-dasharray="3 5"/>
+    <ellipse cx="80" cy="80" rx="56" ry="17" stroke="#d8c8ff" stroke-width=".9" opacity=".45" transform="rotate(48 80 80)" stroke-dasharray="1 6"/>
+  </g>
+  <!-- orbit dots -->
+  <g fill="#ffffff">
+    <circle cx="22" cy="50" r="1.8" opacity=".95"/>
+    <circle cx="138" cy="104" r="1.7" opacity=".9"/>
+    <circle cx="118" cy="24" r="1.4" opacity=".8"/>
+    <circle cx="40" cy="134" r="1.4" opacity=".8"/>
+    <circle cx="146" cy="64" r="1.2" opacity=".7"/>
+  </g>
+  <!-- faint HUD brackets and data ticks -->
+  <g fill="none" stroke="#79C4E0" stroke-width="1" opacity=".45">
+    <path d="M8 22 V10 H20"/>
+    <path d="M140 10 H152 V22"/>
+    <path d="M152 138 V150 H140"/>
+    <path d="M20 150 H8 V138"/>
+    <path d="M30 28 H48 M30 32 H42"/>
+    <path d="M112 128 H130 M118 132 H130"/>
+  </g>
+</svg>

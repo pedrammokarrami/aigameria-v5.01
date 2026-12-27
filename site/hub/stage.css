@@ -1290,6 +1290,23 @@
 .stage[data-cols="2"] .mod[data-span$="x1"] .cta { width: auto; }
 .stage[data-cols="2"] .mod[data-span$="x1"] .mod-title { font-size: 1.05rem; }
 
+/* A single-row room on a phone grows to fit its own words: its body is in
+   the flow, so a two-line call to action makes the card taller instead of
+   being cut off by the 86px row and the card's overflow clip. */
+.stage[data-cols="2"] .mod[data-span$="x1"] .mod-tilt { position: relative; inset: auto; }
+.stage[data-cols="2"] .mod[data-span$="x1"] .cta-label { white-space: normal; line-height: 1.25; }
+
+/* The archive search inside the Games room: the field and its button keep
+   their own space and never draw over each other. */
+.stage[data-cols="2"] .games-search { min-width: 0; gap: 6px; padding: 4px 4px 4px 10px; }
+.stage[data-cols="2"] .games-search input { height: 44px; font-size: 15px; min-width: 0; }
+.stage[data-cols="2"] .games-search .cta { flex: 0 0 auto; max-width: 56px; padding: 8px 10px; }
+
+/* The profile room's rank pill and its face share the top edge: keep them
+   apart on a narrow card, and keep the kicker readable on the dark glass. */
+.mod[data-app="profile"] .mod-rank { max-width: calc(100% - 78px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mod-kicker, .mod-state { color: rgba(192, 212, 232, 0.96); }
+
 @media (max-width: 1100px) {
   .mod-lede { font-size: 13px; }
 }

@@ -100,6 +100,10 @@ jobs:
           send site/hub/app.js "$T/js/app.js" "$T/js"
           send site/hub/stage.js "$T/js/rooms.js" "$T/js"
           send site/hub/agc.js "$T/js/agc.js" "$T/js"
+          # The first page reads the site search beside the hub (../hub/agc.*),
+          # the same relative path the preview uses.
+          send site/hub/agc.css "$T/hub/agc.css" "$T/hub"
+          send site/hub/agc.js "$T/hub/agc.js" "$T/hub"
           send site/hub/hub.css "$T/css/hub.css" "$T/css"
           send site/hub/stage.css "$T/css/rooms.css" "$T/css"
           send site/hub/agc.css "$T/css/agc.css" "$T/css"

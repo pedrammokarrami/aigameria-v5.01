@@ -274,6 +274,7 @@ if ('serviceWorker' in navigator) {
   /* The account's own state: the access line, the profile piece's face,
      state and label. The member pieces' lock state is stage.js's. */
   function paintAccess() {
+    if (document.hidden) return;
     const account = accountNow();
     const access = $('#worldAccess');
     const accessText = account ? account.name : 'Guest';
@@ -388,6 +389,7 @@ if ('serviceWorker' in navigator) {
      store the Alerts view lists, so the number on the bell is never a number the
      room it opens cannot show. */
   function paintNoticeBadge() {
+    if (document.hidden) return;
     const badge = $('#notifBadge');
     if (!badge) return;
     const centre = window.AIGAMERIA_NOTIFY;
@@ -439,6 +441,77 @@ if ('serviceWorker' in navigator) {
       mod.style.setProperty('--my', (clampUnit((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + '%');
     }, { passive: true });
   }
+
+  /* ------------------------------------------------- return to the page -- */
+
+  /* On Back the browser restores this page. By then the stage may have
+     re-packed its rooms (the room just opened leads by use) and the entrance
+     observer may not fire again for the restored layout, so rooms on screen
+     could stay unseen and the restored scroll offset could land on another
+     room. Remember the room at the top of the view before leaving; on return
+     put that same room back at the same distance from the top, and reveal
+     everything on screen and just below it. */
+  const RETURN_KEY = 'aigameria.home.return.v1';
+
+  function roomAtTop() {
+    const stage = $('#stage');
+    if (!stage) return null;
+    let best = null;
+    $$('.mod', stage).forEach((mod) => {
+      const rect = mod.getBoundingClientRect();
+      if (!rect.height) return;
+      const visibleTop = Math.max(rect.top, 0);
+      if (visibleTop > window.innerHeight) return;
+      if (!best || visibleTop < best.visibleTop) best = { mod: mod, visibleTop: visibleTop, top: rect.top };
+    });
+    return best;
+  }
+
+  function revealInView() {
+    const stage = $('#stage');
+    if (!stage) return;
+    const limit = window.innerHeight * 1.25;
+    $$('.mod:not(.is-in)', stage).forEach((mod) => {
+      const rect = mod.getBoundingClientRect();
+      if (rect.top < limit && rect.bottom > -40) mod.classList.add('is-in');
+    });
+  }
+
+  function restoreReturn() {
+    revealInView();
+    let saved = null;
+    try { saved = JSON.parse(window.sessionStorage.getItem(RETURN_KEY) || 'null'); } catch (error) { saved = null; }
+    if (!saved || !saved.id) return;
+    const node = document.querySelector('.mod[data-app="' + String(saved.id).replace(/"/g, '') + '"]');
+    if (!node) return;
+    const delta = node.getBoundingClientRect().top - Number(saved.top || 0);
+    if (Math.abs(delta) < 2) return;
+    const limit = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const current = window.scrollY || window.pageYOffset || 0;
+    const next = Math.min(limit, Math.max(0, current + delta));
+    if (Math.abs(next - current) >= 2) window.scrollTo({ top: next, left: 0, behavior: 'auto' });
+  }
+
+  window.addEventListener('pagehide', () => {
+    const room = roomAtTop();
+    if (!room) return;
+    try {
+      window.sessionStorage.setItem(RETURN_KEY, JSON.stringify({ id: room.mod.dataset.app, top: room.top }));
+    } catch (error) { /* storage off: the browser's own restore stands */ }
+  });
+
+  window.addEventListener('pageshow', () => {
+    window.requestAnimationFrame(() => {
+      restoreReturn();
+      paintAccess();
+      paintNoticeBadge();
+      paintRoomsFact();
+      askWorldFrame();
+    });
+    // Fonts and the archive rail can settle a moment after the restored page:
+    // reveal again, without moving the scroll twice.
+    window.setTimeout(revealInView, 320);
+  });
 })();
 
 export { openGlobalSearch };

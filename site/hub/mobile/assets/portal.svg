@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 62" width="64" height="62">
+  <defs>
+    <radialGradient id="halo" cx=".5" cy=".46" r=".52">
+      <stop offset="0" stop-color="#9EE3F5" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#598BAC" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#2D4558" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="swirl" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#bfefff" stop-opacity=".6"/>
+      <stop offset=".4" stop-color="#4f86bd" stop-opacity=".55"/>
+      <stop offset=".72" stop-color="#1d3760" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#0a1626" stop-opacity=".96"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9f7ff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#9EE3F5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="metalRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f9fd"/>
+      <stop offset=".35" stop-color="#738491"/>
+      <stop offset=".7" stop-color="#1c2833"/>
+      <stop offset="1" stop-color="#93a5b2"/>
+    </linearGradient>
+    <linearGradient id="cyanRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".4" stop-color="#9EE3F5"/>
+      <stop offset="1" stop-color="#4f90ad"/>
+    </linearGradient>
+    <filter id="g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="g1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1"/></filter>
+  </defs>
+  <!-- doorway recess behind the ring -->
+  <rect x="13" y="1" width="38" height="60" rx="4" fill="#0d1f2d" stroke="#3f6f88" stroke-width="1"/>
+  <rect x="16" y="3" width="32" height="56" rx="3" fill="#0a1824"/>
+  <rect x="18" y="5" width="4" height="52" fill="#12293a"/>
+  <rect x="42" y="5" width="4" height="52" fill="#12293a"/>
+  <circle cx="32" cy="27" r="30" fill="url(#halo)"/>
+  <!-- beam of light spilling onto the floor under the ring -->
+  <rect x="26" y="40" width="12" height="21" fill="url(#beam)" filter="url(#g)"/>
+  <!-- vault housing -->
+  <circle cx="32" cy="27" r="19" fill="none" stroke="url(#metalRing)" stroke-width="4.4"/>
+  <circle cx="32" cy="27" r="19" fill="none" stroke="#0a1219" stroke-width=".8" opacity=".7"/>
+  <!-- cyan light ring -->
+  <circle cx="32" cy="27" r="16" fill="none" stroke="#00D4FF" stroke-width="4.6" opacity=".85" filter="url(#g)"/>
+  <circle cx="32" cy="27" r="16" fill="none" stroke="url(#cyanRing)" stroke-width="2.5"/>
+  <!-- hollow portal opening -->
+  <circle cx="32" cy="27" r="14" fill="url(#swirl)"/>
+  <g fill="none" stroke-linecap="round" filter="url(#g1)">
+    <path d="M23 21 C28 25.4 34 25.8 41 21.6" stroke="#9fe6fa" stroke-width="1.2" opacity=".7"/>
+    <path d="M22 33 C28 29.4 37 30.2 42 34.6" stroke="#6fb6d6" stroke-width="1.1" opacity=".6"/>
+    <path d="M27 38.4 C31.6 34.6 35.4 33 39.4 30.8" stroke="#B48CFF" stroke-width="1" opacity=".55"/>
+    <circle cx="32" cy="27" r="7" stroke="#bfefff" stroke-width=".8" opacity=".55"/>
+  </g>
+  <circle cx="32" cy="27" r="1.8" fill="#d9f7ff" opacity=".7"/>
+  <!-- floor glow -->
+  <ellipse cx="32" cy="55" rx="16" ry="4" fill="#9fe6fa" opacity=".5" filter="url(#g)"/>
+  <!-- bolts -->
+  <g fill="#d2dee7" opacity=".85">
+    <circle cx="32" cy="7" r=".9"/><circle cx="32" cy="47" r=".9"/>
+    <circle cx="12" cy="27" r=".9"/><circle cx="52" cy="27" r=".9"/>
+  </g>
+</svg>

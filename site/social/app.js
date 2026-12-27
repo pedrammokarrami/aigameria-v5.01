@@ -1299,22 +1299,23 @@
     state.feedPg += batch.length;
     if (!batch.length) { state.feedDone = true; state.feedBusy = false; return Promise.resolve(); }
     var kept = [];
-    var chain = Promise.resolve();
-    batch.forEach(function (room) {
-      chain = chain.then(function () {
-        return roomMessages(room.room_id, 6).then(function (out) {
-          if (!out.ok) return;
-          var list = out.messages.slice().reverse();
-          for (var i = 0; i < list.length; i++) {
-            var message = list[i];
-            if (!message || !message.message_id) continue;
-            if (blockedUser(message.user_id)) continue;
-            kept.push({ kind: 'message', room: room, message: message, at: message.created_at || room.last_message_at || '', id: room.room_id + ':' + message.message_id });
-          }
-        });
-      });
+    // The rooms of one page are asked together, so a slow room never holds
+    // back the others; the list is sorted by its own time after all answer.
+    var asking = batch.map(function (room) {
+      return roomMessages(room.room_id, 6).then(function (out) {
+        if (!out || !out.ok) return;
+        var found = [];
+        var list = out.messages.slice().reverse();
+        for (var i = 0; i < list.length; i++) {
+          var message = list[i];
+          if (!message || !message.message_id) continue;
+          if (blockedUser(message.user_id)) continue;
+          found.push({ kind: 'message', room: room, message: message, at: message.created_at || room.last_message_at || '', id: room.room_id + ':' + message.message_id });
+        }
+        kept = kept.concat(found);
+      }).catch(function () { /* one room's failure never empties the feed */ });
     });
-    return chain.then(function () {
+    return Promise.all(asking).then(function () {
       for (var i = 0; i < kept.length; i++) state.feedPosts.push(kept[i]);
       state.feedPosts.sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
       state.feedBusy = false;

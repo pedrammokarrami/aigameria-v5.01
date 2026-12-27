@@ -204,7 +204,8 @@ const ui = {
   run: 0,
   ending: false,
   focus: null,
-  pending: null
+  pending: null,
+  notice: ''
 };
 const music = createMusic();
 let live = null;
@@ -336,6 +337,11 @@ function stageHtml(stage) {
         <p class="eyebrow">${esc(t('stepOf', { n: index, total: QUESTIONS.length }))}</p>
         <h1 class="question" id="stage-title">${esc(t(ASK[stage]))}</h1>
         <p class="hint" id="stage-hint">${esc(hint)}</p>
+        ${
+          ui.notice
+            ? `<p class="hint" id="stage-notice" role="status">${esc(ui.notice)}</p>`
+            : ''
+        }
       </div>
       <div class="stage__body">
         ${search}
@@ -468,10 +474,12 @@ function menuAction(action) {
     music.cue('select');
     if (!isReady(state.setup, env())) {
       ui.pending = action;
+      ui.notice = t('menuNeedsSetup');
       go(resumeStage());
       return;
     }
     ui.pending = null;
+    ui.notice = '';
     startLive(action);
     return;
   }
@@ -479,10 +487,12 @@ function menuAction(action) {
     music.cue('select');
     if (!isReady(state.setup, env())) {
       ui.pending = 'type';
+      ui.notice = t('menuNeedsSetup');
       go(resumeStage());
       return;
     }
     ui.pending = null;
+    ui.notice = '';
     startLive('type');
     return;
   }
@@ -531,7 +541,23 @@ function paint() {
 /** One stage leaves upward, the next arrives from below; reduced motion skips it. */
 function go(stage) {
   if (!['menu', 'options', 'ready'].includes(stage) && !QUESTIONS.includes(stage)) return;
-  if (stage === 'menu') ui.pending = null;
+  if (stage === 'menu') {
+    // Going back to the menu cancels whatever action was waiting for setup.
+    ui.pending = null;
+    ui.notice = '';
+  }
+  // An action chosen before setup (HISTORY, share, …) opens as soon as the
+  // last question is answered: the setup finishes and the action runs once,
+  // with no extra press.
+  if (stage === 'ready' && ui.pending) {
+    const pending = ui.pending;
+    ui.pending = null;
+    ui.notice = '';
+    ui.stage = 'ready';
+    ui.run += 1;
+    startLive(pending);
+    return;
+  }
   if (stage === ui.stage && !['menu', 'ready'].includes(stage)) {
     paint();
     return;
@@ -960,6 +986,7 @@ function bindStage() {
     if (event.target.closest('#stage-start')) {
       const pending = ui.pending;
       ui.pending = null;
+      ui.notice = '';
       startLive(pending);
       return;
     }
