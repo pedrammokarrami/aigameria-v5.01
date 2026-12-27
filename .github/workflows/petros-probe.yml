@@ -1,0 +1,66 @@
+name: petros-probe
+
+on:
+  push:
+    branches: [ops/aigameria-technical-fix]
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: apps/api/requirements.txt
+      - name: Install the backend dependencies
+        run: pip install -r requirements.txt
+      - name: Call the live Petros API through the Aigameria bridge and specialists
+        run: |
+          python - <<'PY'
+          import asyncio
+          import httpx
+          from app.config import Settings
+          from app.router import BridgeRouter
+          from app.translator import translate_line, translate_strings
+
+          async def main() -> None:
+              settings = Settings(
+                  petros_enabled=True,
+                  petros_base="https://aipetros.xyz/v1",
+                  petros_model="petros-auto",
+                  petros_api_key="",
+                  local_openai_base="",
+                  aifree_enabled=False,
+              )
+              async with httpx.AsyncClient(timeout=httpx.Timeout(40.0, connect=10.0)) as client:
+                  router = BridgeRouter(settings, client)
+                  print("bridges:", [bridge.name for bridge in router.bridges])
+                  assert router.bridges[0].name == "petros-api"
+                  assert router.prefers_llm is True
+                  answer = await router.chat(
+                      [
+                          {"role": "system", "content": "Reply with the single word: ok"},
+                          {"role": "user", "content": "ping"},
+                      ],
+                      temperature=0.0,
+                      max_tokens=16,
+                      timeout=35.0,
+                  )
+                  print("router answer:", repr(answer[:120]))
+                  assert answer.strip()
+                  line = await translate_line(
+                      "Reload before the wave hits.", "fa", router, source="en", section="game_sub"
+                  )
+                  print("game_sub line:", line)
+                  assert line["ok"] and line["text"].strip()
+                  words = await translate_strings(["Hello", "World"], "fa", router)
+                  print("game_sub_interface:", words)
+                  assert len(words) == 2 and all(word.strip() for word in words)
+
+          asyncio.run(main())
+          PY
