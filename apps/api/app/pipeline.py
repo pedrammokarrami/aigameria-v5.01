@@ -200,7 +200,11 @@ _FOLD_LETTERS = str.maketrans(
 
 
 def _fold_game_text(text: str) -> str:
-    return collapse((text or "").translate(_FOLD_LETTERS)).lower()
+    folded = (text or "").translate(_FOLD_LETTERS)
+    # Arabic punctuation (؟ ، ؛) sits inside the Arabic block, so it is spaced
+    # out before matching: "الدن رینغ؟" must still end at a word boundary.
+    folded = re.sub(r"[،؛؟٪\"'`.,!?()\[\]{}:;ـ]", " ", folded)
+    return collapse(folded).lower()
 
 
 def guess_game(text: str) -> str:
