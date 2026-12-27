@@ -310,10 +310,13 @@ class GamingAgent:
                 messages,
                 temperature=0.35,
                 max_tokens=2000,
-                timeout=self.settings.upstream_timeout,
+                timeout=max(self.settings.upstream_timeout, 30.0),
             )
         except Exception as exc:  # noqa: BLE001
             log.warning("the photo pass failed: %s", exc)
+            from .diagnostics import record
+
+            record("photo.failed", str(exc)[:300])
             return None
 
         parsed = extract_json(raw)
@@ -321,9 +324,15 @@ class GamingAgent:
             parsed = await self._repair_json(raw)
         if not isinstance(parsed, dict):
             log.warning("the photo pass did not return usable JSON")
+            from .diagnostics import record
+
+            record("photo.json", raw[:200])
             return None
         if photo_answer_unreadable(parsed):
             log.warning("the photo answer did not see the picture; treating the pass as failed")
+            from .diagnostics import record
+
+            record("photo.unreadable", str(parsed.get("summary") or "")[:200])
             return None
         return parsed
 

@@ -923,30 +923,11 @@ async def normalize_question(
         if game
         else ""
     )
+    # The keyless translator comes first: it is fast and it turns "مالنیا" in
+    # "الدن رینگ" into "Malenia in Elden Ring", while a model asked to
+    # "rewrite" the question paraphrases the name away ("Malne", "best way to
+    # beat"). The model bridge is kept for the cases where it fails.
     masked, mapping = mask_terms(text, extra=[game] if game else None)
-    if getattr(router, "prefers_llm", False):
-        prompt = (
-            "Rewrite this video-game question in natural English. "
-            "Keep game titles, button names and stat abbreviations unchanged. "
-            "Return only the rewritten English question.\n\n"
-            f"{game_line}{masked}"
-        )
-        try:
-            raw = await router.chat(
-                [
-                    {"role": "system", "content": prompt_for("search_query")},
-                    {"role": "user", "content": prompt},
-                ],
-                temperature=0.0,
-                max_tokens=200,
-                timeout=8.0,
-            )
-            normalized = unmask_terms(collapse(raw), mapping)
-            if len(normalized) >= 2:
-                return normalized
-        except Exception as exc:  # noqa: BLE001
-            log.warning("Petros query normalization failed (%s); trying keyless", exc)
-
     try:
         translated = await asyncio.wait_for(
             asyncio.to_thread(_keyless_translate_sync, masked, "en", lang),
@@ -968,34 +949,30 @@ async def normalize_question(
         except Exception as exc:  # noqa: BLE001
             log.warning("deep-translator normalization failed (%s); trying the bridge", exc)
 
-    masked, mapping = mask_terms(text, extra=[game] if game else None)
-    prompt = (
-        "Rewrite this video-game question in natural English. "
-        "Keep game titles, button names and stat abbreviations unchanged. "
-        "Return only the rewritten English question.\n\n"
-        f"{game_line}{masked}"
-    )
-    try:
-        raw = await router.chat(
-            [
-                {
-                    "role": "system",
-                    "content": (
-                        "You normalize gaming questions into clear English for search. "
-                        "Output only the English question."
-                    ),
-                },
-                {"role": "user", "content": prompt},
-            ],
-            temperature=0.0,
-            max_tokens=200,
-            timeout=8.0,
+    if getattr(router, "prefers_llm", False):
+        masked, mapping = mask_terms(text, extra=[game] if game else None)
+        prompt = (
+            "Rewrite this video-game question in natural English. "
+            "Keep game titles, boss names, button names and stat abbreviations "
+            "unchanged. Return only the rewritten English question.\n\n"
+            f"{game_line}{masked}"
         )
-        normalized = unmask_terms(collapse(raw), mapping)
-        if len(normalized) >= 2:
-            return normalized
-    except Exception as exc:  # noqa: BLE001
-        log.warning("query normalization failed (%s); using the original question", exc)
+        try:
+            raw = await router.chat(
+                [
+                    {"role": "system", "content": prompt_for("search_query")},
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.0,
+                max_tokens=200,
+                timeout=8.0,
+            )
+            normalized = unmask_terms(collapse(raw), mapping)
+            if len(normalized) >= 2:
+                return normalized
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Petros query normalization failed (%s); using the question", exc)
+
     return text
 
 

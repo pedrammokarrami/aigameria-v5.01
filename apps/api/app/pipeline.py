@@ -329,10 +329,16 @@ class AigameriaPipeline:
     # -- public API ----------------------------------------------------
     async def ask(self, req: AskRequest) -> AskResponse:
         started = time.perf_counter()
-        deadline = started + max(15.0, self.settings.request_timeout - 3.0)
+        budget = max(15.0, self.settings.request_timeout - 3.0)
+        deadline = started + budget
         question = collapse(req.question)
         image = clean_image(req.image)
         lang = (req.language or "").strip().lower() or detect_language(question)
+        # The answer must still be written in the player's language: its
+        # translation gets its own share of the budget, so the research stops
+        # early instead of leaving the answer in English.
+        reserve = 0.0 if lang == "en" else 12.0
+        research_deadline = started + max(12.0, budget - reserve)
         # A photo is not a greeting: it is answered from what it shows.
         small = greeting_reply(question, lang) if not image else None
         if small is not None:
@@ -403,7 +409,7 @@ class AigameriaPipeline:
         if bundle is None:
             bundle, leader = await self.singleflight.do(
                 "shared:" + key_id,
-                lambda: self._research(game, topic, question_en, key_id, deadline, image=image),
+                lambda: self._research(game, topic, question_en, key_id, research_deadline, image=image),
             )
             tier = "miss" if leader else "singleflight"
 
@@ -578,10 +584,13 @@ class AigameriaPipeline:
         try:
             return await asyncio.wait_for(
                 self.agent.reason_photo(image=image, question=question),
-                timeout=min(remaining, self.settings.upstream_timeout),
+                timeout=min(remaining, 30.0),
             )
         except asyncio.TimeoutError:
             log.warning("the photo pass exceeded the step budget")
+            from .diagnostics import record
+
+            record("photo.timeout", "the photo pass exceeded the step budget")
             return None
 
     @staticmethod
