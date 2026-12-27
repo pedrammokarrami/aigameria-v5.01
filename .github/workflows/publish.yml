@@ -196,9 +196,15 @@ jobs:
           # The core is apps/web of the same checkout on the server: its
           # console wall (console.html) and folders are served beside it at /ai/.
           ssh_run "rm -rf $TARGET/ai && mkdir -p $TARGET/ai && cp -a $TREE/apps/web/. $TARGET/ai/ && find $TARGET/ai -name index.html | head -1"
+          # The page names its own stylesheet and script by the commit they came
+          # from, so a browser that kept the old page never shows the old UI.
+          core=$(git rev-parse --short HEAD)
+          ssh_run "sed -i -E 's|\\./src/styles\\.css(\\?v=[A-Za-z0-9]+)?\"|./src/styles.css?v=$core\"|; s|\\./src/main\\.js(\\?v=[A-Za-z0-9]+)?\"|./src/main.js?v=$core\"|' $TARGET/ai/index.html &&
+                   grep -n 'src/main.js' $TARGET/ai/index.html &&
+                   grep -n 'src/styles.css' $TARGET/ai/index.html"
           # The Coach room is the same page as the core, served at /coach/: its
           # script adds <base href="/ai/"> and reads its room from the address.
-          ssh_run "mkdir -p $TARGET/coach && cp -f $TARGET/ai/index.html $TARGET/coach/index.html && ls -l $TARGET/coach/index.html"
+          ssh_run "mkdir -p $TARGET/coach && cp -f $TARGET/ai/index.html $TARGET/coach/index.html && grep -q 'src/main.js?v=$core' $TARGET/coach/index.html && ls -l $TARGET/coach/index.html"
           # The verified intro film is the existing 51 MB file already stored on
           # the server (source file, never modified or re-downloaded): it is
           # copied back to the web path after /ai/ is rewritten, so the manifest
