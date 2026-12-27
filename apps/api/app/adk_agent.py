@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import logging
+import re
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from .config import Settings
@@ -14,9 +16,19 @@ SYSTEM_INSTRUCTION = prompt_for("coach")
 PHOTO_PROMPT_TEMPLATE = prompt_for("coach_photo")
 JSON_REPAIR_INSTRUCTION = prompt_for("json_repair")
 
-PROMPT_TEMPLATE = """GAME (best guess): {game}
+
+def today_utc() -> str:
+    """Today's date as the coach reads it, so it can judge how fresh a guide is."""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+# The prompt the coach answers from: the question, the day it is answered, the
+# live context pages and the numbered source list it must cite from.
+PROMPT_TEMPLATE = """TODAY'S DATE (UTC): {today}
+
+GAME (from the room or the question): {game}
 TOPIC: {topic}
-USER QUESTION (normalized English): {question}
+USER QUESTION: {question}
 
 RESEARCH CONTEXT (live web sources collected by the internal DeepSearch engine):
 {context}
@@ -28,15 +40,72 @@ Return ONLY a JSON object with this exact shape:
 {{"game": "string", "topic": "string", "summary": "string",
   "steps": ["step 1", "step 2", "..."],
   "loadout_or_settings": ["exact setting or loadout value"],
-  "pro_tips": ["tip"]}}
+  "pro_tips": ["tip"],
+  "used_sources": [1, 3]}}
 
 Rules:
 - Write in English, even if the question was translated from another language.
-- Use the research context for every concrete number, setting and step.
-- Steps must be ordered and specific enough to follow without extra questions.
+- Use the research context for every concrete number, setting, weapon, item and
+  step. Name the exact weapons, agents, buttons and settings the sources name.
+- Order the steps as 3 to 8 concrete actions the player can do now. Never write a
+  step that only tells the player to visit a website, read patch notes or check a
+  tracker; if the context itself lacks the answer, say clearly in "summary" what
+  is missing and still give the useful steps the context does have.
+- Prefer the newest information: compare the dates the context shows with TODAY'S
+  DATE. Do not call an old page "the latest" when the context shows a newer one.
+- "used_sources" holds the numbers from SOURCE LIST you actually relied on, and
+  none that is about another game, a shop, a coupon or a health site.
 - If the context lacks a needed detail, describe the gap inside "summary" instead
   of guessing it.
 """
+
+
+def photo_answer_unreadable(parsed: Dict[str, Any]) -> bool:
+    """Whether a photo answer admits the model never saw the picture.
+
+    A gateway that drops the image still lets the model answer, and it says so
+    in words ("the user cannot see the photo mentioned", "upload the image").
+    That answer is worse than none: it names no game and asks for what the
+    player already sent, so the photo pass treats it as a failure.
+    """
+    if not isinstance(parsed, dict):
+        return True
+    text = " ".join(
+        [
+            str(parsed.get("summary") or ""),
+            " ".join(str(item) for item in (parsed.get("steps") or [])),
+            " ".join(str(item) for item in (parsed.get("pro_tips") or [])),
+        ]
+    ).lower()
+    if not text.strip():
+        return True
+    patterns = (
+        "cannot see the photo",
+        "can't see the photo",
+        "cannot see the image",
+        "can't see the image",
+        "cannot see any photo",
+        "can't see any photo",
+        "not see the photo",
+        "not see the image",
+        "no photo was",
+        "no image was",
+        "no image provided",
+        "no photo provided",
+        "photo mentioned",
+        "image mentioned",
+        "upload the image",
+        "upload the photo",
+        "upload your screenshot",
+        "photo is not attached",
+        "image is not attached",
+        "photo was not attached",
+        "image was not attached",
+        "unable to view the image",
+        "unable to see the image",
+        "unable to see the photo",
+    )
+    return any(pattern in text for pattern in patterns)
 
 
 class GamingAgent:
@@ -172,17 +241,20 @@ class GamingAgent:
         sources: List[dict],
     ) -> Optional[Dict[str, Any]]:
         """Return the structured English answer bundle, or None on failure."""
+        today = today_utc()
         prompt = PROMPT_TEMPLATE.format(
+            today=today,
             game=game or "unknown",
             topic=topic or "general guide",
             question=question,
             context=context[: self.settings.max_context_chars] or "(no research context)",
             sources="\n".join(
-                f"- {item.get('title', '')}: {item.get('url', '')}"
-                for item in (sources or [])[:8]
+                f"[{index}] {item.get('title', '')}: {item.get('url', '')}"
+                for index, item in enumerate((sources or [])[:8], start=1)
             )
             or "(none)",
         )
+        system = f"{SYSTEM_INSTRUCTION}\n\nToday's date (UTC): {today}."
 
         raw = ""
         if self.settings.adk_enabled:
@@ -196,7 +268,7 @@ class GamingAgent:
             try:
                 raw = await self.router.chat(
                     [
-                        {"role": "system", "content": SYSTEM_INSTRUCTION + " Output valid JSON only."},
+                        {"role": "system", "content": system + " Output valid JSON only."},
                         {"role": "user", "content": prompt},
                     ],
                     temperature=0.35,
@@ -218,12 +290,17 @@ class GamingAgent:
     async def reason_photo(self, *, question: str, image: str) -> Optional[Dict[str, Any]]:
         """Answer from the photo itself: the model is given the photo the player
         sent and the question about it, and answers what the photo shows."""
+        today = today_utc()
+        prompt_text = PHOTO_PROMPT_TEMPLATE.format(question=question)
         messages = [
-            {"role": "system", "content": SYSTEM_INSTRUCTION + " Output valid JSON only."},
+            {
+                "role": "system",
+                "content": f"{prompt_text}\n\nToday's date (UTC): {today}. Output valid JSON only.",
+            },
             {
                 "role": "user",
                 "content": [
-                    {"type": "text", "text": PHOTO_PROMPT_TEMPLATE.format(question=question)},
+                    {"type": "text", "text": "Read the attached photo of my screen and answer from what it shows."},
                     {"type": "image_url", "image_url": {"url": image}},
                 ],
             },
@@ -244,6 +321,9 @@ class GamingAgent:
             parsed = await self._repair_json(raw)
         if not isinstance(parsed, dict):
             log.warning("the photo pass did not return usable JSON")
+            return None
+        if photo_answer_unreadable(parsed):
+            log.warning("the photo answer did not see the picture; treating the pass as failed")
             return None
         return parsed
 

@@ -344,7 +344,7 @@ class BridgeRouter:
                     path="/chat/completions",
                     model=(self.settings.petros_model or "petros-auto").strip(),
                     api_key=(self.settings.petros_api_key or "").strip(),
-                    vision=True,
+                    vision=bool(self.settings.petros_vision),
                     catalog="",
                 )
             )

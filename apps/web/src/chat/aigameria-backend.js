@@ -1,15 +1,17 @@
 // The Aigameria backend behind the chat.
 //
-// The site's own backend answers `POST /api/v1/ask` with the question in
-// `question` and the photo in `image` when one was sent, and answers with
-// `{ ok, markdown, media? }`. This module turns that into the
+// The site's own backend answers `POST /aigameria-ai/api/v1/ask` with the
+// question in `question`, the game in `game`, the photo in `image` when one was
+// sent, and answers with `{ ok, markdown, structured, answer_language, media? }`.
+// That service is the coach with the photo reader and the language specialists,
+// served on the site's own origin. This module turns its answer into the
 // `window.AigameriaAPI` object the chat sends to, so the page talks to the real
 // bot instead of saying that no API is connected.
 //
 // A host page may still set `window.AigameriaAPI` itself, before or after load:
 // that one wins and nothing here is called.
 
-const ASK_PATH = '/api/v1/ask';
+const ASK_PATH = '/aigameria-ai/api/v1/ask';
 const TOKEN_KEY = 'aigameria.token';
 const SITE_ORIGIN = 'https://aigameria.com';
 // The photo is read at this size: the coach reads the screen the photo shows,

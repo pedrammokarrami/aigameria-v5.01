@@ -110,14 +110,120 @@ HEADINGS: Dict[str, Dict[str, str]] = {
 }
 
 
+# Game names as players write them in their own language and script, mapped to
+# the exact title the web writes. A declared game always wins over these.
+GAME_ALIASES: Dict[str, str] = {
+    "الدن رینگ": "Elden Ring",
+    "الدن رينغ": "Elden Ring",
+    "الدر رینگ": "Elden Ring",
+    "الدرين رينغ": "Elden Ring",
+    "إلدن رينغ": "Elden Ring",
+    "دارک سولز": "Dark Souls",
+    "دارك سولز": "Dark Souls",
+    "بلادبورن": "Bloodborne",
+    "سکیرو": "Sekiro",
+    "سيكيرو": "Sekiro",
+    "والورانت": "Valorant",
+    "فالورانت": "Valorant",
+    "فالورنت": "Valorant",
+    "ولورانت": "Valorant",
+    "کانتر استرایک": "Counter-Strike 2",
+    "كانتر استرايك": "Counter-Strike 2",
+    "کالاف دیوتی": "Call of Duty",
+    "كول أوف ديوتي": "Call of Duty",
+    "كال اوف ديوتي": "Call of Duty",
+    "وارزون": "Warzone",
+    "وورزون": "Warzone",
+    "فورتنایت": "Fortnite",
+    "فورتنايت": "Fortnite",
+    "ماینکرفت": "Minecraft",
+    "ماين كرافت": "Minecraft",
+    "ماينكرافت": "Minecraft",
+    "اپکس لجندز": "Apex Legends",
+    "ایپکس لجندز": "Apex Legends",
+    "أبيكس ليجندز": "Apex Legends",
+    "دوتا ۲": "Dota 2",
+    "دوتا 2": "Dota 2",
+    "لیگ آو لجندز": "League of Legends",
+    "ليگ آو لجندز": "League of Legends",
+    "پابجی": "PUBG",
+    "ببجي": "PUBG",
+    "راکت لیگ": "Rocket League",
+    "رینبو سیکس": "Rainbow Six Siege",
+    "رينبو سيكس": "Rainbow Six Siege",
+    "هلدایورز ۲": "Helldivers 2",
+    "هلدایورز": "Helldivers 2",
+    "دستینی ۲": "Destiny 2",
+    "مارول ریوالز": "Marvel Rivals",
+    "جنسین ایمپکت": "Genshin Impact",
+    "جينشين": "Genshin Impact",
+    "بالدرز گیت": "Baldur's Gate 3",
+    "سایبرپانک": "Cyberpunk 2077",
+    "گاد آو وار": "God of War",
+    "هالو نایت": "Hollow Knight",
+    "استاردو ولی": "Stardew Valley",
+    "تراریا": "Terraria",
+    "جی تی ای": "GTA",
+    "جي تي ايه": "GTA",
+    "فیفا": "FIFA",
+    "کلش رویال": "Clash Royale",
+    "کلش آو کلنز": "Clash of Clans",
+    "هیرث استون": "Hearthstone",
+    "اسکیپ فرام تارکوف": "Escape from Tarkov",
+    "مورتال کامبت": "Mortal Kombat 1",
+    "استریت فایتر": "Street Fighter 6",
+}
+
+# Arabic and Persian write some letters differently for the same name: fold them
+# so "الدن رينغ" and "الدن رینگ" are the same game to the match.
+_FOLD_LETTERS = str.maketrans(
+    {
+        "ي": "ی",
+        "ك": "ک",
+        "ة": "ه",
+        "ۀ": "ه",
+        "أ": "ا",
+        "إ": "ا",
+        "آ": "ا",
+        "ٱ": "ا",
+        "\u0640": "",
+        "\u064b": "",
+        "\u064c": "",
+        "\u064d": "",
+        "\u064e": "",
+        "\u064f": "",
+        "\u0650": "",
+        "\u0651": "",
+        "\u0652": "",
+    }
+)
+
+
+def _fold_game_text(text: str) -> str:
+    return collapse((text or "").translate(_FOLD_LETTERS)).lower()
+
+
 def guess_game(text: str) -> str:
     """The game a question names, as the web writes it, or nothing at all.
 
     A wrong game is worse than none: it sends the research to the wrong
     guides, so this only answers when the question really names a game.
+    Persian, Arabic and other scripts name the games in their own letters, so
+    those names are read through the alias table first.
     """
     cleaned = collapse(text)
-    lowered = cleaned.lower()
+    lowered = _fold_game_text(cleaned)
+    for alias in sorted(GAME_ALIASES, key=len, reverse=True):
+        folded = _fold_game_text(alias)
+        if not folded:
+            continue
+        pattern = (
+            r"(?<![\w\u0600-\u06FF])"
+            + re.escape(folded)
+            + r"(?![\w\u0600-\u06FF])"
+        )
+        if re.search(pattern, lowered):
+            return GAME_ALIASES[alias]
     for name in sorted(KNOWN_GAMES, key=len, reverse=True):
         if name.lower() in lowered:
             return name
@@ -241,8 +347,13 @@ class AigameriaPipeline:
                 structured=structured,
                 speech=speech_plan(structured.model_dump(), question=question, language=code),
             )
-        question_en = await normalize_question(question, lang, self.router)
-        game = collapse(req.game or "") or guess_game(question_en)
+        # The game is known before the question is translated: the room may name
+        # it, or the question itself does ("الدن رینگ" is Elden Ring). Handing
+        # it to the translator keeps the title from being rewritten as another
+        # game on the way to English.
+        declared_game = collapse(req.game or "") or guess_game(question)
+        question_en = await normalize_question(question, lang, self.router, game=declared_game)
+        game = declared_game or guess_game(question_en)
         topic = collapse(req.topic or "") or guess_topic(question_en)
         if image:
             # The same words with another screen are another answer, so the
@@ -349,8 +460,9 @@ class AigameriaPipeline:
         deadline = deadline or (time.perf_counter() + 40.0)
         if image:
             # The photo is what the player is looking at: the coach reads it
-            # first and answers how to get past the part it shows. When the
-            # photo pass fails, the web research below answers instead.
+            # first and answers how to get past the part it shows. A text search
+            # of the question alone names a different game, so when the photo
+            # cannot be read the answer says so instead of guessing.
             structured = await self._photo_pass(image, question_en, deadline)
             if structured and structured.get("steps"):
                 bundle = self._normalize_structured(structured, game, topic, [])
@@ -360,6 +472,16 @@ class AigameriaPipeline:
                     ttl=self.settings.shared_cache_ttl,
                 )
                 return bundle
+            log.warning("the photo pass did not read the photo; answering honestly")
+            structured = self._photo_unreadable_structured(game)
+            bundle = self._normalize_structured(structured, game, topic, [])
+            await self.cache.set_json(
+                self.settings.redis_prefix + "shared:" + key_id,
+                bundle,
+                ttl=self.settings.shared_cache_ttl,
+            )
+            return bundle
+
         search = await self.search.run(game=game, topic=topic, question=question_en)
         sources = list(search.sources)
 
@@ -375,6 +497,8 @@ class AigameriaPipeline:
             )
             return bundle
 
+        context = search.context
+        highlights = list(search.highlights)
         remaining = deadline - time.perf_counter()
         try:
             structured = await asyncio.wait_for(
@@ -382,7 +506,7 @@ class AigameriaPipeline:
                     game=game,
                     topic=topic,
                     question=question_en,
-                    context=search.context,
+                    context=context,
                     sources=sources,
                 ),
                 timeout=max(5.0, min(remaining, self.settings.upstream_timeout + 2)),
@@ -422,14 +546,13 @@ class AigameriaPipeline:
             except asyncio.TimeoutError:
                 log.warning("follow-up agent pass timed out")
                 structured = None
-            if not structured or not structured.get("steps"):
-                structured = self._fallback_structured(
-                    game,
-                    topic,
-                    context or search.context,
-                    merged_highlights,
-                )
             sources = merged_sources
+            highlights = merged_highlights
+
+        # Whatever the model returned, an answer with no steps is built from the
+        # research itself: the two placeholder lines are never shown.
+        if not structured or not structured.get("steps"):
+            structured = self._fallback_structured(game, topic, context, highlights)
 
         bundle = self._normalize_structured(structured, game, topic, sources)
         await self.cache.set_json(
@@ -457,6 +580,98 @@ class AigameriaPipeline:
             log.warning("the photo pass exceeded the step budget")
             return None
 
+    @staticmethod
+    def _photo_unreadable_structured(game: str) -> Dict[str, Any]:
+        """The honest answer when the photo itself could not be read."""
+        return {
+            "game": game,
+            "topic": "photo answer",
+            "summary": (
+                "The photo arrived, but the image reader could not answer from it "
+                "this time. Send the screenshot again and the coach will read the "
+                "screen itself."
+            ),
+            "steps": [
+                "Take a screenshot that shows the whole screen, including the HUD, the boss bar or the menu name.",
+                "Send it again with a short note: the game, and the part you want to get past.",
+                "If the screen is dark or a popup is open, show the gameplay screen itself.",
+            ],
+            "loadout_or_settings": [],
+            "pro_tips": [],
+        }
+
+    @staticmethod
+    def _select_sources(
+        sources: List[dict],
+        game: str,
+        topic: str,
+        used: Any = None,
+    ) -> List[dict]:
+        """The sources to show: the ones the coach used, never a junk redirect."""
+        from urllib.parse import urlparse
+
+        from .deep_search import clean_source_title, unwrap_redirect_url
+
+        base = list(sources or [])[:8]
+
+        def clean(source: dict) -> Optional[Dict[str, str]]:
+            url = unwrap_redirect_url(str((source or {}).get("url") or ""))
+            if not url.startswith("http"):
+                return None
+            host = (urlparse(url).netloc or "").lower().lstrip("www.")
+            if host.endswith("bing.com") or host.endswith("google.com") or host.endswith("duckduckgo.com"):
+                return None
+            return {"title": clean_source_title(str((source or {}).get("title") or ""), url), "url": url}
+
+        requested: List[dict] = []
+        if isinstance(used, (list, tuple)):
+            for item in used:
+                try:
+                    index = int(item)
+                except (TypeError, ValueError):
+                    continue
+                if 1 <= index <= len(base):
+                    cleaned = clean(base[index - 1])
+                    if cleaned and all(cleaned["url"] != keep["url"] for keep in requested):
+                        requested.append(cleaned)
+        if requested:
+            return requested[:8]
+
+        tokens = {token for token in re.findall(r"[a-z0-9]{4,}", f"{game} {topic}".lower())}
+        gaming_hints = (
+            "fextralife", "wiki", "ign.com", "game8", "polygon", "pcgamer", "dexerto",
+            "rockpapershotgun", "gamespot", "gamesradar", "eurogamer", "screenrant",
+            "thegamer", "steamcommunity", "reddit.com", "youtube.com", "playvalorant",
+            "callofduty", "fortnite", "epicgames", "minecraft", "prosettings",
+            "tracker.gg", "op.gg", "codmunity", "wzstats", "liquipedia", "dotesports",
+            "oneesports", "gamefaqs", "pushsquare", "nintendolife", "powerpyx",
+            "steamdb", "cs2", "genshin", "prydwen", "hoyolab", "ludo.guide",
+        )
+        junk_hints = (
+            "mayoclinic", "imdb.com", "gov.uk", "currys.co.uk", "nytimes.com",
+            "usatoday.com", "whatsapp.com", "simplycodes", "brownells", "wikihow.com/Build-a-Computer",
+        )
+        scored: List[tuple] = []
+        for index, source in enumerate(base):
+            cleaned = clean(source)
+            if not cleaned:
+                continue
+            haystack = f"{cleaned['url']} {cleaned['title']}".lower()
+            score = 0
+            if any(hint in cleaned["url"].lower() for hint in gaming_hints):
+                score += 2
+            if any(token in haystack for token in tokens):
+                score += 3
+            if any(hint in haystack for hint in junk_hints):
+                score -= 2
+            if score > 0:
+                scored.append((score, index, cleaned))
+        scored.sort(key=lambda item: (-item[0], item[1]))
+        if not scored:
+            # No clear winner: keep the first sources that are not redirects.
+            return [clean(source) for source in base if clean(source)][:3]
+        return [item[2] for item in scored][:8]
+
     def _normalize_structured(
         self,
         data: Dict[str, Any],
@@ -472,11 +687,7 @@ class AigameriaPipeline:
             "steps": as_string_list(data.get("steps"), limit=14),
             "loadout_or_settings": as_string_list(data.get("loadout_or_settings"), limit=14),
             "pro_tips": as_string_list(data.get("pro_tips"), limit=10),
-            "sources": [
-                {"title": str(source.get("title", ""))[:200], "url": str(source.get("url", ""))}
-                for source in (sources or [])
-                if str(source.get("url", "")).startswith("http")
-            ][:8],
+            "sources": self._select_sources(sources, game, topic, data.get("used_sources")),
             "language": "en",
         }
         if not bundle["summary"]:
@@ -488,8 +699,8 @@ class AigameriaPipeline:
             )
         if not bundle["steps"]:
             bundle["steps"] = [
-                "The research did not return a verified step-by-step sequence.",
-                "Ask again with the exact game, mode or mission name for a precise guide.",
+                "Ask again in a moment for a fresh live answer.",
+                "Add the exact boss, weapon or mission name if you can.",
             ]
         return bundle
 
@@ -500,27 +711,41 @@ class AigameriaPipeline:
         context: str,
         highlights: List[str],
     ) -> Dict[str, Any]:
-        usable = [item for item in highlights if len(item) >= 30][:10]
+        """A useful answer built from the research when the model gave no steps."""
+        usable: List[str] = []
+        for item in highlights or []:
+            text = collapse(str(item or ""))
+            if len(text) < 25 or text in usable:
+                continue
+            usable.append(text[:220])
+            if len(usable) >= 8:
+                break
         numeric = [item for item in usable if re.search(r"\d", item)][:5]
         if usable:
-            summary = (
-                "These are the details the live web gives for this question, read "
-                "from guides, wikis and patch notes in the order they were found. "
-                "Nothing here is invented."
-            )
-        else:
-            summary = (
-                "No live sources could be retrieved for this question, so there is no "
-                "verified step-by-step data to give. No steps, settings or numbers were "
-                "invented."
-            )
+            subject = game or topic or "this question"
+            return {
+                "game": game,
+                "topic": topic,
+                "summary": (
+                    f"These details come straight from the live guides found for {subject}; "
+                    "nothing here is invented."
+                ),
+                "steps": usable[:6],
+                "loadout_or_settings": numeric,
+                "pro_tips": usable[6:8],
+            }
         return {
             "game": game,
             "topic": topic,
-            "summary": summary,
-            "steps": usable
-            or ["No verified data was found for this question."],
-            "loadout_or_settings": numeric,
+            "summary": (
+                "No live guide could be read for this question just now, so nothing is "
+                "guessed here."
+            ),
+            "steps": [
+                "Name the exact game, and the boss, weapon or mission you want help with.",
+                "Ask again in a moment so the live guides can be read for it.",
+            ],
+            "loadout_or_settings": [],
             "pro_tips": [],
         }
 

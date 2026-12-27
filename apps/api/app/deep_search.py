@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import logging
 import random
 import re
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Iterable, List, Optional, Sequence, Set
 from urllib.parse import parse_qs, quote_plus, unquote, urlparse
 
@@ -23,6 +25,60 @@ except Exception:  # pragma: no cover
         DDGS = None  # type: ignore[assignment]
 
 log = logging.getLogger(__name__)
+
+# A search engine's own click-through link is not the source: Bing wraps the
+# real address in `u=a1<base64url>` and DuckDuckGo/Google use their own query
+# parameters. The real address is what the answer must cite.
+_BING_HOSTS = ("bing.com",)
+
+
+def unwrap_redirect_url(url: str) -> str:
+    """The real page behind a search engine's redirect link, or the url as is."""
+    raw = (url or "").strip()
+    if not raw:
+        return ""
+    if raw.startswith("//"):
+        raw = "https:" + raw
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return raw
+    host = (parsed.netloc or "").lower()
+    query = parse_qs(parsed.query or "")
+    if host.endswith(_BING_HOSTS) and parsed.path.startswith("/ck/"):
+        value = (query.get("u") or [""])[0]
+        if value.startswith("a1"):
+            encoded = value[2:]
+            try:
+                decoded = base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4)).decode(
+                    "utf-8", "ignore"
+                )
+            except Exception:
+                decoded = ""
+            if decoded.startswith("http"):
+                return decoded
+    if "uddg=" in (parsed.query or ""):
+        value = (query.get("uddg") or [""])[0]
+        if value.startswith("http"):
+            return unquote(value)
+    if host.endswith("google.com") and parsed.path == "/url":
+        value = (query.get("q") or query.get("url") or [""])[0]
+        if value.startswith("http"):
+            return value
+    if parsed.scheme not in {"http", "https"}:
+        return ""
+    return raw
+
+
+def clean_source_title(title: str, url: str = "") -> str:
+    """A source title fit for a link: one line, not a pile of joined titles."""
+    text = collapse(title or "")
+    if not text:
+        text = collapse(url or "")
+    # Search results sometimes join several page titles with an ellipsis; the
+    # first one is the page's own title.
+    text = text.split(" … ")[0].split("...")[0].strip()
+    return text[:120]
 
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -134,24 +190,41 @@ class DeepSearch:
         question: str,
         extra_query: Optional[str] = None,
     ) -> List[str]:
-        subject = collapse(" ".join(part for part in (game, topic) if part)) or collapse(question)
+        """The searches for this question, newest first and year-aware.
+
+        A question about patch notes, the meta or the newest update gets the
+        current year and the "patch notes / meta" wording in its first queries,
+        so a page from an older season is not read as the latest one.
+        """
+        year = datetime.now(timezone.utc).year
+        question = collapse(question)
+        subject = collapse(" ".join(part for part in (game, topic) if part)) or question
+        wording = f"{question} {topic}".lower()
+        fresh = bool(
+            re.search(
+                r"latest|newest|new |patch|update|meta|tier|season|current|right now|today|this week|recent",
+                wording,
+            )
+        )
         candidates: List[str] = []
         if extra_query:
             candidates.append(collapse(extra_query))
+        if fresh and subject:
+            candidates.append(f"{subject} {year} patch notes update")
+            candidates.append(f"{subject} meta tier list {year}")
         if question:
-            candidates.append(collapse(f"{game} {topic} {question}"))
+            if game and game.lower() not in question.lower():
+                candidates.append(collapse(f"{game} {question}"))
+            else:
+                candidates.append(question)
         if subject:
-            candidates.append(f"{subject} guide walkthrough")
+            candidates.append(f"{subject} guide walkthrough {year}")
             candidates.append(f"{subject} step by step tutorial")
+            candidates.append(f"{subject} best settings loadout build {year}")
             if self.settings.reddit_search:
                 candidates.append(f"{subject} site:reddit.com")
-            candidates.append(f"{subject} best settings loadout build")
-            candidates.append(f"{subject} tips guide")
-        if game:
-            if self.settings.reddit_search:
-                candidates.append(f"{game} {topic} reddit walkthrough".strip())
-            candidates.append(f"{game} latest patch notes update")
-            candidates.append(f"{game} tier list meta")
+        if game and not fresh:
+            candidates.append(f"{game} latest patch notes {year}")
         queries: List[str] = []
         for query in candidates:
             query = collapse(query)
@@ -261,7 +334,7 @@ class DeepSearch:
                 link = node.select_one("h2 a")
                 if link is None:
                     continue
-                url = str(link.get("href") or "").strip()
+                url = unwrap_redirect_url(str(link.get("href") or "").strip())
                 if not url.startswith("http"):
                     continue
                 snippet_node = node.select_one(".b_caption p") or node.select_one("p")
@@ -301,10 +374,10 @@ class DeepSearch:
         if "uddg=" in (parsed.query or ""):
             values = parse_qs(parsed.query).get("uddg") or []
             if values:
-                return unquote(values[0])
+                return unwrap_redirect_url(unquote(values[0]))
         if parsed.scheme not in {"http", "https"}:
             return ""
-        return href
+        return unwrap_redirect_url(href)
 
     @staticmethod
     def _norm_url(url: str) -> str:
@@ -466,19 +539,25 @@ class DeepSearch:
         sources: List[dict] = []
         seen: Set[str] = set()
         for page in pages:
-            key = DeepSearch._norm_url(page.url)
+            url = unwrap_redirect_url(page.url)
+            key = DeepSearch._norm_url(url)
             if not key or key in seen:
                 continue
             seen.add(key)
-            sources.append({"title": page.title[:200], "url": page.url})
+            sources.append(
+                {"title": clean_source_title(page.title, url), "url": url}
+            )
         for hit in hits:
             if len(sources) >= 8:
                 break
-            key = DeepSearch._norm_url(hit.url)
+            url = unwrap_redirect_url(hit.url)
+            key = DeepSearch._norm_url(url)
             if not key or key in seen:
                 continue
             seen.add(key)
-            sources.append({"title": hit.title[:200], "url": hit.url})
+            sources.append(
+                {"title": clean_source_title(hit.title, url), "url": url}
+            )
         return sources
 
 

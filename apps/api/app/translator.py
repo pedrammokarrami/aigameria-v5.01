@@ -256,8 +256,13 @@ def detect_language(text: str) -> str:
     return best_lang
 
 
-def mask_terms(text: str) -> Tuple[str, Dict[str, str]]:
-    """Replace gaming terms with placeholders so translations keep them intact."""
+def mask_terms(text: str, extra: Optional[List[str]] = None) -> Tuple[str, Dict[str, str]]:
+    """Replace gaming terms with placeholders so translations keep them intact.
+
+    ``extra`` holds whole phrases that must come back exactly as written, such
+    as the game title the player asked about ("Elden Ring", "Counter-Strike 2"):
+    a translator that never sees that title cannot rename it to another game.
+    """
     mapping: Dict[str, str] = {}
 
     def _replace(match: re.Match) -> str:
@@ -265,7 +270,13 @@ def mask_terms(text: str) -> Tuple[str, Dict[str, str]]:
         mapping[token] = match.group(0)
         return token
 
-    masked = _TERM_PATTERN.sub(_replace, text or "")
+    working = text or ""
+    phrases = [str(item).strip() for item in (extra or []) if str(item or "").strip()]
+    phrases = sorted({p for p in phrases if len(p) >= 2}, key=len, reverse=True)
+    if phrases:
+        extra_pattern = re.compile("|".join(re.escape(p) for p in phrases), re.IGNORECASE)
+        working = extra_pattern.sub(_replace, working)
+    masked = _TERM_PATTERN.sub(_replace, working)
     return masked, mapping
 
 
@@ -635,7 +646,7 @@ def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[
         return dict(bundle)
 
     document = "\n".join(entry[2] for entry in entries)
-    masked, mapping = mask_terms(document)
+    masked, mapping = mask_terms(document, extra=[str(bundle.get("game") or "")])
     try:
         translated = _keyless_translate_sync(masked, target, source="en")
     except Exception as exc:  # noqa: BLE001
@@ -887,21 +898,38 @@ async def translate_line(
     return {"ok": False, "text": "", "engine": "", "reason": "translate"}
 
 
-async def normalize_question(question: str, lang: str, router: BridgeRouter) -> str:
-    """Normalize the user's question to English so cache hits are shared."""
+async def normalize_question(
+    question: str,
+    lang: str,
+    router: BridgeRouter,
+    game: str = "",
+) -> str:
+    """Normalize the user's question to English so cache hits are shared.
+
+    When the game is known (declared on the request or named in the question),
+    it travels into the prompt and the mask: the English question must name it
+    exactly as the web writes it, never another game the translator guessed.
+    """
     text = collapse(question)
     if not text:
         return ""
     if lang == "en":
         return text
 
-    masked, mapping = mask_terms(text)
+    game = collapse(game or "")
+    game_line = (
+        f"The game is: {game}. Write that exact title, spelled exactly like that "
+        "(the question may name it in another language or script).\n"
+        if game
+        else ""
+    )
+    masked, mapping = mask_terms(text, extra=[game] if game else None)
     if getattr(router, "prefers_llm", False):
         prompt = (
             "Rewrite this video-game question in natural English. "
             "Keep game titles, button names and stat abbreviations unchanged. "
             "Return only the rewritten English question.\n\n"
-            f"{masked}"
+            f"{game_line}{masked}"
         )
         try:
             raw = await router.chat(
@@ -932,7 +960,7 @@ async def normalize_question(question: str, lang: str, router: BridgeRouter) -> 
 
     if _has_translators():
         try:
-            masked, mapping = mask_terms(text)
+            masked, mapping = mask_terms(text, extra=[game] if game else None)
             translated = await _deep_translate(masked, "en", source=lang)
             normalized = unmask_terms(collapse(translated), mapping)
             if len(normalized) >= 2:
@@ -940,12 +968,12 @@ async def normalize_question(question: str, lang: str, router: BridgeRouter) -> 
         except Exception as exc:  # noqa: BLE001
             log.warning("deep-translator normalization failed (%s); trying the bridge", exc)
 
-    masked, mapping = mask_terms(text)
+    masked, mapping = mask_terms(text, extra=[game] if game else None)
     prompt = (
         "Rewrite this video-game question in natural English. "
         "Keep game titles, button names and stat abbreviations unchanged. "
         "Return only the rewritten English question.\n\n"
-        f"{masked}"
+        f"{game_line}{masked}"
     )
     try:
         raw = await router.chat(
@@ -990,7 +1018,10 @@ async def _translate_bundle_bridge(
         raise ValueError("nothing to translate")
     values = [entry[2] for entry in entries]
 
-    masked_json, mapping = mask_terms(json.dumps(values, ensure_ascii=False))
+    masked_json, mapping = mask_terms(
+        json.dumps(values, ensure_ascii=False),
+        extra=[str(bundle.get("game") or "")],
+    )
     prompt = (
         f"Target language: {_language_label(target)}\n"
         f"This JSON array contains {len(values)} strings. Translate every string "

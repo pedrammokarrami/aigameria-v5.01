@@ -105,6 +105,11 @@ class Settings(BaseSettings):
     petros_model: str = "petros-auto"
     petros_api_key: str = ""
     petros_timeout: float = 60.0
+    # The Petros gateway forwards text only: a photo sent through it reaches the
+    # model with its image part dropped, and the model answers that it cannot
+    # see the photo. Photos therefore go to the bridges that really hand the
+    # image on (the node's own gateway on 127.0.0.1:18900 and AIFreeForever).
+    petros_vision: bool = False
 
     # ------------------------------------------------------------------
     # Google ADK gaming agent.

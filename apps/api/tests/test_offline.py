@@ -373,7 +373,9 @@ def test_petros_is_the_first_bridge_and_works_without_a_key() -> None:
     assert first.path == "/chat/completions"
     assert first.model == "petros-auto"
     assert first.api_key == ""
-    assert first.vision is True
+    # The Petros gateway forwards text only: a photo sent through it reaches the
+    # model without its image, so photos go to the bridges that really read one.
+    assert first.vision is False
     assert router.prefers_llm is True
 
     off = BridgeRouter(
