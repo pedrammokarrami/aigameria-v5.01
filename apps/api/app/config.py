@@ -45,7 +45,7 @@ class Settings(BaseSettings):
     # container, so the service answers with a clean JSON 504 before the
     # platform kills the request.
     # ------------------------------------------------------------------
-    request_timeout: float = 45.0
+    request_timeout: float = 50.0
     upstream_timeout: float = 20.0
     search_timeout: float = 6.0
     fetch_timeout: float = 4.0

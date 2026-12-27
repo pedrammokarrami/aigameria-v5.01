@@ -218,8 +218,12 @@ def parse_aifree_answer(text: str) -> str:
 
 
 def model_version(model_id: str) -> tuple:
-    """The version numbers a model id carries, e.g. gpt-6.3-astra -> (6, 3)."""
-    numbers = re.findall(r"\d+(?:\.\d+)?", str(model_id or ""))
+    """The version numbers a model id carries, e.g. gpt-6.3-astra -> (6, 3).
+
+    A size suffix such as "30b" or "7b" is the parameter count, not a version,
+    so it is left out: "nemotron-3-nano-omni-30b" is version 3, not 3.30.
+    """
+    numbers = re.findall(r"(?<![a-z0-9])\d+(?:\.\d+)?(?![a-z0-9])", str(model_id or "").lower())
     version: List[int] = []
     for number in numbers[:2]:
         version.extend(int(part) for part in number.split("."))
@@ -490,18 +494,31 @@ class BridgeRouter:
         # A message that carries a photo goes only to the bridges that hand the
         # photo on to the model: a text-only path would drop it silently.
         with_image = has_image(messages)
+        budget = max(5.0, timeout or self.settings.upstream_timeout)
+        started = time.monotonic()
+        deadline = started + budget
         for bridge in self._order():
             if with_image and not bridge.vision:
                 continue
+            left = deadline - time.monotonic()
+            if left < 2.0:
+                errors.append("the step budget ran out before every bridge was asked")
+                break
             models = await self._models_for(bridge, image=with_image)
             if not models:
                 errors.append(f"{bridge.name}: no model in its catalog takes this request")
                 continue
             for model in models:
+                left = deadline - time.monotonic()
+                if left < 2.0:
+                    break
+                # A photo is given to more than one vision model in turn, so no
+                # single slow one can take the whole photo budget.
+                call_timeout = min(left, 22.0) if with_image else left
                 try:
                     text = await asyncio.wait_for(
-                        self._call(bridge, messages, temperature, max_tokens, model),
-                        timeout=timeout or self.settings.upstream_timeout,
+                        self._call(bridge, messages, temperature, max_tokens, model, call_timeout),
+                        timeout=call_timeout,
                     )
                 except Exception as exc:  # noqa: BLE001 - a model that refuses moves on
                     status = status_of(exc)
@@ -520,6 +537,12 @@ class BridgeRouter:
                         # the next model in its list is asked.
                         self._pause_model(model, 60.0)
                         errors.append(f"{bridge.name}/{model}: HTTP {status}")
+                        continue
+                    if status == 0 and bridge.catalog in ("local", "gateway"):
+                        # A model that hangs is that model's own fault: the next
+                        # vision model is still asked instead of failing the pool.
+                        self._pause_model(model, 60.0)
+                        errors.append(f"{bridge.name}/{model}: {type(exc).__name__}")
                         continue
                     self._record_failure(bridge, exc)
                     errors.append(f"{bridge.name}/{model}: {type(exc).__name__}: {exc}")
@@ -612,12 +635,13 @@ class BridgeRouter:
         temperature: float,
         max_tokens: int,
         model: Optional[str] = None,
+        timeout: Optional[float] = None,
     ) -> str:
         chosen = model or bridge.model
         if bridge.kind == "aifree_chat":
             return await self._aifree_chat(bridge, messages, chosen)
         if bridge.kind == "openai_chat":
-            return await self._openai_chat(bridge, messages, temperature, max_tokens, chosen)
+            return await self._openai_chat(bridge, messages, temperature, max_tokens, chosen, timeout)
         if bridge.kind == "text_post":
             return await self._text_post(bridge, messages, temperature, max_tokens, chosen)
         if bridge.kind == "ddg_chat":
@@ -659,6 +683,7 @@ class BridgeRouter:
         temperature: float,
         max_tokens: int,
         model: str = "",
+        timeout: Optional[float] = None,
     ) -> str:
         headers = {
             **self._session_headers(),
@@ -678,7 +703,15 @@ class BridgeRouter:
             # instead.
             payload["private"] = True
             payload["referrer"] = "aigameria.ai"
-        response = await self.client.post(f"{bridge.base}{bridge.path}", json=payload, headers=headers)
+        request_timeout = (
+            httpx.Timeout(max(5.0, float(timeout)), connect=10.0) if timeout else None
+        )
+        response = await self.client.post(
+            f"{bridge.base}{bridge.path}",
+            json=payload,
+            headers=headers,
+            timeout=request_timeout,
+        )
         response.raise_for_status()
         data = response.json()
         choices = data.get("choices") or []

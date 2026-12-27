@@ -286,6 +286,9 @@ def test_a_model_id_names_its_tier_and_version() -> None:
     assert model_version("openai/gpt-6.3-astra") == (6, 3)
     assert model_version("gpt-6-3-astra") == (6, 3)
     assert model_version("openai/gpt-6-luna") == (6,)
+    # A parameter count is not a version: 30b is a size, not 30.
+    assert model_version("nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free") == (3,)
+    assert model_version("nemotron-3.5-super-vl-free") == (3, 5)
 
 
 def test_the_newest_top_tier_model_is_asked_first() -> None:

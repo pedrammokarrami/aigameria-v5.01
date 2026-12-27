@@ -584,7 +584,7 @@ class AigameriaPipeline:
         try:
             return await asyncio.wait_for(
                 self.agent.reason_photo(image=image, question=question),
-                timeout=min(remaining, 30.0),
+                timeout=min(remaining, 36.0),
             )
         except asyncio.TimeoutError:
             log.warning("the photo pass exceeded the step budget")

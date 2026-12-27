@@ -310,7 +310,7 @@ class GamingAgent:
                 messages,
                 temperature=0.35,
                 max_tokens=2000,
-                timeout=max(self.settings.upstream_timeout, 30.0),
+                timeout=max(self.settings.upstream_timeout, 35.0),
             )
         except Exception as exc:  # noqa: BLE001
             log.warning("the photo pass failed: %s", exc)
