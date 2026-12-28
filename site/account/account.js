@@ -498,6 +498,10 @@
       // The first page's room cards are real links to the rooms; only the
       // hub's own room links carry the guest lock.
       if (t[i].closest('.hud-card')) continue;
+      // An icon-only control (the HUD's round keys) has no room for the
+      // marker: the "[LOCKED]" tag landed on top of the orb. Only a control
+      // with words of its own is marked.
+      if (!String(t[i].textContent || '').trim()) continue;
       t[i].setAttribute('data-locked', signedIn() ? '0' : '1');
     }
   }
