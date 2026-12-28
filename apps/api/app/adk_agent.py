@@ -312,7 +312,7 @@ class GamingAgent:
         ]
         skipped: set = set()
         start = time.monotonic()
-        total = max(self.settings.upstream_timeout, 35.0)
+        total = max(self.settings.upstream_timeout, 42.0)
         last_error = ""
         attempts = 0
         while attempts < 5:

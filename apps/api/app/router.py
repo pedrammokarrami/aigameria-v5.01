@@ -54,7 +54,9 @@ CATALOG_PATHS = {"gateway": "/models", "classic": "/models", "aifree": AIFREE_CA
 VISION_MODEL_HINTS = (
     "-vl", "vl-", "vision", "omni", "gemma", "gpt-4o",
     "gpt-6", "gpt-5", "claude", "gemini", "grok", "glm-5", "qwen",
-    "mimo", "llava", "pixtral", "llama-4", "deepseek-vl",
+    "mimo", "llava", "pixtral", "llama-4", "deepseek-v",
+    "hy4", "muse", "subq", "flint", "kilo", "solar", "openrouter",
+    "combo:", "big-pickle", "iceman", "jev", "glyph", "lfm", "intellect",
 )
 
 

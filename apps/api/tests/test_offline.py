@@ -724,6 +724,27 @@ def test_the_newest_question_searches_with_the_current_year() -> None:
     assert any(year in query and ("patch" in query or "meta" in query) for query in queries)
 
 
+def test_the_free_gateway_lane_marks_paid_models_and_vision_families() -> None:
+    from app.router import local_catalog
+
+    entries = local_catalog(
+        {
+            "data": [
+                {"id": "opencode_go/gpt-6.2-astra"},
+                {"id": "deepseek-v4.1-flash-free"},
+                {"id": "nemotron-3.5-super-vl-free"},
+            ]
+        }
+    )
+    by_id = {entry["id"]: entry for entry in entries}
+    assert by_id["opencode_go/gpt-6.2-astra"]["paid_only"] is True
+    assert "image" in by_id["deepseek-v4.1-flash-free"]["input_modalities"]
+    assert "image" in by_id["nemotron-3.5-super-vl-free"]["input_modalities"]
+    ranked = rank_models(entries, image=True, allow_paid=False)
+    assert "opencode_go/gpt-6.2-astra" not in ranked
+    assert "deepseek-v4.1-flash-free" in ranked
+
+
 def test_a_photo_is_routed_only_to_the_bridges_that_really_read_one() -> None:
     settings = Settings(
         petros_enabled=True,
