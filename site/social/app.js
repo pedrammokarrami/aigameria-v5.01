@@ -140,35 +140,54 @@
 
   function nameOf(person) {
     if (!person) return 'Player';
-    return String(person.display_name || person.username || person.user_id || 'Player');
+    // A person with no display name falls back to the handle, never to the
+    // whole login address.
+    var shown = String(person.display_name || person.username || person.user_id || 'Player').trim();
+    var cut = shown.indexOf('@');
+    if (cut > 0 && /\.[a-z]{2,}$/i.test(shown.slice(cut + 1))) shown = shown.slice(0, cut);
+    return shown || 'Player';
   }
 
+  // The login is an email for every account and the handle is printed on public
+  // cards, so only the part before the @ is shown: the domain stays private.
   function handleOf(person) {
     if (!person) return '';
-    var at = String(person.username || '');
+    var at = String(person.username || '').trim();
     if (!at) return String(person.user_id || '');
-    if (at.indexOf('@') > 0 || at.charAt(0) === '@') return at;
-    return '@' + at;
+    var cut = at.indexOf('@');
+    if (cut > 0) at = at.slice(0, cut);
+    if (!at) return String(person.user_id || '');
+    return at.charAt(0) === '@' ? at : '@' + at;
+  }
+
+  // The API writes UTC without a zone marker ("2026-12-28T16:48:12.120495").
+  // A browser reads a zone-less ISO string as local time, which put every post
+  // and message hours out for anyone not on UTC; they are read as UTC here.
+  function atTime(iso) {
+    var text = String(iso || '').trim();
+    if (!text) return null;
+    if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(text) && !/(Z|[+-]\d{2}:?\d{2})$/.test(text)) {
+      text = text.replace(' ', 'T') + 'Z';
+    }
+    var at = new Date(text);
+    return isNaN(at.getTime()) ? null : at;
   }
 
   function when(iso) {
-    if (!iso) return '';
-    var at = new Date(iso);
-    if (isNaN(at.getTime())) return '';
+    var at = atTime(iso);
+    if (!at) return '';
     return at.toLocaleDateString([], { day: 'numeric', month: 'short' });
   }
 
   function clock(iso) {
-    if (!iso) return '';
-    var at = new Date(iso);
-    if (isNaN(at.getTime())) return '';
+    var at = atTime(iso);
+    if (!at) return '';
     return at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
 
   function ago(iso) {
-    if (!iso) return '';
-    var at = new Date(iso);
-    if (isNaN(at.getTime())) return '';
+    var at = atTime(iso);
+    if (!at) return '';
     var secs = Math.max(0, Math.round((Date.now() - at.getTime()) / 1000));
     if (secs < 45) return 'now';
     if (secs < 3600) return Math.max(1, Math.round(secs / 60)) + 'm';
@@ -178,16 +197,14 @@
   }
 
   function fullTime(iso) {
-    if (!iso) return '';
-    var at = new Date(iso);
-    if (isNaN(at.getTime())) return '';
+    var at = atTime(iso);
+    if (!at) return '';
     return at.toLocaleString([], { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
 
   function dayLine(iso) {
-    if (!iso) return '';
-    var at = new Date(iso);
-    if (isNaN(at.getTime())) return '';
+    var at = atTime(iso);
+    if (!at) return '';
     var today = new Date();
     var yesterday = new Date(Date.now() - 86400000);
     if (at.toDateString() === today.toDateString()) return 'Today';
@@ -1038,6 +1055,7 @@
     if (TABS.indexOf(tab) < 0) tab = 'feed';
     if (tab !== 'lounges' && state.room) closeSocket();
     if (tab !== 'lounges') { state.room = null; state.messages = []; state.replyTo = null; }
+    view.classList.remove('view--room');
     state.tab = tab;
     paintDock();
     try { window.history.replaceState(null, '', '#' + tab); } catch (error) { /* a frame may refuse */ }
@@ -1387,7 +1405,9 @@
         rooms.forEach(function (room) {
           var option = el('option');
           option.value = String(room.room_id || '');
-          option.textContent = String(room.room_name || room.room_id || 'Lounge') + ' · ' + String(room.game_id || '');
+          var roomLabel = String(room.room_name || room.room_id || 'Lounge');
+          var roomGame = String(room.game_id || '');
+          option.textContent = roomGame ? roomLabel + ' · ' + roomGame : roomLabel;
           if (roomId && String(room.room_id) === String(roomId)) option.selected = true;
           select.appendChild(option);
         });
@@ -2020,6 +2040,7 @@
   /* ---- lounges and the room --------------------------------------------- */
 
   function paintLounges() {
+    view.classList.remove('view--room');
     clear(view);
     view.appendChild(head('Live', 'Lounges', 'Real-time rooms from the AIGAMERIA API. Open one to speak, react and see who is here.', [
       keyButton('i-spark', 'Refresh the lounges', function () {
@@ -2183,6 +2204,9 @@
     var room = state.room;
     if (!room) return paintLounges();
     clear(view);
+    // The room gives the message list its own scroll and keeps the composer in
+    // the flow under it, so the newest message is never behind the bar.
+    view.classList.add('view--room');
     var game = state.games.filter(function (one) {
       return String(one.game_id || '').toLowerCase() === String(room.game_id || '').toLowerCase();
     })[0];
@@ -2379,8 +2403,11 @@
       var node = messageNode(message);
       if (node) holder.appendChild(node);
     });
-    var end = holder.lastElementChild;
-    if (end && end.scrollIntoView) end.scrollIntoView({ block: 'end' });
+    // The list is its own scroll container: the newest line is scrolled into
+    // view inside it, never by moving the page.
+    var settle = function () { holder.scrollTop = holder.scrollHeight; };
+    settle();
+    if (window.requestAnimationFrame) window.requestAnimationFrame(settle);
   }
 
   function fillComposer() {
@@ -2557,13 +2584,23 @@
       reactInRoom(message, emoji);
       return;
     }
+    // The tap lands at once and the socket confirms behind it; if the lounge
+    // never answers the change is put back and the person is told.
+    var node = postNode;
+    var paint = function () {
+      if (!node || !node.parentNode) return;
+      var fresh = feedPost({ kind: 'message', room: room, message: message, id: room.room_id + ':' + message.message_id, at: message.created_at });
+      if (!fresh) return;
+      node.parentNode.replaceChild(fresh, node);
+      node = fresh;
+    };
+    applyReaction(message, emoji);
+    paint();
     reactRemote(room.room_id, message, emoji).then(function (ok) {
-      if (!ok) return;
+      if (ok) return;
       applyReaction(message, emoji);
-      if (postNode && postNode.parentNode) {
-        var fresh = feedPost({ kind: 'message', room: room, message: message, id: room.room_id + ':' + message.message_id, at: message.created_at });
-        if (fresh) postNode.parentNode.replaceChild(fresh, postNode);
-      }
+      paint();
+      say('The lounge did not take the reaction.');
     });
   }
 
@@ -2892,7 +2929,11 @@
         actions.appendChild(lounge);
       }
       if (state.me) {
-        var joined = state.clubs.some(function (one) {
+        var meId = String(state.me.user_id || '');
+        // The player who made the club is already in it: the join button is
+        // only for everybody else.
+        var owns = !!meId && String(club.owner_id || (club.owner && club.owner.user_id) || '') === meId;
+        var joined = owns || state.clubs.some(function (one) {
           return String(one.club_id) === String(club.club_id) && one.joined;
         });
         var act = el('button', joined ? 'btn' : 'btn primary');
@@ -2932,7 +2973,7 @@
         }, 'sm'));
         var col = el('span');
         col.appendChild(document.createTextNode(String(club.owner.display_name || club.owner.username || 'Owner')));
-        col.appendChild(el('small', null, String(club.owner.username || '')));
+        col.appendChild(el('small', null, handleOf(club.owner)));
         ownerRow.appendChild(col);
         ownerRow.addEventListener('click', function () {
           openProfile({
@@ -3197,6 +3238,15 @@
     } catch (error) { return ''; }
   }
 
+  // The invite carries the inviter's account id, which is unique, and their
+  // display name beside it for the sentence on the card. Two players with the
+  // same name no longer share one link.
+  function invitedName() {
+    try {
+      return String(new URLSearchParams(window.location.search).get('name') || '').trim().slice(0, 80);
+    } catch (error) { return ''; }
+  }
+
   function inviteSeen(who) {
     try { return window.localStorage.getItem(INVITE_KEY + '.' + who) === 'seen'; } catch (error) { return false; }
   }
@@ -3206,13 +3256,14 @@
   }
 
   function inviteCard(from) {
+    var label = String(invitedName() || from || '');
     var card = el('section', 'card');
     card.style.borderColor = 'rgba(255, 179, 71, 0.35)';
     var top = el('div', 'card-head');
     top.appendChild(icon('i-users'));
     var titles = el('div', 'card-titles');
     titles.appendChild(el('h3', null, from ? 'You are invited' : 'Invite a player'));
-    titles.appendChild(el('span', 'sub', from ? 'From ' + from : 'A link with nothing to type'));
+    titles.appendChild(el('span', 'sub', from ? 'From ' + label : 'A link with nothing to type'));
     top.appendChild(titles);
     var close = el('button', 'key');
     close.type = 'button';
@@ -3222,7 +3273,7 @@
     top.appendChild(close);
     card.appendChild(top);
     if (from) {
-      card.appendChild(el('p', 'line', from + ' asks you beside them in the lounges: this is the page, and there is no code to enter.'));
+      card.appendChild(el('p', 'line', label + ' asks you beside them in the lounges: this is the page, and there is no code to enter.'));
       var here = el('button', 'btn primary small');
       here.type = 'button';
       here.appendChild(el('span', null, 'Open the lounges'));
@@ -3230,7 +3281,9 @@
       card.appendChild(here);
       return card;
     }
-    var link = window.location.origin + '/social/?invite=' + encodeURIComponent(inviteName());
+    var me = inviteName();
+    var uid = state.me ? String(state.me.user_id || '') : '';
+    var link = window.location.origin + '/social/?invite=' + encodeURIComponent(uid || me) + (uid && me ? '&name=' + encodeURIComponent(me) : '');
     var box = el('span', 'pill');
     box.style.whiteSpace = 'normal';
     box.style.wordBreak = 'break-all';

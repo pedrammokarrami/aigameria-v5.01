@@ -466,6 +466,23 @@ button.card:active, button.room:active { translate: 0 1px; scale: 0.992; }
 .room-head .sub { color: var(--faint); font: 600 10.5px/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
 
 .messages { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 4px 0; }
+
+/* A lounge fills the screen it has: its message list scrolls on its own and the
+   composer sits under it in the flow, so the newest message is never drawn
+   behind the bar. `margin-top: auto` on the first line keeps short rooms
+   bottom-aligned without the flex-end overflow those rooms used to hide. */
+.view--room { min-height: 0; overflow: hidden; }
+.view--room .messages {
+  justify-content: flex-start;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding: 4px 2px 10px;
+}
+.view--room .messages > :first-child { margin-top: auto; }
+.view--room .composer-wrap { position: static; }
 .bubble {
   max-width: min(86%, 640px);
   display: flex; flex-direction: column; gap: 6px;
