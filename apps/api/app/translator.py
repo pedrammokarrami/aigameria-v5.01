@@ -409,7 +409,7 @@ def _libretranslate_sync(text: str, target: str, source: str) -> str:
             "format": "text",
         },
         headers=_WEB_HEADERS,
-        timeout=8.0,
+        timeout=3.0,
         follow_redirects=True,
     )
     response.raise_for_status()
@@ -417,6 +417,39 @@ def _libretranslate_sync(text: str, target: str, source: str) -> str:
     if not translated:
         raise RuntimeError("libretranslate: empty translation")
     return translated
+
+
+def _parse_gtranslate(payload: object) -> str:
+    if not isinstance(payload, list) or not payload or not isinstance(payload[0], list):
+        raise RuntimeError("gtranslate: unexpected payload")
+    pieces = [
+        str(part[0])
+        for part in payload[0]
+        if isinstance(part, list) and part and part[0]
+    ]
+    translated = "".join(pieces).strip()
+    if not translated:
+        raise RuntimeError("gtranslate: empty translation")
+    return translated
+
+
+def _site_translate_sync(text: str, target: str, source: str) -> str:
+    """The site's own /translate route (Nginx → Google), proven fast on the node."""
+    response = httpx.get(
+        "https://aigameria.com/translate/translate_a/single",
+        params={
+            "client": "gtx",
+            "sl": _web_lang(source),
+            "tl": _web_lang(target),
+            "dt": "t",
+            "q": text,
+        },
+        headers=_WEB_HEADERS,
+        timeout=max(_TRANSLATE_TIMEOUT, 8.0),
+        follow_redirects=True,
+    )
+    response.raise_for_status()
+    return _parse_gtranslate(response.json())
 
 
 def _gtranslate_sync(text: str, target: str, source: str) -> str:
@@ -435,18 +468,7 @@ def _gtranslate_sync(text: str, target: str, source: str) -> str:
         follow_redirects=True,
     )
     response.raise_for_status()
-    payload = response.json()
-    if not isinstance(payload, list) or not payload or not isinstance(payload[0], list):
-        raise RuntimeError("gtranslate: unexpected payload")
-    pieces = [
-        str(part[0])
-        for part in payload[0]
-        if isinstance(part, list) and part and part[0]
-    ]
-    translated = "".join(pieces).strip()
-    if not translated:
-        raise RuntimeError("gtranslate: empty translation")
-    return translated
+    return _parse_gtranslate(response.json())
 
 
 def _simplytranslate_sync(text: str, target: str, source: str) -> str:
@@ -520,8 +542,9 @@ def _keyless_translate_sync(text: str, target: str, source: str = "en") -> str:
     if not (text or "").strip() or _web_lang(target) == _web_lang(source):
         return text
     engines = (
-        ("libretranslate", _libretranslate_sync, 1500),
+        ("site-translate", _site_translate_sync, 1500),
         ("gtranslate", _gtranslate_sync, 1500),
+        ("libretranslate", _libretranslate_sync, 1500),
         ("simplytranslate", _simplytranslate_sync, 1500),
         ("argos", _argos_sync, 1500),
         ("lingva", _lingva_sync, 800),
@@ -690,7 +713,7 @@ def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[
     if len(values) == 1:
         parts = [translate_one(values[0])]
     else:
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with ThreadPoolExecutor(max_workers=3) as pool:
             parts = list(pool.map(translate_one, values))
 
     out = dict(bundle)
