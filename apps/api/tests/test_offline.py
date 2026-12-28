@@ -291,6 +291,8 @@ def test_a_model_id_names_its_tier_and_version() -> None:
     # A parameter count is not a version: 30b is a size, not 30.
     assert model_version("nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free") == (3,)
     assert model_version("nemotron-3.5-super-vl-free") == (3, 5)
+    assert model_version("mimo-v2.6-flash-free") == (2, 6)
+    assert model_version("deepseek-v4.1-flash-free") == (4, 1)
 
 
 def test_the_newest_top_tier_model_is_asked_first() -> None:
@@ -745,6 +747,24 @@ def test_the_free_gateway_lane_marks_paid_models_and_vision_families() -> None:
     ranked = rank_models(entries, image=True, allow_paid=False)
     assert "opencode_go/gpt-6.2-astra" not in ranked
     assert "deepseek-v4.1-flash-free" in ranked
+
+
+def test_a_photo_is_offered_to_a_known_vision_model_first() -> None:
+    from app.router import local_catalog
+
+    entries = local_catalog(
+        {
+            "data": [
+                {"id": "upstage/solar-mini-4-5-free"},
+                {"id": "prime-intellect/intellect-4:free"},
+                {"id": "deepseek-v4.1-flash-free"},
+                {"id": "muse-ember-1.1-free"},
+            ]
+        }
+    )
+    ranked = rank_models(entries, image=True)
+    assert ranked[0] == "deepseek-v4.1-flash-free"
+    assert ranked[1] == "muse-ember-1.1-free"
 
 
 def test_a_photo_is_routed_only_to_the_bridges_that_really_read_one() -> None:

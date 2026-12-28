@@ -227,13 +227,23 @@ def parse_aifree_answer(text: str) -> str:
     return ""
 
 
+# Known multimodal free models on the node's gateway: a photo is offered to
+# them first, before other models the id hints may call vision.
+PHOTO_FIRST_HINTS = (
+    "deepseek-v4.1", "hy4", "muse-ember", "subq-savant",
+    "nemotron-3.5-super-vl", "nemotron-3-nano-omni",
+)
+
+
 def model_version(model_id: str) -> tuple:
     """The version numbers a model id carries, e.g. gpt-6.3-astra -> (6, 3).
 
     A size suffix such as "30b" or "7b" is the parameter count, not a version,
-    so it is left out: "nemotron-3-nano-omni-30b" is version 3, not 3.30.
+    so it is left out: "nemotron-3-nano-omni-30b" is version 3, not 3.30. A
+    "v" before the number is read as part of the version: "mimo-v2.6" -> (2, 6).
     """
-    numbers = re.findall(r"(?<![a-z0-9])\d+(?:\.\d+)?(?![a-z0-9])", str(model_id or "").lower())
+    text = re.sub(r"(?<=[a-z])v(?=\d)", "", str(model_id or "").lower())
+    numbers = re.findall(r"(?<![a-z0-9])\d+(?:\.\d+)?(?![a-z0-9])", text)
     version: List[int] = []
     for number in numbers[:2]:
         version.extend(int(part) for part in number.split("."))
@@ -283,6 +293,7 @@ def rank_models(
         seen_answer = str(health.get("status") or "") not in ("down", "unknown")
         success = float(health.get("success_rate") or 0.0) / 100.0
         key = (
+            1 if (image and any(hint in model_id.lower() for hint in PHOTO_FIRST_HINTS)) else 0,
             model_tier(model_id),
             model_version(model_id),
             1 if seen_answer else 0,
