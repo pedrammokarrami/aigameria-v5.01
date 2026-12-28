@@ -484,7 +484,14 @@ def test_the_answer_bundle_uses_the_fast_translator_before_the_model(monkeypatch
     monkeypatch.setattr(translator, "_has_translators", lambda: True)
 
     def translate_lines(text, target, source):
-        return "\n".join("ترجمه " + line for line in text.splitlines())
+        out = []
+        for line in text.splitlines():
+            if line.startswith("[[") and "] " in line:
+                marker, _, rest = line.partition("] ")
+                out.append(marker + "] ترجمه " + rest)
+            else:
+                out.append("ترجمه " + line)
+        return "\n".join(out)
 
     monkeypatch.setattr(translator, "_keyless_translate_sync", translate_lines)
 
