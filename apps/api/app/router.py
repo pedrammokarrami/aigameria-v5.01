@@ -242,7 +242,7 @@ def model_version(model_id: str) -> tuple:
     so it is left out: "nemotron-3-nano-omni-30b" is version 3, not 3.30. A
     "v" before the number is read as part of the version: "mimo-v2.6" -> (2, 6).
     """
-    text = re.sub(r"(?<=[a-z])v(?=\d)", "", str(model_id or "").lower())
+    text = re.sub(r"(?<![a-z])v(?=\d)", "", str(model_id or "").lower())
     numbers = re.findall(r"(?<![a-z0-9])\d+(?:\.\d+)?(?![a-z0-9])", text)
     version: List[int] = []
     for number in numbers[:2]:
