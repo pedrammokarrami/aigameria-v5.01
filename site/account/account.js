@@ -342,10 +342,7 @@
       '#ag-crt.ps-soft{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(0,0,0,.5) 100%)}',
       // The card's sheet is a pane over the game: a tap outside the card, and
       // every tap on the game itself, reaches the game and not the sheet.
-      // The card's sheet stops above the game's own bottom band (its local high
-      // scores), so the card's footer and the band never draw over each other;
-      // the band and everything under the sheet stays tappable.
-      '#ag-wrap{bottom:200px;justify-content:center;background:transparent;padding:52px 12px 14px;-webkit-font-smoothing:none;pointer-events:none}',
+      '#ag-wrap{bottom:0;justify-content:flex-start;background:transparent;padding:52px 12px 110px;-webkit-font-smoothing:none;pointer-events:none}',
       '#ag-wrap>*{pointer-events:auto}',
       '#ag-wrap::before{display:none}',
       '#ag-scene{inset:0;height:auto}',
@@ -383,7 +380,9 @@
       '#ag-panel .or::before,#ag-panel .or::after{height:3px;background:' + C.black + '}',
       '#ag-panel .google{padding:13px 8px;border:0;background:#f8f9fa;color:#101010;font:700 7px/1.4 ' + PIX + ';letter-spacing:0;box-shadow:0 4px 0 ' + C.black + '}',
       '#ag-card .guest{margin:10px 0 0;padding:11px 8px;border:0;background:rgba(0,0,0,.62);color:' + C.dim + ';font:700 8px/1 ' + PIX + ';letter-spacing:0;box-shadow:0 4px 0 ' + C.black + '}',
-      '#ag-card .foot{margin:10px 0 0;text-align:center;color:' + C.dim + ';font:700 7px/1.9 ' + PIX + ';letter-spacing:0;text-shadow:2px 2px 0 ' + C.black + '}',
+      // The game's own score board is drawn behind the sheet: the two arcade
+      // lines sit on their own dark plate so they stay readable over it.
+      '#ag-card .foot{width:fit-content;margin:10px auto 0;padding:6px 12px;border:3px solid ' + C.black + ';background:rgba(7,12,20,.86);text-align:center;color:' + C.dim + ';font:700 7px/1.9 ' + PIX + ';letter-spacing:0;text-shadow:2px 2px 0 ' + C.black + '}',
       '#ag-left,#ag-right,#ag-jump{border:3px solid ' + C.black + ';background:rgba(0,0,0,.72);color:' + C.gold + ';font:700 11px/1 ' + PIX + ';box-shadow:0 4px 0 ' + C.black + '}',
       '#ag-spin{border:3px solid ' + C.black + ';background:' + C.wood + ';color:' + C.gold + ';font:700 9px/1 ' + PIX + ';box-shadow:0 4px 0 ' + C.black + '}',
       '#ag-jump{background:' + C.gold + ';color:' + C.black + ';font-size:9px}',
