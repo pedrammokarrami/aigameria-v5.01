@@ -485,12 +485,10 @@ function menuAction(action) {
   }
   if (action === 'type') {
     music.cue('select');
-    if (!isReady(state.setup, env())) {
-      ui.pending = 'type';
-      ui.notice = t('menuNeedsSetup');
-      go(resumeStage());
-      return;
-    }
+    // A typed line needs no capture, screen or voice setup: this door opens the
+    // live screen and its typing panel at once, with the defaults the panel
+    // already holds (Persian target, voice off). The other doors still wait for
+    // the questions they depend on.
     ui.pending = null;
     ui.notice = '';
     startLive('type');
