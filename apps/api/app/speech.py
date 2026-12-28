@@ -211,7 +211,7 @@ GAME_COACHES: List[Dict[str, Any]] = [
     {"game": "Mobile Legends", "style": "MLBB lane coach", "tone": "eager and clear, like a lane coach on rotation", "rate": 1.06, "pitch": 1.04, "role": "female", "genre": "moba"},
     {"game": "EA Sports FC", "style": "FC touchline coach", "tone": "driving and bright, like a touchline coach in the 80th minute", "rate": 1.1, "pitch": 1.04, "role": "male", "genre": "sports"},
     {"game": "FC 27", "style": "FC touchline coach", "tone": "driving and bright, like a touchline coach in the 80th minute", "rate": 1.1, "pitch": 1.04, "role": "male", "genre": "sports"},
-    {"game": "FC 26", "style": "FC touchline coach", "tone": "driving and bright, like a touchline coach in the 85th minute", "rate": 1.09, "pitch": 1.03, "role": "male", "genre": "sports"},
+    {"game": "FC 26", "style": "FC 26 touchline coach", "tone": "driving and bright, like a touchline coach in the 85th minute", "rate": 1.09, "pitch": 1.03, "role": "male", "genre": "sports"},
     {"game": "FIFA", "style": "Football match coach", "tone": "bright and driving, like a match coach by the bench", "rate": 1.07, "pitch": 1.02, "role": "male", "genre": "sports"},
     {"game": "NBA 2K", "style": "NBA courtside coach", "tone": "bouncy and confident, like a courtside coach", "rate": 1.09, "pitch": 1.01, "role": "male", "genre": "sports"},
     {"game": "Rocket League", "style": "Rocket League car coach", "tone": "brisk and upbeat, like a rotation coach", "rate": 1.13, "pitch": 1.06, "role": "bright", "genre": "sports"},
