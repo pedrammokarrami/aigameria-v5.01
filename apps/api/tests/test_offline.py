@@ -521,7 +521,7 @@ def test_named_terms_in_an_answer_stay_latin_when_machine_translated(monkeypatch
     bundle = {
         "game": "Elden Ring",
         "topic": "boss guide",
-        "summary": "Malenia heals when she hits you; dodge Waterfowl Dance.",
+        "summary": "In phase two, Malenia heals when she hits you; dodge Waterfowl Dance.",
         "steps": ["Use a bleed weapon against Malenia."],
         "loadout_or_settings": [],
         "pro_tips": [],

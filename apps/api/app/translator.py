@@ -714,15 +714,24 @@ def keep_phrases(values: List[str], game: str = "") -> List[str]:
 
     Bosses, weapons, skills and the game's own title ("Malenia", "Waterfowl
     Dance", "Elden Ring") are masked before the machine translator sees them, so
-    they come back spelled exactly as players know them.
+    they come back spelled as players know them. Only a name inside a sentence
+    is taken: a word a sentence starts with is usually an ordinary verb or
+    adjective ("Open", "Adjust", "Calculate"), and masking those would leave
+    English words in the translated answer.
     """
     found: set = set()
     for value in values or []:
+        text = str(value or "")
         for match in re.finditer(
-            r"\b[A-Z][A-Za-z'’-]{2,}(?:\s+[A-Z][A-Za-z'’-]{2,}){0,2}\b", str(value or "")
+            r"\b[A-Z][A-Za-z'’-]{2,}(?:\s+[A-Z][A-Za-z'’-]{2,}){0,2}\b", text
         ):
             phrase = collapse(match.group(0))
-            if len(phrase) < 4 or phrase.lower() in _ENGLISH_PROMPT_WORDS:
+            if len(phrase) < 4 or phrase.split()[0].lower() in _ENGLISH_PROMPT_WORDS:
+                continue
+            before = text[: match.start()].rstrip()
+            if not before:
+                continue
+            if not ((before[-1].isalpha() and before[-1].islower()) or before[-1] in ",;"):
                 continue
             found.add(phrase)
     if game:
