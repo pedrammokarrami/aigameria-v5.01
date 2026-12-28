@@ -402,7 +402,7 @@ class DeepSearch:
                 try:
                     return await asyncio.wait_for(
                         self._fetch_page(url),
-                        timeout=self.settings.fetch_timeout + 14,
+                        timeout=self.settings.fetch_timeout + 4,
                     )
                 except Exception as exc:  # noqa: BLE001
                     log.debug("fetch failed for %s: %s", url, exc)
@@ -480,7 +480,7 @@ class DeepSearch:
                 "User-Agent": random.choice(USER_AGENTS),
                 "Accept": "text/plain",
             },
-            timeout=self.settings.fetch_timeout + 10,
+            timeout=self.settings.fetch_timeout + 4,
             follow_redirects=True,
         )
         response.raise_for_status()

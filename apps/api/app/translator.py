@@ -682,13 +682,71 @@ def split_translated_bundle(text: str, count: int) -> Optional[List[str]]:
     return None
 
 
+# Words a sentence starts with that are not names: a proper-noun keeper skips
+# them so ordinary verbs stay translated.
+_ENGLISH_PROMPT_WORDS = frozenset(
+    """
+    use the and for with your this that from into when then each every most many
+    some other another same best good great high low new old first second third
+    final last next more less open set keep move stay bring after before during
+    avoid focus learn apply start watch choose follow play check note add equip
+    find make wait hold press never always only also these those what which where
+    while because since once both are was were will can not you they their them
+    its his her our out off take pick build test change heal break block dodge
+    roll attack run fire buy spend swap try read ask see look get go move
+    lower raise increase reduce higher small large ensure confirm verify
+    prioritize expect remember consider practice aim equip
+    """.split()
+)
+
+# Terms a literal machine translation gets wrong in a game guide; the gamer's
+# word is put back when the model bridge could not write the answer itself.
+_PERSIAN_FIXES = (
+    ("ضربدر", "کراس‌هیر"),
+    ("چهارراه", "کراس‌هیر"),
+    ("تلاقی", "کراس‌هیر"),
+    ("تلنگر", "فلیک"),
+)
+
+
+def keep_phrases(values: List[str], game: str = "") -> List[str]:
+    """Names in the English answer that stay Latin in another language.
+
+    Bosses, weapons, skills and the game's own title ("Malenia", "Waterfowl
+    Dance", "Elden Ring") are masked before the machine translator sees them, so
+    they come back spelled exactly as players know them.
+    """
+    found: set = set()
+    for value in values or []:
+        for match in re.finditer(
+            r"\b[A-Z][A-Za-z'’-]{2,}(?:\s+[A-Z][A-Za-z'’-]{2,}){0,2}\b", str(value or "")
+        ):
+            phrase = collapse(match.group(0))
+            if len(phrase) < 4 or phrase.lower() in _ENGLISH_PROMPT_WORDS:
+                continue
+            found.add(phrase)
+    if game:
+        found.add(collapse(game))
+    return sorted(found, key=len, reverse=True)
+
+
+def _fix_machine_terms(text: str, target: str) -> str:
+    """Put the gamer's Persian word where a literal translation guessed wrong."""
+    if not str(target or "").lower().startswith("fa"):
+        return text
+    fixed = text or ""
+    for wrong, right in _PERSIAN_FIXES:
+        if wrong in fixed and right not in fixed:
+            fixed = fixed.replace(wrong, right)
+    return fixed
+
+
 def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[str, object]:
     """Translate every field of the bundle, a field per text, never merged.
 
     A field comes back as the field it was: nothing is parsed out of one long
     translated document, so a translator that merges lines or drops a symbol
-    cannot move a step into a tip. Two requests run at a time to stay inside
-    the free translator's rate limit.
+    cannot move a step into a tip. Named terms are masked so they stay Latin.
     """
     from concurrent.futures import ThreadPoolExecutor
 
@@ -702,9 +760,10 @@ def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[
         return dict(bundle)
     game = str(bundle.get("game") or "")
     values = [entry[2] for entry in entries]
+    keep = keep_phrases(values, game)
 
     def translate_one(value: str) -> str:
-        masked, mapping = mask_terms(value, extra=[game])
+        masked, mapping = mask_terms(value, extra=keep)
         try:
             translated = _keyless_translate_sync(masked, target, source="en")
         except Exception as exc:  # noqa: BLE001
@@ -712,7 +771,8 @@ def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[
 
             record("translate.keyless", exc)
             translated = _deep_translate_sync(masked, target, source="en")
-        return unmask_terms(collapse(translated), mapping)
+        restored = unmask_terms(collapse(translated), mapping)
+        return _fix_machine_terms(restored, target)
 
     if len(values) == 1:
         parts = [translate_one(values[0])]
@@ -1076,7 +1136,7 @@ async def _translate_bundle_bridge(
         ],
         temperature=0.1,
         max_tokens=2400,
-        timeout=8.0,
+        timeout=12.0,
     )
     parsed = extract_json(unmask_terms(raw, mapping))
     if not isinstance(parsed, list) or len(parsed) != len(values):
@@ -1105,35 +1165,37 @@ async def _translate_bundle_bridge(
 async def translate_bundle(bundle: dict, target: str, router: BridgeRouter) -> dict:
     """Translate every field of an English answer bundle into ``target``.
 
-    Order: the fast keyless translator first (one marked document, parsed back
-    into the fields — it returns in a few seconds and keeps every line), then
-    the Petros bridge with the answer-localization specialist, then English as
-    the honest fallback.
+    Order: the model bridge with the answer-localization specialist first (it
+    writes natural Persian/Arabic and keeps gaming terms), then the fast keyless
+    translator field by field, then English as the honest fallback.
     """
     if target == "en":
         result = dict(bundle)
         result["language"] = "en"
         return result
 
+    from .diagnostics import record
+
+    if getattr(router, "prefers_llm", False):
+        try:
+            return await asyncio.wait_for(
+                _translate_bundle_bridge(bundle, target, router),
+                timeout=13.0,
+            )
+        except Exception as exc:  # noqa: BLE001
+            log.warning("model bundle translation failed (%s); using keyless", exc)
+            record("translate.bridge", exc)
+
     if _has_translators():
         try:
             return await asyncio.wait_for(
                 asyncio.to_thread(_translate_bundle_sync_deep, bundle, target),
-                timeout=14.0,
+                timeout=12.0,
             )
         except Exception as exc:  # noqa: BLE001
-            log.warning("keyless bundle translation failed (%s); using the bridge", exc)
-            from .diagnostics import record
-
+            log.warning("keyless bundle translation failed (%s); keeping English", exc)
             record("translate.deep", exc)
 
-    try:
-        return await _translate_bundle_bridge(bundle, target, router)
-    except Exception as exc:  # noqa: BLE001
-        log.warning("bridge bundle translation failed (%s); keeping English", exc)
-        from .diagnostics import record
-
-        record("translate.bridge", exc)
-        result = dict(bundle)
-        result["language"] = "en"
-        return result
+    result = dict(bundle)
+    result["language"] = "en"
+    return result

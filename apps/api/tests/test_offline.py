@@ -482,17 +482,17 @@ def test_interface_words_go_to_petros_in_one_json_batch(monkeypatch) -> None:
     assert "interface-localization" in router.calls[0][0]["content"]
 
 
-def test_the_answer_bundle_uses_the_fast_translator_before_the_model(monkeypatch) -> None:
+def test_the_answer_bundle_falls_back_to_the_fast_translator_when_the_model_fails(monkeypatch) -> None:
     monkeypatch.setattr(translator, "_has_translators", lambda: True)
+    monkeypatch.setattr(
+        translator,
+        "_keyless_translate_sync",
+        lambda text, target, source: "ترجمه " + text,
+    )
 
-    def translate_lines(text, target, source):
-        return "ترجمه " + text
-
-    monkeypatch.setattr(translator, "_keyless_translate_sync", translate_lines)
-
-    class NeverRouter(PromptCaptureRouter):
+    class FailingRouter(PromptCaptureRouter):
         async def chat(self, messages, **kwargs):
-            raise AssertionError("the model must not be asked when the translator answered")
+            raise RuntimeError("model bridge is down")
 
     bundle = {
         "game": "Warzone",
@@ -504,10 +504,43 @@ def test_the_answer_bundle_uses_the_fast_translator_before_the_model(monkeypatch
         "sources": [],
         "language": "en",
     }
-    result = asyncio.run(translator.translate_bundle(bundle, "fa", NeverRouter("")))
+    result = asyncio.run(translator.translate_bundle(bundle, "fa", FailingRouter("")))
     assert result["language"] == "fa"
     assert result["summary"].startswith("ترجمه ")
     assert result["steps"][0].startswith("ترجمه ")
+
+
+def test_named_terms_in_an_answer_stay_latin_when_machine_translated(monkeypatch) -> None:
+    seen = []
+
+    def translate(text, target, source):
+        seen.append(text)
+        return text
+
+    monkeypatch.setattr(translator, "_keyless_translate_sync", translate)
+    bundle = {
+        "game": "Elden Ring",
+        "topic": "boss guide",
+        "summary": "Malenia heals when she hits you; dodge Waterfowl Dance.",
+        "steps": ["Use a bleed weapon against Malenia."],
+        "loadout_or_settings": [],
+        "pro_tips": [],
+        "sources": [],
+        "language": "en",
+    }
+    result = translator._translate_bundle_sync_deep(bundle, "fa")
+    assert result["summary"] == bundle["summary"]
+    flattened = " ".join(seen)
+    assert "Malenia" not in flattened
+    assert "Waterfowl Dance" not in flattened
+    assert "Elden Ring" not in flattened
+
+
+def test_persian_machine_terms_are_cleaned() -> None:
+    fixed = translator._fix_machine_terms("ضربدر خود را ثابت نگه دارید", "fa")
+    assert "کراس‌هیر" in fixed
+    english = "Keep the crosshair steady"
+    assert translator._fix_machine_terms(english, "en") == english
 
 
 def test_the_answer_bundle_is_translated_field_by_field(monkeypatch) -> None:
