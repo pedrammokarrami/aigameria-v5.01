@@ -484,7 +484,7 @@ def test_the_answer_bundle_uses_the_fast_translator_before_the_model(monkeypatch
     monkeypatch.setattr(translator, "_has_translators", lambda: True)
 
     def translate_lines(text, target, source):
-        return text.replace("Lower the sensitivity.", "ترجمه Lower the sensitivity.").replace(
+        return text.replace("Use a lower sensitivity.", "ترجمه Use a lower sensitivity.").replace(
             "Open the settings menu.", "ترجمه Open the settings menu."
         )
 
