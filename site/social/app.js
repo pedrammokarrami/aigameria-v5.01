@@ -1056,6 +1056,7 @@
     if (tab !== 'lounges' && state.room) closeSocket();
     if (tab !== 'lounges') { state.room = null; state.messages = []; state.replyTo = null; }
     view.classList.remove('view--room');
+    document.body.classList.remove('in-room');
     state.tab = tab;
     paintDock();
     try { window.history.replaceState(null, '', '#' + tab); } catch (error) { /* a frame may refuse */ }
@@ -2041,6 +2042,7 @@
 
   function paintLounges() {
     view.classList.remove('view--room');
+    document.body.classList.remove('in-room');
     clear(view);
     view.appendChild(head('Live', 'Lounges', 'Real-time rooms from the AIGAMERIA API. Open one to speak, react and see who is here.', [
       keyButton('i-spark', 'Refresh the lounges', function () {
@@ -2205,8 +2207,10 @@
     if (!room) return paintLounges();
     clear(view);
     // The room gives the message list its own scroll and keeps the composer in
-    // the flow under it, so the newest message is never behind the bar.
+    // the flow under it, so the newest message is never behind the bar; the
+    // shell is pinned to the viewport so the bar stays on screen.
     view.classList.add('view--room');
+    document.body.classList.add('in-room');
     var game = state.games.filter(function (one) {
       return String(one.game_id || '').toLowerCase() === String(room.game_id || '').toLowerCase();
     })[0];

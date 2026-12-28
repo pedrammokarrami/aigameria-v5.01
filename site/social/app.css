@@ -467,10 +467,12 @@ button.card:active, button.room:active { translate: 0 1px; scale: 0.992; }
 
 .messages { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 4px 0; }
 
-/* A lounge fills the screen it has: its message list scrolls on its own and the
-   composer sits under it in the flow, so the newest message is never drawn
-   behind the bar. `margin-top: auto` on the first line keeps short rooms
-   bottom-aligned without the flex-end overflow those rooms used to hide. */
+/* A lounge fills the screen it has: the shell is pinned to the viewport, the
+   message list scrolls on its own and the composer sits under it in the flow,
+   so the newest message is never drawn behind the bar and the bar is always on
+   screen. `margin-top: auto` on the first line keeps short rooms bottom-aligned
+   without the flex-end overflow those rooms used to hide. */
+body.in-room { height: 100dvh; overflow: hidden; }
 .view--room { min-height: 0; overflow: hidden; }
 .view--room .messages {
   justify-content: flex-start;
