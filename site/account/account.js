@@ -473,7 +473,7 @@
       hub.setAttribute('aria-label', signedIn()
         ? 'Your profile: @' + String(user.username).split('@')[0]
         : 'Sign in to Aigameria');
-      var face = hub.querySelector('.av-face');
+      var face = hub.querySelector('.av-face') || hub.querySelector('.avatar-initials');
       if (face) {
         var display = signedIn() ? String(user.display_name || user.username || '').trim() : '';
         face.textContent = display ? display.slice(0, 2).toUpperCase() : '?';
@@ -492,7 +492,12 @@
       b.onclick = function () { open(signedIn() ? 'out' : 'in'); };
     }
     var t = document.querySelectorAll('[data-tab="social"],[data-tab="arena"],[href="/social/"],[href="/arena/"],[href="/social/chat/"]');
-    for (var i = 0; i < t.length; i += 1) t[i].setAttribute('data-locked', signedIn() ? '0' : '1');
+    for (var i = 0; i < t.length; i += 1) {
+      // The first page's room cards are real links to the rooms; only the
+      // hub's own room links carry the guest lock.
+      if (t[i].closest('.hud-card')) continue;
+      t[i].setAttribute('data-locked', signedIn() ? '0' : '1');
+    }
   }
 
   // One account button: the hub's own, and it opens the card on the way down, so
@@ -2693,6 +2698,8 @@
       ? ev.target.closest('[data-tab="social"],[data-tab="arena"],[href="/social/"],[href="/arena/"],[href="/social/chat/"]')
       : null;
     if (!t) return;
+    // The first page's room cards stay plain links; they are not gated here.
+    if (t.closest('.hud-card')) return;
     ev.preventDefault();
     ev.stopPropagation();
     open('in');

@@ -89,7 +89,10 @@ const modalBody = document.getElementById('hud-modal-body');
 const modalCloseBtn = document.getElementById('hud-modal-close');
 
 function syncGlobalPreferences() {
-  avatarInitialsEl.textContent = state.initials;
+  // The account sheet (js/account.js) owns the avatar's initials once it runs.
+  if (!profileBtn || !profileBtn.hasAttribute('data-ag-profile')) {
+    avatarInitialsEl.textContent = state.initials;
+  }
   document.documentElement.setAttribute(
     'data-reduced-motion',
     state.reducedMotion ? 'true' : 'false'
@@ -205,7 +208,23 @@ reticleSearchBtn.addEventListener('click', () => {
 
 // 5. Header brand and dock are real links to their rooms (/ , /game-sub/,
 // /coach/, /arena/); the header bell goes to /social/?tab=alerts and the
-// avatar to /account/, exactly as the hub's header did.
+// avatar opens the account sheet (js/account.js), as the hub's header did.
+
+// An address that names the account (/account/, or ?account=1) opens the
+// account sheet on this page too: /account/ redirects here with ?account=1.
+function openAccountFromAddress() {
+  let named = false;
+  try {
+    const query = new URLSearchParams(location.search);
+    named = query.get('account') === '1' || location.hash === '#account';
+  } catch (error) {
+    named = false;
+  }
+  if (!named) return;
+  const door = document.querySelector('[data-ag-profile]');
+  if (door) window.setTimeout(() => door.click(), 60);
+}
+openAccountFromAddress();
 
 // 6. Modal System
 function openModuleModal(moduleKey) {
