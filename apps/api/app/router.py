@@ -47,9 +47,14 @@ MODEL_PAUSE_SECONDS = {401: 600.0, 402: 600.0, 404: 300.0, 429: 60.0}
 AIFREE_PATH = "/api/generate-ai-answer-openrouter"
 AIFREE_CATALOG_PATH = "/api/chat-models"
 CATALOG_PATHS = {"gateway": "/models", "classic": "/models", "aifree": AIFREE_CATALOG_PATH, "local": "/models"}
-# A model the node's free gateway lists reads a photo when its own id says so:
-# the gateway's /v1/models list names no modality, so the id is all it gives.
-VISION_MODEL_HINTS = ("-vl", "vl-", "vision", "omni", "gemma-3", "gpt-4o")
+# A model the node's free gateway lists reads a photo when its own id names a
+# vision family: the gateway's /v1/models list carries no modality field, so the
+# id is all it gives. The first three are the gateway's own vision models; the
+# families after them are multimodal chat models the gateway also lists.
+VISION_MODEL_HINTS = (
+    "-vl", "vl-", "vision", "omni", "gemma-3", "gpt-4o",
+    "gpt-6", "gpt-5", "claude", "gemini", "grok", "glm-5", "qwen",
+)
 
 
 def has_image(messages: List[Dict[str, Any]]) -> bool:
@@ -328,6 +333,9 @@ class BridgeRouter:
         self._catalogs: Dict[str, tuple] = {}
         self._model_paused: Dict[str, float] = {}
         self._last_model: Dict[str, str] = {}
+        # The (bridge, model) that last answered: the photo pass skips a model
+        # whose answer showed it never saw the picture.
+        self.last_used: Optional[tuple] = None
 
     # -- pool ----------------------------------------------------------
     def _build_bridges(self) -> List[Bridge]:
@@ -489,11 +497,13 @@ class BridgeRouter:
         temperature: float = 0.4,
         max_tokens: int = 1800,
         timeout: Optional[float] = None,
+        skip_models: Optional[set] = None,
     ) -> str:
         errors: List[str] = []
         # A message that carries a photo goes only to the bridges that hand the
         # photo on to the model: a text-only path would drop it silently.
         with_image = has_image(messages)
+        self.last_used = None
         budget = max(5.0, timeout or self.settings.upstream_timeout)
         started = time.monotonic()
         deadline = started + budget
@@ -509,12 +519,14 @@ class BridgeRouter:
                 errors.append(f"{bridge.name}: no model in its catalog takes this request")
                 continue
             for model in models:
+                if skip_models and model in skip_models:
+                    continue
                 left = deadline - time.monotonic()
                 if left < 2.0:
                     break
                 # A photo is given to more than one vision model in turn, so no
                 # single slow one can take the whole photo budget.
-                call_timeout = min(left, 22.0) if with_image else left
+                call_timeout = min(left, 16.0) if with_image else left
                 try:
                     text = await asyncio.wait_for(
                         self._call(bridge, messages, temperature, max_tokens, model, call_timeout),
@@ -554,6 +566,7 @@ class BridgeRouter:
                     break
                 bridge.failures = 0
                 self._last_model[bridge.name] = model
+                self.last_used = (bridge.name, model)
                 return text
         if with_image and not errors:
             errors.append("no bridge in the pool takes a photo")

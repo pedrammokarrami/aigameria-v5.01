@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import logging
-import re
+import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
@@ -289,7 +289,12 @@ class GamingAgent:
 
     async def reason_photo(self, *, question: str, image: str) -> Optional[Dict[str, Any]]:
         """Answer from the photo itself: the model is given the photo the player
-        sent and the question about it, and answers what the photo shows."""
+        sent and the question about it, and answers what the photo shows.
+
+        A vision model that answers without seeing the picture ("the user
+        cannot see the photo") is skipped and the next one is asked inside the
+        same budget.
+        """
         today = today_utc()
         prompt_text = PHOTO_PROMPT_TEMPLATE.format(question=question)
         messages = [
@@ -305,36 +310,45 @@ class GamingAgent:
                 ],
             },
         ]
-        try:
-            raw = await self.router.chat(
-                messages,
-                temperature=0.35,
-                max_tokens=2000,
-                timeout=max(self.settings.upstream_timeout, 35.0),
+        skipped: set = set()
+        start = time.monotonic()
+        total = max(self.settings.upstream_timeout, 35.0)
+        while True:
+            left = total - (time.monotonic() - start)
+            if left < 5.0:
+                break
+            try:
+                raw = await self.router.chat(
+                    messages,
+                    temperature=0.35,
+                    max_tokens=2000,
+                    timeout=left,
+                    skip_models=skipped,
+                )
+            except Exception as exc:  # noqa: BLE001
+                log.warning("the photo pass failed: %s", exc)
+                from .diagnostics import record
+
+                record("photo.failed", str(exc)[:300])
+                return None
+            used = getattr(self.router, "last_used", None)
+            if used and len(used) >= 2:
+                skipped.add(used[1])
+            parsed = extract_json(raw)
+            if not isinstance(parsed, dict):
+                parsed = await self._repair_json(raw)
+            if isinstance(parsed, dict) and not photo_answer_unreadable(parsed):
+                return parsed
+            from .diagnostics import record
+
+            record(
+                "photo.unreadable",
+                f"{used[1] if used and len(used) >= 2 else '?'}: "
+                f"{str((parsed or {}).get('summary') or raw)[:140]}",
             )
-        except Exception as exc:  # noqa: BLE001
-            log.warning("the photo pass failed: %s", exc)
-            from .diagnostics import record
-
-            record("photo.failed", str(exc)[:300])
-            return None
-
-        parsed = extract_json(raw)
-        if not isinstance(parsed, dict):
-            parsed = await self._repair_json(raw)
-        if not isinstance(parsed, dict):
-            log.warning("the photo pass did not return usable JSON")
-            from .diagnostics import record
-
-            record("photo.json", raw[:200])
-            return None
-        if photo_answer_unreadable(parsed):
-            log.warning("the photo answer did not see the picture; treating the pass as failed")
-            from .diagnostics import record
-
-            record("photo.unreadable", str(parsed.get("summary") or "")[:200])
-            return None
-        return parsed
+            if not used:
+                break
+        return None
 
     async def _repair_json(self, raw: str) -> Optional[Dict[str, Any]]:
         try:

@@ -476,6 +476,34 @@ def test_interface_words_go_to_petros_in_one_json_batch(monkeypatch) -> None:
     assert "interface-localization" in router.calls[0][0]["content"]
 
 
+def test_the_answer_bundle_uses_the_fast_translator_before_the_model(monkeypatch) -> None:
+    monkeypatch.setattr(translator, "_has_translators", lambda: True)
+
+    def translate_lines(text, target, source):
+        return "\n".join("ترجمه " + line for line in text.splitlines())
+
+    monkeypatch.setattr(translator, "_keyless_translate_sync", translate_lines)
+
+    class NeverRouter(PromptCaptureRouter):
+        async def chat(self, messages, **kwargs):
+            raise AssertionError("the model must not be asked when the translator answered")
+
+    bundle = {
+        "game": "Warzone",
+        "topic": "best settings",
+        "summary": "Use a lower sensitivity.",
+        "steps": ["Open the settings menu."],
+        "loadout_or_settings": [],
+        "pro_tips": [],
+        "sources": [],
+        "language": "en",
+    }
+    result = asyncio.run(translator.translate_bundle(bundle, "fa", NeverRouter("")))
+    assert result["language"] == "fa"
+    assert result["summary"].startswith("ترجمه ")
+    assert result["steps"][0].startswith("ترجمه ")
+
+
 def test_the_answer_bundle_asks_petros_first(monkeypatch) -> None:
     monkeypatch.setattr(translator, "_has_translators", lambda: False)
     router = JsonRouter()

@@ -520,8 +520,8 @@ def _keyless_translate_sync(text: str, target: str, source: str = "en") -> str:
     if not (text or "").strip() or _web_lang(target) == _web_lang(source):
         return text
     engines = (
-        ("libretranslate", _libretranslate_sync, 1500),
         ("gtranslate", _gtranslate_sync, 1500),
+        ("libretranslate", _libretranslate_sync, 1500),
         ("simplytranslate", _simplytranslate_sync, 1500),
         ("argos", _argos_sync, 1500),
         ("lingva", _lingva_sync, 800),
@@ -1044,30 +1044,24 @@ async def _translate_bundle_bridge(
 async def translate_bundle(bundle: dict, target: str, router: BridgeRouter) -> dict:
     """Translate every field of an English answer bundle into ``target``.
 
-    Order: the Petros API bridge with the answer-localization specialist first
-    (when it is healthy) -> free deep-translator (short budget) -> keyless bridge
-    (one marked document, parsed back into the fields) -> English as the honest
-    fallback.
+    Order: the fast keyless translator first (one marked document, parsed back
+    into the fields — it returns in a few seconds and keeps every line), then
+    the Petros bridge with the answer-localization specialist, then English as
+    the honest fallback.
     """
     if target == "en":
         result = dict(bundle)
         result["language"] = "en"
         return result
 
-    if getattr(router, "prefers_llm", False):
-        try:
-            return await _translate_bundle_bridge(bundle, target, router)
-        except Exception as exc:  # noqa: BLE001
-            log.warning("Petros bundle translation failed (%s); trying deep-translator", exc)
-
     if _has_translators():
         try:
             return await asyncio.wait_for(
                 asyncio.to_thread(_translate_bundle_sync_deep, bundle, target),
-                timeout=12.0,
+                timeout=10.0,
             )
         except Exception as exc:  # noqa: BLE001
-            log.warning("deep-translator bundle failed (%s); using the bridge", exc)
+            log.warning("keyless bundle translation failed (%s); using the bridge", exc)
             from .diagnostics import record
 
             record("translate.deep", exc)
