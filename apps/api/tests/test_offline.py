@@ -484,14 +484,9 @@ def test_the_answer_bundle_uses_the_fast_translator_before_the_model(monkeypatch
     monkeypatch.setattr(translator, "_has_translators", lambda: True)
 
     def translate_lines(text, target, source):
-        out = []
-        for line in text.splitlines():
-            if line.startswith("[[") and "] " in line:
-                marker, _, rest = line.partition("] ")
-                out.append(marker + "] ترجمه " + rest)
-            else:
-                out.append("ترجمه " + line)
-        return "\n".join(out)
+        return text.replace("Lower the sensitivity.", "ترجمه Lower the sensitivity.").replace(
+            "Open the settings menu.", "ترجمه Open the settings menu."
+        )
 
     monkeypatch.setattr(translator, "_keyless_translate_sync", translate_lines)
 
@@ -515,15 +510,15 @@ def test_the_answer_bundle_uses_the_fast_translator_before_the_model(monkeypatch
     assert result["steps"][0].startswith("ترجمه ")
 
 
-def test_a_marked_document_keeps_every_field_even_when_lines_shift() -> None:
-    assert translator._split_numbered("[[0]] یک\n[[1]] دو", 2) == ["یک", "دو"]
-    # Merged lines are still split by the number of each entry.
-    merged = "[[0]] یک [[1]] دو"
-    assert translator._split_numbered(merged, 2) == ["یک", "دو"]
-    assert translator._split_numbered("بدون نشانه", 2) is None
+def test_the_answer_bundle_keeps_its_fields_behind_a_kept_separator() -> None:
+    sep = translator.BUNDLE_SEPARATOR
+    assert translator.split_translated_bundle(f"یک {sep} دو", 2) == ["یک", "دو"]
+    assert translator.split_translated_bundle("یک ||| دو", 2) == ["یک", "دو"]
+    assert translator.split_translated_bundle("یک\nدو", 2) == ["یک", "دو"]
+    assert translator.split_translated_bundle("بدون جداکننده", 2) is None
 
 
-def test_the_answer_bundle_is_translated_field_by_field_as_marked(monkeypatch) -> None:
+def test_the_answer_bundle_is_translated_field_by_field(monkeypatch) -> None:
     calls = []
 
     def translate(document, target, source):
@@ -548,7 +543,7 @@ def test_the_answer_bundle_is_translated_field_by_field_as_marked(monkeypatch) -
     assert result["steps"] == ["منوی تنظیمات را باز کن."]
     assert result["language"] == "fa"
     assert len(calls) == 1
-    assert "[[0]]" in calls[0]
+    assert translator.BUNDLE_SEPARATOR in calls[0]
 
 
 def test_the_answer_bundle_asks_petros_first(monkeypatch) -> None:
