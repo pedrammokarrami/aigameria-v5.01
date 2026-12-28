@@ -283,6 +283,8 @@ def test_a_model_id_names_its_tier_and_version() -> None:
     assert model_tier("openai/gpt-6.1-terra") == 2
     assert model_tier("openai/gpt-6-luna") == 1
     assert model_tier("google/gemini-4-neon") == 0
+    # "solar" is not the "sol" tier; the tier name is its own token.
+    assert model_tier("upstage/solar-mini-4-5-free") == 0
     assert model_version("openai/gpt-6.3-astra") == (6, 3)
     assert model_version("gpt-6-3-astra") == (6, 3)
     assert model_version("openai/gpt-6-luna") == (6,)
