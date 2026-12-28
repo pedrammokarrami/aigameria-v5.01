@@ -337,7 +337,7 @@ class AigameriaPipeline:
         # The answer must still be written in the player's language: its
         # translation gets its own share of the budget, so the research stops
         # early instead of leaving the answer in English.
-        reserve = 0.0 if lang == "en" else 12.0
+        reserve = 0.0 if lang == "en" else 14.0
         research_deadline = started + max(12.0, budget - reserve)
         # A photo is not a greeting: it is answered from what it shows.
         small = greeting_reply(question, lang) if not image else None

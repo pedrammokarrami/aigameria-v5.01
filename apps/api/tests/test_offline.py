@@ -508,6 +508,42 @@ def test_the_answer_bundle_uses_the_fast_translator_before_the_model(monkeypatch
     assert result["steps"][0].startswith("ترجمه ")
 
 
+def test_a_marked_document_keeps_every_field_even_when_lines_shift() -> None:
+    assert translator._split_numbered("[[0]] یک\n[[1]] دو", 2) == ["یک", "دو"]
+    # Merged lines are still split by the number of each entry.
+    merged = "[[0]] یک [[1]] دو"
+    assert translator._split_numbered(merged, 2) == ["یک", "دو"]
+    assert translator._split_numbered("بدون نشانه", 2) is None
+
+
+def test_the_answer_bundle_is_translated_field_by_field_as_marked(monkeypatch) -> None:
+    calls = []
+
+    def translate(document, target, source):
+        calls.append(document)
+        return document.replace("Open the settings menu.", "منوی تنظیمات را باز کن.").replace(
+            "Lower the sensitivity.", "حساسیت را کم کن."
+        )
+
+    monkeypatch.setattr(translator, "_keyless_translate_sync", translate)
+    bundle = {
+        "game": "Warzone",
+        "topic": "best settings",
+        "summary": "Lower the sensitivity.",
+        "steps": ["Open the settings menu."],
+        "loadout_or_settings": [],
+        "pro_tips": [],
+        "sources": [],
+        "language": "en",
+    }
+    result = translator._translate_bundle_sync_deep(bundle, "fa")
+    assert result["summary"] == "حساسیت را کم کن."
+    assert result["steps"] == ["منوی تنظیمات را باز کن."]
+    assert result["language"] == "fa"
+    assert len(calls) == 1
+    assert "[[0]]" in calls[0]
+
+
 def test_the_answer_bundle_asks_petros_first(monkeypatch) -> None:
     monkeypatch.setattr(translator, "_has_translators", lambda: False)
     router = JsonRouter()

@@ -633,11 +633,32 @@ async def _deep_translate(text: str, target: str, source: str = "auto") -> str:
     )
 
 
-def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[str, object]:
-    """Translate an English answer bundle in ONE free request (line protocol).
+_NUMBERED_MARKER = re.compile(r"\[\[\s*(\d+)\s*\]\]")
 
-    Google allows 5 requests/second; sending the whole bundle as one document
-    keeps the translation inside the rate limit.
+
+def _split_numbered(text: str, count: int) -> Optional[List[str]]:
+    """Read a translated document whose entries were marked [[0]], [[1]] …"""
+    matches = list(_NUMBERED_MARKER.finditer(text or ""))
+    found: Dict[int, str] = {}
+    for index, match in enumerate(matches):
+        number = int(match.group(1))
+        if number >= count:
+            continue
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        found[number] = collapse(text[match.end() : end])
+        if len(found) == count:
+            break
+    if len(found) != count:
+        return None
+    return [found[number] for number in range(count)]
+
+
+def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[str, object]:
+    """Translate an English answer bundle in ONE free request.
+
+    Each string is marked with its own number ([[0]], [[1]] …), so the answer
+    still maps to its fields when a translator merges or splits lines. If the
+    markers do not survive, the plain line protocol is tried once.
     """
     entries: List[Tuple[str, int, str]] = [("summary", 0, str(bundle.get("summary") or ""))]
     entries.append(("topic", 0, str(bundle.get("topic") or "")))
@@ -647,25 +668,36 @@ def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[
     entries = [entry for entry in entries if entry[2].strip()]
     if not entries:
         return dict(bundle)
+    game = str(bundle.get("game") or "")
 
-    document = "\n".join(entry[2] for entry in entries)
-    masked, mapping = mask_terms(document, extra=[str(bundle.get("game") or "")])
-    try:
-        translated = _keyless_translate_sync(masked, target, source="en")
-    except Exception as exc:  # noqa: BLE001
-        from .diagnostics import record
+    def translate_document(document: str) -> str:
+        masked, mapping = mask_terms(document, extra=[game])
+        try:
+            translated = _keyless_translate_sync(masked, target, source="en")
+        except Exception as exc:  # noqa: BLE001
+            from .diagnostics import record
 
-        record("translate.keyless", exc)
-        translated = _deep_translate_sync(masked, target, source="en")
-    lines = [collapse(line) for line in unmask_terms(translated, mapping).splitlines()]
-    lines = [line for line in lines if line]
-    if len(lines) != len(entries):
-        raise ValueError(f"line count changed: {len(lines)} != {len(entries)}")
+            record("translate.keyless", exc)
+            translated = _deep_translate_sync(masked, target, source="en")
+        return unmask_terms(translated, mapping)
+
+    values = [entry[2] for entry in entries]
+    marked = "\n".join(f"[[{index}]] {value}" for index, value in enumerate(values))
+    translated = translate_document(marked)
+    parts = _split_numbered(translated, len(values))
+    if parts is None:
+        document = "\n".join(values)
+        translated = translate_document(document)
+        lines = [collapse(line) for line in translated.splitlines()]
+        lines = [line for line in lines if line]
+        if len(lines) != len(entries):
+            raise ValueError(f"line count changed: {len(lines)} != {len(entries)}")
+        parts = lines
 
     out = dict(bundle)
     for key in ("steps", "loadout_or_settings", "pro_tips"):
         out[key] = list(bundle.get(key) or [])
-    for (key, index, _), line in zip(entries, lines):
+    for (key, index, _), line in zip(entries, parts):
         if key in ("summary", "topic"):
             out[key] = line
         else:
