@@ -538,6 +538,9 @@ def _keyless_translate_sync(text: str, target: str, source: str = "en") -> str:
                 return "".join(parts)
         except Exception as exc:  # noqa: BLE001
             errors.append(f"{name}: {type(exc).__name__}: {exc}")
+            from .diagnostics import record
+
+            record("translate.engine", f"{name}: {type(exc).__name__}: {str(exc)[:160]}")
     raise RuntimeError("keyless translation failed: " + "; ".join(errors))
 
 
