@@ -1165,9 +1165,10 @@ async def _translate_bundle_bridge(
 async def translate_bundle(bundle: dict, target: str, router: BridgeRouter) -> dict:
     """Translate every field of an English answer bundle into ``target``.
 
-    Order: the model bridge with the answer-localization specialist first (it
-    writes natural Persian/Arabic and keeps gaming terms), then the fast keyless
-    translator field by field, then English as the honest fallback.
+    Order: the fast keyless translator first, field by field (it returns in a
+    few seconds with fluent full sentences and keeps the names), then the model
+    bridge with the answer-localization specialist, then English as the honest
+    fallback.
     """
     if target == "en":
         result = dict(bundle)
@@ -1176,25 +1177,25 @@ async def translate_bundle(bundle: dict, target: str, router: BridgeRouter) -> d
 
     from .diagnostics import record
 
-    if getattr(router, "prefers_llm", False):
-        try:
-            return await asyncio.wait_for(
-                _translate_bundle_bridge(bundle, target, router),
-                timeout=13.0,
-            )
-        except Exception as exc:  # noqa: BLE001
-            log.warning("model bundle translation failed (%s); using keyless", exc)
-            record("translate.bridge", exc)
-
     if _has_translators():
         try:
             return await asyncio.wait_for(
                 asyncio.to_thread(_translate_bundle_sync_deep, bundle, target),
-                timeout=12.0,
+                timeout=14.0,
             )
         except Exception as exc:  # noqa: BLE001
-            log.warning("keyless bundle translation failed (%s); keeping English", exc)
+            log.warning("keyless bundle translation failed (%s); using the model", exc)
             record("translate.deep", exc)
+
+    if getattr(router, "prefers_llm", False):
+        try:
+            return await asyncio.wait_for(
+                _translate_bundle_bridge(bundle, target, router),
+                timeout=8.0,
+            )
+        except Exception as exc:  # noqa: BLE001
+            log.warning("model bundle translation failed (%s); keeping English", exc)
+            record("translate.bridge", exc)
 
     result = dict(bundle)
     result["language"] = "en"

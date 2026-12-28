@@ -492,7 +492,7 @@ def test_the_answer_bundle_falls_back_to_the_fast_translator_when_the_model_fail
 
     class FailingRouter(PromptCaptureRouter):
         async def chat(self, messages, **kwargs):
-            raise RuntimeError("model bridge is down")
+            raise AssertionError("the model must not be asked when the fast translator answered")
 
     bundle = {
         "game": "Warzone",
