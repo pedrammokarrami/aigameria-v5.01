@@ -13,7 +13,7 @@ from app.adk_agent import (
 )
 from app.config import Settings
 from app.deep_search import DeepSearch
-from app.pipeline import clean_image, guess_game, guess_topic, render_markdown
+from app.pipeline import apply_game_aliases, clean_image, guess_game, guess_topic, render_markdown
 from app.router import (
     BridgeRouter,
     aifree_catalog,
@@ -608,6 +608,12 @@ def test_game_names_are_read_in_persian_and_arabic() -> None:
     assert guess_game("بهترین کانتر استرایک ۲") == "Counter-Strike 2"
     assert guess_game("كيف أهزم مالينيا في إلدن رينغ؟") == "Elden Ring"
     assert guess_game("بهترین تنظیمات بازی") == ""
+
+
+def test_a_game_named_in_persian_becomes_its_english_title_before_translation() -> None:
+    assert "Valorant" in apply_game_aliases("بهترین تنظیمات فالورانت چیه؟")
+    assert "Elden Ring" in apply_game_aliases("راهنمای باس در الدن رینگ")
+    assert apply_game_aliases("How do I beat Malenia?") == "How do I beat Malenia?"
 
 
 def test_the_game_title_is_masked_so_a_translator_cannot_rename_it() -> None:

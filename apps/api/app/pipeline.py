@@ -207,6 +207,19 @@ def _fold_game_text(text: str) -> str:
     return collapse(folded).lower()
 
 
+def apply_game_aliases(text: str) -> str:
+    """Write the games a question names in their English titles.
+
+    "فالورانت" and "الدن رینگ" become "Valorant" and "Elden Ring" before the
+    question is translated, so a translator cannot turn them into other words.
+    """
+    out = collapse(text)
+    for alias in sorted(GAME_ALIASES, key=len, reverse=True):
+        canonical = GAME_ALIASES[alias]
+        out = re.sub(re.escape(alias), lambda _m, name=canonical: name, out, flags=re.IGNORECASE)
+    return collapse(out)
+
+
 def guess_game(text: str) -> str:
     """The game a question names, as the web writes it, or nothing at all.
 
@@ -337,7 +350,7 @@ class AigameriaPipeline:
         # The answer must still be written in the player's language: its
         # translation gets its own share of the budget, so the research stops
         # early instead of leaving the answer in English.
-        reserve = 0.0 if lang == "en" else 14.0
+        reserve = 0.0 if lang == "en" else 18.0
         research_deadline = started + max(12.0, budget - reserve)
         # A photo is not a greeting: it is answered from what it shows.
         small = greeting_reply(question, lang) if not image else None
@@ -358,11 +371,14 @@ class AigameriaPipeline:
                 speech=speech_plan(structured.model_dump(), question=question, language=code),
             )
         # The game is known before the question is translated: the room may name
-        # it, or the question itself does ("الدن رینگ" is Elden Ring). Handing
-        # it to the translator keeps the title from being rewritten as another
-        # game on the way to English.
-        declared_game = collapse(req.game or "") or guess_game(question)
-        question_en = await normalize_question(question, lang, self.router, game=declared_game)
+        # it, or the question itself does ("الدن رینگ" is Elden Ring). Its title
+        # is written in English first, then handed to the translator as a masked
+        # term, so it cannot be rewritten as another game on the way.
+        prepared_question = apply_game_aliases(question)
+        declared_game = collapse(req.game or "") or guess_game(prepared_question)
+        question_en = await normalize_question(
+            prepared_question, lang, self.router, game=declared_game
+        )
         game = declared_game or guess_game(question_en)
         topic = collapse(req.topic or "") or guess_topic(question_en)
         if image:

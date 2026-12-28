@@ -520,8 +520,8 @@ def _keyless_translate_sync(text: str, target: str, source: str = "en") -> str:
     if not (text or "").strip() or _web_lang(target) == _web_lang(source):
         return text
     engines = (
-        ("gtranslate", _gtranslate_sync, 1500),
         ("libretranslate", _libretranslate_sync, 1500),
+        ("gtranslate", _gtranslate_sync, 1500),
         ("simplytranslate", _simplytranslate_sync, 1500),
         ("argos", _argos_sync, 1500),
         ("lingva", _lingva_sync, 800),
@@ -1092,7 +1092,7 @@ async def translate_bundle(bundle: dict, target: str, router: BridgeRouter) -> d
         try:
             return await asyncio.wait_for(
                 asyncio.to_thread(_translate_bundle_sync_deep, bundle, target),
-                timeout=10.0,
+                timeout=14.0,
             )
         except Exception as exc:  # noqa: BLE001
             log.warning("keyless bundle translation failed (%s); using the bridge", exc)
