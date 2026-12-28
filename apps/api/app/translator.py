@@ -281,11 +281,15 @@ def mask_terms(text: str, extra: Optional[List[str]] = None) -> Tuple[str, Dict[
 
 
 def unmask_terms(text: str, mapping: Dict[str, str]) -> str:
-    """Restore placeholders produced by :func:`mask_terms`."""
+    """Restore placeholders produced by :func:`mask_terms`.
+
+    A translator sometimes drops one of the two brackets around a placeholder
+    ("[K2]]"), so one or two brackets on each side are accepted.
+    """
     restored = text or ""
     for token, original in mapping.items():
         index = token.strip("[]").lstrip("K")
-        pattern = re.compile(r"\[\[\s*[Kk]?\s*" + re.escape(index) + r"\s*\]\]")
+        pattern = re.compile(r"\[{1,2}\s*[Kk]?\s*" + re.escape(index) + r"\s*\]{1,2}")
         restored = pattern.sub(lambda _m, value=original: value, restored)
     return restored
 

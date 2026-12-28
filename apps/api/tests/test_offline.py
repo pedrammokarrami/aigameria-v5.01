@@ -58,6 +58,8 @@ def test_mask_roundtrip() -> None:
     assert "L1" not in masked
     assert len(mapping) == 4
     assert unmask_terms(masked, mapping) == text
+    # A translator that drops one bracket still restores the term.
+    assert unmask_terms("set [K0]] to keep it", {"[[K0]]": "DPI"}) == "set DPI to keep it"
 
 
 def test_extract_json_from_fence() -> None:
