@@ -1174,6 +1174,17 @@ body {
   font-size: 13px;
 }
 
+/* === Short Phones (< 480px wide, short screen) ===
+   The reactor dock is ~99px tall at this width and the base padding left the
+   last card under it with almost no scroll. A short phone gets the room the
+   phablet rule already has, so the COACH card can be scrolled clear of the
+   dock; tall phones are untouched. */
+@media (max-width: 479px) and (max-height: 760px) {
+  .hud-shell {
+    padding-bottom: clamp(108px, 13dvh, 124px);
+  }
+}
+
 /* === Phablet & Foldable Portrait (480px - 767px) === */
 @media (min-width: 480px) and (max-width: 767px) {
   .hud-shell {
