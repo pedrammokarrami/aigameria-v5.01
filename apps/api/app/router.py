@@ -241,10 +241,13 @@ def model_version(model_id: str) -> tuple:
 
 
 def model_tier(model_id: str) -> int:
-    """The tier a model belongs to, or 0 for a family this pool does not rank."""
-    lowered = str(model_id or "").lower()
+    """The tier a model belongs to, or 0 for a family this pool does not rank.
+
+    The tier name must be its own token: "solar-mini" is not the "sol" tier.
+    """
+    tokens = re.split(r"[^a-z0-9]+", str(model_id or "").lower())
     for name, rank in MODEL_TIERS:
-        if name in lowered:
+        if name in tokens:
             return rank
     return 0
 
@@ -523,6 +526,10 @@ class BridgeRouter:
             if not models:
                 errors.append(f"{bridge.name}: no model in its catalog takes this request")
                 continue
+            if with_image:
+                from .diagnostics import record
+
+                record("photo.route", f"{bridge.name}: {', '.join(models)}")
             for model in models:
                 if skip_models and model in skip_models:
                     continue
