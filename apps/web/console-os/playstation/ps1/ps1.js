@@ -46,7 +46,7 @@ export function mountPs1({ root, entry, games, onLaunch, onExit }) {
               .map(
                 (game, index) => `<li><button class="ps1-game" type="button" data-index="${index}">
                   <span class="ps1-game-art"><img src="${covers.get(game.id)}" alt="" draggable="false"></span>
-                  <span class="ps1-game-text"><strong>${esc(game.title)}</strong><em>${esc(game.genre)} \u00b7 ${game.year} \u00b7 ${esc(game.size)}</em></span>
+                  <span class="ps1-game-text"><strong>${esc(game.title)}</strong><em>${esc([game.genre, game.year, game.size].filter((part) => part !== null && part !== undefined && String(part).trim() !== '').join(' \u00b7 '))}</em></span>
                 </button></li>`
               )
               .join('')}

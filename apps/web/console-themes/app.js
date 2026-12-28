@@ -179,6 +179,30 @@ async function handlePower(entry, startGameId = null) {
   booting = true;
   currentEntry = entry;
   showNotice('');
+
+  // The games are read before anything else. A console with none on the server
+  // says so at once, instead of playing its whole startup sequence and then
+  // dropping the visitor back on the wall.
+  let catalog = null;
+  try {
+    catalog = await loadConsoleCatalog(entry);
+  } catch (error) {
+    catalog = { games: [], error: String((error && error.message) || error) };
+  }
+  const games = (catalog && catalog.games) || [];
+  if (!games.length) {
+    booting = false;
+    currentEntry = null;
+    restoreWall(entry.id);
+    showNotice(
+      catalog && catalog.error
+        ? `The AIGAMERIA server could not be read (${catalog.error}).`
+        : `${entry.name} has no games on the AIGAMERIA server yet.`,
+      0
+    );
+    return;
+  }
+
   setView('boot');
   bootLayer.hidden = false;
   bootLayer.innerHTML = '';
@@ -221,23 +245,10 @@ async function handlePower(entry, startGameId = null) {
 
   try {
     // One source for every screen of this console: the catalog the store, the
-    // details, the search, History and Favourites read. The local mock games
-    // are fixtures for development (?fixtures=1) and never stand in for the
-    // server's list on a visitor's screen.
-    const catalog = await loadConsoleCatalog(entry);
-    const games = catalog.games;
-    if (!games.length) {
-      booting = false;
-      currentEntry = null;
-      restoreWall(entry.id);
-      showNotice(
-        catalog.error
-          ? `The AIGAMERIA server could not be read (${catalog.error}).`
-          : `${entry.name} has no games on the AIGAMERIA server yet.`,
-        0
-      );
-      return;
-    }
+    // details, the search, History and Favourites read. It was already read at
+    // the top of this function, so its rows are the ones checked there: the
+    // local mock games stay fixtures for development (?fixtures=1) and never
+    // stand in for the server's list on a visitor's screen.
     // A game chosen in search or remembered from the last visit moves to the
     // front so every console environment mounts with it already highlighted.
     const ordered = startGameId
