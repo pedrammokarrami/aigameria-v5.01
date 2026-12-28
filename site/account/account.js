@@ -342,7 +342,10 @@
       '#ag-crt.ps-soft{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(0,0,0,.5) 100%)}',
       // The card's sheet is a pane over the game: a tap outside the card, and
       // every tap on the game itself, reaches the game and not the sheet.
-      '#ag-wrap{bottom:0;justify-content:flex-start;background:transparent;padding:52px 12px 110px;-webkit-font-smoothing:none;pointer-events:none}',
+      // The card's sheet stops above the game's own bottom band (its local high
+      // scores), so the card's footer and the band never draw over each other;
+      // the band and everything under the sheet stays tappable.
+      '#ag-wrap{bottom:200px;justify-content:center;background:transparent;padding:52px 12px 14px;-webkit-font-smoothing:none;pointer-events:none}',
       '#ag-wrap>*{pointer-events:auto}',
       '#ag-wrap::before{display:none}',
       '#ag-scene{inset:0;height:auto}',
@@ -2012,6 +2015,9 @@
     panel.id = 'ag-panel';
 
     var form = el('form');
+    // The card writes its own messages under the fields ("Enter a valid email
+    // address."), so the browser's bubble must not answer first and hide them.
+    form.noValidate = true;
     var nameInput = null;
     if (!login) {
       nameInput = el('input');
