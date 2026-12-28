@@ -35,7 +35,7 @@ from .schemas import (
 )
 from .singleflight import SingleFlight
 from .specialists import catalog as specialist_catalog, specialist
-from .speech import genre_of, speech_plan
+from .speech import speech_plan
 from .translator import detect_language, translate_line, translate_strings
 from .hear import hear
 from .say import say
@@ -181,7 +181,7 @@ async def diagnostics() -> Dict[str, Any]:
 
 @app.post("/api/v1/speak")
 async def speak(req: SpeechRequest) -> Dict[str, Any]:
-    """How the coach says one text aloud: its genre, its voice and the words."""
+    """How the coach says one text aloud: its game's own voice, tone and words."""
     return speech_plan(
         {"summary": req.text, "steps": []},
         question=req.question or req.text,
@@ -208,14 +208,13 @@ async def voice(request: Request) -> Dict[str, Any]:
 
 @app.post("/api/v1/say")
 async def say_audio(req: SayRequest) -> Response:
-    """The coach's voice: audio/mpeg, in the voice and the pace of the game's genre."""
-    picked = genre_of(req.text, req.game or "")
-    genre = req.genre or picked["id"]
+    """The coach's voice: audio/mpeg, in the voice and the pace of the game itself."""
     result = await say(
         req.text,
         language=req.language or "fa",
-        genre=genre,
+        genre=req.genre or None,
         voice=req.voice,
+        game=req.game or "",
     )
     if not result["ok"]:
         raise HTTPException(status_code=503, detail=result["reason"])
@@ -223,7 +222,9 @@ async def say_audio(req: SayRequest) -> Response:
         content=result["audio"],
         media_type=result.get("mime") or "audio/mpeg",
         headers={
-            "x-aigameria-genre": genre,
+            "x-aigameria-genre": result.get("genre") or "",
+            "x-aigameria-game": result.get("game") or "",
+            "x-aigameria-style": result.get("style") or "",
             "x-aigameria-voice": result["voice"],
             "x-aigameria-rate": result["rate"],
             "x-aigameria-pitch": result["pitch"],

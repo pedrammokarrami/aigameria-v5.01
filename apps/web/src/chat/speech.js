@@ -38,6 +38,7 @@ async function playFromApi(plan) {
         text: plan.text,
         language: plan.language || 'fa',
         genre: plan.genre || '',
+        game: plan.game || '',
         voice: plan.voice?.voice || '',
       }),
     });

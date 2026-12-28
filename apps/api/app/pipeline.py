@@ -368,7 +368,12 @@ class AigameriaPipeline:
                 query_english=question,
                 markdown=answer,
                 structured=structured,
-                speech=speech_plan(structured.model_dump(), question=question, language=code),
+                speech=speech_plan(
+                    structured.model_dump(),
+                    question=question,
+                    game=collapse(req.game or ""),
+                    language=code,
+                ),
             )
         # The game is known before the question is translated: the room may name
         # it, or the question itself does ("الدن رینگ" is Elden Ring). Its title

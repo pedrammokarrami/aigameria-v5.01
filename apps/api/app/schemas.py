@@ -41,12 +41,17 @@ class VoiceProfile(BaseModel):
     rate: float = 1.0
     pitch: float = 1.0
     volume: float = 1.0
+    # The Edge voice the coach reads with, and its role (male/deep/female/bright).
+    voice: str = ""
+    role: str = ""
 
 
 class SpeechPlan(BaseModel):
     ok: bool = False
     language: str = "en"
     genre: str = "default"
+    # The exact game whose coach speaks this answer, when one was named.
+    game: str = ""
     style: str = "Coach"
     tone: str = ""
     text: str = ""
