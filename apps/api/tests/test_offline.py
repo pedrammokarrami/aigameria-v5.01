@@ -484,9 +484,7 @@ def test_the_answer_bundle_uses_the_fast_translator_before_the_model(monkeypatch
     monkeypatch.setattr(translator, "_has_translators", lambda: True)
 
     def translate_lines(text, target, source):
-        return text.replace("Use a lower sensitivity.", "ترجمه Use a lower sensitivity.").replace(
-            "Open the settings menu.", "ترجمه Open the settings menu."
-        )
+        return "ترجمه " + text
 
     monkeypatch.setattr(translator, "_keyless_translate_sync", translate_lines)
 
@@ -510,20 +508,12 @@ def test_the_answer_bundle_uses_the_fast_translator_before_the_model(monkeypatch
     assert result["steps"][0].startswith("ترجمه ")
 
 
-def test_the_answer_bundle_keeps_its_fields_behind_a_kept_separator() -> None:
-    sep = translator.BUNDLE_SEPARATOR
-    assert translator.split_translated_bundle(f"یک {sep} دو", 2) == ["یک", "دو"]
-    assert translator.split_translated_bundle("یک ||| دو", 2) == ["یک", "دو"]
-    assert translator.split_translated_bundle("یک\nدو", 2) == ["یک", "دو"]
-    assert translator.split_translated_bundle("بدون جداکننده", 2) is None
-
-
 def test_the_answer_bundle_is_translated_field_by_field(monkeypatch) -> None:
     calls = []
 
-    def translate(document, target, source):
-        calls.append(document)
-        return document.replace("Open the settings menu.", "منوی تنظیمات را باز کن.").replace(
+    def translate(value, target, source):
+        calls.append(value)
+        return value.replace("Open the settings menu.", "منوی تنظیمات را باز کن.").replace(
             "Lower the sensitivity.", "حساسیت را کم کن."
         )
 
@@ -542,8 +532,9 @@ def test_the_answer_bundle_is_translated_field_by_field(monkeypatch) -> None:
     assert result["summary"] == "حساسیت را کم کن."
     assert result["steps"] == ["منوی تنظیمات را باز کن."]
     assert result["language"] == "fa"
-    assert len(calls) == 1
-    assert translator.BUNDLE_SEPARATOR in calls[0]
+    # One request per non-empty field, so no field can be merged into another.
+    assert len(calls) == 3
+    assert "Open the settings menu." in calls
 
 
 def test_the_answer_bundle_asks_petros_first(monkeypatch) -> None:

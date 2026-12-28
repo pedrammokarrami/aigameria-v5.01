@@ -656,11 +656,15 @@ def split_translated_bundle(text: str, count: int) -> Optional[List[str]]:
 
 
 def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[str, object]:
-    """Translate an English answer bundle in ONE free request.
+    """Translate every field of the bundle, a field per text, never merged.
 
-    The entries are separated by a symbol translators keep (␟), so the answer
-    still maps to its fields when a translator merges or splits lines.
+    A field comes back as the field it was: nothing is parsed out of one long
+    translated document, so a translator that merges lines or drops a symbol
+    cannot move a step into a tip. Two requests run at a time to stay inside
+    the free translator's rate limit.
     """
+    from concurrent.futures import ThreadPoolExecutor
+
     entries: List[Tuple[str, int, str]] = [("summary", 0, str(bundle.get("summary") or ""))]
     entries.append(("topic", 0, str(bundle.get("topic") or "")))
     for key in ("steps", "loadout_or_settings", "pro_tips"):
@@ -672,19 +676,22 @@ def _translate_bundle_sync_deep(bundle: Dict[str, object], target: str) -> Dict[
     game = str(bundle.get("game") or "")
     values = [entry[2] for entry in entries]
 
-    document = f" {BUNDLE_SEPARATOR} ".join(values)
-    masked, mapping = mask_terms(document, extra=[game])
-    try:
-        translated = _keyless_translate_sync(masked, target, source="en")
-    except Exception as exc:  # noqa: BLE001
-        from .diagnostics import record
+    def translate_one(value: str) -> str:
+        masked, mapping = mask_terms(value, extra=[game])
+        try:
+            translated = _keyless_translate_sync(masked, target, source="en")
+        except Exception as exc:  # noqa: BLE001
+            from .diagnostics import record
 
-        record("translate.keyless", exc)
-        translated = _deep_translate_sync(masked, target, source="en")
-    restored = unmask_terms(translated, mapping)
-    parts = split_translated_bundle(restored, len(values))
-    if parts is None:
-        raise ValueError(f"could not split translated bundle ({len(values)} fields)")
+            record("translate.keyless", exc)
+            translated = _deep_translate_sync(masked, target, source="en")
+        return unmask_terms(collapse(translated), mapping)
+
+    if len(values) == 1:
+        parts = [translate_one(values[0])]
+    else:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            parts = list(pool.map(translate_one, values))
 
     out = dict(bundle)
     for key in ("steps", "loadout_or_settings", "pro_tips"):
