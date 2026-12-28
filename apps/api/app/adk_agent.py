@@ -313,7 +313,10 @@ class GamingAgent:
         skipped: set = set()
         start = time.monotonic()
         total = max(self.settings.upstream_timeout, 35.0)
-        while True:
+        last_error = ""
+        attempts = 0
+        while attempts < 5:
+            attempts += 1
             left = total - (time.monotonic() - start)
             if left < 5.0:
                 break
@@ -326,11 +329,17 @@ class GamingAgent:
                     skip_models=skipped,
                 )
             except Exception as exc:  # noqa: BLE001
+                signature = str(exc)[:300]
                 log.warning("the photo pass failed: %s", exc)
                 from .diagnostics import record
 
-                record("photo.failed", str(exc)[:300])
-                return None
+                record("photo.failed", signature)
+                # The models that just failed are paused now, so another call
+                # asks the next ones in the ranked list.
+                if signature == last_error:
+                    return None
+                last_error = signature
+                continue
             used = getattr(self.router, "last_used", None)
             if used and len(used) >= 2:
                 skipped.add(used[1])

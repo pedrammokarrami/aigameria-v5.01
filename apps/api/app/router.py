@@ -52,8 +52,9 @@ CATALOG_PATHS = {"gateway": "/models", "classic": "/models", "aifree": AIFREE_CA
 # id is all it gives. The first three are the gateway's own vision models; the
 # families after them are multimodal chat models the gateway also lists.
 VISION_MODEL_HINTS = (
-    "-vl", "vl-", "vision", "omni", "gemma-3", "gpt-4o",
+    "-vl", "vl-", "vision", "omni", "gemma", "gpt-4o",
     "gpt-6", "gpt-5", "claude", "gemini", "grok", "glm-5", "qwen",
+    "mimo", "llava", "pixtral", "llama-4", "deepseek-vl",
 )
 
 
@@ -98,7 +99,9 @@ def local_catalog(payload: Any) -> List[Dict[str, Any]]:
                 "category": "text",
                 "input_modalities": ["text", "image"] if vision else ["text"],
                 "supported_endpoints": ["/v1/chat/completions"],
-                "paid_only": False,
+                # The gateway's opencode_go lane needs a paid subscription and
+                # answers 402 with a free forward key; the free lanes do not.
+                "paid_only": model_id.startswith("opencode_go/"),
                 "health": {"status": "healthy", "success_rate": 100.0},
                 "created": entry.get("created") or 0,
             }
@@ -514,7 +517,7 @@ class BridgeRouter:
             if left < 2.0:
                 errors.append("the step budget ran out before every bridge was asked")
                 break
-            models = await self._models_for(bridge, image=with_image)
+            models = await self._models_for(bridge, image=with_image, skip=skip_models)
             if not models:
                 errors.append(f"{bridge.name}: no model in its catalog takes this request")
                 continue
@@ -618,14 +621,20 @@ class BridgeRouter:
         self._catalogs[bridge.catalog] = (entries, now + ttl)
         return entries
 
-    async def _models_for(self, bridge: Bridge, *, image: bool) -> List[str]:
+    async def _models_for(
+        self,
+        bridge: Bridge,
+        *,
+        image: bool,
+        skip: Optional[set] = None,
+    ) -> List[str]:
         """The models a bridge is asked with, best first."""
         if bridge.kind not in ("openai_chat", "aifree_chat") or not bridge.catalog:
             return [bridge.model] if bridge.model else []
         ranked = rank_models(
             await self._catalog(bridge),
             image=image,
-            allow_paid=bool(bridge.api_key) or bridge.catalog in ("aifree", "local"),
+            allow_paid=bool(bridge.api_key) and bridge.catalog != "local",
         )
         pinned = bridge.model.strip()
         if pinned and pinned in ranked:
@@ -633,7 +642,12 @@ class BridgeRouter:
         elif pinned and not ranked:
             ranked = [pinned]
         now = time.time()
-        ready = [model for model in ranked if self._model_paused.get(model, 0.0) <= now]
+        ready = [
+            model
+            for model in ranked
+            if self._model_paused.get(model, 0.0) <= now
+            and not (skip and model in skip)
+        ]
         return ready[:4]
 
     def _pause_model(self, model: str, seconds: float) -> None:
