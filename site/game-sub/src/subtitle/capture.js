@@ -13,6 +13,11 @@
 /** Screens are big; OCR reads a 1280 px wide frame just as well. */
 const MAX_WIDTH = 1280;
 
+/** The width a capture is allowed to keep, so a picture asked for at 720p stays small. */
+export function widthFor(quality) {
+  return String(quality) === '1080' ? 1920 : MAX_WIDTH;
+}
+
 /** The app's own screen recorder, when this page runs inside the Android app. */
 export function nativeBridge(scope = globalThis) {
   const bridge = scope.PetrosubNative;
@@ -23,6 +28,29 @@ export function nativeBridge(scope = globalThis) {
     return null;
   }
   return bridge;
+}
+
+/** A camera or an HDMI capture card is a video input: getUserMedia already reaches both. */
+export function cameraSupport(nav = globalThis.navigator) {
+  if (nativeBridge()) return { ok: true, reason: null, native: true };
+  if (typeof globalThis.isSecureContext === 'boolean' && !globalThis.isSecureContext) {
+    return { ok: false, reason: 'secure' };
+  }
+  if (!nav?.mediaDevices?.getUserMedia) return { ok: false, reason: 'camera' };
+  return { ok: true, reason: null, native: false };
+}
+
+/** Every video input this device offers: the rear camera, a USB capture card, a webcam. */
+export async function videoInputs(nav = globalThis.navigator) {
+  try {
+    if (!nav?.mediaDevices?.enumerateDevices) return [];
+    const all = await nav.mediaDevices.enumerateDevices();
+    return all
+      .filter((device) => device.kind === 'videoinput')
+      .map((device, index) => ({ id: device.deviceId, label: device.label || `Video input ${index + 1}` }));
+  } catch (error) {
+    return [];
+  }
 }
 
 export function displaySupport(nav = globalThis.navigator) {
@@ -41,9 +69,9 @@ export function imageSupport() {
   return { ok: false, reason: 'image' };
 }
 
-function scaleFrame(source, width, height) {
+function scaleFrame(source, width, height, maxWidth = MAX_WIDTH) {
   if (!width || !height) return null;
-  const scale = Math.min(1, MAX_WIDTH / width);
+  const scale = Math.min(1, maxWidth / width);
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1, Math.round(width * scale));
   canvas.height = Math.max(1, Math.round(height * scale));
@@ -122,8 +150,9 @@ export async function startScreenCapture(options = {}) {
   const support = displaySupport();
   if (!support.ok) throw new Error(support.reason);
 
+  const maxWidth = Number(options.maxWidth) || MAX_WIDTH;
   const stream = await navigator.mediaDevices.getDisplayMedia({
-    video: { frameRate: 30 },
+    video: { frameRate: 30, height: { ideal: maxWidth === 1920 ? 1080 : 720 } },
     audio: false
   });
   const video = document.createElement('video');
@@ -137,13 +166,66 @@ export async function startScreenCapture(options = {}) {
   }
 
   return {
+    kind: 'screen',
     stream,
     stop() {
       stream.getTracks().forEach((track) => track.stop());
       video.srcObject = null;
     },
     async grab() {
-      const canvas = scaleFrame(video, video.videoWidth, video.videoHeight);
+      const canvas = scaleFrame(video, video.videoWidth, video.videoHeight, maxWidth);
+      return canvas ? toBlob(canvas) : null;
+    },
+    size() {
+      return { width: video.videoWidth, height: video.videoHeight };
+    }
+  };
+}
+
+/**
+ * A camera held up to the TV, or an HDMI capture card plugged into the console:
+ * both are video inputs, so both are one getUserMedia stream. `deviceId` picks
+ * the exact input from the device list; with none the browser's own default
+ * (the rear camera on a phone) answers.
+ */
+export async function startCameraCapture(options = {}) {
+  const support = cameraSupport();
+  if (!support.ok) throw new Error(support.reason);
+
+  const maxWidth = Number(options.maxWidth) || MAX_WIDTH;
+  const wanted = { width: { ideal: maxWidth }, height: { ideal: maxWidth === 1920 ? 1080 : 720 }, frameRate: { ideal: 30 } };
+  if (options.deviceId) wanted.deviceId = { exact: options.deviceId };
+  else wanted.facingMode = options.facingMode || 'environment';
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: wanted, audio: false });
+  } catch (error) {
+    // A saved device that is no longer plugged in: fall back to the default one.
+    if (options.deviceId && error && (error.name === 'OverconstrainedError' || error.name === 'NotFoundError')) {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    } else {
+      throw error;
+    }
+  }
+  const video = document.createElement('video');
+  video.muted = true;
+  video.playsInline = true;
+  video.srcObject = stream;
+  try {
+    await video.play();
+  } catch (error) {
+    /* the first grab waits for a frame anyway */
+  }
+
+  return {
+    kind: 'camera',
+    stream,
+    stop() {
+      stream.getTracks().forEach((track) => track.stop());
+      video.srcObject = null;
+    },
+    async grab() {
+      const canvas = scaleFrame(video, video.videoWidth, video.videoHeight, maxWidth);
       return canvas ? toBlob(canvas) : null;
     },
     size() {

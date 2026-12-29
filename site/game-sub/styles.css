@@ -1088,6 +1088,23 @@ select:focus-visible {
   font-size: 0.82rem;
   line-height: 1.5;
   opacity: 0.8;
+  white-space: pre-line;
+}
+
+/* The subtitle background and the dimmed picture: what the player chose in settings. */
+.live__subs[data-bg="none"] {
+  background: none;
+}
+
+.live__subs[data-bg="solid"] .live__line,
+.live__subs[data-bg="solid"] .live__prev {
+  padding: 0.1em 0.45em;
+  border-radius: 0.25em;
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.live__frame[data-dim="true"] {
+  filter: brightness(0.55) saturate(0.92);
 }
 
 .live__src {
@@ -1103,7 +1120,7 @@ select:focus-visible {
   margin: 0;
   max-width: 64ch;
   font-family: var(--serif);
-  font-size: clamp(1.5rem, 4.4vw, 2.5rem);
+  font-size: calc(clamp(1.5rem, 4.4vw, 2.5rem) * var(--sub-font-factor, 1));
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: -0.005em;
@@ -1614,7 +1631,7 @@ select:focus-visible {
   }
 
   .live__line {
-    font-size: clamp(2.4rem, 3.2vw, 3.6rem);
+    font-size: calc(clamp(2.4rem, 3.2vw, 3.6rem) * var(--sub-font-factor, 1));
   }
 
   .live__controls .btn {

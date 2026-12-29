@@ -236,17 +236,47 @@ export const TARGETS = [
   { id: 'tr', name: 'Türkçe', rtl: false },
   { id: 'it', name: 'Italiano', rtl: false },
   { id: 'pt', name: 'Português', rtl: false },
+  { id: 'pt-BR', name: 'Português (Brasil)', rtl: false },
   { id: 'nl', name: 'Nederlands', rtl: false },
   { id: 'pl', name: 'Polski', rtl: false },
   { id: 'uk', name: 'Українська', rtl: false },
   { id: 'ja', name: '日本語', rtl: false },
   { id: 'ko', name: '한국어', rtl: false },
   { id: 'zh', name: '中文', rtl: false },
+  { id: 'zh-TW', name: '繁體中文', rtl: false },
   { id: 'hi', name: 'हिन्दी', rtl: false },
+  { id: 'bn', name: 'বাংলা', rtl: false },
+  { id: 'ur', name: 'اردو', rtl: true },
+  { id: 'ta', name: 'தமிழ்', rtl: false },
+  { id: 'te', name: 'తెలుగు', rtl: false },
+  { id: 'mr', name: 'मराठी', rtl: false },
+  { id: 'gu', name: 'ગુજરાતી', rtl: false },
+  { id: 'pa', name: 'ਪੰਜਾਬੀ', rtl: false },
+  { id: 'kn', name: 'ಕನ್ನಡ', rtl: false },
   { id: 'id', name: 'Bahasa Indonesia', rtl: false },
+  { id: 'ms', name: 'Bahasa Melayu', rtl: false },
   { id: 'vi', name: 'Tiếng Việt', rtl: false },
   { id: 'th', name: 'ไทย', rtl: false },
-  { id: 'he', name: 'עברית', rtl: true }
+  { id: 'fil', name: 'Filipino', rtl: false },
+  { id: 'sw', name: 'Kiswahili', rtl: false },
+  { id: 'he', name: 'עברית', rtl: true },
+  { id: 'cs', name: 'Čeština', rtl: false },
+  { id: 'sk', name: 'Slovenčina', rtl: false },
+  { id: 'hu', name: 'Magyar', rtl: false },
+  { id: 'ro', name: 'Română', rtl: false },
+  { id: 'el', name: 'Ελληνικά', rtl: false },
+  { id: 'bg', name: 'Български', rtl: false },
+  { id: 'sr', name: 'Српски', rtl: false },
+  { id: 'hr', name: 'Hrvatski', rtl: false },
+  { id: 'sl', name: 'Slovenščina', rtl: false },
+  { id: 'sv', name: 'Svenska', rtl: false },
+  { id: 'nb', name: 'Norsk bokmål', rtl: false },
+  { id: 'da', name: 'Dansk', rtl: false },
+  { id: 'fi', name: 'Suomi', rtl: false },
+  { id: 'az', name: 'Azərbaycan', rtl: false },
+  { id: 'uz', name: 'Oʻzbekcha', rtl: false },
+  { id: 'lt', name: 'Lietuvių', rtl: false },
+  { id: 'sq', name: 'Shqip', rtl: false }
 ];
 
 export const TARGET_IDS = TARGETS.map((target) => target.id);
@@ -296,18 +326,27 @@ const CONNECTIONS = [
     }
   },
   {
-    id: 'consoleLink',
-    key: 'connConsoleLink',
-    families: ['console', 'tv'],
-    base: 'unavailable',
-    noteKey: 'connConsoleLinkNote'
+    id: 'camera',
+    key: 'connCamera',
+    families: ['console', 'desktop', 'mobile', 'tv', 'cloud', 'other'],
+    needs: 'camera',
+    missingKey: 'connNoCamera',
+    noteKey: 'connCameraNote'
   },
   {
     id: 'captureCard',
     key: 'connCaptureCard',
     families: ['console', 'desktop', 'tv'],
-    base: 'unavailable',
+    needs: 'camera',
+    missingKey: 'connNoCamera',
     noteKey: 'connCaptureCardNote'
+  },
+  {
+    id: 'consoleLink',
+    key: 'connConsoleLink',
+    families: ['console', 'tv'],
+    base: 'unavailable',
+    noteKey: 'connConsoleLinkNote'
   },
   {
     id: 'psn',

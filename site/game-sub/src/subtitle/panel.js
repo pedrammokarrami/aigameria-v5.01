@@ -12,12 +12,15 @@ import { targetDir } from '../flow.js';
 import { createPipeline } from './pipeline.js';
 import { describeCapabilities } from './capabilities.js';
 import {
+  cameraSupport,
   displaySupport,
   frameBlob,
   imageSupport,
   nativeBridge,
   readImage,
-  startScreenCapture
+  startCameraCapture,
+  startScreenCapture,
+  widthFor
 } from './capture.js';
 import {
   createCode,
@@ -118,6 +121,9 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     seq: 0,
     session: createSession(),
     idleTimer: null,
+    holdTimer: null,
+    wantStream: false,
+    reconnectTries: 0,
     size: 'm'
   };
   rememberCode(ui.code);
@@ -141,6 +147,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     prev: $('live-prev'),
     source: $('live-source'),
     line: $('live-line'),
+    subs: $('live-subs'),
     meter: $('live-meter'),
     controls: $('live-controls'),
     pause: $('live-pause'),
@@ -168,11 +175,32 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     const current = settings();
     const target = current.target || 'fa';
     el.meta.textContent = [current.platform, current.game, current.targetLabel].filter(Boolean).join(' · ');
-    el.line.dataset.size = current.size || 'm';
+    // Size 1..10 scales the subtitle's own font size around its default.
+    const scale = Math.min(10, Math.max(1, Math.round(Number(current.scale) || 5)));
+    el.live.style.setProperty('--sub-font-factor', (0.6 + (scale - 1) * 0.0944).toFixed(3));
+    el.line.style.color = /^#[0-9a-fA-F]{6}$/.test(String(current.color || '')) ? current.color : '';
     el.line.dir = targetDir(target);
     el.line.lang = target;
     el.prev.dir = targetDir(target);
     el.source.lang = current.ocr || 'eng';
+    el.subs.dataset.bg = ['none', 'dim', 'solid'].includes(current.bg) ? current.bg : 'dim';
+    el.frame.dataset.dim = current.dim ? 'true' : 'false';
+  }
+
+  /** How many lines are shown at once, and how long a line that was replaced stays. */
+  function paintHold() {
+    clearTimeout(ui.holdTimer);
+    ui.holdTimer = null;
+    if (!ui.items.length) return;
+    const hold = Math.max(1, Math.min(6, Number(settings().hold) || 3)) * 1000;
+    const newest = ui.items[ui.items.length - 1];
+    const left = hold - (Date.now() - (newest.at || 0));
+    ui.holdTimer = setTimeout(() => {
+      const last = ui.items[ui.items.length - 1];
+      if (!last || Date.now() - (last.at || 0) < hold) return;
+      el.prev.hidden = true;
+      el.prev.textContent = '';
+    }, Math.max(0, left));
   }
 
   function paintNotice(text, error = false) {
@@ -227,18 +255,22 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
 
   /** One line, its original and the line before it, replaced as they arrive. */
   function paintLines(items) {
+    // The newest line is the subtitle; the ones just before it stay for as long
+    // as the player asked, up to three lines at once.
+    const show = Math.min(3, Math.max(1, Number(settings().lines) || 2));
     const last = items[items.length - 1];
-    const before = items[items.length - 2];
+    const older = items.slice(-show, -1).filter((item) => item && item.target);
     el.line.hidden = !last;
     el.source.hidden = !last;
-    el.prev.hidden = !before;
+    el.prev.hidden = !older.length;
     if (last) {
       el.line.textContent = last.target || '—';
       el.line.dataset.fresh = 'true';
       el.source.textContent = last.source;
       el.source.dir = 'auto';
     }
-    el.prev.textContent = before ? before.target : '';
+    el.prev.textContent = older.map((item) => item.target).join('\n');
+    paintHold();
     if (!items.length) paintNotice(t('liveEmpty'));
     paintOverlay(items);
   }
@@ -346,8 +378,11 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
   }
 
   function stopReading(reason = null) {
+    ui.wantStream = false;
     clearTimeout(ui.timer);
     ui.timer = null;
+    clearTimeout(ui.holdTimer);
+    ui.holdTimer = null;
     if (ui.capture) {
       ui.capture.stop();
       ui.capture = null;
@@ -403,29 +438,41 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     }
   }
 
-  async function startReading() {
-    const support = displaySupport();
-    if (!support.ok) {
-      paintNotice(t(support.reason === 'secure' ? 'subSecure' : 'subDeny'), true);
-      return;
-    }
-    move({ type: 'begin' });
-    paintNotice('');
-    let capture;
-    try {
-      capture = await startScreenCapture({
-        onFrame: receivedFrame,
-        onState: captureState
-      });
-    } catch (error) {
-      move({ type: 'fail', code: error.message });
-      paintNotice(t(error.message === 'secure' ? 'subSecure' : 'subDeny'), true);
-      return;
-    }
+  /** How the picture reaches this page, from the setup answer and the settings. */
+  function capturePlan() {
+    const current = settings();
+    const kind = current.connection === 'camera' || current.connection === 'captureCard' ? 'camera' : 'screen';
+    return {
+      kind,
+      maxWidth: widthFor(current.quality),
+      deviceId: typeof current.cameraDevice === 'string' ? current.cameraDevice : ''
+    };
+  }
+
+  function supportFor(plan) {
+    return plan.kind === 'camera' ? cameraSupport() : displaySupport();
+  }
+
+  /** One refusal, said as the screen's own words instead of a browser error code. */
+  function noticeFor(error) {
+    const code = String((error && (error.message || error.name)) || '');
+    if (code === 'secure') return 'subSecure';
+    if (code === 'camera' || code === 'NotFoundError' || code === 'NotReadableError') return 'connNoCamera';
+    return 'subDeny';
+  }
+
+  /** Opens the chosen stream and starts the read loop. Throws when the device refuses. */
+  async function openStream() {
+    const plan = capturePlan();
+    const capture =
+      plan.kind === 'camera'
+        ? await startCameraCapture({ deviceId: plan.deviceId, maxWidth: plan.maxWidth })
+        : await startScreenCapture({ onFrame: receivedFrame, onState: captureState, maxWidth: plan.maxWidth });
     ui.capture = capture;
     ui.paused = false;
     ui.busy = false;
     ui.pending = '';
+    ui.reconnectTries = 0;
 
     if (capture.native) {
       // The app records the screen and sends each frame itself: there is no stream
@@ -439,25 +486,85 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     showPicture(capture.stream);
     move({ type: 'frame' });
     paintNotice(t('subIdle'));
+    paintStatus();
 
-    let ended = false;
-    capture.stream.getVideoTracks().forEach((track) => {
+    const opened = capture;
+    opened.stream.getVideoTracks().forEach((track) => {
       track.addEventListener('ended', () => {
-        if (ended) return;
-        ended = true;
-        stopReading('subDeny');
-        move({ type: 'fail', code: 'ended' });
+        if (ui.capture !== opened || ui.erased) return;
+        // The picture dropped on its own (a console asleep, a cable moved, a weak
+        // link): it is opened again instead of giving up on the first break.
+        if (ui.wantStream) reconnect();
+        else {
+          stopReading('subDeny');
+          move({ type: 'fail', code: 'ended' });
+        }
       });
     });
 
     const tick = async () => {
-      if (!ui.capture || ui.erased) return;
+      if (!ui.capture || ui.capture !== opened || ui.erased) return;
       if (ui.paused) return;
-      const blob = await ui.capture.grab().catch(() => null);
+      const blob = await opened.grab().catch(() => null);
       if (blob) await readFrame(blob);
-      if (ui.capture && !ui.paused && !ui.erased) ui.timer = setTimeout(tick, FRAME_MS);
+      if (ui.capture === opened && !ui.paused && !ui.erased) ui.timer = setTimeout(tick, FRAME_MS);
     };
     ui.timer = setTimeout(tick, 400);
+  }
+
+  /** Three tries with a growing wait, then the screen says the picture stayed away. */
+  async function reconnect() {
+    if (!ui.wantStream || ui.erased) return;
+    const tries = ui.reconnectTries;
+    if (tries >= 3) {
+      stopReading();
+      move({ type: 'fail', code: 'ended' });
+      paintNotice(t('subReconnectFail'), true);
+      return;
+    }
+    ui.reconnectTries = tries + 1;
+    paintNotice(t('subReconnect'), true);
+    clearTimeout(ui.timer);
+    ui.timer = null;
+    if (ui.capture) {
+      try {
+        ui.capture.stop();
+      } catch (error) {
+        /* the stream is already gone */
+      }
+      ui.capture = null;
+    }
+    clearPicture();
+    await new Promise((resolve) => setTimeout(resolve, 500 * (tries + 1)));
+    if (!ui.wantStream || ui.erased) return;
+    try {
+      await openStream();
+    } catch (error) {
+      if (ui.wantStream) reconnect();
+    }
+  }
+
+  async function startReading() {
+    const plan = capturePlan();
+    const support = supportFor(plan);
+    if (!support.ok) {
+      paintNotice(
+        t(support.reason === 'secure' ? 'subSecure' : plan.kind === 'camera' ? 'connNoCamera' : 'subDeny'),
+        true
+      );
+      return;
+    }
+    move({ type: 'begin' });
+    paintNotice('');
+    ui.wantStream = true;
+    ui.reconnectTries = 0;
+    try {
+      await openStream();
+    } catch (error) {
+      ui.wantStream = false;
+      move({ type: 'fail', code: error?.message || 'denied' });
+      paintNotice(t(noticeFor(error)), true);
+    }
   }
 
   function pause() {
@@ -519,6 +626,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
   function openDisplay() {
     const env = {
       displayMedia: displaySupport().ok,
+      camera: cameraSupport().ok,
       image: imageSupport().ok,
       ocr: Boolean(ui.engine),
       translate: typeof navigator === 'undefined' ? false : navigator.onLine !== false,
@@ -690,8 +798,11 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
 
   function stop() {
     ui.erased = true;
+    ui.wantStream = false;
+    ui.reconnectTries = 0;
     clearTimeout(ui.timer);
     clearTimeout(ui.idleTimer);
+    clearTimeout(ui.holdTimer);
     ui.timer = null;
     if (ui.capture) {
       ui.capture.stop();
@@ -770,7 +881,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     if (ui.capture && !ui.paused) resume();
   });
 
-  const support = displaySupport();
+  const support = supportFor(capturePlan());
   el.title.textContent = t('liveNoPicture');
   el.hint.textContent = t('liveIdleHint');
   paintMeta();
@@ -779,7 +890,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.status.dataset.state = 'unsupported';
     el.status.textContent = t('statusUnsupported');
     el.share.disabled = true;
-    paintNotice(t(support.reason === 'secure' ? 'subSecure' : 'connNoScreen'), true);
+    paintNotice(t(support.reason === 'secure' ? 'subSecure' : support.reason === 'camera' ? 'connNoCamera' : 'connNoScreen'), true);
   } else {
     move({ type: 'begin' });
     move({ type: 'stop' });
@@ -795,6 +906,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     refresh: () => {
       paintMeta();
       paintStatus();
+      if (ui.items.length) paintLines(ui.items);
     },
     // The main menu's doors open the same live screen and then its own panel
     // from the one click, so a browser's user gesture still counts for capture.

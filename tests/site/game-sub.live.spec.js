@@ -556,7 +556,7 @@ test.describe('the Game Sub page, live', () => {
 
     await page.locator('#live-settings').click();
     await expect(page.locator('[data-set="ocr"]')).toBeVisible();
-    await expect(page.locator('[data-set="target"] option')).toHaveCount(20);
+    await expect(page.locator('[data-set="target"] option')).toHaveCount(50);
     await expect(page.locator('[data-set="ocr"] option')).toHaveCount(10);
     // The old manually typed server addresses are gone: the backend is the one
     // service the page calls, and nothing is typed into settings for it.

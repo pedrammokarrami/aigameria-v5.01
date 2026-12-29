@@ -44,15 +44,21 @@ import {
   summary,
   migrateLegacy
 } from './flow.js';
-import { displaySupport, imageSupport } from './subtitle/capture.js';
+import { cameraSupport, displaySupport, imageSupport, videoInputs } from './subtitle/capture.js';
 import { describeCapabilities } from './subtitle/capabilities.js';
 import { mountLive, mountDisplay, TEXT_LANGUAGES } from './subtitle/panel.js';
 import { createMusic } from './sound.js';
 
 const KEY = 'petrosub.v3';
 const LEGACY_KEY = 'petrosub.v2';
-const SIZES = ['s', 'm', 'l'];
-const SIZE_KEY = { s: 'sizeS', m: 'sizeM', l: 'sizeL' };
+const SUB_SCALE = { min: 1, max: 10 };
+/** The three old size presets, read as the 1..10 scale they now mean. */
+const LEGACY_SIZE = { s: 3, m: 5, l: 7 };
+const SUB_COLORS = ['#ffffff', '#ffe066', '#7cffb2', '#7ee3ff', '#ffb3d9', '#ffb86b'];
+const clampInt = (value, min, max, fallback) => {
+  const n = Math.round(Number(value));
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+};
 const ASK = {
   language: 'askLanguage',
   platform: 'askPlatform',
@@ -105,7 +111,14 @@ const SUBTITLE_API = '/aigameria-ai/api/v1';
 
 const PREF_DEFAULTS = {
   ocr: 'eng',
-  size: 'm',
+  scale: 5,
+  color: '#ffffff',
+  bg: 'dim',
+  lines: 2,
+  hold: 3,
+  dim: false,
+  quality: '720',
+  cameraDevice: '',
   game: '',
   volume: 0.5,
   sound: true
@@ -128,6 +141,7 @@ const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fa
 function env() {
   return {
     displayMedia: displaySupport().ok,
+    camera: cameraSupport().ok,
     images: imageSupport().ok,
     broadcast: typeof BroadcastChannel === 'function',
     // The Aigameria backend speaks any target language when it is reachable;
@@ -160,7 +174,19 @@ function readStored() {
         ...PREF_DEFAULTS,
         ...(fresh.prefs || {}),
         ocr: pick(fresh.prefs?.ocr, TEXT_LANGUAGES.map((l) => l.id), PREF_DEFAULTS.ocr),
-        size: pick(fresh.prefs?.size, SIZES, PREF_DEFAULTS.size)
+        scale: clampInt(
+          fresh.prefs?.scale ?? LEGACY_SIZE[fresh.prefs?.size],
+          SUB_SCALE.min,
+          SUB_SCALE.max,
+          PREF_DEFAULTS.scale
+        ),
+        color: /^#[0-9a-fA-F]{6}$/.test(String(fresh.prefs?.color || '')) ? String(fresh.prefs.color) : PREF_DEFAULTS.color,
+        bg: pick(fresh.prefs?.bg, ['none', 'dim', 'solid'], PREF_DEFAULTS.bg),
+        lines: clampInt(fresh.prefs?.lines, 1, 3, PREF_DEFAULTS.lines),
+        hold: clampInt(fresh.prefs?.hold, 1, 6, PREF_DEFAULTS.hold),
+        dim: fresh.prefs?.dim === true,
+        quality: pick(String(fresh.prefs?.quality || ''), ['720', '1080'], PREF_DEFAULTS.quality),
+        cameraDevice: typeof fresh.prefs?.cameraDevice === 'string' ? fresh.prefs.cameraDevice : ''
       }
     };
   }
@@ -174,8 +200,9 @@ function readStored() {
   return {
     setup: migrateLegacy(old, env()) || normalizeSetup({}, env()),
     prefs: {
+      ...PREF_DEFAULTS,
       ocr: 'eng',
-      size: pick(old.aaSize, SIZES, PREF_DEFAULTS.size),
+      scale: LEGACY_SIZE[old.aaSize] || PREF_DEFAULTS.scale,
       game: typeof old.game === 'string' ? old.game : '',
       volume: PREF_DEFAULTS.volume,
       sound: false
@@ -188,7 +215,7 @@ function readStored() {
 const state = {
   setup: normalizeSetup(
     { target: 'fa' },
-    { displayMedia: true, images: true, broadcast: true, speech: false, online: true }
+    { displayMedia: true, camera: true, images: true, broadcast: true, speech: false, online: true }
   ),
   prefs: { ...PREF_DEFAULTS }
 };
@@ -629,7 +656,16 @@ function startLive(action = null) {
   live = mountLive({
     settings: () => ({
       ocr: state.prefs.ocr,
-      size: state.prefs.size,
+      scale: state.prefs.scale,
+      color: state.prefs.color,
+      bg: state.prefs.bg,
+      lines: state.prefs.lines,
+      hold: state.prefs.hold,
+      dim: state.prefs.dim,
+      quality: state.prefs.quality,
+      cameraDevice: state.prefs.cameraDevice,
+      connection: state.setup.connection,
+      size: state.prefs.scale,
       voice: state.setup.voice,
       target: state.setup.target,
       subtitle: state.setup.subtitle,
@@ -717,6 +753,7 @@ function settingsHtml() {
   const voice = stageOptions('voice', current, envNow).filter((option) => option.selectable);
   const caps = describeCapabilities({
     displayMedia: envNow.displayMedia,
+    camera: envNow.camera,
     image: envNow.images,
     ocr: Boolean(live && live.hasEngine()),
     translate: envNow.online,
@@ -753,12 +790,69 @@ function settingsHtml() {
     </div>
     <div class="set">
       <span>${esc(t('setSize'))}</span>
-      <div class="seg">${SIZES.map(
-        (size) =>
-          `<button type="button" data-size="${size}" aria-pressed="${
-            state.prefs.size === size ? 'true' : 'false'
-          }">${esc(t(SIZE_KEY[size]))}</button>`
+      <input type="range" data-set="scale" min="${SUB_SCALE.min}" max="${SUB_SCALE.max}" step="1" value="${esc(
+        state.prefs.scale
+      )}" aria-label="${esc(t('setSize'))}" />
+    </div>
+    <div class="set">
+      <span>${esc(t('setColor'))}</span>
+      <div class="seg">${SUB_COLORS.map(
+        (color) =>
+          `<button type="button" data-sub-color="${esc(color)}" aria-pressed="${
+            String(state.prefs.color).toLowerCase() === color ? 'true' : 'false'
+          }" style="color:${esc(color)}">●</button>`
       ).join('')}</div>
+      <input type="color" data-set="color" value="${esc(state.prefs.color)}" aria-label="${esc(t('setColor'))}" />
+    </div>
+    <div class="set">
+      <span>${esc(t('setBackground'))}</span>
+      <div class="seg">${[
+        ['none', 'bgNone'],
+        ['dim', 'bgDim'],
+        ['solid', 'bgSolid']
+      ]
+        .map(
+          ([id, key]) =>
+            `<button type="button" data-sub-bg="${id}" aria-pressed="${
+              state.prefs.bg === id ? 'true' : 'false'
+            }">${esc(t(key))}</button>`
+        )
+        .join('')}</div>
+    </div>
+    <div class="set">
+      <span>${esc(t('setLines'))}</span>
+      <div class="seg">${[1, 2, 3]
+        .map(
+          (n) =>
+            `<button type="button" data-sub-lines="${n}" aria-pressed="${
+              state.prefs.lines === n ? 'true' : 'false'
+            }">${n}</button>`
+        )
+        .join('')}</div>
+    </div>
+    <div class="set">
+      <span>${esc(t('setHold'))}</span>
+      <input type="range" data-set="hold" min="1" max="6" step="1" value="${esc(
+        state.prefs.hold
+      )}" aria-label="${esc(t('setHold'))}" />
+    </div>
+    <div class="set">
+      <span>${esc(t('setDim'))}</span>
+      <div class="seg">
+        <button type="button" data-dim="off" aria-pressed="${state.prefs.dim ? 'false' : 'true'}">${esc(t('dimOff'))}</button>
+        <button type="button" data-dim="on" aria-pressed="${state.prefs.dim ? 'true' : 'false'}">${esc(t('dimOn'))}</button>
+      </div>
+    </div>
+    <div class="set">
+      <span>${esc(t('setQuality'))}</span>
+      <select data-set="quality">
+        <option value="720"${state.prefs.quality === '720' ? ' selected' : ''}>720p</option>
+        <option value="1080"${state.prefs.quality === '1080' ? ' selected' : ''}>1080p</option>
+      </select>
+    </div>
+    <div class="set">
+      <span>${esc(t('setDevice'))}</span>
+      <select data-set="cameraDevice"><option value="">${esc(t('setDeviceAuto'))}</option></select>
     </div>
     <div class="set">
       <span>${esc(t('setVoice'))}</span>
@@ -830,6 +924,22 @@ function openSettings() {
         persist();
         music.setVolume(state.prefs.volume);
         paintSound();
+      });
+      // The camera or capture card a player picked, read once the sheet is open:
+      // before a grant the labels are empty and only the automatic row is offered.
+      videoInputs().then((devices) => {
+        const select = root.querySelector('[data-set="cameraDevice"]');
+        if (!select || !devices.length) return;
+        select.innerHTML =
+          `<option value="">${esc(t('setDeviceAuto'))}</option>` +
+          devices
+            .map(
+              (device) =>
+                `<option value="${esc(device.id)}"${
+                  device.id === state.prefs.cameraDevice ? ' selected' : ''
+                }>${esc(device.label)}</option>`
+            )
+            .join('');
       });
     }
   });
@@ -1076,6 +1186,19 @@ function bindEvents() {
       state.setup = applyChoice(state.setup, 'voice', event.target.value, env());
       persist();
       if (live) live.refresh();
+    } else if (field === 'quality') {
+      state.prefs.quality = pick(event.target.value, ['720', '1080'], PREF_DEFAULTS.quality);
+      persist();
+      if (live) live.refresh();
+    } else if (field === 'color') {
+      if (/^#[0-9a-fA-F]{6}$/.test(String(event.target.value))) {
+        state.prefs.color = event.target.value;
+        persist();
+        if (live) live.refresh();
+      }
+    } else if (field === 'cameraDevice') {
+      state.prefs.cameraDevice = String(event.target.value || '');
+      persist();
     }
   });
 
@@ -1086,16 +1209,56 @@ function bindEvents() {
       if (!box) return;
       box.dataset.query = event.target.value;
       box.innerHTML = gameListHtml(event.target.value);
+    } else if (field === 'scale') {
+      state.prefs.scale = clampInt(event.target.value, SUB_SCALE.min, SUB_SCALE.max, PREF_DEFAULTS.scale);
+      persist();
+      if (live) live.refresh();
+    } else if (field === 'hold') {
+      state.prefs.hold = clampInt(event.target.value, 1, 6, PREF_DEFAULTS.hold);
+      persist();
+      if (live) live.refresh();
     }
   });
 
   body.addEventListener('click', (event) => {
-    const size = event.target.closest('[data-size]');
-    if (size) {
-      state.prefs.size = pick(size.dataset.size, SIZES, 'm');
+    const swatch = event.target.closest('[data-sub-color]');
+    if (swatch) {
+      state.prefs.color = swatch.dataset.subColor;
       persist();
-      body.querySelectorAll('[data-size]').forEach((button) => {
-        button.setAttribute('aria-pressed', button.dataset.size === state.prefs.size ? 'true' : 'false');
+      body.querySelectorAll('[data-sub-color]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.subColor === state.prefs.color));
+      });
+      const picker = body.querySelector('[data-set="color"]');
+      if (picker) picker.value = state.prefs.color;
+      if (live) live.refresh();
+      return;
+    }
+    const bg = event.target.closest('[data-sub-bg]');
+    if (bg) {
+      state.prefs.bg = pick(bg.dataset.subBg, ['none', 'dim', 'solid'], PREF_DEFAULTS.bg);
+      persist();
+      body.querySelectorAll('[data-sub-bg]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.subBg === state.prefs.bg));
+      });
+      if (live) live.refresh();
+      return;
+    }
+    const lineCount = event.target.closest('[data-sub-lines]');
+    if (lineCount) {
+      state.prefs.lines = clampInt(lineCount.dataset.subLines, 1, 3, PREF_DEFAULTS.lines);
+      persist();
+      body.querySelectorAll('[data-sub-lines]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.subLines) === state.prefs.lines));
+      });
+      if (live) live.refresh();
+      return;
+    }
+    const dim = event.target.closest('[data-dim]');
+    if (dim) {
+      state.prefs.dim = dim.dataset.dim === 'on';
+      persist();
+      body.querySelectorAll('[data-dim]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.dim === (state.prefs.dim ? 'on' : 'off')));
       });
       if (live) live.refresh();
       return;

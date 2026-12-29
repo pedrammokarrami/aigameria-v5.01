@@ -21,6 +21,15 @@ const ROWS = [
     flag: 'displayMedia'
   },
   {
+    id: 'camera',
+    key: 'capCamera',
+    label: 'Camera or capture card',
+    ready: 'A camera or a USB capture card is a video input this page can open.',
+    setup: null,
+    unsupported: 'This browser has no camera access; share the screen instead.',
+    flag: 'camera'
+  },
+  {
     id: 'image',
     key: 'capImage',
     label: 'OCR of a screenshot you pick',
