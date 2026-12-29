@@ -9,6 +9,7 @@
  */
 import { setLang, t } from '../i18n.js';
 import { targetDir } from '../flow.js';
+import { qrSvg } from '../qr.js';
 import { createPipeline } from './pipeline.js';
 import { describeCapabilities } from './capabilities.js';
 import {
@@ -807,6 +808,12 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
         </li>`
       )
       .join('');
+    // The same display address, on another phone or tablet: a camera reads it
+    // and opens the window, joined to the relay rather than the local channel.
+    const mirrorUrl = `${location.origin}${location.pathname}?sub=${ui.code}&relay=1&ui=${
+      settings().uiLang || 'en'
+    }`;
+    const mirrorCode = qrSvg(mirrorUrl, { label: t('qrShare') });
     sheet.open({
       title: t('displayTitle'),
       html: `
@@ -829,6 +836,15 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
               : ''
           }
         </div>
+        ${
+          mirrorCode
+            ? `<div class="set">
+          <span>${esc(t('qrShare'))}</span>
+          ${mirrorCode}
+          <p class="note">${esc(t('qrShareNote'))}</p>
+        </div>`
+            : ''
+        }
         <div class="set">
           <span>${esc(t('capsTitle'))}</span>
           <ul class="caps">${rows}</ul>

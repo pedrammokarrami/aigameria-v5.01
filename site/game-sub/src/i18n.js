@@ -72,6 +72,11 @@ const STRINGS = {
       'Type that code on the TV and press Connect. Every line translated on the phone appears there.',
     tvHonest:
       'The TV app is a debug build published on GitHub; Samsung and LG use their own browser page because no store build exists yet.',
+    qrScan: 'Scan with another device',
+    qrNote: 'Point a phone or tablet camera at this code to open the same address on it.',
+    qrShare: 'Open on another device',
+    qrShareNote:
+      'Scan this with another phone or tablet: it opens the second display joined to the relay and shows every line.',
     optionsDisplay: 'DISPLAY WINDOW',
     optionsSettings: 'SETTINGS',
     optionsBack: 'BACK TO MENU',
@@ -469,6 +474,11 @@ const STRINGS = {
       'همان کد را روی تلویزیون وارد کنید و Connect را بزنید. هر خطی که روی گوشی ترجمه شود، همان‌جا می‌آید.',
     tvHonest:
       'اپ تلویزیون یک بیلد دیباگ است که روی GitHub منتشر می‌شود؛ سامسونگ و LG از صفحهٔ مرورگر خودشان استفاده می‌کنند چون بیلد فروشگاهی هنوز وجود ندارد.',
+    qrScan: 'اسکن با دستگاه دیگر',
+    qrNote: 'دوربین گوشی یا تبلت دیگری را روی این کد بگیرید تا همین نشانی روی آن باز شود.',
+    qrShare: 'باز کردن روی دستگاه دیگر',
+    qrShareNote:
+      'این کد را با گوشی یا تبلت دیگری اسکن کنید: نمایشگر دوم را باز می‌کند که به رله وصل است و همهٔ خط‌ها را نشان می‌دهد.',
     optionsDisplay: 'پنجرهٔ نمایشگر',
     optionsSettings: 'تنظیمات',
     optionsBack: 'بازگشت به منو',

@@ -17,6 +17,7 @@
 import { loadGames } from './data.js';
 import { startField } from './particles.js';
 import { ICONS } from './icons.js';
+import { qrSvg } from './qr.js';
 import {
   setLang,
   t,
@@ -559,9 +560,20 @@ function openTvApp(id) {
             )}</a>
           </div>
         </div>`;
+  const link = id === 'google' ? TV_APK : TV_PAGE;
+  const qr = qrSvg(link, { label: t('qrScan') });
   sheet.open({
     title: t(title),
     html: `${body}
+      ${
+        qr
+          ? `<div class="set">
+        <span>${esc(t('qrScan'))}</span>
+        ${qr}
+        <p class="note">${esc(t('qrNote'))}</p>
+      </div>`
+          : ''
+      }
       <div class="set">
         <span>${esc(t('tvHowTitle'))}</span>
         <ol class="guide">
