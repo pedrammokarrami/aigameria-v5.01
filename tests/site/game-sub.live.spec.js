@@ -9,7 +9,39 @@
 // game title is hard-coded in the page.
 
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
 const { watch, openPage, assertClean } = require('./helpers.live');
+
+// A real QR reader, run inside the page on the code the page drew: the only
+// proof that a code scans is another reader reading it back.
+const jsQRSource = fs.readFileSync(require.resolve('jsqr/dist/jsQR.js'), 'utf8');
+
+/** The address the QR code in the open sheet really stands for, or null. */
+async function readQr(page) {
+  if (!(await page.evaluate(() => typeof window.jsQR === 'function'))) {
+    await page.addScriptTag({ content: jsQRSource });
+  }
+  return page.evaluate(() => {
+    const svg = document.querySelector('#sheet .qr');
+    if (!svg || typeof window.jsQR !== 'function') return null;
+    const edge = Number((svg.getAttribute('viewBox') || '').split(' ')[2]);
+    const scale = 4;
+    const pixels = edge * scale;
+    const canvas = document.createElement('canvas');
+    canvas.width = pixels;
+    canvas.height = pixels;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, pixels, pixels);
+    ctx.fillStyle = '#000';
+    for (const match of svg.querySelector('path').getAttribute('d').matchAll(/M(\d+),(\d+)h1v1/g)) {
+      ctx.fillRect(Number(match[1]) * scale, Number(match[2]) * scale, scale, scale);
+    }
+    const image = ctx.getImageData(0, 0, pixels, pixels);
+    const found = window.jsQR(image.data, pixels, pixels, { inversionAttempts: 'dontInvert' });
+    return found ? found.data : null;
+  });
+}
 
 const PAGE = '/game-sub/';
 const PERSIAN = /[\u0600-\u06FF]/;
@@ -763,6 +795,39 @@ test.describe('the Game Sub page, live', () => {
       'Reload before the wave hits.'
     );
     await display.close();
+    assertClean(problems);
+  });
+
+  test('the QR codes read back as the addresses they stand for', async ({ page }) => {
+    const problems = watch(page);
+    await openPage(page, PAGE);
+
+    // Google TV: the APK address, byte for byte.
+    await page.locator('[data-tv-app="google"]').click();
+    await expect(page.locator('#sheet .qr')).toBeVisible();
+    const apk = (await page.locator('#tv-apk-url').innerText()).trim();
+    expect(await readQr(page), 'the Google TV code carries the APK address').toBe(apk);
+    await page.keyboard.press('Escape');
+
+    // Samsung and LG: the TV page.
+    await page.locator('[data-tv-app="samsung"]').click();
+    await expect(page.locator('#sheet .qr')).toBeVisible();
+    expect(await readQr(page), 'the Samsung code carries the TV page').toBe(
+      'https://aigameria.com/game-sub/tv/'
+    );
+    await page.keyboard.press('Escape');
+
+    // The second display: a second phone scans it and joins the relay already
+    // pointed at this session's code.
+    await openLive(page);
+    await page.locator('#live-display').click();
+    await expect(page.locator('#sheet-code')).not.toBeEmpty();
+    const code = (await page.locator('#sheet-code').innerText()).trim();
+    const decoded = await readQr(page);
+    expect(decoded, 'the display code carries the session code, over the relay').toContain(
+      `?sub=${encodeURIComponent(code)}&relay=1&ui=`
+    );
+    expect(decoded.startsWith(`${new URL(page.url()).origin}/game-sub/`)).toBe(true);
     assertClean(problems);
   });
 

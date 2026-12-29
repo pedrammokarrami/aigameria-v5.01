@@ -61,6 +61,8 @@ jobs:
         run: node --test tests/game-sub-data.test.mjs
       - name: Every language of the world is listed and spoken
         run: node --test tests/game-sub-languages.test.mjs
+      - name: The QR codes are the ones an independent reader decoded
+        run: node --test tests/game-sub-qr.test.mjs
       - name: No hard-coded game list or public translation site is left
         run: |
           set -euo pipefail
