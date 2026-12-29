@@ -29,7 +29,10 @@ evidence/
 # generated MP3 fallbacks of the console sounds are the same: every browser
 # that cannot decode the OGG asks for them only where they are served.
 docs/
-tests/
+tests/*
+# The QR test carries the matrices a real reader decoded; it is kept in git, so
+# the one file is named out of the ignore that keeps the suite off the site.
+!tests/game-sub-qr.test.mjs
 apps/web/assets/sounds/**/*.mp3
 
 # The homepage acceptance suite's own output (its report is written back as
