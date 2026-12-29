@@ -219,6 +219,8 @@ export const PLATFORMS = [
   { id: 'android', key: 'platAndroid', family: 'mobile', short: 'Android' },
   { id: 'androidtv', key: 'platAndroidTv', family: 'tv', short: 'TV' },
   { id: 'cloud', key: 'platCloud', family: 'cloud', short: 'Cloud' },
+  /** The game or video is already on this phone, tablet or computer. */
+  { id: 'thisdevice', key: 'platThisDevice', family: 'other', short: '—' },
   { id: 'other', key: 'platOther', family: 'other', short: '—' }
 ];
 

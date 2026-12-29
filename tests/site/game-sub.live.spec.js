@@ -76,12 +76,22 @@ async function stored(page, setup = {}, prefs = {}) {
   }, { setup: { ...SETUP, ...setup }, prefs: { ...PREFS, ...prefs } });
 }
 
+/** The full menu stays one quiet link below the start screen. */
+async function openMenu(page) {
+  const link = page.locator('#start-menu');
+  if (await link.isVisible().catch(() => false)) {
+    await link.click();
+    await expect(page.locator('.menu-item')).toHaveCount(7);
+  }
+}
+
 async function openLive(page, setup, prefs) {
   const problems = watch(page);
   const log = record(page);
   await stored(page, setup, prefs);
   await openPage(page, PAGE);
   await expect(page.locator('.wordmark')).toHaveText('AIGAMERIA');
+  await openMenu(page);
   await expect(page.locator('.menu-item')).toHaveCount(7);
   await page.locator('[data-action="start"]').click();
   await expect(page.locator('#live')).toBeVisible();
@@ -108,12 +118,91 @@ async function typeLine(page, text = 'Reload before the wave hits.') {
 }
 
 test.describe('the Game Sub page, live', () => {
+  test('the start screen offers three ways in and the TV app, and the full menu is one link away', async ({
+    page,
+  }) => {
+    const problems = watch(page);
+    await openPage(page, PAGE);
+    await expect(page.locator('#start-title')).toHaveText('How do you play?');
+    const goals = page.locator('[data-intent]');
+    await expect(goals).toHaveCount(3);
+    await expect(goals.nth(0)).toContainText('On the TV');
+    await expect(goals.nth(1)).toContainText('On this device');
+    await expect(goals.nth(2)).toContainText('Just trying it out');
+
+    // The TV app is its own errand, outside the three ways in.
+    await expect(page.locator('#tv-card')).toContainText('Put the subtitles on the TV');
+    const plats = page.locator('[data-tv-app]');
+    await expect(plats).toHaveCount(3);
+    await expect(plats.nth(0)).toHaveText('Google TV');
+    await expect(plats.nth(1)).toHaveText('Samsung TV');
+    await expect(plats.nth(2)).toHaveText('LG TV');
+
+    // Google TV offers the real APK; Samsung and LG open the TV page.
+    await plats.nth(0).click();
+    await expect(page.locator('#sheet-title')).toHaveText('Game Sub TV · Google TV');
+    await expect(page.locator('#tv-apk-download')).toHaveAttribute(
+      'href',
+      /github\.com\/pedrammokarrami\/game-sub-tv\/releases\/download\/tv-latest\/aigameria-gamesub-tv\.apk/
+    );
+    await expect(page.locator('#tv-apk-url')).toContainText('aigameria-gamesub-tv.apk');
+    await page.keyboard.press('Escape');
+    await page.locator('[data-tv-app="samsung"]').click();
+    await expect(page.locator('#sheet-title')).toHaveText('Game Sub TV · Samsung TV');
+    await expect(page.locator('#tv-page-open')).toHaveAttribute('href', /\/game-sub\/tv\//);
+    await page.keyboard.press('Escape');
+    await page.locator('[data-tv-app="lg"]').click();
+    await expect(page.locator('#sheet-title')).toHaveText('Game Sub TV · LG TV');
+    await page.keyboard.press('Escape');
+
+    // The full menu, with every door, is one quiet link away.
+    await page.locator('#start-menu').click();
+    await expect(page.locator('.menu-item')).toHaveCount(7);
+    assertClean(problems);
+  });
+
+  test('playing on this device asks only how we see the game, then goes to ready', async ({
+    page,
+  }) => {
+    const problems = watch(page);
+    await openPage(page, PAGE);
+    await page.evaluate(() => {
+      try {
+        localStorage.clear();
+      } catch (error) {
+        /* storage off: this visit keeps its own setup */
+      }
+    });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('[data-intent="device"]').click();
+    await expect(page.locator('#stage-title')).toHaveText('How do we see the game?');
+    await page.locator('[data-choice="connection:shot"]').click();
+    await expect(page.locator('#stage-title')).toHaveText('You’re ready.');
+    await expect(page.locator('#stage-summary')).toContainText('This device');
+    await page.locator('#stage-start').click();
+    await expect(page.locator('#live')).toBeVisible();
+    await page.locator('#live-exit').click();
+    await expect(page.locator('#start-title')).toBeVisible();
+    assertClean(problems);
+  });
+
+  test('just trying it out opens the guided demo with no setup at all', async ({ page }) => {
+    const problems = watch(page);
+    await openPage(page, PAGE);
+    await page.locator('[data-intent="try"]').click();
+    await expect(page.locator('#live')).toBeVisible();
+    await expect(page.locator('#sheet-title')).toHaveText('Guided demo');
+    await expect(page.locator('#demo-run')).toBeVisible();
+    assertClean(problems);
+  });
+
   test('the Max Payne menu offers seven real doors with a note, mouse, arrow keys and touch', async ({
     page,
   }, testInfo) => {
     const problems = watch(page);
     await openPage(page, PAGE);
     await expect(page.locator('.wordmark')).toHaveText('AIGAMERIA');
+    await openMenu(page);
     const items = page.locator('.menu-item');
     await expect(items).toHaveCount(7);
     for (const [index, label] of [
@@ -163,6 +252,7 @@ test.describe('the Game Sub page, live', () => {
   test('DISPLAY & OPTIONS keeps the identity and opens the real settings', async ({ page }) => {
     const problems = watch(page);
     await openPage(page, PAGE);
+    await openMenu(page);
     await page.locator('[data-action="options"]').click();
     await expect(page.locator('#options-menu')).toBeVisible();
     const rows = page.locator('#options-menu .menu-item');
@@ -188,6 +278,7 @@ test.describe('the Game Sub page, live', () => {
     const problems = watch(page);
     await stored(page);
     await openPage(page, PAGE);
+    await openMenu(page);
     await page.locator('[data-action="options"]').click();
     await page.locator('#options-menu .menu-item').nth(0).click();
     await expect(page.locator('#live')).toBeVisible();
@@ -202,6 +293,7 @@ test.describe('the Game Sub page, live', () => {
     const problems = watch(page);
     await stored(page);
     await openPage(page, PAGE);
+    await openMenu(page);
     const [chooser] = await Promise.all([
       page.waitForEvent('filechooser', { timeout: 10_000 }),
       page.locator('[data-action="shot"]').click(),
@@ -237,6 +329,7 @@ test.describe('the Game Sub page, live', () => {
     const problems = watch(page);
     await stored(page);
     await openPage(page, PAGE);
+    await openMenu(page);
     await page.locator('[data-action="type"]').click();
     await expect(page.locator('#live')).toBeVisible();
     await expect(page.locator('#type-input')).toBeVisible();
@@ -291,7 +384,7 @@ test.describe('the Game Sub page, live', () => {
     // No sound is started before a person has touched the page.
     expect(await page.evaluate(() => window.__audio.contexts), 'no score before a gesture').toBe(0);
     expect(await page.evaluate(() => window.__tracks.length), 'no track before a gesture').toBe(0);
-    await page.locator('.menu-item').nth(5).hover();
+    await page.locator('[data-intent="tv"]').hover();
     expect(
       await page.evaluate(() => window.__audio.contexts),
       'hovering alone does not start the browser\'s audio'
@@ -300,7 +393,7 @@ test.describe('the Game Sub page, live', () => {
       await page.evaluate(() => window.__tracks.length),
       'hovering alone does not load the track'
     ).toBe(0);
-    await page.locator('.menu-item').nth(5).click();
+    await page.locator('[data-intent="tv"]').click();
 
     // The first real gesture starts the score, and the switch says it is on.
     await expect
@@ -351,12 +444,11 @@ test.describe('the Game Sub page, live', () => {
     await page.locator('#sound').click();
     await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true');
     const beforeLive = await page.evaluate(() => window.__audio.closed);
-    // The keyboard opens the same door while the theme is playing.
-    await page.locator('[data-action="start"]').focus();
-    await page.keyboard.press('Enter');
+    // A returning player's Continue card opens the live screen one press from the start.
+    await page.locator('#start-continue').click();
     await expect(page.locator('#live')).toBeVisible();
     await page.locator('#live-exit').click();
-    await expect(page.locator('.menu-item')).toHaveCount(7);
+    await expect(page.locator('#start-title')).toBeVisible();
     expect(
       await page.evaluate(() => window.__audio.closed),
       'the music was not stopped for the live session'
@@ -366,6 +458,7 @@ test.describe('the Game Sub page, live', () => {
 
   test('EXIT leaves Game Sub and returns to Aigameria', async ({ page }) => {
     await openPage(page, PAGE);
+    await openMenu(page);
     await page.locator('[data-action="exit"]').click();
     await expect.poll(() => new URL(page.url()).pathname, { timeout: 20_000 }).toBe('/');
   });
@@ -377,6 +470,7 @@ test.describe('the Game Sub page, live', () => {
     const problems = watch(page);
     const log = record(page);
     await openPage(page, PAGE);
+    await openMenu(page);
     await page.locator('[data-action="start"]').click();
     await expect(page.locator('#stage-title')).toHaveText('Choose your language');
 
@@ -432,8 +526,9 @@ test.describe('the Game Sub page, live', () => {
 
     await room.click();
     await expect.poll(() => new URL(page.url()).pathname, { timeout: 20_000 }).toBe('/game-sub/');
-    await expect(page.locator('.menu-item')).toHaveCount(7);
     await expect(page.locator('.wordmark')).toHaveText('AIGAMERIA');
+    await openMenu(page);
+    await expect(page.locator('.menu-item')).toHaveCount(7);
     assertClean(problems);
   });
 
@@ -450,7 +545,8 @@ test.describe('the Game Sub page, live', () => {
     });
     await page.reload({ waitUntil: 'domcontentloaded' });
 
-    // The main menu comes first; START SESSION enters the first question.
+    // The start screen comes first; the full menu holds the six-question session.
+    await openMenu(page);
     await page.locator('[data-action="start"]').click();
     // Step 1: the interface language, English already chosen.
     await expect(page.locator('#stage-title')).toHaveText('Choose your language');

@@ -93,6 +93,16 @@ const OPTIONS_MENU = [
   { action: 'settings', key: 'optionsSettings', note: 'optionsNoteSettings' },
   { action: 'menu', key: 'optionsBack', note: 'optionsNoteBack' }
 ];
+/** The three ways into Game Sub, in the order the start screen shows them. */
+const INTENTS = [
+  { id: 'tv', key: 'goalTv', note: 'goalTvNote' },
+  { id: 'device', key: 'goalHere', note: 'goalHereNote' },
+  { id: 'try', key: 'goalDemo', note: 'goalDemoNote' }
+];
+/** The TV app's rolling release and the TV page: the two routes onto a television. */
+const TV_APK =
+  'https://github.com/pedrammokarrami/game-sub-tv/releases/download/tv-latest/aigameria-gamesub-tv.apk';
+const TV_PAGE = 'https://aigameria.com/game-sub/tv/';
 const OCR_KEY = {
   eng: 'ocrEng',
   jpn: 'ocrJpn',
@@ -262,7 +272,11 @@ const usage = createUsage();
 const vocab = createVocab();
 
 const ui = {
-  stage: 'menu',
+  stage: 'start',
+  /** Which of the three ways in the person chose, so the wizard asks less. */
+  intent: null,
+  /** The screen a live session was opened from, so leaving it comes back there. */
+  from: 'start',
   query: '',
   run: 0,
   ending: false,
@@ -401,11 +415,36 @@ function optionsHtml(stage) {
     }`;
 }
 
+/** Where the setup begins once a way in has been chosen: only what that way needs. */
+function stageOrder() {
+  if (ui.intent === 'tv') return ['platform', 'connection'];
+  if (ui.intent === 'device') return ['connection'];
+  return QUESTIONS;
+}
+
+/** The stage after this one on the chosen path, or `ready` at its end. */
+function orderNext(stage) {
+  const order = stageOrder();
+  const at = order.indexOf(stage);
+  if (at === -1) return nextStage(stage);
+  return order[at + 1] || 'ready';
+}
+
+/** The stage before this one on the chosen path; the first returns to the start screen. */
+function orderPrevious(stage) {
+  const order = stageOrder();
+  const at = order.indexOf(stage);
+  if (at <= 0) return 'start';
+  return order[at - 1];
+}
+
 function stageHtml(stage) {
+  if (stage === 'start') return startHtml();
   if (stage === 'menu') return menuHtml();
   if (stage === 'options') return optionsMenuHtml();
   if (stage === 'ready') return readyHtml();
-  const index = QUESTIONS.indexOf(stage) + 1;
+  const order = stageOrder();
+  const index = order.indexOf(stage) + 1;
   const search =
     stage === 'language' || stage === 'target'
       ? `<input id="stage-search" class="search" type="search" autocomplete="off" spellcheck="false" value="${esc(ui.query)}" placeholder="${esc(t('searchPh'))}" aria-label="${esc(t('searchPh'))}" />`
@@ -413,16 +452,18 @@ function stageHtml(stage) {
   const hint =
     stage === 'language' ? `${t('hintLanguage')} ${t('languageNote')}` : t(HINT[stage]);
   const back =
-    stage === 'language'
-      ? `<button type="button" id="stage-menu" class="btn ghost">${esc(t('mainMenu'))}</button>`
-      : `<button type="button" id="stage-back" class="btn ghost">${esc(t('back'))}</button>`;
+    index <= 1 && ui.intent
+      ? `<button type="button" id="stage-start-back" class="btn ghost">${esc(t('back'))}</button>`
+      : stage === 'language' && !ui.intent
+        ? `<button type="button" id="stage-menu" class="btn ghost">${esc(t('mainMenu'))}</button>`
+        : `<button type="button" id="stage-back" class="btn ghost">${esc(t('back'))}</button>`;
   const ahead = valueOf(stage, state.setup)
     ? `<button type="button" id="stage-continue" class="btn primary">${esc(t('continue'))}</button>`
     : '';
   const empty = filteredOptions(stage).length ? 'hidden' : '';
   return `<div class="stage__main">
       <div class="stage__ask">
-        <p class="eyebrow">${esc(t('stepOf', { n: index, total: QUESTIONS.length }))}</p>
+        <p class="eyebrow">${esc(t('stepOf', { n: index, total: order.length }))}</p>
         <h1 class="question" id="stage-title">${esc(t(ASK[stage]))}</h1>
         <p class="hint" id="stage-hint">${esc(hint)}</p>
         ${
@@ -438,6 +479,158 @@ function stageHtml(stage) {
       </div>
     </div>
     <div class="stage__foot">${back}${ahead}</div>`;
+}
+
+/** The first screen: three ways in, the TV app, and the full menu one quiet link away. */
+function startHtml() {
+  const rows = INTENTS.map(
+    (intent, index) =>
+      `<button type="button" class="option start-goal${index === 0 ? ' is-picked' : ''}" data-intent="${esc(
+        intent.id
+      )}" data-note-key="${esc(intent.note)}">
+        <span class="label">
+          <span class="name">${esc(t(intent.key))}</span>
+          <span class="note">${esc(t(intent.note))}</span>
+        </span>
+      </button>`
+  ).join('');
+  const tvChoice = (id, key) =>
+    `<button type="button" class="tv-plat" data-tv-app="${id}" data-sheet-keep>${esc(t(key))}</button>`;
+  // A returning player gets one press back into the session they had.
+  const ready = isReady(state.setup, env());
+  const current = summary(state.setup, env());
+  const line = ready
+    ? [
+        current.platform ? current.platform.name || t(current.platform.key) : '',
+        current.target ? current.target.name : ''
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : '';
+  const resume = ready
+    ? `<button type="button" class="start-continue" id="start-continue">
+        <span class="start-continue__label">${esc(t('continue'))}</span>
+        <span class="start-continue__line">${esc(line)}</span>
+      </button>`
+    : '';
+  return `<div class="menu-screen start-screen">
+      <div class="stage__ask">
+        <p class="eyebrow">${esc(t('startEyebrow'))}</p>
+        <h1 class="question" id="start-title">${esc(t('startTitle'))}</h1>
+        <p class="hint" id="start-hint">${esc(t('startHint'))}</p>
+      </div>
+      ${resume}
+      <div class="options start-goals" role="group" aria-labelledby="start-title">${rows}</div>
+      <p class="menu-note" id="start-note" aria-live="polite">${esc(t(INTENTS[0].note))}</p>
+      <section class="tv-card" id="tv-card" aria-labelledby="tv-card-title">
+        <p class="eyebrow">${esc(t('tvCardEyebrow'))}</p>
+        <h2 class="tv-card__title" id="tv-card-title">${esc(t('tvCardLead'))}</h2>
+        <p class="note">${esc(t('tvCardNote'))}</p>
+        <div class="tv-plats">${tvChoice('google', 'tvGoogle')}${tvChoice('samsung', 'tvSamsung')}${tvChoice(
+          'lg',
+          'tvLg'
+        )}</div>
+      </section>
+      <div class="start-foot">
+        <button type="button" class="start-link" id="start-menu">${esc(t('mainMenu'))}</button>
+        <button type="button" class="start-link" id="start-settings" data-sheet-keep>${esc(t('settingsTitle'))}</button>
+      </div>
+    </div>`;
+}
+
+/** The TV app: one sheet per television, with the real download or the real page. */
+function openTvApp(id) {
+  const title = id === 'google' ? 'tvGoogleTitle' : id === 'samsung' ? 'tvSamsungTitle' : 'tvLgTitle';
+  const body =
+    id === 'google'
+      ? `<div class="set">
+          <p class="note">${esc(t('tvGoogleNote'))}</p>
+          <p class="code code--sm" id="tv-apk-url" dir="ltr">${esc(TV_APK)}</p>
+          <div class="row">
+            <a class="btn primary" id="tv-apk-download" href="${esc(TV_APK)}" download>${esc(t('tvDownload'))}</a>
+            <button type="button" class="btn ghost" id="tv-copy">${esc(t('tvCopy'))}</button>
+          </div>
+          <p class="note" id="tv-copy-note" role="status"></p>
+        </div>`
+      : `<div class="set">
+          <p class="note">${esc(t('tvBrowserNote'))}</p>
+          <div class="row">
+            <a class="btn primary" id="tv-page-open" href="${esc(TV_PAGE)}" target="_blank" rel="noopener">${esc(
+              t('tvOpenPage')
+            )}</a>
+          </div>
+        </div>`;
+  sheet.open({
+    title: t(title),
+    html: `${body}
+      <div class="set">
+        <span>${esc(t('tvHowTitle'))}</span>
+        <ol class="guide">
+          <li><span class="guide-n">1</span><p>${esc(t('tvHowStep1'))}</p></li>
+          <li><span class="guide-n">2</span><p>${esc(t('tvHowStep2'))}</p></li>
+          <li><span class="guide-n">3</span><p>${esc(t('tvHowStep3'))}</p></li>
+        </ol>
+        <p class="note">${esc(t('tvHonest'))}</p>
+      </div>`,
+    after: (root) => {
+      root.querySelector('#tv-copy')?.addEventListener('click', async () => {
+        const note = root.querySelector('#tv-copy-note');
+        try {
+          await navigator.clipboard.writeText(TV_APK);
+          if (note) note.textContent = t('tvCopied');
+        } catch (error) {
+          if (note) note.textContent = TV_APK;
+        }
+      });
+    }
+  });
+}
+
+/** One of the three ways in: the setup asks only what that way still needs. */
+function chooseIntent(id) {
+  if (!INTENTS.some((intent) => intent.id === id)) return;
+  music.cue('select');
+  ui.intent = id;
+  ui.notice = '';
+  ui.pending = null;
+  if (id === 'try') {
+    // The demo needs no setup: the sample is drawn, read and translated at once.
+    startLive('demo');
+    return;
+  }
+  if (id === 'device' && state.setup.platform !== 'thisdevice') {
+    // This device is its own platform: the connection list is the screen, a
+    // screenshot or the camera, and no other question is needed.
+    state.setup = applyChoice(state.setup, 'platform', 'thisdevice', env());
+    persist();
+  }
+  const next = nextWanted();
+  if (next === 'ready') {
+    fillDefaults();
+    go('ready');
+    return;
+  }
+  go(next);
+}
+
+/** The first stage of the chosen path nobody has answered yet. */
+function nextWanted() {
+  const wanted = stageOrder();
+  return wanted.find((stage) => !isAnswered(stage, state.setup, env())) || 'ready';
+}
+
+function isAnswered(stage, setup, envNow) {
+  if (stage === 'language') return Boolean(setup.lang);
+  if (stage === 'platform') return PLATFORMS.some((platform) => platform.id === setup.platform);
+  if (stage === 'connection') return Boolean(usableConnection(setup, envNow));
+  if (stage === 'target') return Boolean(setup.target);
+  if (stage === 'subtitle') return Boolean(setup.subtitle);
+  if (stage === 'voice') return Boolean(setup.voice);
+  return false;
+}
+
+function usableConnection(setup, envNow) {
+  return stageOptions('connection', setup, envNow).find((row) => row.id === setup.connection && row.selectable) || null;
 }
 
 function readyHtml() {
@@ -479,18 +672,21 @@ function readyHtml() {
 }
 
 function paintRail() {
-  if (!QUESTIONS.includes(ui.stage) && ui.stage !== 'ready') {
+  const order = stageOrder();
+  if (!order.includes(ui.stage) && ui.stage !== 'ready') {
     $('stage-rail').innerHTML = '';
     return;
   }
   const done = answered(state.setup, env());
-  const current = QUESTIONS.indexOf(ui.stage);
-  $('stage-rail').innerHTML = QUESTIONS.map(
-    (stage, index) =>
-      `<li data-done="${index < done || ui.stage === 'ready'}" data-current="${
-        ui.stage !== 'ready' && index === current
-      }"></li>`
-  ).join('');
+  const current = order.indexOf(ui.stage);
+  $('stage-rail').innerHTML = order
+    .map(
+      (stage, index) =>
+        `<li data-done="${index < done || ui.stage === 'ready'}" data-current="${
+          ui.stage !== 'ready' && index === current
+        }"></li>`
+    )
+    .join('');
 }
 
 function paintSound() {
@@ -534,6 +730,13 @@ function menuHtml() {
       </nav>
       <p class="menu-note" id="menu-note" aria-live="polite">${esc(t(first.note))}</p>
     </div>`;
+}
+
+/** The full menu stays one link away from the start screen: every door is still there. */
+function openFullMenu() {
+  music.cue('back');
+  ui.intent = null;
+  go('menu');
 }
 
 function optionsMenuHtml() {
@@ -613,7 +816,7 @@ function paint() {
   const root = $('stage');
   setLang(state.setup.lang);
   const wizard = QUESTIONS.includes(ui.stage) || ui.stage === 'ready';
-  document.body.dataset.screen = wizard ? 'setup' : ui.stage;
+  document.body.dataset.screen = wizard ? 'setup' : ui.stage === 'start' ? 'menu' : ui.stage;
   root.dataset.anim = 'in';
   root.innerHTML = stageHtml(ui.stage);
   document.documentElement.lang = state.setup.lang;
@@ -626,11 +829,12 @@ function paint() {
 
 /** One stage leaves upward, the next arrives from below; reduced motion skips it. */
 function go(stage) {
-  if (!['menu', 'options', 'ready'].includes(stage) && !QUESTIONS.includes(stage)) return;
-  if (stage === 'menu') {
-    // Going back to the menu cancels whatever action was waiting for setup.
+  if (!['start', 'menu', 'options', 'ready'].includes(stage) && !QUESTIONS.includes(stage)) return;
+  if (stage === 'menu' || stage === 'start') {
+    // Leaving the wizard cancels whatever action was waiting for setup.
     ui.pending = null;
     ui.notice = '';
+    ui.intent = null;
   }
   // An action chosen before setup (HISTORY, share, …) opens as soon as the
   // last question is answered: the setup finishes and the action runs once,
@@ -694,8 +898,30 @@ async function choose(stage, id) {
     if (state.setup.lang !== wanted) return;
   }
   setTimeout(() => {
-    if (ui.stage === stage) go(nextStage(stage));
+    if (ui.stage !== stage) return;
+    if (ui.intent) {
+      const next = orderNext(stage);
+      if (next === 'ready') {
+        // The rest of the answers are the product's own defaults, not a question.
+        fillDefaults();
+        go('ready');
+        return;
+      }
+      go(next);
+      return;
+    }
+    go(nextStage(stage));
   }, reduceMotion() ? 0 : 280);
+}
+
+/** The answers the short paths never ask: Persian, this screen, subtitles only. */
+function fillDefaults() {
+  let setup = state.setup;
+  if (!setup.target) setup = applyChoice(setup, 'target', 'fa', env());
+  if (!isAnswered('subtitle', setup, env())) setup = applyChoice(setup, 'subtitle', 'screen', env());
+  if (!isAnswered('voice', setup, env())) setup = applyChoice(setup, 'voice', 'off', env());
+  state.setup = setup;
+  persist();
 }
 
 function resumeStage() {
@@ -708,6 +934,8 @@ function resumeStage() {
 /* ---------- live ---------- */
 
 function startLive(action = null) {
+  // Which screen opened the session, so leaving it comes back to the same one.
+  ui.from = ui.stage === 'ready' ? 'start' : ui.stage;
   $('app').hidden = true;
   $('live').hidden = false;
   document.body.classList.add('live-open');
@@ -753,15 +981,16 @@ function startLive(action = null) {
       persist();
     }
   });
-  // The menu's own door: the live screen opens first, then the panel it asked
+  // The door's own action: the live screen opens first, then the panel it asked
   // for opens from this same gesture (a browser requires one for capture).
   const handle = live;
-  if (handle && ['share', 'shot', 'history', 'display', 'type'].includes(action)) {
+  if (handle && ['share', 'shot', 'history', 'display', 'type', 'demo'].includes(action)) {
     if (action === 'share' && typeof handle.startShare === 'function') handle.startShare();
     if (action === 'shot' && typeof handle.pickShot === 'function') handle.pickShot();
     if (action === 'history' && typeof handle.openHistory === 'function') handle.openHistory();
     if (action === 'display' && typeof handle.openDisplay === 'function') handle.openDisplay();
     if (action === 'type' && typeof handle.openTyped === 'function') handle.openTyped();
+    if (action === 'demo' && typeof handle.openDemo === 'function') handle.openDemo();
   }
 }
 
@@ -775,8 +1004,10 @@ function endLive() {
   $('app').hidden = false;
   document.body.classList.remove('live-open');
   ui.ending = false;
-  // The live screen goes back to the main menu; the music never stops for it.
-  go('menu');
+  // A session opened from the start screen goes back there; the music never stops for it.
+  const back = ui.from === 'menu' ? 'menu' : ui.from === 'options' ? 'options' : 'start';
+  ui.from = 'start';
+  go(back);
 }
 
 /* ---------- the sheet: settings ---------- */
@@ -1386,6 +1617,23 @@ function bindStage() {
   const root = $('stage');
 
   root.addEventListener('click', (event) => {
+    const goal = event.target.closest('[data-intent]');
+    if (goal) {
+      chooseIntent(goal.dataset.intent);
+      return;
+    }
+    const tvApp = event.target.closest('[data-tv-app]');
+    if (tvApp) {
+      music.cue('select');
+      openTvApp(tvApp.dataset.tvApp);
+      return;
+    }
+    if (event.target.closest('#start-menu')) return openFullMenu();
+    if (event.target.closest('#start-settings')) return openSettings();
+    if (event.target.closest('#start-continue')) {
+      music.cue('select');
+      return startLive();
+    }
     const menuItem = event.target.closest('.menu-item');
     if (menuItem) {
       selectMenuItem(menuItem, { cue: false });
@@ -1398,11 +1646,26 @@ function bindStage() {
       choose(stage, id);
       return;
     }
-    if (event.target.closest('#stage-back')) return go(previousStage(ui.stage));
+    if (event.target.closest('#stage-back')) {
+      return ui.intent ? go(orderPrevious(ui.stage)) : go(previousStage(ui.stage));
+    }
+    if (event.target.closest('#stage-start-back')) return go('start');
     if (event.target.closest('#stage-menu')) return go('menu');
-    if (event.target.closest('#stage-continue')) return go(nextStage(ui.stage));
+    if (event.target.closest('#stage-continue')) {
+      if (ui.intent) {
+        if (orderNext(ui.stage) === 'ready') {
+          fillDefaults();
+          return go('ready');
+        }
+        return go(orderNext(ui.stage));
+      }
+      return go(nextStage(ui.stage));
+    }
     if (event.target.closest('#stage-guide')) return openGuide();
-    if (event.target.closest('#stage-edit')) return go('language');
+    if (event.target.closest('#stage-edit')) {
+      ui.intent = null;
+      return go('language');
+    }
     if (event.target.closest('#stage-start')) {
       const pending = ui.pending;
       ui.pending = null;
@@ -1461,11 +1724,23 @@ function bindEvents() {
     if (!event.target || !event.target.closest) return;
     const item = event.target.closest('.menu-item');
     if (item) selectMenuItem(item);
+    const goal = event.target.closest('[data-intent]');
+    if (goal) {
+      document.querySelectorAll('.start-goal').forEach((one) => one.classList.toggle('is-picked', one === goal));
+      const note = $('start-note');
+      if (note) note.textContent = t(goal.dataset.noteKey || '');
+    }
   });
   document.addEventListener('focusin', (event) => {
     if (!event.target || !event.target.closest) return;
     const item = event.target.closest('.menu-item');
     if (item) selectMenuItem(item);
+    const goal = event.target.closest('[data-intent]');
+    if (goal) {
+      document.querySelectorAll('.start-goal').forEach((one) => one.classList.toggle('is-picked', one === goal));
+      const note = $('start-note');
+      if (note) note.textContent = t(goal.dataset.noteKey || '');
+    }
   });
 
   $('sheet-close').addEventListener('click', () => sheet.close());
@@ -1642,7 +1917,14 @@ function bindEvents() {
     }
     if (QUESTIONS.includes(ui.stage)) {
       music.cue('back');
-      go(previousStage(ui.stage));
+      // A path of two questions steps back within itself, and the first step
+      // goes back to the start screen.
+      go(ui.intent ? orderPrevious(ui.stage) : previousStage(ui.stage));
+      return;
+    }
+    if (ui.stage === 'menu') {
+      music.cue('back');
+      go('start');
     }
   });
 

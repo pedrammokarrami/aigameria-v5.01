@@ -3,7 +3,7 @@
  * Only the page's own files are cached; translation and voice requests go to
  * the Aigameria backend and are never cached.
  */
-const CACHE = 'game-sub-shell-v2';
+const CACHE = 'game-sub-shell-v3';
 const SHELL = [
   './',
   './index.html',

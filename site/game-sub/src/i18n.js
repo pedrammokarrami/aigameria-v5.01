@@ -34,6 +34,44 @@ const STRINGS = {
       'One setup comes first: answer the questions and this opens by itself at the end.',
     menuNoteOptions: 'The display window and the settings of Game Sub.',
     menuNoteExit: 'Leave Game Sub and return to AIGAMERIA.',
+    startEyebrow: 'Game Sub',
+    startTitle: 'How do you play?',
+    startHint:
+      'Three ways in. Each one goes straight to the screen it needs; nothing else is asked first.',
+    goalTv: 'On the TV',
+    goalTvNote:
+      'The console is on the big screen: read it with the camera, a capture card, or the shared picture.',
+    goalHere: 'On this device',
+    goalHereNote:
+      'A game, film or video on this phone or computer: share the screen or pick a screenshot.',
+    goalDemo: 'Just trying it out',
+    goalDemoNote: 'No game needed: a demo picture, read and translated for real on this device.',
+    tvCardEyebrow: 'The TV app',
+    tvCardLead: 'Put the subtitles on the TV',
+    tvCardNote:
+      'Pick your TV. The phone keeps reading and translating; the TV only shows the lines.',
+    tvGoogle: 'Google TV',
+    tvSamsung: 'Samsung TV',
+    tvLg: 'LG TV',
+    tvGoogleTitle: 'Game Sub TV · Google TV',
+    tvGoogleNote:
+      'On the TV, open the Downloader app (AFTVnews) and enter the address below, or download the APK here and send it to the TV. The Downloader app needs permission to install from unknown sources.',
+    tvDownload: 'Download the APK',
+    tvCopy: 'Copy the address',
+    tvCopied: 'Address copied.',
+    tvSamsungTitle: 'Game Sub TV · Samsung TV',
+    tvLgTitle: 'Game Sub TV · LG TV',
+    tvBrowserNote:
+      'This TV needs no separate app: open the TV page in its own browser (Samsung Internet, the LG browser) and it shows the same lines, full screen.',
+    tvOpenPage: 'Open the TV page',
+    tvHowTitle: 'On the phone, then on the TV',
+    tvHowStep1: 'Install or open the TV app, or the TV page, on the television.',
+    tvHowStep2:
+      'On the phone, open Game Sub → DISPLAY & OPTIONS → DISPLAY WINDOW: it shows a six-character code.',
+    tvHowStep3:
+      'Type that code on the TV and press Connect. Every line translated on the phone appears there.',
+    tvHonest:
+      'The TV app is a debug build published on GitHub; Samsung and LG use their own browser page because no store build exists yet.',
     optionsDisplay: 'DISPLAY WINDOW',
     optionsSettings: 'SETTINGS',
     optionsBack: 'BACK TO MENU',
@@ -103,6 +141,7 @@ const STRINGS = {
     platAndroid: 'Android',
     platAndroidTv: 'Android TV',
     platCloud: 'Cloud gaming',
+    platThisDevice: 'This device',
     platOther: 'Other device',
     connScreen: 'Share this screen',
     connScreenConsole: 'A mirrored console picture on this device, read every 2 seconds.',
@@ -393,6 +432,43 @@ const STRINGS = {
     menuNeedsSetup: 'اول یک راه‌اندازی لازم است: به پرسش‌ها پاسخ دهید و این بخش در پایان خودش باز می‌شود.',
     menuNoteOptions: 'پنجرهٔ نمایشگر و تنظیمات Game Sub.',
     menuNoteExit: 'از Game Sub بیرون بروید و به AIGAMERIA برگردید.',
+    startEyebrow: 'Game Sub',
+    startTitle: 'چطور بازی می‌کنید؟',
+    startHint: 'سه راه. هر کدام مستقیم به صفحهٔ خودش می‌رود؛ هیچ پرسش دیگری اول پرسیده نمی‌شود.',
+    goalTv: 'روی تلویزیون',
+    goalTvNote:
+      'کنسول روی صفحهٔ بزرگ است: با دوربین، کارت کپچر یا تصویر به‌اشتراک‌گذاشته‌شده خوانده می‌شود.',
+    goalHere: 'روی همین دستگاه',
+    goalHereNote:
+      'بازی، فیلم یا ویدیو روی همین گوشی یا رایانه: صفحه را به اشتراک بگذارید یا یک تصویر انتخاب کنید.',
+    goalDemo: 'فقط امتحانش می‌کنم',
+    goalDemoNote: 'بدون بازی: یک تصویر نمونه، همین‌جا با OCR واقعی خوانده و ترجمه می‌شود.',
+    tvCardEyebrow: 'اپ تلویزیون',
+    tvCardLead: 'زیرنویس را روی تلویزیون ببینید',
+    tvCardNote:
+      'تلویزیون خود را انتخاب کنید. گوشی می‌خواند و ترجمه می‌کند؛ تلویزیون فقط خط‌ها را نشان می‌دهد.',
+    tvGoogle: 'Google TV',
+    tvSamsung: 'سامسونگ',
+    tvLg: 'LG',
+    tvGoogleTitle: 'Game Sub TV · Google TV',
+    tvGoogleNote:
+      'روی تلویزیون اپ Downloader (AFTVnews) را باز کنید و آدرس زیر را وارد کنید، یا APK را همین‌جا دانلود و به تلویزیون بفرستید. اپ Downloader باید اجازهٔ نصب از منابع ناشناس را داشته باشد.',
+    tvDownload: 'دانلود APK',
+    tvCopy: 'کپی آدرس',
+    tvCopied: 'آدرس کپی شد.',
+    tvSamsungTitle: 'Game Sub TV · تلویزیون سامسونگ',
+    tvLgTitle: 'Game Sub TV · تلویزیون LG',
+    tvBrowserNote:
+      'این تلویزیون اپ جدا لازم ندارد: صفحهٔ تلویزیون را در مرورگر خودش (Samsung Internet یا مرورگر LG) باز کنید تا همان خط‌ها تمام‌صفحه نشان داده شوند.',
+    tvOpenPage: 'باز کردن صفحهٔ تلویزیون',
+    tvHowTitle: 'اول گوشی، بعد تلویزیون',
+    tvHowStep1: 'اپ تلویزیون یا صفحهٔ تلویزیون را روی TV نصب یا باز کنید.',
+    tvHowStep2:
+      'روی گوشی Game Sub → نمایشگر و تنظیمات → پنجرهٔ نمایشگر را باز کنید: یک کد شش‌رقمی نشان می‌دهد.',
+    tvHowStep3:
+      'همان کد را روی تلویزیون وارد کنید و Connect را بزنید. هر خطی که روی گوشی ترجمه شود، همان‌جا می‌آید.',
+    tvHonest:
+      'اپ تلویزیون یک بیلد دیباگ است که روی GitHub منتشر می‌شود؛ سامسونگ و LG از صفحهٔ مرورگر خودشان استفاده می‌کنند چون بیلد فروشگاهی هنوز وجود ندارد.',
     optionsDisplay: 'پنجرهٔ نمایشگر',
     optionsSettings: 'تنظیمات',
     optionsBack: 'بازگشت به منو',
@@ -461,6 +537,7 @@ const STRINGS = {
     platAndroid: 'اندروید',
     platAndroidTv: 'اندروید TV',
     platCloud: 'بازی ابری',
+    platThisDevice: 'همین دستگاه',
     platOther: 'دستگاه دیگر',
     connScreen: 'این صفحه را به اشتراک بگذار',
     connScreenConsole: 'تصویر آینه‌شدهٔ کنسول روی این دستگاه، هر ۲ ثانیه خوانده می‌شود.',

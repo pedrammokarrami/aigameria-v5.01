@@ -344,6 +344,189 @@ body[data-screen="menu"] .wordmark {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
 
+/* ---------- the first screen: three ways in, and the TV app on its own ---------- */
+
+.start-screen {
+  gap: clamp(12px, 2.4vh, 22px);
+}
+
+.start-screen .stage__ask {
+  padding-left: 0;
+}
+
+.start-goals {
+  width: min(100%, 620px);
+}
+
+/* The three big choices: the selected one is red, the way the menu always was. */
+.start-goal {
+  grid-template-columns: 16px minmax(0, 1fr);
+  padding-inline-start: 6px;
+}
+
+.start-goal .name {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bone);
+  transition: color var(--fast) var(--ease);
+}
+
+.start-goal .note {
+  font-family: var(--serif);
+  font-size: clamp(0.82rem, 1vw, 0.94rem);
+  line-height: 1.55;
+}
+
+.start-goal.is-picked,
+.start-goal:hover,
+.start-goal:focus-visible {
+  padding-inline-start: 14px;
+  background: linear-gradient(90deg, rgba(217, 35, 45, 0.1), transparent 74%);
+}
+
+.start-goal.is-picked .name,
+.start-goal:hover .name,
+.start-goal:focus-visible .name {
+  color: var(--red-hot);
+}
+
+.start-goal.is-picked::before,
+.start-goal:hover::before {
+  border-color: var(--red-hot);
+  background: var(--red-hot);
+  box-shadow: 0 0 0 1px var(--red-hot), inset 0 0 0 3px var(--black);
+}
+
+.start-goal.is-picked::after,
+.start-goal:hover::after {
+  transform: scaleY(1);
+}
+
+.start-screen .menu-note {
+  margin: 0;
+  padding-left: 6px;
+  min-height: 3em;
+}
+
+/* One press back into the setup a returning player already made. */
+.start-continue {
+  display: grid;
+  gap: 2px;
+  width: min(100%, 620px);
+  padding: 12px 18px;
+  border: 1px solid var(--bone);
+  background: rgba(233, 230, 223, 0.08);
+  color: var(--bone);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.start-continue:hover,
+.start-continue:focus-visible {
+  background: rgba(233, 230, 223, 0.16);
+  transform: translateX(3px);
+}
+
+.start-continue__label {
+  font-family: var(--cond);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.start-continue__line {
+  font-family: var(--serif);
+  font-size: 1rem;
+}
+
+/* The TV app: a separate errand, below the three ways in and clearly apart. */
+.tv-card {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 620px);
+  margin-top: clamp(8px, 2vh, 20px);
+  padding-top: clamp(12px, 2vh, 20px);
+  border-top: 1px solid var(--line);
+}
+
+.tv-card .eyebrow {
+  color: var(--red-hot);
+}
+
+.tv-card__title {
+  margin: 0;
+  font-family: var(--cond);
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.tv-card .note {
+  margin: 0;
+  color: var(--dim);
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.tv-plats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.tv-plat {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  background: rgba(233, 230, 223, 0.04);
+  color: var(--bone);
+  font-family: var(--cond);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.tv-plat:hover,
+.tv-plat:focus-visible {
+  border-color: var(--bone);
+  color: #fff;
+  background: rgba(233, 230, 223, 0.1);
+}
+
+.start-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.start-link {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--silver);
+  font-family: var(--ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.start-link:hover,
+.start-link:focus-visible {
+  color: var(--bone);
+}
+
 /* ---------- one question at a time ---------- */
 
 .stage__main {
@@ -2037,6 +2220,21 @@ select:focus-visible {
 [dir="rtl"] .menu-note {
   padding-left: 0;
   padding-right: 24px;
+}
+
+[dir="rtl"] .start-screen .menu-note {
+  padding-right: 6px;
+}
+
+[dir="rtl"] .start-goal.is-picked,
+[dir="rtl"] .start-goal:hover,
+[dir="rtl"] .start-goal:focus-visible {
+  background: linear-gradient(270deg, rgba(217, 35, 45, 0.1), transparent 74%);
+}
+
+[dir="rtl"] .start-continue:hover,
+[dir="rtl"] .start-continue:focus-visible {
+  transform: translateX(-3px);
 }
 
 /* ---------- nothing moves when a person asked for that ---------- */
