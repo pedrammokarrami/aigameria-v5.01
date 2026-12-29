@@ -89,7 +89,12 @@ jobs:
       - name: Wait for the live Game Sub page to be this branch's
         run: |
           node - <<'NODE'
+          const fs = require('fs');
           const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+          // The build number in this checkout's version.json is what the live
+          // page must answer with: a run that starts mid-deploy would otherwise
+          // test the build before this one and blame the new code for it.
+          const wanted = JSON.parse(fs.readFileSync('site/game-sub/version.json', 'utf8')).build;
           (async () => {
             for (let attempt = 0; attempt < 18; attempt += 1) {
               let ok = true;
@@ -97,6 +102,7 @@ jobs:
                 ['/game-sub/index.html', 'src/main.js'],
                 ['/game-sub/src/main.js', 'aigameria-ai/api/v1'],
                 ['/game-sub/src/data.js', '/api/v1/games'],
+                ['/game-sub/version.json', `"build": "${wanted}"`],
               ]) {
                 try {
                   const answer = await fetch('https://aigameria.com' + path + '?live=' + Date.now());

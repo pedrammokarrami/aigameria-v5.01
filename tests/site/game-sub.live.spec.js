@@ -585,6 +585,9 @@ test.describe('the Game Sub page, live', () => {
     await card.click();
     await expect.poll(() => new URL(page.url()).pathname, { timeout: 20_000 }).toBe('/game-sub/');
     await expect(page.locator('.wordmark')).toHaveText('AIGAMERIA');
+    // The wordmark is in the page's own markup; the start screen is the script's,
+    // so the menu is only there once the start screen is.
+    await expect(page.locator('#start-title')).toBeVisible();
     await openMenu(page);
     await expect(page.locator('.menu-item')).toHaveCount(7);
     assertClean(problems);
