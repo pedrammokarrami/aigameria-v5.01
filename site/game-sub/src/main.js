@@ -521,7 +521,6 @@ function startHtml() {
       </div>
       ${resume}
       <div class="options start-goals" role="group" aria-labelledby="start-title">${rows}</div>
-      <p class="menu-note" id="start-note" aria-live="polite">${esc(t(INTENTS[0].note))}</p>
       <section class="tv-card" id="tv-card" aria-labelledby="tv-card-title">
         <p class="eyebrow">${esc(t('tvCardEyebrow'))}</p>
         <h2 class="tv-card__title" id="tv-card-title">${esc(t('tvCardLead'))}</h2>
