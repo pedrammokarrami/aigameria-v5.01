@@ -1537,22 +1537,45 @@ function detectGame(text) {
   if (live) live.refresh();
 }
 
-/** Reads the interface words for a language the backend must translate. */
+/** How many interface words one request asks for: the whole table is past the gateway's wait. */
+const INTERFACE_CHUNK = 32;
+
+/**
+ * Reads the interface words for a language the backend must translate.
+ *
+ * The backend translates a word at a time, so asking for the whole table (about
+ * 380 words) in one request took longer than the gateway waits: it answered 504
+ * and the interface stayed English. The words are asked for in small batches,
+ * in the table's own order, and only a complete answer is kept.
+ */
 async function loadInterface(language) {
   if (hasWords(language)) return true;
-  let response;
-  try {
-    response = await fetch(subtitleUrl('/translate/strings'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ target: language, source: 'en', strings: englishWords(), section: 'game_sub_interface' })
-    });
-  } catch (error) {
-    return false;
+  const words = englishWords();
+  const translations = [];
+  for (let at = 0; at < words.length; at += INTERFACE_CHUNK) {
+    const chunk = words.slice(at, at + INTERFACE_CHUNK);
+    let body = null;
+    try {
+      const response = await fetch(subtitleUrl('/translate/strings'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({
+          target: language,
+          source: 'en',
+          strings: chunk,
+          section: 'game_sub_interface'
+        })
+      });
+      if (!response.ok) return false;
+      body = await response.json().catch(() => null);
+    } catch (error) {
+      return false;
+    }
+    if (!body || !body.ok || !Array.isArray(body.translations)) return false;
+    if (body.translations.length !== chunk.length) return false;
+    translations.push(...body.translations);
   }
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok || !body.ok || !Array.isArray(body.translations)) return false;
-  return adoptWords(language, body.translations);
+  return adoptWords(language, translations);
 }
 
 /**
@@ -1775,8 +1798,9 @@ function bindEvents() {
     if ($('sheet').contains(event.target)) return;
     if (event.target.closest('[data-sheet-keep]')) return;
     // A menu door opens its own sheet from this same click; it must not be
-    // closed again as the click bubbles up to the page.
-    if (event.target.closest('.menu-item')) return;
+    // closed again as the click bubbles up to the page. The three ways in do the
+    // same: "just trying it out" opens the guided demo on this click.
+    if (event.target.closest('.menu-item, .start-goal')) return;
     sheet.close();
   });
 

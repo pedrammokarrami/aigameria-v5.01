@@ -266,8 +266,13 @@ test.describe('the Game Sub page, live', () => {
     await page.keyboard.press('ArrowUp');
     await expect(items.nth(3)).toHaveClass(/is-selected/);
     await page.keyboard.press('Enter');
-    await expect(page.locator('#stage-title')).toHaveText('Choose your language');
+    // TYPE A LINE needs no capture setup: the live screen opens with its typing
+    // panel at once. The other doors wait for the questions they depend on.
+    await expect(page.locator('#live')).toBeVisible();
+    await expect(page.locator('#sheet-title')).toHaveText('One line from the game');
     await page.keyboard.press('Escape');
+    await expect(page.locator('#live')).toBeVisible();
+    await page.locator('#live-exit').click();
     await expect(page.locator('.menu-item')).toHaveCount(7);
     // The menu opens on START SESSION; point at it again in case the pointer
     // still rests where the old menu item was.
@@ -498,7 +503,7 @@ test.describe('the Game Sub page, live', () => {
   test('the first question lists every language of the world and translates its words', async ({
     page,
   }) => {
-    test.setTimeout(180_000);
+    test.setTimeout(300_000);
     const problems = watch(page);
     const log = record(page);
     await openPage(page, PAGE);
@@ -515,28 +520,53 @@ test.describe('the Game Sub page, live', () => {
     await expect(page.locator('[data-choice^="language:"]')).toHaveCount(1);
     await expect(page.locator('[data-choice="language:ja"] .name')).toHaveText('日本語');
 
-    const answered = page.waitForResponse(
-      (response) =>
-        response.url().includes('/aigameria-ai/api/v1/translate/strings') &&
-        response.request().method() === 'POST',
-      { timeout: 150_000 }
-    );
+    // The page asks for the interface words in batches, so the whole table never
+    // sits past the gateway's wait. Every batch's answer is kept and joined here.
+    const batches = [];
+    page.on('response', async (response) => {
+      if (!response.url().includes('/aigameria-ai/api/v1/translate/strings')) return;
+      if (response.request().method() !== 'POST') return;
+      let body = null;
+      let sent = null;
+      try {
+        body = await response.json();
+      } catch (error) {
+        body = null;
+      }
+      try {
+        sent = response.request().postDataJSON();
+      } catch (error) {
+        sent = null;
+      }
+      batches.push({ status: response.status(), sent, body });
+    });
+    const total = await page.evaluate(async () => {
+      const i18n = await import('/game-sub/src/i18n.js');
+      return i18n.englishKeys().length;
+    });
     await page.locator('[data-choice="language:ja"]').click();
-    const response = await answered;
-    expect(response.status(), 'the backend translates the interface words').toBe(200);
-    const body = await response.json();
-    expect(body.ok).toBe(true);
-    const sent = response.request().postDataJSON();
-    expect(sent.target).toBe('ja');
-    expect(
-      body.translations.length,
-      'one word for every interface string'
-    ).toBe(sent.strings.length);
+    await expect
+      .poll(() => batches.reduce((sum, one) => sum + ((one.body && one.body.translations) || []).length, 0), {
+        timeout: 240_000,
+        intervals: [1000]
+      })
+      .toBe(total);
+    for (const batch of batches) {
+      expect(batch.status, 'every batch of interface words is answered').toBe(200);
+      expect(batch.body.ok).toBe(true);
+      expect(batch.sent.target).toBe('ja');
+      expect(batch.body.translations.length, 'one word for every word sent').toBe(
+        batch.sent.strings.length
+      );
+    }
+    const strings = batches.flatMap((batch) => batch.sent.strings);
+    const words = batches.flatMap((batch) => batch.body.translations);
+    expect(strings.length, 'every interface string was asked for once').toBe(total);
 
     // The next question's title is the backend's own Japanese word for it.
-    const index = sent.strings.indexOf('Where do you play?');
+    const index = strings.indexOf('Where do you play?');
     expect(index, 'the English table holds the next question').toBeGreaterThan(-1);
-    await expect(page.locator('#stage-title')).toHaveText(body.translations[index]);
+    await expect(page.locator('#stage-title')).toHaveText(words[index]);
     await expect(page.locator('#stage-hint')).not.toHaveText(
       'Translating the application words…'
     );
@@ -544,19 +574,15 @@ test.describe('the Game Sub page, live', () => {
     expect(log.publicTranslators, 'no public translation site is called').toEqual([]);
   });
 
-  test('the hub Game Sub room opens Aigameria\'s own page at /game-sub/', async ({ page }) => {
+  test('the first page Game Sub card opens Aigameria\'s own page at /game-sub/', async ({ page }) => {
     const problems = watch(page);
     await openPage(page, '/');
-    await page.waitForFunction(() => !!window.AIGAMERIA && !!window.AIGAMERIA.stage);
+    const card = page.locator('.hud-card.card-gamesub');
+    await expect(card).toHaveAttribute('href', '/game-sub/');
+    // The page is this site's own: the card leaves no tab and calls no github.io.
+    await expect(card).not.toHaveAttribute('target', '_blank');
 
-    const room = page.locator('.mod[data-app="game-sub"]');
-    await expect(room).toHaveAttribute('href', '/game-sub/');
-    await expect(page.locator('footer a', { hasText: 'Game Sub' })).toHaveAttribute('href', '/game-sub/');
-    // The page is this site's own: the room leaves no tab and calls no github.io.
-    await expect(room).not.toHaveAttribute('target', '_blank');
-    await expect(room).not.toHaveAttribute('data-open-game-sub', '');
-
-    await room.click();
+    await card.click();
     await expect.poll(() => new URL(page.url()).pathname, { timeout: 20_000 }).toBe('/game-sub/');
     await expect(page.locator('.wordmark')).toHaveText('AIGAMERIA');
     await openMenu(page);
