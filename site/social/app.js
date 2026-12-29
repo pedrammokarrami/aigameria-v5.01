@@ -1161,7 +1161,7 @@
             return;
           }
           followBtn.disabled = true;
-          ask('/users/' + encodeURIComponent(who.user_id) + '/follow', { user_id: state.me.user_id }).then(function (out) {
+          ask('/users/' + encodeURIComponent(state.me.user_id) + '/follow', { target_user_id: who.user_id }).then(function (out) {
             followBtn.disabled = false;
             if (!out.ok) { say(out.detail || 'The follow did not answer.'); play('error'); return; }
             if (!hasWatched(state.following, who.user_id)) state.following.push(String(who.user_id));
