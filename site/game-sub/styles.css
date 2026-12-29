@@ -1541,9 +1541,141 @@ select:focus-visible {
 .display__item .sub-line {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-size: calc(clamp(2rem, 4.6vw, 3.4rem) * var(--sub-font-factor, 1));
   line-height: 1.4;
+  color: var(--sub-color, #fff);
+}
+
+/* The reading area, the on-screen panel, events and the display's own styling. */
+.live__roi {
+  position: absolute;
+  border: 2px solid rgba(124, 255, 178, 0.9);
+  background: rgba(124, 255, 178, 0.08);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.live__roi[data-editing="true"] {
+  border-style: dashed;
+  box-shadow: none;
+  background: rgba(124, 255, 178, 0.05);
+  pointer-events: auto;
+}
+
+.live__panel {
+  align-self: center;
+  max-width: min(420px, 92vw);
+  max-height: 40vh;
+  overflow: auto;
+  margin: 6px auto 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(8, 8, 10, 0.82);
+}
+
+.live__panel .panel-list,
+.sheet .panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.live__panel li,
+.sheet .panel-list li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: start;
+}
+
+.live__panel li .key {
+  font-family: var(--cond);
+  font-size: 0.72rem;
+  color: rgba(233, 230, 223, 0.6);
+}
+
+.live__panel li .src,
+.sheet .panel-list li .src {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 0.78rem;
+  color: rgba(233, 230, 223, 0.5);
+}
+
+.live__panel li .t,
+.sheet .panel-list li .t {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.45;
   color: #fff;
+}
+
+.live__panel li[data-slot="a"] .t {
+  color: #ffd166;
+}
+
+.live__panel li[data-slot="b"] .t {
+  color: #7ee3ff;
+}
+
+.ev-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-height: 46vh;
+  overflow: auto;
+}
+
+.ev-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.ev-list .ev__at {
+  color: rgba(233, 230, 223, 0.55);
+}
+
+.ev-list .ev__kind {
+  color: #7cffb2;
+  font-family: var(--cond);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ev-list .empty {
+  justify-content: center;
+  color: rgba(233, 230, 223, 0.5);
+}
+
+/* The display window in landscape, or on a TV: bigger subtitles, same styling. */
+@media (orientation: landscape) {
+  .display__item .sub-line {
+    font-size: calc(clamp(2.6rem, 5.4vw, 5rem) * var(--sub-font-factor, 1));
+  }
+}
+
+.display[data-bg="solid"] .display__item .sub-line {
+  background: rgba(0, 0, 0, 0.82);
+  padding: 0.05em 0.4em;
+  border-radius: 0.2em;
+}
+
+.display[data-bg="none"] .display__item .sub-src {
+  opacity: 0;
 }
 
 .display__note {

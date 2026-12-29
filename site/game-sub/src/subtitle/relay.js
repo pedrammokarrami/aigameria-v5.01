@@ -82,3 +82,105 @@ export function acceptsMirror(payload, code) {
   if (!validateMirror(payload)) return false;
   return normalizeCode(payload.code) === normalizeCode(code);
 }
+
+/** The address of the network relay for one code, or null when the page cannot reach it. */
+export function relayUrl(code, location = globalThis.location) {
+  const normalized = normalizeCode(code);
+  if (!isValidCode(normalized) || !location || !location.host) return null;
+  const scheme = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${scheme}//${location.host}/ws/gamesub/${normalized}`;
+}
+
+/**
+ * The network relay as the page sees it: one WebSocket to the AIGAMERIA relay
+ * for the session code, reopened with a small growing wait when it drops. The
+ * host sends each line; a TV or a second device on another network receives it.
+ * Nothing is stored on the server: the relay passes a text frame on and drops it.
+ */
+export function relayClient(
+  code,
+  {
+    onLine,
+    onStatus,
+    WebSocketImpl = globalThis.WebSocket,
+    location = globalThis.location,
+    wait = (fn, ms) => setTimeout(fn, ms),
+    cancel = (id) => clearTimeout(id)
+  } = {}
+) {
+  const normalized = normalizeCode(code);
+  const url = relayUrl(normalized, location);
+  let socket = null;
+  let closed = false;
+  let tries = 0;
+  let timer = null;
+  const tell = (state) => {
+    try {
+      if (onStatus) onStatus(state);
+    } catch (error) {
+      /* a listener that throws must not break the link */
+    }
+  };
+  if (!url || typeof WebSocketImpl !== 'function') {
+    tell('off');
+    return { send: () => false, status: () => 'off', close: () => {} };
+  }
+
+  const connect = () => {
+    if (closed) return;
+    try {
+      socket = new WebSocketImpl(url);
+    } catch (error) {
+      tell('off');
+      return;
+    }
+    socket.onopen = () => {
+      tries = 0;
+      tell('on');
+    };
+    socket.onmessage = (event) => {
+      try {
+        onLine(JSON.parse(event.data));
+      } catch (error) {
+        /* a frame that is not a subtitle line is ignored */
+      }
+    };
+    socket.onclose = () => {
+      socket = null;
+      if (closed) return;
+      tries = Math.min(tries + 1, 5);
+      tell('retry');
+      timer = wait(connect, 800 * tries);
+    };
+    socket.onerror = () => {
+      /* the close handler that follows does the waiting */
+    };
+  };
+  connect();
+
+  return {
+    send(payload) {
+      if (!socket || socket.readyState !== 1) return false;
+      try {
+        socket.send(JSON.stringify(payload));
+        return true;
+      } catch (error) {
+        return false;
+      }
+    },
+    status: () => (socket && socket.readyState === 1 ? 'on' : 'off'),
+    close() {
+      closed = true;
+      cancel(timer);
+      if (socket) {
+        try {
+          socket.close();
+        } catch (error) {
+          /* already gone */
+        }
+        socket = null;
+      }
+      tell('off');
+    }
+  };
+}

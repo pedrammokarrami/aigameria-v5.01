@@ -535,7 +535,7 @@ test.describe('the Game Sub page, live', () => {
     // The backend was asked once, and no public translation site at all.
     await expect.poll(() => log.translate.length, { timeout: 10_000 }).toBe(1);
     expect(log.translate[0].status).toBe(200);
-    expect(log.translate[0].sent).toEqual({ text: line, source: 'en', target: 'fa' });
+    expect(log.translate[0].sent).toMatchObject({ text: line, source: 'en', target: 'fa' });
     expect(log.publicTranslators, 'no public translation site is called').toEqual([]);
     assertClean(problems);
   });

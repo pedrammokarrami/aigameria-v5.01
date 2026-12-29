@@ -47,6 +47,7 @@ export function createPipeline({
       }
 
       const added = [];
+      let index = 0;
       for (const cue of frame.cues) {
         const key = cue.text.toLowerCase();
         if (seen.includes(key)) continue;
@@ -57,11 +58,15 @@ export function createPipeline({
           source: cue.text,
           target: '',
           engine: '',
+          // Two speaker slots taken from the line's order in the picture: lines
+          // that take turns never share a colour.
+          slot: index % 2,
           status: 'pending',
           error: null,
           at: now(),
           ms: 0
         };
+        index += 1;
         try {
           const translated = await translate(cue.text);
           item.target = String(translated?.text ?? '');

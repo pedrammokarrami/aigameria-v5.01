@@ -28,7 +28,8 @@ import {
   isValidCode,
   mirrorMessage,
   normalizeCode,
-  acceptsMirror
+  acceptsMirror,
+  relayClient
 } from './relay.js';
 import { createOcrEngine, OCR_LANGS } from './ocr.js';
 import { createSession, reduceSession, sessionSummary } from './session.js';
@@ -41,7 +42,7 @@ const DISPLAY_MAX = 3;
 const SOURCE_MS = 30000;
 const IDLE_MS = 6000;
 
-const ENGINE_KEY = { aigameria: 'trViaBackend' };
+const ENGINE_KEY = { aigameria: 'trViaBackend', memory: 'trViaMemory' };
 /** What the session phase is shown as, in the six states the product has. */
 const STATUS = {
   idle: 'ready',
@@ -99,7 +100,7 @@ function engineNote(item) {
  * `settings()` is read on every frame, so a change in the sheet applies at once
  * without reloading the page.
  */
-export function mountLive({ settings, translate, speak, sheet, onSettings, onExit }) {
+export function mountLive({ settings, translate, speak, sheet, onSettings, onExit, events, usage, vocab, onRoi }) {
   const ui = {
     code: loadCode(),
     capture: null,
@@ -110,6 +111,11 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     pending: '',
     picked: null,
     engine: null,
+    clip: null,
+    clipTimer: null,
+    wakeLock: null,
+    roiEditing: false,
+    dragStart: null,
     pipeline: createPipeline({
       read: async (blob) => {
         if (!ui.engine) throw new Error('ocrLoad');
@@ -124,6 +130,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     holdTimer: null,
     wantStream: false,
     reconnectTries: 0,
+    relay: null,
     size: 'm'
   };
   rememberCode(ui.code);
@@ -152,8 +159,87 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     controls: $('live-controls'),
     pause: $('live-pause'),
     history: $('live-history'),
-    display: $('live-display')
+    display: $('live-display'),
+    area: $('live-area'),
+    clipBtn: $('live-clip'),
+    roi: $('live-roi'),
+    panel: $('live-panel')
   };
+
+  /** One event of this screen, kept on the device for the Events page. */
+  function logEvent(kind, detail = '') {
+    try {
+      if (events) events.add(kind, detail);
+    } catch (error) {
+      /* the log is a nicety */
+    }
+  }
+
+  /** The screen stays awake while the picture is being read, as far as the browser allows. */
+  async function keepAwake(on) {
+    try {
+      if (on && 'wakeLock' in navigator && !ui.wakeLock) {
+        ui.wakeLock = await navigator.wakeLock.request('screen');
+        ui.wakeLock.addEventListener('release', () => {
+          ui.wakeLock = null;
+        });
+      } else if (!on && ui.wakeLock) {
+        const held = ui.wakeLock;
+        ui.wakeLock = null;
+        await held.release();
+      }
+    } catch (error) {
+      /* a wake lock is a nicety, not a requirement */
+    }
+  }
+
+  /** The region of the picture to read, when the player drew one for this game. */
+  function activeRoi() {
+    const roi = settings().roi;
+    if (!roi || typeof roi !== 'object') return null;
+    const x = Number(roi.x);
+    const y = Number(roi.y);
+    const w = Number(roi.w);
+    const h = Number(roi.h);
+    if (![x, y, w, h].every(Number.isFinite) || w <= 0.02 || h <= 0.02) return null;
+    return { x: Math.max(0, x), y: Math.max(0, y), w: Math.min(1, w), h: Math.min(1, h) };
+  }
+
+  /** One frame cut down to the chosen region before OCR reads it. */
+  async function cropBlob(blob, roi) {
+    if (!roi || typeof createImageBitmap !== 'function') return blob;
+    try {
+      const bitmap = await createImageBitmap(blob);
+      const sx = roi.x * bitmap.width;
+      const sy = roi.y * bitmap.height;
+      const sw = Math.max(8, roi.w * bitmap.width);
+      const sh = Math.max(8, roi.h * bitmap.height);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(sw));
+      canvas.height = Math.max(1, Math.round(sh));
+      const context = canvas.getContext('2d');
+      if (!context) return blob;
+      context.drawImage(bitmap, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      if (bitmap.close) bitmap.close();
+      return await new Promise((resolve) => canvas.toBlob((out) => resolve(out || blob), 'image/png'));
+    } catch (error) {
+      return blob;
+    }
+  }
+
+  function paintRoi() {
+    if (!el.roi) return;
+    const roi = activeRoi();
+    if (!roi) {
+      if (!ui.roiEditing) el.roi.hidden = true;
+      return;
+    }
+    el.roi.hidden = false;
+    el.roi.style.left = `${roi.x * 100}%`;
+    el.roi.style.top = `${roi.y * 100}%`;
+    el.roi.style.width = `${roi.w * 100}%`;
+    el.roi.style.height = `${roi.h * 100}%`;
+  }
 
   /** One phase of the little session machine, so the status is never made up. */
   function move(event) {
@@ -185,6 +271,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.source.lang = current.ocr || 'eng';
     el.subs.dataset.bg = ['none', 'dim', 'solid'].includes(current.bg) ? current.bg : 'dim';
     el.frame.dataset.dim = current.dim ? 'true' : 'false';
+    paintRoi();
   }
 
   /** How many lines are shown at once, and how long a line that was replaced stays. */
@@ -263,16 +350,47 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.line.hidden = !last;
     el.source.hidden = !last;
     el.prev.hidden = !older.length;
+    const choices = settings().choices === true;
     if (last) {
       el.line.textContent = last.target || '—';
       el.line.dataset.fresh = 'true';
+      el.line.dataset.slot = last.slot === 1 ? 'b' : 'a';
       el.source.textContent = last.source;
       el.source.dir = 'auto';
     }
     el.prev.textContent = older.map((item) => item.target).join('\n');
+    paintPanel(items, choices);
     paintHold();
     if (!items.length) paintNotice(t('liveEmpty'));
     paintOverlay(items);
+  }
+
+  /**
+   * The on-screen panel: menus, quests, notes, in-game phone messages and the
+   * dialogue choices in their on-screen order, each under its speaker colour.
+   */
+  function paintPanel(items, choices) {
+    if (!el.panel) return;
+    const mode = settings().mode === 'screen' || choices;
+    if (!mode) {
+      el.panel.hidden = true;
+      el.panel.innerHTML = '';
+      return;
+    }
+    const rows = items
+      .slice(choices ? -3 : -8)
+      .filter((item) => item && (item.target || item.source))
+      .map((item, index) => {
+        const slot = item.slot === 1 ? 'b' : 'a';
+        const marker = choices ? `<span class="key">${index + 1}</span>` : '';
+        return `<li data-slot="${slot}">${marker}<p class="src" dir="auto">${esc(item.source)}</p><p class="t" dir="auto">${esc(
+          item.target || '—'
+        )}</p></li>`;
+      });
+    el.panel.hidden = !rows.length;
+    el.panel.innerHTML = rows.length
+      ? `<ol class="panel-list">${rows.join('')}</ol>`
+      : `<p class="note">${esc(t('panelEmpty'))}</p>`;
   }
 
   /**
@@ -295,24 +413,39 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     }
   }
 
+  /**
+   * The network relay is opened only when the player chose a second screen or a
+   * TV: the same-browser channel stays the fast path for a window on this device.
+   */
+  function ensureRelay() {
+    if (ui.relay || ui.erased) return ui.relay;
+    const choice = settings().subtitle;
+    if (choice !== 'tv' && choice !== 'relay') return null;
+    ui.relay = relayClient(ui.code, { onLine: () => {}, onStatus: () => {} });
+    return ui.relay;
+  }
+
   function publish(items) {
-    if (!bus) return;
+    const relay = ensureRelay();
+    if (!bus && !relay) return;
     for (const item of items) {
-      try {
-        bus.postMessage(
-          mirrorMessage({
-            code: ui.code,
-            seq: item.id,
-            source: item.source,
-            target: item.target,
-            lang: settings().target || 'fa',
-            engine: item.engine,
-            at: item.at
-          })
-        );
-      } catch (error) {
-        /* the channel was closed */
+      const message = mirrorMessage({
+        code: ui.code,
+        seq: item.id,
+        source: item.source,
+        target: item.target,
+        lang: settings().target || 'fa',
+        engine: item.engine,
+        at: item.at
+      });
+      if (bus) {
+        try {
+          bus.postMessage(message);
+        } catch (error) {
+          /* the channel was closed */
+        }
       }
+      if (relay) relay.send(message);
     }
   }
 
@@ -331,6 +464,8 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
   }
 
   async function readFrame(blob) {
+    const roi = activeRoi();
+    if (roi) blob = await cropBlob(blob, roi);
     try {
       await ensureEngine();
     } catch (error) {
@@ -366,9 +501,9 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
   function speakLast(items) {
     const current = settings();
     const last = items[items.length - 1];
-    if (!last || last.status !== 'done' || current.voice === 'off' || !last.target) return;
+    if (!last || last.status !== 'done' || current.voice === 'off' || current.voice === 'tv' || !last.target) return;
     Promise.resolve()
-      .then(() => speak(last.target))
+      .then(() => speak(last.target, last.slot === 1 ? 'B' : 'A'))
       .catch((error) =>
         paintNotice(
           t(error?.message === 'trNoVoice' || error?.message === 'trNoSpeech' ? error.message : 'ttsFail'),
@@ -378,6 +513,8 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
   }
 
   function stopReading(reason = null) {
+    const wasReading = Boolean(ui.capture);
+    const reasonCode = reason || null;
     ui.wantStream = false;
     clearTimeout(ui.timer);
     ui.timer = null;
@@ -389,6 +526,11 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     }
     clearPicture();
     paintOverlay([]);
+    if (wasReading) {
+      keepAwake(false);
+      if (usage) usage.endSession();
+      logEvent('stop', reasonCode || '');
+    }
     if (reason) paintNotice(t(reason), true);
     paintStatus();
   }
@@ -524,6 +666,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     }
     ui.reconnectTries = tries + 1;
     paintNotice(t('subReconnect'), true);
+    logEvent('reconnect', String(tries + 1));
     clearTimeout(ui.timer);
     ui.timer = null;
     if (ui.capture) {
@@ -560,10 +703,14 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     ui.reconnectTries = 0;
     try {
       await openStream();
+      keepAwake(true);
+      if (usage) usage.startSession();
+      logEvent('session', settings().connection || '');
     } catch (error) {
       ui.wantStream = false;
       move({ type: 'fail', code: error?.message || 'denied' });
       paintNotice(t(noticeFor(error)), true);
+      logEvent('error', String(error?.message || error?.name || 'denied'));
     }
   }
 
@@ -573,6 +720,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     ui.timer = null;
     paintStatus();
     paintNotice(t('statusPaused'));
+    logEvent('pause', '');
   }
 
   function resume() {
@@ -580,6 +728,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     ui.paused = false;
     move({ type: 'resume' });
     paintNotice('');
+    logEvent('resume', '');
     if (ui.capture.native) {
       // The app keeps sending frames while paused; the newest one is read now.
       if (ui.pending) drainFrame();
@@ -603,6 +752,9 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
           <p class="hist__src" dir="auto">${esc(item.source)}</p>
           <p class="hist__line" lang="${esc(settings().target || 'fa')}" dir="auto">${esc(item.target || '—')}</p>
           <p class="hist__note">${esc(engineNote(item))}</p>
+          <button type="button" class="btn small ghost hist__save" data-source="${esc(item.source)}" data-target="${esc(
+            item.target || ''
+          )}">${esc(t('vocabSave'))}</button>
         </div>`
       )
       .join('');
@@ -618,6 +770,13 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
           ui.pipeline.reset();
           sheet.close();
           paintLines([]);
+        });
+        root.querySelector('#hist')?.addEventListener('click', (event) => {
+          const save = event.target.closest && event.target.closest('[data-source]');
+          if (!save || !vocab) return;
+          const added = vocab.add(save.dataset.source, save.dataset.target, settings().target || 'fa');
+          save.textContent = t(added ? 'vocabSaved' : 'vocabExists');
+          save.setAttribute('aria-pressed', 'true');
         });
       }
     });
@@ -661,6 +820,14 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
           ${settings().subtitle === 'tv' ? `<p class="note" id="sheet-mirror">${esc(t('displayMirrorNote'))}</p>` : ''}
           <button type="button" id="sheet-display-open" class="btn primary">${esc(t('displayOpen'))}</button>
           <p class="note" id="sheet-display-note" role="status"></p>
+          ${
+            settings().subtitle === 'tv' || settings().subtitle === 'relay'
+              ? `<p class="note" id="sheet-tv-note">${esc(t('displayTvNote'))}</p>
+                 <p class="code code--sm" id="sheet-tv-address" dir="ltr">${esc(
+                   `${location.origin}/game-sub/tv/?code=${ui.code}`
+                 )}</p>`
+              : ''
+          }
         </div>
         <div class="set">
           <span>${esc(t('capsTitle'))}</span>
@@ -796,6 +963,328 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     });
   }
 
+  /* ---------- events, vocabulary, demo, hint, recap and the clip ---------- */
+
+  function download(name, text, type = 'application/json') {
+    try {
+      const url = URL.createObjectURL(new Blob([text], { type }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function openEvents() {
+    const list = events ? events.recent() : [];
+    const rows = list
+      .slice()
+      .reverse()
+      .map(
+        (one) =>
+          `<li><span class="ev__at">${esc(new Date(one.at).toLocaleString())}</span> <span class="ev__kind">${esc(
+            one.kind
+          )}</span> <span class="ev__detail">${esc(one.detail || '')}</span></li>`
+      )
+      .join('');
+    sheet.open({
+      title: t('eventsTitle'),
+      html: `<div class="set">
+          <p class="note">${esc(t('eventsNote'))}</p>
+          <ul class="ev-list" id="ev-list">${rows || `<li class="empty">${esc(t('eventsEmpty'))}</li>`}</ul>
+          <div class="row"><button type="button" class="btn ghost" id="ev-clear">${esc(t('eventsClear'))}</button></div>
+          <p class="note" id="ev-note" role="status"></p>
+        </div>`,
+      after: (root) => {
+        root.querySelector('#ev-clear')?.addEventListener('click', () => {
+          if (events) events.clear();
+          root.querySelector('#ev-list').innerHTML = `<li class="empty">${esc(t('eventsEmpty'))}</li>`;
+          root.querySelector('#ev-note').textContent = t('eventsCleared');
+        });
+      }
+    });
+  }
+
+  function openRecap() {
+    const items = ui.items.filter((one) => one.target);
+    const rows = items
+      .map(
+        (one) =>
+          `<li><p class="src" dir="auto">${esc(one.source)}</p><p class="t" dir="auto">${esc(one.target)}</p></li>`
+      )
+      .join('');
+    sheet.open({
+      title: t('recapTitle'),
+      html: `<div class="set">
+          <p class="note">${esc(t('recapNote'))}</p>
+          <ol class="panel-list" id="recap-list">${rows || `<li class="empty">${esc(t('recapEmpty'))}</li>`}</ol>
+        </div>`
+    });
+  }
+
+  function openVocab() {
+    const list = (query = '') => {
+      const rows = vocab ? vocab.list(query) : [];
+      return rows.length
+        ? `<ul class="panel-list" id="vocab-list">${rows
+            .map(
+              (one) =>
+                `<li><p class="src" dir="auto">${esc(one.source)}</p><p class="t" dir="auto">${esc(one.target)}</p></li>`
+            )
+            .join('')}</ul>`
+        : `<p class="note" id="vocab-empty">${esc(t('vocabEmpty'))}</p>`;
+    };
+    sheet.open({
+      title: t('vocabTitle'),
+      html: `<div class="set">
+          <input type="search" autocomplete="off" id="vocab-search" placeholder="${esc(
+            t('vocabSearch')
+          )}" aria-label="${esc(t('vocabSearch'))}" />
+          <div id="vocab-rows">${list('')}</div>
+          <div class="row">
+            <button type="button" class="btn ghost" id="vocab-export">${esc(t('vocabExport'))}</button>
+            <button type="button" class="btn ghost" id="vocab-clear">${esc(t('vocabClear'))}</button>
+          </div>
+          <p class="note" id="vocab-note" role="status"></p>
+        </div>`,
+      after: (root) => {
+        const note = root.querySelector('#vocab-note');
+        root.querySelector('#vocab-search')?.addEventListener('input', (event) => {
+          root.querySelector('#vocab-rows').innerHTML = list(event.target.value);
+        });
+        root.querySelector('#vocab-export')?.addEventListener('click', () => {
+          if (vocab) download(`aigameria-vocabulary-${Date.now()}.json`, JSON.stringify(vocab.exportAll(), null, 2));
+        });
+        root.querySelector('#vocab-clear')?.addEventListener('click', () => {
+          if (vocab) vocab.clear();
+          root.querySelector('#vocab-rows').innerHTML = list('');
+          note.textContent = t('vocabCleared');
+        });
+      }
+    });
+  }
+
+  const SAMPLE = 'Reload before the wave hits.';
+
+  /** The guided demo reads a sample picture through the same OCR and the real backend. */
+  function openDemo() {
+    sheet.open({
+      title: t('demoTitle'),
+      html: `<div class="set">
+          <p class="note">${esc(t('demoNote'))}</p>
+          <div class="row"><button type="button" class="btn primary" id="demo-run">${esc(t('demoRun'))}</button></div>
+          <p class="note" id="demo-state" role="status"></p>
+        </div>`,
+      after: (root) => {
+        const state = root.querySelector('#demo-state');
+        root.querySelector('#demo-run').addEventListener('click', async () => {
+          state.textContent = t('demoBusy');
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 720;
+            canvas.height = 160;
+            const context = canvas.getContext('2d');
+            context.fillStyle = '#050506';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.fillStyle = '#ffffff';
+            context.font = '600 44px Georgia, serif';
+            context.textAlign = 'center';
+            context.textBaseline = 'middle';
+            context.fillText(SAMPLE, canvas.width / 2, canvas.height / 2);
+            const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+            showPicked(blob);
+            sheet.close();
+            await readFrame(blob);
+            const last = ui.items[ui.items.length - 1];
+            paintNotice(t(last ? 'demoDone' : 'demoEmpty'));
+          } catch (error) {
+            state.textContent = t('subImageFail');
+          }
+        });
+      }
+    });
+  }
+
+  /** "I'm stuck": the AIGAMERIA backend reads the last lines and answers a hint. */
+  function openStuck() {
+    const recent = ui.items
+      .slice(-5)
+      .map((one) => one.source)
+      .filter(Boolean);
+    sheet.open({
+      title: t('stuckTitle'),
+      html: `<div class="set">
+          <p class="note">${esc(t('stuckNote'))}</p>
+          <div id="stuck-body"><p class="note">${esc(t('stuckBusy'))}</p></div>
+        </div>`,
+      after: async (root) => {
+        const body = root.querySelector('#stuck-body');
+        try {
+          const answer = await fetch('/api/v1/gamesub/hint', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', accept: 'application/json' },
+            body: JSON.stringify({ lines: recent, game: settings().game || '' })
+          });
+          const data = await answer.json().catch(() => ({}));
+          const hint = data && data.hint ? String(data.hint) : '';
+          body.innerHTML = hint
+            ? `<p class="line" id="stuck-hint" dir="auto">${esc(hint)}</p>`
+            : `<p class="note">${esc(t('stuckNone'))}</p>`;
+        } catch (error) {
+          body.innerHTML = `<p class="note">${esc(t('stuckNone'))}</p>`;
+        }
+      }
+    });
+  }
+
+  /** A thirty-second clip of the picture with the newest subtitle drawn on it. */
+  function recordClip() {
+    if (ui.clip) return;
+    if (typeof MediaRecorder !== 'function') {
+      paintNotice(t('clipUnsupported'), true);
+      return;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = 1280;
+    canvas.height = 720;
+    const context = canvas.getContext('2d');
+    if (!context || typeof canvas.captureStream !== 'function') {
+      paintNotice(t('clipUnsupported'), true);
+      return;
+    }
+    let recorder;
+    try {
+      const stream = canvas.captureStream(10);
+      const type = MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '';
+      recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+    } catch (error) {
+      paintNotice(t('clipUnsupported'), true);
+      return;
+    }
+    const chunks = [];
+    recorder.ondataavailable = (event) => {
+      if (event.data && event.data.size) chunks.push(event.data);
+    };
+    recorder.onstop = () => {
+      clearTimeout(ui.clipTimer);
+      ui.clipTimer = null;
+      ui.clip = null;
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `aigameria-game-sub-${Date.now()}.webm`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      paintNotice(t('clipSaved'));
+    };
+    ui.clip = recorder;
+    recorder.start();
+    paintNotice(t('clipRecording'));
+    const draw = () => {
+      if (!ui.clip) return;
+      context.fillStyle = '#040405';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      if (el.video && el.video.videoWidth) {
+        try {
+          context.drawImage(el.video, 0, 0, canvas.width, canvas.height);
+        } catch (error) {
+          /* the picture is not ready yet */
+        }
+      }
+      const last = ui.items[ui.items.length - 1];
+      if (last && last.target) {
+        context.fillStyle = 'rgba(0,0,0,0.72)';
+        context.fillRect(0, canvas.height - 170, canvas.width, 170);
+        context.fillStyle = settings().color || '#ffffff';
+        context.textAlign = 'center';
+        context.font = '600 44px Georgia, serif';
+        context.fillText(String(last.target).slice(0, 90), canvas.width / 2, canvas.height - 66);
+      }
+      ui.clipTimer = setTimeout(draw, 100);
+    };
+    draw();
+    setTimeout(() => {
+      if (ui.clip === recorder) recorder.stop();
+    }, 30000);
+  }
+
+  /* ---------- the area of the picture to read ---------- */
+
+  function setRoi(roi) {
+    if (onRoi) onRoi(roi);
+    paintRoi();
+  }
+
+  function beginRoi() {
+    if (!el.roi) return;
+    ui.roiEditing = true;
+    el.roi.hidden = false;
+    el.roi.dataset.editing = 'true';
+    paintNotice(t('roiHint'));
+  }
+
+  function endRoi() {
+    ui.roiEditing = false;
+    ui.dragStart = null;
+    if (el.roi) el.roi.dataset.editing = 'false';
+    paintRoi();
+  }
+
+  if (el.frame) {
+    const point = (event, rect) => ({
+      x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
+      y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
+    });
+    el.frame.addEventListener('pointerdown', (event) => {
+      if (!ui.roiEditing) return;
+      const rect = el.frame.getBoundingClientRect();
+      ui.dragStart = { ...point(event, rect), rect };
+      try {
+        el.frame.setPointerCapture(event.pointerId);
+      } catch (error) {
+        /* the capture is a nicety */
+      }
+    });
+    el.frame.addEventListener('pointermove', (event) => {
+      if (!ui.roiEditing || !ui.dragStart || !el.roi) return;
+      const here = point(event, ui.dragStart.rect);
+      const x = Math.min(ui.dragStart.x, here.x);
+      const y = Math.min(ui.dragStart.y, here.y);
+      el.roi.style.left = `${x * 100}%`;
+      el.roi.style.top = `${y * 100}%`;
+      el.roi.style.width = `${Math.abs(here.x - ui.dragStart.x) * 100}%`;
+      el.roi.style.height = `${Math.abs(here.y - ui.dragStart.y) * 100}%`;
+    });
+    const finish = (event) => {
+      if (!ui.roiEditing || !ui.dragStart) return;
+      const here = point(event, ui.dragStart.rect);
+      const x = Math.min(ui.dragStart.x, here.x);
+      const y = Math.min(ui.dragStart.y, here.y);
+      const w = Math.abs(here.x - ui.dragStart.x);
+      const h = Math.abs(here.y - ui.dragStart.y);
+      ui.dragStart = null;
+      endRoi();
+      if (w >= 0.05 && h >= 0.05) {
+        setRoi({ x, y, w, h });
+        paintNotice(t('roiSaved'));
+      } else {
+        setRoi(null);
+        paintNotice(t('roiCleared'));
+      }
+    };
+    el.frame.addEventListener('pointerup', finish);
+    el.frame.addEventListener('pointercancel', finish);
+  }
+
   function stop() {
     ui.erased = true;
     ui.wantStream = false;
@@ -813,12 +1302,29 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
       ui.engine = null;
       engine.terminate();
     }
+    if (ui.clip) {
+      try {
+        ui.clip.stop();
+      } catch (error) {
+        /* already stopped */
+      }
+      ui.clip = null;
+    }
+    clearTimeout(ui.clipTimer);
+    ui.clipTimer = null;
+    keepAwake(false);
+    if (usage) usage.endSession();
+    logEvent('exit', '');
     if (bus) {
       try {
         bus.close();
       } catch (error) {
         /* already closed */
       }
+    }
+    if (ui.relay) {
+      ui.relay.close();
+      ui.relay = null;
     }
     clearPicture();
     paintOverlay([]);
@@ -862,6 +1368,8 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
   el.history.addEventListener('click', openHistory);
   el.display.addEventListener('click', openDisplay);
   el.settings.addEventListener('click', () => onSettings());
+  el.area?.addEventListener('click', () => (ui.roiEditing ? endRoi() : beginRoi()));
+  el.clipBtn?.addEventListener('click', recordClip);
   // A phone has no Escape: the back arrow leaves the live screen, one tap.
   el.exit.addEventListener('click', stop);
 
@@ -880,6 +1388,39 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     paintStatus();
     if (ui.capture && !ui.paused) resume();
   });
+
+  // In the background the browser may freeze this page: say so, and come back awake.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (ui.capture) {
+        logEvent('hidden', '');
+        paintNotice(t('subBackground'), true);
+      }
+      return;
+    }
+    if (ui.capture) {
+      keepAwake(true);
+      paintNotice(t('subIdle'));
+    }
+  });
+
+  if (typeof navigator !== 'undefined' && typeof navigator.getBattery === 'function') {
+    navigator
+      .getBattery()
+      .then((battery) => {
+        const check = () => {
+          if (ui.capture && battery.level < 0.1 && !battery.charging) {
+            logEvent('battery', String(Math.round(battery.level * 100)));
+            paintNotice(t('subBattery'), true);
+          }
+        };
+        battery.addEventListener('levelchange', check);
+        battery.addEventListener('chargingchange', check);
+      })
+      .catch(() => {
+        /* battery status is a nicety */
+      });
+  }
 
   const support = supportFor(capturePlan());
   el.title.textContent = t('liveNoPicture');
@@ -906,6 +1447,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     refresh: () => {
       paintMeta();
       paintStatus();
+      ensureRelay();
       if (ui.items.length) paintLines(ui.items);
     },
     // The main menu's doors open the same live screen and then its own panel
@@ -916,7 +1458,13 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     pickShot: () => el.file.click(),
     openHistory,
     openDisplay,
-    openTyped
+    openTyped,
+    openEvents,
+    openRecap,
+    openVocab,
+    openDemo,
+    openStuck,
+    recordClip
   };
 }
 
@@ -949,18 +1497,37 @@ export function mountDisplay() {
   const list = $('display-lines');
   const note = $('display-note');
   const name = channelName(code);
+  const relayWanted = params.get('relay') === '1';
 
-  if (!name || typeof BroadcastChannel !== 'function') {
+  // The display reads the same styling the player set on this device.
+  try {
+    const stored = JSON.parse(localStorage.getItem('petrosub.v3') || 'null');
+    const prefs = (stored && stored.prefs) || {};
+    const legacy = prefs.size === 'l' ? 7 : prefs.size === 's' ? 3 : 5;
+    const scale = Math.min(10, Math.max(1, Math.round(Number(prefs.scale) || legacy)));
+    main.style.setProperty('--sub-font-factor', (0.6 + (scale - 1) * 0.0944).toFixed(3));
+    if (/^#[0-9a-fA-F]{6}$/.test(String(prefs.color || ''))) main.style.setProperty('--sub-color', prefs.color);
+    main.dataset.bg = ['none', 'dim', 'solid'].includes(prefs.bg) ? prefs.bg : 'dim';
+  } catch (error) {
+    /* storage off: the display keeps its default look */
+  }
+
+  if ((!name || typeof BroadcastChannel !== 'function') && !relayWanted) {
     note.textContent = t('subNoChannel');
     return true;
   }
 
-  let bus;
-  try {
-    bus = new BroadcastChannel(name);
-  } catch (error) {
-    note.textContent = t('subNoChannel');
-    return true;
+  let bus = null;
+  if (name && typeof BroadcastChannel === 'function') {
+    try {
+      bus = new BroadcastChannel(name);
+    } catch (error) {
+      bus = null;
+      if (!relayWanted) {
+        note.textContent = t('subNoChannel');
+        return true;
+      }
+    }
   }
 
   let quiet = null;
@@ -973,9 +1540,7 @@ export function mountDisplay() {
     }, SOURCE_MS);
   };
 
-  bus.onmessage = (event) => {
-    if (!acceptsMirror(event.data, code)) return;
-    const item = event.data;
+  const draw = (item) => {
     note.hidden = true;
     list.insertAdjacentHTML(
       'afterbegin',
@@ -987,6 +1552,33 @@ export function mountDisplay() {
     while (list.children.length > DISPLAY_MAX) list.lastElementChild.remove();
     armQuiet();
   };
+
+  if (bus) {
+    bus.onmessage = (event) => {
+      if (acceptsMirror(event.data, code)) draw(event.data);
+    };
+  }
+
+  if (relayWanted) {
+    note.hidden = false;
+    note.textContent = t('subRelayConnecting');
+    relayClient(code, {
+      onLine: (payload) => {
+        if (acceptsMirror(payload, code)) draw(payload);
+      },
+      onStatus: (state) => {
+        if (state === 'on') {
+          if (!list.children.length) {
+            note.hidden = false;
+            note.textContent = t('subRelayOn');
+          }
+        } else if (state === 'retry') {
+          note.hidden = false;
+          note.textContent = t('subRelayWait');
+        }
+      }
+    });
+  }
 
   return true;
 }

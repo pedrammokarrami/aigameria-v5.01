@@ -397,7 +397,7 @@ export function subtitles(env = {}) {
     { id: 'screen', key: 'outScreen', noteKey: 'outScreenNote', base: STATE.works },
     { id: 'second', key: 'outSecond', noteKey: 'outSecondNote', base: STATE.works, needs: 'broadcast', missingKey: 'outSecondSetup' },
     { id: 'tv', key: 'outTv', noteKey: 'outTvNote', base: STATE.works },
-    { id: 'relay', key: 'outRelay', noteKey: 'outRelayNote', base: STATE.unavailable }
+    { id: 'relay', key: 'outRelay', noteKey: 'outRelayNote', base: STATE.works, needs: 'relay', missingKey: 'outRelayMissing' }
   ];
   return rows.map((option) => {
     if (option.base === STATE.unavailable) return row(option, STATE.unavailable, option.noteKey);
@@ -416,6 +416,7 @@ export function voices(env = {}) {
     { id: 'off', key: 'voiceOff', noteKey: 'voiceOffNote', base: STATE.works },
     { id: 'device', key: 'voiceDevice', noteKey: 'voiceDeviceNote', base: STATE.works, needs: 'speech', missingKey: 'voiceDeviceSetup' },
     { id: 'headphones', key: 'voiceHeadphones', noteKey: 'voiceHeadphonesNote', base: STATE.works, needs: 'speech', missingKey: 'voiceDeviceSetup' },
+    { id: 'tv', key: 'voiceTv', noteKey: 'voiceTvNote', base: STATE.works, needs: 'relay', missingKey: 'voiceTvSetup' },
     { id: 'other', key: 'voiceOther', noteKey: 'voiceOtherNote', base: STATE.unavailable }
   ];
   return rows.map((option) => {

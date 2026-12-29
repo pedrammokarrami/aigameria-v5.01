@@ -79,6 +79,7 @@
 
       <div class="live__frame" id="live-frame" data-picture="false">
         <video id="live-video" class="live__video" muted playsinline hidden></video>
+        <div class="live__roi" id="live-roi" hidden></div>
         <div class="live__placeholder" id="live-placeholder">
           <p class="live__title" id="live-title">No picture yet</p>
           <p class="live__hint" id="live-hint"></p>
@@ -105,6 +106,8 @@
         <p class="live__meter" id="live-meter" aria-live="off"></p>
       </div>
 
+      <aside class="live__panel" id="live-panel" hidden></aside>
+
       <div class="live__controls" id="live-controls">
         <button type="button" id="live-pause" class="btn ghost" data-i18n="livePause">Pause</button>
         <button type="button" id="live-history" class="btn ghost" data-i18n="liveHistory" data-sheet-keep>
@@ -113,6 +116,8 @@
         <button type="button" id="live-display" class="btn ghost" data-i18n="liveDisplay" data-sheet-keep>
           Display
         </button>
+        <button type="button" id="live-area" class="btn ghost" data-i18n="liveArea" data-sheet-keep>Area</button>
+        <button type="button" id="live-clip" class="btn ghost" data-i18n="liveClip" data-sheet-keep>Clip</button>
       </div>
     </section>
 

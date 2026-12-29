@@ -45,6 +45,9 @@ import {
   migrateLegacy
 } from './flow.js';
 import { cameraSupport, displaySupport, imageSupport, videoInputs } from './subtitle/capture.js';
+import { createMemory } from './subtitle/memory.js';
+import { createEvents, createUsage } from './subtitle/events.js';
+import { createVocab } from './subtitle/vocab.js';
 import { describeCapabilities } from './subtitle/capabilities.js';
 import { mountLive, mountDisplay, TEXT_LANGUAGES } from './subtitle/panel.js';
 import { createMusic } from './sound.js';
@@ -109,6 +112,20 @@ const OCR_ISO = { eng: 'en', jpn: 'ja', kor: 'ko', chi_sim: 'zh', rus: 'ru', ara
 const SITE_ORIGIN = 'https://aigameria.com';
 const SUBTITLE_API = '/aigameria-ai/api/v1';
 
+/* The network relay is this site's own service; its health check decides whether
+   the "another device" row of the setup is offered as working. */
+let relayReady = false;
+if (typeof fetch === 'function') {
+  fetch('/ws/gamesub/health', { headers: { accept: 'application/json' } })
+    .then((answer) => (answer.ok ? answer.json() : null))
+    .then((body) => {
+      if (body && body.ok) relayReady = true;
+    })
+    .catch(() => {
+      /* no relay: the same-browser window and screen mirroring still work */
+    });
+}
+
 const PREF_DEFAULTS = {
   ocr: 'eng',
   scale: 5,
@@ -119,6 +136,13 @@ const PREF_DEFAULTS = {
   dim: false,
   quality: '720',
   cameraDevice: '',
+  mode: 'subtitle',
+  choices: false,
+  voiceGender: 'auto',
+  voiceA: '',
+  voiceB: '',
+  apiKey: '',
+  rois: {},
   game: '',
   volume: 0.5,
   sound: true
@@ -144,6 +168,7 @@ function env() {
     camera: cameraSupport().ok,
     images: imageSupport().ok,
     broadcast: typeof BroadcastChannel === 'function',
+    relay: relayReady,
     // The Aigameria backend speaks any target language when it is reachable;
     // with no network only a voice installed on this device can.
     speech: navigator.onLine !== false || hasVoice(),
@@ -186,7 +211,14 @@ function readStored() {
         hold: clampInt(fresh.prefs?.hold, 1, 6, PREF_DEFAULTS.hold),
         dim: fresh.prefs?.dim === true,
         quality: pick(String(fresh.prefs?.quality || ''), ['720', '1080'], PREF_DEFAULTS.quality),
-        cameraDevice: typeof fresh.prefs?.cameraDevice === 'string' ? fresh.prefs.cameraDevice : ''
+        cameraDevice: typeof fresh.prefs?.cameraDevice === 'string' ? fresh.prefs.cameraDevice : '',
+        mode: pick(fresh.prefs?.mode, ['subtitle', 'screen'], PREF_DEFAULTS.mode),
+        choices: fresh.prefs?.choices === true,
+        voiceGender: pick(fresh.prefs?.voiceGender, ['auto', 'female', 'male'], PREF_DEFAULTS.voiceGender),
+        voiceA: typeof fresh.prefs?.voiceA === 'string' ? fresh.prefs.voiceA : '',
+        voiceB: typeof fresh.prefs?.voiceB === 'string' ? fresh.prefs.voiceB : '',
+        apiKey: typeof fresh.prefs?.apiKey === 'string' ? fresh.prefs.apiKey.slice(0, 200) : '',
+        rois: fresh.prefs?.rois && typeof fresh.prefs.rois === 'object' ? fresh.prefs.rois : {}
       }
     };
   }
@@ -215,7 +247,7 @@ function readStored() {
 const state = {
   setup: normalizeSetup(
     { target: 'fa' },
-    { displayMedia: true, camera: true, images: true, broadcast: true, speech: false, online: true }
+    { displayMedia: true, camera: true, images: true, broadcast: true, relay: true, speech: false, online: true }
   ),
   prefs: { ...PREF_DEFAULTS }
 };
@@ -224,6 +256,10 @@ if (stored) {
   state.setup = stored.setup;
   state.prefs = stored.prefs;
 }
+const memory = createMemory();
+const eventsLog = createEvents();
+const usage = createUsage();
+const vocab = createVocab();
 
 const ui = {
   stage: 'menu',
@@ -242,6 +278,31 @@ function persist() {
     localStorage.setItem(KEY, JSON.stringify({ setup: state.setup, prefs: state.prefs }));
   } catch (error) {
     /* blocked storage: this visit keeps its own setup */
+  }
+}
+
+/** A short message on the page, for what has no place on the stage itself. */
+function say(text) {
+  try {
+    let box = document.getElementById('say');
+    if (!box) {
+      box = document.createElement('p');
+      box.id = 'say';
+      box.setAttribute('role', 'status');
+      box.style.cssText =
+        'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;padding:8px 16px;border-radius:999px;' +
+        'background:rgba(10,10,12,.92);border:1px solid rgba(233,230,223,.25);color:#e9e6df;' +
+        'font:600 .82rem/1.4 Helvetica,Arial,sans-serif;max-width:86vw;text-align:center';
+      document.body.appendChild(box);
+    }
+    box.textContent = String(text || '');
+    box.hidden = false;
+    clearTimeout(say.timer);
+    say.timer = setTimeout(() => {
+      if (box) box.hidden = true;
+    }, 3200);
+  } catch (error) {
+    /* a message is a nicety */
   }
 }
 
@@ -664,6 +725,9 @@ function startLive(action = null) {
       dim: state.prefs.dim,
       quality: state.prefs.quality,
       cameraDevice: state.prefs.cameraDevice,
+      mode: state.prefs.mode,
+      choices: state.prefs.choices,
+      roi: state.prefs.rois[state.prefs.game || '*'] || null,
       connection: state.setup.connection,
       size: state.prefs.scale,
       voice: state.setup.voice,
@@ -678,7 +742,16 @@ function startLive(action = null) {
     speak: (text) => speakTranslated(text),
     sheet,
     onSettings: () => openSettings(),
-    onExit: () => endLive()
+    onExit: () => endLive(),
+    events: eventsLog,
+    usage,
+    vocab,
+    onRoi: (roi) => {
+      const key = state.prefs.game || '*';
+      if (roi) state.prefs.rois[key] = roi;
+      else delete state.prefs.rois[key];
+      persist();
+    }
   });
   // The menu's own door: the live screen opens first, then the panel it asked
   // for opens from this same gesture (a browser requires one for capture).
@@ -855,12 +928,42 @@ function settingsHtml() {
       <select data-set="cameraDevice"><option value="">${esc(t('setDeviceAuto'))}</option></select>
     </div>
     <div class="set">
+      <span>${esc(t('setMode'))}</span>
+      <select data-set="mode">
+        <option value="subtitle"${state.prefs.mode === 'subtitle' ? ' selected' : ''}>${esc(t('modeSubtitle'))}</option>
+        <option value="screen"${state.prefs.mode === 'screen' ? ' selected' : ''}>${esc(t('modeScreen'))}</option>
+      </select>
+    </div>
+    <div class="set">
+      <span>${esc(t('setChoices'))}</span>
+      <div class="seg">
+        <button type="button" data-choices="off" aria-pressed="${state.prefs.choices ? 'false' : 'true'}">${esc(t('toggleOff'))}</button>
+        <button type="button" data-choices="on" aria-pressed="${state.prefs.choices ? 'true' : 'false'}">${esc(t('toggleOn'))}</button>
+      </div>
+    </div>
+    <div class="set">
       <span>${esc(t('setVoice'))}</span>
       <select data-set="voice">${voice.map(
         (option) => `<option value="${esc(option.id)}"${option.id === current.voice ? ' selected' : ''}>${esc(
           option.name || t(option.key)
         )}</option>`
       ).join('')}</select>
+    </div>
+    <div class="set">
+      <span>${esc(t('setVoiceGender'))}</span>
+      <select data-set="voiceGender">
+        <option value="auto"${state.prefs.voiceGender === 'auto' ? ' selected' : ''}>${esc(t('voiceAuto'))}</option>
+        <option value="female"${state.prefs.voiceGender === 'female' ? ' selected' : ''}>${esc(t('voiceFemale'))}</option>
+        <option value="male"${state.prefs.voiceGender === 'male' ? ' selected' : ''}>${esc(t('voiceMale'))}</option>
+      </select>
+    </div>
+    <div class="set">
+      <span>${esc(t('setVoiceA'))}</span>
+      <select data-set="voiceA"><option value="">${esc(t('voiceDefault'))}</option></select>
+    </div>
+    <div class="set">
+      <span>${esc(t('setVoiceB'))}</span>
+      <select data-set="voiceB"><option value="">${esc(t('voiceDefault'))}</option></select>
     </div>
     <div class="set">
       <span>${esc(t('setGame'))}</span>
@@ -876,6 +979,39 @@ function settingsHtml() {
       <label class="set"><span>${esc(t('volume'))}</span>
         <input type="range" data-set="volume" min="0" max="1" step="0.05" value="${esc(state.prefs.volume)}" />
       </label>
+    </div>
+    <div class="set">
+      <span>${esc(t('setPack'))}</span>
+      <p class="note" id="memory-note">${esc(t('packNote', { n: memory.size() }))}</p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="pack-export">${esc(t('packExport'))}</button>
+        <button type="button" class="btn ghost" id="pack-import">${esc(t('packImport'))}</button>
+        <button type="button" class="btn ghost" id="pack-download">${esc(t('packDownload'))}</button>
+      </div>
+      <input type="file" id="pack-file" accept="application/json,.json" hidden />
+      <p class="note" id="pack-status" role="status"></p>
+    </div>
+    <div class="set">
+      <span>${esc(t('helpersTitle'))}</span>
+      <div class="row">
+        <button type="button" class="btn ghost" id="demo-open">${esc(t('demoTitle'))}</button>
+        <button type="button" class="btn ghost" id="stuck-open">${esc(t('stuckTitle'))}</button>
+        <button type="button" class="btn ghost" id="recap-open">${esc(t('recapTitle'))}</button>
+        <button type="button" class="btn ghost" id="vocab-open">${esc(t('vocabTitle'))}</button>
+      </div>
+    </div>
+    <div class="set">
+      <span>${esc(t('setUsage'))}</span>
+      <p class="note" id="usage-note">${esc(t('usageNote', usage.summary()))}</p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="plans-open">${esc(t('plansTitle'))}</button>
+        <button type="button" class="btn ghost" id="events-open">${esc(t('eventsTitle'))}</button>
+      </div>
+    </div>
+    <div class="set">
+      <span>${esc(t('setKey'))}</span>
+      <input type="password" autocomplete="off" data-set="apiKey" value="${esc(state.prefs.apiKey)}" placeholder="${esc(t('setKeyPh'))}" />
+      <p class="note">${esc(t('keyNote'))}</p>
     </div>
     <div class="set">
       <span>${esc(t('setWorks'))}</span>
@@ -941,7 +1077,131 @@ function openSettings() {
             )
             .join('');
       });
+      // The voices installed on this device, offered per speaker slot.
+      if ('speechSynthesis' in window) {
+        const voices = speechSynthesis.getVoices();
+        for (const field of ['voiceA', 'voiceB']) {
+          const select = root.querySelector(`[data-set="${field}"]`);
+          if (!select || !voices.length) continue;
+          select.innerHTML =
+            `<option value="">${esc(t('voiceDefault'))}</option>` +
+            voices
+              .map(
+                (voice) =>
+                  `<option value="${esc(voice.voiceURI)}"${
+                    voice.voiceURI === state.prefs[field] ? ' selected' : ''
+                  }>${esc(voice.name)} (${esc(voice.lang)})</option>`
+              )
+              .join('');
+        }
+      }
+      const packStatus = root.querySelector('#pack-status');
+      const tellPack = (text) => {
+        if (packStatus) packStatus.textContent = text;
+      };
+      const gameTitle = GAMES.find((item) => item.id === state.prefs.game)?.title || '';
+      root.querySelector('#pack-export')?.addEventListener('click', () => {
+        const pack = memory.pack(gameTitle, state.setup.target || 'fa');
+        const url = URL.createObjectURL(new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `aigameria-pack-${(gameTitle || 'game').replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-${pack.target}.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        tellPack(t('packSaved'));
+      });
+      root.querySelector('#pack-import')?.addEventListener('click', () => {
+        root.querySelector('#pack-file')?.click();
+      });
+      root.querySelector('#pack-file')?.addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = '';
+        if (!file) return;
+        try {
+          const pack = JSON.parse(await file.text());
+          const done = memory.importPack(pack, { game: gameTitle, target: state.setup.target || 'fa' });
+          tellPack(done.ok ? t('packImported', { n: done.added }) : t('packImportFail'));
+          const note = root.querySelector('#memory-note');
+          if (note) note.textContent = t('packNote', { n: memory.size() });
+        } catch (error) {
+          tellPack(t('packImportFail'));
+        }
+      });
+      root.querySelector('#pack-download')?.addEventListener('click', async () => {
+        if (!gameTitle) {
+          tellPack(t('packNone'));
+          return;
+        }
+        try {
+          const answer = await fetch(
+            `/api/v1/gamesub/packs/${encodeURIComponent(gameTitle)}?target=${encodeURIComponent(
+              state.setup.target || 'fa'
+            )}`,
+            { headers: { accept: 'application/json' } }
+          );
+          if (!answer.ok) {
+            tellPack(t('packNone'));
+            return;
+          }
+          const pack = await answer.json();
+          const done = memory.importPack(pack.data || pack, { game: gameTitle, target: state.setup.target || 'fa' });
+          tellPack(done.ok ? t('packImported', { n: done.added }) : t('packNone'));
+        } catch (error) {
+          tellPack(t('packNone'));
+        }
+      });
+      const helper = (id, action) => {
+        root.querySelector(id)?.addEventListener('click', () => {
+          if (!live) {
+            tellPack(t('helpersNeedLive'));
+            return;
+          }
+          action(live);
+        });
+      };
+      helper('#demo-open', (handle) => handle.openDemo());
+      helper('#stuck-open', (handle) => handle.openStuck());
+      helper('#recap-open', (handle) => handle.openRecap());
+      helper('#vocab-open', (handle) => handle.openVocab());
+      helper('#events-open', (handle) => handle.openEvents());
+      root.querySelector('#plans-open')?.addEventListener('click', () => openPlans());
     }
+  });
+}
+
+/** The plans the AIGAMERIA backend publishes; an honest line when it publishes none. */
+async function openPlans() {
+  let plans = null;
+  try {
+    const answer = await fetch('/api/v1/gamesub/plans', { headers: { accept: 'application/json' } });
+    if (answer.ok) {
+      const body = await answer.json();
+      plans = body && Array.isArray(body.plans) ? body.plans : null;
+    }
+  } catch (error) {
+    plans = null;
+  }
+  const cards = plans
+    ? plans
+        .map(
+          (plan) => `<div class="set">
+            <span>${esc(plan.name || '')}</span>
+            <p class="note" id="plan-${esc(plan.id || plan.name || 'plan')}">${esc(plan.note || '')}</p>
+            <p class="line">${
+              plan.monthly != null ? `${esc(plan.currency || '$')}${esc(plan.monthly)} / ${esc(t('planMonth'))}` : ''
+            }${
+              plan.yearly != null ? ` · ${esc(plan.currency || '$')}${esc(plan.yearly)} / ${esc(t('planYear'))}` : ''
+            }</p>
+          </div>`
+        )
+        .join('')
+    : `<p class="note">${esc(t('plansNone'))}</p>`;
+  sheet.open({
+    title: t('plansTitle'),
+    html: `<div class="set">${cards}<p class="note">${esc(t('plansNote'))}</p>
+      <p class="note">${esc(t('usageNote', usage.summary()))}</p></div>`
   });
 }
 
@@ -979,13 +1239,20 @@ function backendError(status, body) {
 async function fetchTranslation(text) {
   const source = OCR_ISO[state.prefs.ocr] || 'en';
   const target = state.setup.target || 'fa';
+  const gameTitle = GAMES.find((item) => item.id === state.prefs.game)?.title || '';
+  // A line this device already translated answers at once, offline, for free.
+  const fromMemory = memory.get(text, { game: gameTitle, target });
+  if (fromMemory) {
+    usage.addMemoryHit();
+    return fromMemory;
+  }
+  const payload = { text, source, target, section: 'game_sub' };
+  if (gameTitle) payload.game = gameTitle;
+  const headers = { 'Content-Type': 'application/json', accept: 'application/json' };
+  if (state.prefs.apiKey) headers['x-aigameria-key'] = state.prefs.apiKey;
   let response;
   try {
-    response = await fetch(subtitleUrl('/translate'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ text, source, target, section: 'game_sub' })
-    });
+    response = await fetch(subtitleUrl('/translate'), { method: 'POST', headers, body: JSON.stringify(payload) });
   } catch (error) {
     throw new Error('service');
   }
@@ -993,7 +1260,28 @@ async function fetchTranslation(text) {
   if (!response.ok) throw backendError(response.status, body);
   const translated = String((body && body.text) || '').trim();
   if (!translated) throw new Error('service');
-  return { text: translated, engine: String(body.engine || 'aigameria') };
+  const engine = String(body.engine || 'aigameria');
+  memory.put(text, { game: gameTitle, target, text: translated, engine });
+  usage.addLine();
+  detectGame(text);
+  return { text: translated, engine };
+}
+
+let detectedGame = '';
+/** The picture named a game from the archive: point the translation at it. */
+function detectGame(text) {
+  const line = String(text || '').toLowerCase();
+  if (line.length < 4 || !GAMES.length) return;
+  const hit = GAMES.find((game) => {
+    const title = String(game.title || '').toLowerCase();
+    return title.length >= 4 && line.includes(title) && game.id !== state.prefs.game;
+  });
+  if (!hit || detectedGame === hit.id) return;
+  detectedGame = hit.id;
+  state.prefs.game = hit.id;
+  persist();
+  say(t('gameDetected', { game: hit.title }));
+  if (live) live.refresh();
 }
 
 /** Reads the interface words for a language the backend must translate. */
@@ -1020,16 +1308,20 @@ async function loadInterface(language) {
  * fallback when the backend cannot play here, and when neither exists the
  * screen says so instead of reading the line silently.
  */
-async function speakFromBackend(text) {
+async function speakFromBackend(text, slot = 'A') {
   const target = state.setup.target || 'fa';
+  const headers = { 'Content-Type': 'application/json' };
+  if (state.prefs.apiKey) headers['x-aigameria-key'] = state.prefs.apiKey;
+  const payload = {
+    text,
+    language: target,
+    game: GAMES.find((item) => item.id === state.prefs.game)?.title || ''
+  };
+  if (state.prefs.voiceGender !== 'auto') payload.gender = state.prefs.voiceGender;
   const response = await fetch(subtitleUrl('/say'), {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      text,
-      language: target,
-      game: GAMES.find((item) => item.id === state.prefs.game)?.title || ''
-    })
+    headers,
+    body: JSON.stringify(payload)
   });
   if (!response.ok) throw new Error('ttsFail');
   const type = response.headers.get('content-type') || '';
@@ -1049,17 +1341,37 @@ async function speakFromBackend(text) {
   return true;
 }
 
-async function speakTranslated(text) {
+/** The device voice for a language, honouring the chosen voice and speaker slot. */
+function pickDeviceVoice(target, slot = 'A') {
+  const voices = speechSynthesis.getVoices();
+  const chosen = [slot === 'B' ? state.prefs.voiceB : state.prefs.voiceA, state.prefs.voiceA, state.prefs.voiceB].filter(Boolean);
+  for (const uri of chosen) {
+    const found = voices.find((item) => item.voiceURI === uri);
+    if (found) return found;
+  }
+  const language = voices.filter((item) => item.lang && item.lang.toLowerCase().startsWith(target));
+  if (!language.length) return null;
+  const gender = state.prefs.voiceGender;
+  if (gender !== 'auto') {
+    const pattern =
+      gender === 'female' ? /female|woman|zira|samantha|sara|maryam|hoda/i : /male|man|david|daniel|alex|mark|reza/i;
+    const match = language.find((item) => pattern.test(item.name));
+    if (match) return match;
+  }
+  return slot === 'B' && language.length > 1 ? language[1] : language[0];
+}
+
+async function speakTranslated(text, slot = 'A') {
   if (!text) return;
   const target = state.setup.target || 'fa';
   try {
-    await speakFromBackend(text);
+    await speakFromBackend(text, slot);
     return;
   } catch (error) {
     /* the device's own voice, when the backend's voice cannot play here */
   }
   if (!('speechSynthesis' in window)) throw new Error('trNoSpeech');
-  const voice = speechSynthesis.getVoices().find((item) => item.lang && item.lang.toLowerCase().startsWith(target));
+  const voice = pickDeviceVoice(target, slot);
   if (!voice) throw new Error('trNoVoice');
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.voice = voice;
@@ -1199,6 +1511,19 @@ function bindEvents() {
     } else if (field === 'cameraDevice') {
       state.prefs.cameraDevice = String(event.target.value || '');
       persist();
+    } else if (field === 'mode') {
+      state.prefs.mode = pick(event.target.value, ['subtitle', 'screen'], PREF_DEFAULTS.mode);
+      persist();
+      if (live) live.refresh();
+    } else if (field === 'voiceGender') {
+      state.prefs.voiceGender = pick(event.target.value, ['auto', 'female', 'male'], PREF_DEFAULTS.voiceGender);
+      persist();
+    } else if (field === 'voiceA' || field === 'voiceB') {
+      state.prefs[field] = String(event.target.value || '');
+      persist();
+    } else if (field === 'apiKey') {
+      state.prefs.apiKey = String(event.target.value || '').slice(0, 200);
+      persist();
     }
   });
 
@@ -1259,6 +1584,16 @@ function bindEvents() {
       persist();
       body.querySelectorAll('[data-dim]').forEach((button) => {
         button.setAttribute('aria-pressed', String(button.dataset.dim === (state.prefs.dim ? 'on' : 'off')));
+      });
+      if (live) live.refresh();
+      return;
+    }
+    const choices = event.target.closest('[data-choices]');
+    if (choices) {
+      state.prefs.choices = choices.dataset.choices === 'on';
+      persist();
+      body.querySelectorAll('[data-choices]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.choices === (state.prefs.choices ? 'on' : 'off')));
       });
       if (live) live.refresh();
       return;

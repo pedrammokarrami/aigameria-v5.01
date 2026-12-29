@@ -168,8 +168,9 @@ jobs:
           # archive (/api/v1/games) for its game list: no public translation
           # site is called by the page and no game title is hard-coded in it.
           T=$TARGET
-          ssh_run "rm -rf $T/game-sub && mkdir -p $T/game-sub/src/subtitle"
+          ssh_run "rm -rf $T/game-sub && mkdir -p $T/game-sub/src/subtitle $T/game-sub/tv"
           send site/game-sub/index.html "$T/game-sub/index.html" "$T/game-sub"
+          send site/game-sub/tv/index.html "$T/game-sub/tv/index.html" "$T/game-sub/tv"
           send site/game-sub/styles.css "$T/game-sub/styles.css" "$T/game-sub"
           send site/game-sub/sw.js "$T/game-sub/sw.js" "$T/game-sub"
           send site/game-sub/manifest.webmanifest "$T/game-sub/manifest.webmanifest" "$T/game-sub"

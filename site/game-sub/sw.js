@@ -3,7 +3,7 @@
  * Only the page's own files are cached; translation and voice requests go to
  * the Aigameria backend and are never cached.
  */
-const CACHE = 'game-sub-shell-v1';
+const CACHE = 'game-sub-shell-v2';
 const SHELL = [
   './',
   './index.html',
@@ -27,7 +27,11 @@ const SHELL = [
   './src/subtitle/text.js',
   './src/subtitle/capabilities.js',
   './src/subtitle/capture.js',
-  './src/subtitle/ocr.js'
+  './src/subtitle/ocr.js',
+  './src/subtitle/memory.js',
+  './src/subtitle/events.js',
+  './src/subtitle/vocab.js',
+  './src/tv.js'
 ];
 
 self.addEventListener('install', (event) => {

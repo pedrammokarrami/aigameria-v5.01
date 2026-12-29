@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AIGAMERIA · Game Sub TV</title>
+    <meta name="theme-color" content="#040405" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <style>
+      /* The TV display: full screen, dark, and the subtitles are the whole show. */
+      :root {
+        --bone: #e9e6df;
+        --line: rgba(233, 230, 223, 0.16);
+        --sub-font: clamp(2.4rem, 4.4vw, 5rem);
+        --sub-color: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; background: #040405; color: var(--bone); }
+      body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px clamp(16px, 4vw, 56px);
+        font-family: var(--cond, 'Helvetica Neue', Arial, sans-serif);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        color: rgba(233, 230, 223, 0.55);
+      }
+      header .row { display: flex; align-items: center; gap: 10px; }
+      .pill {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+      }
+      .pill[data-state='on'] { color: #7cffb2; border-color: rgba(124, 255, 178, 0.45); }
+      .pill[data-state='retry'], .pill[data-state='off'] { color: #ffb86b; border-color: rgba(255, 184, 107, 0.45); }
+      button {
+        font: inherit;
+        color: inherit;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 16px;
+        cursor: pointer;
+      }
+      button.primary { background: #d9232d; border-color: #d9232d; color: #fff; }
+      button[aria-pressed='true'] { border-color: rgba(124, 255, 178, 0.6); color: #7cffb2; }
+      main { display: grid; align-content: center; justify-items: center; min-height: 0; padding: 0 clamp(18px, 5vw, 80px); }
+      #pair { display: grid; gap: 18px; justify-items: center; text-align: center; max-width: 44ch; }
+      #pair[hidden] { display: none; }
+      #code {
+        font: 700 clamp(1.8rem, 4vw, 2.6rem) / 1 'SF Mono', Menlo, monospace;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        width: 8.5em;
+        padding: 12px 18px;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        color: #fff;
+      }
+      #pair p { margin: 0; color: rgba(233, 230, 223, 0.6); font-size: 0.92rem; line-height: 1.6; }
+      #stage { justify-items: stretch; align-content: end; padding-bottom: clamp(24px, 6vh, 70px); }
+      #lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; justify-items: center; text-align: center; width: 100%; }
+      #lines li { width: 100%; display: grid; gap: 4px; }
+      #lines .src { font-size: 0.85em; color: rgba(233, 230, 223, 0.45); }
+      #lines .line {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: calc(var(--sub-font) * var(--factor, 1));
+        line-height: 1.35;
+        color: var(--sub-color);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      }
+      body[data-bg='solid'] #lines .line { background: rgba(0, 0, 0, 0.82); padding: 0.05em 0.4em; border-radius: 0.18em; }
+      body[data-bg='none'] #lines .src { display: none; }
+      #note { margin: 14px 0 0; text-align: center; color: rgba(233, 230, 223, 0.55); font-size: 0.9rem; }
+      #note[hidden] { display: none; }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px clamp(16px, 4vw, 56px) calc(env(safe-area-inset-bottom, 0px) + 16px);
+        border-top: 1px solid var(--line);
+      }
+      footer[hidden] { display: none; }
+      footer .group { display: flex; align-items: center; gap: 8px; }
+      footer span { font-size: 0.72rem; color: rgba(233, 230, 223, 0.5); text-transform: uppercase; letter-spacing: 0.12em; }
+    </style>
+  </head>
+  <body data-bg="dim">
+    <header>
+      <span>AIGAMERIA · GAME SUB TV</span>
+      <span class="row">
+        <span class="pill" id="status" data-state="off" aria-live="polite"></span>
+        <button type="button" id="full"></button>
+      </span>
+    </header>
+
+    <main id="pair" hidden>
+      <p id="pair-hint"></p>
+      <input id="code" inputmode="latin" autocomplete="off" autocapitalize="characters" maxlength="8" spellcheck="false" aria-label="Code" />
+      <button type="button" class="primary" id="connect"></button>
+      <p id="pair-note" role="status"></p>
+    </main>
+
+    <main id="stage" hidden>
+      <ol id="lines" aria-live="polite"></ol>
+      <p id="note" hidden></p>
+    </main>
+
+    <footer id="controls" hidden>
+      <div class="group"><span id="lbl-size"></span>
+        <button type="button" data-tv="smaller">−</button>
+        <button type="button" data-tv="bigger">+</button>
+      </div>
+      <div class="group"><span id="lbl-color"></span>
+        <button type="button" data-tv="color">●</button>
+      </div>
+      <div class="group"><span id="lbl-bg"></span>
+        <button type="button" data-tv="bg">◐</button>
+      </div>
+      <div class="group"><span id="lbl-lines"></span>
+        <button type="button" data-tv="lines">1</button>
+      </div>
+      <div class="group"><span id="lbl-speak"></span>
+        <button type="button" data-tv="speak" aria-pressed="false">—</button>
+      </div>
+    </footer>
+
+    <script type="module" src="../src/tv.js"></script>
+  </body>
+</html>
