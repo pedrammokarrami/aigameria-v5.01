@@ -603,6 +603,17 @@ function chooseIntent(id) {
     state.setup = applyChoice(state.setup, 'platform', 'thisdevice', env());
     persist();
   }
+  if (id === 'tv') {
+    const chosen = PLATFORMS.find((platform) => platform.id === state.setup.platform);
+    // A console or a TV box is the answer this path wants; anything else was
+    // this device, so the console is asked again rather than guessed.
+    if (!chosen || !['console', 'tv'].includes(chosen.family)) {
+      state.setup = normalizeSetup({ ...state.setup, platform: null, connection: null }, env());
+      persist();
+      go('platform');
+      return;
+    }
+  }
   const next = nextWanted();
   if (next === 'ready') {
     fillDefaults();
