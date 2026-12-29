@@ -81,7 +81,7 @@ async function openLive(page, setup, prefs) {
   const log = record(page);
   await stored(page, setup, prefs);
   await openPage(page, PAGE);
-  await expect(page.locator('.wordmark')).toHaveText('PETROSUB');
+  await expect(page.locator('.wordmark')).toHaveText('AIGAMERIA');
   await expect(page.locator('.menu-item')).toHaveCount(7);
   await page.locator('[data-action="start"]').click();
   await expect(page.locator('#live')).toBeVisible();
@@ -113,7 +113,7 @@ test.describe('the Game Sub page, live', () => {
   }, testInfo) => {
     const problems = watch(page);
     await openPage(page, PAGE);
-    await expect(page.locator('.wordmark')).toHaveText('PETROSUB');
+    await expect(page.locator('.wordmark')).toHaveText('AIGAMERIA');
     const items = page.locator('.menu-item');
     await expect(items).toHaveCount(7);
     for (const [index, label] of [
@@ -364,7 +364,7 @@ test.describe('the Game Sub page, live', () => {
     assertClean(problems);
   });
 
-  test('EXIT leaves PETROSUB and returns to Aigameria', async ({ page }) => {
+  test('EXIT leaves Game Sub and returns to Aigameria', async ({ page }) => {
     await openPage(page, PAGE);
     await page.locator('[data-action="exit"]').click();
     await expect.poll(() => new URL(page.url()).pathname, { timeout: 20_000 }).toBe('/');
@@ -433,7 +433,7 @@ test.describe('the Game Sub page, live', () => {
     await room.click();
     await expect.poll(() => new URL(page.url()).pathname, { timeout: 20_000 }).toBe('/game-sub/');
     await expect(page.locator('.menu-item')).toHaveCount(7);
-    await expect(page.locator('.wordmark')).toHaveText('PETROSUB');
+    await expect(page.locator('.wordmark')).toHaveText('AIGAMERIA');
     assertClean(problems);
   });
 

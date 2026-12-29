@@ -441,7 +441,7 @@ function menuButton(item) {
 function menuHtml() {
   const first = MENU[0];
   return `<div class="menu-screen">
-      <nav class="menu" id="menu" role="menu" aria-label="PETROSUB">
+      <nav class="menu" id="menu" role="menu" aria-label="AIGAMERIA Game Sub">
         ${MENU.map((item, index) => menuButton(item).replace('class="menu-item"', index === 0 ? 'class="menu-item is-selected" aria-current="true"' : 'class="menu-item"')).join('\n        ')}
       </nav>
       <p class="menu-note" id="menu-note" aria-live="polite">${esc(t(first.note))}</p>
@@ -1264,7 +1264,7 @@ function init() {
   // The game list is the server's own archive: it is read now, and the list
   // says it is being read until the answer arrives.
   loadGameList();
-  // PETROSUB opens on the Max Payne 1 style main menu.
+  // Game Sub opens on the Max Payne 1 style main menu.
   paint();
 }
 

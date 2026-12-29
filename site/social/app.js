@@ -2934,10 +2934,10 @@
       }
       if (state.me) {
         var meId = String(state.me.user_id || '');
-        // The player who made the club is already in it: the join button is
-        // only for everybody else.
+        // The player who made the club is already in it while the club has
+        // members: an empty club waits for the next player to take it on.
         var owns = !!meId && String(club.owner_id || (club.owner && club.owner.user_id) || '') === meId;
-        var joined = owns || state.clubs.some(function (one) {
+        var joined = (owns && Number(club.member_count) !== 0) || state.clubs.some(function (one) {
           return String(one.club_id) === String(club.club_id) && one.joined;
         });
         var act = el('button', joined ? 'btn' : 'btn primary');
