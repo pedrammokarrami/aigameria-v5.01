@@ -128,6 +128,7 @@ function connect(target) {
       items.push(payload);
       while (items.length > 3) items.shift();
       paintLines();
+      status('on', t('subRelayOn'));
       speakLine(payload);
     },
     onStatus: (state) => {

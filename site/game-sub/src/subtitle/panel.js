@@ -484,7 +484,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
       publish(result.added);
       if (!ui.paused) move({ type: 'frame' });
       const failed = result.added.find((item) => item.status === 'error');
-      if (failed) paintNotice(t('subLineFail'), true);
+      if (failed) paintNotice(t(failed.error === 'quota' ? 'trQuotaHint' : 'subLineFail'), true);
       speakLast(result.added);
     } else if (result.status === 'seen') {
       paintNotice(t('subSame'));
@@ -933,6 +933,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
               ),
               true
             );
+            if (error.message === 'quota') paintNotice(t('trQuotaHint'), true);
           } finally {
             run.disabled = false;
           }
