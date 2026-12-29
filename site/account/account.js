@@ -1795,6 +1795,52 @@
       });
     };
 
+    // ---- The profile's own words: the name shown to players, and a short
+    // line about the player. The API keeps them; the card reads them back. ----
+    var about = heading('Profile');
+    var edit = opening('Edit profile', 'The name other players see, and a short line about you');
+    var editName = field('Display name', 'text', 'nickname');
+    editName.input.maxLength = 64;
+    editName.input.value = String((user && user.display_name) || '');
+    var editBio = field('About you', 'text', 'off');
+    editBio.input.maxLength = 140;
+    editBio.input.placeholder = 'One line about the games you play';
+    editBio.input.value = String((user && user.bio) || '');
+    var editSave = el('button', 'ps-btn', 'Save profile');
+    var editMsg = note('');
+    about.appendChild(edit.row);
+    about.appendChild(edit.panel);
+    edit.panel.appendChild(editName.wrap);
+    edit.panel.appendChild(editBio.wrap);
+    edit.panel.appendChild(editSave);
+    edit.panel.appendChild(editMsg);
+    editSave.onclick = function () {
+      var shown = String(editName.input.value || '').trim();
+      var line = String(editBio.input.value || '').trim();
+      if (shown.length < 2) return say(editMsg, 'Enter the name to show, at least two characters.', 'ps-bad');
+      editSave.disabled = true;
+      say(editMsg, 'Saving…', '');
+      fetch(API + encodeURIComponent(String((user && user.user_id) || '')) + '/profile', {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json', accept: 'application/json', authorization: 'Bearer ' + token },
+        body: JSON.stringify({ display_name: shown.slice(0, 64), bio: line.slice(0, 140) })
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+        .then(function (res) {
+          editSave.disabled = false;
+          if (!res.ok) { say(editMsg, failureText(res, 'The profile was not saved.'), 'ps-bad'); return; }
+          var fresh = (res.body && res.body.data && res.body.data.profile) || {};
+          if (fresh.display_name) user.display_name = String(fresh.display_name);
+          if (fresh.bio !== undefined) user.bio = String(fresh.bio || '');
+          save({ token: token, profile: user });
+          paint();
+          chip();
+          tick();
+          say(editMsg, 'Your profile is saved.', 'ps-ok');
+        })
+        .catch(function () { editSave.disabled = false; say(editMsg, 'No connection to the server.', 'ps-bad'); });
+    };
+
     // ---- The password: the only way in, changed here with the token. ----
     var safety = heading('Password');
 
