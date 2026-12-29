@@ -417,12 +417,24 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
   /**
    * The network relay is opened only when the player chose a second screen or a
    * TV: the same-browser channel stays the fast path for a window on this device.
+   * The link takes a moment to open, so lines made before it is up wait here and
+   * go the moment it is: the first line of a session is not lost.
    */
+  let waiting = [];
+
   function ensureRelay() {
     if (ui.relay || ui.erased) return ui.relay;
     const choice = settings().subtitle;
     if (choice !== 'tv' && choice !== 'relay') return null;
-    ui.relay = relayClient(ui.code, { onLine: () => {}, onStatus: () => {} });
+    ui.relay = relayClient(ui.code, {
+      onLine: () => {},
+      onStatus: (state) => {
+        if (state !== 'on' || !waiting.length) return;
+        const held = waiting;
+        waiting = [];
+        for (const message of held) ui.relay.send(message);
+      }
+    });
     return ui.relay;
   }
 
@@ -446,7 +458,10 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
           /* the channel was closed */
         }
       }
-      if (relay) relay.send(message);
+      if (relay && !relay.send(message)) {
+        waiting.push(message);
+        if (waiting.length > 8) waiting.shift();
+      }
     }
   }
 
@@ -784,6 +799,9 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
   }
 
   function openDisplay() {
+    // Start the relay link now, so the first line sent after the code is read
+    // already has somewhere to go.
+    ensureRelay();
     const env = {
       displayMedia: displaySupport().ok,
       camera: cameraSupport().ok,
@@ -1343,6 +1361,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
       ui.relay.close();
       ui.relay = null;
     }
+    waiting = [];
     clearPicture();
     paintOverlay([]);
     el.live.dataset.idle = 'false';

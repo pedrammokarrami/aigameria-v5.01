@@ -860,6 +860,32 @@ test.describe('the Game Sub page, live', () => {
     assertClean(problems);
   });
 
+  test('the TV page gets the very first line of a session over the relay', async ({
+    page,
+    context,
+  }) => {
+    const { problems } = await openLive(page, { subtitle: 'relay' });
+    await page.locator('#live-display').click();
+    await expect(page.locator('#sheet-code')).not.toBeEmpty();
+    const code = (await page.locator('#sheet-code').innerText()).trim();
+
+    // The TV opens the page it is meant to open: the same address, in its own
+    // browser, with no channel shared with the phone.
+    const tv = await context.newPage();
+    const tvProblems = watch(tv);
+    await openPage(tv, `/game-sub/tv/?code=${encodeURIComponent(code)}`);
+    await expect(tv.locator('#status')).toHaveAttribute('data-state', 'on', { timeout: 20_000 });
+    await page.keyboard.press('Escape');
+
+    // The first line is the one that was lost before: the link was still opening.
+    const body = await typeLine(page, 'Reload before the wave hits.').then((answer) => answer.body);
+    await expect(tv.locator('#lines .line').first()).toHaveText(body.text, { timeout: 20_000 });
+    await expect(tv.locator('#lines .src').first()).toHaveText('Reload before the wave hits.');
+    await tv.close();
+    assertClean(problems);
+    assertClean(tvProblems);
+  });
+
   test('the Share screen button is the browser\'s own screen and stops cleanly', async ({
     page,
   }) => {
