@@ -17,6 +17,13 @@ DEFAULT_MODEL = "small"
 # coming instead of being left at an empty message box.
 HEAR_TIMEOUT_S = 25.0
 
+# What each model needs in the machine's memory, in megabytes (int8 on the
+# CPU), and the size to hear with when the one asked for does not fit. A model
+# that is loaded on a server with no room left takes the whole machine down
+# with it, so the memory is read before one is loaded.
+MODEL_MB = {"tiny": 260, "base": 400, "small": 800, "medium": 2200, "turbo": 2000}
+SMALLER = {"turbo": "small", "medium": "small", "small": "base", "base": "tiny"}
+
 # What "no language named" is called on the wire: the browser asks for `auto`
 # and Whisper picks the language from the speech itself, so one button answers
 # every language without a setting.
@@ -48,6 +55,35 @@ def _size(model_size: Optional[str] = None) -> str:
     return model_size or os.getenv("AIGAMERIA_STT_MODEL") or DEFAULT_MODEL
 
 
+def _available_mb() -> int:
+    """The memory the machine can still hand out, in megabytes, or 0 unknown."""
+    try:
+        with open("/proc/meminfo", "r", encoding="utf-8") as handle:
+            for line in handle:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1]) // 1024
+    except Exception:  # noqa: BLE001
+        return 0
+    return 0
+
+
+def _fits(size: str) -> bool:
+    available = _available_mb()
+    if not available:
+        return True  # not Linux, or no reading: the size asked for is used
+    return available >= MODEL_MB.get(size, 600)
+
+
+def _fitted(size: str) -> str:
+    """The size this machine has room for: the one asked for, or the next smaller."""
+    if size in _models:
+        return size
+    current = size
+    while current in SMALLER and not _fits(current):
+        current = SMALLER[current]
+    return current
+
+
 async def warm(model_size: Optional[str] = None) -> bool:
     """Load the hearing model before the first recording asks for it.
 
@@ -57,7 +93,11 @@ async def warm(model_size: Optional[str] = None) -> bool:
     left for the first recording to report.
     """
     try:
-        await asyncio.to_thread(_load, _size(model_size))
+        size = _fitted(_size(model_size))
+        if not _fits(size):
+            log.info("the hearing model waits: %s MB of memory free", _available_mb())
+            return False
+        await asyncio.to_thread(_load, size)
         return True
     except Exception as error:  # noqa: BLE001
         log.warning("the hearing model could not be loaded ahead of time: %s", error)
@@ -105,7 +145,15 @@ async def hear(
     """The words of a recording, in the language that was said."""
     if not audio:
         return {"ok": False, "text": "", "language": language or "", "reason": "nothing was sent"}
-    size = _size(model_size)
+    asked = _size(model_size)
+    size = _fitted(asked)
+    if size != asked:
+        log.warning(
+            "the hearing model %s does not fit in %s MB of free memory; hearing with %s",
+            asked,
+            _available_mb(),
+            size,
+        )
     # One budget covers the load and the reading together, so a slow model and
     # a long recording can never add up to a page left waiting.
     deadline = asyncio.get_running_loop().time() + max(1.0, float(timeout))

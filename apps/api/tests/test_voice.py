@@ -110,6 +110,17 @@ def test_nothing_to_say_asks_for_no_voice() -> None:
     assert answer["reason"]
 
 
+def test_a_model_that_does_not_fit_steps_down_to_one_that_does(monkeypatch) -> None:
+    import app.hear as hear_module
+
+    monkeypatch.setattr(hear_module, "_available_mb", lambda: 4000)
+    assert hear_module._fitted("small") == "small"
+    monkeypatch.setattr(hear_module, "_available_mb", lambda: 500)
+    assert hear_module._fitted("small") == "base"
+    monkeypatch.setattr(hear_module, "_available_mb", lambda: 300)
+    assert hear_module._fitted("small") == "tiny"
+
+
 def test_a_hearing_that_runs_out_of_time_is_told_rather_than_left_waiting(monkeypatch) -> None:
     import asyncio
     import time

@@ -212,6 +212,23 @@ jobs:
           # and Console TV keep finding it.
           ssh_run "film=/opt/aigameria/Aigameria-v5.01/console-boot/source/Consol-start.mp4; if [ -f \"\$film\" ]; then mkdir -p $TARGET/ai/console-boot/source && cp -f \"\$film\" $TARGET/ai/console-boot/source/Consol-start.mp4 && ls -l $TARGET/ai/console-boot/source/Consol-start.mp4; else echo 'the source intro film is not on the server'; fi"
 
+      - name: Room to build, so a build never takes the whole machine
+        run: |
+          set -euo pipefail
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=25 -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          # Building the coach's image lays the hearing model into it, and a
+          # server with no swap spends its memory on that and stops answering
+          # every other page — the site goes down with the build. A swapfile of
+          # 2 GB is made once and kept; a server that already swaps is left as
+          # it is.
+          ssh_run 'if swapon --show | grep -q .; then echo "swap is already there"; swapon --show; else
+                     (fallocate -l 2G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none) &&
+                     chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile &&
+                     (grep -q "^/swapfile " /etc/fstab || echo "/swapfile none swap sw 0 0" >> /etc/fstab) &&
+                     swapon --show; fi' || echo 'no swapfile could be made; the build runs without one'
+
       - name: The coach, from its own Compose project
         run: |
           set -euo pipefail
