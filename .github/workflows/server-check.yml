@@ -3,6 +3,10 @@ name: server check
 # Why aigameria.com is not answering: the machine's own state — load, memory,
 # disk, nginx, the containers and the coach's build log — read over the same
 # SSH the publish job uses. Nothing on the server is changed here.
+#
+# The machine took the first check's connections and never finished the SSH
+# banner, so the whole state is read in one connection with a long wait: a
+# machine busy with a build answers slowly, not never.
 
 on:
   push:
@@ -33,30 +37,25 @@ jobs:
       - name: The live site from outside
         run: |
           for url in https://aigameria.com/ https://aigameria.com/aigameria-ai/health; do
-            curl -sS -m 20 -o /dev/null -w "$url status=%{http_code} time=%{time_total}s\n" "$url" || echo "$url did not answer"
+            curl -sS -m 45 -o /dev/null -w "$url status=%{http_code} time=%{time_total}s\n" "$url" || echo "$url did not answer"
           done
 
-      - name: The machine
+      - name: The machine, in one connection
         run: |
-          ssh_run() {
-            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-              -o ConnectTimeout=20 -o ServerAliveInterval=10 -o ServerAliveCountMax=3 \
-              -p "$PORT" "$SSH_USER@$HOST" "$@"
-          }
-          ssh_run 'echo "--- uptime"; uptime; uptime -s; echo "--- memory"; free -m; echo "--- disk"; df -h / /var/lib/docker 2>/dev/null; echo "--- load"; cat /proc/loadavg; nproc' || echo 'ssh did not answer'
-          ssh_run 'echo "--- out of memory"; dmesg -T | grep -iE "out of memory|killed process|oom" | tail -10' || true
-          ssh_run 'echo "--- nginx"; systemctl is-active nginx; systemctl status nginx --no-pager | head -12' || true
-          ssh_run 'echo "--- ports"; ss -lntp | grep -E ":(80|443|8095|16379) " | head -10' || true
-          ssh_run 'echo "--- containers"; docker ps -a --format "{{.Names}} | {{.Status}} | {{.Image}}" | head -12' || true
-          ssh_run 'echo "--- docker space"; docker system df' || true
-
-      - name: The coach build
-        run: |
-          ssh_run() {
-            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-              -o ConnectTimeout=20 -o ServerAliveInterval=10 -o ServerAliveCountMax=3 \
-              -p "$PORT" "$SSH_USER@$HOST" "$@"
-          }
-          ssh_run 'echo "--- busiest processes"; ps -eo pid,etime,pcpu,pmem,comm,args --sort=-pcpu | head -12' || true
-          ssh_run 'echo "--- build log"; tail -n 40 /tmp/aigameria-adk-build.log 2>/dev/null || echo "no build log"' || true
-          ssh_run 'echo "--- coach health on the machine"; curl -s -m 8 http://127.0.0.1:8095/health | head -c 400' || true
+          sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+            -o ConnectTimeout=180 -o ServerAliveInterval=15 -o ServerAliveCountMax=8 \
+            -p "$PORT" "$SSH_USER@$HOST" '
+              echo "--- uptime"; uptime; uptime -s
+              echo "--- memory"; free -m
+              echo "--- swap"; swapon --show || true
+              echo "--- load"; cat /proc/loadavg; nproc
+              echo "--- disk"; df -h / /var/lib/docker 2>/dev/null
+              echo "--- out of memory"; dmesg -T | grep -iE "out of memory|killed process|oom" | tail -10
+              echo "--- nginx"; systemctl is-active nginx; systemctl status nginx --no-pager | head -12
+              echo "--- ports"; ss -lntp | grep -E ":(80|443|8095|16379) " | head -10
+              echo "--- containers"; timeout 20 docker ps -a --format "{{.Names}} | {{.Status}} | {{.Image}}" | head -12
+              echo "--- docker space"; timeout 20 docker system df
+              echo "--- busiest"; ps -eo pid,etime,pcpu,pmem,comm,args --sort=-pcpu | head -12
+              echo "--- coach build"; cat /tmp/aigameria-adk-build.pid 2>/dev/null; tail -n 30 /tmp/aigameria-adk-build.log 2>/dev/null || echo "no build log"
+              echo "--- coach health"; curl -s -m 8 http://127.0.0.1:8095/health | head -c 400
+            ' || echo 'ssh did not answer'
