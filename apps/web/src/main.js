@@ -5,7 +5,8 @@ import { MediaFrame } from './ai/media-frame.js';
 import { AIAnimationState, AIState } from './ai/animation-state.js';
 import { PerformanceManager } from './ai/performance.js';
 import { ChatClient } from './chat/aigameria-adapter.js';
-import { connectBackend } from './chat/aigameria-backend.js';
+import { connectBackend, backendBase } from './chat/aigameria-backend.js';
+import { prepareAttachment } from './chat/media.js';
 import { transcribeVoice } from './chat/voice.js';
 import { speakPlan } from './chat/speech.js';
 import { MediaHud } from './ui/media-hud.js';
@@ -89,9 +90,9 @@ let hud = null;
 let logoCycle = null;
 
 let mic = null;
+let voice = null;
+let startingVoice = false;
 let recognition = null;
-let recorder = null;
-let recording = null;
 let hudFrame = 0;
 let uiFrame = 0;
 let notifyTimer = 0;
@@ -400,6 +401,7 @@ function buildCoachIntro(item) {
 function buildCoachPlan(item) {
   const turn = el('div', 'turn assistant coach-card');
   const card = el('div', 'coach-card-body');
+  card.setAttribute('dir', directionOf(item.language));
   const s = item.structured || {};
   const head = el('div', 'coach-card-head');
   head.appendChild(el('span', 'coach-card-kicker', 'AI Game Coaching Academy'));
@@ -504,6 +506,16 @@ function buildCoachPlan(item) {
   return turn;
 }
 
+const RTL_LANGUAGES = new Set(['fa', 'ar', 'he', 'ur', 'ps', 'sd', 'ug', 'yi', 'dv', 'ckb']);
+
+// A bubble's reading direction: the language of the answer when the page knows
+// it, and otherwise the direction of its own first letter.
+function directionOf(lang) {
+  const code = String(lang || '').trim().toLowerCase().slice(0, 2);
+  if (!code) return 'auto';
+  return RTL_LANGUAGES.has(code) ? 'rtl' : 'ltr';
+}
+
 function buildTurn(item) {
   if (item.kind === 'coach-intro') return buildCoachIntro(item);
   if (item.kind === 'coach-plan') return buildCoachPlan(item);
@@ -513,11 +525,71 @@ function buildTurn(item) {
 
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
-  // An answer carries the marks a model writes; what the reader wrote is text.
-  if (item.role === 'assistant') bubble.innerHTML = markdownHtml(item.text);
-  else bubble.textContent = item.text;
+  // A Persian answer reads right to left, its lists and quotes included.
+  bubble.setAttribute('dir', item.role === 'user' ? 'auto' : directionOf(item.lang));
+  if (item.role === 'assistant') {
+    bubble.innerHTML = markdownHtml(item.text);
+  } else {
+    // The pictures of a message sit inside its own bubble, the way a chat
+    // shows them, instead of a file name typed under the words.
+    const shots = buildBubbleMedia(item.media);
+    if (shots) bubble.appendChild(shots);
+    if (item.text) {
+      const words = document.createElement('div');
+      words.className = 'bubble-text';
+      words.textContent = item.text;
+      bubble.appendChild(words);
+    } else if (shots) {
+      bubble.classList.add('is-media-only');
+    }
+  }
   turn.appendChild(bubble);
   return turn;
+}
+
+// The photos and clips of a sent message: a thumbnail each, opening the large
+// viewer when tapped.
+function buildBubbleMedia(media) {
+  const list = Array.isArray(media)
+    ? media.filter((one) => one && one.url && (one.kind === 'image' || one.kind === 'video'))
+    : [];
+  if (!list.length) return null;
+  const row = document.createElement('div');
+  row.className = 'bubble-shots';
+  row.dataset.count = String(Math.min(list.length, 4));
+  for (const one of list) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bubble-shot';
+    button.setAttribute(
+      'aria-label',
+      one.kind === 'video' ? `Open the video ${one.name || ''}`.trim() : 'Open the photo',
+    );
+    if (one.kind === 'video') {
+      const video = document.createElement('video');
+      video.src = one.url;
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.setAttribute('playsinline', '');
+      button.appendChild(video);
+      const tag = document.createElement('span');
+      tag.className = 'bubble-shot-tag';
+      tag.textContent = 'Video';
+      button.appendChild(tag);
+    } else {
+      const img = document.createElement('img');
+      img.src = one.url;
+      img.alt = one.name || 'Photo';
+      img.loading = 'lazy';
+      button.appendChild(img);
+    }
+    button.addEventListener('click', () =>
+      openLightbox({ kind: one.kind, url: one.url, title: one.name }),
+    );
+    row.appendChild(button);
+  }
+  return row;
 }
 
 function renderThread() {
@@ -530,9 +602,9 @@ function renderThread() {
 
 // A turn is added at the end of its room's conversation, which stays where the
 // reader left it: the newest one is kept in reach unless they scrolled up.
-function addTurnFor(room, role, text, { note = false } = {}) {
+function addTurnFor(room, role, text, { note = false, media = [], lang = '' } = {}) {
   hideWritingFor(room);
-  const item = { role, text, note };
+  const item = { role, text, note, media, lang };
   conversations[room].push(item);
   if (room !== lens.current) return null;
   const turn = buildTurn(item);
@@ -615,24 +687,30 @@ chat.on('response', async (response) => {
   const namedGame = response.structured?.game || (room === 'coach' ? lens.game : '');
   if (namedGame) window.AigameriaLogo?.showGame?.(namedGame);
   if (response.media) {
-    if (response.text) addTurnFor(room, 'assistant', response.text);
+    if (response.text) addTurnFor(room, 'assistant', response.text, { lang: response.language });
     captionEl.textContent = '';
     captionEl.classList.remove('is-note');
     if (morph) await morph.presentMedia(response.media);
     else openLightbox(response.media);
     return;
   }
+  // A file that did not reach the coach is said out loud, once, beside the
+  // answer: the player has to know what was not looked at.
+  const report = response.mediaReport;
+  if (report && Number(report.failed) > 0 && Array.isArray(report.errors) && report.errors.length) {
+    addTurnFor(room, 'assistant', String(report.errors[0]), { note: true });
+  }
   if (room === 'coach') {
     addCoachAnswer(response, room);
     if (room === lens.current) state.set(AIState.TEXT_RESPONSE);
     return;
   }
-  if (response.text) {
-    addTurnFor(room, 'assistant', response.text);
-    if (room === lens.current) state.set(AIState.TEXT_RESPONSE);
-  } else {
+  if (!response.text) {
     settleIdle();
+    return;
   }
+  addTurnFor(room, 'assistant', response.text, { lang: response.language });
+  if (room === lens.current) state.set(AIState.TEXT_RESPONSE);
 });
 chat.on('error', (message) => {
   const room = requestLens || lens.current;
@@ -645,6 +723,8 @@ chat.on('error', (message) => {
   } else {
     addTurnFor(room, 'assistant', message, { note: true });
   }
+  // The message is put back so the next try is one tap, not a retype.
+  restoreFailedMessage(room);
 });
 
 function settleIdle() {
@@ -669,33 +749,99 @@ function updateSend() {
   sendBtn.disabled = !textEl.value.trim() && attachments.length === 0;
 }
 
-function sendMessage() {
+async function sendMessage() {
+  // A voice message still being heard is finished first, so its last words are
+  // sent with the rest instead of landing in an empty box afterwards.
+  if (voice) {
+    const session = voice;
+    stopVoice();
+    await session.done;
+  }
+  if (recognition) stopListening();
   const text = textEl.value.trim();
   if (!text && !attachments.length) return;
-  // The words that were heard are sent, not written into the box again.
-  if (recognition) stopListening();
   // The next voice note is heard in the language this one was written in.
   rememberSpeechLanguage();
-
-  // An image or a film is shown by the core itself, so it becomes the media.
-  const media = attachments.find((a) => a.kind === 'image' || a.kind === 'video');
-  if (media && morph && morph.mode === 'core') morph.presentMedia(media);
+  // A file still being read is waited for, so the message carries the picture
+  // itself and not only its name.
+  const reading = attachments.filter((item) => item.state === 'reading' && item.done);
+  if (reading.length) await Promise.all(reading.map((item) => item.done));
 
   const room = lens.current;
-  const sent = attachments;
-  const said = [text, ...sent.map((item) => item.name)].filter(Boolean).join('\n');
+  const sent = attachments.slice();
+  // The screens stay in the conversation, inside the bubble that sent them.
+  // The core is no longer turned into a viewer on send: that is what pushed the
+  // chat down and left the picture floating above it.
+  const pictures = sent
+    .filter((item) => item.kind === 'image' || item.kind === 'video')
+    .map((item) => ({ kind: item.kind, url: item.url, name: item.name }));
+  const said = [
+    text,
+    ...sent.filter((item) => item.kind !== 'image' && item.kind !== 'video').map((item) => item.name),
+  ]
+    .filter(Boolean)
+    .join('\n');
+  lastSent = { room, text, files: sent.map((item) => item.file).filter(Boolean) };
   textEl.value = '';
   textEl.style.height = '';
   heardBySpeech = false;
   updateSend();
-  addTurnFor(room, 'user', said);
-  clearAttachments();
+  addTurnFor(room, 'user', said, { media: pictures });
+  // The bubble keeps the preview URL, so it is not revoked with the composer.
+  clearAttachments({ keepUrls: pictures.length > 0 });
   requestLens = room;
-  // The coach room tells the backend which game it is coaching; the answer
-  // comes in the language the question was written in. Ask sends only the
-  // question, as before.
-  const context = room === 'coach' ? { game: lens.game || undefined } : null;
-  chat.send({ text, attachments: sent, context });
+  // The coach room tells the backend which game it is coaching and the language
+  // it answers in; the answer comes in the language the question was written
+  // in. Ask sends only the question, as before.
+  const context = room === 'coach'
+    ? { game: lens.game || undefined, language: window.AIGAMERIA_SPEECH_LANG || undefined }
+    : null;
+  chat.send({ text, attachments: sent, context, history: historyFor(room) });
+}
+
+// The message that is in flight, so a request that never came back can be sent
+// again with one tap instead of being retyped (and its photo re-picked).
+let lastSent = null;
+
+// When a request failed before any answer arrived, the words go back into the
+// box and the files back into the composer. Nothing is lost to a dropped line.
+function restoreFailedMessage(room) {
+  if (!lastSent || lastSent.room !== room) return;
+  const { text, files } = lastSent;
+  lastSent = null;
+  if (!textEl.value.trim() && text) {
+    textEl.value = text;
+    textEl.style.height = 'auto';
+    textEl.style.height = `${Math.min(132, textEl.scrollHeight)}px`;
+  }
+  for (const file of files) {
+    if (!attachments.some((item) => item.file === file)) addAttachment(file);
+  }
+  updateSend();
+}
+
+// The earlier turns of this room, trimmed, so a follow-up ("بعدش؟", "نشد")
+// continues the same conversation instead of starting from nothing.
+function historyFor(room) {
+  const list = conversations[room] || [];
+  const turns = [];
+  let asked = '';
+  for (const item of list) {
+    if (item.role === 'user') {
+      asked = String(item.text || '').trim();
+      continue;
+    }
+    if (item.role !== 'assistant' || !asked) continue;
+    const answered = String(item.text || '').trim();
+    if (!answered) continue;
+    turns.push({
+      question: asked.slice(0, 800),
+      answer: answered.slice(0, 1200),
+      game: item.structured?.game || undefined,
+    });
+    asked = '';
+  }
+  return turns.slice(-4);
 }
 
 sendBtn.addEventListener('click', sendMessage);
@@ -722,23 +868,66 @@ fileEl.addEventListener('change', () => {
   fileEl.value = '';
 });
 
+// A picked file is not yet a picture the coach can see: it is prepared here
+// first, and its chip says what happened. A file that could not be read keeps
+// its place and its reason, and goes to the coach as failed instead of quietly
+// vanishing from the message.
 function addAttachment(file) {
-  const kind = file.type.startsWith('image/')
-    ? 'image'
-    : file.type.startsWith('video/')
-      ? 'video'
-      : file.type.startsWith('audio/')
-        ? 'audio'
-        : 'file';
-  attachments.push({ kind, name: file.name, url: URL.createObjectURL(file), file });
+  const item = {
+    kind: file.type.startsWith('video/') ? 'video' : file.type.startsWith('image/') ? 'image' : 'file',
+    name: file.name || 'file',
+    url: URL.createObjectURL(file),
+    file,
+    state: 'reading',
+    progress: 0,
+    note: '',
+    error: '',
+    outgoing: [],
+  };
+  attachments.push(item);
+  renderAttachments();
+  prepare(item);
+}
+
+function prepare(item) {
+  item.state = 'reading';
+  item.progress = 0;
+  item.error = '';
+  item.outgoing = [];
+  item.done = prepareAttachment(item.file, {
+    onProgress: (value) => {
+      const next = Math.max(0, Math.min(1, Number(value) || 0));
+      if (next - item.progress < 0.08 && next < 1) return;
+      item.progress = next;
+      renderAttachments();
+    },
+  }).then((ready) => {
+    item.kind = ready.kind === 'video' ? 'video' : ready.kind === 'image' ? 'image' : item.kind;
+    item.state = ready.state === 'ready' ? 'ready' : 'failed';
+    item.outgoing = Array.isArray(ready.outgoing) ? ready.outgoing : [];
+    item.note = ready.note || '';
+    item.error = ready.error || '';
+    item.frames = ready.frames || 0;
+    item.duration = ready.duration || 0;
+    item.progress = 1;
+    renderAttachments();
+    return item;
+  });
+  return item.done;
+}
+
+function clearAttachments({ keepUrls = false } = {}) {
+  for (const item of attachments) {
+    if (!keepUrls && item.file && item.url) URL.revokeObjectURL(item.url);
+  }
+  attachments = [];
   renderAttachments();
 }
 
-function clearAttachments() {
-  for (const item of attachments) {
-    if (item.file) URL.revokeObjectURL(item.url);
-  }
-  attachments = [];
+function removeAttachment(index) {
+  const item = attachments[index];
+  if (item?.file && item.url) URL.revokeObjectURL(item.url);
+  attachments.splice(index, 1);
   renderAttachments();
 }
 
@@ -749,6 +938,7 @@ function renderAttachments() {
     const chip = document.createElement('div');
     chip.className = 'chip';
     chip.dataset.kind = item.kind;
+    chip.dataset.state = item.state;
     if (item.kind === 'image') {
       const img = document.createElement('img');
       img.src = item.url;
@@ -764,16 +954,34 @@ function renderAttachments() {
     name.className = 'chip-name';
     name.textContent = item.name;
     chip.appendChild(name);
+    const state = document.createElement('span');
+    state.className = 'chip-state';
+    if (item.state === 'reading') {
+      state.textContent = item.kind === 'video'
+        ? `Reading ${Math.max(1, Math.round(item.progress * 100))}%`
+        : 'Reading…';
+    } else if (item.state === 'failed') {
+      state.textContent = 'Not read';
+    } else if (item.note) {
+      state.textContent = item.note;
+    }
+    if (state.textContent) chip.appendChild(state);
+    if (item.state === 'failed' && item.error) {
+      chip.title = item.error;
+      const again = document.createElement('button');
+      again.type = 'button';
+      again.className = 'chip-x';
+      again.setAttribute('aria-label', `Try ${item.name} again`);
+      again.textContent = '↻';
+      again.addEventListener('click', () => prepare(item));
+      chip.appendChild(again);
+    }
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'chip-x';
     remove.setAttribute('aria-label', `Remove ${item.name}`);
     remove.textContent = '×';
-    remove.addEventListener('click', () => {
-      if (item.file) URL.revokeObjectURL(item.url);
-      attachments.splice(index, 1);
-      renderAttachments();
-    });
+    remove.addEventListener('click', () => removeAttachment(index));
     chip.appendChild(remove);
     attachRow.appendChild(chip);
   });
@@ -782,11 +990,17 @@ function renderAttachments() {
 
 // ------------------------------------------------------------------ microphone
 
-// The site's own voice service writes what is said: the recording is sent to it,
-// and the words the AI Studio model hears come back into the message box. Where
-// a page names no service, the browser's own speech recognition writes the words
-// as they are said instead, and a browser without that records a voice note.
-const VOICE_URL = String(window.AIGAMERIA_VOICE_URL || '').replace(/\/$/, '');
+// The site's own hearing writes what is said: while the person speaks the
+// microphone is cut into short pieces and each piece is sent to the site's own
+// backend, which transcribes with faster-whisper on our own server — no
+// outside voice service, no key. A clear pause closes a piece, so the words
+// land in the message box while the sentence is still being said, in whichever
+// language was spoken: the hearing chooses the language from the speech
+// itself, so every language is answered. Tap once to speak, again to stop.
+const VOICE_URL = (() => {
+  const named = String(window.AIGAMERIA_VOICE_URL || '').replace(/\/$/, '');
+  return named || `${backendBase()}/aigameria-ai`;
+})();
 const SpeechClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
 // The button says what it does here: it writes the words that are said, or it
@@ -835,6 +1049,180 @@ let typedLanguage = '';
 
 function speechLanguage() {
   return String(window.AIGAMERIA_SPEECH_LANG || typedLanguage || 'fa-IR');
+}
+
+// The language the site's own hearing is asked for: the one a host page names
+// with window.AIGAMERIA_SPEECH_LANG, else whatever was spoken — the hearing
+// picks it from the speech, so every language is heard without a setting.
+function voiceLanguage() {
+  const named = String(window.AIGAMERIA_SPEECH_LANG || '').trim().toLowerCase();
+  if (!named || named === 'auto') return 'auto';
+  return named.replace('_', '-').split('-')[0] || 'auto';
+}
+
+// How live listening cuts a message into pieces: a clear pause after speech
+// closes one at once, and long speech is cut at the cap so its words keep
+// arriving while it is still being said.
+const PIECE_PAUSE_MS = 900;
+const PIECE_MAX_MS = 6500;
+const PIECE_MIN_MS = 1200;
+// Listening ends by itself after this much quiet once words were heard, the
+// way the newer voice buttons finish a message without a second tap.
+const AUTO_STOP_MS = 6000;
+const SPEECH_LEVEL = 0.012;
+
+function recorderMimeType() {
+  if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+  for (const type of ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']) {
+    if (MediaRecorder.isTypeSupported(type)) return type;
+  }
+  return '';
+}
+
+// The loudness of the room right now, 0 to about 1, for the core and for the
+// pause that closes a piece.
+function roomLevel(source) {
+  if (!source?.analyser || !source?.data) return 0;
+  source.analyser.getByteTimeDomainData(source.data);
+  let sum = 0;
+  for (let i = 0; i < source.data.length; i++) {
+    const v = (source.data[i] - 128) / 128;
+    sum += v * v;
+  }
+  return Math.sqrt(sum / source.data.length);
+}
+
+function beginPiece(session) {
+  if (!session || session.stopped || voice !== session) return;
+  let recorder;
+  try {
+    recorder = session.mime
+      ? new MediaRecorder(session.stream, { mimeType: session.mime })
+      : new MediaRecorder(session.stream);
+  } catch {
+    notify('The microphone could not record on this browser.');
+    stopVoice();
+    return;
+  }
+  const chunks = [];
+  session.recorder = recorder;
+  session.pieceStartedAt = performance.now();
+  session.quietSince = 0;
+  session.pieceSpoke = false;
+  recorder.ondataavailable = (event) => {
+    if (event.data?.size) chunks.push(event.data);
+  };
+  recorder.onstop = () => {
+    if (session.recorder === recorder) session.recorder = null;
+    const type = recorder.mimeType || session.mime || 'audio/webm';
+    const blob = new Blob(chunks, { type });
+    // Only a piece with speech in it is worth sending; silence waits for the
+    // next sentence instead of asking the hearing for words that are not there.
+    // The piece the tap closed is always sent, so a quiet voice is never lost.
+    if ((session.pieceSpoke || session.stopped) && blob.size) queuePiece(session, blob, type);
+    if (session.stopped) releaseVoice(session);
+    else beginPiece(session);
+  };
+  try {
+    recorder.start();
+  } catch {
+    notify('The microphone could not record on this browser.');
+    stopVoice();
+  }
+}
+
+function queuePiece(session, blob, type) {
+  session.pending += 1;
+  session.queue = session.queue
+    .then(async () => {
+      try {
+        const said = await transcribeVoice(blob, type, { base: VOICE_URL, language: voiceLanguage() });
+        if (said) appendWords(session, said);
+      } catch (error) {
+        session.failed = true;
+        notify(String((error && error.message) || error));
+      } finally {
+        session.pending -= 1;
+        if (session.stopped && session.pending === 0) finishVoice(session);
+      }
+    })
+    .catch(() => {});
+}
+
+function appendWords(session, said) {
+  const words = String(said || '').trim();
+  if (!words) return;
+  session.heard = true;
+  const current = textEl.value;
+  // What was already typed stays in front; the new words follow it with one
+  // space between.
+  const gap = current && !/\s$/.test(current) ? ' ' : '';
+  textEl.value = `${current}${gap}${words}`;
+  textEl.style.height = 'auto';
+  textEl.style.height = `${Math.min(132, textEl.scrollHeight)}px`;
+  heardBySpeech = true;
+  updateSend();
+  captionEl.textContent = '';
+  captionEl.classList.remove('is-note');
+}
+
+// A piece is closed on a clear pause after speech, or when it has run long
+// enough that its words should be on their way already.
+function watchVoice() {
+  const session = voice;
+  if (!session || session.stopped || !session.recorder) return;
+  const now = performance.now();
+  if (roomLevel(session) >= SPEECH_LEVEL) {
+    session.pieceSpoke = true;
+    session.quietSince = 0;
+  } else if (session.pieceSpoke && !session.quietSince) {
+    session.quietSince = now;
+  }
+  const elapsed = now - session.pieceStartedAt;
+  const quiet = session.quietSince ? now - session.quietSince : 0;
+  if (
+    (session.pieceSpoke && quiet >= PIECE_PAUSE_MS && elapsed >= PIECE_MIN_MS) ||
+    elapsed >= PIECE_MAX_MS
+  ) {
+    closePiece(session);
+    return;
+  }
+  // Nothing new was said for a while after words were already written: the
+  // message is done, so the microphone is let go the same way a tap lets it go.
+  if (session.heard && !session.pieceSpoke && elapsed >= AUTO_STOP_MS) stopVoice();
+}
+
+function closePiece(session) {
+  const recorder = session?.recorder;
+  if (!recorder || recorder.state === 'inactive') return;
+  try {
+    recorder.stop();
+  } catch {
+    /* it has stopped already */
+  }
+}
+
+function releaseVoice(session) {
+  if (!session || session.released) return;
+  session.released = true;
+  window.clearInterval(session.timer);
+  session.stream?.getTracks?.().forEach((track) => track.stop());
+  session.context?.close?.().catch(() => {});
+  if (session.stopped && session.pending === 0) finishVoice(session);
+}
+
+// The last piece has been written: the box is ready for the message to be sent
+// or put right, and a listening that heard nothing says so.
+function finishVoice(session) {
+  if (!session || session.finished) return;
+  session.finished = true;
+  session.resolveDone?.();
+  if (captionEl.textContent === 'Writing what was said…') {
+    captionEl.textContent = '';
+    captionEl.classList.remove('is-note');
+  }
+  if (!session.heard && !session.failed) notify('Nothing was said in that recording.');
+  else if (textEl.value.trim()) textEl.focus({ preventScroll: true });
 }
 
 function startListening() {
@@ -914,96 +1302,110 @@ function stopListening() {
   if (textEl.value.trim()) textEl.focus({ preventScroll: true });
 }
 
-async function toggleMic() {
-  if (recording) {
-    stopRecording();
-    return;
-  }
-  if (recognition) {
-    stopListening();
-    return;
-  }
-  // The recording is what the service hears; without a service, the browser's
-  // own recognition writes the words as they are said.
-  if (!VOICE_URL && startListening()) return;
+async function startVoice() {
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+    if (startListening()) return true;
     notify('Voice notes are not available in this browser.');
-    return;
+    return false;
   }
+  let stream;
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    const context = new AudioContextClass();
-    const source = context.createMediaStreamSource(stream);
-    const analyser = context.createAnalyser();
-    analyser.fftSize = 512;
-    analyser.smoothingTimeConstant = 0.6;
-    source.connect(analyser);
-    mic = { stream, context, analyser, data: new Uint8Array(analyser.fftSize) };
-    if (context.state === 'suspended') context.resume().catch(() => {});
-
-    const chunks = [];
-    recorder = new MediaRecorder(stream);
-    recorder.ondataavailable = (event) => {
-      if (event.data?.size) chunks.push(event.data);
-    };
-    recorder.onstop = () => {
-      const type = recorder?.mimeType || 'audio/webm';
-      const blob = new Blob(chunks, { type });
-      recorder = null;
-      if (!blob.size) return;
-      // The service writes the words; a page without one keeps the note.
-      if (VOICE_URL) transcribe(blob, type);
-      else addAttachment(new File([blob], `voice-${Date.now()}.webm`, { type }));
-    };
-    recorder.start();
-    recording = { started: performance.now() };
-
-    micBtn.classList.add('is-on');
-    micBtn.setAttribute('aria-pressed', 'true');
-    state.set(AIState.LISTENING);
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    });
   } catch {
     notify('Microphone access was not granted.');
+    return false;
   }
-}
-
-// The recording goes to the voice service, which the AI Studio model writes
-// into words; they land in the message box in the language that was said, for
-// the question to be sent as it is, not as a recording nothing reads.
-async function transcribe(blob, type) {
-  const before = textEl.value.trim();
-  const language = speechLanguage().slice(0, 2);
-  notify('Writing what was said…');
-  try {
-    const said = await transcribeVoice(blob, type, { base: VOICE_URL, language });
-    if (!said) {
-      notify('Nothing was said in that recording.');
-      return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  let context = null;
+  let analyser = null;
+  let data = null;
+  if (AudioContextClass) {
+    try {
+      context = new AudioContextClass();
+      const source = context.createMediaStreamSource(stream);
+      analyser = context.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.6;
+      source.connect(analyser);
+      data = new Uint8Array(analyser.fftSize);
+      if (context.state === 'suspended') context.resume().catch(() => {});
+    } catch {
+      context = null;
+      analyser = null;
+      data = null;
     }
-    textEl.value = [before, said].filter(Boolean).join(' ');
-    textEl.style.height = 'auto';
-    textEl.style.height = `${Math.min(132, textEl.scrollHeight)}px`;
-    updateSend();
-    rememberSpeechLanguage();
-    captionEl.textContent = '';
-    captionEl.classList.remove('is-note');
-    textEl.focus({ preventScroll: true });
-  } catch (error) {
-    notify(String((error && error.message) || error));
   }
+  const session = {
+    stream,
+    context,
+    analyser,
+    data,
+    mime: recorderMimeType(),
+    recorder: null,
+    pieceStartedAt: 0,
+    quietSince: 0,
+    pieceSpoke: false,
+    stopped: false,
+    released: false,
+    finished: false,
+    failed: false,
+    heard: false,
+    pending: 0,
+    queue: Promise.resolve(),
+    timer: 0,
+    resolveDone: null,
+    done: null,
+  };
+  session.done = new Promise((resolve) => {
+    session.resolveDone = resolve;
+  });
+  voice = session;
+  mic = { stream, context, analyser, data };
+  micBtn.classList.add('is-on');
+  micBtn.setAttribute('aria-pressed', 'true');
+  state.set(AIState.LISTENING);
+  session.timer = window.setInterval(watchVoice, 80);
+  beginPiece(session);
+  return true;
 }
 
-function stopRecording() {
-  if (recorder && recorder.state !== 'inactive') recorder.stop();
-  if (mic) {
-    mic.stream.getTracks().forEach((track) => track.stop());
-    mic.context.close().catch(() => {});
+// Stops whichever listening is on: the site's own hearing or the fallback.
+// The last piece is still written after the microphone is let go, so nothing
+// that was said is lost.
+function stopVoice() {
+  const session = voice;
+  if (session) {
+    session.stopped = true;
+    voice = null;
     mic = null;
+    micBtn.classList.remove('is-on');
+    micBtn.setAttribute('aria-pressed', 'false');
+    settleIdle();
+    if (session.pending || session.recorder) notify('Writing what was said…');
+    if (session.recorder) closePiece(session);
+    else releaseVoice(session);
+    session.queue = session.queue.then(() => {
+      if (textEl.value.trim()) textEl.focus({ preventScroll: true });
+    });
+    return;
   }
-  recording = null;
-  micBtn.classList.remove('is-on');
-  micBtn.setAttribute('aria-pressed', 'false');
-  settleIdle();
+  if (recognition) stopListening();
+}
+
+async function toggleMic() {
+  if (startingVoice) return;
+  if (voice || recognition) {
+    stopVoice();
+    return;
+  }
+  startingVoice = true;
+  try {
+    await startVoice();
+  } finally {
+    startingVoice = false;
+  }
 }
 
 function readMic() {
@@ -1011,13 +1413,8 @@ function readMic() {
   // The browser keeps the microphone while the words are recognised, so the
   // core answers to the voice with a level of its own instead of the room's.
   if (mic.speech) return 0.34 + 0.12 * Math.sin(performance.now() / 170);
-  mic.analyser.getByteTimeDomainData(mic.data);
-  let sum = 0;
-  for (let i = 0; i < mic.data.length; i++) {
-    const v = (mic.data[i] - 128) / 128;
-    sum += v * v;
-  }
-  return Math.min(1, Math.sqrt(sum / mic.data.length) * 3.6);
+  if (!mic.analyser || !mic.data) return 0.3;
+  return Math.min(1, roomLevel(mic) * 3.6);
 }
 
 micBtn.addEventListener('click', toggleMic);
@@ -1310,7 +1707,10 @@ window.Aigameria = {
     chat.send({
       text: said,
       attachments: [],
-      context: room === 'coach' ? { game: lens.game || undefined } : null,
+      context: room === 'coach'
+        ? { game: lens.game || undefined, language: window.AIGAMERIA_SPEECH_LANG || undefined }
+        : null,
+      history: historyFor(room),
     });
   },
   presentMedia: (media) => morph?.presentMedia(media) ?? Promise.resolve(false),

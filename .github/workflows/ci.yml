@@ -97,6 +97,10 @@ jobs:
           grep -q "section: 'account_sub'" site/account/account.js
           grep -q "section: 'hub_search'" site/hub/agc.js
           grep -q '/api/v1/ask' apps/web/src/chat/aigameria-backend.js
+          node --check apps/web/src/chat/aigameria-backend.js
+          node --check apps/web/src/chat/aigameria-adapter.js
+          node --check apps/web/src/chat/media.js
+          node --test tests/coach-attachments.test.mjs
           echo 'every AI page calls the Aigameria backend first'
 
   console-sounds:

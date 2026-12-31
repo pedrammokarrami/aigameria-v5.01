@@ -17,7 +17,7 @@ The live list, including the exact instruction text, is at
 | Section of the site | Where it is used | Backend route | Specialist id |
 |---|---|---|---|
 | AI core / Coach room | `apps/web/src/chat`, `/ai/`, `/coach/` | `POST /api/v1/ask` | `coach` |
-| Screen photo answer | photo attached in `/ai/` or `/coach/` | `POST /api/v1/ask` with `image` | `coach_photo` |
+| Screen photo or video answer | photos and video frames attached in `/ai/` or `/coach/` | `POST /api/v1/ask` with `attachments` (or the older `image`) | `coach_photo` |
 | Coach question normalization | before live guide research | internal (`normalize_question`) | `search_query` |
 | Coach answer localization | answers in languages other than English | internal (`translate_bundle`) | `answer_localization` |
 | Coach JSON repair | malformed structured answer | internal (`_repair_json`) | `json_repair` |

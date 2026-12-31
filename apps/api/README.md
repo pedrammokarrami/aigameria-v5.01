@@ -53,7 +53,7 @@ client ──► Nginx /aigameria-ai/api/v1/ask
 | POST | `/aigameria-ai/api/v1/translate/strings` | `/api/v1/translate/strings` | Game Sub interface words |
 | GET | `/aigameria-ai/api/v1/specialists` | `/api/v1/specialists` | Every AI section and its specialist training |
 | POST | `/aigameria-ai/api/v1/say` | `/api/v1/say` | Coach voice audio |
-| POST | `/aigameria-ai/api/v1/voice` | `/api/v1/voice` | Voice note transcription |
+| POST | `/aigameria-ai/api/v1/voice` | `/api/v1/voice` | Voice-to-text: faster-whisper on the service's own CPU, auto-detecting every language |
 | POST | internal only | `/v1/chat/completions` | OpenAI-compatible layer for the ADK model |
 | GET | internal only | `/v1/models` | Model list for the ADK layer |
 | GET | internal only | `/docs` | OpenAPI docs |
@@ -96,6 +96,38 @@ Response:
 ```
 
 `cache_tier` is one of `memory`, `redis`, `redis-shared`, `singleflight`, `miss`.
+
+### Screens sent with a question
+
+`POST /api/v1/ask` also takes the screens the player sent and the earlier turns
+of the conversation (`packages/contracts/ask.request.schema.json`):
+
+```json
+{
+  "question": "این بازی چیه؟",
+  "attachments": [
+    { "kind": "image", "name": "screen.jpg", "data_url": "data:image/jpeg;base64,…", "status": "ready" },
+    { "kind": "frame", "name": "clip.mp4", "timestamp": 12.5, "duration": 30, "data_url": "data:image/jpeg;base64,…" },
+    { "kind": "video", "name": "clip.mp4", "duration": 30, "status": "ready" }
+  ],
+  "history": [{ "question": "…", "answer": "…", "game": "Elden Ring" }],
+  "language": "fa",
+  "platform": "ps5",
+  "spoiler_free": true
+}
+```
+
+- A photo is a JPEG/PNG/WebP base64 data URL. A clip is sent as the frames the
+  page took from it, each with the second it came from, next to one `video`
+  entry carrying the clip's own facts.
+- A file that could not be read keeps its place with `"status": "failed"` and
+  its reason. When nothing usable arrived, the answer says so and asks for the
+  screen again; a text search never stands in for a picture.
+- The response carries `media` (`received`, `images`, `frames`, `videos`,
+  `failed`, `analyzed`, `errors`) and `intent` (the goal the coach read), so the
+  page can say honestly what was looked at.
+- The screens are part of the cache key (their bytes and seconds, never the
+  file name), and `history` lets a follow-up continue the same conversation.
 
 A photo of the screen the player is looking at travels with the question in
 `image` as a base64 data URL (`data:image/jpeg;base64,…`, scaled on the page to

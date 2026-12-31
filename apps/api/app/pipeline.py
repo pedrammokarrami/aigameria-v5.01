@@ -7,11 +7,15 @@ import time
 from typing import Any, Dict, List, Optional
 
 from .adk_agent import GamingAgent
+from .attachments import MediaBundle
+from .attachments import collect as collect_media
 from .cache import ResponseCache, digest
 from .config import Settings
 from .deep_search import DeepSearch
+from .intent import CoachIntent
+from .intent import read_intent
 from .router import BridgeRouter
-from .schemas import AskRequest, AskResponse, GameAnswer, Source
+from .schemas import AskRequest, AskResponse, GameAnswer, MediaReport, Source, Turn
 from .singleflight import SingleFlight
 from .speech import speech_plan
 from .smalltalk import greeting_reply
@@ -345,15 +349,24 @@ class AigameriaPipeline:
         budget = max(15.0, self.settings.request_timeout - 3.0)
         deadline = started + budget
         question = collapse(req.question)
-        image = clean_image(req.image)
+        media = collect_media(req)
+        history = list(req.history or [])[-4:]
+        history_game = next((collapse(turn.game or "") for turn in reversed(history) if turn.game), "")
+        platform = collapse(req.platform or "")
         lang = (req.language or "").strip().lower() or detect_language(question)
+        intent = read_intent(
+            question,
+            has_media=bool(media.items),
+            has_history=bool(history),
+            spoiler_free=req.spoiler_free,
+        )
         # The answer must still be written in the player's language: its
         # translation gets its own share of the budget, so the research stops
         # early instead of leaving the answer in English.
         reserve = 0.0 if lang == "en" else 22.0
         research_deadline = started + max(12.0, budget - reserve)
         # A photo is not a greeting: it is answered from what it shows.
-        small = greeting_reply(question, lang) if not image else None
+        small = greeting_reply(question, lang) if not media.requested else None
         if small is not None:
             # A greeting is not a question for the web: the coach answers it
             # itself, in the language it was said in, and asks for the game.
@@ -374,24 +387,28 @@ class AigameriaPipeline:
                     game=collapse(req.game or ""),
                     language=code,
                 ),
+                intent=intent.goal,
             )
         # The game is known before the question is translated: the room may name
         # it, or the question itself does ("الدن رینگ" is Elden Ring). Its title
         # is written in English first, then handed to the translator as a masked
         # term, so it cannot be rewritten as another game on the way.
         prepared_question = apply_game_aliases(question)
-        declared_game = collapse(req.game or "") or guess_game(prepared_question)
+        declared_game = collapse(req.game or "") or guess_game(prepared_question) or history_game
         question_en = await normalize_question(
             prepared_question, lang, self.router, game=declared_game
         )
         game = declared_game or guess_game(question_en)
         topic = collapse(req.topic or "") or guess_topic(question_en)
-        if image:
-            # The same words with another screen are another answer, so the
-            # photo is part of the cache key.
-            key_id = digest(game, topic, question_en, digest(image)[:24])
-        else:
-            key_id = digest(game, topic, question_en)
+        # The same words with another screen are another answer, so every screen
+        # that arrived (and its second, for a clip) is part of the cache key. A
+        # file that only changed its name still hits the same key. A file that
+        # arrived but could not be read is its own case too: it must never reuse
+        # the answer of the same words asked with no picture at all.
+        media_keys = media.digest_parts()
+        if not media_keys and media.requested:
+            media_keys = [f"media:unreadable:{media.received}"]
+        key_id = digest(game, topic, question_en, *media_keys)
         lang_key = f"{lang}:{key_id}"
         prefix = self.settings.redis_prefix
 
@@ -405,6 +422,8 @@ class AigameriaPipeline:
                 lang=lang,
                 question_en=question_en,
                 include_sources=req.include_sources,
+                media=media,
+                intent=intent,
             )
 
         if req.use_cache:
@@ -419,6 +438,8 @@ class AigameriaPipeline:
                     lang=lang,
                     question_en=question_en,
                     include_sources=req.include_sources,
+                    media=media,
+                    intent=intent,
                 )
 
         bundle: Optional[Dict[str, Any]] = None
@@ -430,7 +451,18 @@ class AigameriaPipeline:
         if bundle is None:
             bundle, leader = await self.singleflight.do(
                 "shared:" + key_id,
-                lambda: self._research(game, topic, question_en, key_id, research_deadline, image=image),
+                lambda: self._research(
+                    game,
+                    topic,
+                    question_en,
+                    key_id,
+                    research_deadline,
+                    media=media,
+                    question=question,
+                    intent=intent,
+                    history=history,
+                    platform=platform,
+                ),
             )
             tier = "miss" if leader else "singleflight"
 
@@ -438,7 +470,7 @@ class AigameriaPipeline:
         try:
             answer = await asyncio.wait_for(
                 self._localize(bundle, lang, key_id),
-                timeout=max(4.0, min(remaining, 25.0)),
+                timeout=max(4.0, min(remaining, 18.0)),
             )
         except asyncio.TimeoutError:
             log.warning("localization budget exhausted for %s; returning English", lang)
@@ -449,14 +481,14 @@ class AigameriaPipeline:
         if (
             lang != "en"
             and str(answer.get("language")) != lang
-            and deadline - time.perf_counter() > 15.0
+            and deadline - time.perf_counter() > 12.0
         ):
             log.warning("localization returned %s instead of %s; retrying", answer.get("language"), lang)
             remaining = deadline - time.perf_counter()
             try:
                 answer = await asyncio.wait_for(
                     self._localize(bundle, lang, key_id, force=True),
-                    timeout=max(4.0, min(remaining, 20.0)),
+                    timeout=max(4.0, min(remaining, 14.0)),
                 )
             except asyncio.TimeoutError:
                 log.warning("localization retry budget exhausted for %s", lang)
@@ -476,6 +508,8 @@ class AigameriaPipeline:
             lang=lang,
             question_en=question_en,
             include_sources=req.include_sources,
+            media=media,
+            intent=intent,
         )
 
     # -- research ------------------------------------------------------
@@ -486,32 +520,30 @@ class AigameriaPipeline:
         question_en: str,
         key_id: str,
         deadline: Optional[float] = None,
-        image: str = "",
+        *,
+        media: Optional[MediaBundle] = None,
+        question: str = "",
+        intent: Optional[CoachIntent] = None,
+        history: Optional[List[Turn]] = None,
+        platform: str = "",
     ) -> Dict[str, Any]:
         deadline = deadline or (time.perf_counter() + 40.0)
-        if image:
-            # The photo is what the player is looking at: the coach reads it
-            # first and answers how to get past the part it shows. A text search
-            # of the question alone names a different game, so when the photo
-            # cannot be read the answer says so instead of guessing.
-            structured = await self._photo_pass(image, question_en, deadline)
-            if structured and structured.get("steps"):
-                bundle = self._normalize_structured(structured, game, topic, [])
-                await self.cache.set_json(
-                    self.settings.redis_prefix + "shared:" + key_id,
-                    bundle,
-                    ttl=self.settings.shared_cache_ttl,
-                )
-                return bundle
-            log.warning("the photo pass did not read the photo; answering honestly")
-            structured = self._photo_unreadable_structured(game)
-            bundle = self._normalize_structured(structured, game, topic, [])
-            await self.cache.set_json(
-                self.settings.redis_prefix + "shared:" + key_id,
-                bundle,
-                ttl=self.settings.shared_cache_ttl,
+        if media is not None and media.requested:
+            # Something was sent with the question. The pictures are the only
+            # truth here: when the reader cannot use them the answer says so,
+            # and the question is never quietly answered as if it were text.
+            return await self._media_research(
+                game=game,
+                topic=topic,
+                question=question or question_en,
+                question_en=question_en,
+                key_id=key_id,
+                deadline=deadline,
+                media=media,
+                intent=intent,
+                history=history or [],
+                platform=platform,
             )
-            return bundle
 
         search = await self.search.run(game=game, topic=topic, question=question_en)
         sources = list(search.sources)
@@ -531,6 +563,8 @@ class AigameriaPipeline:
         context = search.context
         highlights = list(search.highlights)
         remaining = deadline - time.perf_counter()
+        instructions = intent.text_instructions(has_history=bool(history)) if intent else ""
+        history_block = self._history_block(history or [])
         try:
             structured = await asyncio.wait_for(
                 self.agent.reason(
@@ -539,6 +573,8 @@ class AigameriaPipeline:
                     question=question_en,
                     context=context,
                     sources=sources,
+                    history=history_block,
+                    instructions=instructions,
                 ),
                 timeout=max(5.0, min(remaining, self.settings.upstream_timeout + 2)),
             )
@@ -546,7 +582,7 @@ class AigameriaPipeline:
             log.warning("agent pass exceeded the step budget; using what we have")
             structured = None
 
-        if (not structured or not structured.get("steps")) and deadline - time.perf_counter() > 18.0:
+        if structured is not None and not structured.get("steps") and deadline - time.perf_counter() > 18.0:
             log.info("first pass incomplete; running a targeted follow-up DeepSearch")
             extra = " ".join(
                 part for part in ((game or "").strip(), (topic or "").strip()) if part
@@ -571,6 +607,8 @@ class AigameriaPipeline:
                         question=question_en,
                         context=context,
                         sources=merged_sources,
+                        history=history_block,
+                        instructions=instructions,
                     ),
                     timeout=max(4.0, min(remaining, self.settings.upstream_timeout)),
                 )
@@ -586,12 +624,134 @@ class AigameriaPipeline:
             structured = self._fallback_structured(game, topic, context, highlights)
 
         bundle = self._normalize_structured(structured, game, topic, sources)
+        bundle["_intent"] = intent.goal if intent else ""
         await self.cache.set_json(
             self.settings.redis_prefix + "shared:" + key_id,
             bundle,
             ttl=self.settings.shared_cache_ttl,
         )
         return bundle
+
+    # -- media ---------------------------------------------------------
+    async def _media_research(
+        self,
+        *,
+        game: str,
+        topic: str,
+        question: str,
+        question_en: str,
+        key_id: str,
+        deadline: float,
+        media: MediaBundle,
+        intent: Optional[CoachIntent],
+        history: List[Turn],
+        platform: str,
+    ) -> Dict[str, Any]:
+        """Answer from the screens that arrived, in the order they were shown."""
+        async def store(bundle: Dict[str, Any]) -> Dict[str, Any]:
+            await self.cache.set_json(
+                self.settings.redis_prefix + "shared:" + key_id,
+                bundle,
+                ttl=self.settings.shared_cache_ttl,
+            )
+            return bundle
+
+        if not media.items:
+            # A file was sent but not one picture reached the coach: it says so
+            # and asks for the screen again. No text search stands in for it.
+            log.warning("media arrived but no picture was usable: %s", media.errors)
+            structured = self._photo_unreadable_structured(game, media.errors)
+            bundle = self._normalize_structured(structured, game, topic, [])
+            bundle["_media_analyzed"] = False
+            bundle["_intent"] = intent.goal if intent else ""
+            return await store(bundle)
+
+        instructions = intent.media_instructions(has_history=bool(history)) if intent else ""
+        history_block = self._history_block(history)
+        research, sources = "", []
+        if intent and intent.needs_research and game and deadline - time.perf_counter() > 12.0:
+            # The screen shows the state; the current meta or patch notes can
+            # only come from the live web, and only once the game is known.
+            try:
+                found = await self.search.run(
+                    game=game, topic=topic, question=question_en, quick=True
+                )
+                research = found.context
+                sources = list(found.sources)
+            except Exception as exc:  # noqa: BLE001
+                log.warning("research for a media answer failed: %s", exc)
+
+        asked = question
+        if question_en and question_en.strip().lower() != question.strip().lower():
+            asked = f"{question}\n(The same question in English: {question_en})"
+        remaining = deadline - time.perf_counter()
+        parsed: Optional[Dict[str, Any]] = None
+        if remaining > 5.0:
+            try:
+                parsed = await asyncio.wait_for(
+                    self.agent.reason_media(
+                        question=asked,
+                        items=[{"label": item.label, "data_url": item.data_url} for item in media.items],
+                        game=game,
+                        instructions=instructions,
+                        history=history_block,
+                        research=research,
+                        platform=platform,
+                    ),
+                    timeout=max(5.0, min(remaining, 42.0)),
+                )
+            except asyncio.TimeoutError:
+                log.warning("the media pass exceeded the step budget")
+                parsed = None
+            except Exception as exc:  # noqa: BLE001
+                log.warning("the media pass failed: %s", exc)
+                parsed = None
+
+        analyzed = bool(
+            parsed and (parsed.get("steps") or collapse(str(parsed.get("summary") or "")))
+        )
+        # What arrived and what the coach could use, in numbers only: the
+        # diagnostics page shows this without ever holding a private picture.
+        try:
+            from .diagnostics import record
+
+            record(
+                "media.received",
+                f"{media.received} file(s), {media.images} photo(s), {media.frames} frame(s), "
+                f"{media.failed} failed, {len(media.items)} shown to the reader",
+            )
+            record("media.analyzed" if analyzed else "media.unreadable", intent.goal if intent else "general")
+        except Exception:  # noqa: BLE001 - diagnostics never breaks an answer
+            pass
+        if not analyzed:
+            structured = self._photo_unreadable_structured(
+                game, ["the coach's picture reader did not answer this time"]
+            )
+        else:
+            structured = dict(parsed or {})
+            if intent and intent.needs_identification and not collapse(structured.get("game") or ""):
+                # "این بازیه" with a screen the coach could not name: ask for the
+                # one picture that settles it instead of inventing a title.
+                structured["summary"] = (
+                    "The screen is readable, but the title does not show in it, so the game "
+                    "is not guessed here. " + collapse(structured.get("summary") or "")
+                ).strip()
+        bundle = self._normalize_structured(structured, game, topic, sources)
+        bundle["_media_analyzed"] = analyzed
+        bundle["_intent"] = intent.goal if intent else ""
+        return await store(bundle)
+
+    @staticmethod
+    def _history_block(history: List[Turn]) -> str:
+        lines: List[str] = []
+        for turn in history[-4:]:
+            asked = collapse(turn.question or "")[:240]
+            answered = collapse(turn.answer or "")[:400]
+            if asked:
+                lines.append(f"Player: {asked}")
+            if answered:
+                lines.append(f"Coach: {answered}")
+        return "\n".join(lines)
 
     # -- shaping -------------------------------------------------------
     async def _photo_pass(
@@ -615,16 +775,19 @@ class AigameriaPipeline:
             return None
 
     @staticmethod
-    def _photo_unreadable_structured(game: str) -> Dict[str, Any]:
-        """The honest answer when the photo itself could not be read."""
+    def _photo_unreadable_structured(
+        game: str, reasons: Optional[List[str]] = None
+    ) -> Dict[str, Any]:
+        """The honest answer when the screen itself could not be read."""
+        reason = collapse((reasons or [""])[0] if reasons else "")
+        summary = "The photo could not be read this time"
+        if reason:
+            summary += f" ({reason[:160]})"
+        summary += ". Nothing was guessed about the game. Send the screen again and the coach will read it."
         return {
             "game": game,
             "topic": "photo answer",
-            "summary": (
-                "The photo arrived, but the image reader could not answer from it "
-                "this time. Send the screenshot again and the coach will read the "
-                "screen itself."
-            ),
+            "summary": summary,
             "steps": [
                 "Take a screenshot that shows the whole screen, including the HUD, the boss bar or the menu name.",
                 "Send it again with a short note: the game, and the part you want to get past.",
@@ -648,12 +811,22 @@ class AigameriaPipeline:
 
         base = list(sources or [])[:8]
 
+        # A coach never sends a player to an adult page, a shop or a health site:
+        # one wrong link costs more trust than ten right ones earn.
+        adult_hints = (
+            "porn", "xvideos", "xnxx", "xhamster", "redtube", "brazzers", "onlyfans",
+            "stripchat", "chaturbate", "sex", "nude", "erotic", "hentai", "jav",
+        )
+
         def clean(source: dict) -> Optional[Dict[str, str]]:
             url = unwrap_redirect_url(str((source or {}).get("url") or ""))
             if not url.startswith("http"):
                 return None
             host = (urlparse(url).netloc or "").lower().lstrip("www.")
             if host.endswith("bing.com") or host.endswith("google.com") or host.endswith("duckduckgo.com"):
+                return None
+            haystack = f"{host} {str((source or {}).get('title') or '').lower()}"
+            if any(hint in haystack for hint in adult_hints):
                 return None
             return {"title": clean_source_title(str((source or {}).get("title") or ""), url), "url": url}
 
@@ -669,7 +842,7 @@ class AigameriaPipeline:
                     if cleaned and all(cleaned["url"] != keep["url"] for keep in requested):
                         requested.append(cleaned)
         if requested:
-            return requested[:8]
+            return requested[:2]
 
         tokens = {token for token in re.findall(r"[a-z0-9]{4,}", f"{game} {topic}".lower())}
         gaming_hints = (
@@ -703,8 +876,8 @@ class AigameriaPipeline:
         scored.sort(key=lambda item: (-item[0], item[1]))
         if not scored:
             # No clear winner: keep the first sources that are not redirects.
-            return [clean(source) for source in base if clean(source)][:3]
-        return [item[2] for item in scored][:8]
+            return [clean(source) for source in base if clean(source)][:2]
+        return [item[2] for item in scored][:2]
 
     def _normalize_structured(
         self,
@@ -726,12 +899,13 @@ class AigameriaPipeline:
         }
         if not bundle["summary"]:
             summary_bits = bundle["steps"][:3] or bundle["loadout_or_settings"][:3]
-            bundle["summary"] = (
-                " ".join(summary_bits)
-                if summary_bits
-                else "Live research did not return a verified answer for this question."
-            )
-        if not bundle["steps"]:
+            if summary_bits:
+                bundle["summary"] = " ".join(summary_bits)
+            elif not bundle["game"]:
+                bundle["summary"] = (
+                    "Live research did not return a verified answer for this question."
+                )
+        if not bundle["steps"] and not bundle["summary"]:
             bundle["steps"] = [
                 "Ask again in a moment for a fresh live answer.",
                 "Add the exact boss, weapon or mission name if you can.",
@@ -848,11 +1022,16 @@ class AigameriaPipeline:
         lang: str,
         question_en: str,
         include_sources: bool,
+        media: Optional[MediaBundle] = None,
+        intent: Optional[CoachIntent] = None,
     ) -> AskResponse:
         payload = dict(answer)
+        analyzed = bool(payload.pop("_media_analyzed", False))
+        goal = str(payload.pop("_intent", "") or "") or (intent.goal if intent else "")
         if not include_sources:
             payload["sources"] = []
         model = GameAnswer(**payload)
+        report: Optional[MediaReport] = media.report(analyzed=analyzed) if media is not None else None
         return AskResponse(
             ok=True,
             cached=cached,
@@ -868,4 +1047,6 @@ class AigameriaPipeline:
                 game=model.game,
                 language=model.language or lang,
             ),
+            media=report,
+            intent=goal,
         )

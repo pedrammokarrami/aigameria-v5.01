@@ -16,6 +16,24 @@
     "elapsed_ms": { "type": "number", "minimum": 0 },
     "answer_language": { "type": "string", "pattern": "^[a-z]{2}$" },
     "query_english": { "type": "string" },
+    "intent": {
+      "type": "string",
+      "description": "What the coach read the player to be asking for: identify, guide, boss, death, translate, compare, settings, patch, continue, retry or general."
+    },
+    "media": {
+      "type": "object",
+      "description": "What the coach really saw of the files that came with the question.",
+      "additionalProperties": false,
+      "properties": {
+        "received": { "type": "integer", "minimum": 0 },
+        "images": { "type": "integer", "minimum": 0 },
+        "frames": { "type": "integer", "minimum": 0 },
+        "videos": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "analyzed": { "type": "boolean" },
+        "errors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
     "markdown": { "type": "string" },
     "answer": { "type": "string" },
     "text": { "type": "string" },

@@ -48,8 +48,9 @@ export class ChatClient {
 
   // Sends a message with its attachments and resolves when the answer is in.
   // `context` carries the lens's own facts (the coach room's game and language)
-  // and is passed to the API as it is; the ask room sends none.
-  async send({ text = '', attachments = [], context = null } = {}) {
+  // and is passed to the API as it is; the ask room sends none. `history` is the
+  // earlier turns of this conversation, so a follow-up continues it.
+  async send({ text = '', attachments = [], context = null, history = [] } = {}) {
     const message = String(text ?? '').trim();
     if (!message && !attachments.length) return;
     const id = ++this.requestId;
@@ -62,7 +63,7 @@ export class ChatClient {
     this.emit('thinking');
     let response;
     try {
-      response = await this.api.send({ text: message, attachments, context });
+      response = await this.api.send({ text: message, attachments, context, history });
     } catch (error) {
       if (id === this.requestId) {
         this.emit('error', error instanceof Error ? error.message : 'The request failed.');
@@ -83,7 +84,15 @@ export class ChatClient {
 function normalizeResponse(response) {
   if (!response) return null;
   if (typeof response === 'string') {
-    return { text: response, media: mediaInText(response), speech: null, structured: null, language: null };
+    return {
+      text: response,
+      media: mediaInText(response),
+      speech: null,
+      structured: null,
+      language: null,
+      mediaReport: null,
+      intent: '',
+    };
   }
   const text = typeof response.text === 'string' ? response.text : '';
   const raw = response.media ?? mediaInText(text);
@@ -91,6 +100,10 @@ function normalizeResponse(response) {
   const structured =
     response.structured && typeof response.structured === 'object' ? response.structured : null;
   const language = typeof response.language === 'string' ? response.language : null;
+  // What the coach really saw of the files that were sent, and the goal it read.
+  const mediaReport =
+    response.mediaReport && typeof response.mediaReport === 'object' ? response.mediaReport : null;
+  const intent = typeof response.intent === 'string' ? response.intent : '';
   let media = null;
   if (raw && typeof raw.url === 'string') {
     media = {
@@ -100,9 +113,9 @@ function normalizeResponse(response) {
       title: raw.title ?? titleFromUrl(raw.url),
     };
   } else if (!text) {
-    return speech ? { text: '', media: null, speech, structured, language } : null;
+    return speech ? { text: '', media: null, speech, structured, language, mediaReport, intent } : null;
   }
-  return { text, media, speech, structured, language };
+  return { text, media, speech, structured, language, mediaReport, intent };
 }
 
 // A link in an answer is shown by the core when it is an image or a video.

@@ -5,6 +5,47 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 
 
+class Attachment(BaseModel):
+    """One file the page sends with a question.
+
+    A photo carries its data URL. A video travels as its ``frame`` entries, each
+    with the second it was taken from, next to one ``video`` entry that carries
+    the clip's own facts. A file that could not be read keeps its place with
+    ``status: "failed"`` and its reason, so the coach can say it never saw it.
+    """
+
+    kind: str = Field(default="image", max_length=12)  # image | frame | video | audio | file
+    name: str = Field(default="", max_length=200)
+    mime: str = Field(default="", max_length=60)
+    data_url: Optional[str] = Field(default=None, max_length=6_000_000)
+    width: Optional[int] = Field(default=None, ge=0, le=20000)
+    height: Optional[int] = Field(default=None, ge=0, le=20000)
+    timestamp: Optional[float] = Field(default=None, ge=0, le=200000)
+    duration: Optional[float] = Field(default=None, ge=0, le=200000)
+    status: str = Field(default="ready", max_length=16)  # ready | failed
+    error: Optional[str] = Field(default=None, max_length=300)
+
+
+class Turn(BaseModel):
+    """One earlier exchange of the same conversation, as the page keeps it."""
+
+    question: str = Field(default="", max_length=2000)
+    answer: str = Field(default="", max_length=4000)
+    game: Optional[str] = Field(default=None, max_length=120)
+
+
+class MediaReport(BaseModel):
+    """What arrived with the question and what the coach really saw."""
+
+    received: int = 0
+    images: int = 0
+    frames: int = 0
+    videos: int = 0
+    failed: int = 0
+    analyzed: bool = False
+    errors: List[str] = Field(default_factory=list)
+
+
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=2, max_length=2000)
     game: Optional[str] = Field(default=None, max_length=120)
@@ -15,6 +56,16 @@ class AskRequest(BaseModel):
     # A photo of the screen the player sent with the question: a base64 data URL
     # of the image, scaled on the page before it is sent.
     image: Optional[str] = Field(default=None, max_length=6_000_000)
+    # Photos and video frames of the screens the player sent, in the order they
+    # showed them. A file that failed says so instead of disappearing.
+    attachments: List[Attachment] = Field(default_factory=list, max_length=32)
+    # The earlier turns of this conversation, so "بعدش؟" continues instead of
+    # starting over.
+    history: List[Turn] = Field(default_factory=list, max_length=8)
+    # The console the player is on, when the page knows it (ps5, xbox, pc).
+    platform: Optional[str] = Field(default=None, max_length=24)
+    # Whether the answer keeps story spoilers out unless the player asked.
+    spoiler_free: bool = True
 
 
 class Source(BaseModel):
@@ -118,3 +169,8 @@ class AskResponse(BaseModel):
     markdown: str = ""
     structured: GameAnswer
     speech: Optional[SpeechPlan] = None
+    # What the coach really saw: how many files arrived, how many reached the
+    # model, and what went wrong for any that did not.
+    media: Optional[MediaReport] = None
+    # What the coach understood the player to be asking for.
+    intent: str = ""

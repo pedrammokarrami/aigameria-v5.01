@@ -2,16 +2,16 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://aigameria.com/schemas/ask.request.json",
   "title": "Ask request",
-  "description": "The body of POST /api/v1/ask: one question for the gaming coach.",
+  "description": "The body of POST /api/v1/ask: one question for the gaming coach, with the screens the player sent and the earlier turns of the conversation.",
   "type": "object",
   "required": ["question"],
   "additionalProperties": false,
   "properties": {
     "question": {
       "type": "string",
-      "minLength": 1,
-      "maxLength": 4000,
-      "description": "The question, in any of the languages the service reads."
+      "minLength": 2,
+      "maxLength": 2000,
+      "description": "The question, in any of the languages the service reads. A message that only carries a screenshot still says what to look at."
     },
     "game": {
       "type": "string",
@@ -28,6 +28,16 @@
       "pattern": "^[a-z]{2}$",
       "description": "The two-letter language the answer is written in; detected when missing."
     },
+    "platform": {
+      "type": "string",
+      "maxLength": 24,
+      "description": "The console the player is on (ps5, xbox, switch, pc). The coach names no button for a platform it was not told."
+    },
+    "spoiler_free": {
+      "type": "boolean",
+      "default": true,
+      "description": "Keep story spoilers out of the answer unless the question asked for them."
+    },
     "include_sources": {
       "type": "boolean",
       "default": true,
@@ -36,13 +46,66 @@
     "use_cache": {
       "type": "boolean",
       "default": true,
-      "description": "Whether a stored answer may be reused."
+      "description": "Whether a stored answer may be reused. The screens that came with the question are part of the key, so another screen is another answer."
     },
     "image": {
       "type": "string",
       "maxLength": 6000000,
       "pattern": "^data:image/(jpeg|jpg|png|webp);base64,",
-      "description": "A photo of the screen sent with the question, as a base64 image data URL."
+      "description": "The older single-photo field: one photo of the screen as a base64 image data URL. Still accepted; a page with more than one photo uses `attachments`."
+    },
+    "attachments": {
+      "type": "array",
+      "maxItems": 32,
+      "description": "The files sent with the question, in the order the player showed them. Photos, the frames of a video and the clip's own entry. A file that could not be read keeps its place with status `failed` so the coach knows it never saw it instead of being answered as if it were text.",
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["image", "frame", "video", "audio", "file"],
+            "description": "`image` is a photo; `frame` is one picture of a video with its second; `video` is the clip's own entry (duration and, when unreadable, the reason)."
+          },
+          "name": { "type": "string", "maxLength": 200 },
+          "mime": { "type": "string", "maxLength": 60 },
+          "data_url": {
+            "type": "string",
+            "maxLength": 6000000,
+            "pattern": "^data:image/(jpeg|jpg|png|webp);base64,",
+            "description": "The picture itself as a base64 JPEG data URL, made on the page at no more than 1400px for a photo and 720px for a frame."
+          },
+          "width": { "type": "integer", "minimum": 0, "maximum": 20000 },
+          "height": { "type": "integer", "minimum": 0, "maximum": 20000 },
+          "timestamp": {
+            "type": "number",
+            "minimum": 0,
+            "description": "For a `frame`: the second of the clip it was taken from, so an event can be answered with its own time."
+          },
+          "duration": { "type": "number", "minimum": 0 },
+          "status": {
+            "type": "string",
+            "enum": ["ready", "failed"],
+            "default": "ready"
+          },
+          "error": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "The last turns of the same conversation, so a follow-up (\"بعدش؟\", \"نشد\") continues it instead of starting over.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "question": { "type": "string", "maxLength": 2000 },
+          "answer": { "type": "string", "maxLength": 4000 },
+          "game": { "type": "string", "maxLength": 120 }
+        }
+      }
     }
   }
 }

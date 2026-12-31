@@ -239,6 +239,8 @@ class GamingAgent:
         question: str,
         context: str,
         sources: List[dict],
+        history: str = "",
+        instructions: str = "",
     ) -> Optional[Dict[str, Any]]:
         """Return the structured English answer bundle, or None on failure."""
         today = today_utc()
@@ -254,6 +256,10 @@ class GamingAgent:
             )
             or "(none)",
         )
+        if instructions:
+            prompt += f"\n\nHOW TO ANSWER THIS PLAYER:\n{instructions}\n"
+        if history:
+            prompt += f"\n\nEARLIER IN THIS CONVERSATION:\n{history}\n"
         system = f"{SYSTEM_INSTRUCTION}\n\nToday's date (UTC): {today}."
 
         raw = ""
@@ -295,21 +301,74 @@ class GamingAgent:
         cannot see the photo") is skipped and the next one is asked inside the
         same budget.
         """
+        return await self.reason_media(
+            question=question,
+            items=[{"label": "the screen the player photographed", "data_url": image}],
+        )
+
+    async def reason_media(
+        self,
+        *,
+        question: str,
+        items: List[Dict[str, str]],
+        game: str = "",
+        instructions: str = "",
+        history: str = "",
+        research: str = "",
+        platform: str = "",
+    ) -> Optional[Dict[str, Any]]:
+        """Answer from every picture that arrived, in the order it was shown.
+
+        Each item carries its own label ("photo 2", "video frame of clip.mp4 at
+        12.50s"). The labels are written into the message before their picture,
+        so a vision model can tie an event to a second or to a photo the player
+        named, and so a clip is read as a timeline rather than one still.
+        """
         today = today_utc()
+        urls = [str(item.get("data_url") or "") for item in items if item.get("data_url")]
+        if not urls:
+            return None
         prompt_text = PHOTO_PROMPT_TEMPLATE.format(question=question)
-        messages = [
+        blocks = [prompt_text]
+        if game:
+            blocks.append(f"The game the player named: {game}")
+        if platform:
+            blocks.append(f"The console the player is on: {platform}")
+        if instructions:
+            blocks.append(f"HOW TO ANSWER THIS PLAYER:\n{instructions}")
+        if research:
+            blocks.append(
+                "LIVE WEB RESEARCH collected for the game shown (use it for current "
+                "settings, builds or patch facts; never let it override what the "
+                f"pictures show):\n{research[: self.settings.max_context_chars]}"
+            )
+        if history:
+            blocks.append(f"EARLIER IN THIS CONVERSATION:\n{history}")
+        blocks.append(f"Today's date (UTC): {today}. Output valid JSON only.")
+        system = "\n\n".join(blocks)
+
+        content: List[Dict[str, Any]] = [
             {
-                "role": "system",
-                "content": f"{prompt_text}\n\nToday's date (UTC): {today}. Output valid JSON only.",
-            },
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": "Read the attached photo of my screen and answer from what it shows."},
-                    {"type": "image_url", "image_url": {"url": image}},
-                ],
-            },
+                "type": "text",
+                "text": (
+                    f"Read the {len(urls)} attached picture(s) of my screen, in the order they "
+                    "are given, and answer from what they show."
+                ),
+            }
         ]
+        for index, item in enumerate(items, start=1):
+            if not item.get("data_url"):
+                continue
+            content.append({"type": "text", "text": f"Picture {index}: {item.get('label') or 'screen'}"})
+            content.append({"type": "image_url", "image_url": {"url": str(item["data_url"])}})
+        messages = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": content},
+        ]
+        return await self._vision_pass(messages)
+
+    async def _vision_pass(self, messages: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        """Ask vision models in turn until one answers from the picture itself."""
         skipped: set = set()
         start = time.monotonic()
         total = max(self.settings.upstream_timeout, 42.0)

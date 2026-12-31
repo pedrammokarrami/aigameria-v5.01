@@ -547,9 +547,10 @@ class BridgeRouter:
                 left = deadline - time.monotonic()
                 if left < 2.0:
                     break
-                # A photo is given to more than one vision model in turn, so no
-                # single slow one can take the whole photo budget.
-                call_timeout = min(left, 16.0) if with_image else left
+                # No single slow model may take the whole budget: a photo is cut
+                # at 16s and a text answer at 12s, so a bridge that hangs still
+                # leaves time for the next one in the pool to answer.
+                call_timeout = min(left, 16.0) if with_image else min(left, 12.0)
                 try:
                     text = await asyncio.wait_for(
                         self._call(bridge, messages, temperature, max_tokens, model, call_timeout),
