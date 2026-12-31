@@ -192,7 +192,11 @@ async def speak(req: SpeechRequest) -> Dict[str, Any]:
 
 @app.post("/api/v1/voice")
 async def voice(request: Request) -> Dict[str, Any]:
-    """The words of a recording: the browser sends the audio, the coach hears it."""
+    """The words of a recording: the browser sends the audio, the coach hears it.
+
+    `lang` is optional; without it (or with `auto`) the language is heard from
+    the speech itself, so one route answers every language.
+    """
     body = await request.body()
     if not body:
         raise HTTPException(status_code=400, detail="Send the recording as the body.")

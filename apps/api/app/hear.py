@@ -6,9 +6,15 @@ import os
 from typing import Any, Dict, Optional
 
 # The hearing: the lighter path for the voice. faster-whisper runs on the CPU
-# (int8) and reads the answer's language; the model is loaded once and kept.
-# `AIGAMERIA_STT_MODEL` names another size (tiny, base, small, medium).
+# (int8) on this service's own server, no outside voice service and no key, and
+# reads whichever language was spoken. The model is loaded once and kept.
+# `AIGAMERIA_STT_MODEL` names another size (tiny, base, small, medium, turbo).
 DEFAULT_MODEL = "small"
+
+# What "no language named" is called on the wire: the browser asks for `auto`
+# and Whisper picks the language from the speech itself, so one button answers
+# every language without a setting.
+AUTO_LANGUAGES = {"", "auto", "any", "none", "*"}
 
 _models: Dict[str, Any] = {}
 
@@ -23,8 +29,33 @@ def _load(size: str):
     return model
 
 
+def _language_code(language: Optional[str]) -> Optional[str]:
+    """The two-letter language Whisper is asked to hear, or None for any."""
+    code = str(language or "").strip().lower().replace("_", "-").split("-")[0]
+    if code in AUTO_LANGUAGES:
+        return None
+    return code if len(code) == 2 and code.isalpha() else None
+
+
 def _run(model, audio: bytes, language: Optional[str]) -> tuple[str, str]:
-    segments, info = model.transcribe(io.BytesIO(audio), language=language or None)
+    options = {
+        # A beam and voice-activity gate make short recordings accurate and keep
+        # silence from being turned into invented words; no context is carried
+        # between pieces, because each piece is heard on its own.
+        "beam_size": 5,
+        "vad_filter": True,
+        "condition_on_previous_text": False,
+        "without_timestamps": True,
+    }
+    code = _language_code(language)
+    try:
+        segments, info = model.transcribe(io.BytesIO(audio), language=code, **options)
+    except ValueError:
+        # A language code the model does not know falls back to hearing every
+        # language rather than failing the recording.
+        if not code:
+            raise
+        segments, info = model.transcribe(io.BytesIO(audio), language=None, **options)
     text = "".join(segment.text or "" for segment in segments).strip()
     return text, str(getattr(info, "language", "") or "")
 
@@ -59,4 +90,4 @@ async def hear(
             "language": language or detected,
             "reason": "nothing was said",
         }
-    return {"ok": True, "text": text, "language": language or detected or ""}
+    return {"ok": True, "text": text, "language": detected or _language_code(language) or ""}

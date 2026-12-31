@@ -1,9 +1,63 @@
 from __future__ import annotations
 
-from app.hear import hear
+from app.hear import _language_code, _run, hear
 from app.say import VOICES, say_options
 from app.speech import GENRES
 from app.translator import LANGUAGE_NAMES
+
+
+class _FakeInfo:
+    language = "fa"
+
+
+class _FakeSegment:
+    text = " سلام"
+
+
+class _FakeModel:
+    """Stands in for the loaded Whisper model: records how it was asked."""
+
+    def __init__(self, unknown_languages=()):
+        self.calls = []
+        self.unknown = set(unknown_languages)
+
+    def transcribe(self, audio, **options):
+        self.calls.append(options)
+        if options.get("language") in self.unknown:
+            raise ValueError("unknown language")
+        return iter([_FakeSegment()]), _FakeInfo()
+
+
+def test_auto_asks_the_hearing_for_every_language() -> None:
+    assert _language_code(None) is None
+    assert _language_code("") is None
+    assert _language_code("auto") is None
+    assert _language_code("fa-IR") == "fa"
+    assert _language_code("EN_us") == "en"
+    assert _language_code("not a language") is None
+
+
+def test_the_hearing_answers_all_languages_with_its_best_accuracy() -> None:
+    model = _FakeModel()
+    text, detected = _run(model, b"audio", "auto")
+    assert text == "سلام"
+    assert detected == "fa"
+    call = model.calls[0]
+    assert call["language"] is None
+    assert call["beam_size"] == 5
+    assert call["vad_filter"] is True
+    assert call["condition_on_previous_text"] is False
+
+    model = _FakeModel()
+    _run(model, b"audio", "en-US")
+    assert model.calls[0]["language"] == "en"
+
+
+def test_an_unknown_language_falls_back_to_auto_instead_of_failing() -> None:
+    model = _FakeModel(unknown_languages={"zz"})
+    text, _detected = _run(model, b"audio", "zz")
+    assert text == "سلام"
+    assert [call["language"] for call in model.calls] == ["zz", None]
 
 
 def test_every_language_has_a_coach_voice() -> None:
