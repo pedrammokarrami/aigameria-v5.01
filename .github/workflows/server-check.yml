@@ -36,34 +36,35 @@ jobs:
           import math, struct, time, urllib.error, urllib.request
 
 
-          def tone():
+          def tone(seconds=1.2):
               rate = 16000
-              samples = [int(4000 * math.sin(2 * math.pi * 220 * i / rate)) for i in range(int(rate * 1.2))]
+              samples = [int(4000 * math.sin(2 * math.pi * 220 * i / rate)) for i in range(int(rate * seconds))]
               data = b"".join(struct.pack("<h", s) for s in samples)
               return (b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt "
                       + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
                       + b"data" + struct.pack("<I", len(data)) + data)
 
 
-          def ask(label):
+          def ask(label, seconds, query):
               request = urllib.request.Request(
-                  "http://127.0.0.1:8095/api/v1/voice?lang=auto",
-                  data=tone(),
+                  "http://127.0.0.1:8095/api/v1/voice" + query,
+                  data=tone(seconds),
                   headers={"Content-Type": "audio/wav"},
                   method="POST",
               )
               started = time.time()
               try:
                   with urllib.request.urlopen(request, timeout=90) as answer:
-                      print(label, "status", answer.status, "in", round(time.time() - started, 2), "s", answer.read().decode()[:500])
+                      print(label, "status", answer.status, "in", round(time.time() - started, 2), "s", answer.read().decode()[:300])
               except urllib.error.HTTPError as error:
-                  print(label, "status", error.code, "in", round(time.time() - started, 2), "s", error.read().decode()[:500])
+                  print(label, "status", error.code, "in", round(time.time() - started, 2), "s", error.read().decode()[:300])
               except Exception as error:
                   print(label, "failed in", round(time.time() - started, 2), "s:", error)
 
 
-          ask("first")
-          ask("second")
+          ask("short auto", 1.2, "?lang=auto")
+          ask("long auto", 4.0, "?lang=auto")
+          ask("long fa", 4.0, "?lang=fa")
           PY
           cat > /tmp/voice-check.sh <<'SH'
           set -u
