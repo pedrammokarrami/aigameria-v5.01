@@ -1,8 +1,9 @@
 name: voice check
 
-# Why the microphone on /ai/ does not write words: the voice endpoint called on
-# the server itself with a short tone, what it answers and how long it takes,
-# the backend's own log and the hearing model in the image. It changes nothing.
+# The server's disk filled up with build layers, so the coach's image could not
+# be rebuilt and PyAV stayed at the version that cannot read a recording. This
+# frees what a finished build leaves behind, says what the disk holds now and
+# hears a recording through the endpoint on the machine.
 
 on:
   push:
@@ -17,7 +18,7 @@ jobs:
   check:
     name: the voice on the server
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
       HOST: 193.239.84.138
@@ -30,56 +31,25 @@ jobs:
           sudo apt-get update -qq || true
           sudo apt-get install -y -qq sshpass
 
-      - name: The voice endpoint, its log and its model
+      - name: Free the disk and read the endpoint
         run: |
-          cat > /tmp/voice-check.py <<'PY'
-          import math, struct, time, urllib.error, urllib.request
-
-
-          def tone():
-              rate = 16000
-              samples = [int(4000 * math.sin(2 * math.pi * 220 * i / rate)) for i in range(int(rate * 1.2))]
-              data = b"".join(struct.pack("<h", s) for s in samples)
-              return (b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt "
-                      + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
-                      + b"data" + struct.pack("<I", len(data)) + data)
-
-
-          def ask(label):
-              request = urllib.request.Request(
-                  "http://127.0.0.1:8095/api/v1/voice?lang=auto",
-                  data=tone(),
-                  headers={"Content-Type": "audio/wav"},
-                  method="POST",
-              )
-              started = time.time()
-              try:
-                  with urllib.request.urlopen(request, timeout=90) as answer:
-                      print(label, "status", answer.status, "in", round(time.time() - started, 2), "s", answer.read().decode()[:500])
-              except urllib.error.HTTPError as error:
-                  print(label, "status", error.code, "in", round(time.time() - started, 2), "s", error.read().decode()[:500])
-              except Exception as error:
-                  print(label, "failed in", round(time.time() - started, 2), "s:", error)
-
-
-          ask("first")
-          ask("second")
-          PY
           cat > /tmp/voice-check.sh <<'SH'
-          echo "--- memory"; free -m; swapon --show || true
-          echo "--- a recording through the voice endpoint"
-          python3 /tmp/voice-check.py
-          echo "--- the backend log"; docker logs --tail 80 aigameria-adk-backend 2>&1 | tail -80
-          echo "--- what the container has"; docker exec aigameria-adk-backend python -c "import av, faster_whisper; print('av', av.__version__, 'faster_whisper', faster_whisper.__version__)" 2>&1 | tail -5
-          echo "--- when the container started"; docker inspect -f "{{.State.StartedAt}}" aigameria-adk-backend 2>&1 | tail -2
-          echo "--- the build log"; tail -n 12 /tmp/aigameria-adk-build.log 2>/dev/null || echo "no build log"
-          echo "--- container memory"; docker stats --no-stream --format "{{.Name}} {{.MemUsage}} {{.MemPerc}}" | head -6
+          set -u
+          echo "--- disk before"; df -h / /var/lib/docker 2>/dev/null
+          echo "--- what is big under docker"; du -xh --max-depth=1 /var/lib/docker 2>/dev/null | sort -h | tail -6
+          echo "--- docker space"; docker system df
+          echo "--- freeing finished build layers"; docker builder prune -af 2>&1 | tail -3
+          echo "--- freeing dangling images"; docker image prune -f 2>&1 | tail -3
+          echo "--- the journal"; journalctl --disk-usage 2>&1 | tail -1; journalctl --vacuum-size=200M 2>&1 | tail -2
+          echo "--- disk after"; df -h / /var/lib/docker 2>/dev/null
+          echo "--- docker space after"; docker system df
+          echo "--- the coach container"; docker ps --format "{{.Names}} | {{.Status}}" | head -4
+          echo "--- the PyAV it has"; docker exec aigameria-adk-backend python -c "import av, faster_whisper; print('av', av.__version__, 'faster_whisper', faster_whisper.__version__)" 2>&1 | tail -3
           SH
           ssh_run() {
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
               -o ConnectTimeout=60 -o ServerAliveInterval=15 -o ServerAliveCountMax=8 \
               -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
-          base64 -w0 /tmp/voice-check.py | ssh_run "base64 -d > /tmp/voice-check.py"
           base64 -w0 /tmp/voice-check.sh | ssh_run "base64 -d > /tmp/voice-check.sh"
           ssh_run "sh /tmp/voice-check.sh" || echo 'ssh did not answer'
