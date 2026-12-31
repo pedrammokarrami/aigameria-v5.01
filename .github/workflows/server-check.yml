@@ -70,7 +70,9 @@ jobs:
           echo "--- a recording through the voice endpoint"
           python3 /tmp/voice-check.py
           echo "--- the backend log"; docker logs --tail 80 aigameria-adk-backend 2>&1 | tail -80
-          echo "--- what the container has"; docker exec aigameria-adk-backend python -c "import faster_whisper; print('faster_whisper', faster_whisper.__version__)" 2>&1 | tail -5
+          echo "--- what the container has"; docker exec aigameria-adk-backend python -c "import av, faster_whisper; print('av', av.__version__, 'faster_whisper', faster_whisper.__version__)" 2>&1 | tail -5
+          echo "--- when the container started"; docker inspect -f "{{.State.StartedAt}}" aigameria-adk-backend 2>&1 | tail -2
+          echo "--- the build log"; tail -n 12 /tmp/aigameria-adk-build.log 2>/dev/null || echo "no build log"
           echo "--- container memory"; docker stats --no-stream --format "{{.Name}} {{.MemUsage}} {{.MemPerc}}" | head -6
           SH
           ssh_run() {
