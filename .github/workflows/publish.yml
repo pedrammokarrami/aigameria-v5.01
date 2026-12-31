@@ -243,9 +243,24 @@ jobs:
           base64 -w0 apps/api/scripts/sync_local_gateway_key.py | ssh_run "base64 -d > /tmp/sync_local_gateway_key.py && cd $TREE/apps/api && ([ -f .env ] || cp .env.example .env) && python3 /tmp/sync_local_gateway_key.py --env .env"
           # The build installs the Python packages and lays the hearing model
           # into the image, so it takes minutes: it runs on the server on its
-          # own and the workflow reads the new coach back. A dropped SSH
-          # session therefore no longer stops the deploy half done.
+          # own and the wait is kept there, in one connection. A session that
+          # drops cannot end the wait early and take a half-built image for the
+          # new one.
+          before=$(ssh_run "docker inspect -f '{{.State.StartedAt}}' aigameria-adk-backend 2>/dev/null || echo none")
           ssh_run "cd $TREE/apps/api && (nohup sh -c 'docker compose up -d --build' > /tmp/aigameria-adk-build.log 2>&1 < /dev/null & echo \$! > /tmp/aigameria-adk-build.pid) && cat /tmp/aigameria-adk-build.pid"
+          ssh_run 'pid=$(cat /tmp/aigameria-adk-build.pid); waited=0
+                   while kill -0 "$pid" 2>/dev/null; do
+                     sleep 5
+                     waited=$((waited + 5))
+                     if [ "$waited" -ge 900 ]; then echo "the build is still running after 15 minutes"; tail -n 15 /tmp/aigameria-adk-build.log; exit 1; fi
+                   done
+                   echo "the build finished after ${waited}s: $(tail -n 1 /tmp/aigameria-adk-build.log)"'
+          after=$(ssh_run "docker inspect -f '{{.State.StartedAt}}' aigameria-adk-backend 2>/dev/null || echo none")
+          if [ "$before" = "$after" ]; then
+            echo 'the coach container was not replaced: its image did not change'
+          else
+            echo "the coach container was replaced: $before -> $after"
+          fi
           health=''
           for attempt in $(seq 1 90); do
             if curl -fsS -m 10 "https://aigameria.com/aigameria-ai/health?deploy=$(date +%s)" -o /tmp/aigameria-health.json \
