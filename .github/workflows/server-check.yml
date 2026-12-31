@@ -1,12 +1,8 @@
-name: server check
+name: voice check
 
-# Why aigameria.com is not answering: the machine's own state — load, memory,
-# disk, nginx, the containers and the coach's build log — read over the same
-# SSH the publish job uses. Nothing on the server is changed here.
-#
-# The machine took the first check's connections and never finished the SSH
-# banner, so the whole state is read in one connection with a long wait: a
-# machine busy with a build answers slowly, not never.
+# Why the microphone on /ai/ does not write words: the voice endpoint called on
+# the server itself with a short tone, what it answers and how long it takes,
+# the backend's own log and the hearing model in the image. It changes nothing.
 
 on:
   push:
@@ -19,9 +15,9 @@ permissions:
 
 jobs:
   check:
-    name: is the server answering
+    name: the voice on the server
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     env:
       SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
       HOST: 193.239.84.138
@@ -34,28 +30,35 @@ jobs:
           sudo apt-get update -qq || true
           sudo apt-get install -y -qq sshpass
 
-      - name: The live site from outside
-        run: |
-          for url in https://aigameria.com/ https://aigameria.com/aigameria-ai/health; do
-            curl -sS -m 45 -o /dev/null -w "$url status=%{http_code} time=%{time_total}s\n" "$url" || echo "$url did not answer"
-          done
-
-      - name: The machine, in one connection
+      - name: The voice endpoint, its log and its model
         run: |
           sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-            -o ConnectTimeout=180 -o ServerAliveInterval=15 -o ServerAliveCountMax=8 \
+            -o ConnectTimeout=60 -o ServerAliveInterval=15 -o ServerAliveCountMax=8 \
             -p "$PORT" "$SSH_USER@$HOST" '
-              echo "--- uptime"; uptime; uptime -s
-              echo "--- memory"; free -m
-              echo "--- swap"; swapon --show || true
-              echo "--- load"; cat /proc/loadavg; nproc
-              echo "--- disk"; df -h / /var/lib/docker 2>/dev/null
-              echo "--- out of memory"; dmesg -T | grep -iE "out of memory|killed process|oom" | tail -10
-              echo "--- nginx"; systemctl is-active nginx; systemctl status nginx --no-pager | head -12
-              echo "--- ports"; ss -lntp | grep -E ":(80|443|8095|16379) " | head -10
-              echo "--- containers"; timeout 20 docker ps -a --format "{{.Names}} | {{.Status}} | {{.Image}}" | head -12
-              echo "--- docker space"; timeout 20 docker system df
-              echo "--- busiest"; ps -eo pid,etime,pcpu,pmem,comm,args --sort=-pcpu | head -12
-              echo "--- coach build"; cat /tmp/aigameria-adk-build.pid 2>/dev/null; tail -n 30 /tmp/aigameria-adk-build.log 2>/dev/null || echo "no build log"
-              echo "--- coach health"; curl -s -m 8 http://127.0.0.1:8095/health | head -c 400
+              echo "--- memory"; free -m; swapon --show || true
+              echo "--- containers"; docker ps --format "{{.Names}} | {{.Status}}" | head -8
+              echo "--- a recording through the voice endpoint"
+              python3 - <<PY
+import math, struct, time, urllib.request
+rate = 16000
+samples = [int(4000 * math.sin(2 * math.pi * 220 * i / rate)) for i in range(int(rate * 1.2))]
+data = b"".join(struct.pack("<h", s) for s in samples)
+wav = (b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt "
+       + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
+       + b"data" + struct.pack("<I", len(data)) + data)
+request = urllib.request.Request(
+    "http://127.0.0.1:8095/api/v1/voice?lang=auto",
+    data=wav,
+    headers={"Content-Type": "audio/wav"},
+    method="POST",
+)
+started = time.time()
+try:
+    with urllib.request.urlopen(request, timeout=60) as answer:
+        print("status", answer.status, "in", round(time.time() - started, 2), "s", answer.read().decode()[:400])
+except Exception as error:
+    print("failed in", round(time.time() - started, 2), "s:", error)
+PY
+              echo "--- the backend log"; docker logs --tail 60 aigameria-adk-backend 2>&1 | tail -60
+              echo "--- the model in the image"; docker exec aigameria-adk-backend sh -c "ls /opt/hf 2>/dev/null | head; du -sh /opt/hf 2>/dev/null" || true
             ' || echo 'ssh did not answer'
