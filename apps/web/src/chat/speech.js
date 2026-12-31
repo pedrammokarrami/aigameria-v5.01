@@ -8,6 +8,19 @@ let current = null;
 let currentAudio = null;
 let audioContext = null;
 
+// What the language just heard wears on this device: the pack that arrived for
+// it picks the voice, the locale and the pace the answer is said in, so the
+// same coach does not read one answer in one voice and the next in another.
+let profile = null;
+
+export function setVoiceProfile(next) {
+  profile = next && next.code ? next : null;
+}
+
+export function voiceProfile() {
+  return profile;
+}
+
 function unlockAudio() {
   if (typeof window === 'undefined') return null;
   const Context = window.AudioContext || window.webkitAudioContext;
@@ -90,16 +103,21 @@ function speakWithDevice(plan) {
   synth.cancel();
 
   const voice = plan.voice || {};
+  // The pack of the language just heard speaks first: its locale and its pace,
+  // unless the answer itself asks for another voice.
+  const locale = profile?.locale || voice.locale || plan.language || 'en-US';
   const utterance = new SpeechSynthesisUtterance(String(plan.text));
-  utterance.lang = voice.locale || plan.language || 'en-US';
-  utterance.rate = Number(voice.rate) || 1;
-  utterance.pitch = Number(voice.pitch) || 1;
+  utterance.lang = locale;
+  utterance.rate = Number(voice.rate) || Number(profile?.rate) || 1;
+  utterance.pitch = Number(voice.pitch) || Number(profile?.pitch) || 1;
   utterance.volume = voice.volume === undefined ? 1 : Number(voice.volume);
 
   const lang = String(utterance.lang).toLowerCase();
-  const prefix = String(plan.language || '').toLowerCase();
+  const prefix = String(plan.language || profile?.code || '').toLowerCase();
   const voices = synth.getVoices ? synth.getVoices() : [];
+  const named = (profile?.voices || []).map((name) => String(name).toLowerCase());
   const chosen =
+    voices.find((item) => named.includes(String(item.name || '').toLowerCase())) ||
     voices.find((item) => String(item.lang || '').toLowerCase() === lang) ||
     voices.find((item) => String(item.lang || '').toLowerCase().startsWith(`${prefix}-`));
   if (chosen) utterance.voice = chosen;

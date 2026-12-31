@@ -105,6 +105,16 @@ jobs:
           node --check apps/web/petros-local/sw.js
           node --test tests/coach-attachments.test.mjs
           node --test tests/local-server-policy.test.mjs
+          node --check apps/web/src/chat/voice.js
+          node --check apps/web/src/chat/speech.js
+          node --check apps/web/src/voice/packs.js
+          node --check apps/web/src/voice/petros-download.js
+          node --check apps/web/src/ui/voice-pack-view.js
+          node --test tests/voice-packs.test.mjs
+          test -f apps/web/voice-packs/voice-packs.json
+          grep -q 'voice-packs.json' apps/web/src/voice/packs.js
+          grep -q 'src/voice-pack.css' apps/web/index.html
+          echo 'the voice languages are downloaded on the device and read from there'
           echo 'every AI page calls the Aigameria backend first'
 
   console-sounds:

@@ -9,7 +9,9 @@ import { connectBackend, backendBase } from './chat/aigameria-backend.js';
 import { prepareAttachment } from './chat/media.js';
 import { ensureLocalServer } from './chat/local-server.js';
 import { transcribeVoice } from './chat/voice.js';
-import { speakPlan } from './chat/speech.js';
+import { speakPlan, setVoiceProfile, stopSpeech } from './chat/speech.js';
+import { normalizeLanguage, profileFor, profileFrom, loadBundle } from './voice/packs.js';
+import { openVoicePackView } from './ui/voice-pack-view.js';
 import { MediaHud } from './ui/media-hud.js';
 import { LogoCycle } from './ai/logo-cycle.js';
 
@@ -1137,8 +1139,11 @@ function queuePiece(session, blob, type) {
   session.queue = session.queue
     .then(async () => {
       try {
-        const said = await transcribeVoice(blob, type, { base: VOICE_URL, language: voiceLanguage() });
-        if (said) appendWords(session, said);
+        const heard = await transcribeVoice(blob, type, { base: VOICE_URL, language: voiceLanguage() });
+        if (heard?.text) appendWords(session, heard.text);
+        // The language that was spoken is what the coach answers in: the pack
+        // for it is checked on this device, and fetched when it is not here.
+        if (heard?.language) prepareLanguage(heard.language);
       } catch (error) {
         session.failed = true;
         notify(String((error && error.message) || error));
@@ -1165,6 +1170,38 @@ function appendWords(session, said) {
   updateSend();
   captionEl.textContent = '';
   captionEl.classList.remove('is-note');
+}
+
+// The voice answers in the language it was spoken to. A language this device
+// already holds is used at once; one it does not hold opens the card in the
+// middle of the page, and its pack comes in with Petros Download while the
+// message itself is already on its way — the check never holds a turn.
+let preparingLanguage = '';
+
+async function prepareLanguage(tag) {
+  const code = normalizeLanguage(tag);
+  if (!code) return;
+  // The pack may already be on this device without having been read into the
+  // page yet; only a language the device truly lacks asks for the card.
+  let held = profileFor(code);
+  if (!held) {
+    const bundle = await loadBundle();
+    held = bundle ? profileFrom(bundle, code) : null;
+  }
+  if (held) {
+    setVoiceProfile(held);
+    return;
+  }
+  if (preparingLanguage === code) return;
+  preparingLanguage = code;
+  openVoicePackView({ language: code })
+    .then((profile) => {
+      if (profile) setVoiceProfile(profile);
+    })
+    .catch(() => notify('The voice for that language could not be kept on this device.'))
+    .finally(() => {
+      preparingLanguage = '';
+    });
 }
 
 // A piece is closed on a clear pause after speech, or when it has run long
@@ -1401,6 +1438,9 @@ async function toggleMic() {
     stopVoice();
     return;
   }
+  // Speaking to the coach stops the coach: the answer being read aloud is cut
+  // the moment the person starts, the way a conversation takes turns.
+  stopSpeech();
   startingVoice = true;
   try {
     await startVoice();
@@ -1419,6 +1459,17 @@ function readMic() {
 }
 
 micBtn.addEventListener('click', toggleMic);
+
+// The card of the voice languages opens without a language having been heard
+// yet: a host page, a shortcut, or the page's own address with ?voice=1.
+window.petrosVoice = {
+  open: () => openVoicePackView({ reason: 'manual' }),
+  prepare: prepareLanguage,
+};
+
+if (/[?&]voice=1/.test(location.search)) {
+  window.addEventListener('load', () => openVoicePackView({ reason: 'manual' }));
+}
 
 // -------------------------------------------------------------------- lightbox
 

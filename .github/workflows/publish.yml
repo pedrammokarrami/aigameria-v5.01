@@ -216,25 +216,35 @@ jobs:
         run: |
           set -euo pipefail
           ssh_run() {
-            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$PORT" "$SSH_USER@$HOST" "$@"
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=15 -o ServerAliveCountMax=8 -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
           # The coach is apps/api of the same checkout: a fresh checkout has no
           # .env, so the example's defaults are copied and an existing .env is
           # never overwritten. The node's own free model gateway key (its
           # local forwardKey) is written into that .env beside it, never
           # printed and never in git.
-          base64 -w0 apps/api/scripts/sync_local_gateway_key.py | ssh_run "base64 -d > /tmp/sync_local_gateway_key.py && cd $TREE/apps/api && ([ -f .env ] || cp .env.example .env) && python3 /tmp/sync_local_gateway_key.py --env .env && docker compose up -d --build"
+          base64 -w0 apps/api/scripts/sync_local_gateway_key.py | ssh_run "base64 -d > /tmp/sync_local_gateway_key.py && cd $TREE/apps/api && ([ -f .env ] || cp .env.example .env) && python3 /tmp/sync_local_gateway_key.py --env .env"
+          # The build installs the Python packages and lays the hearing model
+          # into the image, so it takes minutes: it runs on the server on its
+          # own and the workflow reads the new coach back. A dropped SSH
+          # session therefore no longer stops the deploy half done.
+          ssh_run "cd $TREE/apps/api && (nohup sh -c 'docker compose up -d --build' > /tmp/aigameria-adk-build.log 2>&1 < /dev/null & echo \$! > /tmp/aigameria-adk-build.pid) && cat /tmp/aigameria-adk-build.pid"
           health=''
-          for attempt in 1 2 3 4 5 6; do
-            if ssh_run "curl -fsS -m 10 http://127.0.0.1:8095/health"; then
+          for attempt in $(seq 1 90); do
+            if curl -fsS -m 10 "https://aigameria.com/aigameria-ai/health?deploy=$(date +%s)" -o /tmp/aigameria-health.json \
+              && grep -q '"petros_enabled"' /tmp/aigameria-health.json; then
               health='yes'
               break
             fi
-            echo "the coach has not answered yet: attempt $attempt"
-            sleep 5
+            echo "the coach has not answered with the new build yet: attempt $attempt"
+            sleep 10
           done
-          test -n "$health" || { echo 'the coach is not up' >&2; exit 1; }
-          echo 'the coach is up'
+          if [ -z "$health" ]; then
+            ssh_run "tail -n 60 /tmp/aigameria-adk-build.log" || true
+            echo 'the coach is not up with the new build' >&2
+            exit 1
+          fi
+          echo 'the coach is up, from the new build'
 
       - name: The wallet and the arena adapter
         run: |
@@ -321,4 +331,6 @@ jobs:
           curl -fsS -m 20 "https://aigameria.com/aigameria-ai/health" -o "$tmp/health"
           grep -q '"status":"ok"' "$tmp/health" \
             || { echo 'the coach is not answering through the site' >&2; exit 1; }
+          grep -q '"petros_enabled"' "$tmp/health" \
+            || { echo 'the coach served is not the build of this deployment' >&2; exit 1; }
           echo 'the hub, the account page, the level, the social page, the core and the coach are live'

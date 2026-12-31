@@ -108,3 +108,20 @@ def test_nothing_to_say_asks_for_no_voice() -> None:
     assert answer["ok"] is False
     assert answer["audio"] == b""
     assert answer["reason"]
+
+
+def test_a_hearing_that_runs_out_of_time_is_told_rather_than_left_waiting(monkeypatch) -> None:
+    import asyncio
+    import time
+
+    import app.hear as hear_module
+
+    def slow_load(size):
+        time.sleep(1.2)
+        return _FakeModel()
+
+    monkeypatch.setattr(hear_module, "_load", slow_load)
+    answer = asyncio.run(_hear(b"audio", language="auto", model_size="tiny", timeout=0.2))
+    assert answer["ok"] is False
+    assert answer["text"] == ""
+    assert "still loading" in answer["reason"] or "too long" in answer["reason"]

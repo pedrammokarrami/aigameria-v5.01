@@ -7,9 +7,11 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source = readFileSync(new URL('../apps/web/petros-local/policy.js', import.meta.url), 'utf8');
-const context = vm.createContext({});
-vm.runInContext(source, context);
-const policy = context.PetrosLocalPolicy;
+// The script runs in this same realm, so the lists and maps it builds are the
+// ones this check compares against: a context of its own would give every
+// object a prototype the assertions do not know.
+vm.runInThisContext(source, { filename: 'apps/web/petros-local/policy.js' });
+const policy = globalThis.PetrosLocalPolicy;
 
 const NOW = 1_800_000_000_000;
 

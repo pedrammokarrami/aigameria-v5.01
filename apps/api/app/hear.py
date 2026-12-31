@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import io
+import logging
 import os
+import threading
 from typing import Any, Dict, Optional
 
 # The hearing: the lighter path for the voice. faster-whisper runs on the CPU
@@ -11,22 +13,55 @@ from typing import Any, Dict, Optional
 # `AIGAMERIA_STT_MODEL` names another size (tiny, base, small, medium, turbo).
 DEFAULT_MODEL = "small"
 
+# The hearing has a deadline: a page that waits for words is told that none are
+# coming instead of being left at an empty message box.
+HEAR_TIMEOUT_S = 25.0
+
 # What "no language named" is called on the wire: the browser asks for `auto`
 # and Whisper picks the language from the speech itself, so one button answers
 # every language without a setting.
 AUTO_LANGUAGES = {"", "auto", "any", "none", "*"}
 
+log = logging.getLogger(__name__)
+
 _models: Dict[str, Any] = {}
+_load_lock = threading.Lock()
 
 
 def _load(size: str):
     model = _models.get(size)
-    if model is None:
-        from faster_whisper import WhisperModel
+    if model is not None:
+        return model
+    # One load at a time: two recordings arriving on a cold server share the
+    # model that is being read for them instead of loading a second copy.
+    with _load_lock:
+        model = _models.get(size)
+        if model is None:
+            from faster_whisper import WhisperModel
 
-        model = WhisperModel(size, device="cpu", compute_type="int8")
-        _models[size] = model
+            model = WhisperModel(size, device="cpu", compute_type="int8")
+            _models[size] = model
     return model
+
+
+def _size(model_size: Optional[str] = None) -> str:
+    return model_size or os.getenv("AIGAMERIA_STT_MODEL") or DEFAULT_MODEL
+
+
+async def warm(model_size: Optional[str] = None) -> bool:
+    """Load the hearing model before the first recording asks for it.
+
+    The load runs in a worker thread, so the service keeps answering every page
+    while a cold model is read: the first thing said on a fresh server is never
+    the thing that pays for loading it. A model that cannot be loaded here is
+    left for the first recording to report.
+    """
+    try:
+        await asyncio.to_thread(_load, _size(model_size))
+        return True
+    except Exception as error:  # noqa: BLE001
+        log.warning("the hearing model could not be loaded ahead of time: %s", error)
+        return False
 
 
 def _language_code(language: Optional[str]) -> Optional[str]:
@@ -65,13 +100,29 @@ async def hear(
     *,
     language: Optional[str] = None,
     model_size: Optional[str] = None,
+    timeout: float = HEAR_TIMEOUT_S,
 ) -> Dict[str, Any]:
     """The words of a recording, in the language that was said."""
     if not audio:
         return {"ok": False, "text": "", "language": language or "", "reason": "nothing was sent"}
-    size = model_size or os.getenv("AIGAMERIA_STT_MODEL") or DEFAULT_MODEL
+    size = _size(model_size)
+    # One budget covers the load and the reading together, so a slow model and
+    # a long recording can never add up to a page left waiting.
+    deadline = asyncio.get_running_loop().time() + max(1.0, float(timeout))
+    # The model is loaded and the recording is read in worker threads: neither
+    # ever holds the service's event loop, so every other page keeps answering
+    # while a cold model is being read.
     try:
-        model = _load(size)
+        model = await asyncio.wait_for(
+            asyncio.to_thread(_load, size), timeout=max(0.1, deadline - asyncio.get_running_loop().time())
+        )
+    except asyncio.TimeoutError:
+        return {
+            "ok": False,
+            "text": "",
+            "language": language or "",
+            "reason": "the hearing model is still loading",
+        }
     except Exception as error:  # noqa: BLE001
         return {
             "ok": False,
@@ -79,8 +130,25 @@ async def hear(
             "language": language or "",
             "reason": f"the hearing model is not ready: {error}",
         }
+    left = deadline - asyncio.get_running_loop().time()
+    if left <= 0:
+        return {
+            "ok": False,
+            "text": "",
+            "language": language or "",
+            "reason": "the hearing took too long",
+        }
     try:
-        text, detected = await asyncio.to_thread(_run, model, audio, language)
+        text, detected = await asyncio.wait_for(
+            asyncio.to_thread(_run, model, audio, language), timeout=left
+        )
+    except asyncio.TimeoutError:
+        return {
+            "ok": False,
+            "text": "",
+            "language": language or "",
+            "reason": "the hearing took too long",
+        }
     except Exception as error:  # noqa: BLE001
         return {"ok": False, "text": "", "language": language or "", "reason": str(error)}
     if not text:
