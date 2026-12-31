@@ -32,33 +32,40 @@ jobs:
 
       - name: The voice endpoint, its log and its model
         run: |
-          sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-            -o ConnectTimeout=60 -o ServerAliveInterval=15 -o ServerAliveCountMax=8 \
-            -p "$PORT" "$SSH_USER@$HOST" '
-              echo "--- memory"; free -m; swapon --show || true
-              echo "--- containers"; docker ps --format "{{.Names}} | {{.Status}}" | head -8
-              echo "--- a recording through the voice endpoint"
-              python3 - <<PY
-import math, struct, time, urllib.request
-rate = 16000
-samples = [int(4000 * math.sin(2 * math.pi * 220 * i / rate)) for i in range(int(rate * 1.2))]
-data = b"".join(struct.pack("<h", s) for s in samples)
-wav = (b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt "
-       + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
-       + b"data" + struct.pack("<I", len(data)) + data)
-request = urllib.request.Request(
-    "http://127.0.0.1:8095/api/v1/voice?lang=auto",
-    data=wav,
-    headers={"Content-Type": "audio/wav"},
-    method="POST",
-)
-started = time.time()
-try:
-    with urllib.request.urlopen(request, timeout=60) as answer:
-        print("status", answer.status, "in", round(time.time() - started, 2), "s", answer.read().decode()[:400])
-except Exception as error:
-    print("failed in", round(time.time() - started, 2), "s:", error)
-PY
-              echo "--- the backend log"; docker logs --tail 60 aigameria-adk-backend 2>&1 | tail -60
-              echo "--- the model in the image"; docker exec aigameria-adk-backend sh -c "ls /opt/hf 2>/dev/null | head; du -sh /opt/hf 2>/dev/null" || true
-            ' || echo 'ssh did not answer'
+          cat > /tmp/voice-check.py <<'PY'
+          import math, struct, time, urllib.request
+          rate = 16000
+          samples = [int(4000 * math.sin(2 * math.pi * 220 * i / rate)) for i in range(int(rate * 1.2))]
+          data = b"".join(struct.pack("<h", s) for s in samples)
+          wav = (b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt "
+                 + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
+                 + b"data" + struct.pack("<I", len(data)) + data)
+          request = urllib.request.Request(
+              "http://127.0.0.1:8095/api/v1/voice?lang=auto",
+              data=wav,
+              headers={"Content-Type": "audio/wav"},
+              method="POST",
+          )
+          started = time.time()
+          try:
+              with urllib.request.urlopen(request, timeout=60) as answer:
+                  print("status", answer.status, "in", round(time.time() - started, 2), "s", answer.read().decode()[:400])
+          except Exception as error:
+              print("failed in", round(time.time() - started, 2), "s:", error)
+          PY
+          cat > /tmp/voice-check.sh <<'SH'
+          echo "--- memory"; free -m; swapon --show || true
+          echo "--- containers"; docker ps --format "{{.Names}} | {{.Status}}" | head -8
+          echo "--- a recording through the voice endpoint"
+          python3 /tmp/voice-check.py
+          echo "--- the backend log"; docker logs --tail 60 aigameria-adk-backend 2>&1 | tail -60
+          echo "--- the model in the image"; docker exec aigameria-adk-backend sh -c "ls /opt/hf 2>/dev/null | head; du -sh /opt/hf 2>/dev/null" || true
+          SH
+          ssh_run() {
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=60 -o ServerAliveInterval=15 -o ServerAliveCountMax=8 \
+              -p "$PORT" "$SSH_USER@$HOST" "$@"
+          }
+          base64 -w0 /tmp/voice-check.py | ssh_run "base64 -d > /tmp/voice-check.py"
+          base64 -w0 /tmp/voice-check.sh | ssh_run "base64 -d > /tmp/voice-check.sh"
+          ssh_run "sh /tmp/voice-check.sh" || echo 'ssh did not answer'
