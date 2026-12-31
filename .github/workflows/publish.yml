@@ -246,6 +246,10 @@ jobs:
           # own and the wait is kept there, in one connection. A session that
           # drops cannot end the wait early and take a half-built image for the
           # new one.
+          # Another project on this machine (the code-studio deploy) also keeps
+          # a coach named aigameria-adk-backend on 8095. It is put away first,
+          # so the coach built here is the one the route answers from.
+          ssh_run "docker rm -f aigameria-adk-backend >/dev/null 2>&1 || true; fuser -k 8095/tcp 2>/dev/null || true"
           before=$(ssh_run "docker inspect -f '{{.State.StartedAt}}' aigameria-adk-backend 2>/dev/null || echo none")
           ssh_run "cd $TREE/apps/api && (nohup sh -c 'docker compose up -d --build' > /tmp/aigameria-adk-build.log 2>&1 < /dev/null & echo \$! > /tmp/aigameria-adk-build.pid) && cat /tmp/aigameria-adk-build.pid"
           ssh_run 'pid=$(cat /tmp/aigameria-adk-build.pid); waited=0
