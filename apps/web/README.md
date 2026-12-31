@@ -242,6 +242,34 @@ is greyed until there is something to send, and `Enter` sends. The stack takes 3
 to 46 percent of the height at every size, so the core keeps the room above it;
 on a phone on its side the status pill stands aside for the conversation.
 
+## The local server in this browser
+
+`local-server.html` is the site's own version of the AI Petros API's `/get-ai`
+page. It starts a **local server inside the visitor's browser** — a service
+worker (`petros-local/sw.js`, scope `/ai/petros-local/`) that answers an
+OpenAI-compatible API on this origin: `GET /v1/models`,
+`POST /v1/chat/completions` (streaming too), at
+`/ai/petros-local/u/<instance>/v1` with a key made on the device
+(`pk_local_…`). Nothing goes through the site's backend, so its limit is never
+what stops an answer.
+
+Each request is sent from the device to the **AI Petros API** first and, behind
+it, to the keyless backends the Petros local server itself uses. `policy.js`
+holds that rule: an upstream that answers a limit (402/403/429) or a server
+error rests for its `Retry-After` (a minute for a limit, a quarter of one for a
+server error) and the **next upstream answers the same request**; when every
+upstream has rested, the pool starts again from the top and asks once more —
+so a limit never becomes the answer. The rests are kept in Cache Storage, so
+they survive the browser stopping the worker.
+
+The page starts it on its own, and starts it again whenever it is missing: on
+every load it registers the worker, hands it the instance's config and reads
+its `/models`; a worker the browser stopped, a config it lost or a web page
+that moved to the background is met with another start (a reload once on the
+local-server page). The chat page calls the same `ensureLocalServer()` quietly
+on boot, so the server is always running on `/ai/` and `/coach/` too; the
+address and key are on `./local-server.html`, linked from the room shelf.
+
 ## Connecting an API
 
 Nothing is called until you connect one. The page only needs an object with a

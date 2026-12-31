@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030a12">
+  <meta name="description" content="Aigameria local server: an OpenAI-compatible API that runs in this browser, with no server limit.">
+  <title>AIGAMERIA — Local server</title>
+  <script>
+    // Opened at /coach/… it still lives beside the core at /ai/.
+    (function () {
+      if (/\/coach\/?$/i.test(location.pathname)) {
+        var base = document.createElement('base');
+        base.href = '/ai/';
+        document.head.appendChild(base);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./src/styles.css">
+  <style>
+    /* This page scrolls, unlike the one-room shell it takes its glass from. */
+    html, body { height: auto; min-height: 100%; }
+    body { overflow: auto; padding: 18px 14px calc(28px + env(safe-area-inset-bottom)); }
+    .local-head { max-width: 620px; margin: 0 auto 14px; display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 1; }
+    .local-back { align-self: flex-start; color: var(--muted); text-decoration: none; font-size: 13px; }
+    .local-back:hover { color: var(--ink); }
+    .local-head h1 { margin: 0; font-size: 20px; letter-spacing: 0.01em; }
+    .local-head h1 span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .local-wrap { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+    .local-card { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .local-card h2 { margin: 0; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .local-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink); }
+    .local-card ul { margin: 0; padding-inline-start: 18px; font-size: 14px; line-height: 1.6; }
+    .local-field { display: flex; flex-direction: column; gap: 6px; }
+    .local-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .local-row { display: flex; align-items: center; gap: 8px; }
+    .local-row code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(2, 9, 16, 0.5); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; direction: ltr; text-align: left; }
+    .local-row .action { flex: 0 0 auto; padding: 9px 12px; font-size: 13px; }
+    .local-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .local-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(140, 210, 255, 0.28); background: rgba(88, 220, 255, 0.08); color: #c9f2ff; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .local-small { font-size: 12.5px !important; color: var(--muted) !important; }
+    .local-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(4, 16, 28, 0.9); border: 1px solid var(--line-strong); color: var(--ink); font-size: 13px; z-index: 30; }
+  </style>
+</head>
+<body data-page="local-server">
+  <header class="local-head">
+    <a class="local-back" href="./">← Aigameria</a>
+    <h1>Aigameria local server <span lang="fa" dir="rtl">سرور لوکال در همین مرورگر</span></h1>
+  </header>
+
+  <main class="local-wrap">
+    <section class="glass local-card">
+      <div id="localStatus" class="status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="localStatusText">Starting…</span>
+      </div>
+      <p>
+        An OpenAI-compatible API that runs in <strong>this browser</strong> and answers for this
+        site. Every request leaves this device for the AI Petros API, and when one backend is at
+        its limit the next one answers in the same request — so a limit is never the end of an
+        answer. If the browser stops it, the page starts it again.
+      </p>
+      <div class="local-field">
+        <span class="local-label">API base URL</span>
+        <div class="local-row">
+          <code id="localUrl">—</code>
+          <button class="action ghost" id="copyUrl" type="button">Copy</button>
+        </div>
+      </div>
+      <div class="local-field">
+        <span class="local-label">API key</span>
+        <div class="local-row">
+          <code id="localKey">—</code>
+          <button class="action ghost" id="copyKey" type="button">Copy</button>
+        </div>
+      </div>
+      <div class="local-row">
+        <button class="action primary" id="localRestart" type="button">Start it again</button>
+      </div>
+      <div class="local-field">
+        <span class="local-label">Models</span>
+        <div class="local-chips" id="localModels"></div>
+      </div>
+    </section>
+
+    <section class="glass local-card">
+      <h2>How to call it</h2>
+      <p class="local-small">
+        <code>POST &lt;API base URL&gt;/chat/completions</code> with the header
+        <code>Authorization: Bearer &lt;key&gt;</code>, exactly like any OpenAI client:
+        <code>{"model":"petros-auto","messages":[{"role":"user","content":"Hello"}]}</code>.
+        <code>GET &lt;API base URL&gt;/models</code> lists the models. Streaming
+        (<code>"stream": true</code>) is answered as server-sent events.
+      </p>
+      <h2>Why it never hits a limit</h2>
+      <ul>
+        <li>The AI Petros API answers first; the keyless backends behind it are the fallback.</li>
+        <li>A limit or a server error rests that backend and the next one answers this same request.</li>
+        <li>When every backend has rested, the pool starts again from the top and asks once more.</li>
+        <li>The key is made here; the site's own backend and its limits are not in the path.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module">
+    import { ensureLocalServer, restartLocalServer } from './src/chat/local-server.js';
+
+    const statusText = document.getElementById('localStatusText');
+    const statusBox = document.getElementById('localStatus');
+    const urlEl = document.getElementById('localUrl');
+    const keyEl = document.getElementById('localKey');
+    const modelsEl = document.getElementById('localModels');
+
+    const LABELS = {
+      starting: 'Starting…',
+      running: 'Running in this browser',
+      restarting: 'Starting it again…',
+      failed: 'Not answering — trying again',
+      unsupported: 'This browser has no service worker',
+    };
+
+    function toast(message) {
+      const note = document.createElement('div');
+      note.className = 'glass local-toast';
+      note.textContent = message;
+      document.body.appendChild(note);
+      setTimeout(() => note.remove(), 2200);
+    }
+
+    async function copy(text, what) {
+      if (!text || text === '—') return;
+      try {
+        await navigator.clipboard.writeText(text);
+        toast(`${what} copied`);
+      } catch {
+        toast('Copy it by hand: long-press the field');
+      }
+    }
+
+    async function showModels(apiUrl, key) {
+      if (!apiUrl || !key) return;
+      try {
+        const response = await fetch(`${apiUrl}/models`, {
+          headers: { authorization: `Bearer ${key}` },
+          cache: 'no-store',
+        });
+        if (!response.ok) return;
+        const body = await response.json();
+        modelsEl.replaceChildren();
+        for (const model of body.data || []) {
+          const chip = document.createElement('span');
+          chip.className = 'local-chip';
+          chip.textContent = model.id;
+          modelsEl.appendChild(chip);
+        }
+      } catch {
+        /* the status pill already says whether it answers */
+      }
+    }
+
+    function onStatus(state) {
+      statusText.textContent = LABELS[state.status] || state.status;
+      statusBox.dataset.state = state.status;
+      if (state.apiUrl) urlEl.textContent = state.apiUrl;
+      if (state.key) keyEl.textContent = state.key;
+      if (state.status === 'running') showModels(state.apiUrl, state.key);
+    }
+
+    document.getElementById('copyUrl').addEventListener('click', () => copy(urlEl.textContent, 'URL'));
+    document.getElementById('copyKey').addEventListener('click', () => copy(keyEl.textContent, 'Key'));
+    document.getElementById('localRestart').addEventListener('click', async () => {
+      statusText.textContent = LABELS.restarting;
+      await restartLocalServer();
+    });
+
+    ensureLocalServer({ onStatus, allowReload: true });
+  </script>
+</body>
+</html>

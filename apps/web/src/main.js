@@ -7,6 +7,7 @@ import { PerformanceManager } from './ai/performance.js';
 import { ChatClient } from './chat/aigameria-adapter.js';
 import { connectBackend, backendBase } from './chat/aigameria-backend.js';
 import { prepareAttachment } from './chat/media.js';
+import { ensureLocalServer } from './chat/local-server.js';
 import { transcribeVoice } from './chat/voice.js';
 import { speakPlan } from './chat/speech.js';
 import { MediaHud } from './ui/media-hud.js';
@@ -1724,3 +1725,8 @@ boot();
 scene?.setLens(lens.current);
 updateCoachProgress();
 syncLensUI();
+
+// The visitor's own local server is kept alive on every page of the site: it
+// runs in this browser, starts itself again when the browser stops it, and
+// never holds the chat up. Its address and key are on ./local-server.html.
+ensureLocalServer().catch(() => {});

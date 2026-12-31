@@ -100,7 +100,11 @@ jobs:
           node --check apps/web/src/chat/aigameria-backend.js
           node --check apps/web/src/chat/aigameria-adapter.js
           node --check apps/web/src/chat/media.js
+          node --check apps/web/src/chat/local-server.js
+          node --check apps/web/petros-local/policy.js
+          node --check apps/web/petros-local/sw.js
           node --test tests/coach-attachments.test.mjs
+          node --test tests/local-server-policy.test.mjs
           echo 'every AI page calls the Aigameria backend first'
 
   console-sounds:
