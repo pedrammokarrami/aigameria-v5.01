@@ -272,13 +272,15 @@ host page that wants to drive the core directly.
 ## Notes and limits
 
 - No server or model is bundled.
-- Voice is written, not just recorded: the mic listens with the device's own
-  speech recognition (the internal AI, no key), which writes exactly what is said
-  into the message box, in Persian — the language the coach answers in
-  (`window.AIGAMERIA_SPEECH_LANG` names another). A browser without it records a
-  voice note instead, which is attached to the message as it is recorded.
-  A host page may name a voice service of its own with
-  `window.AIGAMERIA_VOICE_URL`, and the recording goes there instead.
+- Voice is written, not just recorded: the mic sends the speech in short pieces
+  to the site's own backend (`POST /aigameria-ai/api/v1/voice`, faster-whisper
+  on our own server — no outside voice service, no key). A clear pause closes a
+  piece, so the words appear in the message box while the sentence is still
+  being said, and the hearing picks the language from the speech itself, so
+  every language is answered (`window.AIGAMERIA_SPEECH_LANG` names one when a
+  host page wants it fixed). A browser that cannot record falls back to its own
+  speech recognition. A host page may name a voice service of its own with
+  `window.AIGAMERIA_VOICE_URL`.
 - Images and videos must be CORS-enabled to be used as WebGL textures.
 - Video sound starts muted (muted autoplay); the HUD unmutes.
 - WebGL failure falls back to a message; chat and the lightbox keep working.
