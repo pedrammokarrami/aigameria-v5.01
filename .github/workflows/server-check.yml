@@ -33,33 +33,45 @@ jobs:
       - name: The voice endpoint, its log and its model
         run: |
           cat > /tmp/voice-check.py <<'PY'
-          import math, struct, time, urllib.request
-          rate = 16000
-          samples = [int(4000 * math.sin(2 * math.pi * 220 * i / rate)) for i in range(int(rate * 1.2))]
-          data = b"".join(struct.pack("<h", s) for s in samples)
-          wav = (b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt "
-                 + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
-                 + b"data" + struct.pack("<I", len(data)) + data)
-          request = urllib.request.Request(
-              "http://127.0.0.1:8095/api/v1/voice?lang=auto",
-              data=wav,
-              headers={"Content-Type": "audio/wav"},
-              method="POST",
-          )
-          started = time.time()
-          try:
-              with urllib.request.urlopen(request, timeout=60) as answer:
-                  print("status", answer.status, "in", round(time.time() - started, 2), "s", answer.read().decode()[:400])
-          except Exception as error:
-              print("failed in", round(time.time() - started, 2), "s:", error)
+          import math, struct, time, urllib.error, urllib.request
+
+
+          def tone():
+              rate = 16000
+              samples = [int(4000 * math.sin(2 * math.pi * 220 * i / rate)) for i in range(int(rate * 1.2))]
+              data = b"".join(struct.pack("<h", s) for s in samples)
+              return (b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt "
+                      + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
+                      + b"data" + struct.pack("<I", len(data)) + data)
+
+
+          def ask(label):
+              request = urllib.request.Request(
+                  "http://127.0.0.1:8095/api/v1/voice?lang=auto",
+                  data=tone(),
+                  headers={"Content-Type": "audio/wav"},
+                  method="POST",
+              )
+              started = time.time()
+              try:
+                  with urllib.request.urlopen(request, timeout=90) as answer:
+                      print(label, "status", answer.status, "in", round(time.time() - started, 2), "s", answer.read().decode()[:500])
+              except urllib.error.HTTPError as error:
+                  print(label, "status", error.code, "in", round(time.time() - started, 2), "s", error.read().decode()[:500])
+              except Exception as error:
+                  print(label, "failed in", round(time.time() - started, 2), "s:", error)
+
+
+          ask("first")
+          ask("second")
           PY
           cat > /tmp/voice-check.sh <<'SH'
           echo "--- memory"; free -m; swapon --show || true
-          echo "--- containers"; docker ps --format "{{.Names}} | {{.Status}}" | head -8
           echo "--- a recording through the voice endpoint"
           python3 /tmp/voice-check.py
-          echo "--- the backend log"; docker logs --tail 60 aigameria-adk-backend 2>&1 | tail -60
-          echo "--- the model in the image"; docker exec aigameria-adk-backend sh -c "ls /opt/hf 2>/dev/null | head; du -sh /opt/hf 2>/dev/null" || true
+          echo "--- the backend log"; docker logs --tail 80 aigameria-adk-backend 2>&1 | tail -80
+          echo "--- what the container has"; docker exec aigameria-adk-backend python -c "import faster_whisper; print('faster_whisper', faster_whisper.__version__)" 2>&1 | tail -5
+          echo "--- container memory"; docker stats --no-stream --format "{{.Name}} {{.MemUsage}} {{.MemPerc}}" | head -6
           SH
           ssh_run() {
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \

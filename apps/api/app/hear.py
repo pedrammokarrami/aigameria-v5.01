@@ -48,6 +48,7 @@ def _load(size: str):
 
             model = WhisperModel(size, device="cpu", compute_type="int8")
             _models[size] = model
+            log.info("the hearing model %s is loaded", size)
     return model
 
 
@@ -165,6 +166,7 @@ async def hear(
             asyncio.to_thread(_load, size), timeout=max(0.1, deadline - asyncio.get_running_loop().time())
         )
     except asyncio.TimeoutError:
+        log.warning("the hearing model was still loading after %s s", round(timeout, 1))
         return {
             "ok": False,
             "text": "",
@@ -172,6 +174,7 @@ async def hear(
             "reason": "the hearing model is still loading",
         }
     except Exception as error:  # noqa: BLE001
+        log.warning("the hearing model could not be loaded: %s", error)
         return {
             "ok": False,
             "text": "",
@@ -191,6 +194,7 @@ async def hear(
             asyncio.to_thread(_run, model, audio, language), timeout=left
         )
     except asyncio.TimeoutError:
+        log.warning("the hearing did not finish within its %s s", round(timeout, 1))
         return {
             "ok": False,
             "text": "",
@@ -198,6 +202,7 @@ async def hear(
             "reason": "the hearing took too long",
         }
     except Exception as error:  # noqa: BLE001
+        log.warning("the recording could not be heard: %s", error)
         return {"ok": False, "text": "", "language": language or "", "reason": str(error)}
     if not text:
         return {
