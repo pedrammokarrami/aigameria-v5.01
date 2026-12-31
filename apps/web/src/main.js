@@ -1057,10 +1057,15 @@ function speechLanguage() {
 // The language the site's own hearing is asked for: the one a host page names
 // with window.AIGAMERIA_SPEECH_LANG, else whatever was spoken — the hearing
 // picks it from the speech, so every language is heard without a setting.
+// Finding the language costs a pass of its own on the server, so the pieces
+// after the first one of a message are heard in the language the first piece
+// already found.
+let heardLanguage = '';
+
 function voiceLanguage() {
   const named = String(window.AIGAMERIA_SPEECH_LANG || '').trim().toLowerCase();
-  if (!named || named === 'auto') return 'auto';
-  return named.replace('_', '-').split('-')[0] || 'auto';
+  if (named && named !== 'auto') return named.replace('_', '-').split('-')[0] || 'auto';
+  return heardLanguage || 'auto';
 }
 
 // How live listening cuts a message into pieces: a clear pause after speech
@@ -1143,7 +1148,10 @@ function queuePiece(session, blob, type) {
         if (heard?.text) appendWords(session, heard.text);
         // The language that was spoken is what the coach answers in: the pack
         // for it is checked on this device, and fetched when it is not here.
-        if (heard?.language) prepareLanguage(heard.language);
+        if (heard?.language) {
+          heardLanguage = normalizeLanguage(heard.language) || heard.language;
+          prepareLanguage(heard.language);
+        }
       } catch (error) {
         session.failed = true;
         notify(String((error && error.message) || error));
@@ -1341,6 +1349,9 @@ function stopListening() {
 }
 
 async function startVoice() {
+  // Each tap starts a new message: the language of the one before is not what
+  // is being said now, so the first piece asks the hearing to find it again.
+  heardLanguage = '';
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
     if (startListening()) return true;
     notify('Voice notes are not available in this browser.');

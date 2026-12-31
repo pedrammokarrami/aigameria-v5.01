@@ -11,8 +11,9 @@
 const VOICE_PATH = '/api/v1/voice';
 // A recording that is never answered says so instead of holding the message
 // box at "Writing what was said…": the hearing has a deadline, and past it the
-// page has to be told that nothing is coming.
-const HEAR_TIMEOUT_MS = 30000;
+// page has to be told that nothing is coming. The server gives up by itself
+// before this, so its own reason reaches the page.
+const HEAR_TIMEOUT_MS = 40000;
 
 export async function transcribeVoice(
   blob,
@@ -60,7 +61,12 @@ export async function transcribeVoice(
       body = {};
     }
     // A piece with no speech in it is not a failure: there are simply no words.
-    if (response.status === 422) return { text: '', language: '' };
+    // Anything else the hearing refused a recording for is said as it was.
+    if (response.status === 422) {
+      const detail = String(body.detail || '');
+      if (!detail || /nothing was said/i.test(detail)) return { text: '', language: '' };
+      throw new Error(detail);
+    }
     if (!response.ok) {
       throw new Error(body.detail || body.error || `the voice service answered ${response.status}`);
     }

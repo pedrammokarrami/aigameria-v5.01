@@ -14,8 +14,9 @@ from typing import Any, Dict, Optional
 DEFAULT_MODEL = "small"
 
 # The hearing has a deadline: a page that waits for words is told that none are
-# coming instead of being left at an empty message box.
-HEAR_TIMEOUT_S = 25.0
+# coming instead of being left at an empty message box. The server gives up
+# before the page does, so its own reason is what reaches the person.
+HEAR_TIMEOUT_S = 30.0
 
 # What each model needs in the machine's memory, in megabytes (int8 on the
 # CPU), and the size to hear with when the one asked for does not fit. A model
