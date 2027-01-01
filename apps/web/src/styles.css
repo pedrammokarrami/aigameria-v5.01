@@ -97,7 +97,7 @@ body::before {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+  padding: 12px 14px calc(14px + var(--aads-footer-space, 0px) + env(safe-area-inset-bottom));
   pointer-events: none;
 }
 
@@ -524,7 +524,7 @@ textarea:focus {
 @media (max-width: 560px) {
   #ui {
     gap: 8px;
-    padding: 10px 10px calc(12px + env(safe-area-inset-bottom));
+    padding: 10px 10px calc(12px + var(--aads-footer-space, 0px) + env(safe-area-inset-bottom));
   }
 
   .caption {
@@ -1017,7 +1017,7 @@ textarea::placeholder {
 
 #ui {
   gap: 10px;
-  padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+  padding: 14px 14px calc(14px + var(--aads-footer-space, 0px) + env(safe-area-inset-bottom));
 }
 
 .thread {
@@ -1416,7 +1416,7 @@ textarea::placeholder {
 @media (max-width: 560px) {
   #ui {
     gap: 8px;
-    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+    padding: 10px 10px calc(10px + var(--aads-footer-space, 0px) + env(safe-area-inset-bottom));
   }
 
   .thread {
@@ -1457,7 +1457,7 @@ textarea::placeholder {
   #ui {
     gap: 6px;
     padding: 6px calc(12px + env(safe-area-inset-right))
-      calc(6px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      calc(6px + var(--aads-footer-space, 0px) + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
   }
 
   /* On a phone on its side the core says what it is doing by itself, so the
@@ -2045,3 +2045,52 @@ body[data-lens="coach"] .status-dot {
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------- footer ad */
+/* The A-Ads banner sits at the very bottom of the page, under the interface:
+   #ui keeps the banner's height as bottom padding, so the composer never
+   collides with it; the z-index stays low (10) so the banner never rises over
+   the lens shelf (61), the lightbox (20) or any floating HUD. */
+:root {
+  --aads-footer-space: 106px;
+}
+
+.aads-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  background: rgba(2, 8, 15, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(150, 226, 255, 0.12);
+}
+
+.aads-frame {
+  position: relative;
+  width: 100%;
+  margin: auto;
+  z-index: 10;
+}
+
+.aads-frame iframe {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 728px;
+  height: 90px;
+  min-height: 90px;
+  overflow: hidden;
+  display: block;
+  margin: auto;
+}
+
+@media (max-width: 560px) {
+  .aads-footer {
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  }
+}
+
+

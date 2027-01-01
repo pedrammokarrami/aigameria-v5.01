@@ -67,7 +67,8 @@ body {
   max-width: var(--shell-max-width);
   min-height: 100dvh;
   margin: 0 auto;
-  padding: clamp(6px, 1.1dvh, 14px) var(--gutter-x) clamp(64px, 10dvh, 112px);
+  padding: clamp(6px, 1.1dvh, 14px) var(--gutter-x)
+    calc(clamp(64px, 10dvh, 112px) + var(--aads-footer-space, 0px));
   display: flex;
   flex-direction: column;
   gap: clamp(5px, 1dvh, 12px);
@@ -896,7 +897,7 @@ body {
 /* === Bottom Real 3D Armored Reactor Dock === */
 .reactor-dock {
   position: fixed;
-  bottom: 0;
+  bottom: var(--aads-footer-space, 0px);
   left: 0;
   right: 0;
   z-index: 40;
@@ -1181,7 +1182,7 @@ body {
    dock; tall phones are untouched. */
 @media (max-width: 479px) and (max-height: 760px) {
   .hud-shell {
-    padding-bottom: clamp(108px, 13dvh, 124px);
+    padding-bottom: calc(clamp(108px, 13dvh, 124px) + var(--aads-footer-space, 0px));
   }
 }
 
@@ -1189,7 +1190,7 @@ body {
 @media (min-width: 480px) and (max-width: 767px) {
   .hud-shell {
     max-width: 560px;
-    padding: 14px 20px clamp(114px, 13dvh, 132px);
+    padding: 14px 20px calc(clamp(114px, 13dvh, 132px) + var(--aads-footer-space, 0px));
     gap: 13px;
   }
 
@@ -1240,7 +1241,7 @@ body {
 @media (min-width: 768px) {
   .hud-shell {
     max-width: 1000px;
-    padding: 18px clamp(18px, 2.8vw, 28px) clamp(118px, 13dvh, 132px);
+    padding: 18px clamp(18px, 2.8vw, 28px) calc(clamp(118px, 13dvh, 132px) + var(--aads-footer-space, 0px));
     gap: 15px;
   }
 
@@ -1339,7 +1340,7 @@ body {
 @media (min-width: 1024px) {
   .hud-shell {
     max-width: 1060px;
-    padding: 20px 28px 124px;
+    padding: 20px 28px calc(124px + var(--aads-footer-space, 0px));
     gap: 16px;
   }
 
@@ -1417,7 +1418,7 @@ body {
 @media (min-width: 1440px) and (min-height: 820px) {
   .hud-shell {
     max-width: 1180px;
-    padding: 22px 32px 136px;
+    padding: 22px 32px calc(136px + var(--aads-footer-space, 0px));
     gap: 18px;
   }
 
@@ -1486,7 +1487,7 @@ body {
 @media (max-height: 540px) {
   .hud-shell {
     padding-top: 8px;
-    padding-bottom: 10px;
+    padding-bottom: calc(10px + var(--aads-footer-space, 0px));
     gap: 8px;
   }
 
@@ -1580,3 +1581,52 @@ a.dock-hit {
     --header-h: 186px;
   }
 }
+
+/* ---------------------------------------------------------------- footer ad */
+/* The A-Ads banner sits at the very bottom of the page, below everything:
+   the reactor dock is lifted by the banner's height (--aads-footer-space)
+   and every .hud-shell bottom padding keeps that room too, so the dock and
+   the scrolling cards never run into it. Its z-index stays low (10), under
+   the dock (40) and the modal (90). */
+:root {
+  --aads-footer-space: 106px;
+}
+
+.aads-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  background: rgba(4, 7, 13, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(125, 226, 255, 0.18);
+}
+
+.aads-frame {
+  position: relative;
+  width: 100%;
+  margin: auto;
+  z-index: 10;
+}
+
+.aads-frame iframe {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 728px;
+  height: 90px;
+  min-height: 90px;
+  overflow: hidden;
+  display: block;
+  margin: auto;
+}
+
+@media (max-width: 560px) {
+  .aads-footer {
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  }
+}
+
