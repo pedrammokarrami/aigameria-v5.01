@@ -110,6 +110,10 @@ jobs:
           node --check apps/web/src/voice/packs.js
           node --check apps/web/src/voice/petros-download.js
           node --check apps/web/src/ui/voice-pack-view.js
+          node --check apps/web/src/coach/holo-core.js
+          node --check apps/web/src/coach/theme.js
+          grep -q 'src/coach-holo.css' apps/web/index.html
+          grep -q 'id="holoCore"' apps/web/index.html
           node --test tests/voice-packs.test.mjs
           test -f apps/web/voice-packs/voice-packs.json
           grep -q 'voice-packs.json' apps/web/src/voice/packs.js

@@ -14,6 +14,8 @@ import { normalizeLanguage, profileFor, profileFrom, loadBundle } from './voice/
 import { openVoicePackView } from './ui/voice-pack-view.js';
 import { MediaHud } from './ui/media-hud.js';
 import { LogoCycle } from './ai/logo-cycle.js';
+import { HoloCore } from './coach/holo-core.js';
+import { themeForGame } from './coach/theme.js';
 
 THREE.ColorManagement.enabled = false;
 
@@ -91,6 +93,7 @@ let mediaFrame = null;
 let morph = null;
 let hud = null;
 let logoCycle = null;
+let holo = null;
 
 let mic = null;
 let voice = null;
@@ -106,6 +109,16 @@ let attachments = [];
 function boot() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const compact = window.matchMedia('(max-width: 760px)').matches;
+  const holoCanvas = document.getElementById('holoCore');
+  if (holoCanvas) {
+    try {
+      holo = new HoloCore(holoCanvas, { reducedMotion: reduced });
+    } catch (error) {
+      console.warn('The holographic core could not start:', error);
+      holo = null;
+    }
+    syncHoloTheme();
+  }
 
   try {
     const performanceManager = new PerformanceManager({ isMobile: compact, reducedMotion: reduced });
@@ -137,6 +150,7 @@ function boot() {
     });
 
     scene.onFrame = (dt) => {
+      updateHolo();
       morph.setMicLevel(mic ? readMic() : 0);
       morph.update(dt, { speechLevel: 0 });
       const working = state.current === AIState.THINKING || state.current === AIState.PROCESSING;
@@ -170,6 +184,9 @@ function boot() {
     stage.classList.add('stage--fallback');
     stage.innerHTML =
       '<div class="stage-fallback"><p>3D display is unavailable on this device.</p><p>Messages still work; media opens in the large view.</p></div>';
+    // The hologram has a canvas of its own: when the 3D scene cannot start,
+    // the coach room still gets its core, driven by a slow timer.
+    if (holo) window.setInterval(updateHolo, 120);
   }
 }
 
@@ -401,11 +418,45 @@ function buildCoachIntro(item) {
   return turn;
 }
 
+// A formation written in an answer (4-2-4, 4-3-1-2) is a tactic, not a number:
+// each one is marked up so the coach room can draw it as a chip.
+const FORMATION_MARK = /(\b\d(?:\s?-\s?\d){2,3}\b)/g;
+
+function decorateFormations(root) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement && node.parentElement.closest('a, code, pre')) continue;
+    if (!/\b\d(?:\s?-\s?\d){2,3}\b/.test(node.nodeValue)) continue;
+    nodes.push(node);
+  }
+  for (const node of nodes) {
+    const parts = node.nodeValue.split(FORMATION_MARK);
+    if (parts.length < 3) continue;
+    const fragment = document.createDocumentFragment();
+    parts.forEach((part, index) => {
+      if (index % 2 === 1) {
+        const chip = document.createElement('span');
+        chip.className = 'form-chip';
+        chip.textContent = part.replace(/\s+/g, '');
+        fragment.appendChild(chip);
+      } else if (part) {
+        fragment.appendChild(document.createTextNode(part));
+      }
+    });
+    node.parentNode.replaceChild(fragment, node);
+  }
+}
+
 function buildCoachPlan(item) {
   const turn = el('div', 'turn assistant coach-card');
   const card = el('div', 'coach-card-body');
   card.setAttribute('dir', directionOf(item.language));
   const s = item.structured || {};
+  // An answer that names the game it is about moves the hologram to that game.
+  if (s.game) syncHoloTheme(String(s.game));
   const head = el('div', 'coach-card-head');
   head.appendChild(el('span', 'coach-card-kicker', 'AI Game Coaching Academy'));
   head.appendChild(el('span', 'coach-pill', String(s.game || lens.game || 'General coaching')));
@@ -418,10 +469,12 @@ function buildCoachPlan(item) {
   if (s.summary) {
     const summary = el('p', 'coach-summary');
     summary.innerHTML = markdownHtml(String(s.summary));
+    decorateFormations(summary);
     card.appendChild(summary);
   } else if (item.text && !item.steps.length) {
     const body = el('div', 'coach-summary');
     body.innerHTML = markdownHtml(item.text);
+    decorateFormations(body);
     card.appendChild(body);
   }
 
@@ -502,6 +555,7 @@ function buildCoachPlan(item) {
   if (item.steps.length === 0 && item.text && s.summary) {
     const more = el('div', 'coach-summary');
     more.innerHTML = markdownHtml(item.text);
+    decorateFormations(more);
     card.appendChild(more);
   }
 
@@ -1578,12 +1632,52 @@ function notify(message) {
   notifyTimer = setTimeout(() => captionEl.classList.remove('is-note'), 5200);
 }
 
+// ------------------------------------------------------------- the holo core
+// Which body the coach's hologram wears, and how alive it is: the theme is the
+// game the room already holds, and the level is the microphone or the answer
+// being read aloud — measured, never guessed.
+
+function syncHoloTheme(game = lens.game) {
+  const theme = themeForGame(game);
+  if (holo) holo.setTheme(theme);
+  const style = document.body.style;
+  style.setProperty('--holo-primary', theme.primary);
+  style.setProperty('--holo-secondary', theme.secondary);
+  style.setProperty('--holo-accent', theme.accent);
+  style.setProperty('--holo-warm', theme.warm);
+  style.setProperty('--holo-rgb', theme.rgb.primary);
+  style.setProperty('--holo-rgb-2', theme.rgb.secondary);
+  style.setProperty('--holo-rgb-3', theme.rgb.accent);
+  style.setProperty('--holo-rgb-4', theme.rgb.primary);
+}
+
+function updateHolo() {
+  if (!holo) return;
+  const mediaOn = !!(morph && morph.mode === 'media');
+  const on = lens.current === 'coach' && !mediaOn;
+  if (document.body.classList.contains('holo-media') !== mediaOn) {
+    document.body.classList.toggle('holo-media', mediaOn);
+  }
+  document.body.classList.toggle('holo-on', on);
+  let level = 0;
+  if (mic) level = readMic();
+  else if (state.current === AIState.SPEAKING) level = 0.6 + 0.22 * Math.sin(performance.now() / 150);
+  else if (state.current === AIState.THINKING || state.current === AIState.PROCESSING) level = 0.35;
+  const clamped = Math.max(0, Math.min(1, level));
+  holo.setLevel(clamped);
+  holo.setState(state.current);
+  document.documentElement.style.setProperty('--level', Math.max(0.12, clamped).toFixed(2));
+  holo.setVisible(on);
+}
+
 function syncStatus() {
   if (logoCycle?.isOn) return;
   let label = state.label;
   if (lens.current === 'coach') {
-    if (state.current === AIState.IDLE || state.current === AIState.TEXT_RESPONSE) label = 'Ready';
-    else if (state.current === AIState.THINKING || state.current === AIState.PROCESSING) label = 'Creating';
+    if (state.current === AIState.LISTENING) label = 'Listening';
+    else if (state.current === AIState.THINKING || state.current === AIState.PROCESSING) label = 'Analyzing…';
+    else if (state.current === AIState.SPEAKING) label = 'Talking…';
+    else label = 'Ready';
   }
   const next = String(label);
   if (statusText.textContent !== next) statusText.textContent = next;
@@ -1645,6 +1739,7 @@ function syncLensUI() {
   });
   if (lensGameInput && lensGameInput.value !== lens.game) lensGameInput.value = lens.game;
   scene?.setLens(lens.current);
+  syncHoloTheme();
   if (lens.current === 'coach') {
     ensureCoachIntro();
     logoCycle?.hold();
@@ -1727,6 +1822,7 @@ lensGameInput?.addEventListener('input', () => {
   const value = lensGameInput.value.trim().slice(0, 80);
   lens.game = value;
   rememberValue(GAME_KEY, value);
+  syncHoloTheme(value);
   if (lensBadgeLabel) lensBadgeLabel.textContent = lensLabel();
   lensBadge?.setAttribute('aria-label', `Room: ${lensLabel()}. Change the room`);
 });
