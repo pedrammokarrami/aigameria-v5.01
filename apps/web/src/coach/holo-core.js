@@ -99,9 +99,9 @@ export class HoloCore {
     this.h = h;
     this.canvas.width = Math.round(w * this.dpr);
     this.canvas.height = Math.round(h * this.dpr);
-    this.focal = Math.min(w, h) * 0.78;
+    this.focal = Math.min(w, h) * 0.98;
     this.cx = w / 2;
-    this.cy = h * 0.58;
+    this.cy = h * 0.56;
   }
 
   start() {
@@ -464,25 +464,25 @@ export class HoloCore {
     const inner = [];
     for (let i = 0; i < 6; i += 1) {
       const a = spin + (i / 6) * TAU;
-      outer.push([Math.cos(a) * 0.78, Math.sin(this.t * 0.8 + i) * 0.05, Math.sin(a) * 0.78]);
+      outer.push([Math.cos(a) * 0.98, Math.sin(this.t * 0.8 + i) * 0.06, Math.sin(a) * 0.98]);
       const b = -spin * 1.4 + (i / 3) * TAU;
-      inner.push([Math.cos(b) * 0.38, 0.06, Math.sin(b) * 0.38]);
+      inner.push([Math.cos(b) * 0.46, 0.07, Math.sin(b) * 0.46]);
     }
-    this.path(outer, { color: primary, alpha: 0.8, width: 1.5, closed: true, blur: 8 });
-    this.path(inner, { color: accent, alpha: 0.8, width: 1.3, closed: true });
+    this.path(outer, { color: primary, alpha: 0.85, width: 1.7, closed: true, blur: 10 });
+    this.path(inner, { color: accent, alpha: 0.85, width: 1.4, closed: true });
     for (let i = 0; i < 6; i += 1) {
-      this.path([outer[i], inner[i % 3]], { color: secondary, alpha: 0.35, width: 1, dash: [3, 5], dashOffset: -this.t * 14 });
+      this.path([outer[i], inner[i % 3]], { color: secondary, alpha: 0.38, width: 1.1, dash: [3, 5], dashOffset: -this.t * 14 });
       const phase = ((this.t * 0.3) + i / 6) % 1;
       const p = outer[i];
       this.dot(p[0] * (0.6 + phase * 0.5), 0.05, p[2] * (0.6 + phase * 0.5), {
-        radius: 1.7,
+        radius: 1.9,
         color: warm,
         alpha: 0.4 + 0.5 * Math.sin(phase * Math.PI),
       });
     }
-    this.ring3d(1.12, { y: 0.02, tilt: 0.95, color: accent, alpha: 0.42, width: 1.2, dash: [8, 7], dashOffset: this.t * 10 });
-    this.ring3d(1.34, { y: -0.2, tilt: 0.55, color: secondary, alpha: 0.32, width: 1.1 });
-    this.dot(0, 0.05, 0, { radius: 3, color: warm, alpha: 0.95, glow: 20 });
+    this.ring3d(1.32, { y: 0.02, tilt: 0.95, color: accent, alpha: 0.46, width: 1.2, dash: [8, 7], dashOffset: this.t * 10 });
+    this.ring3d(1.58, { y: -0.24, tilt: 0.55, color: secondary, alpha: 0.34, width: 1.1 });
+    this.dot(0, 0.05, 0, { radius: 3.4, color: warm, alpha: 0.95, glow: 22 });
   }
 
   // ---------------------------------------------------------- the voice layer
