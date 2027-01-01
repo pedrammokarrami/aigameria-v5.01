@@ -15,8 +15,10 @@ DEFAULT_MODEL = "small"
 
 # The hearing has a deadline: a page that waits for words is told that none are
 # coming instead of being left at an empty message box. The server gives up
-# before the page does, so its own reason is what reaches the person.
-HEAR_TIMEOUT_S = 30.0
+# before the page does, so its own reason is what reaches the person. A piece
+# of six seconds with the language still to find takes about twenty-six
+# seconds on a small server, so the wait leaves room above that.
+HEAR_TIMEOUT_S = 45.0
 
 # What each model needs in the machine's memory, in megabytes (int8 on the
 # CPU), and the size to hear with when the one asked for does not fit. A model

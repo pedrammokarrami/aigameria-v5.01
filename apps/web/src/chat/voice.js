@@ -12,8 +12,10 @@ const VOICE_PATH = '/api/v1/voice';
 // A recording that is never answered says so instead of holding the message
 // box at "Writing what was said…": the hearing has a deadline, and past it the
 // page has to be told that nothing is coming. The server gives up by itself
-// before this, so its own reason reaches the page.
-const HEAR_TIMEOUT_MS = 40000;
+// before this, so its own reason reaches the page. A piece of six seconds
+// with the language still to find takes about twenty-six seconds on a small
+// server, so the wait leaves room above that.
+const HEAR_TIMEOUT_MS = 50000;
 
 export async function transcribeVoice(
   blob,
