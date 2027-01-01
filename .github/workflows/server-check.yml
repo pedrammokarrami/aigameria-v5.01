@@ -1,11 +1,9 @@
 name: voice check
 
-# Hear a short tone through the voice endpoint on the server itself, print what
-# it answers, the PyAV in the container and the room left on the disk. It
-# changes nothing but the build cache a finished build leaves behind.
-#
-# Two coaches are deployed on this machine by two projects (this one and
-# code-studio's); the health it prints says which one is answering.
+# Hear a real sentence through the voice endpoint on the server itself: the
+# coach's own voice says a Persian line (edge-tts), and that recording is sent
+# straight to /api/v1/voice, with the language named and with auto. It prints
+# what came back, how long it took, the PyAV in the container and the disk.
 
 on:
   push:
@@ -33,58 +31,56 @@ jobs:
           sudo apt-get update -qq || true
           sudo apt-get install -y -qq sshpass
 
-      - name: The endpoint, the PyAV and the disk
+      - name: A real sentence, heard back
         run: |
-          cat > /tmp/voice-tone.py <<'PY'
-          import math, struct, time, urllib.error, urllib.request
+          cat > /tmp/voice-say.py <<'PY'
+          import json, time, urllib.error, urllib.request
+
+          BASE = "http://127.0.0.1:8095"
 
 
-          def tone(seconds=1.2):
-              rate = 16000
-              samples = [int(4000 * math.sin(2 * math.pi * 220 * i / rate)) for i in range(int(rate * seconds))]
-              data = b"".join(struct.pack("<h", s) for s in samples)
-              return (b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt "
-                      + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
-                      + b"data" + struct.pack("<I", len(data)) + data)
-
-
-          def ask(label, seconds, query):
+          def post(path, data, content_type):
               request = urllib.request.Request(
-                  "http://127.0.0.1:8095/api/v1/voice" + query,
-                  data=tone(seconds),
-                  headers={"Content-Type": "audio/wav"},
+                  BASE + path,
+                  data=data,
+                  headers={"Content-Type": content_type},
                   method="POST",
               )
               started = time.time()
               try:
-                  with urllib.request.urlopen(request, timeout=90) as answer:
-                      print(label, "status", answer.status, "in", round(time.time() - started, 2), "s", answer.read().decode()[:300])
+                  with urllib.request.urlopen(request, timeout=120) as answer:
+                      return answer.status, time.time() - started, answer.read()
               except urllib.error.HTTPError as error:
-                  print(label, "status", error.code, "in", round(time.time() - started, 2), "s", error.read().decode()[:300])
-              except Exception as error:
-                  print(label, "failed in", round(time.time() - started, 2), "s:", error)
+                  return error.code, time.time() - started, error.read()
 
 
-          ask("short auto", 1.2, "?lang=auto")
-          ask("long auto", 4.0, "?lang=auto")
-          ask("long fa", 4.0, "?lang=fa")
+          sentence = "سلام، این یک آزمایش صدا است. میکروفن کار می‌کند؟"
+          status, took, audio = post(
+              "/api/v1/say",
+              json.dumps({"text": sentence, "language": "fa", "genre": "default"}).encode(),
+              "application/json",
+          )
+          print("said:", status, "in", round(took, 2), "s,", len(audio), "bytes of audio")
+          if status != 200 or not audio:
+              raise SystemExit(1)
+
+          for label, query in (("named fa", "?lang=fa"), ("auto", "?lang=auto")):
+              status, took, body = post("/api/v1/voice" + query, audio, "audio/mpeg")
+              print(label, "->", status, "in", round(took, 2), "s:", body.decode("utf-8", "replace")[:300])
           PY
           cat > /tmp/voice-check.sh <<'SH'
           set -u
-          echo "--- disk"; df -h / | tail -1
-          echo "--- docker space"; docker system df | tail -5
           echo "--- the coach container"; docker ps --format "{{.Names}} | {{.Status}}" | head -3
           echo "--- the PyAV it has"; docker exec aigameria-adk-backend python -c "import av, faster_whisper; print('av', av.__version__, 'faster_whisper', faster_whisper.__version__)" 2>&1 | tail -3
-          echo "--- hearing a recording"; python3 /tmp/voice-tone.py
-          echo "--- its log"; docker logs --tail 25 aigameria-adk-backend 2>&1 | tail -25
-          echo "--- keeping the build cache small"; docker builder prune -f --keep-storage=2gb 2>&1 | tail -2
-          echo "--- disk after"; df -h / | tail -1
+          echo "--- a real sentence, heard back"; python3 /tmp/voice-say.py
+          echo "--- its log"; docker logs --tail 20 aigameria-adk-backend 2>&1 | tail -20
+          echo "--- disk"; df -h / | tail -1
           SH
           ssh_run() {
             sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
               -o ConnectTimeout=60 -o ServerAliveInterval=15 -o ServerAliveCountMax=8 \
               -p "$PORT" "$SSH_USER@$HOST" "$@"
           }
-          base64 -w0 /tmp/voice-tone.py | ssh_run "base64 -d > /tmp/voice-tone.py"
+          base64 -w0 /tmp/voice-say.py | ssh_run "base64 -d > /tmp/voice-say.py"
           base64 -w0 /tmp/voice-check.sh | ssh_run "base64 -d > /tmp/voice-check.sh"
           ssh_run "sh /tmp/voice-check.sh" || echo 'ssh did not answer'
