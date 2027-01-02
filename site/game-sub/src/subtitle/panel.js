@@ -128,6 +128,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     seq: 0,
     session: createSession(),
     idleTimer: null,
+    errorNotice: false,
     holdTimer: null,
     wantStream: false,
     reconnectTries: 0,
@@ -256,6 +257,8 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     el.share.textContent = t(ui.capture ? 'subStop' : 'subShare');
     el.pause.textContent = t(ui.paused ? 'liveResume' : 'livePause');
     el.pause.disabled = !ui.capture;
+    // A disabled control says why, quietly, before it is pressed.
+    el.pause.title = ui.capture ? '' : t('livePauseIdle');
   }
 
   function paintMeta() {
@@ -294,6 +297,9 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
   function paintNotice(text, error = false) {
     el.meter.textContent = text;
     el.meter.classList.toggle('error', error);
+    // An error that is on the screen is one the player has not acted on yet:
+    // the chrome remembers it, so it does not fade away underneath the words.
+    ui.errorNotice = !!error;
   }
 
   function showPicture(stream) {
@@ -548,6 +554,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
       logEvent('stop', reasonCode || '');
     }
     if (reason) paintNotice(t(reason), true);
+    if (reason) wake();
     paintStatus();
   }
 
@@ -583,6 +590,9 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
       move({ type: 'fail', code: 'denied' });
       clearPicture();
       paintNotice(t('subDeny'), true);
+      // The controls stay on the screen with the refusal, so the next step
+      // (share again, pick a screenshot, type a line) is one tap away.
+      wake();
       paintStatus();
       return;
     }
@@ -889,11 +899,14 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     });
   }
 
-  /** The chrome fades while the game is being played and comes back on a touch or a key. */
+  /** The chrome fades while the game is being played and comes back on a touch or a key.
+      While an error stands on the screen, the chrome stays: the message and the
+      buttons it answers must not disappear together. */
   function wake() {
     el.live.dataset.idle = 'false';
     clearTimeout(ui.idleTimer);
     ui.idleTimer = setTimeout(() => {
+      if (ui.errorNotice) { wake(); return; }
       const inside = el.controls.contains(document.activeElement);
       if (!inside && !sheet.isOpen()) el.live.dataset.idle = 'true';
     }, IDLE_MS);
@@ -1264,6 +1277,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     ui.roiEditing = true;
     el.roi.hidden = false;
     el.roi.dataset.editing = 'true';
+    el.area?.setAttribute('aria-pressed', 'true');
     paintNotice(t('roiHint'));
   }
 
@@ -1271,6 +1285,7 @@ export function mountLive({ settings, translate, speak, sheet, onSettings, onExi
     ui.roiEditing = false;
     ui.dragStart = null;
     if (el.roi) el.roi.dataset.editing = 'false';
+    el.area?.setAttribute('aria-pressed', 'false');
     paintRoi();
   }
 

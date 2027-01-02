@@ -379,6 +379,7 @@ const STRINGS = {
     subFile: 'Read a screenshot',
     subIdle: 'Nothing is being read yet.',
     subDeny: 'Screen sharing was refused or closed.',
+    livePauseIdle: 'Pause becomes available once a picture is on the screen.',
     subReconnect: 'The picture stopped; reconnecting…',
     subReconnectFail: 'The picture stopped and could not be reconnected.',
     subNativeNote:
@@ -780,6 +781,7 @@ const STRINGS = {
     subFile: 'خواندن یک تصویر',
     subIdle: 'هنوز چیزی خوانده نمی‌شود.',
     subDeny: 'اشتراک صفحه رد شد یا بسته شد.',
+    livePauseIdle: 'توقف وقتی فعال می‌شود که تصویری روی صفحه باشد.',
     subReconnect: 'تصویر قطع شد؛ اتصال دوباره…',
     subReconnectFail: 'تصویر قطع شد و اتصال دوباره برقرار نشد.',
     subNativeNote:
