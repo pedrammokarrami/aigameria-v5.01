@@ -78,6 +78,9 @@ const searchInput = document.getElementById('q');
 const reticleSearchBtn = document.getElementById('reticle-search-btn');
 
 const cards = Array.from(document.querySelectorAll('.hud-card'));
+const dockPrevBtn = document.getElementById('dock-prev-btn');
+const dockCoachBtn = document.getElementById('dock-coach-btn');
+const dockNextBtn = document.getElementById('dock-next-btn');
 
 const modalBackdrop = document.getElementById('hud-modal-backdrop');
 const modalKicker = document.getElementById('hud-modal-kicker');
