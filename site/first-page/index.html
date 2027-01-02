@@ -21,7 +21,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./design-tokens.css" />
-    <link rel="stylesheet" href="./styles.css?v=3" />
+    <link rel="stylesheet" href="./styles.css?v=4" />
     <link rel="stylesheet" href="./animations.css" />
     <!-- The site-wide search lives with the hub in the repository, and is
          published beside it at /hub/ on the server, so the same relative
@@ -298,9 +298,14 @@
                 <h2 class="hud-title hud-title-hero">GAME SUB</h2>
               </div>
 
-              <!-- Signature Sculpted Armored Action Bar (Dedicated 3D Asset) -->
-              <div class="gamesub-action-bar" aria-hidden="true">
-                <img src="./assets/hud/ref-gamesub-bar.png" alt="" class="gamesub-bar-img" />
+              <!-- The action bar is real now: crisp DOM with words, instead of
+                   a stretched PNG sprite that read as decoration. -->
+              <div class="gamesub-action-bar">
+                <span class="cta-chevrons" aria-hidden="true">››</span>
+                <span class="cta-label">Open the lab</span>
+                <svg class="cta-play" viewBox="0 0 12 14" aria-hidden="true">
+                  <path d="M1.5 1.5 L10.5 7 L1.5 12.5 Z" fill="currentColor" />
+                </svg>
                 <span class="gamesub-bar-sweep"></span>
               </div>
             </div>
@@ -364,8 +369,18 @@
                   <p class="social-sub">ROOMS, PLAYERS AND CLUBS</p>
                 </div>
 
-                <div class="social-pill-btn" aria-hidden="true">
-                  <img src="./assets/hud/ref-social-pill.png" alt="" class="social-pill-img" />
+                <!-- The pill is real now too: words and icons, one crisp DOM control. -->
+                <div class="social-pill-btn">
+                  <svg viewBox="0 0 20 20" class="cta-icon" aria-hidden="true">
+                    <circle cx="8" cy="7.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M3.5 15.5C4 12.6 12 12.6 12.5 15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    <circle cx="14" cy="8.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4" />
+                    <path d="M13 15.5C13.5 13.5 16.5 13.5 17 15.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                  </svg>
+                  <span class="cta-label">Enter social</span>
+                  <svg class="cta-play" viewBox="0 0 12 14" aria-hidden="true">
+                    <path d="M1.5 1.5 L10.5 7 L1.5 12.5 Z" fill="currentColor" />
+                  </svg>
                 </div>
               </div>
             </a>
@@ -426,46 +441,21 @@
         </section>
       </main>
 
-      <!-- Bottom Real 3D Armored Reactor Dock -->
-      <footer class="reactor-dock">
-        <div class="dock-chassis">
-          <svg width="0" height="0" class="dock-clip-defs" aria-hidden="true">
-            <defs>
-              <clipPath id="dockSilhouetteClip" clipPathUnits="objectBoundingBox">
-                <path d="M 0,0.44 L 0.085,0.23 Q 0.16,0.175 0.275,0.155 L 0.285,0.105 L 0.365,0.105 L 0.376,0.16 C 0.402,0.03 0.452,0 0.5,0 C 0.548,0 0.598,0.03 0.624,0.16 L 0.635,0.105 L 0.715,0.105 L 0.725,0.155 Q 0.84,0.175 0.915,0.23 L 1,0.44 L 1,1 L 0,1 Z" />
-              </clipPath>
-            </defs>
-          </svg>
-
-          <div class="dock-photo-wrap">
-            <img
-              src="./assets/aistudio/38B7D01B-2ACD-4684-B90A-96321D455C30_ba63a50b.jpeg"
-              alt=""
-              class="dock-photo-img"
-            />
-          </div>
-
-          <a
-            class="dock-hit dock-wing-left"
-            id="dock-prev-btn"
-            href="/game-sub/"
-            aria-label="Open Game Sub"
-          ></a>
-
-          <a
-            class="dock-hit dock-reactor-orb"
-            id="dock-coach-btn"
-            href="/coach/"
-            aria-label="Open Petros AI Coach Room"
-          ></a>
-
-          <a
-            class="dock-hit dock-wing-right"
-            id="dock-next-btn"
-            href="/arena/"
-            aria-label="Enter Arena"
-          ></a>
-        </div>
+      <!-- The real footer: the reactor dock (a photo with three invisible
+           hit areas) is gone. Every destination is a named link now, and the
+           line under them is the copyright the site never had. -->
+      <footer class="site-footer">
+        <nav class="footer-links" aria-label="All AIGAMERIA destinations">
+          <a class="footer-link" href="/ai/console.html">Consoles</a>
+          <a class="footer-link" href="/game-sub/">Game Sub</a>
+          <a class="footer-link" href="/arena/">Arena</a>
+          <a class="footer-link" href="/social/">Social</a>
+          <a class="footer-link" href="/coach/">Coach</a>
+          <a class="footer-link" href="/ai/">Petros AI</a>
+        </nav>
+        <p class="footer-line">
+          AIGAMERIA © 2026 · Every console, every language, one place.
+        </p>
       </footer>
     </div>
 
