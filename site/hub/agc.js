@@ -621,11 +621,18 @@
       });
     });
 
+    var seenCards = [];
     hits.concat(locals).forEach(function (hit) {
       var game = gameOf(hit);
       var genre = game && GENRES.indexOf(String(game.realm || '')) >= 0 ? String(game.realm) : '';
       var title = String(hit.title || (game && game.name) || '');
       if (!title) return;
+      // The search API can answer the same game twice (two hits, one title);
+      // two identical cards read as a copy of a copy, so one title is shown
+      // once per layer here.
+      var cardKey = String(hit.layer || '').toLowerCase() + '|' + title.toLowerCase();
+      if (seenCards.indexOf(cardKey) >= 0) return;
+      seenCards.push(cardKey);
       var id = String(hit.game_id || '');
       if (id && ids.indexOf(id) < 0) ids.push(id);
 
