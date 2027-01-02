@@ -119,7 +119,11 @@ jobs:
           send site/first-page/styles.css "$T/styles.css" "$T"
           send site/first-page/animations.css "$T/animations.css" "$T"
           send site/first-page/app.js "$T/app.js" "$T"
-          ssh_run "rm -rf $T/assets/hud $T/assets/aistudio && mkdir -p $T/assets/hud $T/assets/aistudio"
+          # The textures are overwritten in place, never wiped first: a wipe
+          # opens a window where every PNG on the live page answers 404 while
+          # the copies run, and a browser that looked in that window keeps the
+          # failures as broken-image boxes. Overwriting leaves the pages
+          # served whole at every moment.
           for asset in site/first-page/assets/hud/*; do
             [ -f "$asset" ] || continue
             send "$asset" "$T/assets/hud/$(basename "$asset")" "$T/assets/hud"
