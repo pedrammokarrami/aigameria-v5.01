@@ -2,13 +2,24 @@
 <html lang="en" class="night">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AIGAMERIA Social">
+<script>
+/* The page never pinches out of shape: the browser's own zoom gesture is
+   refused, the way an installed app refuses it. */
+['gesturestart', 'gesturechange', 'gestureend'].forEach(function (name) {
+  document.addEventListener(name, function (event) { event.preventDefault(); }, { passive: false });
+});
+</script>
 <title>AIGAMERIA — Social Universe</title>
 <meta name="description" content="AIGAMERIA Social: live lounges, clubs, the arena and the store — every list, message and player comes from the AIGAMERIA API.">
 <meta name="application-name" content="AIGAMERIA">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0420">
-<link rel="stylesheet" href="/social/app.css?v=12">
+<link rel="stylesheet" href="/social/app.css?v=13">
 </head>
 <body>
 

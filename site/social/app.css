@@ -55,6 +55,8 @@ body {
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
+  /* Native-app touch: no double-tap zoom, no 300 ms tap delay. */
+  touch-action: manipulation;
 }
 
 a { color: var(--gold); text-decoration: none; }

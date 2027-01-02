@@ -2045,6 +2045,12 @@ function registerShell() {
   });
 }
 
+/** The page never pinches out of shape: the browser's own zoom gesture is
+    refused, the way an installed app refuses it. */
+['gesturestart', 'gesturechange', 'gestureend'].forEach((name) => {
+  document.addEventListener(name, (event) => event.preventDefault(), { passive: false });
+});
+
 /**
  * A phone keeps the copy of the page it opened, so a build published while that
  * copy sits in the background is noticed when it comes back: the version file is

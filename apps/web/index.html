@@ -2,9 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#030a12">
   <meta name="description" content="Aigameria — one core in two rooms: Ask and the AI Game Coaching Academy.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AIGAMERIA">
+  <script>
+    // The page never pinches out of shape: the browser's own zoom gesture is
+    // refused, the way an installed app refuses it.
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (name) {
+      document.addEventListener(name, function (event) { event.preventDefault(); }, { passive: false });
+    });
+  </script>
   <title>Aigameria</title>
   <script>
     // One page, two addresses. Opened at /coach/, its files still live beside

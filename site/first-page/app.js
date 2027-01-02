@@ -572,3 +572,14 @@ function renderModalContent(moduleKey) {
 }
 
 syncGlobalPreferences();
+
+// The page starts like the app it is: the site's service worker is
+// network-first (a fresh build always wins) and keeps an offline start,
+// and the push channel the hub already listens for covers this page too.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      /* the page still runs without the offline shell */
+    });
+  });
+}

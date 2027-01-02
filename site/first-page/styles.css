@@ -18,6 +18,19 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Native-app touch: no double-tap zoom, no auto-inflated text, no
+     300 ms tap delay. Appearance untouched. */
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Controls never open the iOS press-and-hold callout, like an app's. */
+a,
+button {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .sr-only {
@@ -475,6 +488,9 @@ body {
   background: var(--color-glass-card);
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
+  /* A hint, not a look: the cards are the page's animated layer, so their
+     layer stays promoted and the entrance and hover never stutter. */
+  will-change: transform, opacity;
   box-shadow:
     inset 0 1px 0 rgba(215, 245, 255, 0.24),
     inset 0 -1px 0 rgba(80, 150, 190, 0.16),
