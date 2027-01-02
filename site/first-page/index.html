@@ -26,7 +26,34 @@
     <!-- The site-wide search lives with the hub in the repository, and is
          published beside it at /hub/ on the server, so the same relative
          address works from the root and from the preview folder. -->
-    <link rel="stylesheet" href="../hub/agc.css?v=9" />
+    <link rel="stylesheet" href="../hub/agc.css?v=10" />
+    <script>
+      // The server answers every unknown path with this shell (there is no
+      // 404), and one folder deep the relative stylesheets resolve to HTML
+      // instead of CSS, so a mistaken address paints the page as an unstyled
+      // mountain. If the main stylesheet never arrived, this page is not the
+      // real one: hand the visitor back to the root, remembering the path.
+      (function () {
+        var link = null;
+        function broken() {
+          try {
+            return !link.sheet || link.sheet.cssRules.length === 0;
+          } catch (error) {
+            return true;
+          }
+        }
+        function rescue() {
+          try {
+            if (!broken()) return;
+            location.replace('/?from=' + encodeURIComponent(location.pathname));
+          } catch (error) { /* the page still draws without the rescue */ }
+        }
+        link = document.querySelector('link[href*="styles.css"]');
+        if (!link) return;
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rescue);
+        else rescue();
+      })();
+    </script>
   </head>
   <body class="hud-body is-animating">
     <!-- Full-Bleed Architectural Starship Corridor Backdrop -->
@@ -478,7 +505,7 @@
     </footer>
     <!-- END AADS AD UNIT 2467982 -->
 
-    <script src="../hub/agc.js?v=6" defer></script>
+    <script src="../hub/agc.js?v=7" defer></script>
     <script src="/js/account.js?v=9" defer></script>
     <script type="module" src="./app.js"></script>
   </body>

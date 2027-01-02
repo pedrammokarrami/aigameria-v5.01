@@ -443,6 +443,9 @@
 
   function show() {
     look().classList.add('is-open');
+    // The sheet's own scrim: one body class, and the page behind the glass
+    // dims, so the HUD no longer shines through the translucent sheet.
+    document.body.classList.add('agc-sheet-open');
     if (!refreshTimer) refreshTimer = setInterval(refresh, AGAIN_MS);
   }
 
@@ -459,6 +462,7 @@
       refreshTimer = null;
     }
     if (sheet) sheet.classList.remove('is-open');
+    document.body.classList.remove('agc-sheet-open');
     filmOff();
   }
 

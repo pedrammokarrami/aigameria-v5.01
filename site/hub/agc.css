@@ -55,6 +55,21 @@
   flex-direction: column;
 }
 
+/* The scrim behind the open sheet: one dim layer over the whole page, under
+   the sheet (z 50 < 60) and over every page element, so the HUD cards and
+   chips no longer shine through the translucent glass. Esc and the close
+   button close the sheet as before. */
+body.agc-sheet-open::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(4, 8, 14, 0.58);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
 .agc-bar {
   display: flex;
   align-items: center;
@@ -141,11 +156,24 @@
   padding: 0.4rem 1rem 0.8rem;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  /* The track scrolls sideways and cut its first card in half at the edge
+     with no cue. A thin rail of its own is the honest sign that there is
+     more to the side. */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(130, 230, 255, 0.4) transparent;
 }
 
 .agc-scroll-track::-webkit-scrollbar {
-  display: none;
+  height: 4px;
+}
+
+.agc-scroll-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.agc-scroll-track::-webkit-scrollbar-thumb {
+  background: rgba(130, 230, 255, 0.35);
+  border-radius: 99px;
 }
 
 .agc-card {
