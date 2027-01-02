@@ -335,6 +335,11 @@
       // The game is the page it already is, embedded whole: its own canvas,
       // camera and lights fill this frame, and the card is over it.
       '#ag-level{position:fixed;inset:0;z-index:1;width:100%;height:100%;border:0;background:#0b1021}',
+      // With the game hidden, the card stands on the island's own night sky
+      // instead of a transparent sheet over the page behind it.
+      'body.ag-open.ag-nolevel #ag-wrap{background:linear-gradient(180deg,#1a1008 0%,#150b1e 52%,#0b0614 100%)}',
+      '#ag-playbtn{display:block;width:100%;max-width:340px;margin:14px auto 0;padding:12px 10px;border:4px solid ' + C.black + ';background:rgba(32,48,64,.9);color:' + C.gold + ';font:700 9px/1 ' + PIX + ';letter-spacing:0;box-shadow:inset 0 0 0 2px ' + C.gold + ',0 6px 0 rgba(0,0,0,.45);text-shadow:2px 2px 0 ' + C.black + ';cursor:pointer}',
+      '#ag-playbtn[aria-pressed="true"]{background:rgba(24,36,50,.85)}',
       '#ag-game{position:fixed;left:0;top:0;right:0;bottom:0;z-index:1;width:100%;height:100%}',
       '#ag-crt{position:fixed;inset:0;z-index:98;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,rgba(0,0,0,0) 1px 4px),radial-gradient(ellipse at center,rgba(0,0,0,0) 56%,rgba(0,0,0,.6) 100%)}',
       // The profile's tube keeps its glow over the page, without scan lines, so
@@ -1078,6 +1083,7 @@
     var crt = document.getElementById('ag-crt');
     if (crt && crt.parentElement) crt.parentElement.removeChild(crt);
     document.body.classList.remove('ag-open');
+    document.body.classList.remove('ag-nolevel');
     stopLevel();
     stopGame();
   }
@@ -2027,8 +2033,10 @@
       return;
     }
 
-    // The sign in opens on the embedded game, with the card over it.
-    level();
+    // The sign in opens on its own dark island-night screen. The free game is
+    // no longer the page the card opens on: it waits behind an explicit button
+    // on the card ('Play the free game'), so the account is never framed by it.
+    document.body.classList.add('ag-nolevel');
 
     var card = el('div');
     card.id = 'ag-card';
@@ -2169,6 +2177,27 @@
     guest.type = 'button';
     guest.onclick = close;
     card.appendChild(guest);
+
+    // The free game is one honest choice on the card, not the screen it opens on.
+    var playBtn = el('button', 'playbtn', 'Play the free game');
+    playBtn.id = 'ag-playbtn';
+    playBtn.type = 'button';
+    playBtn.setAttribute('aria-pressed', 'false');
+    playBtn.onclick = function () {
+      var on = !!levelFrame;
+      if (on) {
+        stopLevel();
+        document.body.classList.add('ag-nolevel');
+      } else {
+        document.body.classList.remove('ag-nolevel');
+        level();
+      }
+      playBtn.setAttribute('aria-pressed', levelFrame ? 'true' : 'false');
+      playBtn.textContent = levelFrame ? 'Hide the free game' : 'Play the free game';
+      playBtn.focus();
+    };
+    card.appendChild(playBtn);
+
     card.appendChild(signature());
 
     sheet.appendChild(card);

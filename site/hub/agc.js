@@ -675,7 +675,7 @@
           named: true,
           title: one.name,
           subtitle: sub,
-          href: '/ai/console-tv.html'
+          href: '/ai/console.html'
         });
       });
       out.console = out.console.slice(0, 8);

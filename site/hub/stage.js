@@ -83,7 +83,7 @@
       title: 'Console',
       kicker: 'The hardware archive',
       lede: 'PlayStation, Xbox, Nintendo, SEGA, Atari and Steam — every generation, its stores and its games.',
-      href: '/ai/console-tv.html',
+      href: '/ai/console.html',
       accent: '0, 212, 255',
       access: 'guest',
       weight: 1,
