@@ -849,14 +849,21 @@ body {
 .social-pill-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   height: clamp(42px, 6dvh, 50px);
-  padding: 0 14px;
+  padding: 0 12px;
   border: 1px solid rgba(167, 139, 250, 0.55);
   border-radius: var(--radius-pill);
   background: linear-gradient(180deg, rgba(56, 40, 88, 0.92) 0%, rgba(20, 14, 40, 0.94) 100%);
   box-shadow: inset 0 1px 0 rgba(233, 220, 255, 0.28), 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* The social card is half the width of the others: its pill label steps down
+   one size so 'ENTER SOCIAL' never truncates into 'Enter soci…'. */
+.card-social .cta-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
 }
 
 /* === Card 3B: SEARCH === */

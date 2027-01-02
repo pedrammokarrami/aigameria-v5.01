@@ -501,8 +501,10 @@
     var t = document.querySelectorAll('[data-tab="social"],[data-tab="arena"],[href="/social/"],[href="/arena/"],[href="/social/chat/"]');
     for (var i = 0; i < t.length; i += 1) {
       // The first page's room cards are real links to the rooms; only the
-      // hub's own room links carry the guest lock.
-      if (t[i].closest('.hud-card')) continue;
+      // hub's own room links carry the guest lock. The front page's footer
+      // links are plain navigation too: the gate still applies on the click,
+      // but a footer that shouts [LOCKED] on two of six links is not one.
+      if (t[i].closest('.hud-card, .site-footer, .footer-links')) continue;
       // An icon-only control (the HUD's round keys) has no room for the
       // marker: the "[LOCKED]" tag landed on top of the orb. Only a control
       // with words of its own is marked.
