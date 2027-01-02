@@ -1564,6 +1564,28 @@ a.hud-card {
   text-decoration: none;
 }
 
+/* === The one plain line about the product ===
+   The HUD speaks jargon on every card; this is the sentence a first visit
+   reads before it has to guess what the five cards are for. Kept small and
+   out of the way of the cards; hidden on the shortest screens, where the
+   cards themselves need the room. */
+.brand-line {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(11.5px, 3vw, 13px);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--color-text-secondary);
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+@media (max-height: 620px) {
+  .brand-line {
+    display: none;
+  }
+}
+
 a.brand-trigger,
 a.bell-ring-btn,
 a.avatar-ring-btn,

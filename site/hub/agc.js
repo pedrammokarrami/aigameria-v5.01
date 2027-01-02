@@ -927,12 +927,27 @@
     });
     input.addEventListener('focus', typed);
 
+    // A search has an address of its own now: submitting rewrites to /?q=…,
+    // so the query is shareable and the back button returns to the page. A
+    // load that carries ?q=… opens the same suggestions for it at once.
+    var shared = '';
+    try {
+      shared = String(new URLSearchParams(window.location.search).get('q') || '');
+    } catch (error) { shared = ''; }
+    if (shared) {
+      input.value = shared;
+      if (clear) clear.hidden = false;
+      find(shared);
+    }
+
     if (form) {
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
         var value = String(input.value || '').trim();
         clearTimeout(timer);
-        if (value.length >= MIN_CHARS) find(value);
+        if (value.length < MIN_CHARS) return;
+        if (value === shared) { find(value); return; }
+        window.location.href = '/?q=' + encodeURIComponent(value);
       });
     }
 

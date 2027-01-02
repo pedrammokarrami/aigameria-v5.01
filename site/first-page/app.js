@@ -100,15 +100,29 @@ function syncGlobalPreferences() {
 }
 
 // 1. Replay Entrance Choreography cleanly
-function replayEntrance() {
-  if (state.reducedMotion) return;
+// The entrance choreography runs 0–2850 ms and every animated element starts at
+// opacity 0 while .is-animating is on. A tab held in the background (or a slow
+// device) can keep the animation at its first frame, so the page paints as an
+// empty backdrop. A timer ends the choreography no matter what: dropping the
+// class puts every element back at its natural, fully drawn styles.
+const ENTRANCE_SETTLE_MS = 3000;
+let settleTimer = null;
+function settleEntrance() {
+  if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
   bodyEl.classList.remove('is-animating');
+}
+function replayEntrance() {
+  settleEntrance();
+  if (state.reducedMotion) return;
   // Force style recalc before re-attaching entrance class
   void bodyEl.offsetWidth;
   requestAnimationFrame(() => {
     bodyEl.classList.add('is-animating');
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = setTimeout(settleEntrance, ENTRANCE_SETTLE_MS);
   });
 }
+settleTimer = setTimeout(settleEntrance, ENTRANCE_SETTLE_MS);
 
 // 2. Pointer-tracked Specular Glass Sheen on Cards
 cards.forEach((card) => {
@@ -197,8 +211,9 @@ searchInput.addEventListener('input', () => {
 });
 
 searchForm.addEventListener('submit', (e) => {
-  // agc.js (the site's own search) reads this same form and field and opens
-  // the suggestions; the submit only has to keep the page in place.
+  // agc.js (the site's own search) reads this same form and field: it rewrites
+  // the address to /?q=… and opens the suggestions, so a search has its own
+  // shareable URL. The submit itself stays on this page.
   e.preventDefault();
 });
 
